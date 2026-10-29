@@ -1,5 +1,8 @@
 # 馬雅、阿茲特克與印加文明 (Maya, Aztec, and Inca Civilizations)
 
+![馬雅阿茲特克與印加文明讀本封面](images/CKHG_G5_U2_MayaAztecInca/maya_aztec_inca_p001_04.jpg)
+*《馬雅、阿茲特克與印加文明》（Maya, Aztec, and Inca Civilizations）——探索前哥倫布時期美洲三大古老帝國的壯麗建築、科學奇蹟與歷史興衰。*
+
 ## 目錄
 - [第1章 馬雅：雨林文明](#第1章-馬雅雨林文明)
 - [第2章 馬雅科學與日常生活](#第2章-馬雅科學與日常生活)
