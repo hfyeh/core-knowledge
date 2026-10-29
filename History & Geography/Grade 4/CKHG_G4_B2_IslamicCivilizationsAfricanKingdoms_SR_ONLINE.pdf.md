@@ -8,6 +8,9 @@
 ## 本書目錄
 
 ### 第一部分：中世紀伊斯蘭帝國 (Medieval Islamic Empires)
+
+![中世紀伊斯蘭帝國](images/CKHG_G4_B2_IslamicCivilizationsAfricanKingdoms/islam_africa_06.jpg)
+*圖：中世紀伊斯蘭帝國融合多元文化，在科學、哲學、醫學與藝術領域成就輝煌。*
 - [第一章：伊斯蘭教的支柱](#第一章伊斯蘭教的支柱)
 - [第二章：穆罕默德](#第二章穆罕默德)
 - [第三章：伊斯蘭的擴張](#第三章伊斯蘭的擴張)
@@ -16,6 +19,9 @@
 - [名詞解釋：中世紀伊斯蘭帝國](#名詞解釋中世紀伊斯蘭帝國)
 
 ### 第二部分：早期與中世紀非洲王國 (Early and Medieval African Kingdoms)
+
+![早期與中世紀非洲王國](images/CKHG_G4_B2_IslamicCivilizationsAfricanKingdoms/islam_africa_33.jpg)
+*圖：廣袤的非洲大陸孕育了庫施、阿克蘇姆、迦納、馬利與桑海等繁榮強大的文明古國。*
 - [第一章：非洲的地理環境](#第一章非洲的地理環境)
 - [第二章：庫施與阿克蘇姆王國](#第二章庫施與阿克蘇姆王國)
 - [第三章：跨撒哈拉貿易](#第三章跨撒哈拉貿易)
@@ -47,6 +53,12 @@
 「真主至大（Allahu Akbar）！我作證：除真主外，絕無應受崇拜者；我作證：穆罕默德是真主的使者。快來祈禱吧！快來走向成功吧！」
 
 在下方的城市裡，喧鬧的市集漸漸平靜下來。工匠放下了手中的錘子，商販遮蓋好香料與絲綢攤位，學生合上課本，人們洗淨手腳臉龐，紛紛湧入清真寺鋪著華美地毯的大殿，整齊面向麥加俯伏敬拜。
+
+![宣禮員在宣禮塔上召喚祈禱](images/CKHG_G4_B2_IslamicCivilizationsAfricanKingdoms/islam_africa_07.jpg)
+*圖：宣禮員（Muezzin）高踞於宣禮塔頂，每日五次向信眾發出肅穆悠揚的禮拜召喚。*
+
+![穆斯林在清真寺內整齊禮拜](images/CKHG_G4_B2_IslamicCivilizationsAfricanKingdoms/islam_africa_08.jpg)
+*圖：穆斯林洗淨身心（小淨），在清真寺殿堂內齊聚，面向聖城麥加虔誠俯伏敬拜。*
 
 全世界的伊斯蘭教信徒被稱為**穆斯林（Muslims）**。他們相信宇宙間只有一位獨一無二的造物主——**安拉（Allah，即真主／上帝）**，而穆罕默德（Muhammad）是真主派遣給人類的最後一位**先知（prophet）**。
 
