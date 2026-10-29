@@ -1,16 +1,19 @@
 # 世界的湖泊（World Lakes）
 
+![世界湖泊讀本封面](images/CKHG_G5_U1_WorldLakes/world_lakes_p001_04.jpg)
+*《世界的湖泊》（World Lakes）——探索非洲、南美洲、北美洲與歐亞大陸著名湖泊的地理奧秘與人類文明故事。*
+
 ## 目錄
-- [第一章：非洲的湖泊（Lakes of Africa）](#chapter-1)
-- [第二章：南美洲的湖泊（Lakes of South America）](#chapter-2)
-- [第三章：北美洲五大湖（The Great Lakes of North America）](#chapter-3)
-- [第四章：歐亞大陸的湖泊（Lakes of Eurasia）](#chapter-4)
-- [世界湖泊地圖（Maps of World Lakes）](#maps)
-- [名詞解釋（Glossary）](#glossary)
+- [第一章：非洲的湖泊（Lakes of Africa）](#第一章非洲的湖泊lakes-of-africa)
+- [第二章：南美洲的湖泊（Lakes of South America）](#第二章南美洲的湖泊lakes-of-south-america)
+- [第三章：北美洲五大湖（The Great Lakes of North America）](#第三章北美洲五大湖the-great-lakes-of-north-america)
+- [第四章：歐亞大陸的湖泊（Lakes of Eurasia）](#第四章歐亞大陸的湖泊lakes-of-eurasia)
+- [世界湖泊地圖（Maps of World Lakes）](#世界湖泊地圖maps-of-world-lakes)
+- [名詞解釋（Glossary）](#名詞解釋glossary)
 
 ---
 
-## 第一章：非洲的湖泊（Lakes of Africa） <a id="chapter-1"></a>
+## 第一章：非洲的湖泊（Lakes of Africa）
 
 > **核心問題（The Big Question）**：這三座非洲湖泊各自為人類提供了哪些資源與益處？（What resources and benefits does each of the three African lakes provide to people?）
 
@@ -26,7 +29,11 @@
 
 一群群色彩斑斕的熱帶魚在你的面罩前歡快地游過。其中一種被稱為「阿里藍斑蝴蝶魚」（frontosa）的特有魚類，頭部高高隆起，身上帶著黑白相間的斑紋，優雅地在岩石縫隙間穿梭。你心中不禁發出讚嘆：「太不可思議了！」
 
-*（插圖說明：阿里藍斑蝴蝶魚［frontosa］是坦干伊喀湖中極具代表性的熱帶慈鯛魚類。）*
+![坦干伊喀湖風光](images/CKHG_G5_U1_WorldLakes/world_lakes_p009_18.jpg)
+*坦干伊喀湖（Lake Tanganyika）坐落於東非大裂谷，是世界上最狹長、也是非洲最深的淡水湖泊。*
+
+![阿里藍斑蝴蝶魚](images/CKHG_G5_U1_WorldLakes/world_lakes_p009_19.jpg)
+*坦干伊喀湖中色彩斑斕的特有熱帶慈鯛魚類——阿里藍斑蝴蝶魚（Frontosa cichlid）。*
 
 你們游回水面，爬上潛水船。脫下面罩後，你們放眼望向坦干伊喀湖的對岸，只見高聳雄偉的山脈直接從水邊拔地而起。
 
@@ -96,7 +103,7 @@
 
 ---
 
-## 第二章：南美洲的湖泊（Lakes of South America） <a id="chapter-2"></a>
+## 第二章：南美洲的湖泊（Lakes of South America）
 
 > **核心問題（The Big Question）**：這些南美洲湖泊在哪些方面是重要的自然資源？（In what ways are these South American lakes important natural resources?）
 
@@ -153,7 +160,7 @@
 
 ---
 
-## 第三章：北美洲五大湖（The Great Lakes of North America） <a id="chapter-3"></a>
+## 第三章：北美洲五大湖（The Great Lakes of North America）
 
 > **核心問題（The Big Question）**：為什麼北美五大湖是如此重要的水上運輸航線？（Why are the Great Lakes of North America such important transportation routes?）
 
@@ -214,11 +221,15 @@
 3. **威蘭運河與船閘（Welland Canal）**：五大湖航運中最可怕的天塹，是伊利湖與安大略湖之間高達326英尺（近100米）的巨大斷崖——湖水在此形成了震耳欲聾的**尼加拉大瀑布（Niagara Falls）**！任何船隻如果順流漂下瀑布，必定粉身碎骨。加拿大工程師開鑿了長達27英里的**威蘭運河（Welland Canal）**，沿途興建了八座巨大的階梯式**船閘（locks）**，引導萬噸巨輪一步步「爬下」或「登上下」百米高的懸崖斷層！
 4. **聖羅倫斯海道（St. Lawrence Seaway）**：1959年，美加兩國聯合建成了聖羅倫斯海道工程。這條深水航道將安大略湖與大西洋徹底貫通。從此，來自大西洋彼岸的遠洋巨輪能夠直接長驅直入兩千多英里，抵達北美大陸腹地的芝加哥與杜魯斯港！
 
-*（插圖說明：一艘巨大的貨輪正在通過聖羅倫斯海道的船閘，水閘正在注水抬升船身以克服河流落差。）*
+![蘇聖瑪麗船閘運作](images/CKHG_G5_U1_WorldLakes/world_lakes_p027_26.jpg)
+*巨型湖泊貨輪正駛入著名的蘇聖瑪麗船閘（Soo Locks），利用升降水閘平穩克服蘇必略湖與休倫湖之間 6 公尺的水位落差。*
+
+![麥基諾大橋雄姿](images/CKHG_G5_U1_WorldLakes/world_lakes_p029_27.jpg)
+*宏偉的麥基諾大橋（Mackinac Bridge）橫跨麥基諾海峽，將休倫湖與密西根湖緊密串連。*
 
 ---
 
-## 第四章：歐亞大陸的湖泊（Lakes of Eurasia） <a id="chapter-4"></a>
+## 第四章：歐亞大陸的湖泊（Lakes of Eurasia）
 
 > **核心問題（The Big Question）**：為什麼有些湖泊是淡水湖，而有些則是鹹水湖？（Why do some lakes contain fresh water and some salt water?）
 
@@ -292,7 +303,7 @@
 
 ---
 
-## 世界湖泊地圖（Maps of World Lakes） <a id="maps"></a>
+## 世界湖泊地圖（Maps of World Lakes）
 
 本單元包含四幅重要的地理地圖，展示了各大陸主要湖泊的分布與水系特徵：
 
@@ -307,7 +318,7 @@
 
 ---
 
-## 名詞解釋（Glossary） <a id="glossary"></a>
+## 名詞解釋（Glossary）
 
 ### C
 - **運河（canal，名詞）**：人工開鑿、用於通航船隻或農田灌溉的人工水道。（21）
