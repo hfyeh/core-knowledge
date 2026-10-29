@@ -1,5 +1,8 @@
 # 大航海時代 (The Age of Exploration)
 
+![大航海時代讀本封面](images/CKHG_G5_U3_AgeExploration/age_exploration_p001_04.jpg)
+*《大航海時代》（The Age of Exploration）——講述十五至十七世紀歐洲各國為開闢新航路、爭奪香料貿易與開拓新大陸所經歷的冒險、征服與歷史轉折。*
+
 ## 目錄
 - [第1章 香料群島](#第1章-香料群島)
 - [第2章 動機與手段](#第2章-動機與手段)
