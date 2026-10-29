@@ -5,12 +5,42 @@
 ---
 
 ## 目錄
+- [Grade 6（六年級課程總覽）](#grade-6六年級課程總覽)
+- [Grade 5（五年級課程總覽）](#grade-5五年級課程總覽)
 - [Grade 4（四年級課程總覽）](#grade-4四年級課程總覽)
 - [Grade 3（三年級課程總覽）](#grade-3三年級課程總覽)
 - [Grade 2（二年級課程總覽）](#grade-2二年級課程總覽)
 - [Grade 1（一年級課程總覽）](#grade-1一年級課程總覽)
 - [Kindergarten（幼兒園課程總覽）](#kindergarten幼兒園課程總覽)
-- [Grade 5–8（高年級學生讀本總覽）](#grade-58高年級學生讀本總覽)
+- [Grade 7–8（高年級學生讀本總覽）](#grade-78高年級學生讀本總覽)
+
+---
+
+## Grade 6（六年級課程總覽）
+
+| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
+| :--- | :--- | :--- | :--- |
+| `CKHG_G6_U1_WD` | 世界沙漠 | [學生讀本](<History & Geography/Grade 6/CKHG_G6_U1_WD_SR.md>) | [教師指南](<History & Geography/Grade 6/CKHG_G6_U1_WD_TG.md>) |
+| `CKHG_G6_U2_AGR` | 古希臘與羅馬文明 | [學生讀本](<History & Geography/Grade 6/CKHG_G6_U2_AGR_SR.md>) | [教師指南](<History & Geography/Grade 6/CKHG_G6_U2_AGR_TG.md>) |
+| `CKHG_G6_B1_U3U4_EnlightenmentFrench` | 啟蒙運動與法國大革命 | [學生讀本](<History & Geography/Grade 6/CKHG_G6_B1_U3U4_EnlightenmentFrench_SR.pdf.md>) | [教師指南](<History & Geography/Grade 6/CKHG_G6_B1_U3U4_EnlightenmentFrench_TG.md>) |
+| `CKHG_G6_U5_IndRev` | 工業革命：變革與挑戰 | [學生讀本](<History & Geography/Grade 6/CKHG_G6_U5_IndRev_SR.md>) | [教師指南](<History & Geography/Grade 6/CKHG_G6_U5_IndRev_TG.md>) |
+| `CKHG_G6_B2_Making-of-America` | 美國的締造：移民、工業化與社會改革 | [學生讀本](<History & Geography/Grade 6/CKHG_G6_B2_Making-of-America_SR.pdf.md>) | [教師指南](<History & Geography/Grade 6/CKHG_G6_B2_Making-of-America_TG.md>) |
+
+---
+
+## Grade 5（五年級課程總覽）
+
+| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
+| :--- | :--- | :--- | :--- |
+| `CKHG_G5_U1_WorldLakes` | 世界湖泊 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U1_WorldLakes_SR.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_U1_WorldLakes_TG.md>) |
+| `CKHG_G5_U2_MayaAztecInca` | 馬雅、阿茲特克與印加 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U2_MayaAztecInca_Student-Reader.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_U2_MayaAztecInca_TG.md>) |
+| `CKHG_G5_U3_AgeExploration` | 大航海時代 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U3_AgeExploration_SR.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_U3_AgeExploration_TG.md>) |
+| `CKHG_G5_B1_RenaissanceAge` | 文藝復興與宗教改革 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_B1_RenaissanceAge_SR.pdf.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_B1_RenaissanceAge_TG.md>) |
+| `CKHG_G5_B2_RussiaJapan` | 沙皇俄國與近代日本 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_B2_RussiaJapan_SR.pdf.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_B2_RussiaJapan_TG.md>) |
+| `CKHG_G5_U9_GeographyUS` | 美國地理 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U9_GeographyUS_SR.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_U9_GeographyUS_TG.md>) |
+| `CKHG_G5_U10_WestwardExpBefore` | 內戰前的西進運動 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U10_WestwardExpBefore_SR.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_U10_WestwardExpBefore_TG.md>) |
+| `CKHG_G5_U11_Civil_War` | 美國內戰 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U11_Civil_War_SR.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_U11_Civil_War_TG.md>) |
+| `CKHG_G5_B3_NatAmerWestwardAfter` | 原住民與內戰後西進 | [學生讀本](<History & Geography/Grade 5/CKHG_G5_B3_NatAmerWestwardAfter_SR.pdf.md>) | [教師指南](<History & Geography/Grade 5/CKHG_G5_B3_NatAmerWestwardAfter_TG.md>) |
 
 ---
 
@@ -87,24 +117,10 @@
 
 ---
 
-## Grade 5–8（高年級學生讀本總覽）
+## Grade 7–8（高年級學生讀本總覽）
 
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
 | :--- | :--- | :--- | :--- |
-| `CKHG_G5_U1_WorldLakes` | 世界湖泊（五級第 1 單元） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U1_WorldLakes_SR.md>) | 待建立 |
-| `CKHG_G5_U2_MayaAztecInca` | 馬雅、阿茲特克與印加（五級第 2 單元） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U2_MayaAztecInca_Student-Reader.md>) | 待建立 |
-| `CKHG_G5_U3_AgeExploration` | 大航海時代（五級第 3 單元） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U3_AgeExploration_SR.md>) | 待建立 |
-| `CKHG_G5_B1_RenaissanceAge` | 文藝復興與宗教改革（五級第 1 冊） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_B1_RenaissanceAge_SR.pdf.md>) | 待建立 |
-| `CKHG_G5_U9_GeographyUS` | 美國地理（五級第 9 單元） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U9_GeographyUS_SR.md>) | 待建立 |
-| `CKHG_G5_U10_WestwardExpBefore` | 內戰前的西進運動（五級第 10 單元） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U10_WestwardExpBefore_SR.md>) | 待建立 |
-| `CKHG_G5_U11_Civil_War` | 美國內戰（五級第 11 單元） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_U11_Civil_War_SR.md>) | 待建立 |
-| `CKHG_G5_B2_RussiaJapan` | 沙皇俄國與近代日本（五級第 2 冊） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_B2_RussiaJapan_SR.pdf.md>) | 待建立 |
-| `CKHG_G5_B3_NatAmerWestwardAfter` | 原住民與內戰後西進（五級第 3 冊） | [學生讀本](<History & Geography/Grade 5/CKHG_G5_B3_NatAmerWestwardAfter_SR.pdf.md>) | 待建立 |
-| `CKHG_G6_U1_WD` | 世界沙漠（六級第 1 單元） | [學生讀本](<History & Geography/Grade 6/CKHG_G6_U1_WD_SR.md>) | 待建立 |
-| `CKHG_G6_U2_AGR` | 古代希臘與羅馬文明（六級第 2 單元） | [學生讀本](<History & Geography/Grade 6/CKHG_G6_U2_AGR_SR.md>) | 待建立 |
-| `CKHG_G6_B1_U3U4_EnlightenmentFrench` | 啟蒙運動與法國大革命（六級第 1 冊） | [學生讀本](<History & Geography/Grade 6/CKHG_G6_B1_U3U4_EnlightenmentFrench_SR.pdf.md>) | 待建立 |
-| `CKHG_G6_U5_IndRev` | 工業革命（六級第 5 單元） | [學生讀本](<History & Geography/Grade 6/CKHG_G6_U5_IndRev_SR.md>) | 待建立 |
-| `CKHG_G6_B2_Making-of-America` | 現代美國的誕生（六級第 2 冊） | [學生讀本](<History & Geography/Grade 6/CKHG_G6_B2_Making-of-America_SR.pdf.md>) | 待建立 |
 | `CKHG-G7_The-US-History-Volume-1` | 美國史第 1 冊：建國至重建（七年級） | [學生讀本](<History & Geography/Grade 7/CKHG-G7_The-US-History-Volume-1-SR.md>) | 待建立 |
 | `CKHG_G7_The-US-History-Volume-2` | 美國史第 2 冊：工業化至現代（七年級） | [學生讀本](<History & Geography/Grade 7/CKHG_G7_The-US-History-Volume-2_SR-1.md>) | 待建立 |
 | `CKHG_G7_CivicsEcon` | 七年級公民與經濟學 | [學生讀本](<History & Geography/Grade 7/CKHG_G7_CivicsEcon_SR_Web.md>) | 待建立 |
