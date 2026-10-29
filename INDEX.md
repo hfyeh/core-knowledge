@@ -5,6 +5,8 @@
 ---
 
 ## 目錄
+- [Grade 8（八年級課程總覽）](#grade-8八年級課程總覽)
+- [Grade 7（七年級課程總覽）](#grade-7七年級課程總覽)
 - [Grade 6（六年級課程總覽）](#grade-6六年級課程總覽)
 - [Grade 5（五年級課程總覽）](#grade-5五年級課程總覽)
 - [Grade 4（四年級課程總覽）](#grade-4四年級課程總覽)
@@ -12,7 +14,26 @@
 - [Grade 2（二年級課程總覽）](#grade-2二年級課程總覽)
 - [Grade 1（一年級課程總覽）](#grade-1一年級課程總覽)
 - [Kindergarten（幼兒園課程總覽）](#kindergarten幼兒園課程總覽)
-- [Grade 7–8（高年級學生讀本總覽）](#grade-78高年級學生讀本總覽)
+
+---
+
+## Grade 8（八年級課程總覽）
+
+| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
+| :--- | :--- | :--- | :--- |
+| `CKHG_World-History_V1` | 世界歷史第 1 冊：古代世界至中世紀 | [學生讀本](<History & Geography/Grade 8/CKHG_World-History_SR_V1_Web.md>) | [教師指南](<History & Geography/Grade 8/CKHG_World-History_V1_TG.md>) |
+| `CKHG_World-History_V2` | 世界歷史第 2 冊：文藝復興至現代 | [學生讀本](<History & Geography/Grade 8/CKHG_World-History_SR_V2_Web.md>) | [教師指南](<History & Geography/Grade 8/CKHG_World-History_V2_TG.md>) |
+| `CKHG_G8_CivicsEcon` | 八年級公民與經濟學 | [學生讀本](<History & Geography/Grade 8/CKHG_G8_CivicsEcon_SR_Web.md>) | [教師指南](<History & Geography/Grade 8/CKHG_G8_CivicsEcon_TG_Web.md>) |
+
+---
+
+## Grade 7（七年級課程總覽）
+
+| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
+| :--- | :--- | :--- | :--- |
+| `CKHG-G7_The-US-History-Volume-1` | 美國史第 1 冊：建國至重建 | [學生讀本](<History & Geography/Grade 7/CKHG-G7_The-US-History-Volume-1-SR.md>) | [教師指南](<History & Geography/Grade 7/CKHG-G7_The-US-History-Volume-1_TG.md>) |
+| `CKHG_G7_The-US-History-Volume-2` | 美國史第 2 冊：工業化至現代 | [學生讀本](<History & Geography/Grade 7/CKHG_G7_The-US-History-Volume-2_SR-1.md>) | [教師指南](<History & Geography/Grade 7/CKHG_G7_The-US-History-Volume-2_TG.md>) |
+| `CKHG_G7_CivicsEcon` | 七年級公民與經濟學 | [學生讀本](<History & Geography/Grade 7/CKHG_G7_CivicsEcon_SR_Web.md>) | [教師指南](<History & Geography/Grade 7/CKHG_G7_CivicsEcon_TG_Web.md>) |
 
 ---
 
@@ -114,16 +135,3 @@
 | `CKHG_GK_U1_Lets-Explore-Our-World` | 探索我們的世界！ | [學生讀本](<History & Geography/Kindergarten/CKHG_GK_U1_Let's_Explore_Our_World_SR.md>) | [教師指南](<History & Geography/Kindergarten/CKHG_GK_U1_Lets-Explore-Our-World_TG.md>) |
 | `CKHG_GK_U2_Native_Americans` | 美洲原住民 | [學生讀本](<History & Geography/Kindergarten/GKS_U2_Native_Americans_SR_Web.md>) | [教師指南](<History & Geography/Kindergarten/CKHG_GK_U2_Native_Americans_TG_WEB.md>) |
 | `CKHG_GK_U3_Exploring_and_Moving_to_America` | 探索與移居美洲 | [學生讀本](<History & Geography/Kindergarten/CKHG_GK_U3_Exploring_and_Moving_to_America_SR.md>) | [教師指南](<History & Geography/Kindergarten/CKHG_GK_U3_Exploring_and_Moving_to_America_TG.md>) |
-
----
-
-## Grade 7–8（高年級學生讀本總覽）
-
-| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
-| :--- | :--- | :--- | :--- |
-| `CKHG-G7_The-US-History-Volume-1` | 美國史第 1 冊：建國至重建（七年級） | [學生讀本](<History & Geography/Grade 7/CKHG-G7_The-US-History-Volume-1-SR.md>) | 待建立 |
-| `CKHG_G7_The-US-History-Volume-2` | 美國史第 2 冊：工業化至現代（七年級） | [學生讀本](<History & Geography/Grade 7/CKHG_G7_The-US-History-Volume-2_SR-1.md>) | 待建立 |
-| `CKHG_G7_CivicsEcon` | 七年級公民與經濟學 | [學生讀本](<History & Geography/Grade 7/CKHG_G7_CivicsEcon_SR_Web.md>) | 待建立 |
-| `CKHG_World-History_V1` | 世界歷史第 1 冊（八年級） | [學生讀本](<History & Geography/Grade 8/CKHG_World-History_SR_V1_Web.md>) | 待建立 |
-| `CKHG_World-History_V2` | 世界歷史第 2 冊（八年級） | [學生讀本](<History & Geography/Grade 8/CKHG_World-History_SR_V2_Web.md>) | 待建立 |
-| `CKHG_G8_CivicsEcon` | 八年級公民與經濟學 | [學生讀本](<History & Geography/Grade 8/CKHG_G8_CivicsEcon_SR_Web.md>) | 待建立 |
