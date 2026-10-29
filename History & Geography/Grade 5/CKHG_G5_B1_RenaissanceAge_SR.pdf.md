@@ -1,5 +1,8 @@
 # 從文藝復興到英格蘭黃金時代 (From the Renaissance to England’s Golden Age)
 
+![文藝復興至英格蘭黃金時代讀本封面](images/CKHG_G5_B1_RenaissanceAge/renaissance_age_p001_04.jpg)
+*《從文藝復興到英格蘭黃金時代》（From the Renaissance to England's Golden Age）——涵蓋文藝復興的人文藝術輝煌、宗教改革的信仰震盪與科學革命，以及英格蘭在伊莉莎白與光榮革命時代邁向立憲自由的璀璨歷程。*
+
 ## 目錄
 - [第一部：文藝復興](#第一部文藝復興)
   - [文藝復興 第1章 嶄新的曙光](#文藝復興-第1章-嶄新的曙光)
@@ -31,6 +34,9 @@
 ---
 
 ## 第一部：文藝復興
+
+![第一部：文藝復興封面](images/CKHG_G5_B1_RenaissanceAge/renaissance_age_p001_05.jpg)
+*第一部：文藝復興（The Renaissance）——古典文藝復甦、人文主義興起與天才輩出的藝術黃金時代。*
 
 ### 文藝復興 第1章 嶄新的曙光
 
@@ -914,6 +920,9 @@
 ---
 ## 第二部：宗教改革
 
+![第二部：宗教改革封面](images/CKHG_G5_B1_RenaissanceAge/renaissance_age_p094_68.jpg)
+*第二部：宗教改革（The Reformation）——信仰覺醒、印刷術革命、新教誕生與近代科學革命的黎明。*
+
 ### 宗教改革 第1章 變革的時代
 
 > **核心問題**：活字印刷術的發展帶來了哪些顯而易見的優勢？
@@ -1467,6 +1476,9 @@
 
 ---
 ## 第三部：黃金時代的英格蘭
+
+![第三部：黃金時代的英格蘭封面](images/CKHG_G5_B1_RenaissanceAge/renaissance_age_p150_98.jpg)
+*第三部：黃金時代的英格蘭（England's Golden Age）——伊莉莎白盛世、內戰陣痛、清教徒統治與光榮革命奠定君主立憲。*
 
 ### 黃金時代 第1章 伊莉莎白一世
 
