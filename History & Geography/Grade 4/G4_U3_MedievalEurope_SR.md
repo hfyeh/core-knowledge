@@ -1,32 +1,32 @@
 # 中古歐洲（Medieval Europe）
 
 ## 目錄
-- [第一章：時代的變遷（Changing Times）](#chapter-1)
-- [第二章：並非那麼黑暗的黑暗時代（The Not-So-Dark Ages）](#chapter-2)
-- [第三章：兩個教會（Two Churches）](#chapter-3)
-- [第四章：祈禱與工作（Prayer and Work）](#chapter-4)
-- [第五章：查理大帝（Charlemagne）](#chapter-5)
-- [第六章：封建社會（A Feudal Society）](#chapter-6)
-- [第七章：生於莊園（To the Manor Born）](#chapter-7)
-- [第八章：城堡生活（Life in a Castle）](#chapter-8)
-- [第九章：騎士的歲月（Days of a Knight）](#chapter-9)
-- [第十章：農奴與其土地（A Serf and His Turf）](#chapter-10)
-- [第十一章：城市生活（City Life）](#chapter-11)
-- [第十二章：中古時代的女性（Women in the Middle Ages）](#chapter-12)
-- [第十三章：征服者威廉（William the Conqueror）](#chapter-13)
-- [第十四章：亨利二世（Henry II）](#chapter-14)
-- [第十五章：湯瑪斯·貝克特（Thomas Becket）](#chapter-15)
-- [第十六章：阿基坦的埃莉諾（Eleanor of Aquitaine）](#chapter-16)
-- [第十七章：大憲章（Magna Carta）](#chapter-17)
-- [第十八章：新型態的政府（A New Kind of Government）](#chapter-18)
-- [第十九章：百年戰爭（The Hundred Years’ War）](#chapter-19)
-- [第二十章：聖女貞德（Joan of Arc）](#chapter-20)
-- [第二十一章：黑死病（The Black Death）](#chapter-21)
-- [名詞解釋（Glossary）](#glossary)
+- [第一章：時代的變遷（Changing Times）](#第一章時代的變遷changing-times)
+- [第二章：並非那麼黑暗的黑暗時代（The Not-So-Dark Ages）](#第二章並非那麼黑暗的黑暗時代the-not-so-dark-ages)
+- [第三章：兩個教會（Two Churches）](#第三章兩個教會two-churches)
+- [第四章：祈禱與工作（Prayer and Work）](#第四章祈禱與工作prayer-and-work)
+- [第五章：查理大帝（Charlemagne）](#第五章查理大帝charlemagne)
+- [第六章：封建社會（A Feudal Society）](#第六章封建社會a-feudal-society)
+- [第七章：生於莊園（To the Manor Born）](#第七章生於莊園to-the-manor-born)
+- [第八章：城堡生活（Life in a Castle）](#第八章城堡生活life-in-a-castle)
+- [第九章：騎士的歲月（Days of a Knight）](#第九章騎士的歲月days-of-a-knight)
+- [第十章：農奴與其土地（A Serf and His Turf）](#第十章農奴與其土地a-serf-and-his-turf)
+- [第十一章：城市生活（City Life）](#第十一章城市生活city-life)
+- [第十二章：中古時代的女性（Women in the Middle Ages）](#第十二章中古時代的女性women-in-the-middle-ages)
+- [第十三章：征服者威廉（William the Conqueror）](#第十三章征服者威廉william-the-conqueror)
+- [第十四章：亨利二世（Henry II）](#第十四章亨利二世henry-ii)
+- [第十五章：湯瑪斯·貝克特（Thomas Becket）](#第十五章湯瑪斯貝克特thomas-becket)
+- [第十六章：阿基坦的埃莉諾（Eleanor of Aquitaine）](#第十六章阿基坦的埃莉諾eleanor-of-aquitaine)
+- [第十七章：大憲章（Magna Carta）](#第十七章大憲章magna-carta)
+- [第十八章：新型態的政府（A New Kind of Government）](#第十八章新型態的政府a-new-kind-of-government)
+- [第十九章：百年戰爭（The Hundred Years’ War）](#第十九章百年戰爭the-hundred-years-war)
+- [第二十章：聖女貞德（Joan of Arc）](#第二十章聖女貞德joan-of-arc)
+- [第二十一章：黑死病（The Black Death）](#第二十一章黑死病the-black-death)
+- [名詞解釋（Glossary）](#名詞解釋glossary)
 
 ---
 
-## 第一章：時代的變遷（Changing Times） <a id="chapter-1"></a>
+## 第一章：時代的變遷（Changing Times）
 
 > **核心問題（The Big Question）**：哪些變化導致了西羅馬帝國的衰亡？（What changes led to the decline of the Western Roman Empire?）
 
@@ -103,7 +103,7 @@
 
 ---
 
-## 第二章：並非那麼黑暗的黑暗時代（The Not-So-Dark Ages） <a id="chapter-2"></a>
+## 第二章：並非那麼黑暗的黑暗時代（The Not-So-Dark Ages）
 
 > **核心問題（The Big Question）**：失去中央政府帶來了哪些問題？（What problems arose as a result of not having a central government?）
 
@@ -146,7 +146,7 @@
 
 ---
 
-## 第三章：兩個教會（Two Churches） <a id="chapter-3"></a>
+## 第三章：兩個教會（Two Churches）
 
 > **核心問題（The Big Question）**：為什麼西羅馬帝國的崩潰讓羅馬主教變得更有權力？（Why did the collapse of the Western Roman Empire make it possible for the bishop of Rome to become more powerful?）
 
@@ -202,7 +202,7 @@
 
 ---
 
-## 第四章：祈禱與工作（Prayer and Work） <a id="chapter-4"></a>
+## 第四章：祈禱與工作（Prayer and Work）
 
 > **核心問題（The Big Question）**：聖本篤的理念如何在中古時代幫助歐洲人？（How did Saint Benedict’s ideas help people in Europe during the Middle Ages?）
 
@@ -266,7 +266,7 @@
 
 ---
 
-## 第五章：查理大帝（Charlemagne） <a id="chapter-5"></a>
+## 第五章：查理大帝（Charlemagne）
 
 > **核心問題（The Big Question）**：查理國王為何贏得「查理大帝」（Charlemagne）的稱號？（Why did King Charles earn the title Charles the Great, or Charlemagne?）
 
@@ -330,7 +330,7 @@
 
 ---
 
-## 第六章：封建社會（A Feudal Society） <a id="chapter-6"></a>
+## 第六章：封建社會（A Feudal Society）
 
 > **核心問題（The Big Question）**：封建制度如何將人民、社區與王國緊密聯繫在一起？（How did the feudal system hold people, communities, and kingdoms together?）
 
@@ -386,7 +386,7 @@
 
 ---
 
-## 第七章：生於莊園（To the Manor Born） <a id="chapter-7"></a>
+## 第七章：生於莊園（To the Manor Born）
 
 > **核心問題（The Big Question）**：農奴在莊園領地上必須承擔哪些工作？（What kinds of jobs were serfs required to do on the manor estate?）
 
@@ -444,7 +444,7 @@
 
 ---
 
-## 第八章：城堡生活（Life in a Castle） <a id="chapter-8"></a>
+## 第八章：城堡生活（Life in a Castle）
 
 > **核心問題（The Big Question）**：城堡在中古時代為何如此重要？（Why were castles important in the Middle Ages?）
 
@@ -503,7 +503,7 @@
 
 ---
 
-## 第九章：騎士的歲月（Days of a Knight） <a id="chapter-9"></a>
+## 第九章：騎士的歲月（Days of a Knight）
 
 > **核心問題（The Big Question）**：騎士的生活是什麼模樣？（What was the life of a knight like?）
 
@@ -576,7 +576,7 @@
 
 ---
 
-## 第十章：農奴與其土地（A Serf and His Turf） <a id="chapter-10"></a>
+## 第十章：農奴與其土地（A Serf and His Turf）
 
 > **核心問題（The Big Question）**：作者為什麼說農奴「依土地而生」？（Why does the author say that serfs lived close to the land?）
 
@@ -624,7 +624,7 @@
 
 ---
 
-## 第十一章：城市生活（City Life） <a id="chapter-11"></a>
+## 第十一章：城市生活（City Life）
 
 > **核心問題（The Big Question）**：中古城市的日常生活與莊園領地有何不同？（How was life in a medieval city different from life on a manor estate?）
 
@@ -677,7 +677,7 @@
 
 ---
 
-## 第十二章：中古時代的女性（Women in the Middle Ages） <a id="chapter-12"></a>
+## 第十二章：中古時代的女性（Women in the Middle Ages）
 
 > **核心問題（The Big Question）**：在中古時代身為女性是怎樣的經歷？（What was it like to be a woman in the Middle Ages?）
 
@@ -735,7 +735,7 @@
 
 ---
 
-## 第十三章：征服者威廉（William the Conqueror） <a id="chapter-13"></a>
+## 第十三章：征服者威廉（William the Conqueror）
 
 > **核心問題（The Big Question）**：威廉征服英格蘭如何影響了英語？（How did William’s successful invasion of England affect the English language?）
 
@@ -807,7 +807,7 @@
 
 ---
 
-## 第十四章：亨利二世（Henry II） <a id="chapter-14"></a>
+## 第十四章：亨利二世（Henry II）
 
 > **核心問題（The Big Question）**：盾牌稅（盾牌錢）如何造福了亨利二世及後世的君主？（How did the shield tax benefit King Henry II and future kings?）
 
@@ -865,7 +865,7 @@
 
 ---
 
-## 第十五章：湯瑪斯·貝克特（Thomas Becket） <a id="chapter-15"></a>
+## 第十五章：湯瑪斯·貝克特（Thomas Becket）
 
 > **核心問題（The Big Question）**：亨利二世為何對自己針對湯瑪斯·貝克特所說的話感到後悔？（Why did Henry II regret the words he spoke about Thomas Becket?）
 
@@ -942,7 +942,7 @@
 
 ---
 
-## 第十六章：阿基坦的埃莉諾（Eleanor of Aquitaine） <a id="chapter-16"></a>
+## 第十六章：阿基坦的埃莉諾（Eleanor of Aquitaine）
 
 > **核心問題（The Big Question）**：你認為作者為什麼形容阿基坦的埃莉諾為「非凡的女性」？（Why do you think the author describes Eleanor as extraordinary?）
 
@@ -1009,7 +1009,7 @@
 
 ---
 
-## 第十七章：大憲章（Magna Carta） <a id="chapter-17"></a>
+## 第十七章：大憲章（Magna Carta）
 
 > **核心問題（The Big Question）**：為什麼《大憲章》（Magna Carta）如此重要？（Why is Magna Carta so important?）
 
@@ -1070,7 +1070,7 @@
 
 ---
 
-## 第十八章：新型態的政府（A New Kind of Government） <a id="chapter-18"></a>
+## 第十八章：新型態的政府（A New Kind of Government）
 
 > **核心問題（The Big Question）**：具備代議制的政府與君主專制的政府有何差異？（What is the difference between a system of government with representatives and one with a monarch?）
 
@@ -1118,7 +1118,7 @@
 
 ---
 
-## 第十九章：百年戰爭（The Hundred Years’ War） <a id="chapter-19"></a>
+## 第十九章：百年戰爭（The Hundred Years’ War）
 
 > **核心問題（The Big Question）**：封建制度的衰落如何改變了人們的效忠對象？（How did the decline of the feudal system change people’s loyalties?）
 
@@ -1161,7 +1161,7 @@
 
 ---
 
-## 第二十章：聖女貞德（Joan of Arc） <a id="chapter-20"></a>
+## 第二十章：聖女貞德（Joan of Arc）
 
 > **核心問題（The Big Question）**：你認為聖女貞德的故事為什麼至今仍被世人銘記？（Why do you think the story of Joan of Arc is still remembered today?）
 
@@ -1240,7 +1240,7 @@
 
 ---
 
-## 第二十一章：黑死病（The Black Death） <a id="chapter-21"></a>
+## 第二十一章：黑死病（The Black Death）
 
 > **核心問題（The Big Question）**：你認為為什麼歐洲人口的減少有助於改善農奴的工作待遇，並同時削弱了封建制度？（Why do you think having a smaller population in Europe helped improve working conditions for serfs, as well as weaken the feudal system?）
 
@@ -1304,7 +1304,7 @@
 
 ---
 
-## 名詞解釋（Glossary） <a id="glossary"></a>
+## 名詞解釋（Glossary）
 
 ### A
 - **女修道院院長（abbess，名詞）**：女子修道院的最高領導人與管理者。（89）
