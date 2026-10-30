@@ -8,7 +8,7 @@
 - [Kindergarten（幼兒園課程總覽）](#kindergarten幼兒園課程總覽)
 - [Grade 1（一年級課程總覽）](#grade-1一年級課程總覽)
 - [Grade 2（二年級課程總覽）](#grade-2二年級課程總覽)
-- [Grade 3（三年級課程總覽 - 準備中）](#grade-3三年級課程總覽---準備中)
+- [Grade 3（三年級課程總覽）](#grade-3三年級課程總覽)
 - [Grade 4（四年級課程總覽 - 準備中）](#grade-4四年級課程總覽---準備中)
 - [Grade 5（五年級課程總覽 - 準備中）](#grade-5五年級課程總覽---準備中)
 - [Grade 6（六年級課程總覽 - 準備中）](#grade-6六年級課程總覽---準備中)
@@ -67,8 +67,20 @@
 | `CKSci_G2_ScienceInAction` | 行動中的科學：蘿拉與珊卓 (Science in Action: Laura and Sandra) | [學生讀本](Grade%202/CKSci_G2_ScienceInAction_SB_W1.md) | [教師指南](Grade%202/CKSci_G2_ScienceInAction_TG_W1.md) |
 
 
-## Grade 3（三年級課程總覽 - 準備中）
-*待建置*
+## Grade 3（三年級課程總覽）
+
+三年級自然科學課程共包含 8 個核心單元，涵蓋力與運動（接觸力、平衡力與磁力）、生物生命週期與遺傳變異、棲息地環境變化與適應、天氣與全球氣候、人體感官與神經運動系統、代碼與電腦科學思維、科學閱讀與實證批判性思維，以及現代青年工程師實踐探究：
+
+| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
+| :--- | :--- | :--- | :--- |
+| `CKSci_G3U1_Investigating-Forces` | 探究力與運動 (Investigating Forces) | [學生讀本](Grade%203/CKSci_G3U1_Investigating-Forces_SR.md) | [教師指南](Grade%203/CKSci_G3U1_Investigating-Forces_TG.md) |
+| `CKSci_G3U2_LifeCycles` | 生命週期、特徵與變異 (Life Cycles, Traits, and Variations) | [學生讀本](Grade%203/CKSci_G3U2_LifeCycles_SR.md) | [教師指南](Grade%203/CKSci_G3U2_LifeCycles_TG.md) |
+| `CKSci_G3U3_Habitats-and-Change` | 棲息地與環境變化 (Habitats and Change) | [學生讀本](Grade%203/CKSci_G3_U3_Habitats-and-Change_SR.md) | [教師指南](Grade%203/CKSci_G3_U3_Habitats_TG.md) |
+| `CKSci_G3U4_Weather-and-Climate` | 天氣與氣候 (Weather and Climate) | [學生讀本](Grade%203/CKSci_G3_U4WeatherClimate_SR.md) | [教師指南](Grade%203/CKSci_G3WeatherClimate_TG_W2.md) |
+| `CKSci_G3U5_Human-Senses-and-Movement` | 人類感官與運動 (Human Senses and Movement) | [學生讀本](Grade%203/CKSci_G3U5_Human-Senses-and-Movement_SR.md) | [教師指南](Grade%203/CKSci_G3U5_Human-Senses-and-Movement_TG.md) |
+| `CKSciSC_G3U6_CodesAndComputers` | 代碼與電腦 (Codes and Computers) | [學生讀本](Grade%203/CKSciSC_G3U6_CodesAndComputers_SR_W1.md) | [教師指南](Grade%203/CKSciSC_G3U6_CodesAndComputers_TG_W1.md) |
+| `CKSci_G3U7_ReadingAboutScience` | 科學閱讀與思維探索 (Reading About Science) | [學生讀本](Grade%203/CKSci_G3U7_ReadingAboutScience_SR_W1.md) | [教師指南](Grade%203/CKSci_G3U7_ReadingAboutScience_TG_W1.md) |
+| `CKSci_G3_ScienceInAction` | 行動中的科學：克里斯蒂安與斯凱拉 (Science in Action: Christian and Skylar) | [學生讀本](Grade%203/CKSci_G3_ScienceInAction_SR_W1.md) | [教師指南](Grade%203/CKSci_G3_ScienceInAction_TG_W1.md) |
 
 ## Grade 4（四年級課程總覽 - 準備中）
 *待建置*
