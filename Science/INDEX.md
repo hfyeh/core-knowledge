@@ -11,7 +11,7 @@
 - [Grade 3（三年級課程總覽）](#grade-3三年級課程總覽)
 - [Grade 4（四年級課程總覽）](#grade-4四年級課程總覽)
 - [Grade 5（五年級課程總覽）](#grade-5五年級課程總覽)
-- [Grade 6（六年級課程總覽 - 準備中）](#grade-6六年級課程總覽---準備中)
+- [Grade 6（六年級課程總覽）](#grade-6六年級課程總覽)
 - [Grade 7（七年級課程總覽 - 準備中）](#grade-7七年級課程總覽---準備中)
 - [Grade 8（八年級課程總覽 - 準備中）](#grade-8八年級課程總覽---準備中)
 
@@ -115,8 +115,18 @@
 | `CKSci_G5U8_UsingScienceKnowledge` | 科學知識的運用 (Using Science Knowledge) | [學生讀本](Grade%205/CKSci_G5U8_UsingScienceKnowledge_SR_W1.md) | [教師指南](Grade%205/CKSci_G5U8_UsingScienceKnowledge_TG_W1.md) |
 | `CKSci_G5_ScienceInAction` | 行動中的科學 (Science in Action) | [學生讀本](Grade%205/CKSci_G5_ScienceInAction_SR_W1.md) | [教師指南](Grade%205/CKSci_G5_ScienceInAction_TG_W1.md) |
 
-## Grade 6（六年級課程總覽 - 準備中）
-*待建置*
+## Grade 6（六年級課程總覽）
+
+六年級自然科學課程（初中階段 OpenSciEd 深度整合）共包含 6 個核心單元，涵蓋光與物質相互作用、微觀熱能傳遞、大氣環流與水循環、板塊構造與岩石循環、自然災害與減災工程，以及細胞生物學與人體生理系統：
+
+| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
+| :--- | :--- | :--- | :--- |
+| `CKSci_G6U1_Light-and-Matter` | 光與物質 (Light and Matter) | [學生讀本](Grade%206/CKSci_G6U1_Light-and-Matter_SR.md) | [教師指南](Grade%206/CKSci_G6U1_Light-and-Matter_TG.md) |
+| `CKSci_G6U2_Thermal-Energy` | 熱能與微觀熱傳遞 (Thermal Energy) | [學生讀本](Grade%206/CKSci_G6U2_Thermal-Energy_SR.md) | [教師指南](Grade%206/CKSci_G6U2_Thermal-Energy_TG.md) |
+| `CKSci_G6U3_Weather-Climate-Water-Cycling` | 天氣、氣候與水循環 (Weather, Climate, and Water Cycling) | [學生讀本](Grade%206/CKSci_G6U3_Weather-Climate-Water-Cycling_SR.md) | [教師指南](Grade%206/CKSci_G6U3_Weather-Climate-Water-Cycling_TG.md) |
+| `CKSci_G6U4_Plate-Tectonics-and-Rock-Cycling` | 板塊構造與岩石循環 (Plate Tectonics and Rock Cycling) | [學生讀本](Grade%206/CKSci_G6U4_Plate-Tectonics-and-Rock-Cycling_SR.md) | [教師指南](Grade%206/CKSci_G6U4_Plate-Tectonics-and-Rock-Cycling_TG.md) |
+| `CKSci_G6U5_Natural-Hazards` | 自然災害與減災工程 (Natural Hazards) | [學生讀本](Grade%206/CKSci_G6U5_Natural-Hazards_SR.md) | [教師指南](Grade%206/CKSci_G6U5_Natural-Hazards_TG.md) |
+| `CKSci_G6U6_Cells-and-Systems` | 細胞與生理系統 (Cells and Systems) | [學生讀本](Grade%206/CKSci_G6U6_Cells-and-Systems_SR.md) | [教師指南](Grade%206/CKSci_G6U6_Cells-and-Systems_TG.md) |
 
 ## Grade 7（七年級課程總覽 - 準備中）
 *待建置*
