@@ -9,7 +9,7 @@
 - [Grade 1（一年級課程總覽）](#grade-1一年級課程總覽)
 - [Grade 2（二年級課程總覽）](#grade-2二年級課程總覽)
 - [Grade 3（三年級課程總覽）](#grade-3三年級課程總覽)
-- [Grade 4（四年級課程總覽 - 準備中）](#grade-4四年級課程總覽---準備中)
+- [Grade 4（四年級課程總覽）](#grade-4四年級課程總覽)
 - [Grade 5（五年級課程總覽 - 準備中）](#grade-5五年級課程總覽---準備中)
 - [Grade 6（六年級課程總覽 - 準備中）](#grade-6六年級課程總覽---準備中)
 - [Grade 7（七年級課程總覽 - 準備中）](#grade-7七年級課程總覽---準備中)
@@ -82,8 +82,22 @@
 | `CKSci_G3U7_ReadingAboutScience` | 科學閱讀與思維探索 (Reading About Science) | [學生讀本](Grade%203/CKSci_G3U7_ReadingAboutScience_SR_W1.md) | [教師指南](Grade%203/CKSci_G3U7_ReadingAboutScience_TG_W1.md) |
 | `CKSci_G3_ScienceInAction` | 行動中的科學：克里斯蒂安與斯凱拉 (Science in Action: Christian and Skylar) | [學生讀本](Grade%203/CKSci_G3_ScienceInAction_SR_W1.md) | [教師指南](Grade%203/CKSci_G3_ScienceInAction_TG_W1.md) |
 
-## Grade 4（四年級課程總覽 - 準備中）
-*待建置*
+## Grade 4（四年級課程總覽）
+
+四年級自然科學課程共包含 9 個核心單元，涵蓋能量傳遞與轉換、光波與聲波物理學、生物體內外部構造與功能、地貌塑造成因與自然災害防減災、再生與非再生能源利用及成本效益分析、人體呼吸與循環系統、問題解決與計算思維編程、科學本質與高階探究素養，以及現代科學家行動故事：
+
+| 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
+| :--- | :--- | :--- | :--- |
+| `CKSci_G4U1_Energy-Transfer-and-Transformation` | 能量傳遞與轉換 (Energy Transfer and Transformation) | [學生讀本](Grade%204/CKSci_G4U1_Energy-Transfer-and-Transformation_SR.md) | [教師指南](Grade%204/CKSci_G4U1_Energy-Transfer-and-Transformation_TG.md) |
+| `CKSci_G4U2_Waves` | 波動探究：聲波與光波 (Investigating Waves) | [學生讀本](Grade%204/CKSci_G4U2_Waves_SR.md) | [教師指南](Grade%204/CKSci_G4U2_Waves_TG.md) |
+| `CKSci_G4U3_Structures-and-Functions-of-Living-Things` | 生物體的構造與功能 (Structures and Functions of Living Things) | [學生讀本](Grade%204/G4S_U3_Structure-Function_SR.md) | [教師指南](Grade%204/CKSci_G4_U3_Structure-and-Function_TG.md) |
+| `CKSci_G4U4_EarthProcesses` | 地球的動態歷程 (Processes That Shape Earth) | [學生讀本](Grade%204/CKSci_G4_EarthProcesses_SR.md) | [教師指南](Grade%204/CKSci_G4EarthProcesses_TG.md) |
+| `CKSci_G4U5_UsingEnergyResources` | 能源資源的利用 (Using Energy Resources) | [學生讀本](Grade%204/CKSci_G4UsingEnergyResources_SR.md) | [教師指南](Grade%204/CKSci_G4UsingEnergyResources_TG.md) |
+| `CKSci_G4U6_Human-Respiration-and-Circulation` | 人體的呼吸與循環 (Human Respiration and Circulation) | [學生讀本](Grade%204/CKSci_G4U6_Human-Respiration-and-Circulation_SR.md) | [教師指南](Grade%204/CKSci_G4U6_Human-Respiration-and-Circulation_TG.md) |
+| `CKSciSC_G4U7_ProblemSolvingAndComputers` | 問題解決與電腦科技 (Problem Solving and Computers) | [學生讀本](Grade%204/CKSciSC_G4U7_ProblemSolvingAndComputers_SR_W1.md) | [教師指南](Grade%204/CKSciSC_G4U7_ProblemSolvingAndComputers_TG_W1.md) |
+| `CKSci_G4U8_MakingSenseOfScience` | 讀懂科學：科學素養與探究方法 (Making Sense of Science) | [學生讀本](Grade%204/CKSci_G4U8_MakingSenseOfScience_SR_W1.md) | [教師指南](Grade%204/CKSci_G4U8_MakingSenseOfScience_TG_W1.md) |
+| `CKSci_G4_ScienceInAction` | 行動中的科學 (Science in Action) | [學生讀本](Grade%204/CKSci_G4_ScienceInAction_SR_W1.md) | [教師指南](Grade%204/CKSci_G4_ScienceInAction_TG_W1.md) |
+
 
 ## Grade 5（五年級課程總覽 - 準備中）
 *待建置*
