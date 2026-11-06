@@ -28,7 +28,7 @@ def page(title, body):
     return ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>'+html.escape(title)+'</title><link rel="stylesheet" href="/style.css">'
-            '</head><body><nav><a href="/">Core Knowledge 讀本</a></nav><main>'+body+'</main></body></html>\n')
+            '</head><body><nav><a href="/">Core Knowledge 正體中文版</a></nav><main>'+body+'</main></body></html>\n')
 
 
 class Rewrite(HTMLParser):
@@ -177,7 +177,7 @@ def build(root,output,preview_manifest=None):
             (folder/'gallery/index.html').write_text(page(title+'｜插圖總覽','<h1>'+html.escape(title)+'｜插圖總覽</h1><p><a href="'+route+'">閱讀全書</a></p><div class="grid">'+''.join(cards)+'</div>'))
             homepage.append('<li><a href="'+route+'">'+html.escape(title)+'</a> · <a href="'+route+'gallery/">插圖總覽</a></li>')
             count+=len(manifest['items'])
-        label='Core Knowledge 讀本'+('｜本機預覽' if preview_manifest else '')
+        label='Core Knowledge 正體中文版'+('｜本機預覽' if preview_manifest else '')
         (out/'index.html').write_text(page(label,'<h1>'+label+'</h1><p>插圖依正文重新繪製的讀本。</p><ul>'+''.join(homepage)+'</ul>'))
         (out/'404.html').write_text(page('找不到頁面','<h1>找不到頁面</h1><p><a href="/">返回讀本目錄</a></p>'))
         files=check_site(out)
