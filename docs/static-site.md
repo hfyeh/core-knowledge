@@ -33,3 +33,5 @@ python3 scripts/build_site.py --preview-manifest 'docs/redraw/books/<book-id>/ma
 這遵循 Cloudflare 的 [CI Direct Upload 流程](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)，使用官方 [Wrangler Action](https://github.com/cloudflare/wrangler-action)。建置採保守的 20,000 檔案上限，單檔最多 25 MiB，見 [Pages limits](https://developers.cloudflare.com/pages/platform/limits/)。
 
 GitHub Actions 不執行 Gemini 繪圖或 filter-branch，也不把 HTML commit 回 Git。每本的本機重繪／歷史清除／提交由 redraw skill 負責；遠端 push 或 force-push 仍遵守既有授權邊界。
+
+已建立 private GitHub repository：`https://github.com/hfyeh/core-knowledge`，預設分支 `master`。生成的讀本 HTML 已用 filter-branch 清除歷史及舊 blob，稽核見 `docs/redraw/html-history-cleanup.json`；使用者指定 games 內容不動。Cloudflare 專案與 Secrets／Variable 仍需設定。
