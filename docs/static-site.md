@@ -37,3 +37,9 @@ GitHub Actions 不執行 Gemini 繪圖或 filter-branch，也不把 HTML commit 
 已建立 private GitHub repository：`https://github.com/hfyeh/core-knowledge`，預設分支 `master`。生成的讀本 HTML 已用 filter-branch 清除歷史及舊 blob，稽核見 `docs/redraw/html-history-cleanup.json`；使用者指定 games 內容不動。Cloudflare Pages Direct Upload 專案 `core-knowledge` 已建立，production branch 為 master；Account ID Secret 和 Pages project Variable 已設定。使用者已設定 `CLOUDFLARE_API_TOKEN` Secret，三項部署設定均已齊備。網站 production URL 為 https://core-knowledge.pages.dev/；實際部署結果以 GitHub Actions 為準。
 
 在本機 Wrangler 4.149.0 的 agent 環境，建立新 Pages 專案曾被自動轉往 Workers 並失敗；確認專案不存在後，以 create 子命令的 `--force` 保留 Pages 路徑建立成功。此 flag 只用於這次建立，既有專案日後使用正常 `pages deploy`，不再加 force。
+
+## 兩個正式網址
+
+同一個 `core-knowledge` Pages 專案綁定 `https://core-knowledge.sharefun.dev/`，並保留 `https://core-knowledge.pages.dev/`。前者透過 sharefun.dev 的 CNAME 指向後者，兩者直接提供同一份網站，不設定彼此轉址。
+
+網域與 DNS 只需設定一次；之後仍由 GitHub Actions 在 master push 後建置及部署，兩個網址一起更新，使用者不需要執行本機 Wrangler 或手動上傳。GitHub 部署 token 維持 Pages Edit 權限即可，不必加入 DNS Edit。
