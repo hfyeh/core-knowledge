@@ -26,7 +26,7 @@ description: Use when the user asks to redraw the next Core Knowledge History & 
 6. 讀完選定書的正文，檢查**所有圖片引用**：Markdown 內嵌／參照圖片、HTML 圖片、直接連到圖片的普通連結，以及未使用定義、`srcset` 等原始碼補充檢查。用 `inventory --book <repo-relative-path>` 取得初始清單；不要只用 `![...](...)` 正規表示式。
 7. 每個圖片位置記下所在章節、相關段落、教學目的、新構圖、舊 URL／Git 路徑、新 URL 與狀態。**正文脈絡優先於檔名、alt 與擷取順序；不檢視或上傳原圖。** 只用 Git／檔案 metadata 辨認舊資產。原圖內嵌為 data URI 時，先處理其文字歷史清除，不能把舊 payload 存進 manifest 或 Markdown 備份。
 8. 開始瀏覽器操作前讀 [references/chrome-gemini.md](references/chrome-gemini.md)。使用者指定的是 **Chrome 裡的 ChatGPT extension**；優先使用該外掛的 `browser-client.mjs`／`setupBrowserRuntime` 專用介面，不因 `cua_repl` 的 host unavailable 就判定 Chrome 未連線。實際繪圖一定在 Gemini web app，沒有默許改用 ImageGen、API、Playwright 直連 CDP 或自行程式繪圖。
-9. 繪圖、下載、分格、圖說校正及 HTML 預覽的實作見 [references/artifacts.md](references/artifacts.md)。每一批保存真實提示詞、Gemini 對話 URL、原尺寸母圖、位置對應、輸出 SHA-256 與視覺驗收結果；進度落盤，不能只存在 REPL。
+9. 繪圖、下載、分格、圖說校正及 HTML 預覽的實作見 [references/artifacts.md](references/artifacts.md)。固定沿用第一本的兒童圖鑑風格；組合母圖右下格留白、單幅右側留裁切區，逐張檢查成品沒有可見浮水印。每一批保存真實提示詞、Gemini 對話 URL、原尺寸母圖、位置對應、輸出 SHA-256 與視覺驗收結果；進度落盤，不能只存在 REPL。
 
 ## 完成一本
 

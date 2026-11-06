@@ -10,6 +10,8 @@
 
 `next` 是唯讀；有未完成 run 時先返回它。`start` 只為 unstarted 書建立一次 run。`resume_commit` 表示 registry 已準備完成但尚無可查驗 commit；完成最後提交即可，不重新繪圖或重新清除歷史。`repair_completion` 表示聲稱完成的檔案與證據不符，先查明是否為使用者後續修改或檔案遺失。
 
+若 registry entry 有 `remediation` 欄位且狀態為 `repair_in_progress`，先讀該修正 manifest，依其 `selected_ids` 接續已完成書籍的局部重製。原本的全書 manifest 即使仍為 complete，也不代表這次修正已完成；不要因此選下一本或重畫全書。修正後重新驗收完整讀本，更新素材／manifest hashes，並以相同 book/run trailers 的新 commit 證明更新已提交。
+
 一個 repo 同時只執行一個這種工作。發現另一個仍在使用的 run／Git cleanup lock 時先協調；不要把新 session 當成可以覆蓋現有工作。重開 session 時重新建立瀏覽器 bindings，從 manifest 的對話 URL 與檔案續做，不能重用舊 session 的 tab ID 或 JS 變數。
 
 ## Manifest 必要資訊
@@ -73,6 +75,6 @@ items 的 `new_url`、`sha256` 及視覺驗收缺一即未完成。相同新圖�
 
 歷史清除完成後，`prepare-complete` 再驗圖，將 manifest／registry 準備為 `complete`，並輸出兩個 trailers。**直到同一 run 的 scoped commit 存在，這個狀態仍只是準備完成**。若 commit 失敗，`next` 返回 `resume_commit`，不會選下一本。
 
-一般 run 以 commit body 的 `Redraw-Run: <UUID>` 與 `Redraw-Book: <path>` 查詢提交；filter-branch 會保留訊息，hash 改變不影響辨認。registry 的 Markdown SHA-256、manifest SHA-256 與輸出檔案也必須符合；同一個帶 trailers 的 commit tree 也必須包含相符的正文、manifest、新圖與 registry entry。舊 run 曾提交過，不能替後來未提交的修復作證。pilot 使用明確匯入的 legacy commit subject 與既有驗收紀錄，不能把此例外推廣成「看到 complete 就跳過」。
+一般 run 以 commit body 的 `Redraw-Run: <UUID>` 與 `Redraw-Book: <path>` 查詢提交；filter-branch 會保留訊息，hash 改變不影響辨認。registry 的 Markdown SHA-256、manifest SHA-256 與輸出檔案也必須符合；同一個帶 trailers 的 commit tree 也必須包含相符的正文、manifest、新圖與 registry entry。舊 run 曾提交過，不能替後來未提交的修復作證。pilot 最初使用明確匯入的 legacy commit subject；2026-11-06 浮水印修正後已改用相同規則的 book/run trailers（run_id 為 pilot-ckhg-gk-u1）。舊版匯入例外不能推廣成「看到 complete 就跳過」。
 
 提交後不要把新的 commit hash 寫回同一筆 registry 造成無限追加 commit；目前 hash 在回報時即時查詢即可。記錄每本的舊 blob IDs 與 cleanup audit，供未來重新驗證，勿只存已被下一次 rewrite 改寫的 commit hash。
