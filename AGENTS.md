@@ -5,3 +5,5 @@ For each single-book redraw, follow [skills/core-knowledge-redraw/SKILL.md](skil
 The user explicitly authorized local `git filter-branch`, removal of the original image objects, and a commit after each completed book. The sequence is artwork/link verification → history cleanup → commit. Preserve other books and unrelated work; this does not authorize remote rewriting or push.
 
 Skill authoring/testing alone must not start another book or rewrite history.
+
+Generated HTML belongs in ignored `dist/`, built by `scripts/build_site.py`. GitHub Actions builds and uploads it to Cloudflare Pages; commit only source inputs and build configuration. See [docs/static-site.md](docs/static-site.md).

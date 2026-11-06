@@ -1,6 +1,6 @@
-"""Split only newly generated Gemini sheets and build a local review gallery."""
+"""Split only newly generated Gemini sheets; HTML is built separately into dist."""
 from pathlib import Path
-import json, html, hashlib
+import json, hashlib
 from PIL import Image, ImageOps, ImageDraw
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
@@ -29,15 +29,6 @@ for item in M['items'][73:]:
         item.update(status='ready',size=source['size'],batch=source['batch'],sha256=source['sha256'])
 (M['verification'] if 'verification' in M else M.setdefault('verification',{}))['ready_links']=sum(i.get('status')=='ready' for i in M['items'])
 (HERE/'manifest.json').write_text(json.dumps(M,ensure_ascii=False,indent=2)+'\n')
-cards=[]
-for item in M['items']:
-    label=item.get('final_alt',item['alt'])
-    rel='../../../'+str(Path(M['book']).parent/item['new_url'])
-    status='已重繪' if item.get('status')=='ready' else '待繪製'
-    img=f'<img loading="lazy" src="{html.escape(rel,quote=True)}" alt="{html.escape(label,quote=True)}">' if status=='已重繪' else '<div class="pending">待繪製</div>'
-    cards.append(f'<figure>{img}<figcaption><b>{item["index"]:02d} {html.escape(label)}</b><br>{status}</figcaption></figure>')
-css='body{font:16px/1.7 system-ui,sans-serif;background:#f8f4eb;color:#283b39;margin:0;padding:3vw}h1{font-size:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}figure{margin:0;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px #25352c12}img{display:block;width:100%;aspect-ratio:1;object-fit:contain}figcaption{padding:12px}.pending{height:260px;display:grid;place-items:center;color:#777}a{color:#16645b}'
-(HERE/'gallery.html').write_text(f'<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>探索我們的世界：重繪試作</title><style>{css}</style><h1>探索我們的世界！｜重繪試作</h1><p>依正文重新設計，由 Gemini 網頁版繪製；未查看、上傳或臨摹原圖。已完成 {M["verification"]["ready_links"]} / 85 個圖片位置。</p><div class="grid">'+''.join(cards)+'</div></html>')
 for b in M['batches']:
     src=HERE/'source'/f"{b['id']}.png"
     preview=HERE/'source'/f"{b['id']}-preview.jpg"

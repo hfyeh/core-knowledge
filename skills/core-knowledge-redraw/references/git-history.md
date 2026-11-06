@@ -14,7 +14,7 @@ python3 "$skill_dir/scripts/purge.py" --repo "$repo_root" plan --manifest '<mani
 
 - 工具掃描所有本機 refs 可達 commit 的 tree，列出路徑的所有 blob 版本，檢查相同 blob 是否以其他名稱存在。出現 historical alias／shared 路徑時，辨認是否真為同一本書的舊名：只有核實屬於本書的別名才加入清除清單後重做 plan。其他書共用的圖不能直接刪；先保存本書成果、提出需協調的具體消費者，不跳過此書冒稱完成。
 - 檢查仍使用這些路徑的其他 Markdown。檔名、alt 不可靠，不等於可忽略 shared consumers。
-- 檢查 refs、其他 worktree、merge/rebase、dirty tracked／staged、untracked 工作。`owned_tracked_paths` 只列本 run 的確切已修改檔案，常見為本書、registry、manifest 與本書已追蹤的預覽／紀錄。不要為了通過檢查把無關檔案宣告為 own。
+- 檢查 refs、其他 worktree、merge/rebase、dirty tracked／staged、untracked 工作。`owned_tracked_paths` 只列本 run 的確切已修改檔案，常見為本書、registry、manifest 與本書已追蹤的驗收紀錄（HTML 產物不追蹤）。不要為了通過檢查把無關檔案宣告為 own。
 - helper 支援一般本機 branches／tags；遇到 remote-tracking refs、既有 `refs/original`、signed tags 或其他 worktree 需先檢視影響，再制定相符的本機方案，不使用 `--force` 解決未知狀態。遠端 push／force-push 另需明確指示。重寫會改變 commit IDs，重建 annotated tags 也可能失去簽章，不能宣稱保留原簽章。
 - 原圖若是 data URI／嵌在 Markdown 中，檔案 path filter 不會清掉影像內容。需要受限於那些 text blobs 的 filter-branch 文字轉換及 fixture 驗證，不能只套用本 helper 或提交含 payload 的 before 快照。
 
@@ -48,7 +48,7 @@ helper 的操作順序：
 
 ## 提交
 
-清除 audit 成功後，執行 `workflow.py prepare-complete`。將它輸出的 trailers 放入 commit body，並把同筆 registry、manifest、本書、新圖與驗收資料一起提交。提交使用訊息檔 `git commit --file <message-file>`，避免 shell 引號問題。
+清除 audit 成功後，執行 `workflow.py prepare-complete`。將它輸出的 trailers 放入 commit body，並把同筆 registry、manifest、本書、新圖與驗收資料一起提交；HTML 留在忽略的 dist，由 Actions 自動建置部署。提交使用訊息檔 `git commit --file <message-file>`，避免 shell 引號問題。
 
 先列 `git diff --cached --name-only` 驗證範圍；既有 `.pdf-pilot/`、`docx_export/`、`games/` 等其他工作不因這個流程被加入。保留文字快照的合法 Markdown 兩空白換行，不為 formatting check 改壞快照。
 

@@ -1,0 +1,35 @@
+# 自動建置與 Cloudflare Pages 部署
+
+Repo 保存 Markdown、新插圖、manifest、CSS 和 Python 建置程式；產出的 HTML 只存在忽略的 `dist/`、Actions artifact 與 Cloudflare Pages。建置過程完全由 script 執行，不呼叫 AI、不修改原始 Markdown／manifest、不需要手動調整 HTML。
+
+## 本機使用與發布範圍
+
+```sh
+python3 -m pip install -r site/requirements.txt
+python3 scripts/build_site.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+打開 `http://127.0.0.1:8000/`。首頁、全書與插圖總覽由固定版型產生；Python Markdown 使用 tables、footnotes、toc 與中文 slug。圖片依內容 hash 命名並去重，連結轉成網站路徑。任何缺圖、校驗不符、站內失效連結／錨點、超過 Pages 上限的資產都讓建置失敗，保留前一次成功的本機輸出。
+
+預設只納入 `docs/redraw/registry.json` 中 `complete` 且正文、manifest、新圖與驗收證據相符的書。現有書是 GK U1。尚未重繪的書、原圖、Gemini 母圖、對話／提示詞、開發紀錄不複製到公開網站。新增完成紀錄後，下次建置自動納入該書。
+
+完成旗標寫入前，本機驗收可用：
+
+```sh
+python3 scripts/build_site.py --preview-manifest 'docs/redraw/books/<book-id>/manifest.json'
+```
+
+此選項只產生指定書的本機預覽，要求新圖及視覺驗收通過，不改寫完成狀態。CI 永遠使用無 preview 選項的正式建置。內容正確性仍在重繪時驗收；從已驗收來源產生網站則完全自動化。
+
+## 一次性的部署設定
+
+1. 將此 repo 放到使用者指定的 GitHub repository。工作流程是 `.github/workflows/static-site.yml`；PR／push 皆測試及建置，只有 GitHub 預設分支上的 push 或手動執行會部署。
+2. 在 Cloudflare 建立 **Pages Direct Upload** 專案，production branch 設為該 GitHub 預設分支（目前本機為 `master`）。建置發生在 GitHub，不需要再啟用 Cloudflare Git integration 或額外 build command。
+3. 在 GitHub repository 或 `production` environment 的 Secrets 設定：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`。Token 僅需目標帳號的 Cloudflare Pages Edit 權限。不要把 token 放進 repo 或對話。
+4. 在同一 repository／environment 的 Variables 設定 `CLOUDFLARE_PAGES_PROJECT`，值為既有 Pages 專案名稱。
+5. Push 到預設分支或執行 Actions 的 workflow_dispatch。build job 輸出保存為 7 天 artifact；deploy job 下載同一份 artifact，使用 Wrangler Direct Upload 部署。未配置上述值時 build 仍會執行，deploy 明確報缺少的設定。
+
+這遵循 Cloudflare 的 [CI Direct Upload 流程](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)，使用官方 [Wrangler Action](https://github.com/cloudflare/wrangler-action)。建置採保守的 20,000 檔案上限，單檔最多 25 MiB，見 [Pages limits](https://developers.cloudflare.com/pages/platform/limits/)。
+
+GitHub Actions 不執行 Gemini 繪圖或 filter-branch，也不把 HTML commit 回 Git。每本的本機重繪／歷史清除／提交由 redraw skill 負責；遠端 push 或 force-push 仍遵守既有授權邊界。

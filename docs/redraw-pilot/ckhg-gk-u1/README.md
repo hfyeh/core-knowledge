@@ -6,11 +6,10 @@
 
 所有構圖均從正文的教學重點重新設計。未查看、上傳或臨摹原圖片；原連結及 alt 文字只作追蹤索引，不作圖像內容的唯一依據。繪圖使用使用者的 Chrome、ChatGPT 擴充功能專用連線與 Gemini web app；不使用圖像生成 API。一般場景每次生成六格母圖，保留原尺寸母圖再拆成獨立插畫；封面與地圖獨立生成。
 
-- `book.html`：含正文與新插畫的整本閱讀預覽。
-- `gallery.html`：85 個圖片位置的插畫總覽。
+- 整本閱讀頁與 85 個圖片位置總覽：由共用建置程式產生於忽略的 `dist/`，不提交 HTML。
 - `manifest.json`：85 個新舊連結、依文意寫成的繪圖需求、完整提示詞、生成對話來源、進度及校驗值。
 - `source/`：Gemini 原尺寸母圖與檢視縮圖。母圖保留生成標記。
-- `process.py`：只處理新母圖的分格、測驗圖重用與檢視頁；不讀取原書圖片，不進行內容重畫。
+- `process.py`：只處理新母圖的分格、測驗圖重用與縮圖；不讀取原書圖片，不進行內容重畫。
 
 ## 圖文校對
 
@@ -34,4 +33,6 @@
 
 ## HTML 預覽的產生方法
 
-沒有使用 Pandoc。`finalize.py` 使用 Python `markdown` 套件將 Markdown 轉成 HTML，啟用 `tables`、`footnotes`、`toc` 擴充，並使用 `slugify_unicode` 保留中文目錄錨點；再附加自訂 CSS，調整圖片相對路徑，寫入 `book.html`。`process.py` 則讀取 `manifest.json`，直接產生 `gallery.html`。Chrome 驗收時以暫時的 `python3 -m http.server` 提供本機預覽；伺服器已在驗收後停止，交付的是本機 HTML 檔案。
+共用程式 `python3 scripts/build_site.py` 從 repo 根目錄執行，使用 Python Markdown 的 tables、footnotes、toc 與 slugify_unicode，加上固定 CSS，產生首頁、全書及總覽。輸出只放在忽略的 `dist/`；`finalize.py` 現在只是呼叫共用程式的本機預覽相容入口，不再改寫正文或 manifest。
+
+GitHub Actions 自動執行同一支正式建置程式並將 artifact 部署到 Cloudflare Pages，參見 [建置與部署說明](../../static-site.md)。圖文校正與插圖驗收在更新來源時完成；HTML 建置及部署不需要人工介入。
