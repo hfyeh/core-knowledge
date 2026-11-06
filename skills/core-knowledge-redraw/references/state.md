@@ -1,0 +1,78 @@
+# 選書、進度與完成證據
+
+## 權威與排序
+
+- `INDEX.md` 是書籍與年級內單元次序的來源。它目前將年級倒序展示，所以選書工具重新按 Kindergarten、Grade 1…8 排序，保留同年級的索引列順序；例如 U2 先於 U10。透過索引連結辨認學生讀本，不能只找 `CKHG*SR.md`：GK U2 的檔名以 `GKS` 開頭，某些書名使用 `Student-Reader`。
+- `docs/redraw/registry.json` 保存每本目前的 run；`docs/redraw/books/<book-id>/manifest.json` 保存詳細工作。已完成的 pilot 可保留原本 `docs/redraw-pilot/ckhg-gk-u1/` 路徑。
+- 初始 registry 明確匯入已驗收、清除歷史並提交的 GK U1。其他書一律從實際清單及證據判斷。新增書、來源文字變更或新圖片連結需重新檢查，不能讓舊的 `no_images` 判定永久遮蔽它。
+
+## 每次呼叫
+
+`next` 是唯讀；有未完成 run 時先返回它。`start` 只為 unstarted 書建立一次 run。`resume_commit` 表示 registry 已準備完成但尚無可查驗 commit；完成最後提交即可，不重新繪圖或重新清除歷史。`repair_completion` 表示聲稱完成的檔案與證據不符，先查明是否為使用者後續修改或檔案遺失。
+
+一個 repo 同時只執行一個這種工作。發現另一個仍在使用的 run／Git cleanup lock 時先協調；不要把新 session 當成可以覆蓋現有工作。重開 session 時重新建立瀏覽器 bindings，從 manifest 的對話 URL 與檔案續做，不能重用舊 session 的 tab ID 或 JS 變數。
+
+## Manifest 必要資訊
+
+`start` 產生的 JSON 是骨架，執行者需隨每批補齊，而非讓腳本猜教學內容：
+
+```json
+{
+  "schema": 1,
+  "book": "History & Geography/Kindergarten/GKS_U2_Native_Americans_SR_Web.md",
+  "book_id": "檔名與路徑衍生的穩定 ID",
+  "run_id": "每次新工作唯一的 UUID",
+  "status": "in_progress",
+  "original_paths": ["精確的 repo-relative 舊圖片檔案路徑"],
+  "owned_tracked_paths": ["本書.md", "docs/redraw/registry.json", "本 run 的 manifest 與其他已追蹤輸出"],
+  "items": [{
+    "slot_id": "image-0001",
+    "kind": "image",
+    "old_url": "原引用 URL（不存 data URI 圖片 payload）",
+    "old_local_path": "Git 中的舊檔案路徑",
+    "chapter": "章節與段落錨點",
+    "context": "教學目的與正文依據",
+    "brief": "重新設計的構圖",
+    "new_url": "相對於本書的新圖片 URL",
+    "batch": "batch-01",
+    "sha256": "最後輸出檔案 SHA-256",
+    "visual_review": {"status": "pass", "notes": "主體、細節、文字及裁切的實際檢視結果"}
+  }],
+  "batches": [{
+    "id": "batch-01",
+    "prompt": "實際送給 Gemini 的完整提示詞",
+    "conversation": "實際 Gemini 對話 URL",
+    "items": ["image-0001"],
+    "layout": [1, 1],
+    "source": "已下載的母圖路徑",
+    "status": "downloaded"
+  }]
+}
+```
+
+完成 Chrome 驗收後，在 manifest 記錄以下實測資料，`images` 等於內嵌圖片位置數（`kind=image`，舊 pilot 缺 kind 視為 image），`gallery_cards` 等於所有 items 數；普通圖片連結不計入閱讀頁的 `<img>` 數；另外保存檢查時間與截圖路徑：
+
+```json
+"verification": {
+  "browser": {
+    "images": 85,
+    "unloaded": 0,
+    "brokenAnchors": [],
+    "gallery_cards": 85,
+    "checked_at": "實際驗收時間",
+    "screenshots": ["本 run 的截圖路徑"]
+  }
+}
+```
+
+items 的 `new_url`、`sha256` 及視覺驗收缺一即未完成。相同新圖重用多次仍保留每個圖片位置。普通圖片連結、HTML／reference 圖片也各有位置；重排段落後以引用多重集合核對，不能要求新舊位置順序相同。
+
+狀態可逐步記為 `in_progress`、`art_ready`、`verified`、`history_in_progress`、`history_cleaned`；blocked 時記錄阻礙、下一步與已保存資料。收到 halt 時停止後續操作；每次送出生成或下載前就落盤，以免停止後才需要額外操作。
+
+## Commit 與完成判據
+
+歷史清除完成後，`prepare-complete` 再驗圖，將 manifest／registry 準備為 `complete`，並輸出兩個 trailers。**直到同一 run 的 scoped commit 存在，這個狀態仍只是準備完成**。若 commit 失敗，`next` 返回 `resume_commit`，不會選下一本。
+
+一般 run 以 commit body 的 `Redraw-Run: <UUID>` 與 `Redraw-Book: <path>` 查詢提交；filter-branch 會保留訊息，hash 改變不影響辨認。registry 的 Markdown SHA-256、manifest SHA-256 與輸出檔案也必須符合；同一個帶 trailers 的 commit tree 也必須包含相符的正文、manifest、新圖與 registry entry。舊 run 曾提交過，不能替後來未提交的修復作證。pilot 使用明確匯入的 legacy commit subject 與既有驗收紀錄，不能把此例外推廣成「看到 complete 就跳過」。
+
+提交後不要把新的 commit hash 寫回同一筆 registry 造成無限追加 commit；目前 hash 在回報時即時查詢即可。記錄每本的舊 blob IDs 與 cleanup audit，供未來重新驗證，勿只存已被下一次 rewrite 改寫的 commit hash。

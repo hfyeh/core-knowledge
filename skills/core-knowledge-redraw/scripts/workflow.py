@@ -1,0 +1,291 @@
+"""Select one book, inventory links, and verify completion without browser side effects."""
+import argparse
+from collections import Counter
+import hashlib
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote, urlsplit
+import uuid
+
+REGISTRY = 'docs/redraw/registry.json'
+IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif', '.bmp', '.tif', '.tiff', '.ico'}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def local(root, value):
+    path = (root / value).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError('Path escapes repository: ' + value)
+    return path
+
+
+def dump(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + '.tmp')
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+    temporary.replace(path)
+
+
+def git(root, *args):
+    return subprocess.check_output(['git', '-C', str(root), *args], stderr=subprocess.PIPE).decode()
+
+
+def catalog(root):
+    entries, seen, grade = [], set(), None
+    for line in (root / 'INDEX.md').read_text().splitlines():
+        if line.startswith('## Kindergarten'):
+            grade = 0
+        match = re.match(r'## Grade (\d+)\b', line)
+        if match:
+            grade = int(match[1])
+        for match in re.finditer(r'\[學生讀本[^\]]*\]\((?:<([^>]+)>|([^)]+))\)', line):
+            book = unquote(match[1] or match[2])
+            if not book.startswith('History & Geography/') or book in seen:
+                continue
+            if grade is None:
+                raise ValueError('Reader outside a grade section: ' + book)
+            seen.add(book)
+            entries.append({'book': book, 'grade': grade, 'row': len(entries)})
+    if not entries:
+        raise ValueError('INDEX.md contains no eligible History & Geography readers')
+    return sorted(entries, key=lambda e: (e['grade'], e['row']))
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.items = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        url = attrs.get('src') if tag == 'img' else attrs.get('href') if tag == 'a' else None
+        if not url:
+            return
+        if tag == 'a' and Path(unquote(urlsplit(url).path)).suffix.lower() not in IMAGE_SUFFIXES:
+            return
+        if url.startswith('data:'):
+            raise ValueError('Embedded image payload: use a targeted text-history scrub; do not archive the payload')
+        logical_url = urlsplit(url)._replace(path=unquote(urlsplit(url).path)).geturl()
+        self.items.append({'kind': 'image' if tag == 'img' else 'image_link', 'old_url': logical_url, 'rendered_url': url, 'alt': attrs.get('alt', '')})
+
+
+def inventory(root, book):
+    from markdown_it import MarkdownIt
+    source = local(root, book)
+    parser = Links()
+    parser.feed(MarkdownIt('commonmark', {'html': True}).render(source.read_text()))
+    for number, item in enumerate(parser.items, 1):
+        item['slot_id'] = f'image-{number:04d}'
+        item['new_url'] = None
+        parts = urlsplit(item['old_url'])
+        if not parts.scheme and not parts.netloc:
+            path = local(root, str(Path(book).parent / unquote(parts.path)))
+            item['old_local_path'] = path.relative_to(root).as_posix()
+    return {'schema': 1, 'book': book, 'source_markdown_sha256': digest(source), 'items': parser.items}
+
+
+def committed(root, book, entry):
+    log = git(root, 'log', '--all', '--format=%H%x00%B%x00').split('\0')
+    for at in range(0, len(log) - 1, 2):
+        body = log[at + 1].splitlines()
+        if entry.get('legacy_commit_subject') and body and body[0] == entry['legacy_commit_subject']:
+            return log[at].strip()
+        if (f"Redraw-Run: {entry.get('run_id')}" in body and f'Redraw-Book: {book}' in body):
+            return log[at].strip()
+    return None
+
+
+def committed_content_matches(root, commit, book, entry):
+    """Trailers identify a run; the commit tree must also contain its deliverables."""
+    def read(path):
+        return subprocess.check_output(['git', '-C', str(root), 'show', f'{commit}:{path}'], stderr=subprocess.PIPE)
+    try:
+        if hashlib.sha256(read(book)).hexdigest() != entry.get('book_sha256'):
+            return False
+        raw = read(entry['manifest'])
+        if hashlib.sha256(raw).hexdigest() != entry.get('manifest_sha256'):
+            return False
+        manifest = json.loads(raw)
+        for item in manifest['items']:
+            path = local(root, str(Path(book).parent / unquote(urlsplit(item['new_url']).path))).relative_to(root).as_posix()
+            if hashlib.sha256(read(path)).hexdigest() != item['sha256']:
+                return False
+        if not entry.get('legacy_commit_subject'):
+            if json.loads(read(REGISTRY))['books'].get(book) != entry:
+                return False
+        return True
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError):
+        return False
+
+
+def completion_valid(root, book, entry):
+    try:
+        if digest(local(root, book)) != entry.get('book_sha256'):
+            return False
+        manifest_path = local(root, entry.get('manifest', 'missing-manifest'))
+        if not manifest_path.is_file() or digest(manifest_path) != entry.get('manifest_sha256'):
+            return False
+        manifest = json.loads(manifest_path.read_text())
+        if manifest.get('status') != 'complete':
+            return False
+        verify(root, manifest)
+        browser_proof(manifest)
+    except (ValueError, OSError, KeyError):
+        return False
+    return True
+
+
+def browser_proof(manifest):
+    proof = manifest.get('verification', {}).get('browser', {})
+    count = len(manifest['items'])
+    inline_count = sum(i.get('kind', 'image') == 'image' for i in manifest['items'])
+    if (proof.get('images') != inline_count or proof.get('gallery_cards') != count
+            or proof.get('unloaded') != 0 or proof.get('brokenAnchors') != []):
+        raise ValueError('Missing or failed browser QA evidence for this book')
+
+
+
+def select(root, registry):
+    entries = catalog(root)
+    records = registry.get('books', {})
+    pending = []
+    for entry in entries:
+        record = records.get(entry['book'])
+        if not record or record.get('status') == 'no_images':
+            continue
+        if record.get('status') == 'complete':
+            commit = committed(root, entry['book'], record)
+            if not commit or not committed_content_matches(root, commit, entry['book'], record):
+                pending.append(dict(entry, reason='resume_commit', record=record))
+            elif not completion_valid(root, entry['book'], record):
+                pending.append(dict(entry, reason='repair_completion', record=record))
+        else:
+            pending.append(dict(entry, reason='resume', record=record))
+    if pending:
+        return pending[0]
+    skipped = []
+    for entry in entries:
+        book = entry['book']
+        record = records.get(book, {})
+        if record.get('status') == 'complete':
+            continue
+        source = local(root, book)
+        if not source.is_file():
+            raise ValueError('Indexed book is missing: ' + book)
+        if inventory(root, book)['items']:
+            return dict(entry, reason='unstarted', skipped_no_images=skipped)
+        skipped.append(book)
+    return {'book': None, 'reason': 'all_eligible_books_complete', 'skipped_no_images': skipped}
+
+
+def verify(root, manifest):
+    from PIL import Image
+    book = manifest['book']
+    items = manifest['items']
+    current = inventory(root, book)['items']
+    expected = [i.get('new_url') for i in items]
+    if not items or any(not u for u in expected):
+        raise ValueError('Every image slot must have a new local URL')
+    if Counter(i['old_url'] for i in current) != Counter(expected):
+        raise ValueError('Current image references differ from the manifest slots')
+    batches = {b['id']: b for b in manifest.get('batches', [])}
+    hashes = set()
+    for item in items:
+        url = urlsplit(item['new_url'])
+        if url.scheme or url.netloc:
+            raise ValueError('Final artwork must be stored in the repository')
+        output = local(root, str(Path(book).parent / unquote(url.path)))
+        if item.get('old_local_path') == output.relative_to(root).as_posix() or item['old_url'] == item['new_url']:
+            raise ValueError('Original image was not replaced: ' + item['slot_id'])
+        with Image.open(output) as image:
+            image.verify()
+        actual = digest(output)
+        if actual != item.get('sha256'):
+            raise ValueError('Missing or mismatched artwork hash: ' + str(output))
+        review = item.get('visual_review', batches.get(item.get('batch'), {}).get('visual_review'))
+        if not ((isinstance(review, dict) and review.get('status') == 'pass') or (isinstance(review, str) and review.startswith('checked:'))):
+            raise ValueError('Artwork needs visual review: ' + item.get('slot_id', str(output)))
+        hashes.add(actual)
+    return {'images': len(items), 'unique_artworks': len(hashes), 'missing': 0, 'old_image_references': 0}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, default=Path.cwd())
+    parser.add_argument('command', choices=['next', 'start', 'inventory', 'verify', 'prepare-complete'])
+    parser.add_argument('--book')
+    parser.add_argument('--manifest')
+    parser.add_argument('--audit')
+    args = parser.parse_args()
+    root = args.repo.resolve()
+    registry_path = root / REGISTRY
+    registry = json.loads(registry_path.read_text()) if registry_path.exists() else {'schema': 1, 'books': {}}
+    if args.command == 'next':
+        result = select(root, registry)
+    elif args.command == 'inventory':
+        result = inventory(root, args.book)
+    elif args.command == 'start':
+        choice = select(root, registry)
+        if choice['book'] is None:
+            result = choice
+        elif choice['reason'] != 'unstarted':
+            result = choice
+        else:
+            book = choice['book']
+            book_id = re.sub(r'[^a-z0-9]+', '-', Path(book).stem.lower()).strip('-') + '-' + hashlib.sha256(book.encode()).hexdigest()[:6]
+            manifest_rel = f'docs/redraw/books/{book_id}/manifest.json'
+            manifest_file = root / manifest_rel
+            if manifest_file.exists():
+                manifest = json.loads(manifest_file.read_text())
+                if manifest['book'] != book:
+                    raise ValueError('Existing run belongs to another book')
+            else:
+                manifest = inventory(root, book)
+                manifest.update(book_id=book_id, run_id=str(uuid.uuid4()), status='in_progress', batches=[],
+                                owned_tracked_paths=[book, REGISTRY, manifest_rel],
+                                original_paths=sorted({i['old_local_path'] for i in manifest['items'] if i.get('old_local_path')}))
+                dump(manifest_file, manifest)
+            registry['books'][book] = {'status': manifest['status'], 'run_id': manifest['run_id'], 'manifest': manifest_rel}
+            dump(registry_path, registry)
+            result = dict(choice, record=registry['books'][book])
+    else:
+        manifest_path = local(root, args.manifest)
+        manifest = json.loads(manifest_path.read_text())
+        result = verify(root, manifest)
+        if args.command == 'prepare-complete':
+            browser_proof(manifest)
+            audit_path = local(root, args.audit)
+            audit = json.loads(audit_path.read_text())
+            if audit.get('run_id') != manifest['run_id'] or audit.get('original_blobs_remaining') != 0 or audit.get('original_paths_remaining') != 0:
+                raise ValueError('History cleanup has not been verified for this run')
+            if manifest['original_paths'] and git(root, 'log', '--all', '--format=%H', '--', *manifest['original_paths']).strip():
+                raise ValueError('Original image paths remain in history')
+            for oid in audit.get('original_blob_ids', []):
+                if subprocess.run(['git', '-C', str(root), 'cat-file', '-e', oid], capture_output=True).returncode == 0:
+                    raise ValueError('An original image blob still exists: ' + oid)
+            manifest['status'] = 'complete'
+            manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
+            dump(manifest_path, manifest)
+            entry = {'status': 'complete', 'run_id': manifest['run_id'], 'manifest': args.manifest,
+                     'history_audit': args.audit, 'book_sha256': digest(local(root, manifest['book'])),
+                     'manifest_sha256': digest(manifest_path)}
+            registry['books'][manifest['book']] = entry
+            dump(registry_path, registry)
+            result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
+                          state='prepared; not complete until the scoped commit exists')
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as error:
+        print(str(error), file=sys.stderr)
+        sys.exit(1)
