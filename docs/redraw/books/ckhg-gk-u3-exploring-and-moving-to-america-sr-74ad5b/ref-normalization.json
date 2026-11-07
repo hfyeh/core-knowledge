@@ -1,0 +1,12 @@
+{
+  "reason": "Helper accepts only branch/tag refs. origin/master is local tracking metadata and equals current master. Temporarily move this exact local ref to a temporary local branch for the authorized local-only rewrite, then restore its name at the rewritten equivalent commit. No remote server, remote configuration, fetch or push is changed.",
+  "refs_before": {
+    "refs/heads/feat/nile-courier": "34aec731120af40e10fd64763d55f97f9bc7d999",
+    "refs/heads/master": "28a67c27e15a3ea82bee1d56132d7edbca0128ed",
+    "refs/remotes/origin/master": "28a67c27e15a3ea82bee1d56132d7edbca0128ed"
+  },
+  "temporary_ref": "refs/heads/redraw-local-origin-master",
+  "restored": true,
+  "rewritten_tracking_oid": "15bce1018866fe87227731ab37eff62d3e80ea9a",
+  "remote_server_changed": false
+}
