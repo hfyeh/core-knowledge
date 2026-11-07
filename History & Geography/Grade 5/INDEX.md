@@ -11,3 +11,4 @@
 | `CKHG_G5_U10_WestwardExpBefore` | 內戰前的西進運動 | [學生讀本](CKHG_G5_U10_WestwardExpBefore_SR.md) | [教師指南](CKHG_G5_U10_WestwardExpBefore_TG.md) |
 | `CKHG_G5_U11_Civil_War` | 美國內戰 | [學生讀本](CKHG_G5_U11_Civil_War_SR.md) | [教師指南](CKHG_G5_U11_Civil_War_TG.md) |
 | `CKHG_G5_B3_NatAmerWestwardAfter` | 原住民與內戰後西進 | [學生讀本](CKHG_G5_B3_NatAmerWestwardAfter_SR.pdf.md) | [教師指南](CKHG_G5_B3_NatAmerWestwardAfter_TG.md) |
+| `CKHG_G5_U14_UnderstandingEconomics` | 認識經濟學 | [學生讀本](CKHG_G5_U14_UnderstandingEconomics_SR.md) | [教師指南](CKHG_G5_U14_UnderstandingEconomics_TG.md) |
