@@ -2,13 +2,13 @@
 
 **作者**：蘿西・麥考密克（Rosie McCormick）
 
-![古代中國壯麗山河與先民城邦](images/CKHG_G2_U2/G2_U2_01_Cover_Ancient_China_Landscape.jpg)
+![古代中國壯麗山河與先民城邦](images/CKHG_G2_U2_redrawn/image-0001.png)
 *古代中國文明在遼闊的東亞大地上蓬勃興起，滋養了悠久深厚的文化傳統。*
 
 <p align="center">
-  <img src="images/CKHG_G2_U2/G2_U2_02_Cover_Chinese_Emperor.jpg" alt="中國古代帝王" width="30%" />
-  <img src="images/CKHG_G2_U2/G2_U2_03_Cover_Empress_Si_Ling_chi.jpg" alt="養蠶繅絲始祖嫘祖" width="30%" />
-  <img src="images/CKHG_G2_U2/G2_U2_04_Cover_Confucius.jpg" alt="至聖先師孔子" width="30%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0002.png" alt="中國古代帝王" width="30%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0003.png" alt="養蠶繅絲始祖嫘祖" width="30%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0004.png" alt="至聖先師孔子" width="30%" />
 </p>
 <p align="center"><em>由左至右：身著黃袍的古代帝王、發現蠶絲奧秘的嫘祖（西陵氏），以及奠定儒家道德規範的思想家孔子。</em></p>
 
@@ -31,46 +31,46 @@
 
 如果你漫遊中國遼闊的大地，映入眼簾的將會是開闊的平原、肥沃的良田、高聳入雲的崇山峻嶺，以及無垠的乾燥荒漠。
 
-![中國廣袤的地貌景觀：梯田與肥沃平原](images/CKHG_G2_U2/G2_U2_05_Terraced_Hillsides_Plains.jpg)
+![中國廣袤的地貌景觀：梯田與肥沃平原](images/CKHG_G2_U2_redrawn/image-0005.png)
 *中國大地地形多樣，平原沃野為農耕文明提供了得天獨厚的基礎。*
 
 <p align="center">
-  <img src="images/CKHG_G2_U2/G2_U2_06_Gobi_Desert_Plains.jpg" alt="北方戈壁荒漠" width="48%" />
-  <img src="images/CKHG_G2_U2/G2_U2_07_High_Mountain_Ranges.jpg" alt="西部崇山峻嶺與雪峰" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0006.png" alt="北方戈壁荒漠" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0007.png" alt="西部崇山峻嶺與雪峰" width="48%" />
 </p>
 <p align="center"><em>左圖：北方的廣袤沙漠戈壁；右圖：西部發源眾多大河的高聳雪山。</em></p>
 
 橫貫這片遼闊土地的，是亞洲第二長河——奔騰咆哮的**黃河（Huang He）**。黃河之所以呈現渾濁的土黃色，是因為河水中夾帶了大量的泥沙（黃土）。在中文裡，「黃河」正是因其顏色而得名。
 
-![奔騰不息的黃河水流](images/CKHG_G2_U2/G2_U2_08_Huang_He_Yellow_River.jpg)
+![奔騰不息的黃河水流](images/CKHG_G2_U2_redrawn/image-0008.png)
 *黃河發源於西部雪山，奔流三千四百英里注入太平洋，被譽為中華民族的「母親河」。*
 
 黃河發源於西部的高原雪山之中，一路奔騰流經三千四百英里（約 5,464 公里），最終注入浩瀚的太平洋邊緣海域。古時每逢雨季，黃河河水經常漫過河堤氾濫成災，將兩岸平原淹沒在濁流之中；但與此同時，河水退去後也為農田覆蓋了一層富含礦物質的肥沃黃土，讓莊稼得以茁壯生長。然而過度的洪水氾濫也常帶來毀滅性的災難，因此古人必須全力修築堤防以防洪患。
 
-![黃河氾濫帶來肥沃泥沙滋潤兩岸農田](images/CKHG_G2_U2/G2_U2_09_Huang_He_Silt_Flooding_Farmland.jpg)
+![黃河氾濫帶來肥沃泥沙滋潤兩岸農田](images/CKHG_G2_U2_redrawn/image-0009.png)
 *黃河帶來的沃土使農業繁盛，但週期性的洪水氾濫也對沿岸百姓帶來艱鉅挑戰。*
 
 另一條舉世聞名的大河是**長江（Yangtze River）**。長江全長達三千九百一十五英里（約 6,300 公里），是亞洲第一長河、世界第三長河。長江同樣發源於高山雪域，水量豐沛平緩，滋潤著南方廣袤的江南水鄉與水稻田。
 
-![穿行於峽谷之間的壯麗長江](images/CKHG_G2_U2/G2_U2_10_Yangtze_River_Gorges.jpg)
+![穿行於峽谷之間的壯麗長江](images/CKHG_G2_U2_redrawn/image-0010.png)
 *長江水系浩瀚，貫穿中國東西，兩岸險峻的三峽與開闊的沖積平原孕育了燦爛的水鄉文化。*
 
 然而，這些河流與古代中國文明的誕生究竟有何深厚關聯呢？正如世界許多早期文明誕生在水源充沛的大河兩岸一樣，古代中華文明最早正是孕育在黃河流域的沃野之上。當地的農民學會了種植耐旱的小麥與穀物（粟），有了豐沛穩定的糧食收成，人們便能聚集安居，城鎮與文明於焉繁榮興起。
 
-![依河而建的古代早期農耕聚落](images/CKHG_G2_U2/G2_U2_11_Early_Farming_Settlement_Rivers.jpg)
+![依河而建的古代早期農耕聚落](images/CKHG_G2_U2_redrawn/image-0011.png)
 *依傍河流建立的早期村落，先民分工協作、馴化作物與家畜。*
 
-![先民辛勤收割小麥與穀物](images/CKHG_G2_U2/G2_U2_12_Millet_Wheat_Harvesting.jpg)
+![先民辛勤收割小麥與穀物](images/CKHG_G2_U2_redrawn/image-0012.png)
 *在黃河流域肥沃土壤上豐收的穀物與小麥，為古代城鎮的崛起提供了充足的糧食保障。*
 
 這些大河不僅滋養了沃野千里的農田，也是古代重要的交通水上大動脈。載運著官員貴族與豐富貨物糧食的木船，日夜在黃河與長江水道上穿梭往來。
 
-![穿梭於河流水道上的古代中式帆船與客船](images/CKHG_G2_U2/G2_U2_13_Ancient_Chinese_Riverboat_Junk.jpg)
+![穿梭於河流水道上的古代中式帆船與客船](images/CKHG_G2_U2_redrawn/image-0013.png)
 *古代木製帆船與平底客船是聯絡各地交通與物資運輸的最主要工具。*
 
 到了大約一千四百年前的隋朝，勤勞智慧的先民開始開鑿一條舉世無雙的巨大人工水道——**京杭大運河（Grand Canal）**。大運河巧妙地將黃河與長江的水系連通起來，使得北方的帝國都城與南方魚米之鄉的各類糧食、布匹物資能夠經由水路暢行無阻地往返運輸。
 
-![連通南北大動脈的京杭大運河](images/CKHG_G2_U2/G2_U2_14_Grand_Canal_Waterway.jpg)
+![連通南北大動脈的京杭大運河](images/CKHG_G2_U2_redrawn/image-0014.png)
 *京杭大運河將黃河與長江水系相連，千百年來成為維繫帝國經濟命脈的水運大動脈。*
 
 ---
@@ -79,25 +79,25 @@
 
 在古代中國，每一個家庭成員都有著明確的責任與分工。但毫無疑問，家中的長輩家長（通常是祖父或父親）承擔著守護全家族福祉的最高重任。四世同堂或大家族同住一座合院是傳統社會的理想生活形態。
 
-![傳統合院中其樂融融的中國古代大家庭](images/CKHG_G2_U2/G2_U2_15_Ancient_Chinese_Family_Courtyard.jpg)
+![傳統合院中其樂融融的中國古代大家庭](images/CKHG_G2_U2_redrawn/image-0015.png)
 *在古代中國，數代同堂的大家庭生活在院落中，共同分擔家務與勞作。*
 
-![受到全家族崇敬的年長祖父長輩](images/CKHG_G2_U2/G2_U2_16_Family_Patriarch_Elder.jpg)
+![受到全家族崇敬的年長祖父長輩](images/CKHG_G2_U2_redrawn/image-0016.png)
 *家庭長者享有至高無上的威望與敬重，負責主持家族事務並傳承家風家訓。*
 
 照顧家族不僅意味著關心仍在世的親人，更包含虔誠敬奉早已辭世的列祖列宗。在古代中國，人們透過將先祖視為家族不可分割的一份子來表達深切的追思：家中通常設有祖先牌位與宗祠，每逢重大日子，子孫都會向祖先稟告家中的大小喜事。
 
-![子孫在祖先祠堂前虔誠祭拜與緬懷祖德](images/CKHG_G2_U2/G2_U2_17_Ancestor_Altar_Veneration.jpg)
+![子孫在祖先祠堂前虔誠祭拜與緬懷祖德](images/CKHG_G2_U2_redrawn/image-0017.png)
 *敬奉祖先是中華文化的核心傳統，透過祭拜與供奉，維繫跨越世代的血脈連結。*
 
 **清明節（Qingming Festival）**是一項流傳千百年的古老神聖節日，專門用來緬懷與祭拜歷代祖先。按照傳統習俗，每年仲春時節，全家人會扶老攜幼前往祖先的墓園掃墓祭拜，清除雜草、整修墓塋，並獻上新鮮的鮮花、水果與佳餚。這項孝親敬祖的優良傳統至今依然在華人社會中世代傳承。
 
-![清明時節全家人前往墓園掃墓祭祖與敬獻鮮花佳餚](images/CKHG_G2_U2/G2_U2_18_Qingming_Festival_Tomb_Sweeping.jpg)
+![清明時節全家人前往墓園掃墓祭祖與敬獻鮮花佳餚](images/CKHG_G2_U2_redrawn/image-0018.png)
 *清明掃墓寄託了後代對先祖的無盡感恩與追思之情。*
 
 清明節同時也是擁抱萬物復甦、春暖花開的美好時節。在緬懷祖先之餘，大人小孩會一同走到戶外踏青郊遊，在春風中放飛五彩繽紛的風箏，感受大自然蓬勃盎然的生機。
 
-![春光明媚之際大人小孩共同放飛傳統風箏](images/CKHG_G2_U2/G2_U2_19_Springtime_Kite_Flying.jpg)
+![春光明媚之際大人小孩共同放飛傳統風箏](images/CKHG_G2_U2_redrawn/image-0019.png)
 *清明踏青放風箏象徵著放走霉運、迎來春天的生機與吉祥。*
 
 ---
@@ -106,24 +106,24 @@
 
 在中國建立大一統的中央帝國之前，這片土地曾經長期處於群雄割據的諸侯爭霸時代（春秋戰國時期），分裂成許多各自為政、紛爭不斷的諸侯國。在那個動盪不安的歲月裡，誕生了一位對後世產生深遠影響的偉大思想家與教育家——**孔子（Confucius）**。
 
-![孔子杏壇設教向弟子傳授道德智慧](images/CKHG_G2_U2/G2_U2_20_Confucius_Teaching_Students.jpg)
+![孔子杏壇設教向弟子傳授道德智慧](images/CKHG_G2_U2_redrawn/image-0020.png)
 *孔子開創有教無類的平民教育，向眾多門徒傳授仁愛與禮樂之道。*
 
 孔子周遊列國，向門徒與諸侯君王傳授了博大精深的仁義道德之道。他教導世人：一個人的崇高「美德」（仁德）取決於他的實際言行舉止，而非他的出身門第。他強調：即使不是真正的王公貴族之後，只要一個人胸懷寬廣、恪守道德禮儀，他同樣可以成為一名頂天立地的「君子」（真正的貴族）；反之，一個君王若不行仁政、肆意殘害百姓，他就根本不配享有統治的權柄！
 
-![孔子周遊列國覲見諸侯王公宣講仁政](images/CKHG_G2_U2/G2_U2_21_Confucius_Advising_Nobles.jpg)
+![孔子周遊列國覲見諸侯王公宣講仁政](images/CKHG_G2_U2_redrawn/image-0021.png)
 *孔子勸告各國國君施行以德服人的仁政，愛護平民百姓。*
 
 孔子特別強調「孝道」與家庭倫理在個人生命中的至高重要性。他指出：家庭是一條跨越時空的永恆紐帶，從祖父母、父母傳承到兒女與子孫後代。他更深情地期盼：全體天下蒼生應當像一個相親相愛的大同家庭一樣互助和諧。
 
-![敬老尊賢與孝悌和睦的傳統家庭美德](images/CKHG_G2_U2/G2_U2_22_Filial_Piety_Family_Respect.jpg)
+![敬老尊賢與孝悌和睦的傳統家庭美德](images/CKHG_G2_U2_redrawn/image-0022.png)
 *儒家孝道強調兒女對父母長輩的敬愛與感恩，以此奠定社會祥和的基石。*
 
 孔子還傳授了一條被全人類奉為黃金法則的處世哲理：**「己所不欲，勿施於人。」**（*Do not do unto others what you do not want done to yourself.*）意思是說：自己不喜歡別人加諸在自己身上的事，就千萬不要對別人做！
 
 孔子的深邃智慧深得後世歷代王朝的高度尊崇。古代統治者意識到：研讀並實踐孔子儒家教誨的人，往往是最廉潔自律、誠實負責的優秀人才。於是朝廷確立了以儒家經典為核心的**科舉取士制度**——任何渴望入仕擔任朝廷官員的讀書人，都必須經過嚴格的國家考試，深刻檢驗他們對儒家經典義理的領悟與德行！
 
-![古代士子研讀儒家經典準備科舉考試](images/CKHG_G2_U2/G2_U2_23_Scholars_Imperial_Civil_Service.jpg)
+![古代士子研讀儒家經典準備科舉考試](images/CKHG_G2_U2_redrawn/image-0023.png)
 *朝廷透過嚴格考核儒家經典選拔官員，使重視教育與道德修養的士人得以治理國家。*
 
 ---
@@ -132,28 +132,28 @@
 
 在很久以前，生活在古代中國北方大漠草原上的游牧民族，過著逐水草而居、擅長騎馬射箭的生活。每逢嚴冬物資匱乏之際，游牧部落往往會呼嘯南下，突襲邊疆農耕城鎮掠奪糧食。
 
-![萬里長城蜿蜒盤旋在崇山峻嶺之巔](images/CKHG_G2_U2/G2_U2_24_Great_Wall_Mountaintops.jpg)
+![萬里長城蜿蜒盤旋在崇山峻嶺之巔](images/CKHG_G2_U2_redrawn/image-0024.png)
 *長城順著險峻山脊綿延數千里，構築了古代世界上最雄偉的軍事防禦工程。*
 
 為了保衛國土與子民免遭外族侵擾，大規模修建防禦城牆的壯舉在**秦始皇（Emperor Qin Shi Huang）**統治時期全面展開。秦始皇是中國歷史上的第一位大一統皇帝（始皇帝）。他以雷霆萬鈞之勢橫掃六國，結束了長期的戰亂分裂，開創了疆域遼闊的秦帝國。
 
-![統一中國開創帝制的秦始皇](images/CKHG_G2_U2/G2_U2_25_Emperor_Qin_Shi_Huang.jpg)
+![統一中國開創帝制的秦始皇](images/CKHG_G2_U2_redrawn/image-0025.png)
 *秦始皇結束春秋戰國分裂局面，統一文字、度量衡並奠定大一統中央集權體制。*
 
 為了鞏固新帝國的安全，秦始皇下令徵發數十萬將士與民工，將北方各諸侯國原有的邊塞城牆修復並大規模連結延伸，日以繼夜展開了築城浩劫工程。
 
-![古代軍民在崇山峻嶺間艱難開採巨石修築城牆](images/CKHG_G2_U2/G2_U2_26_Laborers_Building_Great_Wall.jpg)
+![古代軍民在崇山峻嶺間艱難開採巨石修築城牆](images/CKHG_G2_U2_redrawn/image-0026.png)
 *無數古代工匠與勞工在崇山峻嶺與嚴寒酷暑中付出了極大艱辛，築成了這道軍事奇蹟。*
 
 這道如巨龍般盤旋在崇山峻嶺之巔的雄偉軍事堡壘，就是舉世聞名的**萬里長城（The Great Wall of China）**！長城有效保護了中原百姓的安全，守護了盛產小麥與水稻的肥沃田野。全副武裝的士兵日夜在長城上的烽火台與箭樓上警惕巡邏，一旦發現敵情便在白天燃起滾滾狼煙、夜間點起熾熱烽火，將軍情千里傳遞！
 
-![戍邊將士在長城箭樓與敵樓上警惕巡視](images/CKHG_G2_U2/G2_U2_27_Soldiers_Guarding_Great_Wall.jpg)
+![戍邊將士在長城箭樓與敵樓上警惕巡視](images/CKHG_G2_U2_redrawn/image-0027.png)
 *守城將士在箭樓上哨戒防守，透過烽火與旗號傳遞千里軍情。*
 
-![北方草原上奔馳掠奪的游牧騎兵](images/CKHG_G2_U2/G2_U2_28_Nomad_Horsemen_Invaders.jpg)
+![北方草原上奔馳掠奪的游牧騎兵](images/CKHG_G2_U2_redrawn/image-0028.png)
 *北方游牧騎兵精於騎射，長城的修築有效阻絕了突襲與掠奪。*
 
-![長城城牆巍然屹立庇護著南方肥沃的農耕田園](images/CKHG_G2_U2/G2_U2_29_Great_Wall_Protecting_Farms.jpg)
+![長城城牆巍然屹立庇護著南方肥沃的農耕田園](images/CKHG_G2_U2_redrawn/image-0029.png)
 *長城阻隔了外來侵擾，使內地百姓能安心開墾農田、繁衍生息。*
 
 ---
@@ -162,31 +162,31 @@
 
 秦始皇不僅在軍事上修築長城，他在文化與制度上的另一項偉大建樹，就是統一了全中國的度量衡、貨幣以及書寫字體（**「書同文」**）。他深信只有使用完全統一的文字規範，才能真正將這片遼闊土地上的億萬人民的心靈緊密凝聚在一起。
 
-![秦始皇下令頒布統一的標準小篆文字規範](images/CKHG_G2_U2/G2_U2_30_Emperor_Qin_Standardizing_Script.jpg)
+![秦始皇下令頒布統一的標準小篆文字規範](images/CKHG_G2_U2_redrawn/image-0030.png)
 *「書同文」政策消除了各國異體字的隔閡，使統一的中華文化與政令得以順暢通行全國。*
 
 在造紙術普及之前，古人通常將字句刻寫或書寫在一根根窄長的竹片或木片上，再用繩索編綴成卷——這就是著名的**簡牘（竹簡）**書籍。
 
-![由細繩串聯而成的古代竹簡典籍](images/CKHG_G2_U2/G2_U2_31_Ancient_Bamboo_Slip_Scrolls.jpg)
+![由細繩串聯而成的古代竹簡典籍](images/CKHG_G2_U2_redrawn/image-0031.png)
 *沉重的竹簡是紙張發明前記載歷史典籍與法令契約的主要媒介。*
 
 漢字的構造與拼音文字截然不同。漢字不是用羅馬字母來拼湊發音，而是發展自最初描摹世間萬物形象的「象形文字」。古人抬頭仰望日月、低頭觀察鳥獸山川，畫出對應的圖畫符號，隨著歲月推移逐漸演變成了今天結構嚴謹、美感獨特的方塊漢字。
 
-![漢字從原始圖畫、甲骨文演進至現代楷書的演變過程](images/CKHG_G2_U2/G2_U2_32_Evolution_Chinese_Characters.jpg)
+![漢字從原始圖畫、甲骨文演進至現代楷書的演變過程](images/CKHG_G2_U2_redrawn/image-0032.png)
 *漢字經歷了甲骨文、金文、小篆、隸書到楷書的演化，保留了生動的象形與表意特徵。*
 
-![書法大家手執毛筆凝神揮毫](images/CKHG_G2_U2/G2_U2_33_Calligrapher_Ink_Brush_Writing.jpg)
+![書法大家手執毛筆凝神揮毫](images/CKHG_G2_U2_redrawn/image-0033.png)
 *書法是運用筆墨線條表達心靈美感的高尚藝術。*
 
 <p align="center">
-  <img src="images/CKHG_G2_U2/G2_U2_34_Pictograph_Mountain_Shan.jpg" alt="漢字：山" width="45%" />
-  <img src="images/CKHG_G2_U2/G2_U2_35_Pictograph_Water_Shui.jpg" alt="漢字：水" width="45%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0034.png" alt="漢字：山" width="45%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0035.png" alt="漢字：水" width="45%" />
 </p>
 <p align="center"><em>象形字範例：左圖為描摹三座山峰形象的「山」字；右圖為描摹流水蜿蜒特徵的「水」字。</em></p>
 
 為什麼對初學者而言，學習書寫漢字會比學習拼音字母更富挑戰性呢？因為學習拼音語言只需要牢記二十六個基本字母，而書寫漢字則必須記住成千上萬個結構各異的字符！
 
-![古代私塾學童在先生指導下臨摹練習書法](images/CKHG_G2_U2/G2_U2_36_Student_Practicing_Calligraphy.jpg)
+![古代私塾學童在先生指導下臨摹練習書法](images/CKHG_G2_U2_redrawn/image-0036.png)
 *中國孩子從小在書塾中練習執筆與臨帖，記憶並熟練書寫千百個漢字。*
 
 在古代中國，書法被視為一門極其高雅深奧的藝術形式。書寫時需要運用齊備的**「文房四寶」**：
@@ -195,7 +195,7 @@
 - **硯台**：用細膩堅硬的名石雕琢打磨而成的研墨器皿；
 - **宣紙**：質地潔白堅韌、吸墨均勻的傳統特製手作紙。
 
-![文房四寶：筆、墨、紙、硯](images/CKHG_G2_U2/G2_U2_37_Four_Treasures_Brush_Inkstone.jpg)
+![文房四寶：筆、墨、紙、硯](images/CKHG_G2_U2_redrawn/image-0037.png)
 *文房四寶不僅是古代文人書寫繪畫的必備用具，更蘊含了深厚的工藝美學與文化氣韻。*
 
 ---
@@ -204,43 +204,43 @@
 
 古代中國人民憑藉無窮的智慧與巧手，創造了多項深刻改變世界歷史進程的卓越發明！
 
-![古代中國四大發明與工藝技術薈萃](images/CKHG_G2_U2/G2_U2_38_Ancient_Chinese_Inventions_Collage.jpg)
+![古代中國四大發明與工藝技術薈萃](images/CKHG_G2_U2_redrawn/image-0038.png)
 *造紙、印刷、火藥與指南針等偉大發明，為全人類文明的進步做出了卓越貢獻。*
 
 在大約兩千年前的漢代，一位名叫**蔡倫**的宮廷官員總結並大幅改良了造紙工藝。他利用樹皮、破布、麻頭與舊漁網等廉價原料，浸泡、打漿、晾乾，成功發明了質地輕便、成本低廉且利於大量書寫的優質紙張——**造紙術（Paper-making）**徹底改變了人類文明知識傳播的軌跡！
 
-![東漢蔡倫監造高品質紙張的工藝流程](images/CKHG_G2_U2/G2_U2_39_Cai_Lun_Papermaking_Process.jpg)
+![東漢蔡倫監造高品質紙張的工藝流程](images/CKHG_G2_U2_redrawn/image-0039.png)
 *蔡倫利用廉價植物纖維與舊漁網搗漿撈造，製成了平整輕盈的實用植物纖維紙。*
 
 造紙術普及後，古人又面臨另一大難題：每一本書依然必須依賴人工一字一筆抄寫，費時費力且極易出錯。
 
-![抄書人點燈熬夜逐字手工抄寫書籍](images/CKHG_G2_U2/G2_U2_41_Scribe_Copying_Books_Hand.jpg)
+![抄書人點燈熬夜逐字手工抄寫書籍](images/CKHG_G2_U2_redrawn/image-0040.png)
 *在印刷術出現之前，所有圖書只能由抄書人手工繕寫，書籍數量極少且昂貴無比。*
 
 為解決手工抄寫的瓶頸，中國人先後發明了雕版印刷與活字印刷。工匠將文字反向雕刻在木板上，塗墨覆紙刷印，使書籍得以成千上萬地快速複製！
 
-![工匠在木板上精工雕刻文字與圖案](images/CKHG_G2_U2/G2_U2_40_Carved_Woodblock_Printing.jpg)
+![工匠在木板上精工雕刻文字與圖案](images/CKHG_G2_U2_redrawn/image-0041.png)
 *雕版印刷術的成熟，使得文化典籍能廣泛流傳並普及到民間。*
 
-![世界上現存最早標有明確年份的雕版印刷書籍《金剛經》](images/CKHG_G2_U2/G2_U2_42_Early_Printed_Book_Diamond_Sutra.jpg)
+![世界上現存最早標有明確年份的雕版印刷書籍《金剛經》](images/CKHG_G2_U2_redrawn/image-0042.png)
 *雕版印刷技術使得精美的圖文並茂書籍能夠大批量印刷流通。*
 
 每年在喜慶節日中，璀璨奪目的煙火劃破夜空，點亮全場歡呼。你可知道：美麗的煙火其實源自古代中國的另一項重大發明——**火藥（Gunpowder）**！古代煉丹士在嘗試尋找長生不老藥時，將硫磺、硝石與木炭混合，意外發現了這種能引發劇烈燃燒與爆裂的神秘黑色粉末。起初火藥被用來製作驅邪祈福的爆竹煙火，隨後被廣泛應用於國防軍事。
 
-![古代方士煉丹時偶然調配出火藥原料](images/CKHG_G2_U2/G2_U2_43_Alchemists_Discovering_Gunpowder.jpg)
+![古代方士煉丹時偶然調配出火藥原料](images/CKHG_G2_U2_redrawn/image-0043.png)
 *將硫磺、硝石與木炭混合而成的火藥，最初被應用於慶典爆竹與驅邪儀式。*
 
-![夜空中璀璨綻放的火藥煙火](images/CKHG_G2_U2/G2_U2_44_Night_Sky_Fireworks_Explosion.jpg)
+![夜空中璀璨綻放的火藥煙火](images/CKHG_G2_U2_redrawn/image-0044.png)
 *中國人發明的煙火火藥技術隨後經由絲路傳播至世界各地，照亮全球節慶夜空。*
 
 古代中國對人類文明的另一項劃時代貢獻是**指南針（Magnetic Compass）**。古人很早就發現天然磁石具有始終指向南北方向的奇妙特性，並由此打造了「司南」與磁針羅盤，為大航海時代的遠洋探險指明了方向。
 
-![漢代利用天然磁石琢製的「司南」地盤羅盤](images/CKHG_G2_U2/G2_U2_46_Han_Dynasty_Magnetic_Compass.jpg)
+![漢代利用天然磁石琢製的「司南」地盤羅盤](images/CKHG_G2_U2_redrawn/image-0045.png)
 *司南勺柄在光滑青銅盤上旋轉後停下指向南方，是世界上最早的磁性定向儀器。*
 
 此外，中國工匠在數百年前就熟練掌握了製作**瓷器（Porcelain）**的高超技藝。工匠使用特有的純白高嶺土，經過攝氏一千多度的高溫烈火窯燒，燒製出胎體薄如蟬翼、光潤如玉、敲擊聲清脆如磬的精美瓷器。中國瓷器享譽全球，以至於在英語中「China」一詞不僅代表中國，也成為了優質瓷器的代名詞！
 
-![胎質細膩、釉彩華麗的古代中國瓷器器皿](images/CKHG_G2_U2/G2_U2_45_Fine_Porcelain_Vases_Dishes.jpg)
+![胎質細膩、釉彩華麗的古代中國瓷器器皿](images/CKHG_G2_U2_redrawn/image-0046.png)
 *純白高嶺土經過千度烈火淬煉而成的瓷器，堅固光潤且圖案典雅，成為風靡世界的中國代表工藝。*
 
 ---
@@ -249,37 +249,37 @@
 
 相傳在數千年前的遠古時代，一位名叫**嫘祖（西陵氏）**的賢德王后正悠閒地坐在王宮花園的桑樹下品茗熱茶。突然間，一顆小巧的白色硬繭從桑樹枝頭落了下來，「撲通」一聲掉進了她熱氣騰騰的茶杯中。
 
-![嫘祖王后在桑樹下發現落入茶杯中的蠶繭抽出了長長絲線](images/CKHG_G2_U2/G2_U2_47_Empress_Si_Ling_chi_Tea_Cocoon.jpg)
+![嫘祖王后在桑樹下發現落入茶杯中的蠶繭抽出了長長絲線](images/CKHG_G2_U2_redrawn/image-0047.png)
 *傳說中嫘祖受熱茶泡軟蠶繭的啟發，發現了抽取蠶絲與紡線織綢的奧秘。*
 
 當王后試圖用纖纖玉指把小繭撈出來時，神奇的事情發生了：茶水的熱氣軟化了繭殼，一根細長、柔韌且在陽光下閃爍著珍珠般溫潤光芒的亮麗細絲從繭上緩緩抽了出來！冰雪聰明的嫘祖王后深受啟發，隨即指導人民採集桑葉飼育蠶寶寶，並發明了繅絲與紡織技術，織造出了如雲霞般輕柔華貴的**絲綢（Silk）**！
 
-![在桑葉上大口咀嚼的翠綠蠶寶寶](images/CKHG_G2_U2/G2_U2_48_Silkworm_Eating_Mulberry_Leaves.jpg)
+![在桑葉上大口咀嚼的翠綠蠶寶寶](images/CKHG_G2_U2_redrawn/image-0048.png)
 *蠶寶寶對食物十分挑剔，必須食用鮮嫩純淨的桑樹葉才能健康吐絲。*
 
 在長達數個世紀的歲月裡，養蠶繅絲的完整工藝成為了中國朝廷嚴加保護的絕密國家機密。任何企圖將蠶種或養蠶技術偷偷帶出境外的外國人，甚至會面臨極其嚴厲的國法制裁。因為絲綢是國際貿易中最炙手可熱的昂貴奢侈品，能為國家換回巨大的財富。美麗的絲綢袍服專門為達官貴人量身縫製，而尊貴的帝王更經常穿著金黃色的龍袍。
 
-![身著明黃色絲綢刺繡龍袍的中國古代帝王](images/CKHG_G2_U2/G2_U2_49_Emperor_Imperial_Yellow_Silk_Robe.jpg)
+![身著明黃色絲綢刺繡龍袍的中國古代帝王](images/CKHG_G2_U2_redrawn/image-0049.png)
 *金黃色是帝王專屬的尊貴象徵，細密絲綢上刺繡著栩栩如生的盤龍圖案。*
 
 西方世界對這種絲滑優雅的神奇面料趨之若鶩。來自中亞、波斯、地中海與歐洲各地的商駝車隊不畏艱險，穿越寸草不生的大沙漠與險峻的蔥嶺雪山，開闢出了一條橫貫歐亞大陸的著名貿易大通道——**「絲綢之路」（The Silk Road）**！絲綢之路不僅運送著精美的絲綢、瓷器與茶葉，更促進了東西方文化、哲學、醫藥與科技的璀璨交流。
 
-![穿行於荒涼戈壁與沙漠中的絲綢之路駱駝商隊](images/CKHG_G2_U2/G2_U2_50_Silk_Road_Camel_Caravan.jpg)
+![穿行於荒涼戈壁與沙漠中的絲綢之路駱駝商隊](images/CKHG_G2_U2_redrawn/image-0050.png)
 *商駝隊伍歷經千難萬險，將中國的絲綢與物產輸往波斯、羅馬與西方世界。*
 
 你是否會好奇蠶絲究竟是如何製作出來的呢？其實過程極其細緻考究：首先需要細心照料嬌嫩的「蠶寶寶」。蠶寶寶對食物極其挑剔，只肯大口咀嚼新鮮鮮嫩的翠綠桑葉。在吃飽桑葉長大蛻皮大約四十五天之後，蠶寶寶會吐出一根長達上千公尺的天然絲線，耗時三到四天將自己緊緊包裹在一只緊實潔白的蠶繭之中。
 
 <p align="center">
-  <img src="images/CKHG_G2_U2/G2_U2_51_Silkworms_Feeding_Mulberry.jpg" alt="蠶農採桑飼蠶" width="48%" />
-  <img src="images/CKHG_G2_U2/G2_U2_52_Silkworm_Spinning_Silk_Cocoon.jpg" alt="蠶寶寶吐絲結繭" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0051.png" alt="蠶農採桑飼蠶" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0052.png" alt="蠶寶寶吐絲結繭" width="48%" />
 </p>
 <p align="center"><em>左圖：農婦採集鮮嫩桑葉餵養蠶寶寶；右圖：成蠶尋找枝條吐出纖細長絲結成潔白蠶繭。</em></p>
 
 隨後，人們將蠶繭放入溫水中浸泡繅絲，將幾根纖細的絲線併撚成一條強韌的蠶絲，再送進傳統木織機上編織成光彩奪目的華美絲綢布料。一只蠶繭抽出的絲線可長達三千英尺（超過九百公尺），令人驚嘆！
 
 <p align="center">
-  <img src="images/CKHG_G2_U2/G2_U2_53_Boiling_Cocoons_Unreeling_Silk.jpg" alt="繅絲：熱水浸繭抽絲" width="48%" />
-  <img src="images/CKHG_G2_U2/G2_U2_54_Weaving_Silk_Cloth_Loom.jpg" alt="織女在傳統織布機上織造絲綢" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0053.png" alt="繅絲：熱水浸繭抽絲" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0054.png" alt="織女在傳統織布機上織造絲綢" width="48%" />
 </p>
 <p align="center"><em>左圖：利用熱水軟化膠質抽引絲縷；右圖：工匠在大型木造織機上將絲線織就出繁複精美的絲綢織錦。</em></p>
 
@@ -292,8 +292,8 @@
 大街小巷與家家戶戶都會張貼鮮紅耀眼的喜慶裝飾。在傳統文化中，紅色代表著吉祥如意、光明與興旺的生命力。人們在門楣上張貼寫著新年吉祥祝願的紅色春聯，並懸掛大紅燈籠。美食更是新年不可或缺的核心主題，每道菜餚都寄託著求吉納福的美好寓意！
 
 <p align="center">
-  <img src="images/CKHG_G2_U2/G2_U2_55_Red_Couplets_Lanterns_Decorations.jpg" alt="街頭與門戶張貼紅春聯與高掛紅燈籠" width="48%" />
-  <img src="images/CKHG_G2_U2/G2_U2_56_New_Year_Lucky_Food_Preparation.jpg" alt="家家戶戶精心備辦新年吉慶佳餚" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0055.png" alt="街頭與門戶張貼紅春聯與高掛紅燈籠" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0056.png" alt="家家戶戶精心備辦新年吉慶佳餚" width="48%" />
 </p>
 <p align="center"><em>左圖：紅紅火火的春聯與燈籠裝點節日街頭；右圖：主婦們備辦豐盛食材，烹製象徵好運與財富的年節菜餚。</em></p>
 
@@ -304,8 +304,8 @@
 大年初一清晨醒來，孩子們總是興奮無比！大家穿上簇新的鮮豔紅衣，恭恭敬敬向長輩作揖拜年、道一聲吉祥如意。長輩們則會慈愛地遞上裝有嶄新紙幣的紅色信封——**壓歲錢紅包（Red envelopes）**，祝福晚輩在新的一年裡平安健康、大吉大利。在接下來的五到七天裡，親朋好友走訪拜年，互贈吉祥禮物！
 
 <p align="center">
-  <img src="images/CKHG_G2_U2/G2_U2_57_New_Year_Eve_Reunion_Dinner.jpg" alt="除夕全家人共享豐盛年夜飯" width="48%" />
-  <img src="images/CKHG_G2_U2/G2_U2_58_Children_Lucky_Red_Envelopes.jpg" alt="孩子們恭賀新年領取吉祥壓歲錢紅包" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0057.png" alt="除夕全家人共享豐盛年夜飯" width="48%" />
+  <img src="images/CKHG_G2_U2_redrawn/image-0058.png" alt="孩子們恭賀新年領取吉祥壓歲錢紅包" width="48%" />
 </p>
 <p align="center"><em>左圖：全家圍爐共享象徵團聚與豐足的年夜大餐；右圖：長輩向孩子分發裝滿祝福的紅色壓歲錢包。</em></p>
 
@@ -313,5 +313,5 @@
 
 但中國的龍與西方神話中的惡龍截然不同：中國龍擁有駱駝般的頭、老虎般的爪子和雄鷹般的利爪，它不吐烈火，而是吐出帶來甘霖的雲霧。因為古代中國人相信，神聖的巨龍掌控著天上的風調雨順！
 
-![熱鬧非凡的春節踩街舞龍大遊行](images/CKHG_G2_U2/G2_U2_59_Chinese_Dragon_Dance_Parade.jpg)
+![熱鬧非凡的春節踩街舞龍大遊行](images/CKHG_G2_U2_redrawn/image-0059.png)
 *威武祥瑞的巨龍在人群簇擁與鑼鼓喧天中歡樂起舞，祈願新的一年風調雨順、國泰民安。*
