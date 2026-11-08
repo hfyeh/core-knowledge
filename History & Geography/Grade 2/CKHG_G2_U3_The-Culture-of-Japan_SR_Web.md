@@ -2,10 +2,10 @@
 
 **作者**：蘿西・麥考密克（Rosie McCormick）
 
-![日本傳統神社與文化意象薈萃](images/CKHG_G2_U3/G2_U3_01_Cover_Torii_Shrine_Collage.jpg)
+![日本傳統神社與文化意象薈萃](images/CKHG_G2_U3_redrawn/image-0001.png)
 *日本文化融合了悠久的歷史傳統與高度發達的現代科技，擁有獨樹一幟的島國風情。*
 
-![五重塔與日式庭園](images/CKHG_G2_U3/G2_U3_02_Title_Page_Pagoda_Landscape.jpg)
+![五重塔與日式庭園](images/CKHG_G2_U3_redrawn/image-0002.png)
 *傳統古剎與寧靜的山水庭園，體現了日本人敬畏自然、追求天人和諧的精神世界。*
 
 ---
@@ -22,44 +22,44 @@
 
 日本是坐落在東亞太平洋上的一個島國，由數以千計的大小島嶼所組成。在許多島嶼上，分布著起伏的山巒、蔥鬱茂密的森林與綠油油的水稻田。與日本隔海相望的鄰國包括俄羅斯、中國、北韓與南韓。
 
-![日本列島地理形勢地圖](images/CKHG_G2_U3/G2_U3_04_Map_of_Japan_Archipelago.jpg)
+![日本列島地理形勢地圖](images/CKHG_G2_U3_redrawn/image-0003.png)
 *日本主要由北海道、本州、四國、九州四大島及數千座小島嶼組成，四面環海。*
 
-![日本起伏的山巒、森林與島嶼風光](images/CKHG_G2_U3/G2_U3_05_Japanese_Country_Mountains_Islands.jpg)
+![日本起伏的山巒、森林與島嶼風光](images/CKHG_G2_U3_redrawn/image-0004.png)
 *全日本超過七成的國土為山地與丘陵，孕育了豐富的自然林相與水力資源。*
 
 東京都（Tokyo）是日本的首都，也是全日本規模最大、最繁華忙碌的超級大都會，坐落在最大的本州島上。其他重要大城市包括大阪、名古屋與札幌。以人口總數而言，日本位列全球第十一大人口大國。絕大多數日本居民使用日語。
 
-![繁華璀璨的首都東京街頭與天際線](images/CKHG_G2_U3/G2_U3_06_Tokyo_Capital_Skyline_Streets.jpg)
+![繁華璀璨的首都東京街頭與天際線](images/CKHG_G2_U3_redrawn/image-0005.png)
 *東京是全球人口最稠密、經濟最繁盛的現代超級都會之一。*
 
 日本的國旗是一面純白底色、正中央印有一輪鮮紅圓日的旗幟（日之丸）。這輪紅日象徵著太陽，因為「日本」之名原意即為「日出之國」。太陽由東方升起，而日本坐落在亞洲大陸的最東緣，因此是東亞最早迎來燦爛朝陽的國度。
 
-![象徵日出之國的日本國旗「日之丸」](images/CKHG_G2_U3/G2_U3_07_Japanese_National_Flag_Rising_Sun.jpg)
+![象徵日出之國的日本國旗「日之丸」](images/CKHG_G2_U3_redrawn/image-0006.png)
 *白底紅日的簡潔設計，寄託著對光明與熱忱的崇敬。*
 
 日本境內海拔最高的名峰是舉世聞名的**富士山（Mount Fuji）**。富士山的山巔如此之高，以至於峰頂終年覆蓋著潔白積雪。但富士山不僅僅是一座秀麗的雪山，它本質上也是一座活火山。全日本境內還分布著許多座活躍的火山。
 
-![終年白雪皚皚的日本最高峰富士山](images/CKHG_G2_U3/G2_U3_08_Mount_Fuji_Snowcapped_Volcano.jpg)
+![終年白雪皚皚的日本最高峰富士山](images/CKHG_G2_U3_redrawn/image-0007.png)
 *富士山海拔 3,776 公尺，被日本人民視為聖山與藝術創作的不朽靈感源泉。*
 
 日本擁有豐富而迷人的自然野生生態，其中最富盛名的代表動物是「日本獼猴」與優雅的「丹頂鶴」。日本獼猴又被親切地稱為「雪猴」，牠們長著紅通通的面龐與長長的手指，在嚴冬中喜愛泡在溫暖的天然溫泉中禦寒。丹頂鶴在日本文化中則是長壽、幸福與純潔的神聖吉祥象徵。
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_09_Japanese_Macaque_Snow_Monkey_Hot_Spring.jpg" alt="在天然溫泉中禦寒的日本獼猴" width="31%" />
-  <img src="images/CKHG_G2_U3/G2_U3_10_Red_Crowned_Cranes_Hokkaido.jpg" alt="雪原中優雅起舞的丹頂鶴" width="31%" />
-  <img src="images/CKHG_G2_U3/G2_U3_11_Sika_Deer_Wildlife.jpg" alt="林間悠遊的日本野生梅花鹿" width="31%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0008.png" alt="在天然溫泉中禦寒的日本獼猴" width="31%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0009.png" alt="雪原中優雅起舞的丹頂鶴" width="31%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0010.png" alt="林間悠遊的日本野生梅花鹿" width="31%" />
 </p>
 <p align="center"><em>由左至右：享受冬日溫泉的雪猴、在雪地展翅的仙禽丹頂鶴，以及在山林間自在奔跑的梅花鹿。</em></p>
 
 由於日本全境大部分國土都是起伏山林，平原狹小，農業耕地相當有限。正因土地有限，海洋孕育的肥美魚蝦海鮮成為了日本飲食中不可或缺的核心糧食。在日本周邊海域，溫暖的黑潮與冰冷的親潮在此交會，形成了舉世聞名的世界級優良漁場。如今，先進的日本遠洋漁船馳騁在大洋各處，捕撈新鮮漁獲。
 
-![航行在太平洋上的現代日本漁船與豐收漁獲](images/CKHG_G2_U3/G2_U3_12_Ocean_Fishing_Boat_Seafood_Catch.jpg)
+![航行在太平洋上的現代日本漁船與豐收漁獲](images/CKHG_G2_U3_redrawn/image-0011.png)
 *寒暖流交匯的日本海域為漁民帶來豐富海產，使海鮮與壽司成為日本代表飲食。*
 
 儘管日本農民缺乏廣袤土地來從事大規模農牧放牧，但他們在精緻農業上極其卓越，生產出優質的水稻與蔬菜。水稻種植在整齊的水田之中。日本人耕種水稻的歷史已經超過了兩千多年；事實上，晶瑩香甜的白米飯是日本人幾乎三餐必備的主食。
 
-![鄉間整齊碧綠的水稻梯田](images/CKHG_G2_U3/G2_U3_13_Green_Rice_Paddy_Fields.jpg)
+![鄉間整齊碧綠的水稻梯田](images/CKHG_G2_U3_redrawn/image-0012.png)
 *農人依山就勢開闢的水稻梯田，為日本民眾提供了一日三餐不可或缺的主食。*
 
 ---
@@ -69,16 +69,16 @@
 當今的日本是一個經濟高度發達、科技先進繁榮的富裕國家。日本製造的汽車、高品質液晶電視與智慧型手機等尖端電子產品，以及優質鋼材暢銷全球各國。日本在尖端醫學研究與抗擊重大疾病的生技領域也位居世界前沿。日本的法定貨幣是**日圓（Yen）**。
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_14_Shinkansen_Bullet_Train.jpg" alt="奔馳中的新幹線子彈列車" width="48%" />
-  <img src="images/CKHG_G2_U3/G2_U3_15_High_Tech_Automobile_Factory.jpg" alt="自動化汽車製造工廠" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0013.png" alt="奔馳中的新幹線子彈列車" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0014.png" alt="自動化汽車製造工廠" width="48%" />
 </p>
 <p align="center"><em>左圖：每小時時速超過三百公里的新幹線列車；右圖：高效精密的現代化汽車生產線。</em></p>
 
 走進日本的現代化大都市，高聳入雲的鋼骨與玻璃帷幕摩天大樓林立。這些大樓不僅是數以萬計白領上班族的商務辦公室，部分樓層也是市民溫馨的居所。由於城市建地寸土寸金，多數日本家庭都居住在規劃完善的集合公寓（大樓公寓）之中。
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_16_Tokyo_Skyscrapers_Glass_Steel.jpg" alt="都市摩天大樓建築群" width="48%" />
-  <img src="images/CKHG_G2_U3/G2_U3_17_Urban_Apartment_Buildings.jpg" alt="規劃完善的都市集合住宅" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0015.png" alt="都市摩天大樓建築群" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0016.png" alt="規劃完善的都市集合住宅" width="48%" />
 </p>
 <p align="center"><em>左圖：鋼骨結構的商務摩天樓；右圖：都市居民舒適便利的住宅公寓。</em></p>
 
@@ -87,8 +87,8 @@
 日本在先進機器人技術上處於全球領先地位。各式各樣的工業機器人、服務型機器人被廣泛應用於現代化工廠、辦公室、特色餐廳、飯店櫃檯、便利商店，甚至走進民間家庭照顧銀髮長者。日本有可愛的機械寵物狗，也有能夠在學校輔助教學的教師機器人，甚至在自然博物館中，還有栩栩如生的恐龍導覽機器人呢！
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_18_Industrial_Humanoid_Service_Robots.jpg" alt="智慧型服務機器人" width="48%" />
-  <img src="images/CKHG_G2_U3/G2_U3_19_Robot_Pet_Dinosaur_Museum_Guide.jpg" alt="仿生機器寵物與博物館導覽機器人" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0017.png" alt="智慧型服務機器人" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0018.png" alt="仿生機器寵物與博物館導覽機器人" width="48%" />
 </p>
 <p align="center"><em>左圖：在各行各業協助人類的擬人機器人；右圖：充滿趣味與互動感的機械恐龍導覽員。</em></p>
 
@@ -96,27 +96,27 @@
 除了民主選舉產生的政府，日本依然保留著歷史悠久的皇室象徵——日本天皇（Emperor）。天皇身為國家與國民團結的崇高精神象徵，雖不干涉具體政務，但深受全體國民的敬愛。
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_20_National_Diet_Parliament_Building.jpg" alt="日本國會議事堂" width="48%" />
-  <img src="images/CKHG_G2_U3/G2_U3_21_Japanese_Emperor_Imperial_Family.jpg" alt="象徵國家團結的日本皇室" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0019.png" alt="日本國會議事堂" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0020.png" alt="象徵國家團結的日本皇室" width="48%" />
 </p>
 <p align="center"><em>左圖：日本最高立法機關國會議事堂；右圖：出席國家典禮儀式的日本皇室成員。</em></p>
 
 日本的學童每週在校上課五天，學習語文、數學、自然科學、資訊科技、英語、社會歷史、美術與音樂。每逢中午用餐時間，學生會在自己的教室裡享用營養午餐，孩子們會穿上乾淨圍裙輪流擔任值日生，親自為全班同學盛湯打菜，培養團隊分工與感恩的良好美德。
 
-![小學校園內學童享用營養午餐與自主打飯](images/CKHG_G2_U3/G2_U3_22_School_Students_Classroom_Lunch.jpg)
+![小學校園內學童享用營養午餐與自主打飯](images/CKHG_G2_U3_redrawn/image-0021.png)
 *日本小學注重生活教育，學生輪流值日分發午餐並主動清潔教室。*
 
 日本坐落在環太平洋地震帶上，地震活動極為頻繁，全日本每年發生的有感與微小地震高達一千五百多次以上。儘管所有的現代建築物都採用了極其嚴苛的頂級防震防震工法，但面對強烈地震依然難免造成損害。正因如此，日本學校從小就定期舉行嚴謹的防震避難演練，全體師生與國民皆熟練掌握地震發生時「趴下、掩護、穩住」的自救保命技能。
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_23_Earthquake_Resistant_Architecture.jpg" alt="現代建築精密防震減震結構" width="48%" />
-  <img src="images/CKHG_G2_U3/G2_U3_24_Earthquake_Evacuation_Safety_Drill.jpg" alt="小學師生進行地震疏散避難演練" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0022.png" alt="現代建築精密防震減震結構" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0023.png" alt="小學師生進行地震疏散避難演練" width="48%" />
 </p>
 <p align="center"><em>左圖：高樓地基中的減震阻尼結構；右圖：頭戴防護帽迅速撤離到開闊操場的學童。</em></p>
 
 在體育運動方面，棒球在日本享有狂熱的國民人氣，東京讀賣巨人隊是歷史悠久的頂尖傳統強隊之一。而擁有超過一千年悠久歷史的**相撲（Sumo）**則是日本神聖的國技運動。身材魁梧的相撲力士會用天然山茶花油將長髮細心梳理成高雅的「大銀杏」髮髻；源遠流長的空手道（Karate）與柔道（Judo）更是享譽世界的日本傳統武道。
 
-![日本國民體育：熱血棒球、相撲國技與柔道武道](images/CKHG_G2_U3/G2_U3_25_Baseball_Sumo_Martial_Arts_Sports.jpg)
+![日本國民體育：熱血棒球、相撲國技與柔道武道](images/CKHG_G2_U3_redrawn/image-0024.png)
 *棒球的狂熱人氣與相撲、武道等深厚國粹在當代日本社會交相輝映。*
 
 ---
@@ -125,51 +125,51 @@
 
 日本擁有傳承數千年的璀璨古老文化。在久遠的幕府封建武士時代，各地藩主大名居住在堅固華美的城堡宮殿中，由忠誠勇猛的武士（Samurai）負責守衛疆土與城池。始建於 14 世紀的**姬路城（Himeji Castle）**，因其白灰泥牆優雅如展翅翱翔的白鷺，而被讚譽為「白鷺城」。這座名城完整保存了八十三座古建築，被聯合國列為世界文化遺產。
 
-![被譽為「白鷺城」的世界文化遺產姬路城](images/CKHG_G2_U3/G2_U3_26_Himeji_Castle_White_Heron_Samurai.jpg)
+![被譽為「白鷺城」的世界文化遺產姬路城](images/CKHG_G2_U3_redrawn/image-0025.png)
 *姬路城是日本戰國防禦性城堡建築的巔峰之作，純白優雅且壁壘森嚴。*
 
 日語是一種獨特的語言。書寫日文時需要同時熟練掌握三套字體系統：分別是源自漢字偏旁的「平假名」、用於外來語的「片假名」，以及直接傳承自古代中國的「漢字」（Kanji）。此外，傳統日文在字與字之間並不留出空格，展現出獨特的排版美學。
 
-![結合漢字、平假名與片假名的日文書法藝術](images/CKHG_G2_U3/G2_U3_27_Japanese_Calligraphy_Kanji_Hiragana.jpg)
+![結合漢字、平假名與片假名的日文書法藝術](images/CKHG_G2_U3_redrawn/image-0026.png)
 *日語書寫融合了古典漢字與自創假名，線條流暢並具備獨特美感。*
 
 **和服（Kimono）**是日本最經典的傳統絲綢服飾。在古時，女性會根據不同場合穿著相應花色的特製和服：例如在春暖花開的季節，會換上點綴著嬌嫩櫻花圖案的和服。時至今日，每逢婚禮、莊嚴典儀或傳統節日，日本人依然熱愛盛裝換上優雅典雅的傳統和服。
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_28_Traditional_Silk_Kimono_Cherry_Blossoms.jpg" alt="點綴櫻花圖案的傳統絲綢和服" width="48%" />
-  <img src="images/CKHG_G2_U3/G2_U3_29_Ceremonial_Kimono_Obi_Sash.jpg" alt="盛裝佩戴華麗腰帶的和服仕女" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0027.png" alt="點綴櫻花圖案的傳統絲綢和服" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0028.png" alt="盛裝佩戴華麗腰帶的和服仕女" width="48%" />
 </p>
 <p align="center"><em>左圖：圖案典雅、反映四季自然流轉的和服；右圖：背部繫有精緻「帶（Obi）」結的傳統正裝。</em></p>
 
 每年的 **11 月 15 日**是全日本專屬於孩童的神聖節日——**七五三節（Shichi-Go-San）**！如果家中幼童正好年滿三歲、五歲或七歲，父母便會替他們穿上華美的小和服，欣喜牽著他們前往神社參拜，祈願神明庇佑孩子健康平安、福壽延綿。
 
-![盛裝打扮前往神社參拜慶祝「七五三節」的幼童與家人](images/CKHG_G2_U3/G2_U3_30_Shichi_Go_San_Festival_Children_Shrine.jpg)
+![盛裝打扮前往神社參拜慶祝「七五三節」的幼童與家人](images/CKHG_G2_U3_redrawn/image-0029.png)
 *孩子們身著傳統禮服手持千歲飴糖，在神社前祈求平安健康長大。*
 
 在小學校園裡，孩子們都會學習精細的**摺紙藝術（Origami）**。摺紙是一門利用一張正方形紙張、不藉助剪刀膠水，僅憑雙手摺疊出栩栩如生的飛鳥、昆蟲與自然百態的神奇傳統手藝。在古時，摺紙常被用於神道教的神聖祭祀儀式中；如今，親手摺疊一千隻色彩繽紛的紙鶴（千羽鶴），寄託著為摯友祈求早日康復與天下太平的誠摯心意。
 
-![精美絕倫的傳統摺紙千羽鶴](images/CKHG_G2_U3/G2_U3_31_Origami_Folded_Paper_Cranes.jpg)
+![精美絕倫的傳統摺紙千羽鶴](images/CKHG_G2_U3_redrawn/image-0030.png)
 *紙鶴是和平與祝福的象徵，摺紙藝術展現了心手合一的創造力。*
 
 **日本花道（生花／插花，Ikebana）**同樣是一門風靡全日本的高雅生活藝術。插花講究嚴格的和諧美學與自然天道：從枝枒的弧度、花朵的多寡到擺放的角度皆有定規，象徵著天、地、人三位一體的圓融和諧。
 
 <p align="center">
-  <img src="images/CKHG_G2_U3/G2_U3_32_Ikebana_Flower_Arrangement.jpg" alt="體現天地人美學的日式花道作品" width="48%" />
-  <img src="images/CKHG_G2_U3/G2_U3_33_Ikebana_Master_Vase_Display.jpg" alt="花道師悉心修剪插擺季節花木" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0031.png" alt="體現天地人美學的日式花道作品" width="48%" />
+  <img src="images/CKHG_G2_U3_redrawn/image-0032.png" alt="花道師悉心修剪插擺季節花木" width="48%" />
 </p>
 <p align="center"><em>左圖：追求線條簡潔與空靈意境的插花作品；右圖：花道名家悉心布局枝葉角度。</em></p>
 
 每年春天，全日本都會迎來舉國沉醉的盛事——**賞櫻（花見，Hanami）**！絢爛奪目的櫻花在枝頭如雲似霞般綻放，雖然花期只有短短一兩週，但親朋好友紛紛相約聚在櫻花樹下野餐、暢飲歡笑。在遠古時代，櫻花的初綻正是提醒農民春耕插秧的祥瑞自然信號。
 
-![春暖花開時節民眾歡聚在櫻花樹下賞櫻野餐](images/CKHG_G2_U3/G2_U3_34_Hanami_Cherry_Blossom_Viewing_Picnic.jpg)
+![春暖花開時節民眾歡聚在櫻花樹下賞櫻野餐](images/CKHG_G2_U3_redrawn/image-0033.png)
 *賞櫻花見是日本全民共襄盛舉的春季狂歡，寄託著對稍縱即逝之自然美景的珍重。*
 
 **俳句（Haiku）**是日本最負盛名的傳統古典短詩體裁。一首短小精悍的俳句僅有三句，嚴格遵循「五、七、五」共十七個音節的音律定規，以凝練動人的語句捕捉大自然四季流轉的微小感動。最著名的俳聖莫過於江戶時代的松尾芭蕉，他創作的那首「古池冷浸月，青蛙跳進水聲響」傳唱至今。
 
-![書寫古典俳句的水墨詩畫軸](images/CKHG_G2_U3/G2_U3_35_Haiku_Poem_Scroll_Basho_Frog.jpg)
+![書寫古典俳句的水墨詩畫軸](images/CKHG_G2_U3_redrawn/image-0034.png)
 *短小精妙的三句詩篇，以「五・七・五」定音捕捉萬物靈動的詩意瞬間。*
 
 在繪畫藝術方面，日本畫師自古熱愛描摹自然山水、飛禽走獸與花鳥草木。其中享譽國際的傳世浮世繪版畫巔峰之作，當屬畫師葛飾北齋所創作的《神奈川衝浪裏》（The Great Wave off Kanagawa）——巨浪滔天翻滾，遠方富士山靜默屹立，展現出大自然震撼人心的雄渾生命力！
 
-![葛飾北齋傳世浮世繪名作《神奈川衝浪裏》](images/CKHG_G2_U3/G2_U3_36_Hokusai_Great_Wave_off_Kanagawa.jpg)
+![葛飾北齋傳世浮世繪名作《神奈川衝浪裏》](images/CKHG_G2_U3_redrawn/image-0035.png)
 *咆哮翻滾的巨浪爪牙與遠方沉靜的雪峰富士山構成極致張力，是世界級藝術瑰寶。*
