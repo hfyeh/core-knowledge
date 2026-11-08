@@ -142,7 +142,7 @@ def completion_valid(root, book, entry):
         if not manifest_path.is_file() or digest(manifest_path) != entry.get('manifest_sha256'):
             return False
         manifest = json.loads(manifest_path.read_text())
-        if manifest.get('status') != 'complete':
+        if manifest.get('status') != entry.get('status'):
             return False
         verify(root, manifest)
         browser_proof(manifest)
@@ -169,7 +169,7 @@ def select(root, registry):
         record = records.get(entry['book'])
         if not record or record.get('status') == 'no_images':
             continue
-        if record.get('status') == 'complete':
+        if record.get('status') in ('complete', 'history_deferred'):
             commit = committed(root, entry['book'], record)
             if not commit or not committed_content_matches(root, commit, entry['book'], record):
                 pending.append(dict(entry, reason='resume_commit', record=record))
@@ -183,7 +183,7 @@ def select(root, registry):
     for entry in entries:
         book = entry['book']
         record = records.get(book, {})
-        if record.get('status') == 'complete':
+        if record.get('status') in ('complete', 'history_deferred'):
             continue
         source = local(root, book)
         if not source.is_file():
@@ -232,6 +232,8 @@ def main():
     parser.add_argument('--book')
     parser.add_argument('--manifest')
     parser.add_argument('--audit')
+    parser.add_argument('--defer-history', action='store_true',
+                        help='Mark the book done while original images stay in history for a later batch cleanup')
     args = parser.parse_args()
     root = args.repo.resolve()
     registry_path = root / REGISTRY
@@ -270,6 +272,18 @@ def main():
         result = verify(root, manifest)
         if args.command == 'prepare-complete':
             browser_proof(manifest)
+            if args.defer_history:
+                manifest['status'] = 'history_deferred'
+                manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
+                dump(manifest_path, manifest)
+                registry['books'][manifest['book']] = {
+                    'status': 'history_deferred', 'run_id': manifest['run_id'], 'manifest': args.manifest,
+                    'book_sha256': digest(local(root, manifest['book'])), 'manifest_sha256': digest(manifest_path)}
+                dump(registry_path, registry)
+                result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
+                              state='prepared with history cleanup deferred; not done until the scoped commit exists')
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return
             audit_path = local(root, args.audit)
             audit = json.loads(audit_path.read_text())
             if audit.get('run_id') != manifest['run_id'] or audit.get('original_blobs_remaining') != 0 or audit.get('original_paths_remaining') != 0:

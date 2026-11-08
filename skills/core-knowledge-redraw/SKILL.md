@@ -39,7 +39,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
 10. 所有圖稿驗收後才修改這本 Markdown 的引用、錯置圖說與必要的相鄰文字。重用本次新繪製的相同動物圖可以，但每個位置都要列入 manifest。不要沿用原書圖片填補缺圖；不能把一批生成成功當成全書完成。
 11. 執行 `workflow.py --repo <repo> verify --manifest <manifest>`。先以 `scripts/build_site.py --preview-manifest <manifest>` 產生本機預覽，再以 Chrome 實際開啟閱讀頁與總覽，驗證內容區的圖片數、載入、章節錨點、表格及裁切，保存截圖。這一步不產生 commit。
 12. **進行歷史清除前必讀** [references/git-history.md](references/git-history.md)。先產生並檢查 `purge.py plan`，再執行 `apply`；舊路徑要精確到檔案，納入核實過的歷史別名。共享圖片、其他 dirty tracked／staged 工作、既有 rewrite 備份或並行 Git 操作必須先解決，不能為了完成而清掉別人的工作。
-13. 原圖歷史及物件清除成功後，執行：
+13. 使用者指示延後清除歷史時，跳過第 12 點，改執行 `prepare-complete --defer-history`（見 [state.md](references/state.md)）後提交。否則原圖歷史及物件清除成功後，執行：
 
     ```sh
     python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" prepare-complete --manifest '<manifest>' --audit '<history-audit>'

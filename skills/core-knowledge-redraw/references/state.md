@@ -78,3 +78,7 @@ items 的 `new_url`、`sha256` 及視覺驗收缺一即未完成。相同新圖�
 一般 run 以 commit body 的 `Redraw-Run: <UUID>` 與 `Redraw-Book: <path>` 查詢提交；filter-branch 會保留訊息，hash 改變不影響辨認。registry 的 Markdown SHA-256、manifest SHA-256 與輸出檔案也必須符合；同一個帶 trailers 的 commit tree 也必須包含相符的正文、manifest、新圖與 registry entry。舊 run 曾提交過，不能替後來未提交的修復作證。pilot 最初使用明確匯入的 legacy commit subject；2026-11-06 浮水印修正後已改用相同規則的 book/run trailers（run_id 為 pilot-ckhg-gk-u1）。舊版匯入例外不能推廣成「看到 complete 就跳過」。
 
 提交後不要把新的 commit hash 寫回同一筆 registry 造成無限追加 commit；目前 hash 在回報時即時查詢即可。記錄每本的舊 blob IDs 與 cleanup audit，供未來重新驗證，勿只存已被下一次 rewrite 改寫的 commit hash。
+
+## 延後歷史清除
+
+使用者可指示「先不清除歷史、之後統一清理」。此時驗收完成後執行 `workflow.py prepare-complete --manifest <manifest> --defer-history`（不需 `--audit`），manifest／registry 標為 `history_deferred`，照常把 trailers 寫入 scoped commit。`next` 把有對應 commit 的 `history_deferred` 視同完成而選下一本；原圖仍留在歷史中。之後統一清理時，逐本執行 `purge.py plan`／`apply`，再以一般 `prepare-complete --audit` 改為 `complete` 並提交。
