@@ -35,7 +35,7 @@ def outside_digest(root, ref, removed):
     return hashlib.sha256(json.dumps([e for e in tree(root, ref) if e[3] not in removed], ensure_ascii=False).encode()).hexdigest()
 
 
-def make_plan(root, manifest):
+def make_plan(root, manifest, rewrite_local_remote_tracking=False):
     old = sorted(set(manifest.get('original_paths', [])))
     for path in old:
         if Path(path).is_absolute() or local(root, path).relative_to(root).as_posix() != path:
@@ -43,7 +43,10 @@ def make_plan(root, manifest):
         if (root / path).is_dir():
             raise ValueError('Use exact image file paths, not directories: ' + path)
     current_refs = refs(root)
-    if not current_refs or any(not r.startswith(('refs/heads/', 'refs/tags/')) for r in current_refs):
+    allowed_prefixes = ('refs/heads/', 'refs/tags/')
+    if rewrite_local_remote_tracking:
+        allowed_prefixes += ('refs/remotes/',)
+    if not current_refs or any(not r.startswith(allowed_prefixes) for r in current_refs):
         raise ValueError('Inspect non-branch/tag refs before rewriting; no --force fallback')
     objects, target_blobs = {}, set()
     for commit in git(root, 'rev-list', '--all').decode().splitlines():
@@ -73,6 +76,7 @@ def make_plan(root, manifest):
     return {'schema': 1, 'repo': str(root), 'book': manifest['book'], 'run_id': run_id,
             'original_paths': old, 'original_blob_ids': sorted(target_blobs),
             'owned_tracked_paths': manifest.get('owned_tracked_paths', [manifest['book']]),
+            'local_remote_tracking_refs': {r: oid for r, oid in current_refs.items() if r.startswith('refs/remotes/')},
             'refs_before': current_refs,
             'outside_tree_digests': {r: outside_digest(root, r, set(old)) for r in current_refs}}
 
@@ -174,7 +178,8 @@ def apply(root, plan, audit_file):
              'original_paths': plan['original_paths'], 'original_blob_ids': plan['original_blob_ids'],
              'original_paths_remaining': 0, 'original_blobs_remaining': 0,
              'unrelated_unreachable_blobs_preserved': unreachable, 'outside_tree_content_preserved': True,
-             'refs_before': plan['refs_before'], 'refs_after': refs(root), 'remote_push_performed': False}
+             'refs_before': plan['refs_before'], 'refs_after': refs(root),
+             'local_remote_tracking_refs': plan.get('local_remote_tracking_refs', {}), 'remote_push_performed': False}
     dump(audit_file, audit)
     shutil.rmtree(checkpoint)
     lock.unlink()
@@ -189,10 +194,12 @@ def main():
     parser.add_argument('--output')
     parser.add_argument('--plan')
     parser.add_argument('--audit')
+    parser.add_argument('--rewrite-local-remote-tracking', action='store_true',
+                        help='After inspecting local tracking refs, include them in the local rewrite; never fetches or pushes')
     args = parser.parse_args()
     root = args.repo.resolve()
     if args.command == 'plan':
-        result = make_plan(root, json.loads(local(root, args.manifest).read_text()))
+        result = make_plan(root, json.loads(local(root, args.manifest).read_text()), args.rewrite_local_remote_tracking)
         dump(local(root, args.output), result)
     else:
         result = apply(root, json.loads(local(root, args.plan).read_text()), local(root, args.audit))

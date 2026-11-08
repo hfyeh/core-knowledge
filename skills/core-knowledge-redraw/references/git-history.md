@@ -16,6 +16,7 @@ python3 "$skill_dir/scripts/purge.py" --repo "$repo_root" plan --manifest '<mani
 - 檢查仍使用這些路徑的其他 Markdown。檔名、alt 不可靠，不等於可忽略 shared consumers。
 - 檢查 refs、其他 worktree、merge/rebase、dirty tracked／staged、untracked 工作。`owned_tracked_paths` 只列本 run 的確切已修改檔案，常見為本書、registry、manifest 與本書已追蹤的驗收紀錄（HTML 產物不追蹤）。不要為了通過檢查把無關檔案宣告為 own。
 - helper 支援一般本機 branches／tags；遇到 remote-tracking refs、既有 `refs/original`、signed tags 或其他 worktree 需先檢視影響，再制定相符的本機方案，不使用 `--force` 解決未知狀態。遠端 push／force-push 另需明確指示。重寫會改變 commit IDs，重建 annotated tags 也可能失去簽章，不能宣稱保留原簽章。
+- 已核對本機 remote-tracking refs 的 tip 與影響範圍後，可對 `plan` 明確加上 `--rewrite-local-remote-tracking`，將它們納入同一次本機精確路徑重寫；plan／audit 會列出這些參照。此選項不會 fetch、push 或改動遠端設定。未知參照與 `refs/original` 仍會被拒絕。
 - 原圖若是 data URI／嵌在 Markdown 中，檔案 path filter 不會清掉影像內容。需要受限於那些 text blobs 的 filter-branch 文字轉換及 fixture 驗證，不能只套用本 helper 或提交含 payload 的 before 快照。
 
 ## 執行

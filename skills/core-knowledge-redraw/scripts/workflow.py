@@ -39,14 +39,23 @@ def git(root, *args):
 
 def catalog(root):
     entries, seen, grade = [], set(), None
-    for line in (root / 'INDEX.md').read_text().splitlines():
+    index = root / 'INDEX.md'
+    if not index.is_file():
+        index = root / 'History & Geography/INDEX.md'
+    for line in index.read_text().splitlines():
         if line.startswith('## Kindergarten'):
             grade = 0
         match = re.match(r'## Grade (\d+)\b', line)
         if match:
             grade = int(match[1])
         for match in re.finditer(r'\[學生讀本[^\]]*\]\((?:<([^>]+)>|([^)]+))\)', line):
-            book = unquote(match[1] or match[2])
+            target = unquote(match[1] or match[2])
+            if urlsplit(target).scheme or urlsplit(target).netloc:
+                continue
+            resolved = (index.parent / target).resolve()
+            if not resolved.is_relative_to(root):
+                continue
+            book = resolved.relative_to(root).as_posix()
             if not book.startswith('History & Geography/') or book in seen:
                 continue
             if grade is None:

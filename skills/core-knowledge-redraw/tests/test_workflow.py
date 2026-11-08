@@ -72,6 +72,16 @@ class WorkflowTests(unittest.TestCase):
         self.registry({paths['u2']: {'status': 'verified', 'run_id': 'two'}})
         self.assertEqual(self.run_script('workflow.py', 'next')['book'], paths['u2'])
 
+    def test_series_index_with_relative_links_resumes_pending_run(self):
+        paths = self.catalog()
+        index = self.root / 'INDEX.md'
+        self.write('History & Geography/INDEX.md', index.read_text().replace('History & Geography/', ''))
+        index.unlink()
+        self.registry({paths['g1']: {'status': 'in_progress', 'run_id': 'one'}})
+        choice = self.run_script('workflow.py', 'next')
+        self.assertEqual(choice['book'], paths['g1'])
+        self.assertEqual(choice['reason'], 'resume')
+
     def test_inventory_finds_reference_images_html_and_plain_image_links(self):
         path = 'History & Geography/Kindergarten/U2_SR.md'
         self.write(path, '# Chapter\n![nested [alt]][picture]\n\n[picture]: <images/a b.PNG> "title"\n\n<img src="images/c.webp" alt="C">\n\n[查看](images/d.svg?download=1)\n')
@@ -180,6 +190,20 @@ class WorkflowTests(unittest.TestCase):
         result = self.run_script('purge.py', 'plan', '--manifest', 'manifest.json', '--output', 'plan.json', ok=False)
         self.assertIn('shared', result.stderr.lower())
         self.assertEqual(self.git('rev-parse', 'HEAD'), before)
+
+    def test_purge_local_remote_tracking_requires_explicit_opt_in_and_never_pushes(self):
+        old, oid = self.purge_fixture()
+        self.git('remote', 'add', 'origin', 'https://example.invalid/untouched.git')
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.write('manifest.json', json.dumps({'book': 'book.md', 'run_id': 'fixture', 'owned_tracked_paths': ['book.md'], 'original_paths': [old]}))
+        self.run_script('purge.py', 'plan', '--manifest', 'manifest.json', '--output', 'plan.json', ok=False)
+        plan = self.run_script('purge.py', 'plan', '--manifest', 'manifest.json', '--output', 'plan.json', '--rewrite-local-remote-tracking')
+        self.assertIn('refs/remotes/origin/master', plan['local_remote_tracking_refs'])
+        result = self.run_script('purge.py', 'apply', '--plan', 'plan.json', '--audit', 'audit.json')
+        self.assertFalse(result['remote_push_performed'])
+        self.assertEqual(self.git('config', '--get', 'remote.origin.url').strip(), b'https://example.invalid/untouched.git')
+        self.assertEqual(self.git('show', 'refs/remotes/origin/master:other.md'), b'# Keep me\n')
+        self.assertNotEqual(subprocess.run(['git', '-C', str(self.root), 'cat-file', '-e', oid], capture_output=True).returncode, 0)
 
     def test_purge_refuses_unrelated_dirty_tracked_file(self):
         old, _ = self.purge_fixture()

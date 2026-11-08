@@ -16,7 +16,7 @@ description: Use when the user asks to redraw the next Core Knowledge History & 
    python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" next
    ```
 
-   預設只處理根目錄 `INDEX.md` 列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。教師指南、Science、DOCX、raw PDF 不在預設隊列。
+   預設只處理 `History & Geography/INDEX.md`（相容舊版根目錄 `INDEX.md`）列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。教師指南、Science、DOCX、raw PDF 不在預設隊列。
 3. `resume`、`resume_commit`、`repair_completion` 優先於新書。先讀該 run 的 manifest、registry 與 cleanup checkpoint；完成旗標不代表工作已提交。`repair_completion` 先核對變更原因，保留使用者後續修改。
 4. 只有 `unstarted` 才執行同一腳本的 `start`。它建立 `docs/redraw/books/<book-id>/manifest.json` 與 `docs/redraw/registry.json`。無圖片連結的書不冒充重繪完成；選書工具會列為 skipped。沒有符合範圍的書時直接回報。
 5. 完成紀錄的權威與中斷規則見 [references/state.md](references/state.md)。已完成 GK U1 的試作已匯入 registry；不要重跑試作或使用硬編碼的「永遠跳過第一本」。
@@ -25,7 +25,7 @@ description: Use when the user asks to redraw the next Core Knowledge History & 
 
 6. 讀完選定書的正文，檢查**所有圖片引用**：Markdown 內嵌／參照圖片、HTML 圖片、直接連到圖片的普通連結，以及未使用定義、`srcset` 等原始碼補充檢查。用 `inventory --book <repo-relative-path>` 取得初始清單；不要只用 `![...](...)` 正規表示式。
 7. 每個圖片位置記下所在章節、相關段落、教學目的、新構圖、舊 URL／Git 路徑、新 URL 與狀態。**正文脈絡優先於檔名、alt 與擷取順序；不檢視或上傳原圖。** 只用 Git／檔案 metadata 辨認舊資產。原圖內嵌為 data URI 時，先處理其文字歷史清除，不能把舊 payload 存進 manifest 或 Markdown 備份。
-8. 開始瀏覽器操作前讀 [references/chrome-gemini.md](references/chrome-gemini.md)。使用者指定的是 **Chrome 裡的 ChatGPT extension**；優先使用該外掛的 `browser-client.mjs`／`setupBrowserRuntime` 專用介面，不因 `cua_repl` 的 host unavailable 就判定 Chrome 未連線。實際繪圖一定在 Gemini web app，沒有默許改用 ImageGen、API、Playwright 直連 CDP 或自行程式繪圖。
+8. 開始瀏覽器操作前讀 [references/chrome-gemini.md](references/chrome-gemini.md)。使用者指定的是 **Chrome 裡的 ChatGPT extension**；優先使用該外掛的 `browser-client.mjs`／`setupBrowserRuntime` 專用介面，不因 `cua_repl` 的 host unavailable 就判定 Chrome 未連線。實際繪圖一定在 Gemini web app，沒有默許改用 ImageGen、API、Playwright 直連 CDP 或自行程式繪圖。**依使用者偏好使用非 Pro 模式，禁止切換到 Pro；預設已為 Pro 時，先切至可用的非 Pro 模式再送出。**
 9. 繪圖、下載、分格、圖說校正及 HTML 預覽的實作見 [references/artifacts.md](references/artifacts.md)。固定沿用第一本的兒童圖鑑風格；組合母圖右下格留白、單幅右側留裁切區，逐張檢查成品沒有可見浮水印。每一批保存真實提示詞、Gemini 對話 URL、原尺寸母圖、位置對應、輸出 SHA-256 與視覺驗收結果；進度落盤，不能只存在 REPL。
 
 ## 完成一本
