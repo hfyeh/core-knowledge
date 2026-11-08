@@ -2,6 +2,14 @@
 
 Validated 2026-11-06. Skill authoring did not start another book, generate images, or rewrite production history.
 
+## Claude Code compatibility — 2026-11-08
+
+A read-only baseline review found that Claude Code lacked a discoverable skill entry and could not follow the Codex-only Chrome bootstrap. The update adds a project skill symlink to the shared source, a `CLAUDE.md` pointer to `AGENTS.md`, and a separate Claude in Chrome branch while retaining the Codex route.
+
+An independent read-only review of the updated files checked invocation, missing browser capabilities, downloads without a download API, disconnected sessions, and skill-edit-only scope. It found no remaining documentation blockers. This was a scenario review, not a live Claude Code / Chrome / Gemini integration test.
+
+Validation: `quick_validate.py` passed; the project skill symlink, shared resources and Markdown links resolved; `git diff --check` passed; all 13 existing workflow tests passed, with history cleanup confined to temporary test repositories. No production book was started and no production history was rewritten.
+
 ## Fresh-session behavior
 
 A baseline agent given existing pilot artifacts selected the next book, but could not recover the working Chrome bootstrap and would have retried `cua_repl`. It also lacked an authoritative selection/resume registry and reusable cleanup procedure.

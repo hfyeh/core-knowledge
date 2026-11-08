@@ -1,6 +1,6 @@
 # Book image redraws
 
-For each single-book redraw, follow [skills/core-knowledge-redraw/SKILL.md](skills/core-knowledge-redraw/SKILL.md). It defines selection/resume, the Chrome ChatGPT extension → Gemini route, context-based original illustrations, verification, exact-path history cleanup, and a scoped commit.
+For each single-book redraw, follow [skills/core-knowledge-redraw/SKILL.md](skills/core-knowledge-redraw/SKILL.md). It defines selection/resume, the Chrome extension → Gemini route (ChatGPT extension for Codex; Claude in Chrome for Claude Code), context-based original illustrations, verification, exact-path history cleanup, and a scoped commit.
 
 The user explicitly authorized local `git filter-branch`, removal of the original image objects, and a commit after each completed book. The sequence is artwork/link verification → history cleanup → commit. Preserve other books and unrelated work; this does not authorize remote rewriting or push.
 

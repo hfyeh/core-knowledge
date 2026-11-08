@@ -1,15 +1,21 @@
 ---
 name: core-knowledge-redraw
-description: Use when the user asks to redraw the next Core Knowledge History & Geography student reader through Chrome's ChatGPT extension and Gemini, or to resume this repository's per-book redraw workflow.
+description: Use when the user asks Codex or Claude Code to redraw the next Core Knowledge History & Geography student reader in Gemini through Chrome, or to resume this repository's per-book redraw workflow.
 ---
 
 # Core Knowledge：每次完成一本圖片重繪
 
-一次呼叫完成一本：**選書／續做 → 依正文設計 → Chrome 的 ChatGPT extension 操作 Gemini web app → 圖文驗收 → filter-branch 清除原圖歷史 → commit → 驗證完成紀錄**。建立、修改或測試本 skill 不等於呼叫繪圖流程。
+一次呼叫完成一本：**選書／續做 → 依正文設計 → Chrome 外掛操作 Gemini web app → 圖文驗收 → filter-branch 清除原圖歷史 → commit → 驗證完成紀錄**。建立、修改或測試本 skill 不等於呼叫繪圖流程。
+
+## 執行環境與呼叫
+
+- 共用來源是 repo 的 `skills/core-knowledge-redraw/`。Claude Code 的 `.claude/skills/core-knowledge-redraw` 以相對 symlink 指向此目錄，在 repo 內使用 `/core-knowledge-redraw`；Codex 使用 `$core-knowledge-redraw`。腳本及 references 共用，不維護兩份流程。
+- 需要能存取本機 repo、執行 Python／Git、檢視新圖及操作已登入 Gemini 的 Chrome。只有聊天介面而沒有這些工具的 Claude 環境，無法完成整個流程。
+- Codex 使用 Chrome 的 **ChatGPT extension** runtime；Claude Code 使用官方 **Claude in Chrome** 工具。依目前執行環境讀取 [Chrome 連線指引](references/chrome-gemini.md) 的對應分支；兩者的繪圖服務都固定為 Gemini web app。
 
 ## 選書與接續
 
-1. 找到使用者的 `core-knowledge` Git 根目錄，讀取 `AGENTS.md`。本 skill 的目錄記為 `skill_dir`，repo 根目錄記為 `repo_root`；命令中的變數都要填入本次實際路徑並加引號。
+1. 找到使用者的 `core-knowledge` Git 根目錄，讀取 `AGENTS.md` 及適用的 `CLAUDE.md`。本 skill 的實際目錄記為 `skill_dir`（解析 symlink 後仍含 `scripts/`、`references/`），repo 根目錄記為 `repo_root`；命令中的變數都要填入本次實際路徑並加引號。從 repo 根目錄執行腳本，不依賴前一次 shell 呼叫保留變數。
 2. 執行：
 
    ```sh
@@ -25,7 +31,7 @@ description: Use when the user asks to redraw the next Core Knowledge History & 
 
 6. 讀完選定書的正文，檢查**所有圖片引用**：Markdown 內嵌／參照圖片、HTML 圖片、直接連到圖片的普通連結，以及未使用定義、`srcset` 等原始碼補充檢查。用 `inventory --book <repo-relative-path>` 取得初始清單；不要只用 `![...](...)` 正規表示式。
 7. 每個圖片位置記下所在章節、相關段落、教學目的、新構圖、舊 URL／Git 路徑、新 URL 與狀態。**正文脈絡優先於檔名、alt 與擷取順序；不檢視或上傳原圖。** 只用 Git／檔案 metadata 辨認舊資產。原圖內嵌為 data URI 時，先處理其文字歷史清除，不能把舊 payload 存進 manifest 或 Markdown 備份。
-8. 開始瀏覽器操作前讀 [references/chrome-gemini.md](references/chrome-gemini.md)。使用者指定的是 **Chrome 裡的 ChatGPT extension**；優先使用該外掛的 `browser-client.mjs`／`setupBrowserRuntime` 專用介面，不因 `cua_repl` 的 host unavailable 就判定 Chrome 未連線。實際繪圖一定在 Gemini web app，沒有默許改用 ImageGen、API、Playwright 直連 CDP 或自行程式繪圖。**依使用者偏好使用非 Pro 模式，禁止切換到 Pro；預設已為 Pro 時，先切至可用的非 Pro 模式再送出。**
+8. 開始瀏覽器操作前讀 [references/chrome-gemini.md](references/chrome-gemini.md)，使用對應執行環境的 Chrome 外掛；Codex 的 `cua_repl` host unavailable 不能代表專用 Chrome runtime 未連線，Claude 則直接使用其 Chrome 工具，不套用 Codex bootstrap。實際繪圖一定在 Gemini web app，沒有默許改用 ImageGen、API、Playwright 直連 CDP 或自行程式繪圖。**依使用者偏好使用非 Pro 模式，禁止切換到 Pro；預設已為 Pro 時，先切至可用的非 Pro 模式再送出。**
 9. 繪圖、下載、分格、圖說校正及 HTML 預覽的實作見 [references/artifacts.md](references/artifacts.md)。固定沿用第一本的兒童圖鑑風格；組合母圖右下格留白、單幅右側留裁切區，逐張檢查成品沒有可見浮水印。每一批保存真實提示詞、Gemini 對話 URL、原尺寸母圖、位置對應、輸出 SHA-256 與視覺驗收結果；進度落盤，不能只存在 REPL。
 
 ## 完成一本
