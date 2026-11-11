@@ -46,7 +46,7 @@
     "conversation": "實際 Gemini 對話 URL",
     "items": ["image-0001"],
     "layout": [1, 1],
-    "source": "已下載的母圖路徑（檔案只留本機，不入 Git）",
+    "source": "已下載的母圖路徑（存於 raw/redraw-artifacts/，不入 Git）",
     "status": "downloaded"
   }]
 }

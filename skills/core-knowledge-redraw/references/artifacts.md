@@ -15,7 +15,7 @@
 - 單幅圖在**右側預留整段空白裁切區**，預設25%寬度，所有主體完整位於左側75%。依目標成品比例推算整張母圖比例，例如3:2成品可生成2:1母圖。先檢視實際邊界再裁切，不能切掉主體。
 - 不靠 `No watermark` 一句話當作驗收。新母圖保留生成來源，裁切出的每張成品都檢查全圖及放大的右下角，確認沒有可見浮水印。使用者要求重製時，重新在 Gemini 生成，Pillow只做機械裁切，不以塗白或修補舊圖代替重製。
 - **成品格式是 WebP。** 分格與裁切階段可用 PNG 工作；全書驗收後以 `scripts/webp.py --manifest <manifest>` 一次轉檔（品質 90、尺寸不變），由它更新 Markdown、manifest 的 URL 與 SHA-256 並刪除 PNG。不手動改副檔名，也不把 PNG 成品提交進 Git。
-- 原尺寸母圖、下載檔與裁切草稿保存在本書 artifact 目錄的 `source/`、`drafts/`，但**只留在本機**：`.gitignore` 排除這些圖檔，避免 repo 體積失控。manifest 的 `batches[].source` 照常記錄路徑；換機器續做時母圖可能不存在，需要時依 manifest 的對話 URL 重新下載。
+- 原尺寸母圖、下載檔與裁切草稿**只留在本機、不入 Git**，避免 repo 體積失控。新書直接存到 `raw/redraw-artifacts/docs/redraw/books/<book-id>/source/`（草稿用同層的 `drafts/`），manifest 的 `batches[].source` 記錄這個實際路徑；整個 `raw/` 已被忽略。2026-11-11 以前的書，manifest 記的是 `docs/redraw/…/source/…`，檔案已原樣搬到 `raw/redraw-artifacts/` 加上該路徑。`docs/redraw/` 內只提交 manifest、提示詞、驗收紀錄與截圖；`.gitignore` 仍排除該處的 `source/` 圖檔與 `drafts/` 作為防呆。換機器續做時母圖可能不存在，需要時依 manifest 的對話 URL 重新下載。
 - 保存原尺寸母圖；核對實際尺寸與分格線，不能只照 prompt 假設已生成正確格數／比例。可用 Pillow 做機械分格、縮圖與檢視頁；繪圖及內容修正由 Gemini web app 完成。
 - 最後素材存進 repo、放在與舊素材分開的本書專用資料夾，例如 `<old-book-folder>_redrawn`。避免圖片 URL 留在 Gemini、下載目錄、暫存資料夾或個人檔案位置。
 - 視覺驗收逐項檢查主體、動物特徵／肢體、地景、文化表現、文字拼寫、方向與裁切。生成圖好看不等於教學正確。不能為了趕進度，把缺圖、錯字、錯向箭頭或錯誤邊界標記為 pass。

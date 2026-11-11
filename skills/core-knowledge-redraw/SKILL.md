@@ -43,7 +43,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
     python3 "$skill_dir/scripts/webp.py" --repo "$repo_root" --manifest '<manifest>'
     ```
 
-    它把 manifest 內每張成品轉成同名 `.webp`（品質 90）、同步改寫本書 Markdown 與 manifest 的 URL／SHA-256、驗證後刪除 PNG；重跑不會重複轉檔。之後的驗證、預覽、提交都以 WebP 為準，不提交 PNG 成品。母圖與裁切草稿只留在本機（`.gitignore` 已排除 `source/` 內的圖檔與 `drafts/`），不要 `git add -f`；manifest 仍記錄其路徑、提示詞與對話 URL。
+    它把 manifest 內每張成品轉成同名 `.webp`（品質 90）、同步改寫本書 Markdown 與 manifest 的 URL／SHA-256、驗證後刪除 PNG；重跑不會重複轉檔。之後的驗證、預覽、提交都以 WebP 為準，不提交 PNG 成品。母圖、下載檔與裁切草稿不入 Git：一律存放在已忽略的 `raw/redraw-artifacts/` 下（見 [artifacts.md](references/artifacts.md)），不要 `git add -f`；manifest 仍記錄其路徑、提示詞與對話 URL。
 
     接著執行 `workflow.py --repo <repo> verify --manifest <manifest>`。先以 `scripts/build_site.py --preview-manifest <manifest>` 產生本機預覽，再以 Chrome 實際開啟閱讀頁與總覽，驗證內容區的圖片數、載入、章節錨點、表格及裁切，保存截圖。這一步不產生 commit。
 12. **進行歷史清除前必讀** [references/git-history.md](references/git-history.md)。先產生並檢查 `purge.py plan`，再執行 `apply`；舊路徑要精確到檔案，納入核實過的歷史別名。共享圖片、其他 dirty tracked／staged 工作、既有 rewrite 備份或並行 Git 操作必須先解決，不能為了完成而清掉別人的工作。
