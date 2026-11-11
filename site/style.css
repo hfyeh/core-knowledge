@@ -130,23 +130,15 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.35; color: var(--green-de
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
 .chips__label { margin-right: 4px; font-size: .88rem; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
 .chips a {
-  display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 6px; border-radius: 999px;
+  display: inline-flex; align-items: center; padding: 7px 20px; border-radius: 999px;
   background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink);
   font-size: .92rem; line-height: 1.4; transition: border-color .2s, background .2s;
-}
-.chips a b {
-  display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 999px;
-  background: var(--green-soft); color: var(--green); font-size: .78rem;
 }
 .chips a:hover { border-color: var(--green); background: #fff; color: var(--green-deep); }
 .grade { padding-top: 40px; scroll-margin-top: 64px; }
 .grade__head { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; margin-bottom: 24px; border-bottom: 2px solid var(--line); }
-.grade__head h2 { margin: 0; font-size: 1.6rem; }
+.grade__head h2 { margin: 0; padding-left: 14px; border-left: 5px solid var(--terra); font-size: 1.6rem; line-height: 1.25; }
 .grade__head p { margin: 0 0 0 auto; font-size: .88rem; color: var(--muted); }
-.grade__badge {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  background: var(--terra); color: #fff6ea; font: 900 1rem/1 var(--serif);
-}
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
 .book {
   display: flex; flex-direction: column; overflow: hidden; background: var(--card);

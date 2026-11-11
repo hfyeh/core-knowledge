@@ -33,8 +33,8 @@ TO_TOP = ('<button class="to-top" type="button" aria-label="回到頁頂" title=
           'addEventListener("scroll",f,{passive:true});b.onclick=()=>scrollTo({top:0,behavior:"smooth"});f()})()</script>')
 HISTORY_DIR = 'History & Geography'
 HISTORY_ROUTE = '/history-geography/'
-GRADES = {'Kindergarten': ('k', '幼兒園', 'K'), **{
-    'Grade '+str(n): ('g'+str(n), zh+'年級', 'G'+str(n)) for n, zh in enumerate('一二三四五六七八', 1)}}
+GRADES = {'Kindergarten': ('k', '幼兒園'), **{
+    'Grade '+str(n): ('g'+str(n), zh+'年級') for n, zh in enumerate('一二三四五六七八', 1)}}
 FONTS = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2314574d%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 font-size=%2715%27 fill=%27%23fdf8ea%27%3ECK%3C/text%3E%3C/svg%3E">'
          '<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -310,7 +310,7 @@ def build(root,output,preview_manifest=None):
                         return urlunsplit(('', '', known[relative],parts.query,parts.fragment))
                 raise ValueError('Unpublished local link in '+document+': '+url)
             if grade:
-                slug,label,_=GRADES[grade['key']]
+                slug,label=GRADES[grade['key']]
                 crumb='<a href="'+HISTORY_ROUTE+'">歷史與地理</a><span>›</span><a href="'+HISTORY_ROUTE+'#'+slug+'">'+label+'</a>'
             else:
                 crumb='<a href="'+HISTORY_ROUTE+'">歷史與地理</a>'
@@ -332,16 +332,16 @@ def build(root,output,preview_manifest=None):
         sections,chips=[],[]
         total=0
         for grade in grades:
-            slug,label,short=GRADES[grade['key']]
+            slug,label=GRADES[grade['key']]
             live=sum(unit['sr'] in published for unit in grade['units'])
             total+=len(grade['units'])
-            chips.append('<a href="#'+slug+'"><b>'+short+'</b>'+label+'</a>')
-            sections.append('<section class="grade" id="'+slug+'"><header class="grade__head"><span class="grade__badge">'+short+'</span><h2>'+label+'</h2>'
+            chips.append('<a href="#'+slug+'">'+label+'</a>')
+            sections.append('<section class="grade" id="'+slug+'"><header class="grade__head"><h2>'+label+'</h2>'
                             '<p>已上線 '+str(live)+' / '+str(len(grade['units']))+' 本</p></header><div class="shelf">'
                             +''.join(book_card(unit,published.get(unit['sr'])) for unit in grade['units'])+'</div></section>')
         if extra:
             total+=len(extra)
-            sections.append('<section class="grade" id="more"><header class="grade__head"><span class="grade__badge">＋</span><h2>其他讀本</h2></header><div class="shelf">'
+            sections.append('<section class="grade" id="more"><header class="grade__head"><h2>其他讀本</h2></header><div class="shelf">'
                             +''.join(book_card(unit,published[unit['sr']]) for unit in extra)+'</div></section>')
         (out/HISTORY_ROUTE.strip('/')).mkdir()
         (out/HISTORY_ROUTE.strip('/')/'index.html').write_text(page('歷史與地理｜'+SITE_NAME,
