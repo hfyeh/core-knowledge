@@ -10,7 +10,7 @@
   <img src="images/CKHG_G2_U2_redrawn/image-0003.webp" alt="養蠶繅絲始祖嫘祖" width="30%" />
   <img src="images/CKHG_G2_U2_redrawn/image-0004.webp" alt="至聖先師孔子" width="30%" />
 </p>
-<p align="center"><em>由左至右：身著黃袍的古代帝王、發現蠶絲奧秘的嫘祖（西陵氏），以及奠定儒家道德規範的思想家孔子。</em></p>
+<p align="center"><em>由上至下：身著黃袍的古代帝王、發現蠶絲奧秘的嫘祖（西陵氏），以及奠定儒家道德規範的思想家孔子。</em></p>
 
 ---
 
@@ -38,7 +38,7 @@
   <img src="images/CKHG_G2_U2_redrawn/image-0006.webp" alt="北方戈壁荒漠" width="48%" />
   <img src="images/CKHG_G2_U2_redrawn/image-0007.webp" alt="西部崇山峻嶺與雪峰" width="48%" />
 </p>
-<p align="center"><em>左圖：北方的廣袤沙漠戈壁；右圖：西部發源眾多大河的高聳雪山。</em></p>
+<p align="center"><em>上圖：北方的廣袤沙漠戈壁；下圖：西部發源眾多大河的高聳雪山。</em></p>
 
 橫貫這片遼闊土地的，是亞洲第二長河——奔騰咆哮的**黃河（Huang He）**。黃河之所以呈現渾濁的土黃色，是因為河水中夾帶了大量的泥沙（黃土）。在中文裡，「黃河」正是因其顏色而得名。
 
@@ -182,7 +182,7 @@
   <img src="images/CKHG_G2_U2_redrawn/image-0034.webp" alt="漢字：山" width="45%" />
   <img src="images/CKHG_G2_U2_redrawn/image-0035.webp" alt="漢字：水" width="45%" />
 </p>
-<p align="center"><em>象形字範例：左圖為描摹三座山峰形象的「山」字；右圖為描摹流水蜿蜒特徵的「水」字。</em></p>
+<p align="center"><em>象形字範例：上圖為描摹三座山峰形象的「山」字；下圖為描摹流水蜿蜒特徵的「水」字。</em></p>
 
 為什麼對初學者而言，學習書寫漢字會比學習拼音字母更富挑戰性呢？因為學習拼音語言只需要牢記二十六個基本字母，而書寫漢字則必須記住成千上萬個結構各異的字符！
 
@@ -273,7 +273,7 @@
   <img src="images/CKHG_G2_U2_redrawn/image-0051.webp" alt="蠶農採桑飼蠶" width="48%" />
   <img src="images/CKHG_G2_U2_redrawn/image-0052.webp" alt="蠶寶寶吐絲結繭" width="48%" />
 </p>
-<p align="center"><em>左圖：農婦採集鮮嫩桑葉餵養蠶寶寶；右圖：成蠶尋找枝條吐出纖細長絲結成潔白蠶繭。</em></p>
+<p align="center"><em>上圖：農婦採集鮮嫩桑葉餵養蠶寶寶；下圖：成蠶尋找枝條吐出纖細長絲結成潔白蠶繭。</em></p>
 
 隨後，人們將蠶繭放入溫水中浸泡繅絲，將幾根纖細的絲線併撚成一條強韌的蠶絲，再送進傳統木織機上編織成光彩奪目的華美絲綢布料。一只蠶繭抽出的絲線可長達三千英尺（超過九百公尺），令人驚嘆！
 
@@ -281,7 +281,7 @@
   <img src="images/CKHG_G2_U2_redrawn/image-0053.webp" alt="繅絲：熱水浸繭抽絲" width="48%" />
   <img src="images/CKHG_G2_U2_redrawn/image-0054.webp" alt="織女在傳統織布機上織造絲綢" width="48%" />
 </p>
-<p align="center"><em>左圖：利用熱水軟化膠質抽引絲縷；右圖：工匠在大型木造織機上將絲線織就出繁複精美的絲綢織錦。</em></p>
+<p align="center"><em>上圖：利用熱水軟化膠質抽引絲縷；下圖：工匠在大型木造織機上將絲線織就出繁複精美的絲綢織錦。</em></p>
 
 ---
 
@@ -295,7 +295,7 @@
   <img src="images/CKHG_G2_U2_redrawn/image-0055.webp" alt="街頭與門戶張貼紅春聯與高掛紅燈籠" width="48%" />
   <img src="images/CKHG_G2_U2_redrawn/image-0056.webp" alt="家家戶戶精心備辦新年吉慶佳餚" width="48%" />
 </p>
-<p align="center"><em>左圖：紅紅火火的春聯與燈籠裝點節日街頭；右圖：主婦們備辦豐盛食材，烹製象徵好運與財富的年節菜餚。</em></p>
+<p align="center"><em>上圖：紅紅火火的春聯與燈籠裝點節日街頭；下圖：主婦們備辦豐盛食材，烹製象徵好運與財富的年節菜餚。</em></p>
 
 在除夕夜（New Year’s Eve），分散在天南地北的遊子都會風雨無阻趕回家鄉，與父母至親圍坐在一起共享豐盛無比的**年夜飯（團圓飯）**。餐桌上必定少不了寓意「年年有餘」的整條魚，以及外形神似金元寶、象徵招財進寶的美味水餃或年糕。
 
@@ -307,7 +307,7 @@
   <img src="images/CKHG_G2_U2_redrawn/image-0057.webp" alt="除夕全家人共享豐盛年夜飯" width="48%" />
   <img src="images/CKHG_G2_U2_redrawn/image-0058.webp" alt="孩子們恭賀新年領取吉祥壓歲錢紅包" width="48%" />
 </p>
-<p align="center"><em>左圖：全家圍爐共享象徵團聚與豐足的年夜大餐；右圖：長輩向孩子分發裝滿祝福的紅色壓歲錢包。</em></p>
+<p align="center"><em>上圖：全家圍爐共享象徵團聚與豐足的年夜大餐；下圖：長輩向孩子分發裝滿祝福的紅色壓歲錢包。</em></p>
 
 新年期間，熱鬧的街頭踩街遊行更是不可或缺的壓軸高潮。全場最受矚目的焦點莫過於威風凜凜的**舞龍與舞獅表演**！伴隨著鏗鏘激昂的鑼鼓聲與大鈸節奏，一隊健壯的舞者高高擎起長達數十公尺、色彩斑斕的祥龍道具，在街道間翻騰起伏、穿梭擺尾，宛如真龍騰雲駕霧降臨人間。
 

@@ -10,7 +10,7 @@
   <img src="images/CKHG_G2_U4_redrawn/image-0003.webp" alt="智慧與戰爭女神雅典娜" width="30%" />
   <img src="images/CKHG_G2_U4_redrawn/image-0004.webp" alt="跨騎名駒布西發拉斯的亞歷山大大帝" width="30%" />
 </p>
-<p align="center"><em>由左至右：驍勇善戰的斯巴達戰士、手持長矛圓盾的雅典娜女神，以及征服歐亞非大帝國的亞歷山大大帝。</em></p>
+<p align="center"><em>由上至下：驍勇善戰的斯巴達戰士、手持長矛圓盾的雅典娜女神，以及征服歐亞非大帝國的亞歷山大大帝。</em></p>
 
 ![雄踞在雅典衛城之巔的帕德嫩神廟](images/CKHG_G2_U4_redrawn/image-0005.webp)
 *象徵古典希臘建築與民主巔峰的帕德嫩神廟（Parthenon）。*
@@ -168,7 +168,7 @@
   <img src="images/CKHG_G2_U4_redrawn/image-0026.webp" alt="雅典娜女神手持長矛與貓頭鷹" width="48%" />
   <img src="images/CKHG_G2_U4_redrawn/image-0027.webp" alt="光明與音樂之神阿波羅手持黃金里拉琴" width="48%" />
 </p>
-<p align="center"><em>左圖：象徵理性、策略與城市守護的雅典娜女神；右圖：司掌陽光、醫藥、真理與詩歌音樂的阿波羅神。</em></p>
+<p align="center"><em>上圖：象徵理性、策略與城市守護的雅典娜女神；下圖：司掌陽光、醫藥、真理與詩歌音樂的阿波羅神。</em></p>
 
 ---
 

@@ -63,7 +63,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0008.webp" alt="波濤洶湧的伊利湖岸" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0009.webp" alt="五大湖巨型散裝貨輪" width="48%" />
 </p>
-<p align="center"><em>左圖：碧波浩瀚的伊利湖宛如內陸海洋；右圖：往返於美加五大湖水道間的巨型散裝貨輪。</em></p>
+<p align="center"><em>上圖：碧波浩瀚的伊利湖宛如內陸海洋；下圖：往返於美加五大湖水道間的巨型散裝貨輪。</em></p>
 
 隔天清晨，你們順利辦理通關手續跨過國界，正式抵達了北方友邦——**加拿大（Canada）**！加拿大是全世界土地面積第二大的國家，僅次於俄羅斯。加拿大在行政區劃上劃分為十個省（Provinces）與三個特別行政區（Territories）。
 
@@ -76,7 +76,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0011.webp" alt="北極凍原上的因紐特人與北極熊" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0012.webp" alt="嚴寒冰雪中傳統的圓頂雪屋" width="48%" />
 </p>
-<p align="center"><em>左圖：因紐特原住民穿著厚實獸皮大衣，在極地與北極熊共存；右圖：昔日北極先民利用緊實雪塊搭建的避風雪屋（Igloo）。</em></p>
+<p align="center"><em>上圖：因紐特原住民穿著厚實獸皮大衣，在極地與北極熊共存；下圖：昔日北極先民利用緊實雪塊搭建的避風雪屋（Igloo）。</em></p>
 
 向西望去，雄奇壯麗的**落磯山脈（Rocky Mountains）**拔地而起，冰川湖泊在陽光下泛著綠松石般迷人的純淨色澤；野生駝鹿在茂密的松樹針葉林間悠閒漫步。
 
@@ -84,7 +84,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0013.webp" alt="壯麗的加拿大落磯山脈與冰川湖泊" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0014.webp" alt="穿行於加拿大針葉林間的野生駝鹿" width="48%" />
 </p>
-<p align="center"><em>左圖：落磯山脈積雪冰川與碧綠湖泊；右圖：北美森林中體型碩大的野生駝鹿。</em></p>
+<p align="center"><em>上圖：落磯山脈積雪冰川與碧綠湖泊；下圖：北美森林中體型碩大的野生駝鹿。</em></p>
 
 在加拿大西北部的三個特別行政區——育空地區、西北地區與努納福特地區，冬季漫長而寒冷。每逢晴朗冬夜，天空中常會綻放出夢幻般舞動的璀璨**北極光（Aurora Borealis）**，如綠色與紫色的光綢在夜空起舞！
 
@@ -97,7 +97,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0016.webp" alt="蒙特婁街頭的英法雙語路牌" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0017.webp" alt="渥太華國會大廈與和平塔" width="48%" />
 </p>
-<p align="center"><em>左圖：體現多元文化融合的英法雙語標識；右圖：加拿大聯邦政府所在地渥太華國會大廈。</em></p>
+<p align="center"><em>上圖：體現多元文化融合的英法雙語標識；下圖：加拿大聯邦政府所在地渥太華國會大廈。</em></p>
 
 ---
 
@@ -124,7 +124,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0021.webp" alt="墨西哥城憲法廣場與宏偉的主教座堂" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0022.webp" alt="身著刺繡禮服與寬檐帽的流浪樂手樂隊" width="48%" />
 </p>
-<p align="center"><em>左圖：在阿茲特克廢墟上建立的墨西哥城歷史中心；右圖：熱情奔放的墨西哥傳統流浪音樂樂隊。</em></p>
+<p align="center"><em>上圖：在阿茲特克廢墟上建立的墨西哥城歷史中心；下圖：熱情奔放的墨西哥傳統流浪音樂樂隊。</em></p>
 
 走出繁華的大都市，現代墨西哥已發展出實力雄厚的現代工業。數以千計的工廠日夜組裝汽車、電視機、智慧型手機與電腦晶片；同時，墨西哥南部的熱帶田園盛產多汁的熱帶水果與濃郁的咖啡，展示出傳統文化與現代工業和諧共存的活力。
 
@@ -161,7 +161,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0028.webp" alt="枝頭鮮豔的彩虹巨嘴鳥" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0029.webp" alt="倒掛在樹枝上慢吞吞吃樹葉的三趾樹懶" width="48%" />
 </p>
-<p align="center"><em>左圖：擁有巨大繽紛鳥喙的巨嘴鳥；右圖：哥斯大黎加雨林生態的超級明星野生樹懶。</em></p>
+<p align="center"><em>上圖：擁有巨大繽紛鳥喙的巨嘴鳥；下圖：哥斯大黎加雨林生態的超級明星野生樹懶。</em></p>
 
 中美洲最南端的國家是**巴拿馬（Panama）**。這條最狹窄處僅幾十英里的地峽上，坐落著舉世聞名的工程奇蹟——**巴拿馬運河（Panama Canal）**！這條人工開鑿的大運河連通了大西洋與太平洋，使得來往巨輪再也無需冒著巨浪繞行南美洲凶險的合恩角，航程足足縮短了數千英里！
 
@@ -188,7 +188,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0033.webp" alt="高聳入雲的安地斯積雪山脈" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0034.webp" alt="高山草甸上成群吃草的可愛羊駝" width="48%" />
 </p>
-<p align="center"><em>左圖：連綿不絕的安地斯雪山巨峰；右圖：印加古文明重要的馱運家畜安地斯羊駝。</em></p>
+<p align="center"><em>上圖：連綿不絕的安地斯雪山巨峰；下圖：印加古文明重要的馱運家畜安地斯羊駝。</em></p>
 
 在山脈以東，橫臥著世界上面積最大的平原與熱帶雨林——**亞馬遜雨林（Amazon Rainforest）**，大部分位於巴西境內。水量浩瀚的**亞馬遜河（Amazon River）**如巨蟒般穿行在繁茂的原始叢林間，其入海流量超過世界上其他任何大河！亞馬遜雨林被譽為**「地球之肺」**，為全球大氣提供大量氧氣，並孕育著數百萬種神奇的動植物。
 
@@ -196,7 +196,7 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0035.webp" alt="在熱帶雨林間蜿蜒穿行的亞馬遜河" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0036.webp" alt="雨林樹冠層羽毛鮮豔的金剛鸚鵡" width="48%" />
 </p>
-<p align="center"><em>左圖：浩瀚深遠的亞馬遜河流域；右圖：羽翼絢爛多彩的金剛鸚鵡穿梭在雨林樹冠。</em></p>
+<p align="center"><em>上圖：浩瀚深遠的亞馬遜河流域；下圖：羽翼絢爛多彩的金剛鸚鵡穿梭在雨林樹冠。</em></p>
 
 沿著安地斯山脊一路巡禮：
 - 在秘魯的高山雲霧之中，坐落著建於陡峭山脊之上的印加帝國空中堡壘——**馬丘比丘（Machu Picchu）**，巨石砌築的宮殿梯田令人嘆為觀止；
@@ -208,4 +208,4 @@
   <img src="images/CKHG_G2_U5_redrawn/image-0037.webp" alt="雲霧繚繞的印加天空之城馬丘比丘" width="48%" />
   <img src="images/CKHG_G2_U5_redrawn/image-0038.webp" alt="阿根廷潘帕斯大草原上策馬奔馳的高喬牛仔" width="48%" />
 </p>
-<p align="center"><em>左圖：世界新七大奇蹟之一的秘魯馬丘比丘古城；右圖：熱情灑脫的阿根廷潘帕斯草原牧牛文化。</em></p>
+<p align="center"><em>上圖：世界新七大奇蹟之一的秘魯馬丘比丘古城；下圖：熱情灑脫的阿根廷潘帕斯草原牧牛文化。</em></p>
