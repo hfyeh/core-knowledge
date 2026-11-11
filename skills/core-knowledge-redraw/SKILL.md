@@ -5,7 +5,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
 
 # Core Knowledge：每次完成一本圖片重繪
 
-一次呼叫完成一本：**選書／續做 → 依正文設計 → Chrome 外掛操作 Gemini web app → 圖文驗收 → filter-branch 清除原圖歷史 → commit → 驗證完成紀錄**。建立、修改或測試本 skill 不等於呼叫繪圖流程。
+一次呼叫完成一本：**選書／續做 → 依正文設計 → Chrome 外掛操作 Gemini web app → 圖文驗收 → 成品轉 WebP → filter-branch 清除原圖歷史 → commit → 驗證完成紀錄**。建立、修改或測試本 skill 不等於呼叫繪圖流程。
 
 ## 執行環境與呼叫
 
@@ -37,7 +37,15 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
 ## 完成一本
 
 10. 所有圖稿驗收後才修改這本 Markdown 的引用、錯置圖說與必要的相鄰文字。重用本次新繪製的相同動物圖可以，但每個位置都要列入 manifest。不要沿用原書圖片填補缺圖；不能把一批生成成功當成全書完成。
-11. 執行 `workflow.py --repo <repo> verify --manifest <manifest>`。先以 `scripts/build_site.py --preview-manifest <manifest>` 產生本機預覽，再以 Chrome 實際開啟閱讀頁與總覽，驗證內容區的圖片數、載入、章節錨點、表格及裁切，保存截圖。這一步不產生 commit。
+11. **成品一律轉成 WebP 才算完稿。** 全部位置的視覺驗收通過、Markdown 引用改好之後執行：
+
+    ```sh
+    python3 "$skill_dir/scripts/webp.py" --repo "$repo_root" --manifest '<manifest>'
+    ```
+
+    它把 manifest 內每張成品轉成同名 `.webp`（品質 90）、同步改寫本書 Markdown 與 manifest 的 URL／SHA-256、驗證後刪除 PNG；重跑不會重複轉檔。之後的驗證、預覽、提交都以 WebP 為準，不提交 PNG 成品。母圖與裁切草稿只留在本機（`.gitignore` 已排除 `source/` 內的圖檔與 `drafts/`），不要 `git add -f`；manifest 仍記錄其路徑、提示詞與對話 URL。
+
+    接著執行 `workflow.py --repo <repo> verify --manifest <manifest>`。先以 `scripts/build_site.py --preview-manifest <manifest>` 產生本機預覽，再以 Chrome 實際開啟閱讀頁與總覽，驗證內容區的圖片數、載入、章節錨點、表格及裁切，保存截圖。這一步不產生 commit。
 12. **進行歷史清除前必讀** [references/git-history.md](references/git-history.md)。先產生並檢查 `purge.py plan`，再執行 `apply`；舊路徑要精確到檔案，納入核實過的歷史別名。共享圖片、其他 dirty tracked／staged 工作、既有 rewrite 備份或並行 Git 操作必須先解決，不能為了完成而清掉別人的工作。
 13. 使用者指示延後清除歷史時，跳過第 12 點，改執行 `prepare-complete --defer-history`（見 [state.md](references/state.md)）後提交。否則原圖歷史及物件清除成功後，執行：
 
@@ -45,7 +53,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
     python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" prepare-complete --manifest '<manifest>' --audit '<history-audit>'
     ```
 
-    將該書、其新圖、manifest／registry、驗收與 cleanup 紀錄加入同一個 scoped commit；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。把命令輸出的 `Redraw-Book:`、`Redraw-Run:` trailers 原樣寫入 commit body。**Commit hash 會被下一次 filter-branch 改寫，不能用它作唯一完成判據。**
+    將該書、其 WebP 新圖、manifest／registry、驗收與 cleanup 紀錄加入同一個 scoped commit（母圖不入庫）；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。把命令輸出的 `Redraw-Book:`、`Redraw-Run:` trailers 原樣寫入 commit body。**Commit hash 會被下一次 filter-branch 改寫，不能用它作唯一完成判據。**
 14. 提交後驗證：本 run trailer 可在歷史找到、新圖與引用完整、正式建置成功、原圖路徑／物件不存在、tracked index 無本次遺漏，其他工作仍保留；再執行 `next` 確認選書不會重複本書。只回報下一本名稱，不開始下一本。
 
 使用者已授權此 repo **每本完成後的本機 filter-branch 與 commit**，無須重問同一授權；這不包括 push、force-push、改動遠端或刪除其他書的資料。工具自動審核若拒絕某操作，保留可接續進度並採安全替代；不可換通道繞過拒絕。

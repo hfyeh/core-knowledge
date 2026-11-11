@@ -46,7 +46,7 @@
     "conversation": "實際 Gemini 對話 URL",
     "items": ["image-0001"],
     "layout": [1, 1],
-    "source": "已下載的母圖路徑",
+    "source": "已下載的母圖路徑（檔案只留本機，不入 Git）",
     "status": "downloaded"
   }]
 }
@@ -67,7 +67,7 @@
 }
 ```
 
-items 的 `new_url`、`sha256` 及視覺驗收缺一即未完成。相同新圖重用多次仍保留每個圖片位置。普通圖片連結、HTML／reference 圖片也各有位置；重排段落後以引用多重集合核對，不能要求新舊位置順序相同。
+items 的 `new_url`、`sha256` 及視覺驗收缺一即未完成。完稿的 `new_url` 指向 `scripts/webp.py` 產生的 `.webp`，`sha256` 是 WebP 檔的雜湊；該腳本在 manifest 記下 `artwork_format`。相同新圖重用多次仍保留每個圖片位置。普通圖片連結、HTML／reference 圖片也各有位置；重排段落後以引用多重集合核對，不能要求新舊位置順序相同。
 
 狀態可逐步記為 `in_progress`、`art_ready`、`verified`、`history_in_progress`、`history_cleaned`；blocked 時記錄阻礙、下一步與已保存資料。收到 halt 時停止後續操作；每次送出生成或下載前就落盤，以免停止後才需要額外操作。
 

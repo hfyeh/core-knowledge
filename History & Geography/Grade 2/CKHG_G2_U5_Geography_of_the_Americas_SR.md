@@ -2,10 +2,10 @@
 
 **作者**：蘿西・麥考密克（Rosie McCormick）
 
-![美洲自然風貌與神奇物種薈萃](images/CKHG_G2_U5_redrawn/image-0001.png)
+![美洲自然風貌與神奇物種薈萃](images/CKHG_G2_U5_redrawn/image-0001.webp)
 *從中美洲雨林裡半透明的玻璃蛙，到南美洲浩瀚磅礴的伊瓜蘇大瀑布，美洲展現了無窮的地理魅力。*
 
-![美洲大陸地形與多樣生態景觀](images/CKHG_G2_U5_redrawn/image-0002.png)
+![美洲大陸地形與多樣生態景觀](images/CKHG_G2_U5_redrawn/image-0002.webp)
 *美洲橫跨南北半球，包含北美洲、中美洲與南美洲，擁有世界上最豐富多元的自然生態與燦爛文化。*
 
 ---
@@ -24,7 +24,7 @@
 
 地圖有著各種不同的大小、形狀與繽紛色彩，能向我們展示世間萬物的豐富地理面貌。有些地圖指引我們如何前往市區公園；有些地圖標示出高山、深谷與奔騰的河流等自然地貌；有些地圖則為我們提供即時的氣象與風雨預報。
 
-![地圖上的羅盤方位標與核心要素](images/CKHG_G2_U5_redrawn/image-0003.png)
+![地圖上的羅盤方位標與核心要素](images/CKHG_G2_U5_redrawn/image-0003.webp)
 *羅盤方位標清楚指引東、南、西、北四大基本方向，引導我們在地球表面定位方向。*
 
 在地圖上，人們習慣使用生動的**「圖例符號」**來代表特定的人文地標與自然景物：
@@ -33,12 +33,12 @@
 - 微縮的小圖標能指引機場、露營地、國家森林與縱橫交錯的鐵路軌道；
 - 三角形符號常常用來標示高聳的山峰。
 
-![虛構島國地圖上的常見符號與圖例說明](images/CKHG_G2_U5_redrawn/image-0004.png)
+![虛構島國地圖上的常見符號與圖例說明](images/CKHG_G2_U5_redrawn/image-0004.webp)
 *透過查閱地圖邊角的「圖例說明」（Legend / Key），讀者能迅速解讀地圖上的符號意涵。*
 
 在地圖角落，通常還繪製有一枚優雅的「羅盤方位標」（Compass rose），清晰指引出東、南、西、北四大基本方向；此外，地圖上的「比例尺」（Map scale）能幫助我們測算地圖上的一英吋或一公分，究竟相當於現實大地上的多少英里或公里。
 
-![北美洲地圖：美國與加拿大](images/CKHG_G2_U5_redrawn/image-0005.png)
+![北美洲地圖：美國與加拿大](images/CKHG_G2_U5_redrawn/image-0005.webp)
 *北美洲大陸上幅員遼闊的兩大友邦：美利堅合眾國與加拿大。*
 
 ---
@@ -49,53 +49,53 @@
 
 清晨，你們駕車駛過浩瀚奔騰的**密西西比河（Mississippi River）**。只見水面上馬力強勁的拖船正推擠著一艘艘載重巨大的平底駁船在河道上往來穿梭。媽媽告訴你：這些駁船正載運著來自大平原的豐收穀物，以及來自各地的原油與煤炭，送往沿海大港銷往全世界。
 
-![浩瀚的密西西比河上繁忙推運貨物的拖船與駁船](images/CKHG_G2_U5_redrawn/image-0006.png)
+![浩瀚的密西西比河上繁忙推運貨物的拖船與駁船](images/CKHG_G2_U5_redrawn/image-0006.webp)
 *密西西比河是北美水運的大動脈，源源不絕地將腹地物資輸往全球市場。*
 
 全美一共有五十個州。在漫長的車程中，你們接連穿過了印第安納州、肯塔基州，進入了西維吉尼亞州。抬頭望向遠方天際線，只見被晨霧溫柔籠罩的**阿帕拉契山脈（Appalachian Mountains）**如波浪般在車窗外綿延起伏。
 
-![晨霧裊繞、林木蔥鬱的阿帕拉契山脈](images/CKHG_G2_U5_redrawn/image-0007.png)
+![晨霧裊繞、林木蔥鬱的阿帕拉契山脈](images/CKHG_G2_U5_redrawn/image-0007.webp)
 *阿帕拉契山脈是北美洲東部古老而起伏平緩的山系，擁有豐富的森林與煤炭資源。*
 
 經過三天的長途奔馳，你們向北穿越了俄亥俄州與賓夕法尼亞州，於傍晚時分抵達了浩瀚的**伊利湖（Lake Erie）**湖畔。伊利湖是北美著名的五大湖（Great Lakes）之一，湖面寬廣無垠，洶湧的浪濤拍打著湖岸，聽起來簡直就像置身在大洋邊緣一樣震撼！
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0008.png" alt="波濤洶湧的伊利湖岸" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0009.png" alt="五大湖巨型散裝貨輪" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0008.webp" alt="波濤洶湧的伊利湖岸" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0009.webp" alt="五大湖巨型散裝貨輪" width="48%" />
 </p>
 <p align="center"><em>左圖：碧波浩瀚的伊利湖宛如內陸海洋；右圖：往返於美加五大湖水道間的巨型散裝貨輪。</em></p>
 
 隔天清晨，你們順利辦理通關手續跨過國界，正式抵達了北方友邦——**加拿大（Canada）**！加拿大是全世界土地面積第二大的國家，僅次於俄羅斯。加拿大在行政區劃上劃分為十個省（Provinces）與三個特別行政區（Territories）。
 
-![加拿大地圖：橫跨三大洋的遼闊國土](images/CKHG_G2_U5_redrawn/image-0010.png)
+![加拿大地圖：橫跨三大洋的遼闊國土](images/CKHG_G2_U5_redrawn/image-0010.webp)
 *加拿大國土橫跨大西洋、太平洋與北冰洋三大洋，幅員極其遼闊。*
 
 你很快發現：儘管加拿大的國土面積比美國還要遼闊，但其總人口卻遠遠少於美國。這是因為加拿大廣袤的北部地區在漫長的嚴冬中極度酷寒冰封，絕大多數加拿大人都居住在靠近美加邊界的南部狹長溫暖地帶。然而，加拿大原住民因紐特人（Inuit）卻世代生息繁衍在遙遠的北極圈凍原上，與威武的北極熊相伴。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0011.png" alt="北極凍原上的因紐特人與北極熊" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0012.png" alt="嚴寒冰雪中傳統的圓頂雪屋" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0011.webp" alt="北極凍原上的因紐特人與北極熊" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0012.webp" alt="嚴寒冰雪中傳統的圓頂雪屋" width="48%" />
 </p>
 <p align="center"><em>左圖：因紐特原住民穿著厚實獸皮大衣，在極地與北極熊共存；右圖：昔日北極先民利用緊實雪塊搭建的避風雪屋（Igloo）。</em></p>
 
 向西望去，雄奇壯麗的**落磯山脈（Rocky Mountains）**拔地而起，冰川湖泊在陽光下泛著綠松石般迷人的純淨色澤；野生駝鹿在茂密的松樹針葉林間悠閒漫步。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0013.png" alt="壯麗的加拿大落磯山脈與冰川湖泊" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0014.png" alt="穿行於加拿大針葉林間的野生駝鹿" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0013.webp" alt="壯麗的加拿大落磯山脈與冰川湖泊" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0014.webp" alt="穿行於加拿大針葉林間的野生駝鹿" width="48%" />
 </p>
 <p align="center"><em>左圖：落磯山脈積雪冰川與碧綠湖泊；右圖：北美森林中體型碩大的野生駝鹿。</em></p>
 
 在加拿大西北部的三個特別行政區——育空地區、西北地區與努納福特地區，冬季漫長而寒冷。每逢晴朗冬夜，天空中常會綻放出夢幻般舞動的璀璨**北極光（Aurora Borealis）**，如綠色與紫色的光綢在夜空起舞！
 
-![加拿大北部夜空中絢麗舞動的北極光](images/CKHG_G2_U5_redrawn/image-0015.png)
+![加拿大北部夜空中絢麗舞動的北極光](images/CKHG_G2_U5_redrawn/image-0015.webp)
 *夢幻的北極光在高緯度晴朗夜空綻放，是地球上最壯麗的自然天文奇景之一。*
 
 加拿大是一個擁有兩種官方語言的雙語國家——**英語與法語**。在魁北克省的蒙特婁等大城市，街頭路牌與商店招牌皆以法語標註。最終，你們的自駕之旅抵達了加拿大的政治心臟——首都**渥太華（Ottawa）**，巍峨哥德式的國會大廈倒映在清澈的運河水面上。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0016.png" alt="蒙特婁街頭的英法雙語路牌" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0017.png" alt="渥太華國會大廈與和平塔" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0016.webp" alt="蒙特婁街頭的英法雙語路牌" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0017.webp" alt="渥太華國會大廈與和平塔" width="48%" />
 </p>
 <p align="center"><em>左圖：體現多元文化融合的英法雙語標識；右圖：加拿大聯邦政府所在地渥太華國會大廈。</em></p>
 
@@ -105,30 +105,30 @@
 
 在美國的南方邊界，橫臥著色彩繽紛、歷史悠久的鄰邦——**墨西哥（Mexico）**。
 
-![墨西哥地理位置與自然風貌地圖](images/CKHG_G2_U5_redrawn/image-0018.png)
+![墨西哥地理位置與自然風貌地圖](images/CKHG_G2_U5_redrawn/image-0018.webp)
 *墨西哥北接美國，南連中美洲，西臨太平洋，東瀕墨西哥灣與加勒比海。*
 
 五百年前，墨西哥的大部分土地由強大的美洲原住民帝國——**阿茲特克帝國（Aztec）**統治，他們的末代皇帝蒙特祖馬二世（Moctezuma II）坐鎮在湖泊中央金碧輝煌的都城特諾奇蒂特蘭。
 
-![頭戴華麗綠咬鵑羽冠的阿茲特克皇帝蒙特祖馬二世](images/CKHG_G2_U5_redrawn/image-0019.png)
+![頭戴華麗綠咬鵑羽冠的阿茲特克皇帝蒙特祖馬二世](images/CKHG_G2_U5_redrawn/image-0019.webp)
 *蒙特祖馬二世統治著擁有巨型金字塔、浮島農田與數十萬人口的繁華水上名都。*
 
 1519 年，西班牙征服者埃爾南・科爾特斯（Hernán Cortés）率領裝備火槍、鐵甲與戰馬的西班牙軍團入侵墨西哥，最終攻陷並摧毀了這座水上名城。西班牙人在阿茲特克神廟的廢墟上，用拆毀的巨石建立起了一座充滿歐式風情的殖民地新都——這就是今天的**墨西哥城（Mexico City）**。
 
-![西班牙征服者科爾特斯率領軍隊進軍特諾奇蒂特蘭](images/CKHG_G2_U5_redrawn/image-0020.png)
+![西班牙征服者科爾特斯率領軍隊進軍特諾奇蒂特蘭](images/CKHG_G2_U5_redrawn/image-0020.webp)
 *西班牙人的到來徹底改變了美洲的歷史命運，開啟了長達三百年的殖民時代。*
 
 如果蒙特祖馬皇帝今天漫步在墨西哥城，他定會大吃一驚！在昔日特諾奇蒂特蘭的中央廣場上，聳立著巨大的憲法廣場（索卡洛）與宏偉的墨西哥城主教座堂；而在街道各處，穿著傳統服飾的街頭樂隊——**流浪樂手（Mariachi）**正彈奏著吉他、吹響小號，歡快地演奏著動人的傳統民謠。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0021.png" alt="墨西哥城憲法廣場與宏偉的主教座堂" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0022.png" alt="身著刺繡禮服與寬檐帽的流浪樂手樂隊" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0021.webp" alt="墨西哥城憲法廣場與宏偉的主教座堂" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0022.webp" alt="身著刺繡禮服與寬檐帽的流浪樂手樂隊" width="48%" />
 </p>
 <p align="center"><em>左圖：在阿茲特克廢墟上建立的墨西哥城歷史中心；右圖：熱情奔放的墨西哥傳統流浪音樂樂隊。</em></p>
 
 走出繁華的大都市，現代墨西哥已發展出實力雄厚的現代工業。數以千計的工廠日夜組裝汽車、電視機、智慧型手機與電腦晶片；同時，墨西哥南部的熱帶田園盛產多汁的熱帶水果與濃郁的咖啡，展示出傳統文化與現代工業和諧共存的活力。
 
-![現代化汽車組裝流水線工廠](images/CKHG_G2_U5_redrawn/image-0023.png)
+![現代化汽車組裝流水線工廠](images/CKHG_G2_U5_redrawn/image-0023.webp)
 *現代墨西哥是全球重要的高科技與汽車製造基地，工業產品暢銷全球。*
 
 ---
@@ -137,40 +137,40 @@
 
 沿著墨西哥狹長的國土向南前進，我們來到了一條連接北美洲與南美洲的狹窄陸橋——**中美洲（Central America）**。中美洲由七個生氣蓬勃的小國家組成：瓜地馬拉、貝里斯、宏都拉斯、薩爾瓦多、尼加拉瓜、哥斯大黎加與巴拿馬。
 
-![中美洲七國地理形勢地圖](images/CKHG_G2_U5_redrawn/image-0024.png)
+![中美洲七國地理形勢地圖](images/CKHG_G2_U5_redrawn/image-0024.webp)
 *中美洲宛如一條綠色絲帶，將兩大洲緊密相連，左攬太平洋、右抱加勒比海。*
 
 在瓜地馬拉北部密林深處，沉睡著美洲古文明的另一大奇蹟——**馬雅文明（Maya）**的宏偉遺跡。梯形巨石金字塔直插雲霄，原住民馬雅後裔至今依然穿著五彩斑斕的手工編織傳統服飾。
 
-![瓜地馬拉蒂卡爾國家公園叢林中的馬雅金字塔神廟](images/CKHG_G2_U5_redrawn/image-0025.png)
+![瓜地馬拉蒂卡爾國家公園叢林中的馬雅金字塔神廟](images/CKHG_G2_U5_redrawn/image-0025.webp)
 *古馬雅人在天文曆法、數學與石造金字塔建築上達到了令人驚嘆的高度。*
 
 瓜地馬拉以東的**貝里斯（Belize）**，大部分國土覆蓋著濃密森林，沿海分布著西半球最大的珊瑚礁堡礁，是熱帶海洋魚類、海龜與潛水愛好者的夢幻天堂。
 
-![貝里斯加勒比海純淨蔚藍的大堡礁水域](images/CKHG_G2_U5_redrawn/image-0026.png)
+![貝里斯加勒比海純淨蔚藍的大堡礁水域](images/CKHG_G2_U5_redrawn/image-0026.webp)
 *清澈見底的綠松石色海水與絢麗珊瑚礁，構成了中美洲最珍貴的海洋生態保護區。*
 
 **薩爾瓦多**是中美洲面積最小、人口最稠密的國家，境內分布著二十多座火山，被稱為「火山之國」；**宏都拉斯**則以綿延起伏的高原與優質的高山咖啡種植園享譽國際。
 
-![壯麗的火山山巒與半山腰上的翠綠咖啡種植園](images/CKHG_G2_U5_redrawn/image-0027.png)
+![壯麗的火山山巒與半山腰上的翠綠咖啡種植園](images/CKHG_G2_U5_redrawn/image-0027.webp)
 *肥沃的火山灰土壤為中美洲培育出香氣濃郁的高品質咖啡豆。*
 
 **尼加拉瓜**是中美洲面積最大的國家，境內坐落著巨大的尼加拉瓜湖。令人驚奇的是，這座淡水湖中生活著世界上極其罕見的淡水牛鯊！而緊鄰其南邊的**哥斯大黎加（Costa Rica）**，則是全球生態保育的典範。這個國家沒有常備軍隊，將大片國土劃為國家公園，保護著熱帶雨林中嘴巴巨大的彩虹巨嘴鳥（Toucan）與動作慢吞吞的可愛樹懶。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0028.png" alt="枝頭鮮豔的彩虹巨嘴鳥" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0029.png" alt="倒掛在樹枝上慢吞吞吃樹葉的三趾樹懶" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0028.webp" alt="枝頭鮮豔的彩虹巨嘴鳥" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0029.webp" alt="倒掛在樹枝上慢吞吞吃樹葉的三趾樹懶" width="48%" />
 </p>
 <p align="center"><em>左圖：擁有巨大繽紛鳥喙的巨嘴鳥；右圖：哥斯大黎加雨林生態的超級明星野生樹懶。</em></p>
 
 中美洲最南端的國家是**巴拿馬（Panama）**。這條最狹窄處僅幾十英里的地峽上，坐落著舉世聞名的工程奇蹟——**巴拿馬運河（Panama Canal）**！這條人工開鑿的大運河連通了大西洋與太平洋，使得來往巨輪再也無需冒著巨浪繞行南美洲凶險的合恩角，航程足足縮短了數千英里！
 
-![巨大貨櫃輪正在通過巴拿馬運河的水閘階梯系統](images/CKHG_G2_U5_redrawn/image-0030.png)
+![巨大貨櫃輪正在通過巴拿馬運河的水閘階梯系統](images/CKHG_G2_U5_redrawn/image-0030.webp)
 *巴拿馬運河是全球海上貿易的十字路口，透過精密的注水水閘調節船隻跨越大洋。*
 
 在中美洲東北方的溫暖海域中，灑落著數千座由白沙灘、搖曳椰子樹與清澈海水構成的**加勒比海群島（West Indies / Caribbean Islands）**，巴哈馬、古巴、牙買加與波多黎各等島嶼常年陽光明媚，是世界著名的熱帶度假勝地。
 
-![加勒比海島嶼純白的細沙灘與搖曳棕櫚樹](images/CKHG_G2_U5_redrawn/image-0031.png)
+![加勒比海島嶼純白的細沙灘與搖曳棕櫚樹](images/CKHG_G2_U5_redrawn/image-0031.webp)
 *加勒比海群島以宜人的熱帶氣候、明媚海景與多元融合的音樂舞蹈風靡全球。*
 
 ---
@@ -179,22 +179,22 @@
 
 穿過巴拿馬地峽，我們正式踏上了地形磅礴雄奇的第四大洲——**南美洲（South America）**。南美洲一共包含十二個獨立國家與法屬圭亞那。
 
-![南美洲地形與主要國家地圖](images/CKHG_G2_U5_redrawn/image-0032.png)
+![南美洲地形與主要國家地圖](images/CKHG_G2_U5_redrawn/image-0032.webp)
 *南美洲西起高聳的安地斯山脈，東至遼闊的亞馬遜盆地與大西洋。*
 
 沿著南美洲西海岸縱貫全洲的，是世界上最長的大陸山脈——**安地斯山脈（Andes Mountains）**，全長超過四千五百英里（約 7,200 公里）。最高峰阿空加瓜山海拔逼近七千公尺，峰頂終年覆蓋著萬年冰川，而耐寒的安地斯羊駝（Llama）則在稀薄空氣的高山草甸上悠閒覓食。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0033.png" alt="高聳入雲的安地斯積雪山脈" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0034.png" alt="高山草甸上成群吃草的可愛羊駝" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0033.webp" alt="高聳入雲的安地斯積雪山脈" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0034.webp" alt="高山草甸上成群吃草的可愛羊駝" width="48%" />
 </p>
 <p align="center"><em>左圖：連綿不絕的安地斯雪山巨峰；右圖：印加古文明重要的馱運家畜安地斯羊駝。</em></p>
 
 在山脈以東，橫臥著世界上面積最大的平原與熱帶雨林——**亞馬遜雨林（Amazon Rainforest）**，大部分位於巴西境內。水量浩瀚的**亞馬遜河（Amazon River）**如巨蟒般穿行在繁茂的原始叢林間，其入海流量超過世界上其他任何大河！亞馬遜雨林被譽為**「地球之肺」**，為全球大氣提供大量氧氣，並孕育著數百萬種神奇的動植物。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0035.png" alt="在熱帶雨林間蜿蜒穿行的亞馬遜河" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0036.png" alt="雨林樹冠層羽毛鮮豔的金剛鸚鵡" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0035.webp" alt="在熱帶雨林間蜿蜒穿行的亞馬遜河" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0036.webp" alt="雨林樹冠層羽毛鮮豔的金剛鸚鵡" width="48%" />
 </p>
 <p align="center"><em>左圖：浩瀚深遠的亞馬遜河流域；右圖：羽翼絢爛多彩的金剛鸚鵡穿梭在雨林樹冠。</em></p>
 
@@ -205,7 +205,7 @@
 - 阿根廷擁有肥沃遼闊的**潘帕斯大草原（Pampas）**，驍勇善戰的阿根廷高喬牛仔（Gaucho）在無垠大草原上放牧成千上萬頭優質肉牛。
 
 <p align="center">
-  <img src="images/CKHG_G2_U5_redrawn/image-0037.png" alt="雲霧繚繞的印加天空之城馬丘比丘" width="48%" />
-  <img src="images/CKHG_G2_U5_redrawn/image-0038.png" alt="阿根廷潘帕斯大草原上策馬奔馳的高喬牛仔" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0037.webp" alt="雲霧繚繞的印加天空之城馬丘比丘" width="48%" />
+  <img src="images/CKHG_G2_U5_redrawn/image-0038.webp" alt="阿根廷潘帕斯大草原上策馬奔馳的高喬牛仔" width="48%" />
 </p>
 <p align="center"><em>左圖：世界新七大奇蹟之一的秘魯馬丘比丘古城；右圖：熱情灑脫的阿根廷潘帕斯草原牧牛文化。</em></p>

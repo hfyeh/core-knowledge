@@ -1,6 +1,6 @@
 # 美洲原住民 (Native Americans)
 
-![封面](images/CKHG_GK_U2_redrawn/cover.png)
+![封面](images/CKHG_GK_U2_redrawn/cover.webp)
 
 *▲ 幼兒園歷史與地理讀本：美洲原住民；封面為三地景觀的拼接示意*
 
@@ -24,17 +24,17 @@
 
 ## 第一章：東部林地的「小野兔」
 
-![小野兔在長屋外整理柴火](images/CKHG_GK_U2_redrawn/ch01_little_rabbit_wood.png)
+![小野兔在長屋外整理柴火](images/CKHG_GK_U2_redrawn/ch01_little_rabbit_wood.webp)
 
 *▲ 小男孩「小野兔」（Little Rabbit）在長屋外整理柴火。*
 
 在一個陽光明媚的日子裡，小男孩「小野兔」（Little Rabbit）正在自家長屋外的空地上整理柴火。他的父親、叔叔與哥哥都進森林打獵去了。小野兔的年紀還不夠大，沒辦法跟著大家一起去打獵。每次被留在村子裡時，他心裡總是有些難過。
 
 > **知識小百科：長屋（Longhouse）**  
-> ![長屋](images/CKHG_GK_U2_redrawn/ch01_longhouse.png)  
+> ![長屋](images/CKHG_GK_U2_redrawn/ch01_longhouse.webp)  
 > 長屋全由木材搭建而成。通常會有好幾個家族共同生活在同一棟寬敞的長屋之中。
 
-![打獵歸來的獵隊](images/CKHG_GK_U2_redrawn/ch01_hunters_return.png)
+![打獵歸來的獵隊](images/CKHG_GK_U2_redrawn/ch01_hunters_return.webp)
 
 *▲ 家人帶著收穫返村；插圖以包裹與提籃呈現獵物，並未逐一畫出鹿與火雞。*
 
@@ -42,18 +42,18 @@
 
 > **知識小百科：獵物的多種用途**  
 > 美洲原住民將打獵得來的獸肉作為糧食；將厚實的獸毛皮製成禦寒保暖的毛毯；堅韌的皮革則用來縫製衣物與莫卡辛軟皮鞋。  
-> ![鹿皮毛毯](images/CKHG_GK_U2_redrawn/ch01_deer_blanket.png)  
+> ![鹿皮毛毯](images/CKHG_GK_U2_redrawn/ch01_deer_blanket.webp)  
 > *▲ 鹿皮毛毯*  
-> ![莫卡辛軟皮鞋](images/CKHG_GK_U2_redrawn/ch01_moccasins.png)  
+> ![莫卡辛軟皮鞋](images/CKHG_GK_U2_redrawn/ch01_moccasins.webp)  
 > *▲ 莫卡辛軟皮鞋（Moccasins）*
 
-![迎接打獵歸來的家人](images/CKHG_GK_U2_redrawn/ch01_family_welcome.png)
+![迎接打獵歸來的家人](images/CKHG_GK_U2_redrawn/ch01_family_welcome.webp)
 
 *▲ 小野兔開心地迎向家人。*
 
 看著家人朝自己走來，小野兔臉上露出了燦爛的笑容。父親輕輕拍了拍他的頭，哥哥興奮地向他展示剛抓到的火雞。小野兔心裡明白，打獵對全家人來說是一件多麼重要的大事。
 
-![父親溫柔安慰小野兔](images/CKHG_GK_U2_redrawn/ch01_father_comforts.png)
+![父親溫柔安慰小野兔](images/CKHG_GK_U2_redrawn/ch01_father_comforts.webp)
 
 *▲ 父親鼓勵小野兔，答應他長大後就能一起出發打獵。*
 
@@ -65,23 +65,23 @@
 
 ## 第二章：「小野兔」去釣魚
 
-![小野兔隨母親來到河畔](images/CKHG_GK_U2_redrawn/ch02_river_morning.png)
+![小野兔隨母親來到河畔](images/CKHG_GK_U2_redrawn/ch02_river_morning.webp)
 
 *▲ 清晨，小野兔隨母親來到河畔釣魚與取水。*
 
 隔天一大清早，小野兔跟著母親來到清澈的河畔。雖然他現在還不能跟著獵隊去打獵，但他早已學會如何利用魚線與鹿骨雕琢出的骨鉤來釣魚。河水冰涼刺骨，母親開始用編織的大籃子裝取乾淨的河水，準備帶回村子作為飲用與烹飪之用。
 
 > **知識小百科：原住民的垂釣**  
-> ![骨魚鉤](images/CKHG_GK_U2_redrawn/ch02_bone_hooks.png)  
+> ![骨魚鉤](images/CKHG_GK_U2_redrawn/ch02_bone_hooks.webp)  
 > 美洲原住民有時會使用魚線與獸骨魚鉤釣魚。他們會在骨鉤上掛上魚兒愛吃的美食作為誘餌。
 
-![在獨木舟旁專注垂釣](images/CKHG_GK_U2_redrawn/ch02_fishing_by_canoe.png)
+![在獨木舟旁專注垂釣](images/CKHG_GK_U2_redrawn/ch02_fishing_by_canoe.webp)
 
 *▲ 小野兔在停泊的獨木舟旁專注垂釣。*
 
 小野兔專注地在岸邊垂釣。河岸邊停放著一艘獨木舟，那是全家人在河上往來航行時使用的交通工具。船艙裡平放著兩支木槳。這艘獨木舟是小野兔的父親與叔叔親手砍伐樹木削鑿而成的。小野兔最喜歡和哥哥一起划著小舟逆流而上，利用魚網捕撈肥美的游魚。
 
-![大魚上鉤！](images/CKHG_GK_U2_redrawn/ch02_big_fish_hooked.png)
+![大魚上鉤！](images/CKHG_GK_U2_redrawn/ch02_big_fish_hooked.webp)
 
 *▲ 釣線猛然一沉，一條肥大的溪鱒上鉤了！*
 
@@ -91,10 +91,10 @@
 「我馬上就來！」他開心地大聲回應。
 
 > **知識小百科：美洲紅點鮭／溪鱒（Brook trout）**  
-> ![美洲紅點鮭／溪鱒](images/CKHG_GK_U2_redrawn/ch02_brook_trout.png)  
+> ![美洲紅點鮭／溪鱒](images/CKHG_GK_U2_redrawn/ch02_brook_trout.webp)  
 > 溪鱒棲息在美國東部的清澈淡水河流中，體型最長可長到近三英尺（約 90 公分）。
 
-![滿載收穫踏上歸途](images/CKHG_GK_U2_redrawn/ch02_walking_home.png)
+![滿載收穫踏上歸途](images/CKHG_GK_U2_redrawn/ch02_walking_home.webp)
 
 *▲ 小野兔帶著大魚與採集的野莓，興奮地走在回村的林間小徑上。*
 
@@ -104,23 +104,23 @@
 
 ## 第三章：美國西南部的烏娜與藍
 
-![古代普韋布洛石造聚落](images/CKHG_GK_U2_redrawn/ch03_ancestral_pueblo.png)
+![古代普韋布洛石造聚落](images/CKHG_GK_U2_redrawn/ch03_ancestral_pueblo.webp)
 
 *▲ 古代普韋布洛人（Ancestral Pueblo）建造的宏偉石造建築群。*
 
 很久很久以前，在如今稱為新墨西哥州的地方，生活著一群美洲原住民，他們屬於「古代普韋布洛人」（Ancestral Pueblo，古印地安農耕族群）。古代普韋布洛人在當地建造了外型神似現代公寓大樓的巨型石造建築群。建築內部劃分出許多房間供不同家庭居住，其中還包含用於部落聚會與神聖儀式的地下集會所——奇瓦（Kiva）。絕大多數的生活空間都連結在同一座建築群中。在其中一座建築裡，住著一位名叫烏娜（Una）的女孩。
 
 > **知識小百科：查科峽谷（Chaco Canyon）**  
-> ![查科峽谷遺址與奇瓦的簡化示意](images/CKHG_GK_U2_redrawn/ch03_chaco_canyon.png)  
+> ![查科峽谷遺址與奇瓦的簡化示意](images/CKHG_GK_U2_redrawn/ch03_chaco_canyon.webp)  
 > 數百年間，古代普韋布洛人世世代代生活在新墨西哥州北部的查科峽谷。如今，世人依然能走訪這處古老文明的聚落遺址。
 
-![烏娜攀爬木梯拜訪好友](images/CKHG_GK_U2_redrawn/ch03_una_climbing_ladders.png)
+![烏娜攀爬木梯拜訪好友](images/CKHG_GK_U2_redrawn/ch03_una_climbing_ladders.webp)
 
 *▲ 烏娜靈活地攀爬木梯，穿梭拜訪住在不同樓層的朋友。*
 
 烏娜最喜歡在不同樓層之間穿梭跑動，拜訪住在各處的同齡好友。她靈活地抓著木梯上上下下，爬得飛快。
 
-![冬夜在家中爐火旁聽故事](images/CKHG_GK_U2_redrawn/ch03_campfire_stories.png)
+![冬夜在家中爐火旁聽故事](images/CKHG_GK_U2_redrawn/ch03_campfire_stories.webp)
 
 *▲ 寒冷冬夜裡，烏娜與藍在溫暖的家中爐火旁分享故事。*
 
@@ -129,10 +129,10 @@
 當冬天的夜晚變得極度嚴寒時，烏娜與藍會依偎在家中的爐火旁取暖。白晝時分，他們往往需要花上好幾個小時外出撿拾散落各地的柴火。
 
 > **知識小百科：珍貴的柴火**  
-> ![高原上的珍貴柴火](images/CKHG_GK_U2_redrawn/ch03_firewood.png)  
+> ![高原上的珍貴柴火](images/CKHG_GK_U2_redrawn/ch03_firewood.webp)  
 > 在乾燥少樹的高原上木材相當寶貴，採集來的柴火通常只在最嚴寒刺骨的冬夜裡焚燒取暖。
 
-![春回大地追逐嬉戲](images/CKHG_GK_U2_redrawn/ch03_spring_racing.png)
+![春回大地追逐嬉戲](images/CKHG_GK_U2_redrawn/ch03_spring_racing.webp)
 
 *▲ 初春綠意萌發，烏娜和藍在長出零星新草的高原上歡快奔跑。*
 
@@ -142,71 +142,71 @@
 
 ## 第四章：烏娜與藍歡慶春天
 
-![初春翻土與播種玉米](images/CKHG_GK_U2_redrawn/ch04_planting_corn.png)
+![初春翻土與播種玉米](images/CKHG_GK_U2_redrawn/ch04_planting_corn.webp)
 
 *▲ 烏娜跟隨母親與姊姊翻鬆泥土，開闢壟溝播種玉米、南瓜與豆類。*
 
 到了初春時節，烏娜就沒有那麼多空閒時間可以和藍四處玩耍了。她必須跟隨母親與姊姊們一同下田勞動，細心翻鬆泥土，為播撒玉米種子做好準備。烏娜幫忙掘鬆堅硬的土層，並整齊地開闢出一道道筆直的播種溝壟。  
 在播撒玉米種子的壟溝旁，她們還會搭配種下南瓜與豆類的種子。
 
-![春播後感謝雨水的故事示意](images/CKHG_GK_U2_redrawn/ch04_kokopelli_ceremony.png)
+![春播後感謝雨水的故事示意](images/CKHG_GK_U2_redrawn/ch04_kokopelli_ceremony.webp)
 
 *▲ 故事中的家人於春播後相聚，盼望雨水滋潤田地；插圖不重現特定族群的神聖儀式。*
 
 在這個故事裡，春播結束之後，家人們相聚慶祝，盼望雨水滋潤田地。烏娜也聽過可可佩利（Kokopelli）吹笛的傳說。美國西南部的吹笛者形象具有多種文化意義，不宜一概解釋為所有古代普韋布洛人共同信奉的「雨神」；本書保留孩子把笛音、春風與雨水連在一起的故事想像。[^flute-player]
 
 > **故事聯想：春風與笛音**  
-> ![峽谷春風與木笛的聯想示意](images/CKHG_GK_U2_redrawn/ch04_kokopelli_petroglyph.png)  
+> ![峽谷春風與木笛的聯想示意](images/CKHG_GK_U2_redrawn/ch04_kokopelli_petroglyph.webp)  
 > 藍曾經告訴過烏娜：每當春天微風吹拂穿過峽谷石縫時發出的呼呼聲響，其實就是可可佩利正在吹響他的魔笛呢！從那之後，每逢春天，烏娜都會佇足側耳傾聽那神秘美妙的笛聲。
 
-![烏娜在田間守護作物](images/CKHG_GK_U2_redrawn/ch04_watching_crops.png)
+![烏娜在田間守護作物](images/CKHG_GK_U2_redrawn/ch04_watching_crops.webp)
 
 *▲ 烏娜白天在田間看守作物，驅趕前來覓食的鳥雀與野兔。*
 
 在農作物茁壯生長的過程中，烏娜和其他女孩子會輪流在田間巡邏看守，驅趕那些試圖啄食幼苗的鳥雀與野兔等小型動物。同一時間，藍則跟著其他男孩一同跟隨長輩外出打獵。每當夜幕低垂，烏娜和藍總會並肩坐在繁星點點的清澈夜空下，興致勃勃地分享彼此一整天的冒險與收穫。
 
-![秋收豐收與感恩盛宴](images/CKHG_GK_U2_redrawn/ch04_harvesting_corn.png)
+![秋收豐收與感恩盛宴](images/CKHG_GK_U2_redrawn/ch04_harvesting_corn.webp)
 
 *▲ 烏娜與藍一起把成熟的玉米採收進提籃。*
 
 當作物終於金黃熟成迎來收割時，全村男女老少都會下田幫忙採收。大家將豐盛的農作物逐一採集並妥善分類儲藏。一部分作物會裝進由婦女和少女們採集絲蘭（Yucca）等強韌植物精心編織而成的精美提籃中，其餘的則整齊存放在巨大的石造儲藏室裡。秋收大功告成後，部落會舉辦一場盛況空前的感恩盛宴，烏娜和藍在這一天大快朵頤，直到肚子撐得飽飽的才心滿意足。
 
 > **知識小百科：神聖的「三姊妹」（The Three Sisters）**  
-> ![絲蘭編織提籃與三姊妹作物](images/CKHG_GK_U2_redrawn/ch04_three_sisters_basket.png)  
+> ![絲蘭編織提籃與三姊妹作物](images/CKHG_GK_U2_redrawn/ch04_three_sisters_basket.webp)  
 > 玉米、南瓜與豆類是古代普韋布洛人最核心的糧食作物。在美洲原住民農業中，這三種相輔相成、共同種植的作物被親切地尊稱為「三姊妹」。
 
 ---
 
 ## 第五章：太平洋西北地區的希爾基
 
-![新紅雪松獨木舟下水](images/CKHG_GK_U2_redrawn/ch05_hilki_new_canoe.png)
+![新紅雪松獨木舟下水](images/CKHG_GK_U2_redrawn/ch05_hilki_new_canoe.webp)
 
 *▲ 希爾基與父親、叔叔合力將剛打造完工的紅雪松獨木舟推入大海。*
 
 小男孩希爾基（Hilki）興奮地朝海灘飛奔而去。他的父親、叔叔與哥哥們正合力將他們剛打造完成的新獨木舟推入浩瀚的大海中。希爾基踩進冰涼的海水裡，伸手緊緊扶住獨木舟的側舷。幾天來，大人們揮舞著手斧，費了極大的心血才將一整根高聳巨大的紅雪松樹幹，細細雕琢改造成這艘流線優雅的漂亮獨木舟。如今，它終於大功告成、準備啟航了！
 
 > **知識小百科：紅雪松獨木舟**  
-> ![紅雪松獨木舟](images/CKHG_GK_U2_redrawn/ch05_red_cedar_canoe.png)  
+> ![紅雪松獨木舟](images/CKHG_GK_U2_redrawn/ch05_red_cedar_canoe.webp)  
 > 太平洋西北地區的美洲原住民經常就地取材，利用質地堅韌又耐腐蝕的巨大巨柏／紅雪松樹幹來鑿製獨木舟。
 
-![希爾基奮力推動獨木舟](images/CKHG_GK_U2_redrawn/ch05_pushing_canoe.png)
+![希爾基奮力推動獨木舟](images/CKHG_GK_U2_redrawn/ch05_pushing_canoe.webp)
 
 *▲ 希爾基站在淺水中，和父親一起把獨木舟推向海面。*
 
 希爾基使出渾身力氣幫忙推動獨木舟。冰冷的海水拍打飛濺在他腰際，轉眼間浪花已經漫到了他的胸口。  
 「希爾基，快跳上獨木舟！」父親在一旁大聲喊道：「再不跳上來，海水就要漫過你的頭頂啦！」
 
-![翻進船艙與威武的渡鴉雕刻](images/CKHG_GK_U2_redrawn/ch05_hilki_jumps_in.png)
+![翻進船艙與威武的渡鴉雕刻](images/CKHG_GK_U2_redrawn/ch05_hilki_jumps_in.webp)
 
 *▲ 希爾基翻進船艙，船頭雕刻著故事中的渡鴉造型船首。*
 
 希爾基雙手一撐，頭朝前俐落地翻進了船艙中。片刻之後，哥哥們也身手靈活地縱身跳上船舷。希爾基打心底喜愛這艘獨木舟，因為父親在船頭親手雕刻了一隻威風凜凜的渡鴉頭像。在這個故事裡，希爾基把渡鴉造型視為帶來好運的象徵；不同民族與家族對渡鴉有各自的故事與意義。希爾基暗暗祈禱，希望這隻神聖的渡鴉能保佑全家人今天滿載而歸、捕獲滿艙的大魚。
 
 > **知識小百科：聰慧的渡鴉（Raven）**  
-> ![聰慧的渡鴉](images/CKHG_GK_U2_redrawn/ch05_raven.png)  
+> ![聰慧的渡鴉](images/CKHG_GK_U2_redrawn/ch05_raven.webp)  
 > 渡鴉是非常聰明的鳥類，記憶力極佳，甚至能夠惟妙惟肖地模仿人類所發出的各種聲音。
 
-![接過沉甸甸的漁矛](images/CKHG_GK_U2_redrawn/ch05_father_fishing_spear.png)
+![接過沉甸甸的漁矛](images/CKHG_GK_U2_redrawn/ch05_father_fishing_spear.webp)
 
 *▲ 父親微笑著將漁矛遞給希爾基，讓他首次嘗試扎魚。*
 
@@ -215,14 +215,14 @@
 父親微笑著點頭同意。希爾基興奮地伸手接過一把沈甸甸的漁矛。這將是他人生中第一次嘗試用漁矛扎魚！
 
 > **知識小百科：石製矛尖**  
-> ![石矛尖](images/CKHG_GK_U2_redrawn/ch05_stone_spear_points.png)  
+> ![石矛尖](images/CKHG_GK_U2_redrawn/ch05_stone_spear_points.webp)  
 > 太平洋西北地區的原住民會打磨各種類型的堅硬燧石或黑曜石，製作成鋒利的石矛尖綁在木桿前段。
 
 ---
 
 ## 第六章：希爾基去捕魚
 
-![乘風破浪划向外海](images/CKHG_GK_U2_redrawn/ch06_paddling_out.png)
+![乘風破浪划向外海](images/CKHG_GK_U2_redrawn/ch06_paddling_out.webp)
 
 *▲ 家人合力划槳，沿著海岸前往漁場。*
 
@@ -232,13 +232,13 @@
 「保持安靜，別亂動，要有足夠的耐心！」父親在一旁低聲叮嚀。  
 希爾基照著父親的指點屏氣凝神。他挺直腰桿，目光一眨不眨地盯著平靜澄澈的藍色海面。不一會兒，一條身形巨大的帝王鮭緩緩游入了眼簾！
 
-![猛力刺出長矛與化險為夷](images/CKHG_GK_U2_redrawn/ch06_spearing_salmon.png)
+![猛力刺出長矛與化險為夷](images/CKHG_GK_U2_redrawn/ch06_spearing_salmon.webp)
 
 *▲ 希爾基奮力一刺險些跌入海中，千鈞一髮之際父親拉住了他。*
 
 希爾基倒抽了一口氣，迅速將手中的漁矛猛力刺向水面。然而，敏捷的鮭魚速度比希爾基快得多！希爾基一個重心不穩，整個人險些撲進深邃冰冷的海水中。千鈞一髮之際，父親一把緊緊拉住了他的手臂，將他拉回船艙。
 
-![齊心協力拋網捕撈大鮭魚](images/CKHG_GK_U2_redrawn/ch06_fishing_nets.png)
+![齊心協力拋網捕撈大鮭魚](images/CKHG_GK_U2_redrawn/ch06_fishing_nets.webp)
 
 *▲ 換用大漁網捕獲了許多條肥美碩大的帝王鮭。*
 
@@ -247,10 +247,10 @@
 「來吧，希爾基！我們換用漁網來試試看！」父親笑著說。希爾基振作精神，幫忙將沉重的大漁網拋撒進浪花之中。不多時，他們便齊心協力捕獲了許多條肥美碩大的帝王鮭。
 
 > **知識小百科：珍貴的帝王鮭（King salmon）**  
-> ![帝王鮭](images/CKHG_GK_U2_redrawn/ch06_king_salmon.png)  
+> ![帝王鮭](images/CKHG_GK_U2_redrawn/ch06_king_salmon.webp)  
 > 太平洋西北地區的原住民會大量捕撈帝王鮭，並透過風乾與煙燻等古老技法加以妥善保存，作為度過酷寒嚴冬不可或缺的豐沛主食。
 
-![夕陽下踏浪凱旋烤鮭魚](images/CKHG_GK_U2_redrawn/ch06_sunset_feast.png)
+![夕陽下踏浪凱旋烤鮭魚](images/CKHG_GK_U2_redrawn/ch06_sunset_feast.webp)
 
 *▲ 夕陽西下滿載而歸，全村共同享用鮮美的現烤鮭魚。*
 
@@ -260,17 +260,17 @@
 
 ## 第七章：希爾基與新圖騰柱
 
-![村落中的故事柱示意](images/CKHG_GK_U2_redrawn/ch07_walking_totem_poles.png)
+![村落中的故事柱示意](images/CKHG_GK_U2_redrawn/ch07_walking_totem_poles.webp)
 
 *▲ 希爾基漫步在村莊小徑上，身旁矗立著許多高聳壯觀的圖騰柱。*
 
 幾天之後的清晨，天邊剛泛起晨曦的金光，希爾基便迅速捲起自己的草蓆睡墊，快步走出屋外。走在村莊平整的泥土小徑上，他的身旁矗立著許多高聳壯觀的圖騰柱。
 
 > **知識小百科：說故事的圖騰柱（Totem poles）**  
-> ![木雕柱動物造型細節示意](images/CKHG_GK_U2_redrawn/ch07_totem_pole_sample.png)  
+> ![木雕柱動物造型細節示意](images/CKHG_GK_U2_redrawn/ch07_totem_pole_sample.webp)  
 > 太平洋西北地區部分原住民族的雕刻柱承載家族身分、故事與歷史。圖像及其使用方式與具體民族、家族有關。本書新圖只是協助理解「以雕刻說故事」的原創教學示意，不代表真實家族的圖紋。
 
-![瑪瓦叔叔雕琢新圖騰柱](images/CKHG_GK_U2_redrawn/ch07_uncle_carving.png)
+![瑪瓦叔叔雕琢新圖騰柱](images/CKHG_GK_U2_redrawn/ch07_uncle_carving.webp)
 
 *▲ 瑪瓦叔叔聚精會神地審視耗時多日親手雕琢的新圖騰柱。*
 
@@ -280,24 +280,24 @@
 「已經快要完工了嗎？」希爾基好奇地走上前問道。  
 「現在只差最後一步——為它塗上鮮豔的顏料，」瑪瓦叔叔轉過身笑著說：「你想來幫我的忙嗎？」
 
-![用天然顏料為圖騰柱上彩](images/CKHG_GK_U2_redrawn/ch07_bowls_of_paint.png)
+![用天然顏料為圖騰柱上彩](images/CKHG_GK_U2_redrawn/ch07_bowls_of_paint.webp)
 
 *▲ 希爾基與叔叔一起為木雕上彩；顏料與圖紋均為教學示意。*
 
 叔叔根本沒有等待希爾基回答，便直接塞給他兩個盛滿天然顏料的木碗。木碗裡的顏料是由魚油、搗碎的野莓與多種植物汁液細心調和而成的。  
 圖騰柱上由下而上雕刻了許多活靈活現的動物造型：有展翅的飛鳥、蹲踞的青蛙，還有一隻威武的大熊。而在圖騰柱的最頂端，則是一尊英姿颯爽的雄鷹頭像。
 
-![全村籌備贈禮盛宴](images/CKHG_GK_U2_redrawn/ch07_potlatch_preparations.png)
+![全村籌備贈禮盛宴](images/CKHG_GK_U2_redrawn/ch07_potlatch_preparations.webp)
 
 *▲ 全村男女老少齊聚為即將登場的贈禮盛宴進行最後準備。*
 
 整整一整天，全村男女老少都在為即將登場的贈禮盛宴做著最後準備。希爾基知道，到了晚上將會有吃不完的美食佳餚、歡快奔放的傳統舞蹈、互道祝福的贈禮環節，以及令人著迷的說故事時光。有些族人還會在翩翩起舞時戴上雕刻得鬼斧神工的木製面具。希爾基心中充滿了難以言喻的興奮。
 
 > **插圖說明：月亮主題木面具**  
-> ![月亮主題木面具的原創教學示意](images/CKHG_GK_U2_redrawn/ch07_moon_mask.png)  
+> ![月亮主題木面具的原創教學示意](images/CKHG_GK_U2_redrawn/ch07_moon_mask.webp)  
 > 新圖以圓月、閉眼的臉與木材質感，示意故事提到的木製面具。這是重新設計的教學圖，並非特定民族的真實神聖面具；不同文化中的月亮故事與面具意義並不相同。
 
-![暮色中合力立起新圖騰柱](images/CKHG_GK_U2_redrawn/ch07_raising_totem_pole.png)
+![暮色中合力立起新圖騰柱](images/CKHG_GK_U2_redrawn/ch07_raising_totem_pole.webp)
 
 *▲ 希爾基與母親在一旁觀看，族人用繩索合力立起新圖騰柱。*
 

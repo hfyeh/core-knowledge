@@ -7,3 +7,16 @@ __pycache__/
 *.pyc
 # Retired pilot HTML outputs
 /docs/redraw-pilot/ckhg-gk-u1/*.html
+
+# Gemini mother images and redraw working images stay on the local disk only
+# (manifests keep their paths as a record); final artwork is the WebP beside each book.
+/docs/redraw/books/*/source/*.png
+/docs/redraw/books/*/source/*.jpg
+/docs/redraw/books/*/source/*.jpeg
+/docs/redraw/books/*/drafts/
+/docs/redraw-pilot/*/source/*.png
+/docs/redraw-pilot/*/source/*.jpg
+/docs/redraw/remediation/*/source/
+/docs/redraw/remediation/*/replacements/
+/docs/redraw/remediation/*/review/*.png
+/docs/redraw/remediation/*/review/*.jpg

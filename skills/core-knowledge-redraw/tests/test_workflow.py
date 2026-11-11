@@ -222,5 +222,36 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue((self.root/old).exists())
 
 
+    def test_webp_conversion_repoints_book_manifest_and_registry(self):
+        from PIL import Image
+        self.write('books/a.md', '# A\n\n![one](art/image-0001.png)\n\n[again](art/image-0001.png)\n')
+        (self.root / 'books/art').mkdir()
+        Image.new('RGBA', (40, 30), (20, 90, 80, 255)).save(self.root / 'books/art/image-0001.png')
+        sha = hashlib.sha256((self.root / 'books/art/image-0001.png').read_bytes()).hexdigest()
+        items = [dict(kind=kind, slot_id=str(n), old_url='old.jpg', new_url='art/image-0001.png', sha256=sha,
+                      visual_review={'status': 'pass'}) for n, kind in enumerate(['image', 'image_link'])]
+        self.write('m.json', json.dumps({'book': 'books/a.md', 'run_id': 'run-1', 'status': 'complete', 'items': items,
+                                         'batches': [{'id': 'b', 'outputs': {'1': {'path': 'books/art/image-0001.png'}}}]}))
+        self.write('docs/redraw/registry.json', json.dumps({'books': {'books/a.md': {
+            'status': 'complete', 'run_id': 'run-1', 'manifest': 'm.json', 'book_sha256': 'old', 'manifest_sha256': 'old'}}}))
+        run = lambda: json.loads(subprocess.check_output(
+            [sys.executable, str(SCRIPTS / 'webp.py'), '--repo', str(self.root), '--manifest', 'm.json']))
+        result = run()
+        self.assertEqual((result['converted'], result['slots']), (1, 2))
+        self.assertFalse((self.root / 'books/art/image-0001.png').exists())
+        webp = self.root / 'books/art/image-0001.webp'
+        with Image.open(webp) as image:
+            self.assertEqual(image.size, (40, 30))
+        self.assertNotIn('.png', (self.root / 'books/a.md').read_text())
+        manifest = json.loads((self.root / 'm.json').read_text())
+        self.assertEqual({i['new_url'] for i in manifest['items']}, {'art/image-0001.webp'})
+        self.assertEqual({i['sha256'] for i in manifest['items']}, {hashlib.sha256(webp.read_bytes()).hexdigest()})
+        self.assertEqual(manifest['batches'][0]['outputs']['1']['path'], 'books/art/image-0001.webp')
+        entry = json.loads((self.root / 'docs/redraw/registry.json').read_text())['books']['books/a.md']
+        self.assertEqual(entry['manifest_sha256'], hashlib.sha256((self.root / 'm.json').read_bytes()).hexdigest())
+        self.assertEqual(entry['book_sha256'], hashlib.sha256((self.root / 'books/a.md').read_bytes()).hexdigest())
+        self.assertEqual(run()['converted'], 0)
+
+
 if __name__ == '__main__':
     unittest.main()

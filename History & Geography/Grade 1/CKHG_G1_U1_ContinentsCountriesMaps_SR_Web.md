@@ -3,7 +3,7 @@
 **核心知識歷史與地理課程（Core Knowledge History and Geography™）一年級階段（Grade 1）**  
 **作者**：蘿西・麥考密克（Rosie McCormick）
 
-![封面](images/CKHG_G1_U1_redrawn/image-0001.png)
+![封面](images/CKHG_G1_U1_redrawn/image-0001.webp)
 
 ---
 
@@ -27,33 +27,33 @@
 - 地圖能呈現蜿蜒的河流與波光粼粼的湖泊。
 - 地圖甚至還能為我們提供豐富的氣象與天氣資訊！
 
-![紙本地圖上的路線與河流](images/CKHG_G1_U1_redrawn/image-0002.png)
+![紙本地圖上的路線與河流](images/CKHG_G1_U1_redrawn/image-0002.webp)
 
 地圖能指引我們如何從一個地方前往另一個地方。  
 - 地圖可以印製在傳統紙張上。
 - 地圖可以在電視螢幕上播放呈現。
 - 地圖也能透過汽車上的衛星導航系統（GPS）輕鬆查閱。
 
-![電視氣象地圖](images/CKHG_G1_U1_redrawn/image-0003.png)  
-![汽車衛星導航地圖](images/CKHG_G1_U1_redrawn/image-0004.png)
+![電視氣象地圖](images/CKHG_G1_U1_redrawn/image-0003.webp)  
+![汽車衛星導航地圖](images/CKHG_G1_U1_redrawn/image-0004.webp)
 
 在地圖上，人們習慣使用各式各樣的「符號」來傳遞重要地理資訊。生動的符號讓我們更容易一目了然地讀懂地圖。地圖上會有代表城鎮、首都城市、山脈、河流、高速公路與鐵路等不同事物的專屬符號。這些符號所代表的具體含意，通常都會在地圖角落的「圖例」（Key / Legend）中詳細說明。
 
-![地圖符號與圖例](images/CKHG_G1_U1_redrawn/image-0005.png)
+![地圖符號與圖例](images/CKHG_G1_U1_redrawn/image-0005.webp)
 
 我們要如何知道該朝哪個方向前進呢？答案就是跟隨四大基本方向！四大主要方向分別是：東、南、西、北。地圖上通常都會繪製一個「羅盤方位標」（羅盤玫瑰，Compass rose），用來指引出正確的方向。
 
-![羅盤方位標](images/CKHG_G1_U1_redrawn/image-0006.png)
+![羅盤方位標](images/CKHG_G1_U1_redrawn/image-0006.webp)
 
 全世界大約有兩百個國家。有些國家是四面環海的島國，但絕大多數的國家都坐落在我們稱為「大洲」（大陸）的廣袤陸地上。地球上一共有七大洲。你可以在這張世界地圖上看見七大洲的完整輪廓。
 
 地球表面大部分都被遼闊的大洋與大海所覆蓋。常見的五大洋分法包括：太平洋、大西洋、印度洋、北極海（北冰洋）與南冰洋（南大洋）。
 
-![世界地圖與七大洲](images/CKHG_G1_U1_redrawn/image-0007.png)
+![世界地圖與七大洲](images/CKHG_G1_U1_redrawn/image-0007.webp)
 
 我們有時會把地球呈現為圓形的「地球儀」，因為地球本身就是一顆圓球狀的行星！在地球表面正中央劃有一條虛擬的基準線，稱為「赤道」。赤道以北的半球稱為「北半球」，赤道以南的半球則稱為「南半球」。地球最北端的一點是「北極」，最南端的一點則是「南極」。
 
-![地球儀、赤道與南北極](images/CKHG_G1_U1_redrawn/image-0008.png)
+![地球儀、赤道與南北極](images/CKHG_G1_U1_redrawn/image-0008.webp)
 
 ---
 
@@ -65,35 +65,35 @@
 
 美利堅合眾國是一個擁有專屬政府體系與法律制度的獨立國家。美國的中央政府設在首都華盛頓哥倫比亞特區（Washington, D.C.）。國會議員們在莊嚴的國會大廈（Capitol Building）內開會制定法規；而國家元首總統則居住在白宮（White House），同樣坐落於華盛頓特區。
 
-![美國國會大廈](images/CKHG_G1_U1_redrawn/image-0009.png)  
-![美國白宮](images/CKHG_G1_U1_redrawn/image-0010.png)
+![美國國會大廈](images/CKHG_G1_U1_redrawn/image-0009.webp)  
+![美國白宮](images/CKHG_G1_U1_redrawn/image-0010.webp)
 
 如果你橫越美國各地旅行，將會欣賞到千變萬化、極為多元的自然景觀：
 - 大多數新英格蘭地區的州擁有優美曲折的海岸線，部分州則分布著起伏山巒與清幽湖泊。
 - 美國擁有許多繁華喧囂的大都市，例如居住著數百萬人口的紐約市。
 
-![新英格蘭燈塔與海岸線](images/CKHG_G1_U1_redrawn/image-0011.png)  
-![紐約市天際線](images/CKHG_G1_U1_redrawn/image-0012.png)
+![新英格蘭燈塔與海岸線](images/CKHG_G1_U1_redrawn/image-0011.webp)  
+![紐約市天際線](images/CKHG_G1_U1_redrawn/image-0012.webp)
 
 - 如果前往美國南部，你會發現那裡比北方溫暖炎熱得多。南部擁有許多迷人的海灘，許多人喜歡前往佛羅里達州度假，這是一個向海延伸的長長半島。
 - 美國中西部則擁有廣闊無垠的玉米田與現代化乳牛牧場。
 
-![佛羅里達度假海灘](images/CKHG_G1_U1_redrawn/image-0013.png)  
-![中西部玉米農場](images/CKHG_G1_U1_redrawn/image-0014.png)
+![佛羅里達度假海灘](images/CKHG_G1_U1_redrawn/image-0013.webp)  
+![中西部玉米農場](images/CKHG_G1_U1_redrawn/image-0014.webp)
 
 - 造訪大平原（Great Plains）時，你將看見綿延數英里、一眼望不到邊際的平坦農地，那裡盛產優質的小麥。
 - 洛磯山脈地區則縱貫著巍峨高聳的險峻山峰，雄踞於北美洲的大片土地之上。
 - 西南部有壯觀的深谷峽谷與廣袤荒漠，而西海岸則擁有一條令人屏息驚嘆的壯麗海岸線。
 
-![大平原小麥田](images/CKHG_G1_U1_redrawn/image-0015.png)  
-![洛磯山脈雄峰](images/CKHG_G1_U1_redrawn/image-0016.png)  
-![西南部乾燥深谷峽谷](images/CKHG_G1_U1_redrawn/image-0017.png)  
-![太平洋壯麗海岸線](images/CKHG_G1_U1_redrawn/image-0018.png)
+![大平原小麥田](images/CKHG_G1_U1_redrawn/image-0015.webp)  
+![洛磯山脈雄峰](images/CKHG_G1_U1_redrawn/image-0016.webp)  
+![西南部乾燥深谷峽谷](images/CKHG_G1_U1_redrawn/image-0017.webp)  
+![太平洋壯麗海岸線](images/CKHG_G1_U1_redrawn/image-0018.webp)
 
 如果想要前往阿拉斯加州，你必須開車或搭乘飛機穿過加拿大境內。就土地面積而言，阿拉斯加是美國面積最大的一個州，那裡的氣候極其酷寒。夏威夷州則由坐落在太平洋中的一系列熱帶島嶼組成，距離加利福尼亞海岸足足有兩千英里（約 3,200 公里）之遙。你想想看，可以透過什麼交通方式前往夏威夷呢？
 
-![阿拉斯加高山與冰川](images/CKHG_G1_U1_redrawn/image-0019.png)  
-![夏威夷熱帶島嶼風光](images/CKHG_G1_U1_redrawn/image-0020.png)
+![阿拉斯加高山與冰川](images/CKHG_G1_U1_redrawn/image-0019.webp)  
+![夏威夷熱帶島嶼風光](images/CKHG_G1_U1_redrawn/image-0020.webp)
 
 ---
 
@@ -103,30 +103,30 @@
 
 加拿大原住民因紐特人（Inuit）世世代代生活在加拿大遙遠極北的北極圈地區。他們在那裡生息繁衍了漫長的歲月，深諳如何在冰天雪地中狩獵、捕魚並安居生活。威風凜凜的北極熊也生活在那裡！
 
-![加拿大極北因紐特人家庭](images/CKHG_G1_U1_redrawn/image-0021.png)  
-![極地雪原上的北極熊](images/CKHG_G1_U1_redrawn/image-0022.png)
+![加拿大極北因紐特人家庭](images/CKHG_G1_U1_redrawn/image-0021.webp)  
+![極地雪原上的北極熊](images/CKHG_G1_U1_redrawn/image-0022.webp)
 
 墨西哥則緊鄰美國的南部邊境。這片土地匯聚了崇山峻嶺、乾旱荒漠、鬱鬱蔥蔥的熱帶雨林，以及廣闊的中央高原，墨西哥境內同時也分布著許多活火山。由於高原土壤肥沃宜人，絕大多數墨西哥居民都定居在中央高原上。墨西哥農民耕種玉米、甘蔗、小麥、酪梨、豐富的熱帶水果與香醇的咖啡。
 
-![墨西哥中央高原與火山](images/CKHG_G1_U1_redrawn/image-0023.png)  
-![墨西哥農民耕種農作物](images/CKHG_G1_U1_redrawn/image-0024.png)
+![墨西哥中央高原與火山](images/CKHG_G1_U1_redrawn/image-0023.webp)  
+![墨西哥農民耕種農作物](images/CKHG_G1_U1_redrawn/image-0024.webp)
 
 墨西哥全境劃分為三十一個州，其首都墨西哥城（Mexico City）是全球規模名列前茅的超級大都會。墨西哥大多數居民使用西班牙語，但也有部分人口依然能說他們祖先阿茲特克人（Aztec）與馬雅人（Maya）傳承下來的原住民語言。墨西哥人民熱愛歌頌與歡慶自己的傳統文化，其美食、音樂、民俗舞蹈與藝術在世界上享有盛譽。
 
-![墨西哥城繁華大都會](images/CKHG_G1_U1_redrawn/image-0025.png)  
-![墨西哥傳統民俗舞蹈慶典](images/CKHG_G1_U1_redrawn/image-0026.png)
+![墨西哥城繁華大都會](images/CKHG_G1_U1_redrawn/image-0025.webp)  
+![墨西哥傳統民俗舞蹈慶典](images/CKHG_G1_U1_redrawn/image-0026.webp)
 
 墨西哥以南的地區稱為中美洲。這是一條連結北美洲與南美洲的狹長陸橋地帶，境內坐落著七個面積較小的國家。尼加拉瓜是中美洲面積最大的國家，而薩爾瓦多則是最小的國家。
 
-![中美洲陸橋概念示意（非比例地圖）](images/CKHG_G1_U1_redrawn/image-0027.png)
+![中美洲陸橋概念示意（非比例地圖）](images/CKHG_G1_U1_redrawn/image-0027.webp)
 
 中美洲境內火山連綿、群山聳立，同時擁有金黃迷人的海灘與翠綠繁茂的熱帶雨林。中美洲的農民主要種植咖啡、香蕉與鳳梨。在靠近美國佛羅里達州與南美洲北部之間的加勒比海清澈海域上，星羅棋布地散布著許多島嶼，統稱為「西印度群島」（West Indies）。其中，波多黎各島就是美國的一處海外屬地，其首府為聖胡安（San Juan）。
 
-![中美洲活火山](images/CKHG_G1_U1_redrawn/image-0028.png)  
-![中美洲金色沙灘](images/CKHG_G1_U1_redrawn/image-0029.png)  
-![繁茂的熱帶雨林](images/CKHG_G1_U1_redrawn/image-0030.png)  
-![中美洲鳳梨熱帶農園](images/CKHG_G1_U1_redrawn/image-0031.png)  
-![波多黎各聖胡安](images/CKHG_G1_U1_redrawn/image-0032.png)
+![中美洲活火山](images/CKHG_G1_U1_redrawn/image-0028.webp)  
+![中美洲金色沙灘](images/CKHG_G1_U1_redrawn/image-0029.webp)  
+![繁茂的熱帶雨林](images/CKHG_G1_U1_redrawn/image-0030.webp)  
+![中美洲鳳梨熱帶農園](images/CKHG_G1_U1_redrawn/image-0031.webp)  
+![波多黎各聖胡安](images/CKHG_G1_U1_redrawn/image-0032.webp)
 
 ---
 
@@ -138,22 +138,22 @@
 
 成千上萬的住民與豐富多樣的動植物共同生活在亞馬遜雨林中。這裡棲息著能釋放高壓電的電鰻、鮮豔卻劇毒的箭毒蛙，以及在林間蜿蜒滑行的巨蛇。水面上還漂浮著葉面巨大、邊緣向上翹起的王蓮荷葉。浩瀚澎湃的亞馬遜河橫貫穿越整座雨林的中心，它是世界上長度第二長的大河。
 
-![浩瀚的亞馬遜雨林與亞馬遜河](images/CKHG_G1_U1_redrawn/image-0033.png)  
-![巨大王蓮荷葉](images/CKHG_G1_U1_redrawn/image-0034.png)
+![浩瀚的亞馬遜雨林與亞馬遜河](images/CKHG_G1_U1_redrawn/image-0033.webp)  
+![巨大王蓮荷葉](images/CKHG_G1_U1_redrawn/image-0034.webp)
 
 卡亞波人（Kayapo）是世世代代生活在巴西亞馬遜雨林深處的古老原住民部落，歷經了數千年的歲月洗禮。他們是驍勇善戰的戰士民族，同時也是頂尖的狩獵與捕魚高手，並熟練地從雨林中採集堅果、野莓等野生食物。
 
-![巴西亞馬遜雨林卡亞波原住民](images/CKHG_G1_U1_redrawn/image-0035.png)  
-![亞馬遜野生動物](images/CKHG_G1_U1_redrawn/image-0036.png)
+![巴西亞馬遜雨林卡亞波原住民](images/CKHG_G1_U1_redrawn/image-0035.webp)  
+![亞馬遜野生動物](images/CKHG_G1_U1_redrawn/image-0036.webp)
 
 安地斯山脈（Andes Mountains）是世界上最長的大山脈。這座巍峨山脈沿著南美洲西海岸縱貫綿延，跨越了南美洲的七個國家。全世界海拔最高的活火山——奧霍斯-德爾薩拉多山（Ojos del Salado），就傲然屹立在安地斯山脈中。
 
-![安地斯山脈與最高活火山](images/CKHG_G1_U1_redrawn/image-0037.png)
+![安地斯山脈與最高活火山](images/CKHG_G1_U1_redrawn/image-0037.webp)
 
 在安地斯山脈的崇山峻嶺間，既保留著遠古的遺跡，也矗立著現代化的城市。在秘魯南部的一處崇山巔峰之上，保留著很久以前印加人所建造的古城遺址，名為「馬丘比丘」（Machu Picchu）。而玻利維亞的拉巴斯（La Paz），則是一座高懸於安地斯高原之上的繁華現代大都市。
 
-![秘魯印加馬丘比丘古城遺址](images/CKHG_G1_U1_redrawn/image-0038.png)  
-![玻利維亞高山名城拉巴斯](images/CKHG_G1_U1_redrawn/image-0039.png)
+![秘魯印加馬丘比丘古城遺址](images/CKHG_G1_U1_redrawn/image-0038.webp)  
+![玻利維亞高山名城拉巴斯](images/CKHG_G1_U1_redrawn/image-0039.webp)
 
 ---
 
@@ -163,15 +163,15 @@
 
 每一個歐洲國家都擁有專屬的風俗文化、政府體制、法律規範與語言。各國的地理景觀也大異其趣：例如愛爾蘭是一個四面環海的翡翠島國；而奧地利則坐落在歐洲大陸內部，境內大部分被阿爾卑斯山脈所覆蓋。
 
-![愛爾蘭翡翠海島風光](images/CKHG_G1_U1_redrawn/image-0040.png)  
-![奧地利阿爾卑斯山鄉村](images/CKHG_G1_U1_redrawn/image-0041.png)
+![愛爾蘭翡翠海島風光](images/CKHG_G1_U1_redrawn/image-0040.webp)  
+![奧地利阿爾卑斯山鄉村](images/CKHG_G1_U1_redrawn/image-0041.webp)
 
 俄羅斯首都莫斯科是全歐洲規模最大的城市。歐洲最長的河流窩瓦河（伏爾加河，Volga River）流淌在俄羅斯境內，歐洲最高峰厄爾布魯士峰（Mount Elbrus）同樣坐落於此。你猜得沒錯！歐洲面積最大的淡水湖——拉多加湖（Lake Ladoga），也位在俄羅斯！
 
-![莫斯科河畔的克里姆林宮](images/CKHG_G1_U1_redrawn/image-0042.png)  
-![歐洲第一長河窩瓦河](images/CKHG_G1_U1_redrawn/image-0043.png)  
-![歐洲最高峰厄爾布魯士峰](images/CKHG_G1_U1_redrawn/image-0044.png)  
-![歐洲最大淡水湖拉多加湖](images/CKHG_G1_U1_redrawn/image-0045.png)
+![莫斯科河畔的克里姆林宮](images/CKHG_G1_U1_redrawn/image-0042.webp)  
+![歐洲第一長河窩瓦河](images/CKHG_G1_U1_redrawn/image-0043.webp)  
+![歐洲最高峰厄爾布魯士峰](images/CKHG_G1_U1_redrawn/image-0044.webp)  
+![歐洲最大淡水湖拉多加湖](images/CKHG_G1_U1_redrawn/image-0045.webp)
 
 除了莫斯科之外，歐洲還有許多風華絕代的美麗城市，以舉世聞名的歷史地標而著稱：
 - 法國首都巴黎擁有鋼鐵奇蹟「艾菲爾鐵塔」。
@@ -179,10 +179,10 @@
 - 希臘首都雅典坐擁古典莊嚴的「雅典衛城」（Acropolis）。
 - 義大利首都羅馬則完整保留了古羅馬帝國的宏偉奇蹟「羅馬競技場」（Colosseum）。
 
-![法國巴黎艾菲爾鐵塔](images/CKHG_G1_U1_redrawn/image-0046.png)  
-![英國倫敦大笨鐘](images/CKHG_G1_U1_redrawn/image-0047.png)  
-![希臘雅典衛城古蹟](images/CKHG_G1_U1_redrawn/image-0048.png)  
-![義大利羅馬競技場](images/CKHG_G1_U1_redrawn/image-0049.png)
+![法國巴黎艾菲爾鐵塔](images/CKHG_G1_U1_redrawn/image-0046.webp)  
+![英國倫敦大笨鐘](images/CKHG_G1_U1_redrawn/image-0047.webp)  
+![希臘雅典衛城古蹟](images/CKHG_G1_U1_redrawn/image-0048.webp)  
+![義大利羅馬競技場](images/CKHG_G1_U1_redrawn/image-0049.webp)
 
 ---
 
@@ -192,15 +192,15 @@
 
 非洲擁有充滿活力的繁忙現代城市，數以萬計的人群在街頭穿梭。埃及尼羅河畔的現代名城勒克索（Luxor），直接建立在古埃及古城的輝煌廢墟之上，在這裡你可以看見古老文明與現代都市並肩而立。位於南非的開普敦（Cape Town），則是非洲大陸最南端的濱海大城。
 
-![埃及勒克索古城遺跡與現代都市](images/CKHG_G1_U1_redrawn/image-0050.png)  
-![南非開普敦桌山與海岸](images/CKHG_G1_U1_redrawn/image-0051.png)
+![埃及勒克索古城遺跡與現代都市](images/CKHG_G1_U1_redrawn/image-0050.webp)  
+![南非開普敦桌山與海岸](images/CKHG_G1_U1_redrawn/image-0051.webp)
 
 世界第一長河尼羅河流淌在非洲大地，而全球面積最大的炎熱沙漠——撒哈拉沙漠，也橫臥在非洲北部。非洲還有水面面積居全洲首位的淡水湖維多利亞湖（Lake Victoria），以及全洲最高峰吉力馬札羅山。身為全世界身高最高的陸生動物長頸鹿，正是悠然漫步在非洲草原上的特有精靈。
 
-![非洲尼羅河水域](images/CKHG_G1_U1_redrawn/image-0052.png)  
-![浩瀚壯麗的撒哈拉沙漠](images/CKHG_G1_U1_redrawn/image-0053.png)  
-![非洲第一大湖維多利亞湖](images/CKHG_G1_U1_redrawn/image-0054.png)  
-![吉力馬札羅山下的長頸鹿群](images/CKHG_G1_U1_redrawn/image-0055.png)
+![非洲尼羅河水域](images/CKHG_G1_U1_redrawn/image-0052.webp)  
+![浩瀚壯麗的撒哈拉沙漠](images/CKHG_G1_U1_redrawn/image-0053.webp)  
+![非洲第一大湖維多利亞湖](images/CKHG_G1_U1_redrawn/image-0054.webp)  
+![吉力馬札羅山下的長頸鹿群](images/CKHG_G1_U1_redrawn/image-0055.webp)
 
 亞洲是全世界面積最廣袤的大洲，境內坐落著四十八個國家。亞洲是全地球人口最稠密的大洲，各地民間通行的語言超過兩千多種。
 
@@ -208,10 +208,10 @@
 
 世界第一高峰聖母峰（珠穆朗瑪峰，Mount Everest）巍然矗立在亞洲，海拔約 8,849 公尺。全世界面積最大的內陸鹹水湖則是裡海（Caspian Sea），如同俄羅斯一樣，裡海同時跨越了歐洲與亞洲的邊界。亞洲最長的大河是流經中國的長江。舉世珍愛的大貓熊則生活在中國蔥鬱的深山竹林中。
 
-![裡海岸邊景觀](images/CKHG_G1_U1_redrawn/image-0056.png)  
-![世界最高峰聖母峰](images/CKHG_G1_U1_redrawn/image-0057.png)  
-![中國高山竹林的大貓熊](images/CKHG_G1_U1_redrawn/image-0058.png)  
-![亞洲第一大河長江](images/CKHG_G1_U1_redrawn/image-0059.png)
+![裡海岸邊景觀](images/CKHG_G1_U1_redrawn/image-0056.webp)  
+![世界最高峰聖母峰](images/CKHG_G1_U1_redrawn/image-0057.webp)  
+![中國高山竹林的大貓熊](images/CKHG_G1_U1_redrawn/image-0058.webp)  
+![亞洲第一大河長江](images/CKHG_G1_U1_redrawn/image-0059.webp)
 
 日本的首都東京是一座人口超過三千八百萬的超級巨型都會；每逢春季，全日本都會盛大慶祝絢爛盛開的櫻花季。印度著名的烏代浦（Udaipur）被譽為「湖泊之城」，這座擁有古老城牆與優美水景的印度城市，每年吸引著全球無數遊客慕名造訪。
 
@@ -223,29 +223,29 @@
 
 澳洲兩側分別被印度洋與太平洋所環抱。在澳洲東北海岸外緣，坐落著舉世聞名的大堡礁（Great Barrier Reef）。它是全球規模最大的珊瑚礁群，這意味著它是地球上由活體生物構築而成的最大單一結構，甚至從外太空都能清晰看見其壯麗的身姿！
 
-![大堡礁珊瑚礁群俯瞰示意](images/CKHG_G1_U1_redrawn/image-0060.png)
+![大堡礁珊瑚礁群俯瞰示意](images/CKHG_G1_U1_redrawn/image-0060.webp)
 
 澳洲境內超過 80% 的野生動植物都是該國獨有的特有物種，在地球其他任何地方都找不到。這包括了許多致命的毒蛇，以及大家熟知的袋鼠與無尾熊。甚至還有一種名為澳洲肺魚的遠古活化石魚類，早在恐龍時代就已經悠游在地球上了！
 
-![澳洲野生袋鼠](images/CKHG_G1_U1_redrawn/image-0061.png)  
-![尤加利樹上的無尾熊](images/CKHG_G1_U1_redrawn/image-0062.png)  
-![澳洲特有毒蛇](images/CKHG_G1_U1_redrawn/image-0063.png)  
-![遠古活化石澳洲肺魚](images/CKHG_G1_U1_redrawn/image-0064.png)
+![澳洲野生袋鼠](images/CKHG_G1_U1_redrawn/image-0061.webp)  
+![尤加利樹上的無尾熊](images/CKHG_G1_U1_redrawn/image-0062.webp)  
+![澳洲特有毒蛇](images/CKHG_G1_U1_redrawn/image-0063.webp)  
+![遠古活化石澳洲肺魚](images/CKHG_G1_U1_redrawn/image-0064.webp)
 
 澳洲原住民（Aboriginal people）在這片土地上生息繁衍了數萬年。原住民深諳如何在乾燥酷熱的內陸荒漠中適應求生，能於最不可思議的險境中找到隱藏的水源與糧食。澳洲原住民擁有極為悠久的口述神話傳統（夢創時代，Dreamtime），千百年來藉由此方式將祖先的歷史、靈性智慧與大地知識代代傳承。
 
-![澳洲原住民及其文化傳承](images/CKHG_G1_U1_redrawn/image-0065.png)  
-![澳洲紅色內陸荒原](images/CKHG_G1_U1_redrawn/image-0066.png)  
-![澳洲原住民岩畫文化示意](images/CKHG_G1_U1_redrawn/image-0067.png)
+![澳洲原住民及其文化傳承](images/CKHG_G1_U1_redrawn/image-0065.webp)  
+![澳洲紅色內陸荒原](images/CKHG_G1_U1_redrawn/image-0066.webp)  
+![澳洲原住民岩畫文化示意](images/CKHG_G1_U1_redrawn/image-0067.webp)
 
 南極洲是全地球最偏南的大洲，其面積在七大洲中位列第五。它是全世界最寒冷、風力最狂暴且最乾燥的大陸。南極洲境內有著連綿的冰封雪山，甚至在厚厚的萬年冰蓋之下，還沉睡著活躍的火山！世界各國的科學家與少數冒險遊客前往南極洲，深入探索這片冰雪封凍的神秘土地。
 
-![南極洲冰封大陸與雪山](images/CKHG_G1_U1_redrawn/image-0068.png)
+![南極洲冰封大陸與雪山](images/CKHG_G1_U1_redrawn/image-0068.webp)
 
 企鵝是生活在南極洲最具代表性的鳥類。企鵝雖然無法翱翔天際，但在冰冷的海水之中卻是身手無比敏捷的頂尖游泳高手。海豹等極地哺乳動物同樣棲息在南極的浮冰與海域之間。
 
-![南極冰原上的企鵝族群](images/CKHG_G1_U1_redrawn/image-0069.png)  
-![南極浮冰上的海豹](images/CKHG_G1_U1_redrawn/image-0070.png)
+![南極冰原上的企鵝族群](images/CKHG_G1_U1_redrawn/image-0069.webp)  
+![南極浮冰上的海豹](images/CKHG_G1_U1_redrawn/image-0070.webp)
 
 ---
 
