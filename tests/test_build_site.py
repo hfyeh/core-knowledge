@@ -52,6 +52,37 @@ class SiteTests(unittest.TestCase):
         self.builder.build(self.root,out)
         self.assertEqual(first,{p.relative_to(out):p.read_bytes() for p in out.rglob('*') if p.is_file()})
 
+    def test_subject_page_groups_by_grade_in_index_order_and_publishes_guides(self):
+        index=self.root/'History & Geography/INDEX.md'
+        index.parent.mkdir()
+        (self.root/'books/guide.md').write_text('# 我的書 教師指南\n\n[單元介紹](#單元介紹)\n\n## 單元介紹\n\n教學重點\n')
+        index.write_text('## Kindergarten（幼兒園課程總覽）\n\n| 代號 | 單元名稱 | 學生讀本 | 教師指南 |\n| :--- | :--- | :--- | :--- |\n'
+                         '| `CKHG_GK_U1_Later` | 幼兒園未完成 | [學生讀本](<Kindergarten/later_SR.md>) | [教師指南](<Kindergarten/later_TG.md>) |\n\n'
+                         '## Grade 1（一年級課程總覽）\n\n| 代號 | 單元名稱 | 學生讀本 | 教師指南 |\n| :--- | :--- | :--- | :--- |\n'
+                         '| `CKHG_G1_U2_Mine` | 已完成單元 | [學生讀本](<../books/read me.md>) | [教師指南](<../books/guide.md>) |\n'
+                         '| `CKHG_G1U10_Later` | 一年級未完成 | [學生讀本](<Grade 1/later_SR.md>) | [教師指南](<Grade 1/later_TG.md>) |\n')
+        out=self.root/'dist'
+        result=self.builder.build(self.root,out)
+        self.assertEqual(result['guides'],1)
+        home=(out/'index.html').read_text()
+        self.assertIn('<a class="subject subject--history" href="/history-geography/">',home)
+        self.assertIn('<div class="subject subject--science is-disabled" aria-disabled="true">',home)
+        subject=(out/'history-geography/index.html').read_text()
+        order=[subject.index(mark) for mark in ['id="k"','幼兒園未完成','id="g1"','第 2 單元','第 10 單元']]
+        self.assertEqual(order,sorted(order))
+        self.assertIn('<h3>一年級未完成</h3>',subject)
+        self.assertNotIn('later',subject)
+        self.assertNotIn('id="more"',subject)
+        book=next((out/'books').glob('*/index.html'))
+        self.assertIn('教學重點',(book.parent/'tg/index.html').read_text())
+        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師指南</a>','>圖庫</a>']]
+        self.assertEqual(tabs,sorted(tabs))
+        self.assertIn('href="'+'/'+book.parent.relative_to(out).as_posix()+'/tg/">教師指南</a>',subject)
+        self.assertNotIn('>SR<',subject+book.read_text())
+        self.assertNotIn('>TG<',subject+book.read_text())
+        self.assertIn('This does not imply that the Core Knowledge Foundation endorses this adaptation.',(out/'license/index.html').read_text())
+        self.assertIn('href="/license/"',home)
+
     def test_broken_anchor_fails_without_replacing_previous_good_build(self):
         out=self.root/'dist'
         self.builder.build(self.root,out)

@@ -1,8 +1,10 @@
 """Deterministic, source-read-only Markdown site builder for Cloudflare Pages."""
 import argparse
+import functools
 import hashlib
 import html
 from html.parser import HTMLParser
+import http.server
 import json
 from pathlib import Path
 import posixpath
@@ -19,16 +21,105 @@ SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE_ROOT/'skills/core-knowledge-redraw/scripts'))
 from workflow import REGISTRY, completion_valid, digest, local, verify
 
+SITE_NAME = 'Core Knowledge 正體中文插畫重繪版'
+TAGLINE = '依正文重新繪製插圖的 Core Knowledge 讀本，為孩子打開世界的第一扇窗。'
+LICENSE_ROUTE = '/license/'
+CC_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant'
+ATTRIBUTION = ('This work is based on an original work of the Core Knowledge® Foundation made available under a '
+               'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License. '
+               'This does not imply that the Core Knowledge Foundation endorses this adaptation.')
+TO_TOP = ('<button class="to-top" type="button" aria-label="回到頁頂" title="回到頁頂" hidden>↑</button>'
+          '<script>(()=>{const b=document.querySelector(".to-top");const f=()=>{b.hidden=scrollY<240};'
+          'addEventListener("scroll",f,{passive:true});b.onclick=()=>scrollTo({top:0,behavior:"smooth"});f()})()</script>')
+HISTORY_DIR = 'History & Geography'
+HISTORY_ROUTE = '/history-geography/'
+GRADES = {'Kindergarten': ('k', '幼兒園', 'K'), **{
+    'Grade '+str(n): ('g'+str(n), zh+'年級', 'G'+str(n)) for n, zh in enumerate('一二三四五六七八', 1)}}
+FONTS = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2314574d%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 font-size=%2715%27 fill=%27%23fdf8ea%27%3ECK%3C/text%3E%3C/svg%3E">'
+         '<link rel="preconnect" href="https://fonts.googleapis.com">'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap">')
+
+LICENSE_BODY = (
+    '<section class="hero hero--subject"><p class="crumbs"><a href="/">首頁</a><span>›</span><b>版權宣告</b></p>'
+    '<p class="eyebrow">Copyright &amp; License</p><h1>版權宣告</h1>'
+    '<p class="lede">本站是 Core Knowledge 教材的非官方、非營利正體中文翻譯改作。以下說明原著出處、授權條款與插圖來源。</p></section>'
+    '<article class="prose prose--legal">'
+    '<h2>原著與姓名標示</h2>'
+    '<p>本站的讀本與教師指南，翻譯並改編自美國 Core Knowledge® Foundation（核心知識基金會）出版的 '
+    'Core Knowledge History and Geography™（CKHG™）系列；Core Knowledge Science™（CKSci™）系列尚在製作中。'
+    '原著由基金會以「創用 CC 姓名標示─非商業性─相同方式分享 4.0 國際」（CC BY-NC-SA 4.0）授權條款公開釋出。</p>'
+    '<blockquote lang="en"><p>'+ATTRIBUTION+'</p></blockquote>'
+    '<p>中文說明：本作品係根據 Core Knowledge® Foundation 的原創作品改作而成，原作品依創用 CC 姓名標示─非商業性─相同方式分享 4.0 國際授權條款釋出。'
+    '這並不表示 Core Knowledge Foundation 認可本改作。</p>'
+    '<p>本站內容是<strong>翻譯與改作</strong>，並非原著；譯文的任何錯誤或疏漏由本站負責，與基金會無關。'
+    '原文教材可於 <a href="https://www.coreknowledge.org/">coreknowledge.org</a> 免費取得。</p>'
+    '<h2>本站內容的授權</h2>'
+    '<p>依原著「相同方式分享」的要求，本站的中文譯文與重新繪製的插圖，同樣以 '
+    '<a href="'+CC_URL+'" rel="license">CC BY-NC-SA 4.0</a> 授權釋出。你可以自由分享、重製與改作本站內容，但須遵守下列條件：</p>'
+    '<ul><li><strong>姓名標示</strong>：標示原著為 Core Knowledge® Foundation、註明本站為翻譯改作的來源、附上授權條款連結，並說明是否做了修改；'
+    '不得以任何方式暗示基金會或本站為你或你的使用方式背書。</li>'
+    '<li><strong>非商業性</strong>：不得將本站內容用於商業目的。</li>'
+    '<li><strong>相同方式分享</strong>：若你重混、轉換或改作本站內容，必須以相同的授權條款散布你的作品。</li></ul>'
+    '<p>若原著的個別檔案標示的是較舊版本的授權條款（例如 3.0 版），該檔案的譯本即適用其原檔所載的授權聲明。</p>'
+    '<h2>插圖</h2>'
+    '<p>Core Knowledge 的創用 CC 授權只涵蓋基金會自己擁有的內容，不包含原書中向圖庫或其他第三方取得授權的圖片。'
+    '因此本站<strong>不收錄原書的任何插圖與照片</strong>：全書插圖皆依正文內容，以 Google Gemini 重新生成繪製，再由人工逐張檢視。</p>'
+    '<p>這些插圖由人工智慧生成，目的是輔助閱讀理解；人物樣貌、服飾、器物與地圖等細節可能與史實有出入，請勿當作史料引用。</p>'
+    '<h2>翻譯用語</h2>'
+    '<p>譯文用語以《教育部國語小字典》與《教育部重編國語辭典》為依據，採用臺灣通行的正體中文。</p>'
+    '<h2>商標</h2>'
+    '<p>Core Knowledge®、Core Knowledge Curriculum Series™、Core Knowledge History and Geography™、CKHG™、Core Knowledge Science™ 與 CKSci™ '
+    '是 Core Knowledge Foundation 的商標。本站提及這些名稱僅為說明原著出處；本站與 Core Knowledge Foundation 沒有隸屬或合作關係，亦未獲其背書。'
+    '書中出現的其他商標與商品名稱僅供說明與教育用途，其權利屬於各自的所有人。</p>'
+    '</article>')
+
 
 def book_id(book):
     return re.sub(r'[^a-z0-9]+', '-', Path(book).stem.lower()).strip('-') + '-' + hashlib.sha256(book.encode()).hexdigest()[:6]
 
 
-def page(title, body):
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def page(title, body, kind='read'):
     return ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>'+html.escape(title)+'</title><link rel="stylesheet" href="/style.css">'
-            '</head><body><nav><a href="/">Core Knowledge 正體中文版</a></nav><main>'+body+'</main></body></html>\n')
+            '<title>'+esc(title)+'</title>'+FONTS+'<link rel="stylesheet" href="/style.css">'
+            '</head><body class="page-'+kind+'"><header class="site-header"><a class="brand" href="/">'
+            '<span class="brand__mark">CK</span><span class="brand__name">'+SITE_NAME+'</span></a>'
+            '<nav class="site-nav"><a href="'+LICENSE_ROUTE+'">版權宣告</a></nav></header>'
+            '<main>'+body+'</main><footer class="site-footer"><p><b>'+SITE_NAME+'</b></p>'
+            '<p>本站為 Core Knowledge® Foundation 原著的非官方、非營利翻譯改作，以 '
+            '<a href="'+CC_URL+'" rel="license">CC BY-NC-SA 4.0</a> 授權釋出。<a href="'+LICENSE_ROUTE+'">版權宣告</a></p>'
+            '</footer>'+TO_TOP+'</body></html>\n')
+
+
+def catalog(root):
+    """Read grades and unit order from the subject index; the index is the ordering authority."""
+    index = root/HISTORY_DIR/'INDEX.md'
+    grades = []
+    if not index.is_file():
+        return grades
+    link = re.compile(r'\]\((?:<([^>]+)>|([^)]+))\)')
+    for line in index.read_text().splitlines():
+        heading = re.match(r'##\s+(Kindergarten|Grade \d)\b', line)
+        if heading:
+            grades.append({'key': heading[1], 'units': []})
+            continue
+        cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
+        if not grades or len(cells) < 4 or not cells[0].startswith('`'):
+            continue
+        paths = []
+        for cell in cells[2:4]:
+            found = link.search(cell)
+            paths.append(posixpath.normpath(HISTORY_DIR+'/'+(found[1] or unquote(found[2]))) if found else None)
+        number = re.search(r'U\s?(\d+)', cells[0])
+        grades[-1]['units'].append({
+            'title': cells[1], 'sr': paths[0], 'tg': paths[1],
+            'number': int(number[1]) if number else len(grades[-1]['units'])+1})
+    return grades
 
 
 class Rewrite(HTMLParser):
@@ -109,6 +200,40 @@ def check_site(out):
     return len(files)
 
 
+def render_markdown(text, rewrite):
+    body=markdown.markdown(text,extensions=['tables','footnotes','toc'],extension_configs={'toc':{'slugify':slugify_unicode}})
+    renderer=Rewrite(rewrite)
+    renderer.feed(body)
+    return ''.join(renderer.parts)
+
+
+def book_header(title, crumb, route, active, has_guide):
+    """Breadcrumb plus the per-book tabs: student reader, teacher guide, gallery."""
+    tabs=[]
+    for key,label,target,enabled in [('sr','學生讀本',route,True),('tg','教師指南',route+'tg/',has_guide),('gallery','圖庫',route+'gallery/',True)]:
+        if not enabled:
+            tabs.append('<span class="is-disabled" aria-disabled="true">'+label+'</span>')
+        elif key==active:
+            tabs.append('<a class="is-active" aria-current="page" href="'+target+'">'+label+'</a>')
+        else:
+            tabs.append('<a href="'+target+'">'+label+'</a>')
+    return ('<div class="book-bar"><p class="crumbs"><a href="/">首頁</a><span>›</span>'+crumb+'<span>›</span><b>'+esc(title)+'</b></p>'
+            '<nav class="tabs" aria-label="本書內容">'+''.join(tabs)+'</nav></div>')
+
+
+def book_card(unit, info):
+    unit_label='第 '+str(unit['number'])+' 單元' if unit.get('number') else '讀本'
+    title=esc(unit['title'])
+    if not info:
+        return ('<article class="book is-disabled" aria-disabled="true"><div class="book__cover book__cover--empty"><span>製作中</span></div>'
+                '<div class="book__body"><p class="book__unit">'+unit_label+'</p><h3>'+title+'</h3><p class="book__links"><span>尚未上線</span></p></div></article>')
+    route=info['route']
+    guide='<a href="'+route+'tg/">教師指南</a>' if info['guide'] else '<span class="is-disabled" aria-disabled="true">教師指南</span>'
+    return ('<article class="book"><a class="book__cover" href="'+route+'" tabindex="-1" aria-hidden="true"><img loading="lazy" src="'+info['cover']+'" alt=""></a>'
+            '<div class="book__body"><p class="book__unit">'+unit_label+'</p><h3><a href="'+route+'">'+title+'</a></h3>'
+            '<p class="book__links"><a href="'+route+'">學生讀本</a>'+guide+'<a href="'+route+'gallery/">圖庫</a></p></div></article>')
+
+
 def build(root,output,preview_manifest=None):
     root,output=Path(root).resolve(),Path(output).resolve()
     if output==root or root.is_relative_to(output):
@@ -130,20 +255,34 @@ def build(root,output,preview_manifest=None):
                 raise ValueError('Completed book has missing/changed artwork or evidence: '+book)
             records.append((book,json.loads(local(root,entry['manifest']).read_text())))
     records.sort(key=lambda r:r[0])
+    grades=catalog(root)
+    # Books missing from the index still publish, in a trailing group.
+    indexed={unit['sr'] for grade in grades for unit in grade['units']}
+    extra=[{'title':None,'sr':book,'tg':None,'number':None} for book,_ in records if book not in indexed]
+    placement={unit['sr']:(grade,unit) for grade in grades for unit in grade['units']}
+    placement.update({unit['sr']:(None,unit) for unit in extra})
     routes={book:'/books/'+book_id(book)+'/' for book,_ in records}
+    guides={}
+    for book,_ in records:
+        guide=placement[book][1]['tg']
+        if guide and local(root,guide).is_file():
+            guides[guide]=routes[book]+'tg/'
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.site-build-',dir=output.parent) as temp:
         out=Path(temp)
         (out/'assets').mkdir()
         (out/'.site-build').write_text('Generated only; no source files.\n')
         (out/'style.css').write_bytes((SOURCE_ROOT/'site/style.css').read_bytes())
-        homepage=[]
+        published={}
         count=0
         for book,manifest in records:
+            grade,unit=placement[book]
             source=local(root,book)
             text=source.read_text()
             heading=re.search(r'^#\s+(.+)',text,re.M)
             title=heading[1].strip() if heading else source.stem
+            if unit['title'] is None:
+                unit['title']=title
             route=routes[book]
             folder=out/route.lstrip('/')
             folder.mkdir(parents=True)
@@ -157,34 +296,91 @@ def build(root,output,preview_manifest=None):
                     shutil.copyfile(image,destination)
                 asset_urls[image]='/assets/'+filename
                 label=html.escape(item.get('final_alt',item.get('alt',item.get('brief',f'插圖 {n}'))))
-                cards.append('<figure><img loading="lazy" src="/assets/'+filename+'" alt="'+label+'"><figcaption>'+str(n)+'. '+label+'</figcaption></figure>')
-            def rewrite(url):
+                cards.append('<figure><a href="/assets/'+filename+'"><img loading="lazy" src="/assets/'+filename+'" alt="'+label+'"></a><figcaption><b>'+str(n)+'</b>'+label+'</figcaption></figure>')
+            def rewrite(url,document=book):
                 parts=urlsplit(url)
                 if parts.scheme or parts.netloc or not parts.path:
                     return url
-                target=local(root,str(Path(book).parent/unquote(parts.path)))
+                target=local(root,str(Path(document).parent/unquote(parts.path)))
                 if target in asset_urls:
                     return asset_urls[target]
                 relative=target.relative_to(root).as_posix()
-                if relative in routes:
-                    return urlunsplit(('', '', routes[relative],parts.query,parts.fragment))
-                raise ValueError('Unpublished local link in '+book+': '+url)
-            body=markdown.markdown(text,extensions=['tables','footnotes','toc'],extension_configs={'toc':{'slugify':slugify_unicode}})
-            renderer=Rewrite(rewrite)
-            renderer.feed(body)
-            (folder/'index.html').write_text(page(title,'<p><a href="gallery/">插圖總覽</a></p>'+''.join(renderer.parts)))
+                for known in (routes,guides):
+                    if relative in known:
+                        return urlunsplit(('', '', known[relative],parts.query,parts.fragment))
+                raise ValueError('Unpublished local link in '+document+': '+url)
+            if grade:
+                slug,label,_=GRADES[grade['key']]
+                crumb='<a href="'+HISTORY_ROUTE+'">歷史與地理</a><span>›</span><a href="'+HISTORY_ROUTE+'#'+slug+'">'+label+'</a>'
+            else:
+                crumb='<a href="'+HISTORY_ROUTE+'">歷史與地理</a>'
+            guide=unit['tg'] if unit['tg'] in guides else None
+            header=functools.partial(book_header,unit['title'],crumb,route,has_guide=bool(guide))
+            (folder/'index.html').write_text(page(title,header(active='sr')+'<article class="prose">'+render_markdown(text,rewrite)+'</article>'))
+            if guide:
+                guide_text=local(root,guide).read_text()
+                guide_heading=re.search(r'^#\s+(.+)',guide_text,re.M)
+                guide_title=guide_heading[1].strip() if guide_heading else unit['title']+'｜教師指南'
+                (folder/'tg').mkdir()
+                (folder/'tg/index.html').write_text(page(guide_title,header(active='tg')+'<article class="prose prose--guide">'+render_markdown(guide_text,functools.partial(rewrite,document=guide))+'</article>'))
             (folder/'gallery').mkdir()
-            (folder/'gallery/index.html').write_text(page(title+'｜插圖總覽','<h1>'+html.escape(title)+'｜插圖總覽</h1><p><a href="'+route+'">閱讀全書</a></p><div class="grid">'+''.join(cards)+'</div>'))
-            homepage.append('<li><a href="'+route+'">'+html.escape(title)+'</a> · <a href="'+route+'gallery/">插圖總覽</a></li>')
+            (folder/'gallery/index.html').write_text(page(title+'｜圖庫',header(active='gallery')+'<section class="gallery"><h1>'+html.escape(unit['title'])+'｜圖庫</h1><p class="lede">全書 '+str(len(cards))+' 個插圖位置，點擊可看原尺寸。</p><div class="grid">'+''.join(cards)+'</div></section>'))
+            published[book]={'route':route,'guide':bool(guide),'cover':asset_urls[local(root,str(Path(book).parent/unquote(urlsplit(manifest['items'][0]['new_url']).path)))]}
             count+=len(manifest['items'])
-        label='Core Knowledge 正體中文版'+('｜本機預覽' if preview_manifest else '')
-        (out/'index.html').write_text(page(label,'<h1>'+label+'</h1><p>插圖依正文重新繪製的讀本。</p><ul>'+''.join(homepage)+'</ul>'))
-        (out/'404.html').write_text(page('找不到頁面','<h1>找不到頁面</h1><p><a href="/">返回讀本目錄</a></p>'))
+
+        # Subject page: every indexed unit by grade; unpublished units render as inert cards.
+        sections,chips=[],[]
+        total=0
+        for grade in grades:
+            slug,label,short=GRADES[grade['key']]
+            live=sum(unit['sr'] in published for unit in grade['units'])
+            total+=len(grade['units'])
+            chips.append('<a href="#'+slug+'"><b>'+short+'</b>'+label+'</a>')
+            sections.append('<section class="grade" id="'+slug+'"><header class="grade__head"><span class="grade__badge">'+short+'</span><h2>'+label+'</h2>'
+                            '<p>已上線 '+str(live)+' / '+str(len(grade['units']))+' 本</p></header><div class="shelf">'
+                            +''.join(book_card(unit,published.get(unit['sr'])) for unit in grade['units'])+'</div></section>')
+        if extra:
+            total+=len(extra)
+            sections.append('<section class="grade" id="more"><header class="grade__head"><span class="grade__badge">＋</span><h2>其他讀本</h2></header><div class="shelf">'
+                            +''.join(book_card(unit,published[unit['sr']]) for unit in extra)+'</div></section>')
+        (out/HISTORY_ROUTE.strip('/')).mkdir()
+        (out/HISTORY_ROUTE.strip('/')/'index.html').write_text(page('歷史與地理｜'+SITE_NAME,
+            '<section class="hero hero--subject"><p class="crumbs"><a href="/">首頁</a><span>›</span><b>歷史與地理</b></p>'
+            '<p class="eyebrow">History &amp; Geography</p><h1>歷史與地理</h1>'
+            '<p class="lede">從幼兒園到八年級，依單元順序排列的學生讀本、教師指南與重繪插圖圖庫。</p>'
+            +('<nav class="chips" aria-label="快速跳到年級"><span class="chips__label">快速跳到</span>'+''.join(chips)+'</nav>' if chips else '')+'</section>'+''.join(sections),'list'))
+
+        label=SITE_NAME+('｜本機預覽' if preview_manifest else '')
+        covers=''.join('<img loading="lazy" src="'+info['cover']+'" alt="">' for _,info in sorted(published.items())[:8])
+        (out/'index.html').write_text(page(label,
+            '<section class="hero hero--home"><p class="eyebrow">Core Knowledge Curriculum Series</p><h1>'+label+'</h1>'
+            '<p class="lede">'+TAGLINE+'</p></section>'
+            '<section class="subjects" aria-label="學科">'
+            '<a class="subject subject--history" href="'+HISTORY_ROUTE+'"><div class="subject__text"><p class="eyebrow">History &amp; Geography</p>'
+            '<h2>歷史與地理</h2><p>古文明、世界地理與美國歷史，幼兒園至八年級。</p>'
+            '<p class="subject__meta">已上線 '+str(len(published))+' 本'+('｜共 '+str(total)+' 本' if total else '')+'</p>'
+            '<span class="subject__cta">進入書架 →</span></div><div class="subject__art" aria-hidden="true">'+covers+'</div></a>'
+            '<div class="subject subject--science is-disabled" aria-disabled="true"><div class="subject__text"><p class="eyebrow">Science</p>'
+            '<h2>科學</h2><p>物理、生命、地球與太空科學。</p><p class="subject__meta">插圖重繪製作中</p>'
+            '<span class="subject__cta">即將推出</span></div></div></section>','home'))
+        (out/LICENSE_ROUTE.strip('/')).mkdir()
+        (out/LICENSE_ROUTE.strip('/')/'index.html').write_text(page('版權宣告｜'+SITE_NAME,LICENSE_BODY,'list'))
+        (out/'404.html').write_text(page('找不到頁面','<section class="hero"><h1>找不到頁面</h1><p class="lede"><a href="/">返回首頁</a></p></section>','list'))
         files=check_site(out)
         if output.exists():
             shutil.rmtree(output)
         shutil.move(str(out),str(output))
-    return {'books':len(records),'image_slots':count,'files':files,'output':str(output)}
+    return {'books':len(records),'guides':len(guides),'image_slots':count,'files':files,'output':str(output)}
+
+
+def serve(directory,port):
+    handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(directory))
+    with http.server.ThreadingHTTPServer(('127.0.0.1',port),handler) as server:
+        print('Serving '+str(directory)+' at http://127.0.0.1:'+str(port)+'/ (Ctrl+C to stop)',flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print()
 
 
 def main():
@@ -192,8 +388,12 @@ def main():
     parser.add_argument('--repo',type=Path,default=SOURCE_ROOT)
     parser.add_argument('--output',type=Path,default=SOURCE_ROOT/'dist')
     parser.add_argument('--preview-manifest',help='Local review only; never used by CI deployment')
+    parser.add_argument('--serve',nargs='?',type=int,const=8000,metavar='PORT',help='After building, serve the output locally (default port 8000)')
     args=parser.parse_args()
-    print(json.dumps(build(args.repo,args.output,args.preview_manifest),ensure_ascii=False,indent=2))
+    result=build(args.repo,args.output,args.preview_manifest)
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+    if args.serve:
+        serve(result['output'],args.serve)
 
 
 if __name__=='__main__':
