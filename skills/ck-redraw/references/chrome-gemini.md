@@ -10,7 +10,7 @@
 4. 工具未啟用或無法連線時，保存進度並回報實際錯誤；讓使用者透過 `/chrome` 檢查連線，或以 `claude --chrome` 啟動。不要自行修改全域設定或安裝外掛。若目前工具沒有可用的必要功能，明確記錄缺少哪一項能力，不假裝已驗收。
 5. 下載使用 Gemini 頁面上的原尺寸下載按鈕，再用 Bash／Python 查驗本機實際下載檔。截圖用目前 Chrome 工具支援的保存方式寫入本書驗收目錄。長等待分段處理；斷線後重新列分頁、讀取 manifest，確認原請求是否完成再重送。
 
-設定與技能探索方式依 [Claude Code Chrome 文件](https://code.claude.com/docs/en/chrome) 與 [Claude Code skills 文件](https://code.claude.com/docs/en/skills)。這個 repo 的 `.claude/skills/core-knowledge-redraw` symlink 讓 `/core-knowledge-redraw` 載入同一份來源。
+設定與技能探索方式依 [Claude Code Chrome 文件](https://code.claude.com/docs/en/chrome) 與 [Claude Code skills 文件](https://code.claude.com/docs/en/skills)。這個 repo 的 `.claude/skills/ck-redraw` symlink 讓 `/ck-redraw` 載入同一份來源。
 
 ## Codex：ChatGPT extension bootstrap
 

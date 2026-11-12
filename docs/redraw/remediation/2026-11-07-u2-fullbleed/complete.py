@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,sys,subprocess,datetime
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[3]
-sys.path.insert(0,str(ROOT/'skills/core-knowledge-redraw/scripts'))
+sys.path.insert(0,str(ROOT/'skills/ck-redraw/scripts'))
 from workflow import verify,browser_proof
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 p=HERE/'manifest.json';m=json.loads(p.read_text());mp=ROOT/m['book_manifest'];bm=json.loads(mp.read_text())

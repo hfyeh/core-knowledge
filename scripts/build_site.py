@@ -18,7 +18,7 @@ import markdown
 from markdown.extensions.toc import slugify_unicode
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(SOURCE_ROOT/'skills/core-knowledge-redraw/scripts'))
+sys.path.insert(0, str(SOURCE_ROOT/'skills/ck-redraw/scripts'))
 from workflow import REGISTRY, completion_valid, digest, local, verify
 
 SITE_NAME = 'Core Knowledge 正體中文插畫重繪版'

@@ -30,7 +30,7 @@ jobs:
       - name: Test static build
         run: python -m unittest discover -s tests -v
       - name: Test book workflow
-        run: python -m unittest discover -s skills/core-knowledge-redraw/tests -v
+        run: python -m unittest discover -s skills/ck-redraw/tests -v
       - name: Generate and validate HTML and assets
         run: python scripts/build_site.py
       - uses: actions/upload-artifact@v7

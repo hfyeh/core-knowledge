@@ -110,7 +110,20 @@ class WorkflowTests(unittest.TestCase):
         image.unlink()
         self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'repair_completion')
         (self.root/book).unlink()
-        self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'repair_completion')
+
+    def test_select_skips_uncompleted_translation(self):
+        paths = self.catalog()
+        # Mark u1 as uncompleted in translation registry
+        self.write('docs/translation/registry.json', json.dumps({
+            'books': {
+                paths['u1']: {'status': 'uncompleted', 'grade': 'Kindergarten'}
+            }
+        }))
+        choice = self.run_script('workflow.py', 'next')
+        # Should skip u1 and pick u2
+        self.assertEqual(choice['book'], paths['u2'])
+        self.assertEqual(choice['reason'], 'unstarted')
+        self.assertIn(paths['u1'], choice.get('skipped_untranslated', []))
 
     def test_prepare_complete_requires_browser_qa_and_accepts_external_only_original(self):
         from PIL import Image

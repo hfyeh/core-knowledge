@@ -164,9 +164,22 @@ def browser_proof(manifest):
 def select(root, registry):
     entries = catalog(root)
     records = registry.get('books', {})
+    
+    # State machine gate: load translation registry
+    trans_reg_path = root / 'docs/translation/registry.json'
+    trans_registry = json.loads(trans_reg_path.read_text(encoding='utf-8')) if trans_reg_path.is_file() else {}
+    trans_books = trans_registry.get('books', {})
+
     pending = []
+    skipped_untranslated = []
     for entry in entries:
-        record = records.get(entry['book'])
+        book = entry['book']
+        trans_info = trans_books.get(book)
+        if trans_info and trans_info.get('status') == 'uncompleted':
+            skipped_untranslated.append(book)
+            continue
+
+        record = records.get(book)
         if not record or record.get('status') == 'no_images':
             continue
         if record.get('status') in ('complete', 'history_deferred'):
@@ -182,6 +195,12 @@ def select(root, registry):
     skipped = []
     for entry in entries:
         book = entry['book']
+        trans_info = trans_books.get(book)
+        if trans_info and trans_info.get('status') == 'uncompleted':
+            if book not in skipped_untranslated:
+                skipped_untranslated.append(book)
+            continue
+
         record = records.get(book, {})
         if record.get('status') in ('complete', 'history_deferred'):
             continue
@@ -189,9 +208,9 @@ def select(root, registry):
         if not source.is_file():
             raise ValueError('Indexed book is missing: ' + book)
         if inventory(root, book)['items']:
-            return dict(entry, reason='unstarted', skipped_no_images=skipped)
+            return dict(entry, reason='unstarted', skipped_no_images=skipped, skipped_untranslated=skipped_untranslated)
         skipped.append(book)
-    return {'book': None, 'reason': 'all_eligible_books_complete', 'skipped_no_images': skipped}
+    return {'book': None, 'reason': 'all_eligible_books_complete', 'skipped_no_images': skipped, 'skipped_untranslated': skipped_untranslated}
 
 
 def verify(root, manifest):

@@ -1,5 +1,5 @@
 ---
-name: core-knowledge-redraw
+name: ck-redraw
 description: Use when the user asks Codex or Claude Code to redraw the next Core Knowledge History & Geography student reader in Gemini through Chrome, or to resume this repository's per-book redraw workflow.
 ---
 
@@ -9,7 +9,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
 
 ## 執行環境與呼叫
 
-- 共用來源是 repo 的 `skills/core-knowledge-redraw/`。Claude Code 的 `.claude/skills/core-knowledge-redraw` 以相對 symlink 指向此目錄，在 repo 內使用 `/core-knowledge-redraw`；Codex 使用 `$core-knowledge-redraw`。腳本及 references 共用，不維護兩份流程。
+- 共用來源是 repo 的 `skills/ck-redraw/`。Claude Code 的 `.claude/skills/ck-redraw` 以相對 symlink 指向此目錄，在 repo 內使用 `/ck-redraw`；Codex 使用 `$ck-redraw`。腳本及 references 共用，不維護兩份流程。
 - 需要能存取本機 repo、執行 Python／Git、檢視新圖及操作已登入 Gemini 的 Chrome。只有聊天介面而沒有這些工具的 Claude 環境，無法完成整個流程。
 - Codex 使用 Chrome 的 **ChatGPT extension** runtime；Claude Code 使用官方 **Claude in Chrome** 工具。依目前執行環境讀取 [Chrome 連線指引](references/chrome-gemini.md) 的對應分支；兩者的繪圖服務都固定為 Gemini web app。
 
