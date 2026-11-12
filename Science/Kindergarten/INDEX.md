@@ -7,6 +7,6 @@
 | `CKSci_GKU3_Changing-Environments` | 變化的環境 (Changing Environments) | [學生讀本（未完成）](CKSci_GKU3_Changing-Environments_SR.md) | [教師指南（未完成）](CKSci_GKU3_Changing-Environments_TG.md) |
 | `CKSci_GKU4_Weather-Patterns` | 天氣模式 (Weather Patterns) | [學生讀本（未完成）](CKSci_GKU4_Weather-Patterns_SR.md) | [教師指南（未完成）](CKSci_GKU4_Weather-Patterns_TG.md) |
 | `CKSci_GKU5_Our-Five-Senses` | 我們的五種感官 (Our Five Senses) | [學生讀本](CKSci_GKU5_Our-Five-Senses_SR.md) | [教師指南（未完成）](CKSci_GKU5_Our-Five-Senses_TG.md) |
-| `CKSciSC_GKU6_ComputersAllAroundUs` | 電腦無處不在 (Computers All Around Us) | [學生讀本（未完成）](CKSciSC_GKU6_ComputersAllAroundUs_SB_W1.md) | [教師指南（未完成）](CKSciSC_GKU6_ComputersAllAroundUs_TG_W2.md) |
+| `CKSciSC_GKU6_ComputersAllAroundUs` | 電腦無處不在 (Computers All Around Us) | [學生讀本](CKSciSC_GKU6_ComputersAllAroundUs_SB_W1.md) | [教師指南（未完成）](CKSciSC_GKU6_ComputersAllAroundUs_TG_W2.md) |
 | `CKSci_GKU7_ScienceAllAroundUs` | 生活中的科學 (Science All Around Us) | [學生讀本（未完成）](CKSci_GKU7_ScienceAllAroundUs_SB_W1.md) | [教師指南（未完成）](CKSci_GKU7_ScienceAllAroundUs_TG_W1.md) |
 | `CKSci_GK_ScienceInAction` | 科學在行動：凱爾與潔米森 (Science in Action: Kyle and Jamie) | [學生讀本](CKSci_GK_ScienceInAction_SB_W1.md) | [教師指南（未完成）](CKSci_GK_ScienceInAction_TG_W1.md) |

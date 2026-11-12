@@ -231,7 +231,7 @@ def cmd_start(args):
         "pdf": str(pdf_path.relative_to(ROOT)),
         "work_dir": str(work_dir.relative_to(ROOT)),
         "chunks_count": len(manifest["chunks"]),
-        "chunks": [c["filename"] for c in manifest["chunks"]],
+        "chunks": [c["source_filename"] for c in manifest["chunks"]],
         "images_extracted": manifest["images_count"]
     }
 
