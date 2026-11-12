@@ -25,7 +25,7 @@ def split_into_chapters(full_md):
     current_lines = []
     
     chapter_pattern = re.compile(
-        r'^(?:#+\s*)?(?:Chapter|CHAPTER)\s*[*_]*(\d+|[IVXLCDM]+)',
+        r'^(?:#+\s*)?(?:\*\*)?(?:Chapter|CHAPTER)\s*[*_]*(\d+)\b',
         re.IGNORECASE
     )
     toc_pattern = re.compile(r'^(?:#+\s*)?(?:Table of Contents|TABLE OF CONTENTS)', re.IGNORECASE)
@@ -80,6 +80,64 @@ def split_into_chapters(full_md):
                 
     return chunks
 
+PICTURE_TEXT_RE = re.compile(r'<!--\s*Start of picture text\s*-->.*?<!--\s*End of picture text\s*-->', re.S)
+IMG_LINK_RE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
+# Lines that mark the start of publisher back matter (credits, copyright, back cover).
+TAIL_RE = re.compile(
+    r'^(?:#+\s*|\*\*)?(?:credits|illustration and photo credits|image credits|acknowledg|'
+    r'core knowledge foundation|core knowledge|subject matter expert|expert reviewer|'
+    r'writers|illustrators and image sources|creative commons)',
+    re.I)
+CHAPTER_START_RE = re.compile(r'^(?:#+\s*)?(?:\*\*)?(?:Chapter|CHAPTER)\s*[*_]*\s*\d+', re.I)
+
+
+def clean_markdown(md, img_dir, min_px=120):
+    """Remove OCR picture-text noise, <br>, tiny/decorative images; collapse blank lines."""
+    md = PICTURE_TEXT_RE.sub('', md)
+    md = re.sub(r'<br\s*/?>', ' ', md)
+    md = re.sub(r'<!--.*?-->', '', md, flags=re.S)
+    try:
+        import fitz
+    except ImportError:
+        fitz = None
+
+    def keep(m):
+        p = Path(m.group(1))
+        f = img_dir / p.name
+        if fitz and f.exists():
+            try:
+                pix = fitz.Pixmap(str(f))
+                if pix.width < min_px or pix.height < min_px:
+                    return ''
+            except Exception:
+                pass
+        return m.group(0)
+
+    md = IMG_LINK_RE.sub(keep, md)
+    md = re.sub(r'\n{3,}', '\n\n', md)
+    return md
+
+
+def trim_boilerplate(md):
+    """Drop everything before the first chapter (cover, ownership, CC license, TOC) and
+    everything from the publisher credits at the end. Keeps only the title line(s)
+    in a short header so the translator can produce the book title."""
+    lines = md.splitlines()
+    first = next((i for i, l in enumerate(lines) if CHAPTER_START_RE.match(l.strip())), None)
+    if first is None:
+        return md  # unknown layout: leave untouched, translator rules still apply
+    # Title = first markdown heading before the first chapter
+    title = next((l.strip() for l in lines[:first] if l.lstrip().startswith('#')), '')
+    body = lines[first:]
+    # cut tail
+    for j, l in enumerate(body):
+        if j > 5 and TAIL_RE.match(l.strip()):
+            body = body[:j]
+            break
+    head = ['<!-- BOOK_TITLE_SOURCE -->', title, '']
+    return '\n'.join(head + body)
+
+
 def extract_pdf(pdf_path, work_dir, image_dest_rel=None):
     try:
         import pymupdf4llm
@@ -109,8 +167,18 @@ def extract_pdf(pdf_path, work_dir, image_dest_rel=None):
     # Save full raw markdown
     (work_dir / "extracted_full.md").write_text(full_md, encoding="utf-8")
     
-    # Split into chapter chunks
+    # Clean noise, strip front/back matter, then split into chapter chunks
+    full_md = trim_boilerplate(clean_markdown(full_md, img_dir))
+    (work_dir / "extracted_clean.md").write_text(full_md, encoding="utf-8")
     chunks = split_into_chapters(full_md)
+    # merge consecutive chunks with the same name (repeated "Chapter N" running heads)
+    merged = []
+    for c in chunks:
+        if merged and merged[-1]["name"] == c["name"]:
+            merged[-1]["text"] += "\n\n" + c["text"]
+        else:
+            merged.append(c)
+    chunks = merged
     chunk_dir = work_dir / "chunks"
     chunk_dir.mkdir(parents=True, exist_ok=True)
     

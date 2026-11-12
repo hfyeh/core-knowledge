@@ -19,7 +19,7 @@ def count_words_in_pdf(pdf_path):
     except Exception:
         return 0, ""
 
-def validate_translation(pdf_path, md_path):
+def validate_translation(pdf_path, md_path, source_md=None):
     pdf_path = Path(pdf_path).resolve()
     md_path = Path(md_path).resolve()
     
@@ -29,6 +29,10 @@ def validate_translation(pdf_path, md_path):
         return {"error": f"Markdown not found: {md_path}"}
         
     en_words, raw_en_text = count_words_in_pdf(pdf_path)
+    if source_md and Path(source_md).exists():
+        # Compare against the cleaned, boilerplate-trimmed source (no copyright/credits)
+        raw_en_text = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', Path(source_md).read_text(encoding="utf-8"))
+        en_words = len(raw_en_text.split())
     md_text = md_path.read_text(encoding="utf-8")
     
     md_lines = len(md_text.splitlines())
@@ -82,11 +86,27 @@ def validate_translation(pdf_path, md_path):
     has_big_question = ("核心問題" in md_text or "Big Question" in md_text)
     has_vocabulary = ("詞彙小字典" in md_text or "Vocabulary" in md_text)
     
-    passed = (ratio_verdict == "PASS_COMPLETE" and num_preservation_rate >= 0.85)
+    # 5. Noise / boilerplate check (must match CKHG_GK_U1 cleanliness)
+    noise = []
+    if re.search(r'<!--|<br\s*/?>|picture text', md_text, re.I):
+        noise.append("html_or_ocr_markers")
+    if re.search(r'創用\s*CC|Creative Commons|版權|本教科書所有權|Core Knowledge', md_text):
+        noise.append("copyright_or_license_or_core_knowledge")
+    if re.search(r'\.ck-trans/', md_text):
+        noise.append("workdir_image_links")
+    # short isolated garbage lines (<=3 chars, non-heading, non-list, non-image)
+    junk = [l for l in md_text.splitlines()
+            if l.strip() and len(l.strip()) <= 3 and not re.match(r'^(#|-|\d+\.|---|\*|!|\|)', l.strip())
+            and not re.search(r'[\u4e00-\u9fff]', l)]
+    if junk:
+        noise.append(f"junk_lines:{junk[:5]}")
+
+    passed = (ratio_verdict == "PASS_COMPLETE" and num_preservation_rate >= 0.85 and not noise)
     
     return {
         "status": "PASS" if passed else "FAIL",
         "verdict": ratio_verdict,
+        "noise": noise,
         "metrics": {
             "en_words": en_words,
             "zh_chars": zh_chars,
@@ -107,9 +127,10 @@ def main():
     parser = argparse.ArgumentParser(description="Validate translation completeness against original PDF.")
     parser.add_argument("--pdf", required=True, help="Path to original raw PDF")
     parser.add_argument("--md", required=True, help="Path to translated Markdown")
+    parser.add_argument("--source-md", default=None, help="Cleaned extracted source markdown")
     args = parser.parse_args()
     
-    result = validate_translation(args.pdf, args.md)
+    result = validate_translation(args.pdf, args.md, args.source_md)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if result.get("status") != "PASS":
         sys.exit(1)

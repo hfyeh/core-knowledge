@@ -286,15 +286,34 @@ def cmd_assemble(args):
             dest_img.write_bytes(img.read_bytes())
             copied_images += 1
             
-    # Combine chunks
-    full_translated_md = "\n\n---\n\n".join(assembled_parts) + "\n"
+    # Combine chunks: title (from front_matter chunk) + TOC (from ## headings) + chapters
+    title_line = ""
+    if chunks and chunks[0].get("name") == "front_matter" and assembled_parts:
+        fm = assembled_parts.pop(0)
+        for l in fm.splitlines():
+            l = l.strip().lstrip("#").strip()
+            if l and not l.startswith("<!--"):
+                title_line = f"# {l}"
+                break
+    body = "\n\n---\n\n".join(assembled_parts)
+    # rewrite work-dir image links to final relative path, strip leftover noise
+    body = re.sub(r'\(\.ck-trans/[^/)]*/images/', f'({image_dest_rel}/', body)
+    body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+    body = re.sub(r'<br\s*/?>', ' ', body)
+    body = re.sub(r'\n{3,}', '\n\n', body)
+    headings = re.findall(r'^##\s+(.+)$', body, flags=re.M)
+    toc = "## 目錄\n\n" + "\n".join(
+        f"- [{h}](#{re.sub(r'[\\s：:，,？?！!（）()]', '', h)})" for h in headings)
+    head = "\n\n".join(x for x in (title_line, toc) if x)
+    full_translated_md = head + "\n\n---\n\n" + body.strip() + "\n"
     target_md_path = ROOT / book_path
     target_md_path.write_text(full_translated_md, encoding="utf-8")
     
     # Run validation
     val_script = Path(__file__).parent / "validate.py"
     pdf_path = manifest["pdf_path"]
-    val_cmd = [sys.executable, str(val_script), "--pdf", pdf_path, "--md", str(target_md_path)]
+    val_cmd = [sys.executable, str(val_script), "--pdf", pdf_path, "--md", str(target_md_path),
+               "--source-md", str(work_dir / "extracted_clean.md")]
     val_proc = subprocess.run(val_cmd, capture_output=True, text=True)
     
     val_result = {}
