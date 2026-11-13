@@ -63,7 +63,7 @@
 
 ![圖書館的聆聽角，學生戴著耳機聽音樂和故事](images/U6_Computers_All_Around_Us_redrawn/ch01_library_listening.webp)
 
-![音樂教室有喇叭和麥克風，美勞教室的老師用相機拍照](images/U6_Computers_All_Around_Us_redrawn/ch01_music_art_rooms.webp)
+![音樂教室有喇叭和麥克風，美勞教室的老師用相機拍照](images/U6_Computers_All_Around_Us_redrawn/ch01_music_art_rooms-zh.webp)
 
 ---
 
@@ -79,15 +79,15 @@
 
 電腦有很多組件。有些部分你看得見，你看得見螢幕和喇叭，也看得見鍵盤和滑鼠。其他部分你看不見，你看不到處理器。
 
-![桌上型電腦看得見的部分：螢幕、喇叭、鍵盤、滑鼠（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch02_visible_parts.webp)
+![桌上型電腦看得見的部分：螢幕、喇叭、鍵盤、滑鼠（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch02_visible_parts-zh.webp)
 
 處理器讓電腦能夠運作。它在主機箱裡面。主機箱上有一個開啟電腦的按鈕，也有插上電線的插孔。
 
-![透視主機箱：裡面有處理器，外面有電源按鈕和插孔（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch02_processor_inside.webp)
+![透視主機箱：裡面有處理器，外面有電源按鈕和插孔（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch02_processor_inside-zh.webp)
 
 有些螢幕配有鏡頭。印表機可以配合電腦一起使用，耳機也可以搭配使用。
 
-![螢幕上的鏡頭、印表機和耳機（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch02_camera_printer_headphones.webp)
+![螢幕上的鏡頭、印表機和耳機（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch02_camera_printer_headphones-zh.webp)
 
 電腦可以做各式各樣的事情。你可以在電腦上打字、看影片和聽聲音，也可以畫圖和玩遊戲。
 
@@ -109,11 +109,11 @@
 
 筆記型電腦擁有和桌上型電腦（desktop computer）相似的組件，大部分組件的名稱都相同。筆記型電腦有鍵盤和螢幕。
 
-![筆記型電腦的組件（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch03_laptop_parts.webp)
+![筆記型電腦的組件（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch03_laptop_parts-zh.webp)
 
 但是筆記型電腦有一個不同的組件，叫做**觸控板（trackpad）**。觸控板的功能和滑鼠一樣。你也可以在筆記型電腦上使用滑鼠。
 
-![手指在觸控板上滑動，旁邊也可接滑鼠（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch03_trackpad_mouse.webp)
+![手指在觸控板上滑動，旁邊也可接滑鼠（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch03_trackpad_mouse-zh.webp)
 
 電腦使用程式來執行不同的任務。程式也被稱為**應用程式（application）**，App 是應用程式的簡稱。一台電腦可以有許多應用程式。
 
@@ -123,7 +123,7 @@
 
 這裡有一些例子：點擊微笑圖示會顯示筆記型電腦上的照片；紙張圖示會打開用來打字的程式；印表機圖示會讓電腦把資訊傳送給印表機，印表機就會把資訊列印在紙上。
 
-![點擊微笑、紙張、印表機圖示分別開啟照片、打字程式和列印](images/U6_Computers_All_Around_Us_redrawn/ch03_icon_examples.webp)
+![點擊微笑、紙張、印表機圖示分別開啟照片、打字程式和列印](images/U6_Computers_All_Around_Us_redrawn/ch03_icon_examples-zh.webp)
 
 ---
 
@@ -187,9 +187,9 @@
 
 漢娜想寄一封**電子郵件（email）**給奶奶。Email 的意思是「電子郵件」（electronic mail）。她在電腦上輸入訊息，透過網際網路寄出去。奶奶的電腦也連接到網際網路，這樣她就能收到電子郵件了。
 
-![漢娜在筆記型電腦上寫電子郵件給奶奶](images/U6_Computers_All_Around_Us_redrawn/ch06_hanna_email.webp)
+![漢娜在筆記型電腦上寫電子郵件給奶奶](images/U6_Computers_All_Around_Us_redrawn/ch06_hanna_email-zh.webp)
 
-![奶奶在扶手椅上用平板電腦收到漢娜的郵件](images/U6_Computers_All_Around_Us_redrawn/ch06_grandma_receives.webp)
+![奶奶在扶手椅上用平板電腦收到漢娜的郵件](images/U6_Computers_All_Around_Us_redrawn/ch06_grandma_receives-zh.webp)
 
 網際網路在許多方面都很有用。你可以用它來收發訊息、搜尋問題的答案，也可以尋找音樂和電影。
 
@@ -247,7 +247,7 @@
 
 鍵盤上有字母、數字和符號。有些鍵盤有獨立的數字鍵盤。方向鍵可以移動螢幕上的游標，能向上、向下或向兩側移動。
 
-![鍵盤的數字鍵盤和方向鍵放大（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch08_number_pad_arrows.webp)
+![鍵盤的數字鍵盤和方向鍵放大（圖中標籤）](images/U6_Computers_All_Around_Us_redrawn/ch08_number_pad_arrows-zh.webp)
 
 ![按方向鍵讓螢幕上的游標向上、向下或向兩側移動](images/U6_Computers_All_Around_Us_redrawn/ch08_arrows_move_pointer.webp)
 
