@@ -78,7 +78,7 @@
 
 ![各州相繼召開憲法大會進行公開辯論與關鍵投票](images/CKHG_G2_U6_redrawn/image-0014.webp)
 
-![獨立初期沿大西洋岸的十三州地圖](images/CKHG_G2_U6_redrawn/image-0015.webp)
+![獨立初期沿大西洋岸的十三州地圖](images/CKHG_G2_U6_redrawn/image-0015-zh.webp)
 
 ---
 
@@ -124,7 +124,7 @@
 
 ![震撼世界的開篇憲政宣言：「我們合眾國人民……」(We the People)](images/CKHG_G2_U6_redrawn/image-0021.webp)
 
-![美國國會大廈與象徵三權分立制衡的聯邦憲政體系](images/CKHG_G2_U6_redrawn/image-0022.webp)
+![美國國會大廈與象徵三權分立制衡的聯邦憲政體系](images/CKHG_G2_U6_redrawn/image-0022-zh.webp)
 
 先賢們固然是一群智慧過人的傑出人物，但他們自己也深知凡人絕非完美。在起草憲法時，他們極富前瞻性地設計了「修憲機制」（Amendment）：憲法絕非一成不變的僵化教條，它必須隨著時代的進步而能夠與時俱進地自我修補。
 
