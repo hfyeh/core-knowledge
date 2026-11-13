@@ -1062,16 +1062,16 @@
     {
       "kind": "image",
       "old_url": "images/CKHG_G2_U10/G2_U10_33_Ch4_Carnegie_Free_Public_Library.jpg",
-      "rendered_url": "images/CKHG_G2_U10/G2_U10_33_Ch4_Carnegie_Free_Public_Library.jpg",
+      "rendered_url": "images/CKHG_G2_U10_redrawn/image-0033-zh.webp",
       "alt": "第四章歷史照片：卡內基資助建立、面向公眾免費開放的公共圖書館",
       "slot_id": "image-0033",
-      "new_url": "images/CKHG_G2_U10_redrawn/image-0033.webp",
+      "new_url": "images/CKHG_G2_U10_redrawn/image-0033-zh.webp",
       "old_local_path": "History & Geography/Grade 2/images/CKHG_G2_U10/G2_U10_33_Ch4_Carnegie_Free_Public_Library.jpg",
       "chapter": "第四章：一個成功的奮鬥故事",
       "context": "卡內基捐資興建兩千五百多座免費公共圖書館",
       "teaching_purpose": "卡內基捐資興建兩千五百多座免費公共圖書館",
-      "brief": "A small-town Carnegie public library around 1910: a handsome symmetrical brick-and-stone building with wide front steps, columns at the entrance, tall arched windows and lamp posts; children and adults of the town walking up the steps carrying books, a girl reading on the lawn; sunny day, leafy trees.",
-      "batch": "batch-07",
+      "brief": "A small-town Carnegie public library around 1910: a handsome symmetrical brick-and-stone building with wide front steps, columns at the entrance, tall arched windows and lamp posts; children and adults of the town walking up the steps carrying books, a girl reading on the lawn; sunny day, leafy trees. [Redrawn so every English label is 中文（English）.]",
+      "batch": "zh-e",
       "crop": [
         1695,
         2,
@@ -1082,15 +1082,17 @@
         831,
         838
       ],
-      "sha256": "a626965393b78896fadd37bd7a5e306f4b9eb2b0137eaa8bfe32f17c21b4d432",
+      "sha256": "4cbcf9995ef535e77e00c2ca5cd1a4018f2b3ea7e07680cf8c4d62479bafe6a9",
       "status": "accepted",
       "visual_review": {
         "status": "pass",
-        "notes": "Brick-and-stone Carnegie library with columns, steps, lamp posts, readers; LIBRARY inscription spelled correctly; full bleed, no watermark",
-        "checked_at": "2026-11-10T03:52:19.029873+00:00"
+        "notes": "依「圖中英文一律寫成 中文（English）」規則重繪；標籤逐一檢視；無浮水印。",
+        "checked_at": "2026-11-13T09:23:38.365393+00:00"
       },
       "final_alt": "第四章插圖：卡內基資助興建、免費開放的公共圖書館",
-      "alt_changed": true
+      "alt_changed": true,
+      "replaces": "images/CKHG_G2_U10_redrawn/image-0033.webp",
+      "english_labels": "中文（English）"
     },
     {
       "kind": "image",
@@ -2303,6 +2305,25 @@
         1696
       ],
       "downloaded_file": "Gemini_Generated_Image_dd7d9qdd7d9qdd7d.png"
+    },
+    {
+      "id": "zh-e",
+      "items": [
+        "image-0033"
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "prompt": "Bilingual-label redraw: every English label written as 中文（English）, exact strings per brief; panel 6 left blank. Full prompt in the Gemini conversation.",
+      "conversation": "https://gemini.google.com/app/bd3260ef624acb85",
+      "source": "raw/redraw-artifacts/docs/redraw/books/ckhg-g2-u10-immigration-and-citizenship-sr-277aeb/source/zh-e.png",
+      "status": "downloaded",
+      "mode": "Gemini web, 4 Hydrogen (non-Pro)",
+      "visual_review": {
+        "status": "pass",
+        "notes": "mother image reviewed; usable panels cropped; sparkle corner excluded"
+      }
     }
   ],
   "original_paths": [
@@ -2386,5 +2407,13 @@
   "artwork_format": {
     "format": "webp",
     "quality": 90
+  },
+  "english_label_fix": {
+    "date": "2026-11-13T09:23:38.365393+00:00",
+    "rule": "any English in an image must be 中文（English）",
+    "slots": [
+      "image-0033"
+    ],
+    "old_files_removed_with": "git rm (no history purge: redraws, not originals)"
   }
 }
