@@ -141,15 +141,15 @@
     {
       "kind": "image",
       "old_url": "images/CKHG_G2_U4/G2_U4_06_Map_Ancient_Greece_City_States.jpg",
-      "rendered_url": "images/CKHG_G2_U4/G2_U4_06_Map_Ancient_Greece_City_States.jpg",
+      "rendered_url": "images/CKHG_G2_U4_redrawn/image-0006-zh.webp",
       "alt": "古代希臘地理位置與主要城邦分布地圖",
       "slot_id": "image-0006",
-      "new_url": "images/CKHG_G2_U4_redrawn/image-0006.webp",
+      "new_url": "images/CKHG_G2_U4_redrawn/image-0006-zh.webp",
       "old_local_path": "History & Geography/Grade 2/images/CKHG_G2_U4/G2_U4_06_Map_Ancient_Greece_City_States.jpg",
       "chapter": "第一章：走進古希臘",
       "context": "古希臘由多山半島與愛琴海島嶼組成，各城邦獨立。",
-      "brief": "A clear illustrated map of ancient Greece: the mountainous Greek peninsula and many Aegean islands in the blue sea, with the city-states Athens, Sparta, Corinth, Thebes, Olympia and Delphi marked by dots and labeled in clear, correctly spelled English, plus the labels Aegean Sea and Mediterranean Sea; the coast of Asia Minor on the right.",
-      "batch": "batch-02",
+      "brief": "A clear illustrated map of ancient Greece: the mountainous Greek peninsula and many Aegean islands in the blue sea, with the city-states Athens, Sparta, Corinth, Thebes, Olympia and Delphi marked by dots and labeled in clear, correctly spelled English, plus the labels Aegean Sea and Mediterranean Sea; the coast of Asia Minor on the right. [Redrawn so every English label is 中文（English）.]",
+      "batch": "zh-d",
       "final_alt": "古代希臘地理位置與主要城邦分布地圖",
       "crop": [
         2,
@@ -157,13 +157,15 @@
         832,
         840
       ],
-      "sha256": "0e2030192ed8cc0178a472a818689895848cb7facf60831fac04071bbf07de24",
+      "sha256": "138dd4a490821d5a6e75e9544393ef51188c3d3595c2be1f5ee62c9c75a9fb2d",
       "visual_review": {
         "status": "pass",
-        "notes": "古希臘地圖：半島與愛琴海島嶼，Athens、Sparta、Corinth、Thebes、Olympia、Delphi、AEGEAN SEA、MEDITERRANEAN SEA、ASIA MINOR 拼寫正確；點位為示意；無浮水印。",
-        "checked_at": "2026-11-08T13:31:47.998688+00:00"
+        "notes": "依「圖中英文一律寫成 中文（English）」規則重繪；標籤逐一檢視；無浮水印。",
+        "checked_at": "2026-11-13T09:23:38.365393+00:00"
       },
-      "status": "accepted"
+      "status": "accepted",
+      "replaces": "images/CKHG_G2_U4_redrawn/image-0006.webp",
+      "english_labels": "中文（English）"
     },
     {
       "kind": "image",
@@ -10708,6 +10710,25 @@
         "evidence": "verification/batch-10-review.jpg"
       },
       "layout_observed": "single panel x 0-2345, white strip beyond"
+    },
+    {
+      "id": "zh-d",
+      "items": [
+        "image-0006"
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "prompt": "Bilingual-label redraw: every English label written as 中文（English）, exact strings per brief; panel 6 left blank. Full prompt in the Gemini conversation.",
+      "conversation": "https://gemini.google.com/app/9fcee5ff59aa5032",
+      "source": "raw/redraw-artifacts/docs/redraw/books/g2s-u4-ancient-greece-sr-web-ddc28e/source/zh-d.png",
+      "status": "downloaded",
+      "mode": "Gemini web, 4 Hydrogen (non-Pro)",
+      "visual_review": {
+        "status": "pass",
+        "notes": "mother image reviewed; usable panels cropped; sparkle corner excluded"
+      }
     }
   ],
   "owned_tracked_paths": [
@@ -10789,5 +10810,13 @@
   "artwork_format": {
     "format": "webp",
     "quality": 90
+  },
+  "english_label_fix": {
+    "date": "2026-11-13T09:23:38.365393+00:00",
+    "rule": "any English in an image must be 中文（English）",
+    "slots": [
+      "image-0006"
+    ],
+    "old_files_removed_with": "git rm (no history purge: redraws, not originals)"
   }
 }
