@@ -766,16 +766,16 @@
     {
       "kind": "image",
       "old_url": "images/CKHG_G2_U12/G2_U12_24_Ch6_Inflation_Rising_Prices.jpg",
-      "rendered_url": "images/CKHG_G2_U12/G2_U12_24_Ch6_Inflation_Rising_Prices.jpg",
+      "rendered_url": "images/CKHG_G2_U12_redrawn/image-0024-zh.webp",
       "alt": "第六章插圖：通貨膨脹（Inflation）：物價普遍上漲時對居民日常生活的影響",
       "slot_id": "image-0024",
-      "new_url": "images/CKHG_G2_U12_redrawn/image-0024.webp",
+      "new_url": "images/CKHG_G2_U12_redrawn/image-0024-zh.webp",
       "old_local_path": "History & Geography/Grade 2/images/CKHG_G2_U12/G2_U12_24_Ch6_Inflation_Rising_Prices.jpg",
       "chapter": "第六章：政府與經濟",
       "context": "通貨膨脹：物價上漲，買生活必需品變得吃力",
       "teaching_purpose": "通貨膨脹：物價上漲，買生活必需品變得吃力",
-      "brief": "Rising prices at a grocery store checkout: a worried mother with a child looks at the few items in her shopping basket — one loaf of bread, a carton of milk, a few eggs — while holding open a thin wallet with only a couple of banknotes; the cashier gives a sympathetic look; other shoppers in line behind also carry small half-empty baskets and look concerned.",
-      "batch": "batch-05",
+      "brief": "Rising prices at a grocery store checkout: a worried mother with a child looks at the few items in her shopping basket — one loaf of bread, a carton of milk, a few eggs — while holding open a thin wallet with only a couple of banknotes; the cashier gives a sympathetic look; other shoppers in line behind also carry small half-empty baskets and look concerned. [Redrawn so every English label is 中文（English）.]",
+      "batch": "zh-x3",
       "status": "accepted",
       "crop": [
         2,
@@ -787,14 +787,16 @@
         833,
         837
       ],
-      "sha256": "a7186f504e4581d2cca95afbc112039b75fcbbe8247ad60700c3e0b5a64192ec",
+      "sha256": "d75e29333713e49942c5da3216b651b29a673cdb783490557319c9325a287381",
       "visual_review": {
         "status": "pass",
-        "notes": "worried mother with thin wallet at checkout, small basket, concerned shoppers; signs read high prices (spelled correctly); full bleed, no watermark",
-        "checked_at": "2026-11-11T03:14:51.136740+00:00"
+        "notes": "依「圖中英文一律寫成 中文（English）」規則重繪；標籤逐一檢視；無浮水印。",
+        "checked_at": "2026-11-13T09:23:38.365393+00:00"
       },
       "final_alt": "第六章插圖：通貨膨脹（inflation）：物價上漲，媽媽在超市結帳時看著單薄的錢包發愁",
-      "alt_changed": true
+      "alt_changed": true,
+      "replaces": "images/CKHG_G2_U12_redrawn/image-0024.webp",
+      "english_labels": "中文（English）"
     },
     {
       "kind": "image",
@@ -2301,6 +2303,25 @@
       ],
       "downloaded_file": "Gemini_Generated_Image_f9ry3rf9ry3rf9ry.png",
       "split_note": "irregular grid; panels cropped manually along measured gutters"
+    },
+    {
+      "id": "zh-x3",
+      "items": [
+        "image-0024"
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "prompt": "Bilingual-label redraw: every English label written as 中文（English）, exact strings per brief; panel 6 left blank. Full prompt in the Gemini conversation.",
+      "conversation": "https://gemini.google.com/app/84779340d2ca6356",
+      "source": "raw/redraw-artifacts/docs/redraw/books/ckhg-g2u12-sr-web-a981e3/source/zh-x3.png",
+      "status": "downloaded",
+      "mode": "Gemini web, 4 Hydrogen (non-Pro)",
+      "visual_review": {
+        "status": "pass",
+        "notes": "mother image reviewed; usable panels cropped; sparkle corner excluded"
+      }
     }
   ],
   "owned_tracked_paths": [
@@ -2376,5 +2397,13 @@
   "artwork_format": {
     "format": "webp",
     "quality": 90
+  },
+  "english_label_fix": {
+    "date": "2026-11-13T09:23:38.365393+00:00",
+    "rule": "any English in an image must be 中文（English）",
+    "slots": [
+      "image-0024"
+    ],
+    "old_files_removed_with": "git rm (no history purge: redraws, not originals)"
   }
 }
