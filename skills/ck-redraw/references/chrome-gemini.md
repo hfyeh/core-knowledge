@@ -44,6 +44,12 @@
 - Codex 的 `node_repl` timeout 可能重設 kernel。各呼叫採短步驟、有限 timeout；長等待分段，每隔約一分鐘回報有意義進度。重設後重新 bootstrap、讀 registry／manifest、列 fresh tabs，不能假設 bindings 還存在。
 - 同一批明確生成錯誤可重試一次；仍失敗時保留錯誤紀錄與進度，換乾淨對話作一次修正後重試。不要無限制重送。無法繼續時明確保留未完成狀態，不以舊圖或其他繪圖服務補齊。
 
+## 實測備註（Claude in Chrome）
+
+- 非 Pro 模式的圖片生成約 30–40 秒完成；之後只**點一次**「下載原尺寸圖片」並等 15–20 秒，檔案才會出現在下載資料夾（過早檢查會誤以為沒下載，再點一次會產生重複的 `(1)` 檔，需以 `cmp` 確認相同後只留一份）。
+- 組合母圖的版面不保證：Gemini 可能把兩格合併、在格內塞多個小圖，或把標籤重複。分格前先看母圖，依實際版面決定裁切框；有問題的格另開補圖批次重畫，不要硬裁。
+- 提示詞寫「do not draw panel numbers」，否則格角會出現小數字。
+
 ## 下載：先證明是哪張圖
 
 1. 看到本批生成圖及下載按鈕後，先落盤 `{batch_id, prompt, conversation_url, download_requested_at, existing_downloads}`。existing_downloads 包含檔名、mtime 與 size；不要將 URL 尚未成形的空白 app 頁當成成功對話。
