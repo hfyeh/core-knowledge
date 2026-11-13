@@ -60,15 +60,15 @@
     {
       "kind": "image",
       "old_url": "images/CKHG_G2_U3/G2_U3_04_Map_of_Japan_Archipelago.jpg",
-      "rendered_url": "images/CKHG_G2_U3/G2_U3_04_Map_of_Japan_Archipelago.jpg",
+      "rendered_url": "images/CKHG_G2_U3_redrawn/image-0003-zh.webp",
       "alt": "日本列島地理形勢地圖",
       "slot_id": "image-0003",
-      "new_url": "images/CKHG_G2_U3_redrawn/image-0003.webp",
+      "new_url": "images/CKHG_G2_U3_redrawn/image-0003-zh.webp",
       "old_local_path": "History & Geography/Grade 2/images/CKHG_G2_U3/G2_U3_04_Map_of_Japan_Archipelago.jpg",
       "chapter": "第一章：島嶼之國",
       "context": "日本由北海道、本州、四國、九州四大島與數千小島組成。",
-      "brief": "A clear, simple illustrated map of Japan: the four main islands Hokkaido, Honshu, Shikoku and Kyushu in green with mountains, many small islands, surrounded by the blue Pacific Ocean and the Sea of Japan, the edge of the Asian mainland (Russia, China, Korea) in pale gray on the left; a red star marks Tokyo. Label the four main islands, Tokyo and the Pacific Ocean in clear correctly spelled English.",
-      "batch": "batch-01",
+      "brief": "A clear, simple illustrated map of Japan: the four main islands Hokkaido, Honshu, Shikoku and Kyushu in green with mountains, many small islands, surrounded by the blue Pacific Ocean and the Sea of Japan, the edge of the Asian mainland (Russia, China, Korea) in pale gray on the left; a red star marks Tokyo. Label the four main islands, Tokyo and the Pacific Ocean in clear correctly spelled English. [Redrawn so every English label is 中文（English）.]",
+      "batch": "zh-x2",
       "final_alt": "日本列島地理形勢地圖",
       "crop": [
         1700,
@@ -76,13 +76,15 @@
         2526,
         839
       ],
-      "sha256": "d18dc15078e4e442dfd8ca8da93ab1ed5e5a0790f0c2fcadff23e0f5a38918fe",
+      "sha256": "53979fdd612a388edcb4bf819a2c499cc95c56ed27cc3a9cab21e4ccba103db6",
       "visual_review": {
         "status": "pass",
-        "notes": "日本地圖：四大島（HOKKAIDO、HONSHU、SHIKOKU、KYUSHU）、TOKYO 紅星、SEA OF JAPAN、PACIFIC OCEAN 與鄰國標註拼寫正確；無浮水印。",
-        "checked_at": "2026-11-08T12:56:15.807283+00:00"
+        "notes": "依「圖中英文一律寫成 中文（English）」規則重繪；標籤逐一檢視；無浮水印。",
+        "checked_at": "2026-11-13T09:23:38.365393+00:00"
       },
-      "status": "accepted"
+      "status": "accepted",
+      "replaces": "images/CKHG_G2_U3_redrawn/image-0003.webp",
+      "english_labels": "中文（English）"
     },
     {
       "kind": "image",
@@ -8283,6 +8285,25 @@
         "evidence": "verification/batch-08-review.jpg"
       },
       "layout_observed": "single panel x 0-2187, white strip x>=2187; thin dark edge trimmed at x>=2176"
+    },
+    {
+      "id": "zh-x2",
+      "items": [
+        "image-0003"
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "prompt": "Bilingual-label redraw: every English label written as 中文（English）, exact strings per brief; panel 6 left blank. Full prompt in the Gemini conversation.",
+      "conversation": "https://gemini.google.com/app/8a499544bbd86a07",
+      "source": "raw/redraw-artifacts/docs/redraw/books/ckhg-g2-u3-the-culture-of-japan-sr-web-90946c/source/zh-x2.png",
+      "status": "downloaded",
+      "mode": "Gemini web, 4 Hydrogen (non-Pro)",
+      "visual_review": {
+        "status": "pass",
+        "notes": "mother image reviewed; usable panels cropped; sparkle corner excluded"
+      }
     }
   ],
   "owned_tracked_paths": [
@@ -8361,5 +8382,13 @@
   "artwork_format": {
     "format": "webp",
     "quality": 90
+  },
+  "english_label_fix": {
+    "date": "2026-11-13T09:23:38.365393+00:00",
+    "rule": "any English in an image must be 中文（English）",
+    "slots": [
+      "image-0003"
+    ],
+    "old_files_removed_with": "git rm (no history purge: redraws, not originals)"
   }
 }
