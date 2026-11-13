@@ -262,7 +262,13 @@ def main():
     elif args.command == 'inventory':
         result = inventory(root, args.book)
     elif args.command == 'start':
-        choice = select(root, registry)
+        if args.book:  # explicit book (e.g. outside the History & Geography queue)
+            if not (root / args.book).is_file():
+                raise ValueError('Book not found: ' + args.book)
+            known = registry['books'].get(args.book)
+            choice = {'book': args.book, 'reason': 'unstarted'} if not known else {'book': args.book, 'reason': 'resume', 'record': known}
+        else:
+            choice = select(root, registry)
         if choice['book'] is None:
             result = choice
         elif choice['reason'] != 'unstarted':
