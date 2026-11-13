@@ -2,14 +2,16 @@
 """Turn a Core Knowledge picture-book PDF into translation-ready sources.
 
   uv run --with pymupdf --with pillow --with numpy python3 ck_pdf.py extract BOOK.pdf WORK \
-      --pages 6-45 [--cover 1] [--keep-text 21] [--mask-corner 6,14] [--box 21=42,305,548,688]
+      --pages 6-45 [--images] [--cover 1] [--keep-text 21] [--mask-corner 6,14] [--box 21=42,305,548,688]
   uv run ... ck_pdf.py split WORK --starts 6,14,20 --unit U6_Computers_All_Around_Us
   uv run ... ck_pdf.py assemble WORK OUT.md --title "中文書名 (English)" --unit U6_... --cover-caption "..."
 
-extract : per page -> WORK/crops/pNN.png (artwork only, text removed),
-          WORK/pages/pNN.md (text blocks in reading order + image line),
-          WORK/sheets/*.png (numbered contact sheets: LOOK AT THEM).
-split   : groups pages into chapters -> WORK/src/chNN.md, WORK/images/chNN_pPP.png
+extract : per page -> WORK/pages/pNN.md (text blocks in reading order + a figure marker
+          where artwork sits). Default is TEXT ONLY: the marker is `<!-- figure -->` and no
+          image is saved (every book is redrawn later by ck-redraw). With --images it also
+          writes WORK/crops/pNN.png (artwork only, text removed) and WORK/sheets/*.png
+          (numbered contact sheets: LOOK AT THEM) and the marker is an image link.
+split   : groups pages into chapters -> WORK/src/chNN.md (+ WORK/images/chNN_pPP.png with --images)
 assemble: WORK/out/chNN.md (translated) -> OUT.md with title, cover, linked TOC.
 
 Why render+crop instead of dumping embedded images: see ../SKILL.md.
@@ -34,6 +36,13 @@ def iset(spec):
     return {int(x) for x in spec.split(",") if x} if spec else set()
 
 
+def has_images(work):
+    try:
+        return open(os.path.join(work, "mode.txt")).read().strip() == "images"
+    except OSError:
+        return False
+
+
 def extract(a):
     import fitz, numpy as np
     from PIL import Image, ImageDraw
@@ -45,6 +54,7 @@ def extract(a):
     cover = int(a.cover) if a.cover else None
     boxes = {int(k): tuple(float(x) for x in v.split(",")) for k, v in (s.split("=") for s in a.box or [])}
     done = []
+    open(os.path.join(a.work, "mode.txt"), "w").write("images" if a.images else "text")
     for n in sorted(set(pages_arg(a.pages, len(d))) | ({cover} if cover else set())):
         p = d[n - 1]
         blocks = sorted(p.get_text("blocks"), key=lambda b: (round(b[1] / 8), b[0]))
@@ -75,14 +85,17 @@ def extract(a):
                 continue
             lines.append(t)
         if box:
-            im.crop(tuple(int(v * Z) for v in box)).save(os.path.join(a.work, "crops", f"p{n:02d}.png"))
-            lines.append(f"![](crops/p{n:02d}.png)")
+            if a.images:
+                im.crop(tuple(int(v * Z) for v in box)).save(os.path.join(a.work, "crops", f"p{n:02d}.png"))
+                lines.append(f"![](crops/p{n:02d}.png)")
+            else:
+                lines.append("<!-- figure -->")
             overlap = [t for (bb, t) in texts if box[0] <= (bb[0] + bb[2]) / 2 <= box[2] and box[1] <= (bb[1] + bb[3]) / 2 <= box[3]]
             if overlap and n != cover:
                 lines.append("<!-- text overlaps the picture area: captions drawn inside art? decide per block -->")
         open(os.path.join(a.work, "pages", f"p{n:02d}.md"), "w").write("\n\n".join(lines) + "\n")
         done.append(n)
-    # contact sheets of the crops (8 per sheet) for a visual check
+    # contact sheets of the crops (only with --images) (8 per sheet) for a visual check
     files = [os.path.join(a.work, "crops", f"p{n:02d}.png") for n in done if os.path.exists(os.path.join(a.work, "crops", f"p{n:02d}.png"))]
     for s in range(0, len(files), 8):
         sh = Image.new("RGB", (4 * 420, 2 * 520), "white")
@@ -98,6 +111,7 @@ def split(a):
     starts = sorted(int(x) for x in a.starts.split(","))
     pages = sorted(int(re.search(r"p(\d+)\.md", f).group(1)) for f in glob.glob(os.path.join(a.work, "pages", "p*.md")))
     cover = int(a.cover) if a.cover else None
+    imgs = has_images(a.work)
     os.makedirs(os.path.join(a.work, "src"), exist_ok=True); os.makedirs(os.path.join(a.work, "images"), exist_ok=True)
     ipath = f"images/{a.unit}/"
     for k, st in enumerate(starts):
@@ -112,9 +126,9 @@ def split(a):
                 return f"![<ALT>]({ipath}{dst})"
             out.append(re.sub(r"!\[\]\(crops/p\d+\.png\)", fix, t.replace(f"<!-- pdf page {n} -->\n\n", f"<!-- pdf page {n} -->\n")))
         open(os.path.join(a.work, "src", f"ch{k + 1:02d}.md"), "w").write("\n\n".join(out))
-    if cover:
+    if cover and imgs:
         shutil.copy(os.path.join(a.work, "crops", f"p{cover:02d}.png"), os.path.join(a.work, "images", "cover.png"))
-    print(f"{len(starts)} chapters -> {a.work}/src/ ; fill <TITLE>/<ALT> and drop non-story pages before translating")
+    print(f"{len(starts)} chapters -> {a.work}/src/ ; fill <TITLE> (and <ALT> with --images) and drop non-story pages before translating")
 
 
 def assemble(a):
@@ -131,7 +145,8 @@ def assemble(a):
         heads.append(lines[0][3:]); body.append("\n".join(lines))
     anchor = lambda h: re.sub(r"[^\w\- ]", "", h).lower().replace(" ", "-")
     toc = "\n".join(f"- [{h}](#{anchor(h)})" for h in heads)
-    md = f"# {a.title}\n\n![封面](images/{a.unit}/cover.png)\n\n*{a.cover_caption}*\n\n---\n\n## 目錄\n\n{toc}\n\n---\n\n" + "\n\n---\n\n".join(body) + "\n"
+    cover = f"![封面](images/{a.unit}/cover.png)\n\n*{a.cover_caption}*" if has_images(a.work) else "<!-- figure: cover -->"
+    md = f"# {a.title}\n\n{cover}\n\n---\n\n## 目錄\n\n{toc}\n\n---\n\n" + "\n\n---\n\n".join(body) + "\n"
     open(a.out, "w").write(md)
     base = os.path.dirname(os.path.abspath(a.out)); bad = [p for p in re.findall(r"\]\((images/[^)]+)\)", md) if not os.path.exists(os.path.join(base, p))]
     print(f"{len(heads)} chapters, {len(re.findall('!\\[', md))} images; missing: {bad or 'none'}")
@@ -142,7 +157,7 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     s = sp.add_parser("extract"); s.add_argument("pdf"); s.add_argument("work")
     s.add_argument("--pages"); s.add_argument("--cover"); s.add_argument("--keep-text"); s.add_argument("--mask-corner")
-    s.add_argument("--box", action="append"); s.add_argument("--dpi", type=int, default=200); s.set_defaults(fn=extract)
+    s.add_argument("--images", action="store_true", help="also crop artwork to PNG (default: text only)"); s.add_argument("--box", action="append"); s.add_argument("--dpi", type=int, default=200); s.set_defaults(fn=extract)
     s = sp.add_parser("split"); s.add_argument("work"); s.add_argument("--starts", required=True); s.add_argument("--unit", required=True)
     s.add_argument("--cover"); s.set_defaults(fn=split)
     s = sp.add_parser("assemble"); s.add_argument("work"); s.add_argument("out"); s.add_argument("--title", required=True)
