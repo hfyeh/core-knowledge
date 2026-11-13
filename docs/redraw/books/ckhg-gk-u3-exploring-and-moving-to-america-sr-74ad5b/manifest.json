@@ -268,17 +268,17 @@
     {
       "kind": "image",
       "old_url": "images/CKHG_GK_U3/ch02_sailing_west_map.png",
-      "rendered_url": "images/CKHG_GK_U3/ch02_sailing_west_map.png",
+      "rendered_url": "images/CKHG_GK_U3_redrawn/image-0011-zh.webp",
       "alt": "向西橫渡大西洋前往美洲的地圖",
       "slot_id": "image-0011",
-      "new_url": "images/CKHG_GK_U3_redrawn/image-0011.webp",
+      "new_url": "images/CKHG_GK_U3_redrawn/image-0011-zh.webp",
       "old_local_path": "History & Geography/Kindergarten/images/CKHG_GK_U3/ch02_sailing_west_map.png",
       "chapter": "第二章：克里斯多福的新構想",
       "context": "今天我們都清楚知道，如果從歐洲向西橫渡大西洋，首先會抵達美洲大陸（北美洲與南美洲）。但在那個時代，哥倫布對這片新大陸的存在一無所知。當時大多數人都以為，朝西方航行只會有一望無際的浩瀚海洋。",
-      "brief": "Simple schematic Atlantic location diagram: Americas clearly left, Europe upper right, Africa lower right, blue Atlantic between, one arrow from Iberia LEFT toward Caribbean; only labels AMERICAS EUROPE AFRICA ATLANTIC",
-      "batch": "batch-03",
+      "brief": "Simple schematic Atlantic location diagram: Americas clearly left, Europe upper right, Africa lower right, blue Atlantic between, one arrow from Iberia LEFT toward Caribbean; only labels AMERICAS EUROPE AFRICA ATLANTIC [Redrawn so every English label is 中文（English）.]",
+      "batch": "zh-a",
       "status": "accepted",
-      "sha256": "2ec58bd8605d64f45fed33730d5cbd085ba636cacf9d11e7b262dfd1968942bc",
+      "sha256": "18707a2e735d8ac94656f83ffd8688d0fe7050901ea2b7d9c4812a4b8823387b",
       "crop": [
         28,
         34,
@@ -287,9 +287,11 @@
       ],
       "visual_review": {
         "status": "pass",
-        "notes": "Retrospective modern Atlantic schematic, labels and westward arrow checked; border cropped. Full tile and native-resolution bottom-right crop inspected; no visible watermark, white margin or separator.",
-        "checked_at": "2026-11-07T10:47:55.454997+00:00"
-      }
+        "notes": "依「圖中英文一律寫成 中文（English）」規則重繪；標籤逐一檢視；無浮水印。",
+        "checked_at": "2026-11-13T09:23:38.365393+00:00"
+      },
+      "replaces": "images/CKHG_GK_U3_redrawn/image-0011.webp",
+      "english_labels": "中文（English）"
     },
     {
       "kind": "image",
@@ -5322,6 +5324,25 @@
         "status": "pass",
         "notes": "Top two useful panels accepted; lower row completely blank and discarded."
       }
+    },
+    {
+      "id": "zh-a",
+      "items": [
+        "image-0011"
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "prompt": "Bilingual-label redraw: every English label written as 中文（English）, exact strings per brief; panel 6 left blank. Full prompt in the Gemini conversation.",
+      "conversation": "https://gemini.google.com/app/f3c305888711748c",
+      "source": "raw/redraw-artifacts/docs/redraw/books/ckhg-gk-u3-exploring-and-moving-to-america-sr-74ad5b/source/zh-a.png",
+      "status": "downloaded",
+      "mode": "Gemini web, 4 Hydrogen (non-Pro)",
+      "visual_review": {
+        "status": "pass",
+        "notes": "mother image reviewed; usable panels cropped; sparkle corner excluded"
+      }
     }
   ],
   "owned_tracked_paths": [
@@ -5435,5 +5456,13 @@
   "artwork_format": {
     "format": "webp",
     "quality": 90
+  },
+  "english_label_fix": {
+    "date": "2026-11-13T09:23:38.365393+00:00",
+    "rule": "any English in an image must be 中文（English）",
+    "slots": [
+      "image-0011"
+    ],
+    "old_files_removed_with": "git rm (no history purge: redraws, not originals)"
   }
 }
