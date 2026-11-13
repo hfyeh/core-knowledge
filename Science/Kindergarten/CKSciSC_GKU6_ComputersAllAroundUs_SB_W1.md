@@ -171,7 +171,7 @@
 
 智慧型手機使用的許多應用程式和平板電腦相同。你可以在智慧型手機上玩遊戲、看影片和聽音樂。鬧鐘應用程式可以幫助人們準時起床；行事曆應用程式可以幫助人們記錄待辦事項。許多人會把智慧型手機帶上車，地圖應用程式對駕駛人非常有用，它能提供路線導航，幫助駕駛人順利到達目的地。
 
-![鬧鐘應用程式叫人起床，日曆應用程式記錄待辦事項](images/U6_Computers_All_Around_Us_redrawn/ch05_alarm_calendar.webp)
+![鬧鐘應用程式叫人起床，日曆應用程式記錄待辦事項](images/U6_Computers_All_Around_Us_redrawn/ch05_alarm_calendar-zh.webp)
 
 ![駕駛把手機的地圖應用程式放在儀表板上導航](images/U6_Computers_All_Around_Us_redrawn/ch05_map_driver.webp)
 

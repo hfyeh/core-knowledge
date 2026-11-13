@@ -682,20 +682,24 @@
     {
       "kind": "image",
       "old_url": "new:image-0037",
-      "rendered_url": "images/U6_Computers_All_Around_Us_redrawn/ch05_alarm_calendar.webp",
+      "rendered_url": "images/U6_Computers_All_Around_Us_redrawn/ch05_alarm_calendar-zh.webp",
       "alt": "鬧鐘應用程式叫人起床，日曆應用程式記錄待辦事項",
       "slot_id": "image-0037",
-      "new_url": "images/U6_Computers_All_Around_Us_redrawn/ch05_alarm_calendar.webp",
+      "new_url": "images/U6_Computers_All_Around_Us_redrawn/ch05_alarm_calendar-zh.webp",
       "old_local_path": null,
       "chapter": "第五章；接在「智慧型手機使用的許多」段之後",
       "context": "依正文概念規劃的新圖：鬧鐘應用程式叫人起床，日曆應用程式記錄待辦事項",
-      "brief": "A bedroom in the morning: a smartphone on a nightstand showing an alarm clock app ringing, and next to it a second picture of a calendar app with a marked to-do day.",
-      "sha256": "3e0f41ff66641d74df7549719d9ee2cf605092181c0dac8980258e647c8b32ba",
-      "batch": "batch-08",
+      "brief": "A bedroom in the morning: a smartphone on a nightstand showing an alarm clock app ringing, and next to it a second picture of a calendar app with a marked to-do day. [Redrawn so every English label is 中文（English）.]",
+      "sha256": "ab2b0d4e340df18d93a3346c15ca8e7e26175d8af14826e8ddfc92d4975af67e",
+      "batch": "zh-x7",
       "visual_review": {
         "status": "pass",
-        "notes": "Contact-sheet review: subject complete, labels spelled once and correct, no titles or stray text, no visible sparkle/watermark, panel gutters cropped."
-      }
+        "notes": "補掃發現含純英文（時間、星期、to-do）後重繪；標籤逐一檢視；無浮水印。",
+        "checked_at": "2026-11-13T09:29:26.395810+00:00"
+      },
+      "replaces": "images/U6_Computers_All_Around_Us_redrawn/ch05_alarm_calendar.webp",
+      "status": "accepted",
+      "english_labels": "中文（English）"
     },
     {
       "kind": "image",
@@ -1506,6 +1510,25 @@
         "status": "pass",
         "notes": "mother image reviewed; usable panels cropped; sparkle corner excluded"
       }
+    },
+    {
+      "id": "zh-x7",
+      "items": [
+        "image-0037"
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "prompt": "Bilingual-label redraw (2 panels in top row, rest blank). Full prompt in the Gemini conversation.",
+      "conversation": "https://gemini.google.com/app/c2ac51f1f74a7a58",
+      "source": "raw/redraw-artifacts/docs/redraw/books/ckscisc-gku6-computersallaroundus-sb-w1-00afef/source/zh-x7.png",
+      "status": "downloaded",
+      "mode": "Gemini web, 4 Hydrogen (non-Pro)",
+      "visual_review": {
+        "status": "pass",
+        "notes": "mother image reviewed; usable panels cropped"
+      }
     }
   ],
   "owned_tracked_paths": [
@@ -1742,7 +1765,8 @@
       "image-0025",
       "image-0040",
       "image-0041",
-      "image-0054"
+      "image-0054",
+      "image-0037"
     ],
     "old_files_removed_with": "git rm (no history purge: redraws, not originals)"
   }
