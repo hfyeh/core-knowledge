@@ -1,6 +1,6 @@
 # 經濟學啟蒙課 (Lessons in Economics)
 
-![封面插圖：熱鬧的社區市集街道，人們買賣蔬果、麵包與鮮花](images/CKHG_G2_U12_redrawn/image-0001.webp)
+![封面插圖：熱鬧的社區市集街道，人們買賣蔬果、麵包與鮮花](images/CKHG_G2_U12_redrawn/image-0001-zh.webp)
 
 ## 目錄
 - [第一章：什麼是經濟？](#第一章什麼是經濟)

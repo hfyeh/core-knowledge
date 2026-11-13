@@ -6,16 +6,16 @@
     {
       "kind": "image",
       "old_url": "images/CKHG_G2_U12/G2_U12_01_Cover_Economics_Marketplace.jpg",
-      "rendered_url": "images/CKHG_G2_U12/G2_U12_01_Cover_Economics_Marketplace.jpg",
+      "rendered_url": "images/CKHG_G2_U12_redrawn/image-0001-zh.webp",
       "alt": "封面插圖：繁榮生動的現代社區市集與商品服務交換",
       "slot_id": "image-0001",
-      "new_url": "images/CKHG_G2_U12_redrawn/image-0001.webp",
+      "new_url": "images/CKHG_G2_U12_redrawn/image-0001-zh.webp",
       "old_local_path": "History & Geography/Grade 2/images/CKHG_G2_U12/G2_U12_01_Cover_Economics_Marketplace.jpg",
       "chapter": "封面",
       "context": "全書主題：人們在經濟中交換商品與服務",
       "teaching_purpose": "全書主題：人們在經濟中交換商品與服務",
-      "brief": "A lively present-day neighborhood market street on a sunny morning: a fruit and vegetable stall, a bakery with bread in the window, a flower seller; a woman pays a smiling vendor with coins for a bag of apples, a boy buys a loaf from the baker, a delivery worker wheels boxes on a hand truck, a cyclist with a basket of groceries; friendly diverse townspeople, awnings and trees.",
-      "batch": "batch-01",
+      "brief": "A lively present-day neighborhood market street on a sunny morning: a fruit and vegetable stall, a bakery with bread in the window, a flower seller; a woman pays a smiling vendor with coins for a bag of apples, a boy buys a loaf from the baker, a delivery worker wheels boxes on a hand truck, a cyclist with a basket of groceries; friendly diverse townspeople, awnings and trees. [Redrawn so every English label is 中文（English）.]",
+      "batch": "zh-x7",
       "status": "accepted",
       "crop": [
         2,
@@ -27,14 +27,16 @@
         829,
         837
       ],
-      "sha256": "82d00e3074ec7a5df13f07219d84ec2cbb7844a90b1abab3b49a34e1d44a84a8",
+      "sha256": "72ad75c7e63aea8a5049c2a9822a6ab634a52aa31bc7f54e50f1280ed6a73703",
       "visual_review": {
         "status": "pass",
-        "notes": "market street with produce stall, bakery (sign spelled BAKERY), coin payment, delivery worker and cyclist; full bleed, no watermark",
-        "checked_at": "2026-11-11T03:08:23.514013+00:00"
+        "notes": "補掃發現含純英文（BAKERY 招牌／日曆）後重繪；標籤逐一檢視；門上另有小「OPEN」牌；無浮水印。",
+        "checked_at": "2026-11-13T09:29:26.395810+00:00"
       },
       "final_alt": "封面插圖：熱鬧的社區市集街道，人們買賣蔬果、麵包與鮮花",
-      "alt_changed": true
+      "alt_changed": true,
+      "replaces": "images/CKHG_G2_U12_redrawn/image-0001.webp",
+      "english_labels": "中文（English）"
     },
     {
       "kind": "image",
@@ -2322,6 +2324,25 @@
         "status": "pass",
         "notes": "mother image reviewed; usable panels cropped; sparkle corner excluded"
       }
+    },
+    {
+      "id": "zh-x7",
+      "items": [
+        "image-0001"
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "prompt": "Bilingual-label redraw (2 panels in top row, rest blank). Full prompt in the Gemini conversation.",
+      "conversation": "https://gemini.google.com/app/c2ac51f1f74a7a58",
+      "source": "raw/redraw-artifacts/docs/redraw/books/ckhg-g2u12-sr-web-a981e3/source/zh-x7.png",
+      "status": "downloaded",
+      "mode": "Gemini web, 4 Hydrogen (non-Pro)",
+      "visual_review": {
+        "status": "pass",
+        "notes": "mother image reviewed; usable panels cropped"
+      }
     }
   ],
   "owned_tracked_paths": [
@@ -2402,7 +2423,8 @@
     "date": "2026-11-13T09:23:38.365393+00:00",
     "rule": "any English in an image must be 中文（English）",
     "slots": [
-      "image-0024"
+      "image-0024",
+      "image-0001"
     ],
     "old_files_removed_with": "git rm (no history purge: redraws, not originals)"
   }
