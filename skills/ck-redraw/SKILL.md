@@ -33,7 +33,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
 6a. **先寫「文本圖片規劃」再設計任何構圖（開畫前的硬性檢查點）。** 逐章只依正文列出：這章教了哪些概念／情境、每個概念需要一張什麼樣的圖、放在哪一段之後。**圖片位置由這份規劃決定，不由 `inventory` 的舊位置決定**：舊位置可能錯位或不足，可以合併、重排、刪除，也鼓勵為缺圖的概念新增圖片。`inventory` 只用來確認有哪些舊引用要被取代。規劃存進 manifest 的 `plan`（每章概念 → 圖片清單）並先給使用者看，通過（或使用者已說「開始」）後才送出第一批。若本次 session 先前已為了抽圖／翻譯看過原圖或擷圖（例如剛處理過同一本 PDF），仍不得拿它們的描述或 alt 當 brief 依據：brief 必須能只靠正文寫出來。
 7. 每個圖片位置記下所在章節、相關段落、教學目的、新構圖、舊 URL／Git 路徑、新 URL 與狀態。**正文脈絡優先於檔名、alt 與擷取順序；不檢視或上傳原圖。** 只用 Git／檔案 metadata 辨認舊資產。新增的位置在 manifest 以 `old_url: "new:<slot_id>"`、`old_local_path: null` 記錄；`verify` 比對的是 Markdown 目前引用與 manifest 的 `new_url` 多重集合，因此新增／刪除位置只要 Markdown 與 manifest 同步即可。原圖內嵌為 data URI 時，先處理其文字歷史清除，不能把舊 payload 存進 manifest 或 Markdown 備份。
 8. 開始瀏覽器操作前讀 [references/chrome-gemini.md](references/chrome-gemini.md)，使用對應執行環境的 Chrome 外掛；Codex 的 `cua_repl` host unavailable 不能代表專用 Chrome runtime 未連線，Claude 則直接使用其 Chrome 工具，不套用 Codex bootstrap。實際繪圖一定在 Gemini web app，沒有默許改用 ImageGen、API、Playwright 直連 CDP 或自行程式繪圖。**依使用者偏好使用非 Pro 模式，禁止切換到 Pro；預設已為 Pro 時，先切至可用的非 Pro 模式再送出。**
-9. 繪圖、下載、分格、圖說校正及 HTML 預覽的實作見 [references/artifacts.md](references/artifacts.md)。固定沿用第一本的兒童圖鑑風格；組合母圖右下格留白、單幅右側留裁切區，逐張檢查成品沒有可見浮水印。每一批保存真實提示詞、Gemini 對話 URL、原尺寸母圖、位置對應、輸出 SHA-256 與視覺驗收結果；進度落盤，不能只存在 REPL。
+9. 繪圖、下載、分格、圖說校正及 HTML 預覽的實作見 [references/artifacts.md](references/artifacts.md)。**圖中若有英文，必須寫成「中文（English）」，括號內才放英文**（地圖標註亦同），brief 要逐項給出完整字串並於驗收逐字檢查。固定沿用第一本的兒童圖鑑風格；組合母圖右下格留白、單幅右側留裁切區，逐張檢查成品沒有可見浮水印。每一批保存真實提示詞、Gemini 對話 URL、原尺寸母圖、位置對應、輸出 SHA-256 與視覺驗收結果；進度落盤，不能只存在 REPL。
 
 ## 完成一本
 
