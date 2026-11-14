@@ -28,6 +28,10 @@ class SiteTests(unittest.TestCase):
         proof.write_text(json.dumps(self.manifest))
         registry = self.root/'docs/redraw/registry.json'
         registry.parent.mkdir(parents=True,exist_ok=True)
+        (self.root/'docs/books.json').write_text(json.dumps({'books': {
+            'books/read me.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'publishable', 'published': True},
+            'books/guide.md': {'subject': 'History & Geography', 'type': 'Teacher Guide', 'state': 'publishable', 'published': True},
+            'unfinished.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'translated', 'published': False}}}))
         registry.write_text(json.dumps({'books': {'books/read me.md': {'status':'complete','manifest':'proof.json','book_sha256': hashlib.sha256(self.book.read_bytes()).hexdigest(),'manifest_sha256': hashlib.sha256(proof.read_bytes()).hexdigest()}, 'unfinished.md':{'status':'in_progress','manifest':'missing.json'}}}))
 
     def tearDown(self):
@@ -82,6 +86,20 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('>TG<',subject+book.read_text())
         self.assertIn('This does not imply that the Core Knowledge Foundation endorses this adaptation.',(out/'license/index.html').read_text())
         self.assertIn('href="/license/"',home)
+
+    def test_unpublished_book_or_guide_stays_off_the_public_site(self):
+        ledger=json.loads((self.root/'docs/books.json').read_text())
+        ledger['books']['books/guide.md']['published']=False
+        (self.root/'docs/books.json').write_text(json.dumps(ledger))
+        index=self.root/'History & Geography/INDEX.md'
+        index.parent.mkdir()
+        (self.root/'books/guide.md').write_text('# 指南\n')
+        index.write_text('## Grade 1\n\n| 代號 | 單元名稱 | 學生讀本 | 教師指南 |\n| :--- | :--- | :--- | :--- |\n'
+                         '| `CKHG_G1_U2_Mine` | 單元 | [學生讀本](<../books/read me.md>) | [教師指南](<../books/guide.md>) |\n')
+        self.assertEqual(self.builder.build(self.root,self.root/'dist')['guides'],0)
+        ledger['books']['books/read me.md'].update(state='review',published=False)
+        (self.root/'docs/books.json').write_text(json.dumps(ledger))
+        self.assertEqual(self.builder.build(self.root,self.root/'dist')['books'],0)
 
     def test_broken_anchor_fails_without_replacing_previous_good_build(self):
         out=self.root/'dist'

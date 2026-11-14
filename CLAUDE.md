@@ -1,3 +1,7 @@
+# Book state
+
+Every document's processing state lives in the shared ledger `docs/books.json`, managed by `scripts/books.py` (untranslated → translated → review → publishable, plus revision). ck-trans and ck-redraw move documents through it; only `published: true` documents reach the public site; Science stops at `translated` for now.
+
 # Book image redraws
 
 For each single-book redraw, follow [skills/ck-redraw/SKILL.md](skills/ck-redraw/SKILL.md). It defines selection/resume, the Chrome extension → Gemini route (ChatGPT extension for Codex; Claude in Chrome for Claude Code), context-based original illustrations, verification, exact-path history cleanup, and a scoped commit.

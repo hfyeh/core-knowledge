@@ -20,6 +20,7 @@ from markdown.extensions.toc import slugify_unicode
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE_ROOT/'skills/ck-redraw/scripts'))
 from workflow import REGISTRY, completion_valid, digest, local, verify
+import books as ledger_lib
 
 SITE_NAME = 'Core Knowledge 正體中文插畫重繪版'
 TAGLINE = '依正文重新繪製插圖的 Core Knowledge 讀本，為孩子打開世界的第一扇窗。'
@@ -246,13 +247,16 @@ def build(root,output,preview_manifest=None):
         verify(root,manifest)
         records=[(manifest['book'],manifest)]
     else:
-        registry=json.loads((root/REGISTRY).read_text())
+        # Only documents marked published in the shared ledger (docs/books.json) reach the public site.
+        ledger=ledger_lib.load(root)['books']
+        registry=json.loads((root/REGISTRY).read_text())['books'] if (root/REGISTRY).is_file() else {}
         records=[]
-        for book,entry in registry['books'].items():
-            if entry.get('status')!='complete':
+        for book,state in ledger.items():
+            if not state.get('published') or not ledger_lib.redrawable(state):
                 continue
-            if not completion_valid(root,book,entry):
-                raise ValueError('Completed book has missing/changed artwork or evidence: '+book)
+            entry=registry.get(book,{})
+            if entry.get('status')!='complete' or not completion_valid(root,book,entry):
+                raise ValueError('Published book has missing/changed artwork or evidence: '+book)
             records.append((book,json.loads(local(root,entry['manifest']).read_text())))
     records.sort(key=lambda r:r[0])
     grades=catalog(root)
@@ -263,9 +267,10 @@ def build(root,output,preview_manifest=None):
     placement.update({unit['sr']:(None,unit) for unit in extra})
     routes={book:'/books/'+book_id(book)+'/' for book,_ in records}
     guides={}
+    published_docs=None if preview_manifest else {b for b,e in ledger_lib.load(root)['books'].items() if e.get('published')}
     for book,_ in records:
         guide=placement[book][1]['tg']
-        if guide and local(root,guide).is_file():
+        if guide and local(root,guide).is_file() and (published_docs is None or guide in published_docs):
             guides[guide]=routes[book]+'tg/'
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.site-build-',dir=output.parent) as temp:

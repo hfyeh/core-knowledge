@@ -12,6 +12,9 @@ from urllib.parse import unquote, urlsplit
 import uuid
 
 REGISTRY = 'docs/redraw/registry.json'
+# Shared book state ledger lives in the repository's scripts/ (skills/ck-redraw/scripts -> repo root).
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts'))
+import books as ledger_lib  # noqa: E402
 IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif', '.bmp', '.tif', '.tiff', '.ico'}
 
 
@@ -165,20 +168,13 @@ def select(root, registry):
     entries = catalog(root)
     records = registry.get('books', {})
     
-    # State machine gate: load translation registry
-    trans_reg_path = root / 'docs/translation/registry.json'
-    trans_registry = json.loads(trans_reg_path.read_text(encoding='utf-8')) if trans_reg_path.is_file() else {}
-    trans_books = trans_registry.get('books', {})
+    # Shared state ledger: only History & Geography readers in state `translated` start a new redraw.
+    states = ledger_lib.load(root)['books']
 
     pending = []
     skipped_untranslated = []
     for entry in entries:
         book = entry['book']
-        trans_info = trans_books.get(book)
-        if trans_info and trans_info.get('status') == 'uncompleted':
-            skipped_untranslated.append(book)
-            continue
-
         record = records.get(book)
         if not record or record.get('status') == 'no_images':
             continue
@@ -195,14 +191,11 @@ def select(root, registry):
     skipped = []
     for entry in entries:
         book = entry['book']
-        trans_info = trans_books.get(book)
-        if trans_info and trans_info.get('status') == 'uncompleted':
-            if book not in skipped_untranslated:
-                skipped_untranslated.append(book)
-            continue
-
         record = records.get(book, {})
         if record.get('status') in ('complete', 'history_deferred'):
+            continue
+        if states.get(book, {}).get('state') != 'translated':
+            skipped_untranslated.append(book)
             continue
         source = local(root, book)
         if not source.is_file():
@@ -244,6 +237,18 @@ def verify(root, manifest):
     return {'images': len(items), 'unique_artworks': len(hashes), 'missing': 0, 'old_image_references': 0}
 
 
+def advance_state(root, book):
+    """A finished redraw (or a finished revision of one) puts the book in `review` for the human."""
+    ledger = ledger_lib.load(root)
+    entry = ledger['books'].get(book)
+    if entry is None:
+        return None
+    if entry.get('state') in ('translated', 'revision'):
+        ledger_lib.transition(ledger, book, 'review')
+        ledger_lib.save(root, ledger)
+    return entry.get('state')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path.cwd())
@@ -265,6 +270,9 @@ def main():
         if args.book:  # explicit book (e.g. outside the History & Geography queue)
             if not (root / args.book).is_file():
                 raise ValueError('Book not found: ' + args.book)
+            entry = ledger_lib.load(root)['books'].get(args.book, ledger_lib.describe(args.book))
+            if not ledger_lib.redrawable(entry):
+                raise ValueError('ck-redraw only applies to History & Geography student readers: ' + args.book)
             known = registry['books'].get(args.book)
             choice = {'book': args.book, 'reason': 'unstarted'} if not known else {'book': args.book, 'reason': 'resume', 'record': known}
         else:
@@ -305,6 +313,7 @@ def main():
                     'status': 'history_deferred', 'run_id': manifest['run_id'], 'manifest': args.manifest,
                     'book_sha256': digest(local(root, manifest['book'])), 'manifest_sha256': digest(manifest_path)}
                 dump(registry_path, registry)
+                result['book_state'] = advance_state(root, manifest['book'])
                 result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
                               state='prepared with history cleanup deferred; not done until the scoped commit exists')
                 print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -326,6 +335,7 @@ def main():
                      'manifest_sha256': digest(manifest_path)}
             registry['books'][manifest['book']] = entry
             dump(registry_path, registry)
+            result['book_state'] = advance_state(root, manifest['book'])
             result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
                           state='prepared; not complete until the scoped commit exists')
     print(json.dumps(result, ensure_ascii=False, indent=2))

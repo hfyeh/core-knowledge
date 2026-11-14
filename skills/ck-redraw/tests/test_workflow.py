@@ -47,9 +47,15 @@ class WorkflowTests(unittest.TestCase):
         self.write('INDEX.md', '## Grade 1\n| [學生讀本](<' + paths['g1'] + '>) |\n## Kindergarten\n' + '\n'.join('| [學生讀本](<' + paths[k] + '>) |' for k in ['u1', 'u2', 'u10']))
         for path in paths.values():
             self.write(path, '# Book\n![figure](images/original.png)\n')
+        self.ledger({p: 'translated' for p in paths.values()})
         self.git('add', '.')
         self.git('commit', '-qm', 'catalog')
         return paths
+
+    def ledger(self, states, subject=None):
+        self.write('docs/books.json', json.dumps({'schema': 1, 'books': {
+            book: {'subject': subject or book.split('/')[0], 'type': 'Student Reader', 'state': state, 'published': False}
+            for book, state in states.items()}}))
 
     def registry(self, entries):
         self.write('docs/redraw/registry.json', json.dumps({'schema': 1, 'books': entries}))
@@ -111,19 +117,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'repair_completion')
         (self.root/book).unlink()
 
-    def test_select_skips_uncompleted_translation(self):
+    def test_select_only_starts_books_in_translated_state(self):
         paths = self.catalog()
-        # Mark u1 as uncompleted in translation registry
-        self.write('docs/translation/registry.json', json.dumps({
-            'books': {
-                paths['u1']: {'status': 'uncompleted', 'grade': 'Kindergarten'}
-            }
-        }))
+        self.ledger({paths['u1']: 'untranslated', paths['u2']: 'translated'})
         choice = self.run_script('workflow.py', 'next')
-        # Should skip u1 and pick u2
         self.assertEqual(choice['book'], paths['u2'])
         self.assertEqual(choice['reason'], 'unstarted')
         self.assertIn(paths['u1'], choice.get('skipped_untranslated', []))
+
+    def test_start_refuses_science_books(self):
+        book = 'Science/Kindergarten/U1_SB.md'
+        self.write(book, '# Book\n![figure](images/original.png)\n')
+        result = self.run_script('workflow.py', 'start', '--book', book, ok=False)
+        self.assertIn('only applies to History & Geography', result.stderr)
 
     def test_prepare_complete_requires_browser_qa_and_accepts_external_only_original(self):
         from PIL import Image
@@ -140,8 +146,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('browser QA', failed.stderr)
         manifest['verification'] = {'browser': {'images': 1, 'unloaded': 0, 'brokenAnchors': [], 'gallery_cards': 1}}
         self.write('manifest.json', json.dumps(manifest))
+        self.ledger({book: 'translated'}, subject='History & Geography')
         result = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json', '--audit', 'audit.json')
         self.assertIn('Redraw-Run: external-run', result['commit_trailers'])
+        self.assertEqual(json.loads((self.root / 'docs/books.json').read_text())['books'][book]['state'], 'review')
         self.write(book, '![new](new.png)\n[view image](new.png)\n')
         linked = dict(manifest['items'][0], slot_id='two', kind='image_link')
         manifest['items'].append(linked)

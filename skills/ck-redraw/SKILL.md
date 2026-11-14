@@ -22,7 +22,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
    python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" next
    ```
 
-   預設只處理 `History & Geography/INDEX.md`（相容舊版根目錄 `INDEX.md`）列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。教師指南、Science、DOCX、raw PDF 不在預設隊列。
+   預設只處理 `History & Geography/INDEX.md`（相容舊版根目錄 `INDEX.md`）列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。新書只從共用書本帳本 `docs/books.json` 中狀態為 **已翻譯（`translated`）** 的讀本選取（狀態機見 `scripts/books.py`）。**本 skill 不適用於 Science 與教師指南**：`start --book` 會拒絕它們。
 3. `resume`、`resume_commit`、`repair_completion` 優先於新書。先讀該 run 的 manifest、registry 與 cleanup checkpoint；完成旗標不代表工作已提交。`repair_completion` 先核對變更原因，保留使用者後續修改。
 4. 只有 `unstarted` 才執行同一腳本的 `start`。它建立 `docs/redraw/books/<book-id>/manifest.json` 與 `docs/redraw/registry.json`。無圖片連結的書不冒充重繪完成；選書工具會列為 skipped。沒有符合範圍的書時直接回報。
 5. 完成紀錄的權威與中斷規則見 [references/state.md](references/state.md)。已完成 GK U1 的試作已匯入 registry；不要重跑試作或使用硬編碼的「永遠跳過第一本」。
@@ -54,7 +54,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
     python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" prepare-complete --manifest '<manifest>' --audit '<history-audit>'
     ```
 
-    將該書、其 WebP 新圖、manifest／registry、驗收與 cleanup 紀錄加入同一個 scoped commit（母圖不入庫）；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。把命令輸出的 `Redraw-Book:`、`Redraw-Run:` trailers 原樣寫入 commit body。**Commit hash 會被下一次 filter-branch 改寫，不能用它作唯一完成判據。**
+    `prepare-complete` 同時把 `docs/books.json` 中該書由 `translated`（或 `revision`）改為 **待審核（`review`）**；人工審核後才會變成可發布並出現在公開網站。將該書、其 WebP 新圖、manifest／registry、`docs/books.json`、驗收與 cleanup 紀錄加入同一個 scoped commit（母圖不入庫）；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。把命令輸出的 `Redraw-Book:`、`Redraw-Run:` trailers 原樣寫入 commit body。**Commit hash 會被下一次 filter-branch 改寫，不能用它作唯一完成判據。**
 14. 提交後驗證：本 run trailer 可在歷史找到、新圖與引用完整、正式建置成功、原圖路徑／物件不存在、tracked index 無本次遺漏，其他工作仍保留；再執行 `next` 確認選書不會重複本書。只回報下一本名稱，不開始下一本。
 
 使用者已授權此 repo **每本完成後的本機 filter-branch 與 commit**，無須重問同一授權；這不包括 push、force-push、改動遠端或刪除其他書的資料。工具自動審核若拒絕某操作，保留可接續進度並採安全替代；不可換通道繞過拒絕。
