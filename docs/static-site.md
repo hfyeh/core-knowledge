@@ -38,9 +38,9 @@ GitHub Actions 不執行 Gemini 繪圖或 filter-branch，也不把 HTML commit 
 
 Repository：`https://github.com/hfyeh/core-knowledge`（private），預設分支 `master`。生成的讀本 HTML 已用 filter-branch 清除歷史及舊 blob，稽核見 `docs/redraw/html-history-cleanup.json`；使用者指定 games 內容不動。
 
-### 從 Pages 遷移（2026-11）
+### 從 Pages 遷移（2026-11-15 完成）
 
-原本部署在 Pages 專案 `core-knowledge`（`https://core-knowledge.pages.dev/`）。改為 Workers 後需使用者在 Cloudflare 操作：(1) 將 API token 加上 Workers Scripts Edit 權限；(2) 首次部署成功後，把 `core-knowledge.sharefun.dev` 從 Pages 專案的 Custom domains 移除，改綁到 Worker `core-knowledge` 的 Custom Domain；(3) 確認無誤後刪除 Pages 專案及 GitHub Variable `CLOUDFLARE_PAGES_PROJECT`。
+GitHub Actions 用的 token `core-knowledge-github-actions` 已加上 Workers Scripts Edit；首次 CI 部署建立 Worker `core-knowledge`；`core-knowledge.sharefun.dev` 已從 Pages 專案移除（連同其 CNAME），改綁為 Worker Custom Domain。舊 Pages 專案 `core-knowledge`（`core-knowledge.pages.dev`）與 GitHub Variable `CLOUDFLARE_PAGES_PROJECT` 暫留作回退，確認後可刪除；token 的 Pages Edit 權限屆時也可移除。
 
 ## 正式網址
 
