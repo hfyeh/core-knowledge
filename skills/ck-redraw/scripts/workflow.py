@@ -180,7 +180,10 @@ def select(root, registry):
             continue
         if record.get('status') in ('complete', 'history_deferred'):
             commit = committed(root, entry['book'], record)
-            if not commit or not committed_content_matches(root, commit, entry['book'], record):
+            # The trailer commit proves the run happened; the current content may be committed later
+            # (manual text edits re-baseline the hashes), so HEAD containing it also counts.
+            if not commit or not (committed_content_matches(root, 'HEAD', entry['book'], record)
+                                  or committed_content_matches(root, commit, entry['book'], record)):
                 pending.append(dict(entry, reason='resume_commit', record=record))
             elif not completion_valid(root, entry['book'], record):
                 pending.append(dict(entry, reason='repair_completion', record=record))
@@ -237,6 +240,51 @@ def verify(root, manifest):
     return {'images': len(items), 'unique_artworks': len(hashes), 'missing': 0, 'old_image_references': 0}
 
 
+def rebaseline(root, book, drop_unreferenced=False):
+    """Re-record hashes after the book's Markdown was edited without changing its artwork.
+
+    Returns None for books without a finished redraw. Slots whose image is no longer referenced are
+    only dropped from the manifest when `drop_unreferenced` is set; otherwise they are reported so a
+    human can confirm the deletion first. New image references that the manifest does not know are
+    refused: artwork only enters a book through the redraw/revise workflows.
+    """
+    registry_path = root / REGISTRY
+    if not registry_path.is_file():
+        return None
+    registry = json.loads(registry_path.read_text())
+    entry = registry.get('books', {}).get(book)
+    if not entry or entry.get('status') not in ('complete', 'history_deferred'):
+        return None
+    manifest_path = local(root, entry['manifest'])
+    manifest = json.loads(manifest_path.read_text())
+    current = Counter(i['old_url'] for i in inventory(root, book)['items'])
+    recorded = Counter(i.get('new_url') for i in manifest['items'])
+    unknown = current - recorded
+    if unknown:
+        raise ValueError('Image references not in the redraw manifest: ' + ', '.join(sorted(unknown)))
+    extra = recorded - current
+    dropped = []
+    if extra:
+        for item in reversed(manifest['items']):
+            if extra.get(item.get('new_url')):
+                extra[item['new_url']] -= 1
+                dropped.append(item['slot_id'])
+        if not drop_unreferenced:
+            return {'book': book, 'needs_confirmation': sorted(dropped)}
+        manifest['items'] = [i for i in manifest['items'] if i['slot_id'] not in dropped]
+        proof = manifest.get('verification', {}).get('browser')
+        if proof:
+            # Removing slots cannot break the remaining pages; keep the QA counts consistent and say why.
+            proof['images'] = sum(i.get('kind', 'image') == 'image' for i in manifest['items'])
+            proof['gallery_cards'] = len(manifest['items'])
+            proof.setdefault('adjustments', []).append({'removed_slots': sorted(dropped), 'by': 'text edit'})
+    result = verify(root, manifest)
+    dump(manifest_path, manifest)
+    entry.update(book_sha256=digest(local(root, book)), manifest_sha256=digest(manifest_path))
+    dump(registry_path, registry)
+    return dict(result, book=book, dropped=sorted(dropped))
+
+
 def advance_state(root, book):
     """A finished redraw (or a finished revision of one) puts the book in `review` for the human."""
     ledger = ledger_lib.load(root)
@@ -252,7 +300,8 @@ def advance_state(root, book):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path.cwd())
-    parser.add_argument('command', choices=['next', 'start', 'inventory', 'verify', 'prepare-complete'])
+    parser.add_argument('command', choices=['next', 'start', 'inventory', 'verify', 'prepare-complete', 'rebaseline'])
+    parser.add_argument('--drop-unreferenced', action='store_true', help='rebaseline: also drop slots whose image the text no longer uses')
     parser.add_argument('--book')
     parser.add_argument('--manifest')
     parser.add_argument('--audit')
@@ -266,6 +315,8 @@ def main():
         result = select(root, registry)
     elif args.command == 'inventory':
         result = inventory(root, args.book)
+    elif args.command == 'rebaseline':
+        result = rebaseline(root, args.book, args.drop_unreferenced)
     elif args.command == 'start':
         if args.book:  # explicit book (e.g. outside the History & Geography queue)
             if not (root / args.book).is_file():

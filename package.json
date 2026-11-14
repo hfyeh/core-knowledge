@@ -4,6 +4,7 @@
   "scripts": {
     "build": "uv run --no-project --with-requirements site/requirements.txt python3 scripts/build_site.py",
     "dev": "npm run build && wrangler dev",
+    "admin": "uv run --no-project --with-requirements site/requirements.txt python3 scripts/admin_server.py",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {

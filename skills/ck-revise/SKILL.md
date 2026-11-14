@@ -1,0 +1,52 @@
+---
+name: ck-revise
+description: Use when the user asks Codex or Claude Code to process image review notes left in the local admin (books in state 待 agent 修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through Chrome.
+---
+
+# ck-revise：處理一本書的圖片註記
+
+使用者在本機管理頁（`npm run admin`）對圖片寫註記並送出後，書本狀態變成 **待 agent 修改（`revision`）**。一次呼叫處理**一本**：讀註記 → Gemini 修改／重畫 → 驗收 → 套用 → 狀態回到 **待審核（`review`）** → scoped commit。不 push。
+
+註記與狀態工具：`scripts/reviews.py`（註記檔 `docs/books/reviews/<book-id>.json`）、`scripts/books.py`（共用狀態帳本 `docs/books.json`）。
+
+## 選書
+
+```sh
+python3 scripts/reviews.py next
+```
+
+回傳第一本 `revision` 的書、manifest 與未完成註記（`open` 或 `failed`）。沒有就回報並停止。`failed` 的註記代表上次做不到，**除非使用者在對話中另有指示，否則不重試**，直接回報。
+
+## 規則（使用者決定，不得放寬）
+
+- 每則註記只針對一張圖（`slot_id`），或文字中的 `<!-- new-figure: nX -->` 位置（`new_figure: true`，一律是新畫）。
+- `redraw: false`：**只能局部修改**。把目前的成品圖上傳到 Gemini，請它只改註記指出的部分，其餘構圖、人物、色調保持不變。修改後驗收不通過（改到其他地方、整張變樣、仍未達成註記）就執行 `reviews.py fail --book … --note … --message "<具體原因>"`，**不得自行改成整張重畫**。
+- `redraw: true` 或新位置：依正文脈絡與註記重新生成整張；沿用 ck-redraw 的風格與規則。
+- 只處理圖片；**不修改正文文字**（文字由使用者自己在管理頁改）。新位置的 alt 由你依註記與上下文撰寫。
+- 使用者在管理頁對本書的未提交文字修改要保留，與本次修正一起提交；其他書的未提交修改一律不碰。
+
+## Gemini 操作
+
+讀 [ck-redraw 的 Chrome 連線指引](../ck-redraw/references/chrome-gemini.md) 與 [圖稿規則](../ck-redraw/references/artifacts.md)：Gemini web app、非 Pro 模式、兒童圖鑑風格、圖中英文寫成「中文（English）」、無浮水印、滿版、右側裁切區等規則全部適用。局部修改是唯一需要上傳圖片的情況，上傳的只能是本書目前的成品圖（`slot` 的 `new_url`），不得上傳原書圖片。下載檔與草稿放 `raw/redraw-artifacts/`，不入 Git。
+
+## 套用一則註記
+
+驗收通過的 PNG（已裁切成最終構圖）：
+
+```sh
+python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>' \
+  --review-notes '<實際檢查了什麼>' --prompt '<送給 Gemini 的完整提示詞>' --conversation '<Gemini 對話 URL>' \
+  [--alt '<新位置的 alt>']
+```
+
+它會把圖放到本書插圖資料夾（`<原名>-rN`，新位置為 `new-nX-rN`）、更新 Markdown 引用與 manifest（batch、sha256、visual_review）、轉 WebP、刪除不再使用的舊檔（舊版留在 Git 歷史）、重新建立 registry 基準，並把註記標為 `done`。
+
+## 完成
+
+1. 有新位置時，manifest 的瀏覽器驗收數字會不符：以 `python3 scripts/build_site.py --preview-manifest '<manifest>'` 建預覽，用 Chrome 開閱讀頁與圖庫實測，更新 manifest 的 `verification.browser`（`images`、`gallery_cards`、`unloaded`、`brokenAnchors`、`checked_at`、`screenshots`）。只改既有圖時也要開預覽檢查被改的圖。
+2. `python3 scripts/reviews.py finish --book '<book>'`：所有註記 `done` 才會成功；它再驗證一次並把狀態改回 `review`。有 `failed` 時不要 finish，書維持 `revision`，照樣提交已完成的部分並回報。
+3. 只 `git add` `finish` 輸出的 `paths`、本次新增／刪除的插圖檔，commit 訊息例如 `Revise <book> artwork per review notes`，不加 Redraw trailers，不 push。不需要 filter-branch（被取代的是自己生成的圖）。
+
+## 回報（繁體中文）
+
+書名、每則註記結果（done／failed 與原因）、目前狀態、commit。不要開始下一本。

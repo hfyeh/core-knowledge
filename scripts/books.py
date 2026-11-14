@@ -15,6 +15,7 @@ State machine (per document, keyed by repo-relative Markdown path):
   shows exactly the documents with `published: true`.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -46,6 +47,11 @@ GRADE_ORDER = ['Kindergarten'] + ['Grade %d' % n for n in range(1, 9)]
 HISTORY = 'History & Geography'
 STUDENT_READER = 'Student Reader'
 TEACHER_GUIDE = 'Teacher Guide'
+
+
+def book_id(book):
+    """Stable per-document ID shared by the redraw manifests, the site routes and the review files."""
+    return re.sub(r'[^a-z0-9]+', '-', Path(book).stem.lower()).strip('-') + '-' + hashlib.sha256(book.encode()).hexdigest()[:6]
 
 
 def load(root):
