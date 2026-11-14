@@ -16,6 +16,12 @@ Goal: `raw/<subject>/<grade>/<book>.pdf` → `<subject>/<grade>/<book>.md`. **Te
 ## Why pictures are cropped, not dumped (only with `--images`)
 `pdfimages` / embedded-image export gives ~240 objects for 50 pages: page-wide background layers, soft masks, 60px icons, and an illustration split into several tiles. Labels and bubbles are vector or text, not images, and text is drawn over art. There is no "one illustration = one image" in these PDFs. So the script renders each page with its text removed and auto-crops the artwork: one command, no per-image work.
 
+## Selection and commit (user-authorized; do not ask)
+- **No book given → pick one yourself, lowest grade first** (Kindergarten, then Grade 1 … 8; within a grade by unit number): the first student reader (SR/SB) whose entry in `History & Geography/INDEX.md` (and the grade's `INDEX.md`) is marked `（未完成）`, or that has no `.md`. Then do the whole book, start to finish, without asking which one. Teacher guides (TG) are out of scope unless named.
+- **"Not complete" is judged by volume, not by the INDEX label alone** (labels have been wrong): Chinese chars ÷ English words of the PDF should be ≥ ~1.4 (K picture books ≥ ~1.1 because of boilerplate pages); per-chapter ratios should be uniform. If a book labelled complete is below that, treat it as incomplete: re-translate it and fix the label.
+- **Overwrite the existing `.md`** with the full translation. Old image links to deleted originals are dropped (text-only mode); keep existing redrawn `images/*_redrawn/` links where the picture still fits, other illustrations stay `<!-- figure -->`.
+- **After the book is done: update the INDEX files** (remove `（未完成）` from that student reader in `History & Geography/INDEX.md` and the grade `INDEX.md`; add it to any book you found incomplete), **commit without asking** (only this book's `.md`, the INDEX files and any skill/script fix; message e.g. `Translate <book> in full (text-only)`), then **report in 3 lines and stop**: book, chars/words ratio, anything unreviewed. Do not start the next book in the same run, and do not push.
+
 ## Steps
 All commands: `uv run --with pymupdf --with pillow --with numpy python3 skills/ck-extract-trans/scripts/ck_pdf.py …` (`WORK` = `.ck-trans/<book>` or the scratchpad; see `--help` in the script docstring).
 
@@ -24,7 +30,7 @@ All commands: `uv run --with pymupdf --with pillow --with numpy python3 skills/c
 3. **Guide.** Copy `references/guide-template.md` to `WORK/GUIDE.md`; replace the glossary, character names and chapter titles for this book.
 4. **Translate via herdr** (user's requirement: not by yourself). Split a pane, `herdr agent start translator --kind agy --pane <id> -- --model gemini-3.8-flash-medium --mode auto`. Prompt it with absolute paths: read GUIDE.md, translate `src/ch01.md` → `out/ch01.md`, reply `done ch01`. Read ch01 yourself; if good, send all remaining chapters in **one** prompt and add "do not read other files, do not use git" (otherwise it wanders into git history). `herdr agent prompt --timeout` needs `--wait`; for long jobs skip `--wait` and watch with Monitor: `until [ -s out/ch08.md ]; do sleep 10; done`.
 5. **Assemble.** `assemble WORK <book>.md --title "…" --unit <Unit_Slug> --cover-caption "▲ …"`; with `--images` copy `WORK/images/*` to `<grade>/images/<unit>/`. Text-only output has `<!-- figure -->` markers and `<!-- figure: cover -->` instead of images. The script renumbers headings, adds hard breaks to caption lines, builds the TOC and reports missing image files.
-6. **Review** every chapter for glitches (tautologies, wrong terms) and patch by hand. Check that the TOC anchors work. Commit only when asked; never delete other files in the image folder without asking.
+6. **Review** every chapter for glitches (tautologies, wrong terms) and patch by hand. Check that the TOC anchors work. Then commit (see *Selection and commit*); never delete other files in the image folder without asking.
 
 ## Pitfalls
 - Redaction must use `fill=False` (the script does) or text boxes punch white holes in the art.

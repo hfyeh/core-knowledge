@@ -25,7 +25,7 @@
 | `CKHG_GK_U1_Lets-Explore-Our-World` | 探索我們的世界！ | [學生讀本](<Kindergarten/CKHG_GK_U1_Let's_Explore_Our_World_SR.md>) | [教師指南（未完成）](<Kindergarten/CKHG_GK_U1_Lets-Explore-Our-World_TG.md>) |
 | `CKHG_GK_U2_Native_Americans` | 美洲原住民 | [學生讀本](<Kindergarten/GKS_U2_Native_Americans_SR_Web.md>) | [教師指南（未完成）](<Kindergarten/CKHG_GK_U2_Native_Americans_TG_WEB.md>) |
 | `CKHG_GK_U3_Exploring_and_Moving_to_America` | 探索與移居美洲 | [學生讀本](<Kindergarten/CKHG_GK_U3_Exploring_and_Moving_to_America_SR.md>) | [教師指南（未完成）](<Kindergarten/CKHG_GK_U3_Exploring_and_Moving_to_America_TG.md>) |
-| `CKHG_GK_U4_Mount_Rushmore_Presidents` | 拉什莫爾山與四位總統 | [學生讀本（未完成）](<Kindergarten/CKHG_GK_U4_Mount_Rushmore_Presidents_SR.md>) | [教師指南（未完成）](<Kindergarten/CKHG_GK_U4_Mount_Rushmore_Presidents_TG.md>) |
+| `CKHG_GK_U4_Mount_Rushmore_Presidents` | 拉什莫爾山與四位總統 | [學生讀本](<Kindergarten/CKHG_GK_U4_Mount_Rushmore_Presidents_SR.md>) | [教師指南（未完成）](<Kindergarten/CKHG_GK_U4_Mount_Rushmore_Presidents_TG.md>) |
 
 ---
 
@@ -54,7 +54,7 @@
 | `CKHG_G2_U2_Ancient-China` | 古代中國 | [學生讀本](<Grade 2/CKHG_G2_U2_Ancient-China_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U2_Ancient-China_TG_Web.md>) |
 | `CKHG_G2_U3_The-Culture-of-Japan` | 日本文化 | [學生讀本](<Grade 2/CKHG_G2_U3_The-Culture-of-Japan_SR_Web.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U3_The-Culture-of-Japan_TG_Web.md>) |
 | `G2S_U4_Ancient_Greece` | 古希臘 | [學生讀本](<Grade 2/G2S_U4_Ancient_Greece_SR_Web.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U4_Ancient-Greece_TG_Web.md>) |
-| `CKHG_G2_U5_Geography_of_the_Americas` | 美洲地理 | [學生讀本](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_TG_Web.md>) |
+| `CKHG_G2_U5_Geography_of_the_Americas` | 美洲地理 | [學生讀本（未完成）](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_TG_Web.md>) |
 | `CKHG_G2_U6_Making-the-Constitution` | 制定憲法 | [學生讀本](<Grade 2/CKHG_G2_U6_Making-the-Constitution_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U6_Making-the-Constitution_TG_Web.md>) |
 | `CKHG_G2_U7-The-War-of-1812` | 1812 年戰爭 | [學生讀本](<Grade 2/CKHG_G2_U7-The-War-of-1812-SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U7-The-War-of-1812-TG_Web.md>) |
 | `CKHG_G2_U8-Americans-Move-West` | 美國人向西拓展 | [學生讀本](<Grade 2/CKHG_G2_U8-Americans-Move-West_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U8-Americans-Move-West_TG_Web.md>) |
@@ -70,10 +70,10 @@
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
 | :--- | :--- | :--- | :--- |
 | `CKHG_G3_U1_WorldRivers` | 世界河流 | [學生讀本](<Grade 3/CKHG_G3_U1_WorldRivers_SR.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_U1_WorldRivers_TG.md>) |
-| `CKHG_G3_U2_AncientRome` | 古羅馬 | [學生讀本（未完成）](<Grade 3/CKHG_G3_U2_AncientRome_SR.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_U2_AncientRome_TG.md>) |
+| `CKHG_G3_U2_AncientRome` | 古羅馬 | [學生讀本](<Grade 3/CKHG_G3_U2_AncientRome_SR.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_U2_AncientRome_TG.md>) |
 | `G3_U3_Vikings` | 維京人 | [學生讀本](<Grade 3/G3_U3_Vikings_SR.md>) | [教師指南（未完成）](<Grade 3/G3_U3_Vikings_TG.md>) |
-| `CKHG_G3_U4_EarliestAmer` | 最早的美洲人 | [學生讀本](<Grade 3/CKHG_G3_U4_EarliestAmer_SR.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_U4_EarliestAmer_TG.md>) |
-| `CKHG_G3_B1_ExpNA` | 探索北美洲與加拿大 | [學生讀本](<Grade 3/CKHG_G3_B1_ExpNA_SR.pdf.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_B1_ExpNA_TG.md>) |
+| `CKHG_G3_U4_EarliestAmer` | 最早的美洲人 | [學生讀本（未完成）](<Grade 3/CKHG_G3_U4_EarliestAmer_SR.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_U4_EarliestAmer_TG.md>) |
+| `CKHG_G3_B1_ExpNA` | 探索北美洲與加拿大 | [學生讀本（未完成）](<Grade 3/CKHG_G3_B1_ExpNA_SR.pdf.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_B1_ExpNA_TG.md>) |
 | `CKHG_G3_U7_ThirteenCol` | 十三殖民地 | [學生讀本](<Grade 3/CKHG_G3_U7_ThirteenCol_SR.md>) | [教師指南（未完成）](<Grade 3/CKHG_G3_U7_ThirteenCol_TG.md>) |
 
 ---

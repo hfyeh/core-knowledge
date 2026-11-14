@@ -132,12 +132,14 @@ def split(a):
 
 
 def assemble(a):
-    num = "一二三四五六七八九十"
+    def zh(n):  # 1 -> 一, 10 -> 十, 16 -> 十六, 20 -> 二十
+        d = "零一二三四五六七八九"
+        return d[n] if n < 10 else ("十" if n == 10 else "十" + d[n % 10] if n < 20 else d[n // 10] + "十" + (d[n % 10] if n % 10 else ""))
     heads, body = [], []
     for f in sorted(glob.glob(os.path.join(a.work, "out", "ch*.md"))):
         k = int(re.search(r"ch(\d+)", f).group(1))
         t = open(f).read().strip()
-        t = re.sub(r"^## 第\d+章", f"## 第{num[k - 1]}章", t)
+        t = re.sub(r"^## 第\d+章", f"## 第{zh(k)}章", t)
         lines = t.split("\n")
         for i, l in enumerate(lines):  # hard breaks between consecutive italic caption lines
             if l.startswith("*") and l.endswith("*") and i + 1 < len(lines) and lines[i + 1][:1] in ("*", "!"):
