@@ -41,7 +41,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 從 repo 根目錄執行，打開 localhost 首頁；程式產生全書、插圖總覽及固定 CSS，並自動檢查檔案、連結和錨點。`--preview-manifest` 讓尚未標 complete 的新書先做本機驗收，要求所有新圖及視覺 pass 已就緒，不修改進度。圖片與內文的判讀在這個來源準備階段完成；HTML 轉換本身完全由 script 執行。
 
-正式 `python3 scripts/build_site.py` 自動包含 registry 的 complete 書籍。GitHub Actions 在 push／PR 執行測試與正式建置，預設分支上才部署 Cloudflare Pages。HTML 僅存在忽略的 `dist/`、CI artifact 及部署端，不加入 commit、不需要人逐本介入套版。詳細設定見 repo 的 [docs/static-site.md](../../../docs/static-site.md)。
+正式 `python3 scripts/build_site.py` 自動包含 registry 的 complete 書籍。GitHub Actions 在 push／PR 執行測試與正式建置，預設分支上才部署 Cloudflare Workers。HTML 僅存在忽略的 `dist/`、CI artifact 及部署端，不加入 commit、不需要人逐本介入套版。詳細設定見 repo 的 [docs/static-site.md](../../../docs/static-site.md)。
 
 ## 完成驗收
 

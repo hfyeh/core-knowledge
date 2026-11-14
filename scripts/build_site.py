@@ -1,4 +1,4 @@
-"""Deterministic, source-read-only Markdown site builder for Cloudflare Pages."""
+"""Deterministic, source-read-only Markdown site builder for Cloudflare Workers Static Assets."""
 import argparse
 import functools
 import hashlib
@@ -174,10 +174,10 @@ def check_site(out):
     pages={}
     files=[p for p in out.rglob('*') if p.is_file()]
     if len(files)>20000:
-        raise ValueError('Site exceeds the conservative 20,000-file Pages upload limit')
+        raise ValueError('Site exceeds the conservative 20,000-file static-assets limit')
     for p in files:
         if p.stat().st_size>25*1024*1024:
-            raise ValueError('Pages asset exceeds 25 MiB: '+str(p))
+            raise ValueError('Static asset exceeds 25 MiB: '+str(p))
         if p.suffix=='.html':
             parser=Links()
             parser.feed(p.read_text())
@@ -272,6 +272,8 @@ def build(root,output,preview_manifest=None):
         out=Path(temp)
         (out/'assets').mkdir()
         (out/'.site-build').write_text('Generated only; no source files.\n')
+        # Workers Static Assets: keep builder bookkeeping files out of the upload.
+        (out/'.assetsignore').write_text('.site-build\n.assetsignore\n')
         (out/'style.css').write_bytes((SOURCE_ROOT/'site/style.css').read_bytes())
         published={}
         count=0
