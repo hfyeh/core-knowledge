@@ -1,9 +1,9 @@
 ---
-name: ck-extract-trans
-description: Translate one Core Knowledge book (student reader, especially picture-book style Kindergarten/Grade 1 readers) from raw PDF into unabridged Traditional Chinese Markdown with linked TOC and illustration placeholders (optionally the artwork cropped out as separate images), delegating the translation to an agy Flash worker through herdr. Use when the user asks to translate a whole Core Knowledge PDF in raw/, or to extract its pictures into Markdown.
+name: ck-trans
+description: Translate one Core Knowledge book (student reader, especially picture-book style Kindergarten/Grade 1 readers) from raw PDF into unabridged Traditional Chinese Markdown with linked TOC and illustration placeholders, delegating the translation to an agy Flash worker through herdr. Use when the user asks to translate a whole Core Knowledge PDF in raw/. Translation only; illustrations are redrawn later by ck-redraw.
 ---
 
-# ck-extract-trans
+# ck-trans
 
 Goal: `raw/<subject>/<grade>/<book>.pdf` → `<subject>/<grade>/<book>.md`. **Text-only by default**: every book is redrawn later by `ck-redraw` from the text, so the original art is neither extracted nor committed (nothing to purge from Git history later). Pass `--images` to `extract` only when the book will *not* be redrawn; that adds `<subject>/<grade>/images/<unit>/*.png`. Quality bar: `History & Geography/Kindergarten/CKHG_GK_U1_Let's_Explore_Our_World_SR.md`.
 
@@ -25,7 +25,7 @@ Goal: `raw/<subject>/<grade>/<book>.pdf` → `<subject>/<grade>/<book>.md`. **Te
 - **After the book is done: update the INDEX files** (remove `（未完成）` from that student reader in `History & Geography/INDEX.md` and the grade `INDEX.md`; add it to any book you found incomplete), **commit without asking** (only this book's `.md`, the INDEX files, `docs/translation/registry.json` and any skill/script fix; message e.g. `Translate <book> in full (text-only)`), then **report in 3 lines and stop**: book, chars/words ratio, anything unreviewed. Do not start the next book in the same run, and do not push.
 
 ## Steps
-All commands: `uv run --with pymupdf --with pillow --with numpy python3 skills/ck-extract-trans/scripts/ck_pdf.py …` (`WORK` = `.ck-trans/<book>` or the scratchpad; see `--help` in the script docstring).
+All commands: `uv run --with pymupdf --with pillow --with numpy python3 skills/ck-trans/scripts/ck_pdf.py …` (`WORK` = `.ck-trans/<book>` or the scratchpad; see `--help` in the script docstring).
 
 1. **Extract.** `extract BOOK.pdf WORK --pages <first story page>-<last> --cover 1 [--images]`. Find the story range from `pdftotext` / the TOC. Text-only mode needs no visual check. With `--images`, **look at `WORK/sheets/*.png`** and fix bad crops by rerunning with `--keep-text N` (labels are real text that must stay), `--mask-corner N,…` (chapter-tab corner leaks in; the opener pages), `--box N=x0,y0,x1,y1` (points).
 2. **Split.** `split WORK --starts <first page of each chapter> --unit <Unit_Slug> --cover 1` → `WORK/src/chNN.md` + `WORK/images/`. Then edit each src file: fill `<TITLE>`, (with `--images`) write an English `<ALT>` per picture, delete stray digits/headers/non-story text, and turn in-picture captions (flagged by an HTML comment) into `[Captions inside the picture, in order: "…" / "…"]` notes.
