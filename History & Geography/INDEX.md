@@ -54,7 +54,7 @@
 | `CKHG_G2_U2_Ancient-China` | 古代中國 | [學生讀本](<Grade 2/CKHG_G2_U2_Ancient-China_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U2_Ancient-China_TG_Web.md>) |
 | `CKHG_G2_U3_The-Culture-of-Japan` | 日本文化 | [學生讀本](<Grade 2/CKHG_G2_U3_The-Culture-of-Japan_SR_Web.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U3_The-Culture-of-Japan_TG_Web.md>) |
 | `G2S_U4_Ancient_Greece` | 古希臘 | [學生讀本](<Grade 2/G2S_U4_Ancient_Greece_SR_Web.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U4_Ancient-Greece_TG_Web.md>) |
-| `CKHG_G2_U5_Geography_of_the_Americas` | 美洲地理 | [學生讀本（未完成）](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_TG_Web.md>) |
+| `CKHG_G2_U5_Geography_of_the_Americas` | 美洲地理 | [學生讀本](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U5_Geography_of_the_Americas_TG_Web.md>) |
 | `CKHG_G2_U6_Making-the-Constitution` | 制定憲法 | [學生讀本](<Grade 2/CKHG_G2_U6_Making-the-Constitution_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U6_Making-the-Constitution_TG_Web.md>) |
 | `CKHG_G2_U7-The-War-of-1812` | 1812 年戰爭 | [學生讀本](<Grade 2/CKHG_G2_U7-The-War-of-1812-SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U7-The-War-of-1812-TG_Web.md>) |
 | `CKHG_G2_U8-Americans-Move-West` | 美國人向西拓展 | [學生讀本](<Grade 2/CKHG_G2_U8-Americans-Move-West_SR.md>) | [教師指南（未完成）](<Grade 2/CKHG_G2_U8-Americans-Move-West_TG_Web.md>) |
