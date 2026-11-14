@@ -40,7 +40,7 @@ Repository：`https://github.com/hfyeh/core-knowledge`（private），預設分�
 
 ### 從 Pages 遷移（2026-11-15 完成）
 
-GitHub Actions 用的 token `core-knowledge-github-actions` 已加上 Workers Scripts Edit；首次 CI 部署建立 Worker `core-knowledge`；`core-knowledge.sharefun.dev` 已從 Pages 專案移除（連同其 CNAME），改綁為 Worker Custom Domain。舊 Pages 專案 `core-knowledge`（`core-knowledge.pages.dev`）與 GitHub Variable `CLOUDFLARE_PAGES_PROJECT` 暫留作回退，確認後可刪除；token 的 Pages Edit 權限屆時也可移除。
+GitHub Actions 用的 token `core-knowledge-github-actions` 已加上 Workers Scripts Edit；首次 CI 部署建立 Worker `core-knowledge`；`core-knowledge.sharefun.dev` 已從 Pages 專案移除（連同其 CNAME），改綁為 Worker Custom Domain。舊 Pages 專案 `core-knowledge`（`core-knowledge.pages.dev`）已於同日刪除。GitHub Variable `CLOUDFLARE_PAGES_PROJECT` 與 token 的 Pages Edit 權限已不再使用，可移除。
 
 ## 正式網址
 
