@@ -217,6 +217,11 @@ def verify(root, manifest):
     expected = [i.get('new_url') for i in items]
     if not items or any(not u for u in expected):
         raise ValueError('Every image slot must have a new local URL')
+    slots = [i.get('slot_id') for i in items]
+    if any(not s or not isinstance(s, str) for s in slots):
+        raise ValueError('Every image slot in manifest must have a non-empty string slot_id')
+    if len(slots) != len(set(slots)):
+        raise ValueError('Duplicate slot_id found in manifest items')
     if Counter(i['old_url'] for i in current) != Counter(expected):
         raise ValueError('Current image references differ from the manifest slots')
     batches = {b['id']: b for b in manifest.get('batches', [])}

@@ -76,7 +76,7 @@ def set_draft_notes(root, book, notes):
     data = load(root, book)
     rnd = draft(data)
     _, manifest = manifest_for(root, book)
-    slots = {i['slot_id'] for i in manifest['items']} if manifest else set()
+    slots = {i['slot_id'] for i in manifest['items'] if i.get('slot_id')} if manifest else set()
     cleaned = []
     for note in notes:
         text = (note.get('text') or '').strip()

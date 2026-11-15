@@ -184,6 +184,17 @@ class AdminServerTests(Fixture):
         with self.assertRaises(HTTPError):
             urlopen(self.base + '/file/..%2F..%2Fetc%2Fpasswd')
 
+    def test_slots_fallback_when_manifest_items_lack_slot_id(self):
+        manifest_path = self.root / self.manifest_rel
+        manifest = json.loads(manifest_path.read_text())
+        for item in manifest['items']:
+            item.pop('slot_id', None)
+        manifest_path.write_text(json.dumps(manifest))
+        with urlopen(self.base + '/api/book?path=' + quote(BOOK)) as res:
+            data = json.loads(res.read())
+        self.assertEqual([s['slot_id'] for s in data['slots']], ['image-0001', 'image-0002'])
+
+
 
 if __name__ == '__main__':
     unittest.main()

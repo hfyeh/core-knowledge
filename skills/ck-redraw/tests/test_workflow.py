@@ -7,6 +7,8 @@ import tempfile
 import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
+sys.path.insert(0, str(SCRIPTS))
+import workflow
 
 
 class WorkflowTests(unittest.TestCase):
@@ -272,6 +274,35 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(entry['manifest_sha256'], hashlib.sha256((self.root / 'm.json').read_bytes()).hexdigest())
         self.assertEqual(entry['book_sha256'], hashlib.sha256((self.root / 'books/a.md').read_bytes()).hexdigest())
         self.assertEqual(run()['converted'], 0)
+
+    def test_verify_requires_valid_and_unique_slot_id(self):
+        from PIL import Image
+        book = 'book.md'
+        self.write(book, '![new1](new1.png)\n![new2](new2.png)\n')
+        for name in ('new1.png', 'new2.png'):
+            Image.new('RGB', (8, 8), 'blue').save(self.root / name)
+        manifest = {
+            'book': book, 'status': 'complete',
+            'items': [
+                {'slot_id': 'one', 'old_url': 'old1.png', 'new_url': 'new1.png',
+                 'sha256': hashlib.sha256((self.root / 'new1.png').read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}},
+                {'slot_id': None, 'old_url': 'old2.png', 'new_url': 'new2.png',
+                 'sha256': hashlib.sha256((self.root / 'new2.png').read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}
+            ]
+        }
+        with self.assertRaises(ValueError) as ctx:
+            workflow.verify(self.root, manifest)
+        self.assertIn('slot_id', str(ctx.exception))
+
+        manifest['items'][1]['slot_id'] = 'one'
+        with self.assertRaises(ValueError) as ctx:
+            workflow.verify(self.root, manifest)
+        self.assertIn('Duplicate slot_id', str(ctx.exception))
+
+        manifest['items'][1]['slot_id'] = 'two'
+        result = workflow.verify(self.root, manifest)
+        self.assertEqual(result['images'], 2)
+
 
 
 if __name__ == '__main__':

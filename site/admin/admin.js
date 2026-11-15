@@ -80,7 +80,13 @@ let activeTab = 'read';
 async function showBook(book, keepTab = false) {
   if (!keepTab) activeTab = 'read';
   app.innerHTML = '<p>載入中…</p>';
-  current = await api('/api/book?path=' + encodeURIComponent(book));
+  try {
+    current = await api('/api/book?path=' + encodeURIComponent(book));
+  } catch (err) {
+    app.innerHTML = `<p><a href="#/">← 全部書籍</a></p><p class="is-error">載入書籍失敗：${esc(err.message)}</p>`;
+    flash(err.message, true);
+    return;
+  }
   const c = current;
   const e = c.entry;
   const forceOptions = Object.entries(c.all_states).map(([k, v]) => `<option value="${k}" ${k === e.state ? 'selected' : ''}>${esc(v)}</option>`).join('');

@@ -69,7 +69,7 @@ def slots(root, book):
         if bucket:
             item = bucket.pop(0)
             path = (root / Path(book).parent / unquote(urlsplit(item['new_url']).path)).resolve()
-            ordered.append({'slot_id': item['slot_id'], 'kind': item.get('kind', 'image'),
+            ordered.append({'slot_id': item.get('slot_id') or ref['slot_id'], 'kind': item.get('kind', 'image'),
                             'url': '/file/' + quote(path.relative_to(root).as_posix()),
                             'alt': item.get('final_alt') or item.get('alt') or ref.get('alt') or item.get('brief', ''),
                             'chapter': item.get('chapter', '')})
