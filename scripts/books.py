@@ -2,17 +2,17 @@
 
 State machine (per document, keyed by repo-relative Markdown path):
 
-  untranslated ─ck-trans→ translated ─ck-redraw→ review ─human→ publishable
-                     └────(History TG: no redraw)──┘   ↑   │            │
-                                                       │   └─human→ revision ←┘
-                                                       └──────agent──────┘
+  untranslated ─ck-trans→ translated ─ck-redraw→ review ─通過→ approved ─發布→ published
+       └──────ck-trans (History TG)──────────────┘ ↑  │  ↑      │  ↑            │
+                                                   │  │  └重新審核┘  └────撤回────┘
+                                ck-revise (agent)  └──┴─退回修改→ revision
 
-* History & Geography student readers: untranslated → translated → (redraw) → review → publishable.
-* History & Geography teacher guides: untranslated → review (translation done) → publishable.
+* History & Geography student readers: untranslated → translated → (redraw) → review → approved → published.
+* History & Geography teacher guides: untranslated → review (no redraw) → approved → published.
 * Science: for now never beyond `translated` (ck-redraw does not apply).
-* `published` is sticky: it turns on when a document first becomes publishable and stays on while the
-  document goes through later revision/review cycles, until explicitly unpublished. The public site
-  shows exactly the documents with `published: true`.
+* The public site shows exactly the documents in state `published`. Text and image notes may only be
+  edited in untranslated/translated/review; approved and published books must be sent back to review
+  (重新審核, after 撤回 for a published book) before they change.
 """
 import argparse
 import hashlib
@@ -28,20 +28,25 @@ STATES = {
     'untranslated': '未處理',
     'translated': '已翻譯',
     'review': '待審核',
-    'revision': '待 agent 修改',
-    'publishable': '可發布',
+    'approved': '已審核',
+    'published': '已發布',
+    'revision': '待修改',
 }
-# Allowed transitions without --force: (from, to) -> who normally performs it.
+# The only allowed transitions: (from, to) -> who performs it.
 TRANSITIONS = {
     ('untranslated', 'translated'): 'ck-trans',
     ('untranslated', 'review'): 'ck-trans',
     ('translated', 'review'): 'ck-redraw',
-    ('review', 'publishable'): 'human',
+    ('review', 'approved'): 'human',
     ('review', 'revision'): 'human',
-    ('publishable', 'revision'): 'human',
-    ('publishable', 'review'): 'human',
     ('revision', 'review'): 'agent',
+    ('approved', 'published'): 'human',
+    ('approved', 'review'): 'human',
+    ('published', 'approved'): 'human',
 }
+EDITABLE_STATES = ('untranslated', 'translated', 'review')
+# States that require a completed redraw for a student reader.
+REVIEWED_STATES = ('review', 'approved', 'published', 'revision')
 SUBJECTS = ('History & Geography', 'Science')
 GRADE_ORDER = ['Kindergarten'] + ['Grade %d' % n for n in range(1, 9)]
 HISTORY = 'History & Geography'
@@ -90,7 +95,12 @@ def max_state(entry):
     """Highest state a document may reach under the current rules."""
     if entry.get('subject') != HISTORY:
         return 'translated'
-    return 'publishable'
+    return 'published'
+
+
+def editable(entry):
+    """Text and image notes may change only before a book is approved."""
+    return entry.get('state', 'untranslated') in EDITABLE_STATES
 
 
 def redrawable(entry):
@@ -98,10 +108,10 @@ def redrawable(entry):
 
 
 def allowed(entry, target):
-    return not (target in ('review', 'revision', 'publishable') and max_state(entry) == 'translated')
+    return not (target in REVIEWED_STATES and max_state(entry) == 'translated')
 
 
-def transition(ledger, book, target, force=False):
+def transition(ledger, book, target):
     if target not in STATES:
         raise ValueError('Unknown state: ' + target)
     entry = ledger['books'].get(book)
@@ -112,12 +122,22 @@ def transition(ledger, book, target, force=False):
     current = entry.get('state', 'untranslated')
     if current == target:
         return entry
-    if not force and (current, target) not in TRANSITIONS:
-        raise ValueError(f'{book}: transition {current} → {target} is not allowed (use --force for a manual override)')
+    if (current, target) not in TRANSITIONS:
+        raise ValueError(f'{book}: transition {STATES.get(current, current)} → {STATES[target]} is not allowed')
     entry['state'] = target
-    if target == 'publishable':
-        entry['published'] = True
     return entry
+
+
+def migrate(ledger):
+    """Convert the old publishable/published-flag ledger to the current states; returns entries changed."""
+    changed = 0
+    for entry in ledger['books'].values():
+        before = dict(entry)
+        if entry.get('state') == 'publishable':
+            entry['state'] = 'published' if entry.get('published') else 'approved'
+        entry.pop('published', None)
+        changed += entry != before
+    return changed
 
 
 def redraw_done(root, book):
@@ -151,7 +171,9 @@ def pdf_metrics(pdf):
 def record_translation(root, ledger, book, pdf=None):
     """ck-trans hook: refresh translation metrics and advance the state."""
     root = Path(root)
-    entry = ledger['books'].setdefault(book, dict(describe(book), state='untranslated', published=False))
+    entry = ledger['books'].setdefault(book, dict(describe(book), state='untranslated'))
+    if entry.get('state') == 'published':
+        raise ValueError(f'{book}: withdraw the published book (撤回) before re-translating it')
     zh = cjk_count((root / book).read_text(encoding='utf-8'))
     translation = dict(entry.get('translation', {}), audit_verdict='完整翻譯', zh_chars=zh)
     if pdf:
@@ -159,7 +181,7 @@ def record_translation(root, ledger, book, pdf=None):
         translation.update(pdf_words=words, pdf_pages=pages, ratio=round(zh / words, 2) if words else None)
     entry['translation'] = translation
     target = translated_state(root, entry, book)
-    entry['state'] = target  # a retranslation may move a later state back to review
+    entry['state'] = target  # a retranslation may move a later state (approved, revision) back to review
     return entry
 
 
@@ -181,15 +203,15 @@ def check(root, ledger):
             if entry.get(key) != expected[key]:
                 problems.append(f'{book}: {key} is {entry.get(key)!r}, path implies {expected[key]!r}')
         if state not in STATES:
-            problems.append(f'{book}: unknown state {state!r}')
+            problems.append(f'{book}: unknown state {state!r}' + ('; run `books.py migrate`' if state == 'publishable' else ''))
             continue
         if not allowed(entry, state):
             problems.append(f'{book}: {entry.get("subject")} cannot be {state}')
-        if entry.get('published') and entry.get('subject') != HISTORY:
-            problems.append(f'{book}: only History & Geography can be published')
+        if 'published' in entry:
+            problems.append(f'{book}: legacy "published" flag; run `books.py migrate`')
         if state != 'untranslated' and not (Path(root) / book).is_file():
             problems.append(f'{book}: state {state} but Markdown is missing')
-        if redrawable(entry) and state in ('review', 'revision', 'publishable') and not redraw_done(root, book):
+        if redrawable(entry) and state in REVIEWED_STATES and not redraw_done(root, book):
             problems.append(f'{book}: student reader in {state} without a completed redraw record')
     return problems
 
@@ -203,15 +225,12 @@ def main():
     listing.add_argument('--state', choices=list(STATES))
     listing.add_argument('--subject', choices=SUBJECTS)
     listing.add_argument('--type', choices=[STUDENT_READER, TEACHER_GUIDE])
-    listing.add_argument('--published', action='store_true')
     show = sub.add_parser('show')
     show.add_argument('book')
     setter = sub.add_parser('set', help='Move a document to another state')
     setter.add_argument('book')
     setter.add_argument('state', choices=list(STATES))
-    setter.add_argument('--force', action='store_true', help='Manual override of the transition table')
-    unpublish = sub.add_parser('unpublish', help='Remove a document from the public site')
-    unpublish.add_argument('book')
+    sub.add_parser('migrate', help='Convert the old publishable/published ledger to the current states')
     translated = sub.add_parser('record-translation', help='ck-trans: refresh metrics and advance state')
     translated.add_argument('book')
     translated.add_argument('--pdf', type=Path, help='Source PDF for word/page counts')
@@ -222,18 +241,17 @@ def main():
     if args.command == 'summary':
         result = summary(ledger)
     elif args.command == 'list':
-        result = [dict(book=b, **{k: e.get(k) for k in ('subject', 'grade', 'type', 'state', 'published')})
+        result = [dict(book=b, **{k: e.get(k) for k in ('subject', 'grade', 'type', 'state')})
                   for b, e in sorted(ledger['books'].items(), key=lambda kv: sort_key(*kv))
                   if (not args.state or e.get('state') == args.state) and (not args.subject or e.get('subject') == args.subject)
-                  and (not args.type or e.get('type') == args.type) and (not args.published or e.get('published'))]
+                  and (not args.type or e.get('type') == args.type)]
     elif args.command == 'show':
         result = ledger['books'].get(args.book) or sys.exit('Not in ledger: ' + args.book)
     elif args.command == 'set':
-        result = transition(ledger, args.book, args.state, force=args.force)
+        result = transition(ledger, args.book, args.state)
         save(root, ledger)
-    elif args.command == 'unpublish':
-        ledger['books'][args.book]['published'] = False
-        result = ledger['books'][args.book]
+    elif args.command == 'migrate':
+        result = {'changed': migrate(ledger)}
         save(root, ledger)
     elif args.command == 'record-translation':
         result = record_translation(root, ledger, args.book, args.pdf)

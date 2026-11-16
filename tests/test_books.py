@@ -22,7 +22,7 @@ class LedgerTests(unittest.TestCase):
             (self.root / book).parent.mkdir(parents=True, exist_ok=True)
             (self.root / book).write_text('# 書名\n中文內容\n')
         (self.root / 'docs').mkdir()
-        self.ledger = {'schema': 1, 'books': {b: dict(books.describe(b), state='untranslated', published=False) for b in (SR, TG, SCI)}}
+        self.ledger = {'schema': 1, 'books': {b: dict(books.describe(b), state='untranslated') for b in (SR, TG, SCI)}}
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -38,29 +38,69 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(books.record_translation(self.root, self.ledger, SCI)['state'], 'translated')
         self.assertEqual(self.ledger['books'][SR]['translation']['zh_chars'], 6)
 
-    def test_retranslating_a_redrawn_reader_returns_it_to_review(self):
-        (self.root / 'docs/redraw').mkdir()
+    def redrawn(self):
+        (self.root / 'docs/redraw').mkdir(exist_ok=True)
         (self.root / 'docs/redraw/registry.json').write_text(json.dumps({'books': {SR: {'status': 'complete'}}}))
-        self.ledger['books'][SR].update(state='publishable', published=True)
-        entry = books.record_translation(self.root, self.ledger, SR)
-        self.assertEqual(entry['state'], 'review')
-        self.assertTrue(entry['published'])
+
+    def test_retranslating_an_approved_reader_returns_it_to_review(self):
+        self.redrawn()
+        self.ledger['books'][SR]['state'] = 'approved'
+        self.assertEqual(books.record_translation(self.root, self.ledger, SR)['state'], 'review')
+
+    def test_retranslating_a_published_reader_is_refused(self):
+        self.redrawn()
+        self.ledger['books'][SR]['state'] = 'published'
+        with self.assertRaises(ValueError):
+            books.record_translation(self.root, self.ledger, SR)
+        self.assertEqual(self.ledger['books'][SR]['state'], 'published')
+
+    def test_full_happy_path(self):
+        for target in ('translated', 'review', 'approved', 'published'):
+            entry = books.transition(self.ledger, SR, target)
+        self.assertEqual(entry['state'], 'published')
+        self.assertNotIn('published', entry)
+
+    def test_withdraw_and_rereview(self):
+        self.ledger['books'][SR]['state'] = 'published'
+        books.transition(self.ledger, SR, 'approved')
+        books.transition(self.ledger, SR, 'review')
+        books.transition(self.ledger, SR, 'revision')
+        books.transition(self.ledger, SR, 'review')
+        for state, target in (('published', 'review'), ('published', 'revision'), ('approved', 'revision'),
+                              ('review', 'published'), ('translated', 'approved')):
+            self.ledger['books'][SR]['state'] = state
+            with self.assertRaises(ValueError, msg=f'{state}->{target}'):
+                books.transition(self.ledger, SR, target)
+
+    def test_transition_has_no_force(self):
+        with self.assertRaises(TypeError):
+            books.transition(self.ledger, SR, 'published', force=True)
 
     def test_science_never_goes_beyond_translated(self):
         self.ledger['books'][SCI]['state'] = 'translated'
-        for target in ('review', 'publishable'):
+        for target in ('review', 'approved', 'published'):
             with self.assertRaises(ValueError):
-                books.transition(self.ledger, SCI, target, force=True)
+                books.transition(self.ledger, SCI, target)
 
-    def test_publish_is_sticky_through_revision(self):
-        self.ledger['books'][SR]['state'] = 'review'
-        books.transition(self.ledger, SR, 'publishable')
-        books.transition(self.ledger, SR, 'revision')
-        books.transition(self.ledger, SR, 'review')
-        self.assertTrue(self.ledger['books'][SR]['published'])
-        with self.assertRaises(ValueError):
-            books.transition(self.ledger, SR, 'untranslated')
-        books.transition(self.ledger, SR, 'untranslated', force=True)
+    def test_editable(self):
+        for state, expected in (('untranslated', True), ('translated', True), ('review', True),
+                                ('approved', False), ('published', False), ('revision', False)):
+            self.assertEqual(books.editable({'state': state}), expected, state)
+
+    def test_migrate(self):
+        self.ledger['books'][SR].update(state='publishable', published=True)
+        self.ledger['books'][TG].update(state='review', published=False)
+        self.assertEqual(books.migrate(self.ledger), 2)
+        self.assertEqual(self.ledger['books'][SR], dict(books.describe(SR), state='published'))
+        self.assertEqual(self.ledger['books'][TG], dict(books.describe(TG), state='review'))
+        self.assertEqual(books.migrate(self.ledger), 0)
+
+    def test_check_flags_legacy(self):
+        self.ledger['books'][TG]['published'] = False
+        self.ledger['books'][SCI]['state'] = 'publishable'
+        problems = books.check(self.root, self.ledger)
+        self.assertTrue(any(TG in p and 'published' in p for p in problems))
+        self.assertTrue(any(SCI in p and 'publishable' in p for p in problems))
 
     def test_check_flags_reader_in_review_without_redraw(self):
         self.ledger['books'][SR]['state'] = 'review'
