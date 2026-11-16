@@ -47,7 +47,7 @@ class Fixture(unittest.TestCase):
         (self.root / 'docs/redraw/registry.json').write_text(json.dumps({'books': {BOOK: {
             'status': 'complete', 'run_id': 'run', 'manifest': self.manifest_rel,
             'book_sha256': sha(self.root / BOOK), 'manifest_sha256': sha(path)}}}))
-        books.save(self.root, {'schema': 1, 'books': {BOOK: dict(books.describe(BOOK), state='review', published=False)}})
+        books.save(self.root, {'schema': 1, 'books': {BOOK: dict(books.describe(BOOK), state='review')}})
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -119,6 +119,24 @@ class ReviewTests(Fixture):
             reviews.finish(self.root, BOOK)
         self.assertEqual(self.state(), 'revision')
 
+    def set_state(self, state):
+        ledger = books.load(self.root)
+        ledger['books'][BOOK]['state'] = state
+        books.save(self.root, ledger)
+
+    def test_notes_only_in_review(self):
+        for state in ('approved', 'published', 'revision', 'translated'):
+            self.set_state(state)
+            with self.assertRaises(ValueError, msg=state):
+                reviews.set_draft_notes(self.root, BOOK, [{'slot_id': 'image-0001', 'text': 'x'}])
+
+    def test_submit_requires_review_state(self):
+        reviews.set_draft_notes(self.root, BOOK, [{'slot_id': 'image-0001', 'text': 'x'}])
+        self.set_state('approved')
+        with self.assertRaises(ValueError):
+            reviews.submit(self.root, BOOK)
+        self.assertEqual(self.state(), 'approved')
+
     def test_removed_marker_drops_its_draft_note(self):
         reviews.set_draft_notes(self.root, BOOK, [{'id': 'n1', 'new_figure': True, 'text': 'x'},
                                                    {'slot_id': 'image-0001', 'text': 'y'}])
@@ -155,7 +173,9 @@ class AdminServerTests(Fixture):
         with urlopen(self.base + '/api/book?path=' + quote(BOOK)) as res:
             data = json.loads(res.read())
         self.assertEqual([s['slot_id'] for s in data['slots']], ['image-0001', 'image-0002'])
-        self.assertEqual({t['state'] for t in data['transitions']}, {'publishable', 'revision'})
+        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'revision'})
+        self.assertTrue(data['editable'])
+        self.assertTrue(data['can_note'])
 
     def test_save_rejects_broken_anchor_and_keeps_file(self):
         status, body = self.post('/api/save', {'path': BOOK, 'text': TEXT.replace('## 第一章', '## 第1章')})
@@ -172,11 +192,59 @@ class AdminServerTests(Fixture):
         self.assertEqual(status, 200)
         self.assertTrue(workflow.completion_valid(self.root, BOOK, self.entry()))
 
-    def test_first_publication_requires_publishable(self):
-        status, _ = self.post('/api/published', {'path': BOOK, 'published': True})
+    def book(self):
+        with urlopen(self.base + '/api/book?path=' + quote(BOOK)) as res:
+            return json.loads(res.read())
+
+    def test_publish_and_withdraw_via_state(self):
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'published'})[0], 400)
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'approved'})[0], 200)
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'published'})[0], 200)
+        data = self.book()
+        self.assertEqual(data['entry']['state'], 'published')
+        self.assertEqual({t['state'] for t in data['transitions']}, {'approved'})
+        self.assertFalse(data['editable'])
+        self.assertFalse(data['can_note'])
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'approved'})[0], 200)
+        self.assertEqual(self.post('/api/published', {'path': BOOK, 'published': True})[0], 404)
+
+    def test_book_list_has_no_published_flag(self):
+        with urlopen(self.base + '/api/books') as res:
+            row = json.loads(res.read())['books'][0]
+        self.assertEqual(row['state'], 'review')
+        self.assertNotIn('published', row)
+
+    def test_save_rejected_when_not_editable(self):
+        ledger = books.load(self.root)
+        for state in ('approved', 'published', 'revision'):
+            ledger['books'][BOOK]['state'] = state
+            books.save(self.root, ledger)
+            status, body = self.post('/api/save', {'path': BOOK, 'text': TEXT.replace('文字。', '改。')})
+            self.assertEqual(status, 400, state)
+            self.assertIn('不可編輯', body['error'])
+            self.assertEqual((self.root / BOOK).read_text(), TEXT)
+
+    def test_notes_rejected_outside_review(self):
+        self.post('/api/state', {'path': BOOK, 'state': 'approved'})
+        status, _ = self.post('/api/notes', {'path': BOOK, 'notes': [{'slot_id': 'image-0001', 'text': 'x'}]})
         self.assertEqual(status, 400)
-        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'publishable'})[0], 200)
-        self.assertTrue(books.load(self.root)['books'][BOOK]['published'])
+
+    def test_submit_requires_notes(self):
+        status, _ = self.post('/api/submit', {'path': BOOK})
+        self.assertEqual(status, 400)
+        self.assertEqual(self.state(), 'review')
+
+    def test_guide_without_redraw_cannot_take_notes(self):
+        guide = 'History & Geography/Grade 1/B_TG.md'
+        (self.root / guide).write_text('# 指南\n')
+        ledger = books.load(self.root)
+        ledger['books'][guide] = dict(books.describe(guide), state='review')
+        books.save(self.root, ledger)
+        with urlopen(self.base + '/api/book?path=' + quote(guide)) as res:
+            data = json.loads(res.read())
+        self.assertTrue(data['editable'])
+        self.assertFalse(data['can_note'])
+        self.assertEqual(self.post('/api/submit', {'path': guide})[0], 400)
 
     def test_file_route_serves_only_images_inside_repo(self):
         with self.assertRaises(HTTPError):

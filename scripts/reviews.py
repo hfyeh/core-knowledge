@@ -3,8 +3,8 @@
 A note asks the agent to change one image slot (`slot_id`) or to draw a new image where the text has a
 `<!-- new-figure: <note-id> -->` marker. `redraw: false` means a local edit of the existing image only;
 `redraw: true` allows regenerating the whole picture. Notes are drafted in the last round until the
-human submits it (book → `revision`); ck-revise then resolves every note and `finish` returns the book
-to `review`.
+human sends the book back (退回修改: `review` → `revision`); ck-revise then resolves every note and
+`finish` returns the book to `review`. Notes can only be written while a redrawn book is in `review`.
 """
 import argparse
 from datetime import datetime, timezone
@@ -71,8 +71,20 @@ def manifest_for(root, book):
     return entry['manifest'], json.loads(local(Path(root), entry['manifest']).read_text())
 
 
+def can_note(root, book):
+    """Image notes exist only for a redrawn book under review."""
+    state = ledger_lib.load(root)['books'].get(book, {}).get('state')
+    return state == 'review' and manifest_for(root, book)[1] is not None
+
+
+def require_note_state(root, book):
+    if not can_note(root, book):
+        raise ValueError('此狀態不可編輯圖片：只有待審核且已重繪的書可以寫圖片註記')
+
+
 def set_draft_notes(root, book, notes):
     """Replace the draft round's notes (admin save). Empty texts are dropped; ids are kept or assigned."""
+    require_note_state(root, book)
     data = load(root, book)
     rnd = draft(data)
     _, manifest = manifest_for(root, book)
@@ -117,6 +129,8 @@ def sync_markers(root, book, text):
 
 
 def submit(root, book):
+    """退回修改: send a reviewed book with draft notes to the agent (review → revision)."""
+    require_note_state(root, book)
     data = load(root, book)
     rnd = draft(data, create=False)
     if not rnd or not rnd['notes']:

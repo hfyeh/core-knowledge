@@ -127,7 +127,7 @@ class Handler(BaseHTTPRequestHandler):
                     rows.append(dict(book=book, title=title_of(self.root, book), label=ledger_lib.STATES.get(entry.get('state')),
                                      draft_notes=len((reviews.draft(data, create=False) or {'notes': []})['notes']),
                                      pending_notes=len(reviews.pending(self.root, book)),
-                                     **{k: entry.get(k) for k in ('subject', 'grade', 'type', 'state', 'published')}))
+                                     **{k: entry.get(k) for k in ('subject', 'grade', 'type', 'state')}))
                 return self.send(200, {'states': ledger_lib.STATES, 'books': rows})
             if url.path == '/api/book':
                 book = self.book_param(parse_qs(url.query).get('path', [''])[0])
@@ -139,7 +139,8 @@ class Handler(BaseHTTPRequestHandler):
                     'book': book, 'title': title_of(self.root, book), 'entry': entry,
                     'label': ledger_lib.STATES.get(entry.get('state')), 'text': text,
                     'html': render(self.root, book, text) if text else '', 'transitions': transitions(entry),
-                    'all_states': ledger_lib.STATES, 'slots': slots(self.root, book), 'reviews': data,
+                    'slots': slots(self.root, book), 'reviews': data,
+                    'editable': ledger_lib.editable(entry), 'can_note': reviews.can_note(self.root, book),
                     'next_note_id': reviews.next_id(data), 'redrawn': reviews.manifest_for(self.root, book)[1] is not None})
             return self.send(404, {'error': 'not found'})
         except (ValueError, OSError, KeyError) as error:
@@ -159,15 +160,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.save_text(book, body.get('text', ''), bool(body.get('confirm_drop')))
             if url.path == '/api/state':
                 ledger = ledger_lib.load(self.root)
-                entry = ledger_lib.transition(ledger, book, body.get('state'), force=bool(body.get('force')))
-                ledger_lib.save(self.root, ledger)
-                return self.send(200, {'entry': entry})
-            if url.path == '/api/published':
-                ledger = ledger_lib.load(self.root)
-                entry = ledger['books'][book]
-                if body.get('published') and entry.get('state') != 'publishable' and not entry.get('published'):
-                    raise ValueError('Only a publishable document can go public for the first time')
-                entry['published'] = bool(body.get('published'))
+                if body.get('state') == 'revision':
+                    raise ValueError('退回修改請用 /api/submit（需要圖片註記）')
+                entry = ledger_lib.transition(ledger, book, body.get('state'))
                 ledger_lib.save(self.root, ledger)
                 return self.send(200, {'entry': entry})
             if url.path == '/api/notes':
@@ -179,6 +174,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, {'error': str(error)})
 
     def save_text(self, book, text, confirm_drop):
+        entry = ledger_lib.load(self.root)['books'][book]
+        if not ledger_lib.editable(entry):
+            raise ValueError(f'此狀態不可編輯（{ledger_lib.STATES.get(entry.get("state"))}）：已審核請先重新審核，已發布請先撤回')
         if not text.strip():
             raise ValueError('Refusing to save an empty document')
         text = text.replace('\r\n', '\n')
