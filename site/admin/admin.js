@@ -3,7 +3,17 @@
 const app = document.getElementById('app');
 const flashEl = document.getElementById('flash');
 let dirty = false;
-let listFilters = {subject: '', grade: '', type: '', state: '', published: false, q: ''};
+let listFilters = {subject: '', grade: '', type: '', state: '', q: ''};
+// Human transitions and their button labels; agent transitions (ck-trans, ck-redraw, ck-revise) are not offered here.
+const ACTIONS = {
+  'review>approved': {label: '通過', primary: true},
+  'review>revision': {label: '退回修改', warn: true},
+  'approved>published': {label: '發布', primary: true},
+  'approved>review': {label: '重新審核'},
+  'published>approved': {label: '撤回', warn: true},
+};
+const LOCKED = {approved: '已審核的書不可編輯；要修改請先按「重新審核」。', published: '已發布的書不可編輯；要修改請先「撤回」再「重新審核」。',
+  revision: '待修改的書正由 agent 處理，暫時不可編輯。'};
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -41,17 +51,15 @@ async function showList() {
       ${opt('subject', uniq('subject'), '全部學科')}
       ${opt('grade', uniq('grade'), '全部年級')}
       ${opt('type', uniq('type'), '讀本與教師指南')}
-      <label><input type="checkbox" data-f="published" ${listFilters.published ? 'checked' : ''}> 只看已公開</label>
       <input type="search" data-f="q" placeholder="搜尋書名或路徑" value="${esc(listFilters.q)}">
     </div>
     <div class="chips" id="chips"></div>
-    <table class="books"><thead><tr><th>書名</th><th>學科／年級</th><th>類型</th><th>狀態</th><th>公開</th><th>註記</th></tr></thead><tbody></tbody></table>`;
+    <table class="books"><thead><tr><th>書名</th><th>學科／年級</th><th>類型</th><th>狀態</th><th>註記</th><th>操作</th></tr></thead><tbody></tbody></table>`;
   const tbody = app.querySelector('tbody');
   const chips = app.querySelector('#chips');
   function draw() {
     const base = books.filter(b => (!listFilters.subject || b.subject === listFilters.subject)
       && (!listFilters.grade || b.grade === listFilters.grade) && (!listFilters.type || b.type === listFilters.type)
-      && (!listFilters.published || b.published)
       && (!listFilters.q || (b.title + b.book).toLowerCase().includes(listFilters.q.toLowerCase())));
     chips.innerHTML = [['', '全部', base.length], ...Object.entries(states).map(([k, v]) => [k, v, base.filter(b => b.state === k).length])]
       .map(([k, v, n]) => `<button class="chip" data-state="${k}" aria-pressed="${listFilters.state === k}">${esc(v)} ${n}</button>`).join('');
@@ -61,15 +69,29 @@ async function showList() {
       <td>${esc(b.subject === 'Science' ? '科學' : '歷史與地理')}<br><small>${esc(b.grade)}</small></td>
       <td>${b.type === 'Teacher Guide' ? '教師指南' : '學生讀本'}</td>
       <td>${badge(b.state, b.label)}</td>
-      <td>${b.published ? '<span class="pub">●</span>' : ''}</td>
-      <td>${b.draft_notes ? `草稿 ${b.draft_notes}` : ''}${b.pending_notes ? ` 待處理 ${b.pending_notes}` : ''}</td></tr>`).join('')
+      <td>${b.draft_notes ? `草稿 ${b.draft_notes}` : ''}${b.pending_notes ? ` 待處理 ${b.pending_notes}` : ''}</td>
+      <td>${b.state === 'approved' ? '<button class="btn btn--primary btn--small" data-row-to="published">發布</button>'
+        : b.state === 'published' ? '<button class="btn btn--warn btn--small" data-row-to="approved">撤回</button>' : ''}</td></tr>`).join('')
       || '<tr><td colspan="6">沒有符合條件的文件</td></tr>';
   }
   app.querySelectorAll('[data-f]').forEach(input => input.addEventListener('input', () => {
-    listFilters[input.dataset.f] = input.type === 'checkbox' ? input.checked : input.value; draw();
+    listFilters[input.dataset.f] = input.value; draw();
   }));
   chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { listFilters.state = b.dataset.state; draw(); } });
-  tbody.addEventListener('click', e => { const tr = e.target.closest('tr[data-book]'); if (tr) location.hash = '#/book/' + encodeURIComponent(tr.dataset.book); });
+  tbody.addEventListener('click', async e => {
+    const tr = e.target.closest('tr[data-book]');
+    if (!tr) return;
+    const action = e.target.closest('[data-row-to]');
+    if (!action) { location.hash = '#/book/' + encodeURIComponent(tr.dataset.book); return; }
+    action.disabled = true;
+    try {
+      const {entry} = await api('/api/state', {path: tr.dataset.book, state: action.dataset.rowTo});
+      const row = books.find(b => b.book === tr.dataset.book);
+      Object.assign(row, {state: entry.state, label: states[entry.state]});
+      flash(`「${row.title}」已${entry.state === 'published' ? '發布' : '撤回'}`);
+      draw();
+    } catch (err) { flash(err.message, true); action.disabled = false; }
+  });
   draw();
 }
 
@@ -89,30 +111,28 @@ async function showBook(book, keepTab = false) {
   }
   const c = current;
   const e = c.entry;
-  const forceOptions = Object.entries(c.all_states).map(([k, v]) => `<option value="${k}" ${k === e.state ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  const hasDraft = (draftRound()?.notes || []).length > 0;
+  const buttons = c.transitions.filter(t => ACTIONS[e.state + '>' + t.state]).map(t => {
+    const a = ACTIONS[e.state + '>' + t.state];
+    const off = t.state === 'revision' && !hasDraft;
+    return `<button class="btn ${a.primary ? 'btn--primary' : ''} ${a.warn ? 'btn--warn' : ''}" data-to="${t.state}" ${off ? 'disabled title="先到「編輯圖片」寫註記並儲存"' : ''}>${a.label}</button>`;
+  }).join('');
   app.innerHTML = `
     <p><a href="#/">← 全部書籍</a></p>
     <div class="book-head">
       <div><h1>${esc(c.title)}</h1><div class="meta">${esc(c.book)}<br>${esc(e.subject)}・${esc(e.grade)}・${e.type === 'Teacher Guide' ? '教師指南' : '學生讀本'}</div></div>
       <div class="panel state-box">
-        <div class="row">狀態：${badge(e.state, c.label)} ${e.published ? '<span class="pub">● 已公開</span>' : '<span class="meta">未公開</span>'}</div>
-        <div class="row">${c.transitions.map(t => `<button class="btn ${t.state === 'publishable' ? 'btn--primary' : ''}" data-to="${t.state}" title="通常由 ${esc(t.by)} 執行">→ ${esc(t.label)}</button>`).join('') || '<span class="meta">目前沒有可手動進行的轉換</span>'}</div>
-        <div class="row"><label><input type="checkbox" id="pub" ${e.published ? 'checked' : ''} ${!e.published && e.state !== 'publishable' ? 'disabled' : ''}> 出現在公開網站</label></div>
-        <details><summary>進階：強制改狀態</summary><div class="row"><select id="force">${forceOptions}</select><button class="btn btn--warn" id="force-go">強制套用</button></div></details>
+        <div class="row">狀態：${badge(e.state, c.label)}</div>
+        <div class="row">${buttons || '<span class="meta">此狀態由 agent 推進，沒有可手動進行的操作</span>'}</div>
       </div>
     </div>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="read">預覽</button>
       <button role="tab" data-tab="edit">編輯內文</button>
-      ${c.redrawn ? '<button role="tab" data-tab="images">圖片註記</button>' : ''}
+      ${c.redrawn ? '<button role="tab" data-tab="images">編輯圖片</button>' : ''}
     </div>
     <section id="tab"></section>`;
-  app.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click', () => changeState(b.dataset.to, false)));
-  app.querySelector('#force-go').addEventListener('click', () => changeState(app.querySelector('#force').value, true));
-  app.querySelector('#pub').addEventListener('change', async ev => {
-    try { await api('/api/published', {path: c.book, published: ev.target.checked}); flash(ev.target.checked ? '已設為公開' : '已取消公開'); showBook(c.book, true); }
-    catch (err) { flash(err.message, true); ev.target.checked = !ev.target.checked; }
-  });
+  app.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click', () => changeState(b.dataset.to)));
   app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
     if (dirty && activeTab === 'edit' && b.dataset.tab !== 'edit') { flash('內文尚未儲存', true); return; }
     activeTab = b.dataset.tab; drawTab();
@@ -120,9 +140,18 @@ async function showBook(book, keepTab = false) {
   drawTab();
 }
 
-async function changeState(state, force) {
-  try { await api('/api/state', {path: current.book, state, force}); flash('狀態已更新'); showBook(current.book, true); }
-  catch (err) { flash(err.message, true); }
+async function changeState(state) {
+  if (dirty) { flash('有未儲存的修改，請先儲存', true); return; }
+  try {
+    if (state === 'revision') await sendBack();
+    else { await api('/api/state', {path: current.book, state}); flash('狀態已更新'); }
+    showBook(current.book, true);
+  } catch (err) { flash(err.message, true); }
+}
+// 退回修改: the draft image notes go to the agent (review → revision).
+async function sendBack() {
+  await api('/api/submit', {path: current.book});
+  flash('已退回修改，狀態改為「待修改」');
 }
 
 function drawTab() {
@@ -135,18 +164,22 @@ function drawTab() {
 
 // ---------- Text editor ----------
 function drawEditor(tab) {
+  const locked = !current.editable;
   tab.innerHTML = `
     <div class="toolbar">
+      ${locked ? `<span class="notice">${esc(LOCKED[current.entry.state] || '此狀態不可編輯。')}</span>` : `
       <button class="btn btn--primary" id="save">儲存</button>
-      ${current.redrawn ? '<button class="btn" id="figure" title="在游標位置插入，之後到「圖片註記」寫下要畫什麼">插入新插圖位置</button>' : ''}
-      <span class="meta" id="state-msg">直接修改內文；圖片引用會自動核對，存檔不會 commit。</span>
+      ${current.can_note ? '<button class="btn" id="figure" title="在游標位置插入，之後到「編輯圖片」寫下要畫什麼">插入新插圖位置</button>' : ''}
+      <span class="meta" id="state-msg">直接修改內文；圖片引用會自動核對，存檔不會 commit。</span>`}
     </div>
     <div id="confirm"></div>
-    <div class="editor"><textarea id="md" spellcheck="false"></textarea><div class="preview prose" id="pv"></div></div>`;
+    <div class="editor"><textarea id="md" spellcheck="false" ${locked ? 'readonly' : ''}></textarea><div class="preview prose" id="pv"></div></div>`;
   const md = tab.querySelector('#md');
   const pv = tab.querySelector('#pv');
   md.value = current.text;
   pv.innerHTML = current.html;
+  const sync = syncScroll(md, pv);
+  if (locked) return;
   let timer;
   md.addEventListener('input', () => {
     dirty = true; tab.querySelector('#state-msg').textContent = '有未儲存的修改';
@@ -154,7 +187,7 @@ function drawEditor(tab) {
     timer = setTimeout(async () => {
       try {
         const r = await api('/api/render', {path: current.book, text: md.value});
-        const top = pv.scrollTop; pv.innerHTML = r.html; pv.scrollTop = top;
+        pv.innerHTML = r.html; sync.refresh();
         tab.querySelector('#state-msg').textContent = r.broken_anchors.length ? '失效的錨點：' + r.broken_anchors.join('、') : '有未儲存的修改';
       } catch (err) { flash(err.message, true); }
     }, 400);
@@ -166,7 +199,7 @@ function drawEditor(tab) {
     md.setRangeText(marker, md.selectionStart, md.selectionEnd, 'end');
     md.dispatchEvent(new Event('input'));
     pendingNewFigures.push({id, new_figure: true, redraw: true, text: ''});
-    flash(`已插入 ${id}；儲存後到「圖片註記」寫下要畫的內容`);
+    flash(`已插入 ${id}；儲存後到「編輯圖片」寫下要畫的內容`);
   });
   tab.querySelector('#save').addEventListener('click', () => save(md.value, false));
 }
@@ -210,17 +243,19 @@ function drawImages(tab) {
   const draftBySlot = Object.fromEntries((draft?.notes || []).filter(n => n.slot_id).map(n => [n.slot_id, n]));
   const history = allNotes().filter(n => current.reviews.rounds.find(r => r.notes.includes(n))?.submitted_at);
   const newNotes = (draft?.notes || []).filter(n => n.new_figure);
-  const canSubmit = ['review', 'publishable'].includes(current.entry.state);
+  const locked = !current.can_note;
+  const off = locked ? 'disabled' : '';
   const statusLabel = {open: '待處理', done: '已完成', failed: '失敗，需你決定'};
   tab.innerHTML = `
     <div class="toolbar">
+      ${locked ? `<span class="notice">只有「待審核」的書可以編輯圖片。${esc(LOCKED[current.entry.state] || '')}</span>` : `
       <button class="btn" id="save-notes">儲存註記</button>
-      <button class="btn btn--primary" id="submit" ${canSubmit ? '' : 'disabled'} title="${canSubmit ? '' : '只有待審核或可發布的書可以送出'}">送出給 agent</button>
-      <span class="meta">在要修改的圖下寫註記；未勾「整張重畫」時 agent 只做局部修改，失敗會停下來回報。</span>
+      <button class="btn btn--warn" id="submit">退回修改</button>
+      <span class="meta">在要修改的圖下寫註記；未勾「整張重畫」時 agent 只做局部修改，失敗會停下來回報。「退回修改」會儲存註記並把書交給 ck-revise。</span>`}
     </div>
     ${newNotes.length ? `<h3>新增插圖位置</h3><div class="slots">${newNotes.map(n => `
       <div class="slot new-note has-note" data-new="${esc(n.id)}"><div class="new-figure">${esc(n.id)}</div><div class="body">
-      <textarea placeholder="這裡要畫什麼">${esc(n.text)}</textarea></div></div>`).join('')}</div><h3>現有插圖</h3>` : ''}
+      <textarea placeholder="這裡要畫什麼" ${off}>${esc(n.text)}</textarea></div></div>`).join('')}</div><h3>現有插圖</h3>` : ''}
     <div class="slots">${current.slots.map(s => {
       const d = draftBySlot[s.slot_id];
       const past = history.filter(n => n.slot_id === s.slot_id);
@@ -228,8 +263,8 @@ function drawImages(tab) {
         <img loading="lazy" src="${esc(s.url)}" alt="${esc(s.alt)}">
         <div class="body">
           <div class="cap">${esc(s.slot_id)}${s.kind === 'image_link' ? '（連結）' : ''}・${esc(s.alt).slice(0, 80)}</div>
-          <textarea placeholder="例如：右下方的物件要移除">${esc(d?.text || '')}</textarea>
-          <label><input type="checkbox" ${d?.redraw ? 'checked' : ''}> 整張重畫</label>
+          <textarea placeholder="例如：右下方的物件要移除" ${off}>${esc(d?.text || '')}</textarea>
+          <label><input type="checkbox" ${d?.redraw ? 'checked' : ''} ${off}> 整張重畫</label>
           ${past.length ? `<ul class="history">${past.map(n => `<li><span class="status-${n.status}">${statusLabel[n.status]}</span> ${esc(n.text)}${n.result?.message ? '：' + esc(n.result.message) : ''}</li>`).join('')}</ul>` : ''}
         </div></div>`;
     }).join('')}</div>`;
@@ -237,6 +272,7 @@ function drawImages(tab) {
     const box = el(`<div class="lightbox"><img src="${img.src}" alt=""></div>`);
     box.onclick = () => box.remove(); document.body.append(box);
   }));
+  if (locked) return;
   tab.addEventListener('input', () => { dirty = true; });
   const collect = () => [
     ...[...tab.querySelectorAll('[data-new]')].map(c => ({id: c.dataset.new, new_figure: true, redraw: true, text: c.querySelector('textarea').value})),
@@ -246,12 +282,67 @@ function drawImages(tab) {
   ];
   const saveNotes = async () => { const r = await api('/api/notes', {path: current.book, notes: collect()}); current.reviews = r.reviews; dirty = false; };
   tab.querySelector('#save-notes').addEventListener('click', async () => {
-    try { await saveNotes(); flash('註記已儲存'); drawImages(tab); } catch (err) { flash(err.message, true); }
+    try { await saveNotes(); flash('註記已儲存'); showBook(current.book, true); } catch (err) { flash(err.message, true); }
   });
   tab.querySelector('#submit').addEventListener('click', async () => {
-    try { await saveNotes(); await api('/api/submit', {path: current.book}); flash('已送出，狀態改為「待 agent 修改」'); showBook(current.book, true); }
+    try { await saveNotes(); await sendBack(); showBook(current.book, true); }
     catch (err) { flash(err.message, true); }
   });
+}
+
+// ---------- Editor → preview scroll sync ----------
+// Headings and images are anchors: the n-th anchor line in the Markdown is paired with the n-th
+// h1–h6/img in the preview, and positions in between are interpolated. One direction only.
+function syncScroll(md, pv) {
+  // One hidden mirror for the whole page; re-rendering the editor reuses it.
+  const mirror = document.getElementById('md-mirror') || document.body.appendChild(Object.assign(document.createElement('div'), {id: 'md-mirror'}));
+  let src = [];
+  function measure() {
+    const cs = getComputedStyle(md);
+    mirror.style.cssText = `position:absolute;visibility:hidden;left:-99999px;top:0;white-space:pre-wrap;overflow-wrap:break-word;`
+      + `box-sizing:border-box;width:${md.clientWidth}px;padding:${cs.padding};font:${cs.font};letter-spacing:${cs.letterSpacing};tab-size:${cs.tabSize}`;
+    mirror.textContent = '';
+    const spans = [];
+    let fence = false;
+    for (const line of md.value.split('\n')) {
+      if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+      const count = fence ? 0 : (/^#{1,6}\s/.test(line) ? 1 : 0) + (line.match(/!\[/g) || []).length;
+      if (count) {
+        const span = document.createElement('span');
+        span.textContent = line;
+        mirror.append(span, '\n');
+        for (let i = 0; i < count; i++) spans.push(span);
+      } else mirror.append(line + '\n');
+    }
+    src = spans.map(span => span.offsetTop);
+  }
+  function target() {
+    const maxSrc = md.scrollHeight - md.clientHeight, maxDst = pv.scrollHeight - pv.clientHeight;
+    if (maxSrc <= 0 || maxDst <= 0) return 0;
+    const y = md.scrollTop;
+    const els = [...pv.querySelectorAll('h1,h2,h3,h4,h5,h6,img')];
+    if (els.length !== src.length) return y / maxSrc * maxDst;  // fallback: proportional
+    const top = pv.getBoundingClientRect().top - pv.scrollTop;
+    const a = [0], b = [0];
+    els.forEach((el, i) => {
+      const s = src[i], d = el.getBoundingClientRect().top - top - 12;
+      if (s > a.at(-1) && s < maxSrc) { a.push(s); b.push(Math.max(b.at(-1), Math.min(d, maxDst))); }
+    });
+    a.push(maxSrc); b.push(maxDst);
+    let k = 0;
+    while (k < a.length - 2 && y >= a[k + 1]) k++;
+    return b[k] + (y - a[k]) / (a[k + 1] - a[k] || 1) * (b[k + 1] - b[k]);
+  }
+  let frame = 0;
+  const follow = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { pv.scrollTop = target(); }); };
+  let timer;
+  const refresh = () => { clearTimeout(timer); timer = setTimeout(() => { measure(); follow(); }, 150); };
+  md.addEventListener('scroll', follow, {passive: true});
+  md.addEventListener('input', refresh);
+  new ResizeObserver(refresh).observe(md);
+  pv.querySelectorAll('img').forEach(img => img.addEventListener('load', follow, {once: true}));
+  measure();
+  return {refresh: () => { pv.querySelectorAll('img').forEach(img => img.addEventListener('load', follow, {once: true})); refresh(); }};
 }
 
 route();

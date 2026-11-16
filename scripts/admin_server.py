@@ -112,6 +112,10 @@ class Handler(BaseHTTPRequestHandler):
             if url.path in ('/admin.js', '/admin.css'):
                 kind = 'text/javascript' if url.path.endswith('.js') else 'text/css'
                 return self.send(200, (STATIC / url.path.lstrip('/')).read_bytes(), kind + '; charset=utf-8')
+            if url.path == '/seedling.svg':
+                return self.send(200, build_site.SEEDLING.encode(), 'image/svg+xml')
+            if url.path == '/favicon.svg':
+                return self.send(200, unquote(build_site.FAVICON.split(',', 1)[1]).encode(), 'image/svg+xml')
             if url.path == '/style.css':
                 return self.send(200, (ROOT / 'site/style.css').read_bytes(), 'text/css; charset=utf-8')
             if url.path.startswith('/file/'):

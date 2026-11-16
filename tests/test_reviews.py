@@ -246,6 +246,12 @@ class AdminServerTests(Fixture):
         self.assertFalse(data['can_note'])
         self.assertEqual(self.post('/api/submit', {'path': guide})[0], 400)
 
+    def test_seedling_icon_routes(self):
+        for path in ('/seedling.svg', '/favicon.svg'):
+            with urlopen(self.base + path) as res:
+                self.assertEqual(res.headers['Content-Type'], 'image/svg+xml')
+                self.assertIn(b'<svg', res.read())
+
     def test_file_route_serves_only_images_inside_repo(self):
         with self.assertRaises(HTTPError):
             urlopen(self.base + '/file/' + quote(BOOK))

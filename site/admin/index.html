@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>書本管理（本機）</title>
+<link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/admin.css">
 </head>
 <body class="admin">
 <header class="site-header">
-  <a class="brand" href="#/"><span class="brand__mark">CK</span><span class="brand__name">書本管理<small>本機</small></span></a>
+  <a class="brand" href="#/"><span class="brand__mark" id="mark"></span><span class="brand__name">書本管理<small>本機</small></span></a>
   <span id="flash" class="flash" role="status" aria-live="polite"></span>
 </header>
 <main id="app"></main>
+<script>fetch("/seedling.svg").then(r => r.text()).then(t => { document.getElementById("mark").innerHTML = t; });</script>
 <script src="/admin.js"></script>
 </body>
 </html>
