@@ -40,7 +40,7 @@
 
 *▲ 你可能住在像這樣的鄰里社區裡，平時會和好朋友一起在戶外開心玩耍。*
 
-![美國的州](images/CKHG_GK_U1_redrawn/ch01_us_state.webp)
+![美國的州](images/CKHG_GK_U1_redrawn/ch01_us_state-r1.webp)
 
 *▲ 你很可能住在美國的其中一個州（State）。「州」的範圍非常遼闊，比你平常生活的街坊社區大得多。你住在五十州裡的哪一州呢？*
 
@@ -64,19 +64,19 @@
 
 世界上有記錄各種不同地方的地圖。美國的每一個州也都有專屬的地圖。這是一張加利福尼亞州（加州）的地圖。
 
-![加利福尼亞州（加州）地圖](images/CKHG_GK_U1_redrawn/ch02_california_map.webp)
+![加利福尼亞州（加州）地圖](images/CKHG_GK_U1_redrawn/ch02_california_map-r1.webp)
 
 *▲ 美國加利福尼亞州（加州）地圖。*
 
 美利堅合眾國一共有五十個州。下圖用三個區域幫助我們理解：彼此相連的美國本土有四十八州，另外還有阿拉斯加州與夏威夷州。圖中的位置與大小是示意，沒有繪出各州的邊界。
 
-![美國五十州的位置與數量示意](images/CKHG_GK_U1_redrawn/ch02_usa_50_states_map.webp)
+![美國五十州的位置與數量示意](images/CKHG_GK_U1_redrawn/ch02_usa_50_states_map-r1.webp)
 
 *▲ 美國五十州的位置與數量示意：本土相連的四十八州，加上阿拉斯加州與夏威夷州；插圖非按相同比例繪製。*
 
 這是一張台灣的地圖。台灣比起美國大部分的州都來得小。
 
-<!-- new-figure: n14 -->
+![台灣與澎湖、金門、馬祖地圖](images/CKHG_GK_U1_redrawn/new-n14-r1.webp)
 
 *▲ 台灣有二十二個行政區，包含六個直轄市、十六個縣市。*
 
@@ -107,7 +107,7 @@
 
 ## 第三章：探索北美洲：美國
 
-![北美洲探索](images/CKHG_GK_U1_redrawn/ch03_north_america.webp)
+![北美洲探索](images/CKHG_GK_U1_redrawn/ch03_north_america-r1.webp)
 
 *▲ 啟程探索北美洲大陸！*
 
@@ -351,7 +351,7 @@
 
 吉力馬札羅山（Mount Kilimanjaro）拔地參天，孤峰巍巍聳立在坦尚尼亞的廣袤平原之上。它是非洲第一高峰，遠在數十公里外的原野上，都能遠眺其終年覆蓋著潔白積雪的壯麗主峰。
 
-![穿越漫漫黃沙的尼羅河](images/CKHG_GK_U1_redrawn/ch07_nile_river.webp)
+![穿越漫漫黃沙的尼羅河](images/CKHG_GK_U1_redrawn/ch07_nile_river-r1.webp)
 
 *▲ 榮登世界最長寶座的第一長河——尼羅河（Nile River）。*
 
@@ -405,7 +405,7 @@
 
 除了雄偉壯觀的人類遺跡，大自然的奇珍同樣令人稱奇。舉世皆知的大貓熊只原生棲息在中國深山竹林之中。大貓熊是黑白雙色毛皮的珍稀熊科動物，牠們在竹林深處的大半日常時光，不是悠哉爬樹嬉戲，就是大口大口津津有味地咀嚼著翠綠新鮮的竹子。
 
-![嗅覺靈敏的馬來貘](images/CKHG_GK_U1_redrawn/ch08_malayan_tapir.webp)
+![嗅覺靈敏的馬來貘](images/CKHG_GK_U1_redrawn/ch08_malayan_tapir-r1.webp)
 
 *▲ 原生於東南亞熱帶雨林深處的長鼻珍獸——馬來貘。*
 
@@ -417,31 +417,31 @@
 
 只要展開世界地圖仔細端詳，你就會發現澳洲是一座浩瀚的巨大島嶼。它極為獨特，因為它既是一座四面環海的宏偉海島，同時也是一個獨立國家，更單獨構成了一座大洲。
 
-![澳洲紐澳軍團日莊嚴紀念](images/CKHG_GK_U1_redrawn/ch09_australia_anzac_day.webp)
+![澳洲紐澳軍團日莊嚴紀念](images/CKHG_GK_U1_redrawn/ch09_australia_anzac_day-r1.webp)
 
 *▲ 每年 4 月 25 日莊嚴舉行的「紐澳軍團日」（Anzac Day）。*
 
 每年的 4 月 25 日，當地都會莊嚴舉行「紐澳軍團日」（Anzac Day）。這個全國紀念日是為了緬懷在戰火中英勇奮戰的澳洲與紐西蘭將士。這是一個人人低頭致敬、誠心道謝的感恩之日。
 
-![神聖壯麗的烏魯魯巨石](images/CKHG_GK_U1_redrawn/ch09_uluru_rock.webp)
+![神聖壯麗的烏魯魯巨石](images/CKHG_GK_U1_redrawn/ch09_uluru_rock-r1.webp)
 
 *▲ 澳洲內陸紅色荒漠腹地的龐大砂岩巨石——烏魯魯巨石（Uluru Rock）。*
 
 在澳洲內陸廣袤荒涼的紅色沙漠腹地，孤傲地矗立著一塊龐大的單體砂岩巨石，稱為「烏魯魯巨石」（Uluru Rock，又稱艾爾斯岩）。澳洲的古老原住民（Aboriginal people）很早以前就給予這座巨石尊貴的名字。在原住民的傳統信仰中，這座聖石蘊藏著無與倫比的神聖力量，將他們的心靈與遠古造物的祖先精神世代相繫。
 
-![奔馳跳躍的澳洲袋鼠](images/CKHG_GK_U1_redrawn/ch09_kangaroo.webp)
+![奔馳跳躍的澳洲袋鼠](images/CKHG_GK_U1_redrawn/ch09_kangaroo-r1.webp)
 
 *▲ 天賦異稟的跳躍健將——澳洲袋鼠與腹部育兒袋中的小袋鼠。*
 
 袋鼠是澳洲最著名的動物代表，牠們是天賦異稟的跳躍健將。袋鼠能夠以風馳電掣的驚人速度在莽原上跳躍飛奔。有趣的是，當牠們放慢速度想要慢步挪移時，反而必須借助粗壯有力的長尾巴作為「第五隻腳」來保持重心平穩。母袋鼠胸前生有專屬的育兒袋，專門用來妥善庇護並撫育稱為「joey」的小袋鼠寶寶。
 
-![尤加利樹上的可愛無尾熊](images/CKHG_GK_U1_redrawn/ch09_koala.webp)
+![尤加利樹上的可愛無尾熊](images/CKHG_GK_U1_redrawn/ch09_koala-r1.webp)
 
 *▲ 終生偏好啃食尤加利樹葉的慵懶無尾熊（Koala）。*
 
 慵懶可愛的無尾熊生活在澳洲的尤加利樹林之間。牠們是極為專一的素食專家，終生只偏好啃食尤加利樹葉。因為樹葉本身蘊含著極為豐富的水分，無尾熊平時幾乎一輩子都不需要額外飲水。如同袋鼠一樣，母無尾熊腹部同樣長有育兒袋，能悉心呵護幼小的無尾熊幼崽平安長大。
 
-![酷寒冰封的極地大陸南極洲](images/CKHG_GK_U1_redrawn/ch09_antarctica_ice.webp)
+![酷寒冰封的極地大陸南極洲](images/CKHG_GK_U1_redrawn/ch09_antarctica_ice-r1.webp)
 
 *▲ 全球最寒冷、風暴最狂暴的冰雪大陸——南極洲。*
 
@@ -468,7 +468,7 @@
 
 | 編號 | 動物名稱 | 動物插圖 |
 | :---: | :--- | :---: |
-| 1 | **無尾熊 (Koala)** | ![無尾熊](images/CKHG_GK_U1_redrawn/quiz_01_koala.webp) |
+| 1 | **無尾熊 (Koala)** | ![無尾熊](images/CKHG_GK_U1_redrawn/quiz_01_koala-r1.webp) |
 | 2 | **白頭海鵰 (Bald Eagle)** | ![白頭海鵰](images/CKHG_GK_U1_redrawn/quiz_02_bald_eagle.webp) |
 | 3 | **非洲象 (African Elephant)** | ![非洲象](images/CKHG_GK_U1_redrawn/quiz_03_african_elephant.webp) |
 | 4 | **鳳尾綠咬鵑 (Quetzal)** | ![鳳尾綠咬鵑](images/CKHG_GK_U1_redrawn/quiz_04_quetzal.webp) |
@@ -478,7 +478,7 @@
 | 8 | **蜘蛛猴 (Spider Monkey)** | ![蜘蛛猴](images/CKHG_GK_U1_redrawn/quiz_08_spider_monkey.webp) |
 | 9 | **大貓熊 (Giant Panda)** | ![大貓熊](images/CKHG_GK_U1_redrawn/quiz_09_giant_panda.webp) |
 | 10 | **北美水獺 (River Otter)** | ![北美水獺](images/CKHG_GK_U1_redrawn/quiz_10_river_otter.webp) |
-| 11 | **馬來貘 (Malayan Tapir)** | ![馬來貘](images/CKHG_GK_U1_redrawn/quiz_11_malayan_tapir.webp) |
+| 11 | **馬來貘 (Malayan Tapir)** | ![馬來貘](images/CKHG_GK_U1_redrawn/quiz_11_malayan_tapir-r1.webp) |
 | 12 | **南極磷蝦 (Krill)** | ![南極磷蝦](images/CKHG_GK_U1_redrawn/quiz_12_krill.webp) |
 
 ### 測驗答案
