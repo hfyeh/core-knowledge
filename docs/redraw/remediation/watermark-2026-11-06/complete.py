@@ -16,7 +16,7 @@ removed_dirs=['History & Geography/Kindergarten/images/CKHG_GK_U1/','History & G
 for rel in removed_dirs:
  assert not (ROOT/rel).exists()
  assert not subprocess.check_output(['git','rev-list','--all','--',rel],cwd=ROOT).strip(),rel
-u2audit=json.loads((ROOT/'docs/redraw/books/gks-u2-native-americans-sr-web-6399ee/history-cleanup.json').read_text())
+u2audit=json.loads((ROOT/'docs/redraw/books/ckhg-gk-u2-nativeamericans-sr-8c4f78/history-cleanup.json').read_text())
 for oid in u2audit['original_blob_ids']:
  assert subprocess.run(['git','cat-file','-e',oid],cwd=ROOT,stderr=subprocess.DEVNULL).returncode!=0,oid
 game=subprocess.check_output(['git','rev-parse','feat/nile-courier'],cwd=ROOT,text=True).strip();assert game=='34aec731120af40e10fd64763d55f97f9bc7d999'

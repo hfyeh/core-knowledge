@@ -2,7 +2,7 @@
 
 狀態：單本試作完成；85／85 個圖片連結已替換並通過檔案檢查。
 
-範圍為 `History & Geography/Kindergarten/CKHG_GK_U1_Let's_Explore_Our_World_SR.md` 的全部 85 個圖片連結，包括封面及測驗。73 個不同插畫主題；12 個測驗位置重用同一本書內新繪製的對應動物圖，確保辨識一致。
+範圍為 `History & Geography/Kindergarten/CKHG_GK_U1_LetsExploreOurWorld_SR.md` 的全部 85 個圖片連結，包括封面及測驗。73 個不同插畫主題；12 個測驗位置重用同一本書內新繪製的對應動物圖，確保辨識一致。
 
 所有構圖均從正文的教學重點重新設計。未查看、上傳或臨摹原圖片；原連結及 alt 文字只作追蹤索引，不作圖像內容的唯一依據。繪圖使用使用者的 Chrome、ChatGPT 擴充功能專用連線與 Gemini web app；不使用圖像生成 API。一般場景每次生成六格母圖，保留原尺寸母圖再拆成獨立插畫；封面與地圖獨立生成。
 

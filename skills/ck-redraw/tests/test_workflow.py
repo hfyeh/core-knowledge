@@ -119,6 +119,35 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'repair_completion')
         (self.root/book).unlink()
 
+    def test_renamed_book_is_found_through_old_trailer_path(self):
+        from PIL import Image
+        paths = self.catalog()
+        old, new = paths['u1'], 'History & Geography/Kindergarten/CKHG_GK_U1_Renamed_SR.md'
+        image = self.root / Path(old).parent / 'images/new.png'
+        image.parent.mkdir(parents=True)
+        Image.new('RGB', (8, 8), 'green').save(image)
+        self.write(old, '# Finished\n![new](images/new.png)\n')
+        manifest = {'book': old, 'status': 'complete', 'items': [{'slot_id': 'one', 'old_url': 'images/original.png', 'new_url': 'images/new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}], 'verification': {'scripted': {'images': 1, 'missing': 0, 'old_image_references': 0}, 'browser': {'images': 1, 'unloaded': 0, 'brokenAnchors': [], 'gallery_cards': 1}}}
+        book_sha = hashlib.sha256((self.root/old).read_bytes()).hexdigest()
+        record = lambda m: {'status': 'complete', 'run_id': 'stable-run', 'manifest': 'proof/manifest.json', 'book_sha256': book_sha, 'manifest_sha256': hashlib.sha256(m.read_bytes()).hexdigest()}
+        self.registry({old: record(self.write('proof/manifest.json', json.dumps(manifest)))})
+        self.git('add', '.')
+        self.git('commit', '-qm', 'Finished\n\nRedraw-Book: '+old+'\nRedraw-Run: stable-run')
+        # Rename without new trailers: only `renamed_from` ties the book to its redraw commit.
+        self.git('mv', old, new)
+        manifest['book'] = new
+        entry = record(self.write('proof/manifest.json', json.dumps(manifest)))
+        self.write('INDEX.md', (self.root / 'INDEX.md').read_text().replace(old, new))
+        self.ledger({new if p == old else p: 'translated' for p in paths.values()})
+        self.registry({new: entry})
+        self.git('add', '.')
+        self.git('commit', '-qm', 'Rename')
+        self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'resume_commit')
+        self.registry({new: dict(entry, renamed_from=[old])})
+        self.git('add', '.')
+        self.git('commit', '-qm', 'Record old name')
+        self.assertEqual(self.run_script('workflow.py', 'next')['book'], paths['u2'])
+
     def test_select_only_starts_books_in_translated_state(self):
         paths = self.catalog()
         self.ledger({paths['u1']: 'untranslated', paths['u2']: 'translated'})

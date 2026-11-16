@@ -105,11 +105,13 @@ def inventory(root, book):
 
 def committed(root, book, entry):
     log = git(root, 'log', '--all', '--format=%H%x00%B%x00').split('\0')
+    # A renamed book keeps its earlier paths in `renamed_from`; old commits carry those in their trailers.
+    names = {f'Redraw-Book: {name}' for name in [book, *entry.get('renamed_from', [])]}
     for at in range(0, len(log) - 1, 2):
         body = log[at + 1].splitlines()
         if entry.get('legacy_commit_subject') and body and body[0] == entry['legacy_commit_subject']:
             return log[at].strip()
-        if (f"Redraw-Run: {entry.get('run_id')}" in body and f'Redraw-Book: {book}' in body):
+        if f"Redraw-Run: {entry.get('run_id')}" in body and names.intersection(body):
             return log[at].strip()
     return None
 

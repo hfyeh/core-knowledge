@@ -68,7 +68,7 @@
 參考教材：
 
 - `History & Geography/Grade 6/CKHG_G6_U5_IndRev_SR.md`
-- `History & Geography/Grade 8/CKHG_G8_CivicsEcon_SR_Web.md`
+- `History & Geography/Grade 8/CKHG_G8_CivicsEcon_SR.md`
 
 此方案需要較高的模型設計與內容審核投入。模擬結果只在設定條件下成立，不能宣稱某項政策必然產生相同歷史結果。
 

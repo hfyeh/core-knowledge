@@ -5,7 +5,7 @@ description: Translate one Core Knowledge book (student reader, especially pictu
 
 # ck-trans
 
-Goal: `raw/<subject>/<grade>/<book>.pdf` → `<subject>/<grade>/<book>.md`. **Text-only by default**: every book is redrawn later by `ck-redraw` from the text, so the original art is neither extracted nor committed (nothing to purge from Git history later). Pass `--images` to `extract` only when the book will *not* be redrawn; that adds `<subject>/<grade>/images/<unit>/*.png`. Quality bar: `History & Geography/Kindergarten/CKHG_GK_U1_Let's_Explore_Our_World_SR.md`.
+Goal: `raw/<subject>/<grade>/<book>.pdf` → `<subject>/<grade>/<book>.md`. **Text-only by default**: every book is redrawn later by `ck-redraw` from the text, so the original art is neither extracted nor committed (nothing to purge from Git history later). Pass `--images` to `extract` only when the book will *not* be redrawn; that adds `<subject>/<grade>/images/<unit>/*.png`. Quality bar: `History & Geography/Kindergarten/CKHG_GK_U1_LetsExploreOurWorld_SR.md`. The PDF and the `.md` share one stem, `CK<HG|Sci>_G<K|1-8>_<Unit>_<Title>_<SR|TG>` (Unit is `U<n>`, `B<n>` for multi-unit books or `V<n>` for volumes, omitted when the book has none; e.g. `CKHG_G3_U4_EarliestAmer_SR`); a new file gets that name.
 
 ## Output contract
 1. `# 中文書名 (English Title)`, then the cover image, then `## 目錄` with links and **no page numbers**, then chapters (`## 第一章：中文（English）`, Chinese numerals, `---` between chapters).

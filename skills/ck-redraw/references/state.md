@@ -22,7 +22,7 @@
 ```json
 {
   "schema": 1,
-  "book": "History & Geography/Kindergarten/GKS_U2_Native_Americans_SR_Web.md",
+  "book": "History & Geography/Kindergarten/CKHG_GK_U2_NativeAmericans_SR.md",
   "book_id": "檔名與路徑衍生的穩定 ID",
   "run_id": "每次新工作唯一的 UUID",
   "status": "in_progress",
