@@ -176,6 +176,10 @@ def check(root, ledger):
     problems = []
     for book, entry in ledger['books'].items():
         state = entry.get('state')
+        expected = describe(book)
+        for key in ('subject', 'grade', 'type'):
+            if entry.get(key) != expected[key]:
+                problems.append(f'{book}: {key} is {entry.get(key)!r}, path implies {expected[key]!r}')
         if state not in STATES:
             problems.append(f'{book}: unknown state {state!r}')
             continue
