@@ -49,6 +49,27 @@
 - 非 Pro 模式的圖片生成約 30–40 秒完成；之後只**點一次**「下載原尺寸圖片」並等 15–20 秒，檔案才會出現在下載資料夾（過早檢查會誤以為沒下載，再點一次會產生重複的 `(1)` 檔，需以 `cmp` 確認相同後只留一份）。
 - 組合母圖的版面不保證：Gemini 可能把兩格合併、在格內塞多個小圖，或把標籤重複。分格前先看母圖，依實際版面決定裁切框；有問題的格另開補圖批次重畫，不要硬裁。
 - 提示詞寫「do not draw panel numbers」，否則格角會出現小數字。
+- 用元素參照（`find` 取得的 ref）點擊輸入框、下載鈕，不用座標：座標點到上傳縮圖等位置時，曾讓分頁變成其他擴充功能頁，之後截圖與 JS 都會報「Cannot access a chrome-extension:// URL of different extension」；遇到時重新 navigate 回 Gemini 即可。
+- 同一對話多輪修改後，「下載原尺寸」取得的檔案可能和頁面預覽不同（預覽已修正、原尺寸檔仍是舊錯誤）。一律以下載檔驗收；不一致時開新對話，把修正寫進提示詞後一次生成。
+
+## 上傳圖片（Claude in Chrome，ck-revise 局部修改用）
+
+`file_upload` 只能上傳到 `<input type=file>`，不能點「上傳檔案」選單（會開原生檔案對話框）。Gemini 的圖片 input 只在「上傳與工具」選單打開時才存在，且 `find` 用描述找常常找不到或回傳錯的那一個。已驗證可行的流程（每張圖都在新對話重做）：
+
+1. `navigate` 到 `https://gemini.google.com/app`，等約 3 秒。
+2. `find`「上傳與工具 button」→ 用 ref 點擊，等約 2 秒讓選單展開。
+3. `javascript_tool` 為圖片 input 加上可找的標籤：
+   ```js
+   const i=[...document.querySelectorAll('input[type=file]')].find(e=>e.accept.startsWith('image/'));
+   i&&i.setAttribute('aria-label','IMGUPLOAD'); !!i
+   ```
+4. `find`「element labelled IMGUPLOAD」取得 ref，`file_upload` 上傳本機 PNG（單次總量 < 10 MB；repo 內 `raw/redraw-artifacts/` 路徑可用）。
+5. 等約 3 秒，`find` 提示詞輸入框 → ref 點擊 → `type` 提示詞 → `Return`。
+6. 約 45 秒後 `find`「下載原尺寸圖片」→ ref 點擊，等 15–20 秒再查下載資料夾。
+
+以上步驟可放進同一個 `browser_batch`（ref 在同一頁通常穩定，例如選單鈕、IMGUPLOAD、輸入框、下載鈕每次都相同）；任一步失敗再拆開來重試。
+
+上傳前先用 Pillow 在圖右側補一段白色區（原寬 ÷ 0.75），提示詞要求保留這段白色區；下載後用「找出第一個幾乎全白的欄」判斷邊界再裁回，維持右側裁切區的浮水印規則。Gemini 回傳的長寬比與上傳檔相同、尺寸會放大，`reviews.py apply` 接受新尺寸。
 
 ## 下載：先證明是哪張圖
 
