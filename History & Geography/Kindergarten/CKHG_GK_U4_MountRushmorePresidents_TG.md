@@ -1,4 +1,4 @@
-# 單元 4：拉什莫爾山與四位總統（The Mount Rushmore Presidents）
+# 拉什莫爾山的總統（The Mount Rushmore Presidents）
 
 ## 教師指南（Teacher Guide）
 
