@@ -245,6 +245,7 @@ class AdminServerTests(Fixture):
         self.assertTrue(data['editable'])
         self.assertFalse(data['can_note'])
         self.assertEqual(self.post('/api/submit', {'path': guide})[0], 400)
+        self.assertEqual({t['state'] for t in data['transitions']}, {'approved'})
 
     def test_seedling_icon_routes(self):
         for path in ('/seedling.svg', '/favicon.svg'):

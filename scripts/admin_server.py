@@ -76,11 +76,13 @@ def slots(root, book):
     return ordered
 
 
-def transitions(entry):
+def transitions(root, book, entry):
+    """Legal next states; 退回修改 (revision) only where image notes are possible."""
     current = entry.get('state')
     return [{'state': target, 'label': ledger_lib.STATES[target], 'by': by}
             for (source, target), by in ledger_lib.TRANSITIONS.items()
-            if source == current and ledger_lib.allowed(entry, target)]
+            if source == current and ledger_lib.allowed(entry, target)
+            and (target != 'revision' or reviews.can_note(root, book))]
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -142,7 +144,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {
                     'book': book, 'title': title_of(self.root, book), 'entry': entry,
                     'label': ledger_lib.STATES.get(entry.get('state')), 'text': text,
-                    'html': render(self.root, book, text) if text else '', 'transitions': transitions(entry),
+                    'html': render(self.root, book, text) if text else '', 'transitions': transitions(self.root, book, entry),
                     'slots': slots(self.root, book), 'reviews': data,
                     'editable': ledger_lib.editable(entry), 'can_note': reviews.can_note(self.root, book),
                     'next_note_id': reviews.next_id(data), 'redrawn': reviews.manifest_for(self.root, book)[1] is not None})

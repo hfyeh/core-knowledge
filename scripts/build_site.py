@@ -55,7 +55,7 @@ GRADES = {'Kindergarten': ('k', '幼兒園'), **{
 SEEDLING = (SOURCE_ROOT/'site/seedling.svg').read_text().strip()
 # Favicon: the seedling in the brand's deep teal on a #A5DEE4 rounded square.
 FAVICON = 'data:image/svg+xml,'+quote(SEEDLING.replace('currentColor','#1f555c').replace(' aria-hidden="true">',
-    '><rect x="0" y="0" width="32" height="32" rx="8" fill="#a5dee4" stroke="none"/>',1),safe=' =:/"')
+    '><rect x="0" y="0" width="32" height="32" rx="8" fill="#a5dee4" stroke="none"/>',1),safe=' =:/')
 FONTS = ('<link rel="icon" href="'+FAVICON+'">'
          '<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

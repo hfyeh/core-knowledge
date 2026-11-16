@@ -117,6 +117,15 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="brand__mark"><svg',home)
         self.assertNotIn('>CK<',home)
         self.assertNotIn('CK%3C',home)
+        import html.parser
+        class Icon(html.parser.HTMLParser):
+            href=None
+            def handle_starttag(self,tag,attrs):
+                attrs=dict(attrs)
+                if tag=='link' and attrs.get('rel')=='icon':
+                    Icon.href=attrs['href']
+        Icon().feed(home)
+        self.assertTrue(Icon.href.endswith('%3C/svg%3E'),Icon.href[:80])
 
     def test_broken_anchor_fails_without_replacing_previous_good_build(self):
         out=self.root/'dist'

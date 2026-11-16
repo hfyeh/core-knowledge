@@ -134,7 +134,7 @@ async function showBook(book, keepTab = false) {
     <section id="tab"></section>`;
   app.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click', () => changeState(b.dataset.to)));
   app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
-    if (dirty && activeTab === 'edit' && b.dataset.tab !== 'edit') { flash('內文尚未儲存', true); return; }
+    if (dirty && b.dataset.tab !== activeTab) { flash(activeTab === 'images' ? '圖片註記尚未儲存' : '內文尚未儲存', true); return; }
     activeTab = b.dataset.tab; drawTab();
   }));
   drawTab();
