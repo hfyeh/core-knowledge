@@ -29,9 +29,9 @@ class SiteTests(unittest.TestCase):
         registry = self.root/'docs/redraw/registry.json'
         registry.parent.mkdir(parents=True,exist_ok=True)
         (self.root/'docs/books.json').write_text(json.dumps({'books': {
-            'books/read me.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'publishable', 'published': True},
-            'books/guide.md': {'subject': 'History & Geography', 'type': 'Teacher Guide', 'state': 'publishable', 'published': True},
-            'unfinished.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'translated', 'published': False}}}))
+            'books/read me.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'published'},
+            'books/guide.md': {'subject': 'History & Geography', 'type': 'Teacher Guide', 'state': 'published'},
+            'unfinished.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'translated'}}}))
         registry.write_text(json.dumps({'books': {'books/read me.md': {'status':'complete','manifest':'proof.json','book_sha256': hashlib.sha256(self.book.read_bytes()).hexdigest(),'manifest_sha256': hashlib.sha256(proof.read_bytes()).hexdigest()}, 'unfinished.md':{'status':'in_progress','manifest':'missing.json'}}}))
 
     def tearDown(self):
@@ -89,7 +89,7 @@ class SiteTests(unittest.TestCase):
 
     def test_unpublished_book_or_guide_stays_off_the_public_site(self):
         ledger=json.loads((self.root/'docs/books.json').read_text())
-        ledger['books']['books/guide.md']['published']=False
+        ledger['books']['books/guide.md']['state']='approved'
         (self.root/'docs/books.json').write_text(json.dumps(ledger))
         index=self.root/'History & Geography/INDEX.md'
         index.parent.mkdir()
@@ -97,9 +97,26 @@ class SiteTests(unittest.TestCase):
         index.write_text('## Grade 1\n\n| 代號 | 單元名稱 | 學生讀本 | 教師指南 |\n| :--- | :--- | :--- | :--- |\n'
                          '| `CKHG_G1_U2_Mine` | 單元 | [學生讀本](<../books/read me.md>) | [教師指南](<../books/guide.md>) |\n')
         self.assertEqual(self.builder.build(self.root,self.root/'dist')['guides'],0)
-        ledger['books']['books/read me.md'].update(state='review',published=False)
+        ledger['books']['books/read me.md']['state']='approved'
         (self.root/'docs/books.json').write_text(json.dumps(ledger))
         self.assertEqual(self.builder.build(self.root,self.root/'dist')['books'],0)
+
+    def test_gallery_has_slideshow(self):
+        out=self.root/'dist'
+        self.builder.build(self.root,out)
+        gallery=next((out/'books').glob('*/gallery/index.html')).read_text()
+        self.assertIn('data-slideshow',gallery)
+        self.assertIn('lightbox',gallery)
+        self.assertEqual(gallery.count('<figure>'),2)
+
+    def test_brand_icon_is_the_seedling(self):
+        out=self.root/'dist'
+        self.builder.build(self.root,out)
+        home=(out/'index.html').read_text()
+        self.assertIn('<link rel="icon" href="data:image/svg+xml,',home)
+        self.assertIn('class="brand__mark"><svg',home)
+        self.assertNotIn('>CK<',home)
+        self.assertNotIn('CK%3C',home)
 
     def test_broken_anchor_fails_without_replacing_previous_good_build(self):
         out=self.root/'dist'

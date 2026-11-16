@@ -12,7 +12,7 @@ import re
 import shutil
 import sys
 import tempfile
-from urllib.parse import unquote, urlsplit, urlunsplit
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 import markdown
 from markdown.extensions.toc import slugify_unicode
@@ -22,7 +22,7 @@ sys.path.insert(0, str(SOURCE_ROOT/'skills/ck-redraw/scripts'))
 from workflow import REGISTRY, completion_valid, digest, local, verify
 import books as ledger_lib
 
-SITE_NAME = 'Core Knowledge 正體中文插畫重繪版'
+SITE_NAME = 'Core Knowledge 正體中文重繪版'
 TAGLINE = '依正文重新繪製插圖的 Core Knowledge 讀本，為孩子打開世界的第一扇窗。'
 LICENSE_ROUTE = '/license/'
 CC_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant'
@@ -32,11 +32,31 @@ ATTRIBUTION = ('This work is based on an original work of the Core Knowledge® F
 TO_TOP = ('<button class="to-top" type="button" aria-label="回到頁頂" title="回到頁頂" hidden>↑</button>'
           '<script>(()=>{const b=document.querySelector(".to-top");const f=()=>{b.hidden=scrollY<240};'
           'addEventListener("scroll",f,{passive:true});b.onclick=()=>scrollTo({top:0,behavior:"smooth"});f()})()</script>')
+SLIDESHOW = ('<div class="lightbox" role="dialog" aria-modal="true" aria-label="幻燈片" hidden>'
+             '<img alt=""><p></p><button class="lightbox__prev" type="button" aria-label="上一張">‹</button>'
+             '<button class="lightbox__next" type="button" aria-label="下一張">›</button>'
+             '<button class="lightbox__close" type="button" aria-label="關閉">×</button></div>'
+             '<script>(()=>{const box=document.querySelector(".lightbox"),img=box.querySelector("img"),cap=box.querySelector("p"),'
+             'links=[...document.querySelectorAll("[data-slideshow] a")];let i=0,back=null;'
+             'const show=n=>{i=(n+links.length)%links.length;const a=links[i],t=a.querySelector("img");img.src=a.href;img.alt=t.alt;'
+             'cap.textContent=(i+1)+" / "+links.length+(t.alt?" · "+t.alt:"")};'
+             'const close=()=>{box.hidden=true;document.body.style.overflow="";back&&back.focus()};'
+             'box.querySelectorAll(".lightbox__prev,.lightbox__next").forEach(b=>b.hidden=links.length<2);'
+             'links.forEach((a,n)=>a.addEventListener("click",e=>{e.preventDefault();back=a;show(n);box.hidden=false;'
+             'document.body.style.overflow="hidden";box.querySelector(".lightbox__close").focus()}));'
+             'box.querySelector(".lightbox__prev").onclick=()=>show(i-1);box.querySelector(".lightbox__next").onclick=()=>show(i+1);'
+             'box.querySelector(".lightbox__close").onclick=close;box.addEventListener("click",e=>{if(e.target===box)close()});'
+             'addEventListener("keydown",e=>{if(box.hidden)return;if(e.key==="Escape")close();'
+             'else if(e.key==="ArrowLeft")show(i-1);else if(e.key==="ArrowRight")show(i+1)})})()</script>')
 HISTORY_DIR = 'History & Geography'
 HISTORY_ROUTE = '/history-geography/'
 GRADES = {'Kindergarten': ('k', '幼兒園'), **{
     'Grade '+str(n): ('g'+str(n), zh+'年級') for n, zh in enumerate('一二三四五六七八', 1)}}
-FONTS = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2314574d%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 font-size=%2715%27 fill=%27%23fdf8ea%27%3ECK%3C/text%3E%3C/svg%3E">'
+SEEDLING = (SOURCE_ROOT/'site/seedling.svg').read_text().strip()
+# Favicon: the seedling in the brand's deep teal on a #A5DEE4 rounded square.
+FAVICON = 'data:image/svg+xml,'+quote(SEEDLING.replace('currentColor','#1f555c').replace(' aria-hidden="true">',
+    '><rect x="0" y="0" width="32" height="32" rx="8" fill="#a5dee4" stroke="none"/>',1),safe=' =:/"')
+FONTS = ('<link rel="icon" href="'+FAVICON+'">'
          '<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap">')
@@ -89,7 +109,7 @@ def page(title, body, kind='read'):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>'+esc(title)+'</title>'+FONTS+'<link rel="stylesheet" href="/style.css">'
             '</head><body class="page-'+kind+'"><header class="site-header"><a class="brand" href="/">'
-            '<span class="brand__mark">CK</span><span class="brand__name">'+SITE_NAME+'</span></a>'
+            '<span class="brand__mark">'+SEEDLING+'</span><span class="brand__name">'+SITE_NAME+'</span></a>'
             '<nav class="site-nav"><a href="'+LICENSE_ROUTE+'">版權宣告</a></nav></header>'
             '<main>'+body+'</main><footer class="site-footer"><p><b>'+SITE_NAME+'</b></p>'
             '<p>本站為 Core Knowledge® Foundation 原著的非官方、非營利翻譯改作，以 '
@@ -247,12 +267,12 @@ def build(root,output,preview_manifest=None):
         verify(root,manifest)
         records=[(manifest['book'],manifest)]
     else:
-        # Only documents marked published in the shared ledger (docs/books.json) reach the public site.
+        # Only documents in state `published` in the shared ledger (docs/books.json) reach the public site.
         ledger=ledger_lib.load(root)['books']
         registry=json.loads((root/REGISTRY).read_text())['books'] if (root/REGISTRY).is_file() else {}
         records=[]
         for book,state in ledger.items():
-            if not state.get('published') or not ledger_lib.redrawable(state):
+            if state.get('state')!='published' or not ledger_lib.redrawable(state):
                 continue
             entry=registry.get(book,{})
             if entry.get('status')!='complete' or not completion_valid(root,book,entry):
@@ -267,7 +287,7 @@ def build(root,output,preview_manifest=None):
     placement.update({unit['sr']:(None,unit) for unit in extra})
     routes={book:'/books/'+book_id(book)+'/' for book,_ in records}
     guides={}
-    published_docs=None if preview_manifest else {b for b,e in ledger_lib.load(root)['books'].items() if e.get('published')}
+    published_docs=None if preview_manifest else {b for b,e in ledger_lib.load(root)['books'].items() if e.get('state')=='published'}
     for book,_ in records:
         guide=placement[book][1]['tg']
         if guide and local(root,guide).is_file() and (published_docs is None or guide in published_docs):
@@ -331,7 +351,7 @@ def build(root,output,preview_manifest=None):
                 (folder/'tg').mkdir()
                 (folder/'tg/index.html').write_text(page(guide_title,header(active='tg')+'<article class="prose prose--guide">'+render_markdown(guide_text,functools.partial(rewrite,document=guide))+'</article>'))
             (folder/'gallery').mkdir()
-            (folder/'gallery/index.html').write_text(page(title+'｜圖庫',header(active='gallery')+'<section class="gallery"><h1>'+html.escape(unit['title'])+'｜圖庫</h1><p class="lede">全書 '+str(len(cards))+' 個插圖位置，點擊可看原尺寸。</p><div class="grid">'+''.join(cards)+'</div></section>'))
+            (folder/'gallery/index.html').write_text(page(title+'｜圖庫',header(active='gallery')+'<section class="gallery"><h1>'+html.escape(unit['title'])+'｜圖庫</h1><p class="lede">全書 '+str(len(cards))+' 個插圖位置，點擊開啟幻燈片。</p><div class="grid" data-slideshow>'+''.join(cards)+'</div></section>'+SLIDESHOW))
             published[book]={'route':route,'guide':bool(guide),'cover':asset_urls[local(root,str(Path(book).parent/unquote(urlsplit(manifest['items'][0]['new_url']).path)))]}
             count+=len(manifest['items'])
 
