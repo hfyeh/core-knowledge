@@ -54,7 +54,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
     python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" prepare-complete --manifest '<manifest>' --audit '<history-audit>'
     ```
 
-    `prepare-complete` 同時把 `docs/books.json` 中該書由 `translated`（或 `revision`）改為 **待審核（`review`）**；人工審核後才會變成可發布並出現在公開網站。將該書、其 WebP 新圖、manifest／registry、`docs/books.json`、驗收與 cleanup 紀錄加入同一個 scoped commit（母圖不入庫）；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。把命令輸出的 `Redraw-Book:`、`Redraw-Run:` trailers 原樣寫入 commit body。**Commit hash 會被下一次 filter-branch 改寫，不能用它作唯一完成判據。**
+    `prepare-complete` 同時把 `docs/books.json` 中該書由 `translated`（或 `revision`）改為 **待審核（`review`）**；人工審核通過為「已審核」，在管理頁按「發布」後才會變成「已發布」並出現在公開網站。將該書、其 WebP 新圖、manifest／registry、`docs/books.json`、驗收與 cleanup 紀錄加入同一個 scoped commit（母圖不入庫）；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。把命令輸出的 `Redraw-Book:`、`Redraw-Run:` trailers 原樣寫入 commit body。**Commit hash 會被下一次 filter-branch 改寫，不能用它作唯一完成判據。**
 14. 提交後驗證：本 run trailer 可在歷史找到、新圖與引用完整、正式建置成功、原圖路徑／物件不存在、tracked index 無本次遺漏，其他工作仍保留；再執行 `next` 確認選書不會重複本書。只回報下一本名稱，不開始下一本。
 
 使用者已授權此 repo **每本完成後的本機 filter-branch 與 commit**，無須重問同一授權；這不包括 push、force-push、改動遠端或刪除其他書的資料。工具自動審核若拒絕某操作，保留可接續進度並採安全替代；不可換通道繞過拒絕。

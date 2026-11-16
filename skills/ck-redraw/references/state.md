@@ -3,7 +3,7 @@
 ## 權威與排序
 
 - `History & Geography/INDEX.md`（相容舊版根目錄 `INDEX.md`）是書籍與年級內單元次序的來源；連結相對於索引所在目錄解析。選書工具按 Kindergarten、Grade 1…8 排序，保留同年級的索引列順序；例如 U2 先於 U10。透過索引連結辨認學生讀本，不能只找 `CKHG*SR.md`：GK U2 的檔名以 `GKS` 開頭，某些書名使用 `Student-Reader`。
-- 共用書本帳本 `docs/books.json`（`scripts/books.py`）保存每份文件的處理狀態：未處理 → 已翻譯 → 待審核 → 可發布（另有待 agent 修改）。ck-redraw 只從「已翻譯」的歷史地理讀本開新 run，完成後改為「待審核」；公開網站只收 `published: true` 的文件。
+- 共用書本帳本 `docs/books.json`（`scripts/books.py`）保存每份文件的處理狀態：未處理 → 已翻譯 → 待審核 → 已審核 → 已發布（另有待修改）。ck-redraw 只從「已翻譯」的歷史地理讀本開新 run，完成後改為「待審核」；公開網站只收狀態為 `published`（已發布）的文件。
 - `docs/redraw/registry.json` 保存每本目前的 redraw run 與完成證據（不是書本狀態）；`docs/redraw/books/<book-id>/manifest.json` 保存詳細工作。已完成的 pilot 可保留原本 `docs/redraw-pilot/ckhg-gk-u1/` 路徑。
 - 初始 registry 明確匯入已驗收、清除歷史並提交的 GK U1。其他書一律從實際清單及證據判斷。新增書、來源文字變更或新圖片連結需重新檢查，不能讓舊的 `no_images` 判定永久遮蔽它。
 

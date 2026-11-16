@@ -1,11 +1,11 @@
 ---
 name: ck-revise
-description: Use when the user asks Codex or Claude Code to process image review notes left in the local admin (books in state 待 agent 修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through Chrome.
+description: Use when the user asks Codex or Claude Code to process image review notes left in the local admin (books in state 待修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through Chrome.
 ---
 
 # ck-revise：處理一本書的圖片註記
 
-使用者在本機管理頁（`npm run admin`）對圖片寫註記並送出後，書本狀態變成 **待 agent 修改（`revision`）**。一次呼叫處理**一本**：讀註記 → Gemini 修改／重畫 → 驗收 → 套用 → 狀態回到 **待審核（`review`）** → scoped commit。不 push。
+使用者在本機管理頁（`npm run admin`）的「編輯圖片」對待審核的書寫註記並按「退回修改」後，書本狀態變成 **待修改（`revision`）**。一次呼叫處理**一本**：讀註記 → Gemini 修改／重畫 → 驗收 → 套用 → 狀態回到 **待審核（`review`）** → scoped commit。不 push。
 
 註記與狀態工具：`scripts/reviews.py`（註記檔 `docs/books/reviews/<book-id>.json`）、`scripts/books.py`（共用狀態帳本 `docs/books.json`）。
 

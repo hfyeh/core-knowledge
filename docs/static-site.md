@@ -20,7 +20,7 @@ npm run dev        # build dist/ with scripts/build_site.py, then `wrangler dev`
 
 Python Markdown 使用 tables、footnotes、toc 與中文 slug。圖片依內容 hash 命名並去重，連結轉成網站路徑。任何缺圖、校驗不符、站內失效連結／錨點、超過 Pages 上限的資產都讓建置失敗，保留前一次成功的本機輸出。
 
-預設只納入共用書本帳本 `docs/books.json` 中 `published: true` 的文件（首次被設為「可發布」時開啟，之後退回修改／審核仍保持公開，直到 `scripts/books.py unpublish`）。歷史地理讀本另須在 `docs/redraw/registry.json` 為 `complete` 且正文、manifest、新圖與驗收證據相符；教師指南需自身已發布且所屬讀本已發布。Science 目前不公開。尚未重繪的書、原圖、Gemini 母圖、對話／提示詞、開發紀錄不複製到公開網站。新增完成紀錄後，下次建置自動納入該書。
+預設只納入共用書本帳本 `docs/books.json` 中 狀態為 `published`（已發布）的文件；在管理頁「撤回」後回到「已審核」，下次建置就不再收錄。歷史地理讀本另須在 `docs/redraw/registry.json` 為 `complete` 且正文、manifest、新圖與驗收證據相符；教師指南需自身已發布且所屬讀本已發布。Science 目前不公開。尚未重繪的書、原圖、Gemini 母圖、對話／提示詞、開發紀錄不複製到公開網站。新增完成紀錄後，下次建置自動納入該書。
 
 完成旗標寫入前，本機驗收可用：
 

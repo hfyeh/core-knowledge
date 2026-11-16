@@ -1,8 +1,8 @@
 # Book state
 
-Every document's processing state lives in the shared ledger `docs/books.json`, managed by `scripts/books.py` (untranslated → translated → review → publishable, plus revision). ck-trans and ck-redraw move documents through it; only `published: true` documents reach the public site; Science stops at `translated` for now.
+Every document's processing state lives in the shared ledger `docs/books.json`, managed by `scripts/books.py` (untranslated → translated → review → approved → published, plus revision). ck-trans and ck-redraw move documents through it; the human approves, publishes or withdraws in the admin; only documents in state `published` reach the public site; approved and published documents are read-only until sent back to review; Science stops at `translated` for now.
 
-The local admin (`npm run admin`, see [docs/admin.md](docs/admin.md)) lets the user change states, edit text and leave image notes; books with submitted notes are in `revision` and are handled one at a time by [skills/ck-revise/SKILL.md](skills/ck-revise/SKILL.md).
+The local admin (`npm run admin`, see [docs/admin.md](docs/admin.md)) lets the user approve, publish or withdraw books, edit text and leave image notes; books sent back with notes (退回修改) are in `revision` and are handled one at a time by [skills/ck-revise/SKILL.md](skills/ck-revise/SKILL.md).
 
 # Book image redraws
 

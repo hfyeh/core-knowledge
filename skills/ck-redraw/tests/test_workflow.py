@@ -56,7 +56,7 @@ class WorkflowTests(unittest.TestCase):
 
     def ledger(self, states, subject=None):
         self.write('docs/books.json', json.dumps({'schema': 1, 'books': {
-            book: {'subject': subject or book.split('/')[0], 'type': 'Student Reader', 'state': state, 'published': False}
+            book: {'subject': subject or book.split('/')[0], 'type': 'Student Reader', 'state': state}
             for book, state in states.items()}}))
 
     def registry(self, entries):
