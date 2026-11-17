@@ -189,6 +189,51 @@ class WorkflowTests(unittest.TestCase):
         mixed = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json', '--audit', 'audit.json')
         self.assertEqual(mixed['images'], 2)
 
+    def test_zero_image_book_is_selected_and_started(self):
+        book = 'History & Geography/Kindergarten/U1_SR.md'
+        self.write('INDEX.md', '## Kindergarten\n| [學生讀本](<' + book + '>) |\n')
+        self.write(book, '# Book\n\n<!-- figure: cover -->\n\nText.\n\n<!-- figure -->\n')
+        self.ledger({book: 'translated'})
+        self.registry({book: {'status': 'no_images'}})
+        self.git('add', '.')
+        self.git('commit', '-qm', 'text-only')
+        choice = self.run_script('workflow.py', 'next')
+        self.assertEqual((choice['book'], choice['reason']), (book, 'unstarted'))
+        self.assertEqual((choice['existing_images'], choice['figure_placeholders']), (0, 2))
+        started = self.run_script('workflow.py', 'start')
+        manifest = json.loads((self.root / started['record']['manifest']).read_text())
+        self.assertEqual((manifest['items'], manifest['original_paths']), ([], []))
+
+    def completion_fixture(self, text):
+        from PIL import Image
+        book = 'book.md'
+        self.write(book, text)
+        image = self.root / 'new.png'
+        Image.new('RGB', (8, 8), 'blue').save(image)
+        manifest = {'book': book, 'run_id': 'no-audit-run', 'original_paths': ['old.png'], 'items': [{'slot_id': 'one', 'old_url': 'new:one', 'new_url': 'new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}], 'verification': {'browser': {'images': 1, 'unloaded': 0, 'brokenAnchors': [], 'gallery_cards': 1}}}
+        self.write('manifest.json', json.dumps(manifest))
+        self.ledger({book: 'translated'}, subject='History & Geography')
+        return book
+
+    def test_prepare_complete_without_audit_completes_when_no_originals_in_git(self):
+        book = self.completion_fixture('<!-- figure -->\n![new](new.png)\n')
+        failed = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json', ok=False)
+        self.assertIn('placeholder', failed.stderr)
+        self.write(book, '![new](new.png)\n')
+        result = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json')
+        self.assertIn('Redraw-Run: no-audit-run', result['commit_trailers'])
+        entry = json.loads((self.root / 'docs/redraw/registry.json').read_text())['books'][book]
+        self.assertEqual((entry['status'], entry['history']), ('complete', 'no_original_images_in_git'))
+
+    def test_prepare_complete_without_audit_defers_when_originals_are_in_git(self):
+        self.write('old.png', 'ORIGINAL')
+        self.git('add', 'old.png')
+        self.git('commit', '-qm', 'original')
+        book = self.completion_fixture('![new](new.png)\n')
+        self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json')
+        entry = json.loads((self.root / 'docs/redraw/registry.json').read_text())['books'][book]
+        self.assertEqual(entry['status'], 'history_deferred')
+
     def test_old_trailer_cannot_prove_uncommitted_repair_complete(self):
         from PIL import Image
         paths = self.catalog()

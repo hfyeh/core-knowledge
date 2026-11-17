@@ -1,5 +1,7 @@
 # 原圖歷史清除與提交
 
+**只在使用者明確要求清除原圖歷史時使用本文件。** 預設完成流程不做 filter-branch，直接 `prepare-complete` 後提交（見 SKILL.md 第 12 點）。
+
 使用者授權的正確順序是：**新圖與原 Markdown 驗收 → 本機歷史清除 → scoped commit**。不能先刪原圖再繪製，也不能刪工作目錄就宣稱從 history 移除。不要將原圖重新存成 archive、backup bundle 或新 commit。
 
 ## 唯讀規劃

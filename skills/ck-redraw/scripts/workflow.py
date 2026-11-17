@@ -178,6 +178,7 @@ def select(root, registry):
     for entry in entries:
         book = entry['book']
         record = records.get(book)
+        # `no_images` was an old skip marker; text-only books are now planned from scratch.
         if not record or record.get('status') == 'no_images':
             continue
         if record.get('status') in ('complete', 'history_deferred'):
@@ -193,7 +194,6 @@ def select(root, registry):
             pending.append(dict(entry, reason='resume', record=record))
     if pending:
         return pending[0]
-    skipped = []
     for entry in entries:
         book = entry['book']
         record = records.get(book, {})
@@ -205,10 +205,21 @@ def select(root, registry):
         source = local(root, book)
         if not source.is_file():
             raise ValueError('Indexed book is missing: ' + book)
-        if inventory(root, book)['items']:
-            return dict(entry, reason='unstarted', skipped_no_images=skipped, skipped_untranslated=skipped_untranslated)
-        skipped.append(book)
-    return {'book': None, 'reason': 'all_eligible_books_complete', 'skipped_no_images': skipped, 'skipped_untranslated': skipped_untranslated}
+        # Books without any image (text-only translations with `<!-- figure -->` markers) are
+        # redrawn too: the agent plans every picture from the text.
+        return dict(entry, reason='unstarted', existing_images=len(inventory(root, book)['items']),
+                    figure_placeholders=placeholders(root, book), skipped_untranslated=skipped_untranslated)
+    return {'book': None, 'reason': 'all_eligible_books_complete', 'skipped_untranslated': skipped_untranslated}
+
+
+def placeholders(root, book):
+    """Count `<!-- figure -->` markers that ck-trans leaves where an illustration belongs."""
+    return len(re.findall(r'<!--\s*figure\b', local(root, book).read_text()))
+
+
+def originals_in_history(root, manifest):
+    paths = manifest.get('original_paths') or []
+    return bool(paths) and bool(git(root, 'log', '--all', '--format=%H', '--', *paths).strip())
 
 
 def verify(root, manifest):
@@ -313,7 +324,7 @@ def main():
     parser.add_argument('--manifest')
     parser.add_argument('--audit')
     parser.add_argument('--defer-history', action='store_true',
-                        help='Mark the book done while original images stay in history for a later batch cleanup')
+                        help='Explicitly keep original images in history (also the default when no --audit is given)')
     args = parser.parse_args()
     root = args.repo.resolve()
     registry_path = root / REGISTRY
@@ -332,6 +343,8 @@ def main():
             if not ledger_lib.redrawable(entry):
                 raise ValueError('ck-redraw only applies to History & Geography student readers: ' + args.book)
             known = registry['books'].get(args.book)
+            if known and known.get('status') == 'no_images':
+                known = None
             choice = {'book': args.book, 'reason': 'unstarted'} if not known else {'book': args.book, 'reason': 'resume', 'record': known}
         else:
             choice = select(root, registry)
@@ -363,7 +376,26 @@ def main():
         result = verify(root, manifest)
         if args.command == 'prepare-complete':
             browser_proof(manifest)
-            if args.defer_history:
+            left = placeholders(root, manifest['book'])
+            if left:
+                raise ValueError(f'{left} <!-- figure --> placeholder(s) remain; replace each with an image or remove it')
+            # History cleanup only runs when the user asks for it (`--audit` after purge.py).
+            # Without an audit: nothing to clean -> complete; originals still in Git -> history_deferred.
+            if not args.audit and not originals_in_history(root, manifest):
+                manifest['status'] = 'complete'
+                manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
+                dump(manifest_path, manifest)
+                registry['books'][manifest['book']] = {
+                    'status': 'complete', 'run_id': manifest['run_id'], 'manifest': args.manifest,
+                    'history': 'no_original_images_in_git',
+                    'book_sha256': digest(local(root, manifest['book'])), 'manifest_sha256': digest(manifest_path)}
+                dump(registry_path, registry)
+                result['book_state'] = advance_state(root, manifest['book'])
+                result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
+                              state='prepared (no original images in Git history); not complete until the scoped commit exists')
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return
+            if not args.audit or args.defer_history:
                 manifest['status'] = 'history_deferred'
                 manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
                 dump(manifest_path, manifest)

@@ -6,9 +6,9 @@ The local admin (`npm run admin`, see [docs/admin.md](docs/admin.md)) lets the u
 
 # Book image redraws
 
-For each single-book redraw, follow [skills/ck-redraw/SKILL.md](skills/ck-redraw/SKILL.md). It defines selection/resume, the Chrome extension → Gemini route (ChatGPT extension for Codex; Claude in Chrome for Claude Code), context-based original illustrations, verification, exact-path history cleanup, and a scoped commit.
+For each single-book redraw, follow [skills/ck-redraw/SKILL.md](skills/ck-redraw/SKILL.md). It defines selection/resume, the Chrome extension → Gemini route (ChatGPT extension for Codex; Claude in Chrome for Claude Code), context-based original illustrations, verification, a scoped commit, and exact-path history cleanup only on request.
 
-The user explicitly authorized local `git filter-branch`, removal of the original image objects, and a commit after each completed book. The sequence is artwork/link verification → history cleanup → commit. Preserve other books and unrelated work; this does not authorize remote rewriting or push.
+Most books ck-redraw now picks are text-only translations with `<!-- figure -->` markers; it plans every image from the text. The user authorized a scoped commit after each completed book. Original-image history cleanup (local `git filter-branch`, removing the original image objects) runs only when the user asks for it; the default sequence is artwork/link verification → commit. Preserve other books and unrelated work; this does not authorize remote rewriting or push.
 
 Skill authoring/testing alone must not start another book or rewrite history.
 
