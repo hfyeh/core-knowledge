@@ -44,35 +44,37 @@
 
 那牛仔呢？可以——狄奧多・羅斯福就曾經當過牛仔。
 
-<!-- figure -->
+![四位總統以前的工作](images/U4_Mount_Rushmore_Presidents_redrawn/image-0013.webp)
 
 美國總統在我們國家的首都——華盛頓特區工作。他住在一棟叫做白宮的建築物裡，也在那裡辦公。你可能在電視、雜誌或報紙上看過白宮。它非常大，裡面有好多房間。
 
-<!-- figure -->
+![白宮](images/U4_Mount_Rushmore_Presidents_redrawn/image-0014.webp)
 
 總統協助治理國家。總統辦公的「橢圓形辦公室」，形狀就像一顆蛋一樣。
 
 白宮裡有自己的保齡球館和電影院。當總統出門時，還可以從白宮的草坪搭乘直升機呢。
 
-<!-- figure -->
+![橢圓形辦公室與直升機](images/U4_Mount_Rushmore_Presidents_redrawn/image-0015.webp)
 
 ---
 
 ## 第二章：喬治・華盛頓（George Washington）
 
+![喬治・華盛頓肖像](images/U4_Mount_Rushmore_Presidents_redrawn/image-0005.webp)
+
 有一個關於喬治・華盛頓小時候的故事。我們知道這個故事不是真的，但仍然很值得說一說。
 
 喬治六歲時，得到了一把小斧頭。喬治用這把小斧頭，砍倒了他父親最喜歡的櫻桃樹。雖然父親很生氣，喬治卻說：「我不能說謊。是我砍倒了樹。」喬治的父親很高興自己的兒子是個誠實的孩子。
 
-![喬治・華盛頓肖像](images/U4_Mount_Rushmore_Presidents_redrawn/image-0005.webp)
+![小喬治與櫻桃樹](images/U4_Mount_Rushmore_Presidents_redrawn/image-0016.webp)
 
 喬治長大後，成了一名**測量員（surveyor）**，也就是測量大片土地來繪製地圖的人。喬治很喜歡這份工作，因為他可以到處去探險。喬治探索了維吉尼亞州，並在那裡買了土地。
 
-<!-- figure -->
+![測量員華盛頓](images/U4_Mount_Rushmore_Presidents_redrawn/image-0017.webp)
 
 喬治結婚後，和妻子瑪莎住在維吉尼亞州。他們住在一個叫做維農山莊的大農場裡。維農山莊座落在波多馬克河畔，靠近華盛頓特區。
 
-<!-- figure -->
+![維農山莊](images/U4_Mount_Rushmore_Presidents_redrawn/image-0018.webp)
 
 喬治被選為美國軍隊的領袖。美國軍隊與英國軍隊作戰。
 
@@ -84,7 +86,7 @@
 
 因為喬治・華盛頓是我們的第一任總統，所以他被稱為「我們國家的國父」。
 
-<!-- figure -->
+![第一任總統宣誓](images/U4_Mount_Rushmore_Presidents_redrawn/image-0019.webp)
 
 ---
 
@@ -100,15 +102,17 @@
 
 湯瑪斯學了很多種語言，包括義大利語、西班牙語和法語。他最喜歡的科目是數學。後來，湯瑪斯成為了一名律師。
 
-<!-- figure -->
+![用功的大學生傑佛遜](images/U4_Mount_Rushmore_Presidents_redrawn/image-0020.webp)
 
 湯瑪斯在維吉尼亞州規劃並建造了一座家園，名叫蒙蒂塞洛。「蒙蒂塞洛」在義大利語中是「小山」的意思。湯瑪斯和他的妻子瑪莎以及他們的孩子們住在蒙蒂塞洛。
 
 今天，許多人會參觀蒙蒂塞洛，來了解湯瑪斯的一生。
 
+![蒙蒂塞洛](images/U4_Mount_Rushmore_Presidents_redrawn/image-0021.webp)
+
 湯瑪斯喜歡發明東西。他發明了一台機器，可以把手寫信複印出兩份副本。
 
-<!-- figure -->
+![傑佛遜的複寫機](images/U4_Mount_Rushmore_Presidents_redrawn/image-0022.webp)
 
 在湯瑪斯・傑佛遜成為美國第三任總統之前，他撰寫了**獨立宣言（Declaration of Independence）**。
 
@@ -120,7 +124,7 @@
 
 美國國旗、煙火和遊行，都幫助我們慶祝並向我們的國家致敬。
 
-<!-- figure -->
+![獨立紀念日慶祝](images/U4_Mount_Rushmore_Presidents_redrawn/image-0023.webp)
 
 ---
 
@@ -132,7 +136,7 @@
 
 後來，亞伯拉罕住在印第安納州。林肯一家人住的地方很少有商店。全家人必須自己種糧食。林肯一家幾乎所有需要的東西都得自己動手做。他們砍樹當柴燒，用木頭做出自家的桌子、椅子和湯匙。
 
-<!-- figure -->
+![林肯一家自己動手做](images/U4_Mount_Rushmore_Presidents_redrawn/image-0024.webp)
 
 大家常常叫亞伯拉罕「阿伯」。阿伯學會了讀書和寫字。他用火雞羽毛做成筆，用莓果汁當墨水。阿伯自己幾乎沒有什麼書，但他家裡有一本《聖經》。阿伯一遍又一遍地讀著它。阿伯透過閱讀自學了許多知識。
 
@@ -140,19 +144,19 @@
 
 有一次，阿伯向鄰居借了一本書。回到家後，他把書塞在床邊木屋的原木縫隙中。可是水從原木之間滲了進來，把書浸濕了。阿伯很難過。他去找鄰居，告訴他發生了什麼事。鄰居請阿伯幫他做一些雜務，然後就把這本書送給了阿伯。這本書就是《喬治・華盛頓的一生》。
 
-<!-- figure -->
+![幫鄰居做雜務換得書](images/U4_Mount_Rushmore_Presidents_redrawn/image-0025.webp)
 
 年輕時，阿伯住在伊利諾州。他又高又壯，做過許多不同的工作。阿伯當過劈木工和農場工人。後來他成為一家商店的店員。有一次，他走了好長一段路，只為了把幾分錢退還給多付錢的客人。大家都稱他為「誠實的亞伯」。
 
-<!-- figure -->
+![誠實的亞伯](images/U4_Mount_Rushmore_Presidents_redrawn/image-0026.webp)
 
 阿伯非常想成為一名律師。他很用功地讀書，為了達成這個心願。他在伊利諾州政府工作，並協助制定該州的法律。
 
-<!-- figure -->
+![律師與州議員林肯](images/U4_Mount_Rushmore_Presidents_redrawn/image-0027.webp)
 
 阿伯在伊利諾州政府表現得非常好，朋友們都鼓勵他出來競選總統。在我們歷史上的一段艱難時期，亞伯拉罕・林肯成為了第十六任總統。
 
-<!-- figure -->
+![林肯總統向群眾演說](images/U4_Mount_Rushmore_Presidents_redrawn/image-0028.webp)
 
 ---
 
@@ -164,15 +168,15 @@
 
 泰迪十四歲時，收到了他的第一把槍。他和朋友們一起去打獵，但他看不清遠處的東西。泰迪需要眼鏡。許多年後，泰迪寫道，直到戴上眼鏡之後，他才知道這個世界有多麼美麗。
 
-<!-- figure -->
+![少年泰迪戴上眼鏡](images/U4_Mount_Rushmore_Presidents_redrawn/image-0029.webp)
 
 雖然泰迪小時候常常生病，但他努力鍛鍊身體，長大後成為一個熱愛戶外活動的強壯男子。他開始在紐約的政府機構工作。幾年後，他在西部買了兩座牧場。他穿著牛仔衣服，騎著馬把牛群趕在一起。他還會獵捕野牛。
 
-<!-- figure -->
+![牛仔羅斯福](images/U4_Mount_Rushmore_Presidents_redrawn/image-0030.webp)
 
 泰迪回到紐約市，成為警察局長。後來，西班牙與美國之間爆發了戰爭。狄奧多・羅斯福加入了軍隊。他是一支被稱為「莽騎兵」的部隊的領袖。
 
-<!-- figure -->
+![莽騎兵的領袖](images/U4_Mount_Rushmore_Presidents_redrawn/image-0031.webp)
 
 狄奧多・羅斯福逐漸明白，這片土地對所有生物來說有多麼重要。有一次他去山裡旅行，在那裡看見了生長著豐富動植物的森林。他擔心有一天這些動植物都會消失。
 
