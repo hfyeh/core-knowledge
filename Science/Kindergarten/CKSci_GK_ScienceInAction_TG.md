@@ -1,5 +1,4 @@
-# 科學在行動：凱爾與潔米森（Science in Action: Kyle and Jamie）
-## 幼兒園教師指南（Teacher Guide）
+# 科學在行動：凱爾與潔米森 教師手冊（Science in Action: Kyle and Jamie Teacher Guide）
 
 ---
 

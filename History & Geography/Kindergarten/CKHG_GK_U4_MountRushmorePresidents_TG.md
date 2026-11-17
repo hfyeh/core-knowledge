@@ -1,10 +1,4 @@
-# 拉什莫爾山的總統（The Mount Rushmore Presidents）
-
-## 教師指南（Teacher Guide）
-
-**Core Knowledge History and Geography™ Kindergarten**  
-**版權聲明**：CC BY-NC-SA 4.0  
-**學科領域**：美國歷史、公民教育與國家紀念碑（Early United States History, Civics, and National Monuments）
+# 拉什莫爾山的總統 教師手冊（The Mount Rushmore Presidents Teacher Guide）
 
 ---
 

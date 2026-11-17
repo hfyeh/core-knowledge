@@ -1,4 +1,4 @@
-# 拉什莫爾山上的總統 (The Mount Rushmore Presidents)
+# 拉什莫爾山的總統 (The Mount Rushmore Presidents)
 
 ![拉什莫爾山國家紀念碑封面](images/U4_Mount_Rushmore_Presidents_redrawn/image-0001.webp)
 
