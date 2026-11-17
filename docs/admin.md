@@ -28,7 +28,7 @@
 - 刪掉含圖片的段落：先確認，再把該位置從 manifest 移除；圖檔留在 Git 歷史。
 - 這次修改新造成的目錄或站內錨點失效：拒絕存檔並指出位置（文件原本就有的失效錨點不擋）。
 - Science 與 TG 沒有 manifest，只做 Markdown 存檔與錨點檢查。
-- **完成證據調整**：目前「是否已提交」只認帶 `Redraw-Run` trailer 的 commit，你手動提交的改字會讓 `ck-redraw next` 誤判為 `resume_commit`。改為：trailer commit 證明「這次重繪做過」，HEAD 中的 manifest 與工作檔相同就證明「目前內容已提交」。
+- **完成證據**：「是否已提交」只看 HEAD 中的 manifest 與工作檔是否相同；手動提交改字不影響。
 
 ## 註記格式
 

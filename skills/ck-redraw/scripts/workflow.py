@@ -102,20 +102,8 @@ def inventory(root, book):
     return {'schema': 1, 'book': book, 'source_markdown_sha256': digest(source), 'items': parser.items}
 
 
-def committed(root, book, manifest_rel, manifest):
-    """The run's trailer commit exists and HEAD holds this exact manifest.
-
-    Trailers identify the run (commit hashes may change); comparing the committed manifest catches a
-    run that was prepared again (e.g. a repair) but not committed yet.
-    """
-    log = git(root, 'log', '--all', '--format=%B%x00').split('\0')
-    # A renamed book keeps its earlier paths in `renamed_from`; old commits carry those in their trailers.
-    names = {f'Redraw-Book: {name}' for name in [book, *manifest.get('renamed_from', [])]}
-    run = f"Redraw-Run: {manifest.get('run_id')}"
-    legacy = manifest.get('legacy_commit_subject')
-    if not any((run in body.splitlines() and names.intersection(body.splitlines()))
-               or (legacy and body.splitlines()[:1] == [legacy]) for body in log):
-        return False
+def committed(root, manifest_rel):
+    """The finished run is committed when HEAD holds exactly this manifest (renames and rewrites don't matter)."""
     shown = subprocess.run(['git', '-C', str(root), 'show', f'HEAD:{manifest_rel}'], capture_output=True)
     return shown.returncode == 0 and shown.stdout == local(root, manifest_rel).read_bytes()
 
@@ -162,7 +150,7 @@ def select(root):
             # Sent back to `translated` (e.g. re-translated text-only): the finished run reopens.
             pending.append(dict(entry, reason='reopen', manifest=rel,
                                 figure_placeholders=ledger_lib.figure_placeholders(root, book)))
-        elif not committed(root, book, rel, manifest):
+        elif not committed(root, rel):
             pending.append(dict(entry, reason='resume_commit', manifest=rel))
         elif not completion_valid(root, book, manifest):
             pending.append(dict(entry, reason='repair_completion', manifest=rel))
@@ -326,8 +314,7 @@ def main():
             manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
             dump(manifest_path, manifest)
             result['book_state'] = advance_state(root, manifest['book'])
-            result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
-                          state='prepared; not complete until the scoped commit exists')
+            result['state'] = 'prepared; not complete until the scoped commit exists'
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

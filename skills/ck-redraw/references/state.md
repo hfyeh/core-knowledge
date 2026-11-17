@@ -4,8 +4,8 @@
 
 - `History & Geography/INDEX.md`（相容舊版根目錄 `INDEX.md`）是書籍與年級內單元次序的來源；連結相對於索引所在目錄解析。選書工具按 Kindergarten、Grade 1…8 排序，保留同年級的索引列順序；例如 U2 先於 U10。透過索引連結辨認學生讀本，不能只找 `CKHG*SR.md`：GK U2 的檔名以 `GKS` 開頭，某些書名使用 `Student-Reader`。
 - 共用書本帳本 `docs/books.json`（`scripts/books.py`）保存每份文件的處理狀態：未處理 → 已翻譯 → 待審核 → 已審核 → 已發布（另有待修改）。ck-redraw 只從「已翻譯」的歷史地理讀本開新 run，完成後改為「待審核」；公開網站只收狀態為 `published`（已發布）的文件。
-- 每本的 redraw run 只記在 `docs/redraw/books/<book-id>/manifest.json`（GK U1 試作在 `docs/redraw-pilot/ckhg-gk-u1/`）；工具掃描這些 manifest 的 `book` 欄位找到對應的書，沒有另外的登記表。書改名時更新 manifest 的 `book`，舊路徑加進 `renamed_from`（舊 commit trailers 仍寫舊路徑）。
-- 選書規則：manifest 未完成 → `resume`；manifest 完成但帳本是「已翻譯」→ `reopen`；manifest 完成但 HEAD 的 manifest 與工作檔不同或找不到 trailer → `resume_commit`；新圖或驗收證據不符 → `repair_completion`；沒有 manifest 的「已翻譯」讀本依課程順序 → `unstarted`。零圖片（純文字、只有 `<!-- figure -->` 標記）的讀本與有圖的書一樣會被選取。
+- 每本的 redraw run 只記在 `docs/redraw/books/<book-id>/manifest.json`（GK U1 試作在 `docs/redraw-pilot/ckhg-gk-u1/`）；工具掃描這些 manifest 的 `book` 欄位找到對應的書，沒有另外的登記表。書改名時只要更新 manifest 的 `book` 並一起提交。
+- 選書規則：manifest 未完成 → `resume`；manifest 完成但帳本是「已翻譯」→ `reopen`；manifest 完成但 HEAD 的 manifest 與工作檔不同（尚未提交）→ `resume_commit`；新圖或驗收證據不符 → `repair_completion`；沒有 manifest 的「已翻譯」讀本依課程順序 → `unstarted`。零圖片（純文字、只有 `<!-- figure -->` 標記）的讀本與有圖的書一樣會被選取。
 
 ## 每次呼叫
 
@@ -72,8 +72,8 @@ items 的 `new_url`、`sha256` 及視覺驗收缺一即未完成。完稿的 `ne
 
 ## Commit 與完成判據
 
-`prepare-complete` 再驗圖、拒絕殘留的 `<!-- figure -->` 標記，將 manifest 準備為 `complete`、帳本改為「待審核」 並輸出兩個 trailers。**直到同一 run 的 scoped commit 存在，這個狀態仍只是準備完成**。若 commit 失敗，`next` 返回 `resume_commit`，不會選下一本。
+`prepare-complete` 再驗圖、拒絕殘留的 `<!-- figure -->` 標記，將 manifest 準備為 `complete`、帳本改為「待審核」。**直到同一 run 的 scoped commit 存在，這個狀態仍只是準備完成**。若 commit 失敗，`next` 返回 `resume_commit`，不會選下一本。
 
-一般 run 以 commit body 的 `Redraw-Run: <UUID>` 與 `Redraw-Book: <path>` 查詢提交，不依賴 commit hash。HEAD 中的 manifest 必須與工作檔相同，所以舊 run 曾提交過，不能替後來未提交的修復作證；新圖、引用與 browser 驗收證據由 `verify` 核對。pilot 最初使用明確匯入的 legacy commit subject；2026-11-06 浮水印修正後已改用相同規則的 book/run trailers（run_id 為 pilot-ckhg-gk-u1）。舊版匯入例外不能推廣成「看到 complete 就跳過」。
+「已提交」的唯一判據是 HEAD 中的 manifest 與工作檔完全相同，不看 commit 訊息或 hash；改名、改寫歷史都不影響。新圖、引用與 browser 驗收證據由 `verify` 核對。
 
 提交後不要把新的 commit hash 寫回 manifest 造成無限追加 commit；目前 hash 在回報時即時查詢即可。

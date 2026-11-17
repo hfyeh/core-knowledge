@@ -78,8 +78,7 @@ def convert(root, manifest_rel, quality=QUALITY):
         raise ValueError('Book references do not match the converted artwork; sources kept for inspection: ' + book)
     for source in sources:
         source.unlink()
-    return {'book': book, 'converted': len(urls), 'slots': result['images'], 'bytes_before': before, 'bytes_after': after,
-            'commit_trailers': [f'Redraw-Book: {book}', f"Redraw-Run: {manifest['run_id']}"]}
+    return {'book': book, 'converted': len(urls), 'slots': result['images'], 'bytes_before': before, 'bytes_after': after}
 
 
 def main():

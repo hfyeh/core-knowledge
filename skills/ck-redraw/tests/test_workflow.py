@@ -115,9 +115,9 @@ class WorkflowTests(unittest.TestCase):
         self.run_manifest(book, status='complete', run_id='stable-run', items=[{'slot_id': 'one', 'old_url': 'images/original.png', 'new_url': 'images/new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}], verification={'scripted': {'images': 1, 'missing': 0, 'old_image_references': 0}, 'browser': {'images': 1, 'unloaded': 0, 'brokenAnchors': [], 'gallery_cards': 1}})
         self.set_state(book, 'review')
         self.git('add', '.')
-        self.git('commit', '-qm', 'Finished\n\nRedraw-Book: '+book+'\nRedraw-Run: stable-run')
+        self.git('commit', '-qm', 'Finished')
         original_commit = self.git('rev-parse', 'HEAD')
-        self.git('commit', '--amend', '-qm', 'Rewritten metadata\n\nRedraw-Book: '+book+'\nRedraw-Run: stable-run')
+        self.git('commit', '--amend', '-qm', 'Rewritten metadata')
         self.assertNotEqual(self.git('rev-parse', 'HEAD'), original_commit)
         self.assertEqual(self.run_script('workflow.py', 'next')['book'], paths['u2'])
         image.write_bytes(b'corrupted artwork')
@@ -126,7 +126,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'repair_completion')
         (self.root/book).unlink()
 
-    def test_renamed_book_is_found_through_old_trailer_path(self):
+    def test_renamed_book_stays_complete_once_the_rename_is_committed(self):
         from PIL import Image
         paths = self.catalog()
         old, new = paths['u1'], 'History & Geography/Kindergarten/CKHG_GK_U1_Renamed_SR.md'
@@ -135,23 +135,18 @@ class WorkflowTests(unittest.TestCase):
         Image.new('RGB', (8, 8), 'green').save(image)
         self.write(old, '# Finished\n![new](images/new.png)\n')
         manifest = {'book': old, 'status': 'complete', 'run_id': 'stable-run', 'items': [{'slot_id': 'one', 'old_url': 'images/original.png', 'new_url': 'images/new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}], 'verification': {'scripted': {'images': 1, 'missing': 0, 'old_image_references': 0}, 'browser': {'images': 1, 'unloaded': 0, 'brokenAnchors': [], 'gallery_cards': 1}}}
-        self.write('proof/manifest.json', json.dumps(manifest))
         proof = 'docs/redraw/books/proof/manifest.json'
         self.write(proof, json.dumps(manifest))
         self.git('add', '.')
-        self.git('commit', '-qm', 'Finished\n\nRedraw-Book: '+old+'\nRedraw-Run: stable-run')
-        # Rename without new trailers: only `renamed_from` ties the book to its redraw commit.
+        self.git('commit', '-qm', 'Finished')
         self.git('mv', old, new)
         manifest['book'] = new
         self.write(proof, json.dumps(manifest))
         self.write('INDEX.md', (self.root / 'INDEX.md').read_text().replace(old, new))
         self.ledger({p: ('review' if p == new else 'translated') for p in [new if p == old else p for p in paths.values()]})
+        self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'resume_commit')
         self.git('add', '.')
         self.git('commit', '-qm', 'Rename')
-        self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'resume_commit')
-        self.write(proof, json.dumps(dict(manifest, renamed_from=[old])))
-        self.git('add', '.')
-        self.git('commit', '-qm', 'Record old name')
         self.assertEqual(self.run_script('workflow.py', 'next')['book'], paths['u2'])
 
     def test_select_only_starts_books_in_translated_state(self):
@@ -184,7 +179,7 @@ class WorkflowTests(unittest.TestCase):
         self.write('manifest.json', json.dumps(manifest))
         self.ledger({book: 'translated'}, subject='History & Geography')
         result = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json')
-        self.assertIn('Redraw-Run: external-run', result['commit_trailers'])
+        self.assertEqual(result['book_state'], 'review')
         self.assertEqual(json.loads((self.root / 'docs/books.json').read_text())['books'][book]['state'], 'review')
         self.write(book, '![new](new.png)\n[view image](new.png)\n')
         linked = dict(manifest['items'][0], slot_id='two', kind='image_link')
@@ -235,15 +230,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('placeholder', failed.stderr)
         self.write(book, '![new](new.png)\n')
         result = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json')
-        self.assertIn('Redraw-Run: run-1', result['commit_trailers'])
         self.assertEqual(json.loads((self.root / 'manifest.json').read_text())['status'], 'complete')
         self.assertEqual(json.loads((self.root / 'docs/books.json').read_text())['books'][book]['state'], 'review')
 
-    def test_old_trailer_cannot_prove_uncommitted_repair_complete(self):
+    def test_uncommitted_complete_manifest_needs_commit(self):
         from PIL import Image
         paths = self.catalog()
         book = paths['u1']
-        self.git('commit', '--allow-empty', '-qm', 'Old marker\n\nRedraw-Book: '+book+'\nRedraw-Run: stable-run')
         image = self.root / Path(book).parent / 'images/new.png'
         image.parent.mkdir(parents=True)
         Image.new('RGB', (8, 8), 'blue').save(image)
