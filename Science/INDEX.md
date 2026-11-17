@@ -132,8 +132,6 @@
 
 七年級自然科學課程共包含 6 個核心進階單元，深度對應 NGSS 中學標準，引導學生透過微觀原子化學、能量熱力學、細胞代謝與生態氣候宏觀系統，建構全方位科學探究與工程思維能力：
 
-詳細單元索引請參閱：[Grade 7 索引目錄](Grade%207/INDEX.md)
-
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師指南 |
 | :--- | :--- | :--- | :--- |
 |  | 化學反應與物質特性 (Chemical Reactions and Matter) | [學生讀本（未完成）](Grade%207/CKSci_G7_U1_ChemicalReactionsAndMatter_SR.md) | [教師指南（未完成）](Grade%207/CKSci_G7_U1_ChemicalReactionsAndMatter_TG.md) |
