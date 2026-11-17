@@ -1,6 +1,6 @@
 # Chrome 外掛 → Gemini web app
 
-先依執行環境選擇下列其中一個入口，再遵循共用的頁面操作與下載規則。Claude Code 使用 Claude in Chrome；Codex 使用 ChatGPT extension。工具名稱及參數以當次提供的 schema／官方文件為準，不混用兩個 runtime 的 API。
+先依執行環境選擇下列其中一個入口，再遵循共用的頁面操作與下載規則。Claude Code 使用 Claude in Chrome；Codex 使用 ChatGPT extension；Antigravity（`agy`）使用 **BrowserOS neo** MCP。工具名稱及參數以當次提供的 schema／官方文件為準，不混用不同 runtime 的 API。
 
 ## Claude Code：Claude in Chrome
 
@@ -32,6 +32,28 @@
 
    實際讀完回傳的 browser 文件與需要的 API 部分；若被輸出長度截斷，分段讀取，不憑舊記憶猜 API。多個 Chrome profile 時，依使用者指定／已登入 Gemini 的 profile 辨認；不擅自切換帳戶。
 4. `browser.tabs.new()` → `tab.goto('https://gemini.google.com/app')`，讀取 AX／DOM。也可從 `browser.user.openTabs()` 找到使用者指定的 Gemini tab，將**當次查到的完整 tab 物件**交給 `claimTab()`。只接管與任務有關的頁面。
+
+## Antigravity：BrowserOS neo MCP
+
+Antigravity（`agy`）沒有 `claude-in-chrome` 或 `node_repl`，改用 **`browseros-neo`** MCP 伺服器（懶載入工具，使用前先依 `<appDataDir>/mcp/browseros-neo/` 的 schema 與 `browseros-neo` skill）。
+
+1. **建立／接續 session 與分頁**：
+   - 先呼叫 `tabs`（`action: "list"`）取得目前的 `session` handle（`com.browseros.neo/session`）與既有分頁；後續所有 `browseros-neo` 工具呼叫都要帶入同一個 `session`，以維持分頁所有權。
+   - 早期呼叫 `name_session` 標記工作名稱（如「讀本重繪」或「圖片修訂」）。
+   - 用 `tabs`（`action: "new"`, `url: "https://gemini.google.com/app"`）或 `run` 內的 `browser.open("https://gemini.google.com/app")` 開啟自己的分頁；不隨意改動使用者既有分頁。`tabs new`／`navigate` 會自動等到頁面穩定才回傳，不需額外 `sleep`。
+2. **頁面檢視與操作（`snapshot -> act -> verify` 或 `run`）**：
+   - 用 `snapshot`（或 `run` 內 `page.snapshot()`）取得無障礙樹與 `[ref=eN]`，再以 `act`（`click`、`fill`、`type`、`press` 等）操作輸入框、模式選單、傳送鈕、新對話。頁面變動後 ref 會失效，需重新 `snapshot`。
+   - `run` 有 30 秒硬上限；Gemini 生圖通常需 30–45 秒，**不可在單一 `run` 內等待超過 30 秒**。送出提示詞後，改用 `wait`（`for: "text"`／`for: "selector"`，上限 30 秒；或 `for: "time"`，上限 90 秒）或分段輪詢 `snapshot` 確認「下載原尺寸圖片」按鈕出現。
+   - 若回傳 `browser session not connected`，請使用者啟動 BrowserOS neo 並檢查 cockpit，不自行改用其他無頭瀏覽器。登入或 CAPTCHA 交由 `request_human_help`／`await_human_help` 請使用者處理。
+3. **下載原尺寸圖片**：
+   - 看到生成圖與「下載原尺寸圖片」按鈕後，先將 `prompt`、`conversation`（當前頁面 URL）、`download_requested_at` 寫入 manifest。
+   - 透過 `snapshot` 取得該按鈕的 `ref`，呼叫 `download`（`page`, `ref`, `session`；或 `run` 內的 `page.download(ref)`）。`download` 會點擊該 ref、等待瀏覽器完成下載並直接回傳本機檔案路徑、檔名與大小。
+   - 用 Python／Bash 驗證該檔案非空、可正常解碼並計算 hash，再複製到 `source/<batch-id>.png`。
+4. **上傳圖片（`ck-revise` 局部修改用）**：
+   - 先用 Pillow 在原圖右側補白色裁切區（原寬 ÷ 0.75）。
+   - 在新開的 Gemini 對話頁面 `snapshot` 找到「上傳與工具」按鈕並 `act` 點擊展開選單；接著若選單內有「上傳檔案」按鈕可直接 `act` 點擊觸發檔案選擇器（BrowserOS neo 在 agent 分頁會自動攔截並回傳 `{ fileChooserOpen: true }`），再用 `upload`（`page`, `file`, `session`，省略 `ref`）完成上傳；或透過 `snapshot`／`evaluate_in_page` 取得 `input[type=file]` 的 `ref` 後直接呼叫 `upload`。
+5. **預覽與截圖驗收**：
+   - 用 `tabs new` 或 `navigate` 開啟 `scripts/build_site.py --preview-manifest` 產生的本機預覽頁與圖庫頁，用 `snapshot`／`evaluate_in_page` 檢查內容區圖片數、載入狀態與章節錨點，並呼叫 `screenshot`（`page`, `format: "jpeg"`, `fullPage` 視需要）進行視覺檢查。若需要把截圖檔落盤到 `raw/redraw-artifacts/.../verification/`，可再從本機或頁面擷取保存。
 
 ## 頁面操作
 

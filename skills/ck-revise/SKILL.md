@@ -1,6 +1,6 @@
 ---
 name: ck-revise
-description: Use when the user asks Codex or Claude Code to process image review notes left in the local admin (books in state 待修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through Chrome.
+description: Use when the user asks Codex, Claude Code, or Antigravity to process image review notes left in the local admin (books in state 待修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through Chrome/BrowserOS neo.
 ---
 
 # ck-revise：處理一本書的圖片註記
@@ -27,7 +27,7 @@ python3 scripts/reviews.py next
 
 ## Gemini 操作
 
-讀 [ck-redraw 的 Chrome 連線指引](../ck-redraw/references/chrome-gemini.md) 與 [圖稿規則](../ck-redraw/references/artifacts.md)：Gemini web app、非 Pro 模式、兒童圖鑑風格、圖中英文寫成「中文（English）」、無浮水印、滿版、右側裁切區等規則全部適用。局部修改是唯一需要上傳圖片的情況，上傳的只能是本書目前的成品圖（`slot` 的 `new_url`），不得上傳原書圖片。上傳步驟（加白色裁切區、IMGUPLOAD 標籤、`file_upload`）見該指引的「上傳圖片」一節。內容完全相同的成品圖（例如正文與測驗共用同一張）只需修改一次，再對各則註記分別 `apply` 同一個 PNG。下載檔與草稿放 `raw/redraw-artifacts/`，不入 Git。
+讀 [ck-redraw 的 Chrome 連線指引](../ck-redraw/references/chrome-gemini.md) 與 [圖稿規則](../ck-redraw/references/artifacts.md)：Gemini web app、非 Pro 模式、兒童圖鑑風格、圖中英文寫成「中文（English）」、無浮水印、滿版、右側裁切區等規則全部適用。局部修改是唯一需要上傳圖片的情況，上傳的只能是本書目前的成品圖（`slot` 的 `new_url`），不得上傳原書圖片。上傳步驟（加白色裁切區，以及對應 runtime 的上傳方式：`file_upload` 或 BrowserOS neo 的 `upload`）見該指引的「上傳圖片」與對應環境章節。內容完全相同的成品圖（例如正文與測驗共用同一張）只需修改一次，再對各則註記分別 `apply` 同一個 PNG。下載檔與草稿放 `raw/redraw-artifacts/`，不入 Git。
 
 ## 套用一則註記
 
