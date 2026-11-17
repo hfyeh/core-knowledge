@@ -44,25 +44,22 @@ class Fixture(unittest.TestCase):
         path = self.root / self.manifest_rel
         path.parent.mkdir(parents=True)
         path.write_text(json.dumps(manifest))
-        (self.root / 'docs/redraw/registry.json').write_text(json.dumps({'books': {BOOK: {
-            'status': 'complete', 'run_id': 'run', 'manifest': self.manifest_rel,
-            'book_sha256': sha(self.root / BOOK), 'manifest_sha256': sha(path)}}}))
         books.save(self.root, {'schema': 1, 'books': {BOOK: dict(books.describe(BOOK), state='review')}})
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def entry(self):
-        return json.loads((self.root / 'docs/redraw/registry.json').read_text())['books'][BOOK]
+        return json.loads((self.root / self.manifest_rel).read_text())
 
     def state(self):
         return books.load(self.root)['books'][BOOK]['state']
 
 
 class RebaselineTests(Fixture):
-    def test_text_edit_rebaselines_and_completion_stays_valid(self):
+    def test_text_edit_keeps_completion_valid(self):
         (self.root / BOOK).write_text(TEXT.replace('文字。', '改過的文字。'))
-        self.assertFalse(workflow.completion_valid(self.root, BOOK, self.entry()))
+        self.assertTrue(workflow.completion_valid(self.root, BOOK, self.entry()))
         workflow.rebaseline(self.root, BOOK)
         self.assertTrue(workflow.completion_valid(self.root, BOOK, self.entry()))
 

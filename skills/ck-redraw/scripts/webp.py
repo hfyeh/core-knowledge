@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 from urllib.parse import quote, unquote, urlsplit
 
-from workflow import REGISTRY, digest, dump, local, verify
+from workflow import digest, dump, local, verify
 
 QUALITY = 90
 
@@ -78,18 +78,7 @@ def convert(root, manifest_rel, quality=QUALITY):
         raise ValueError('Book references do not match the converted artwork; sources kept for inspection: ' + book)
     for source in sources:
         source.unlink()
-    # A book already recorded as done keeps its registry hashes in step with the new files.
-    registry_path = root / REGISTRY
-    recorded = False
-    if registry_path.exists():
-        registry = json.loads(registry_path.read_text())
-        entry = registry.get('books', {}).get(book)
-        if entry and entry.get('book_sha256'):
-            entry.update(book_sha256=digest(book_path), manifest_sha256=digest(manifest_path))
-            dump(registry_path, registry)
-            recorded = True
     return {'book': book, 'converted': len(urls), 'slots': result['images'], 'bytes_before': before, 'bytes_after': after,
-            'registry_hashes_updated': recorded,
             'commit_trailers': [f'Redraw-Book: {book}', f"Redraw-Run: {manifest['run_id']}"]}
 
 

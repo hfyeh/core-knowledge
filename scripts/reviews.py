@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/ck-redraw/scripts'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import books as ledger_lib  # noqa: E402
-from workflow import REGISTRY, browser_proof, digest, dump, local, rebaseline, verify  # noqa: E402
+from workflow import browser_proof, digest, dump, local, rebaseline, verify  # noqa: E402
 
 REVIEWS = 'docs/books/reviews'
 MARKER = re.compile(r'<!--\s*new-figure:\s*([A-Za-z0-9_-]+)\s*-->')
@@ -64,11 +64,10 @@ def next_id(data):
 
 
 def manifest_for(root, book):
-    registry = json.loads((Path(root) / REGISTRY).read_text()) if (Path(root) / REGISTRY).is_file() else {'books': {}}
-    entry = registry['books'].get(book)
-    if not entry or entry.get('status') not in ('complete', 'history_deferred'):
+    manifest_rel, manifest = ledger_lib.redraw_manifest(root, book)
+    if not manifest or manifest.get('status') != 'complete':
         return None, None
-    return entry['manifest'], json.loads(local(Path(root), entry['manifest']).read_text())
+    return manifest_rel, manifest
 
 
 def can_note(root, book):
@@ -280,7 +279,7 @@ def finish(root, book):
     ledger_lib.transition(ledger, book, 'review')
     ledger_lib.save(root, ledger)
     return {'book': book, 'state': 'review', 'verify': result,
-            'paths': [book, 'docs/books.json', REGISTRY, manifest_rel, str(review_path(root, book).relative_to(root))]}
+            'paths': [book, 'docs/books.json', manifest_rel, str(review_path(root, book).relative_to(root))]}
 
 
 def main():

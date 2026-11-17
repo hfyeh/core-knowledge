@@ -39,7 +39,7 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
   [--alt '<新位置的 alt>']
 ```
 
-它會把圖放到本書插圖資料夾（`<原名>-rN`，新位置為 `new-nX-rN`）、更新 Markdown 引用與 manifest（batch、sha256、visual_review）、轉 WebP、刪除不再使用的舊檔（舊版留在 Git 歷史）、重新建立 registry 基準，並把註記標為 `done`。
+它會把圖放到本書插圖資料夾（`<原名>-rN`，新位置為 `new-nX-rN`）、更新 Markdown 引用與 manifest（batch、sha256、visual_review）、轉 WebP、刪除不再使用的舊檔（舊版留在 Git 歷史）、重新核對 manifest，並把註記標為 `done`。
 
 ## 完成
 

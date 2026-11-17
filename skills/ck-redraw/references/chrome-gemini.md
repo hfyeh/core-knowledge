@@ -41,7 +41,7 @@
 - 新 tab／goto 若逾時，先查現有 tab，勿在不存在的 handle 重試。Codex 已驗證的 UI 替代路徑：在可用的 Gemini 頁面，對剛觀察到的「新對話」連結用 middle click 開新分頁；再列 `browser.user.openTabs()`，以新回傳的 Gemini tab 物件 claim。Claude 使用其工具重新列分頁並取得新 ID。這保留原先的請求，且使用正常 Chrome 頁面操作。
 - 真正回傳需要更新 extension、登入或 CAPTCHA 的阻礙時，依當下訊息與政策處理。不要因單一入口失敗，就宣稱所有 Chrome 連線都不能用。
 - 瀏覽器控制沒有可任意切換的「sandbox 外」參數。必要的程序／安裝檢查可用核准的 sandbox 外唯讀終端機命令；實際 UI 繪圖仍走所選 Chrome 外掛，不改用 shell 驅動桌面。
-- Codex 的 `node_repl` timeout 可能重設 kernel。各呼叫採短步驟、有限 timeout；長等待分段，每隔約一分鐘回報有意義進度。重設後重新 bootstrap、讀 registry／manifest、列 fresh tabs，不能假設 bindings 還存在。
+- Codex 的 `node_repl` timeout 可能重設 kernel。各呼叫採短步驟、有限 timeout；長等待分段，每隔約一分鐘回報有意義進度。重設後重新 bootstrap、讀 manifest、列 fresh tabs，不能假設 bindings 還存在。
 - 同一批明確生成錯誤可重試一次；仍失敗時保留錯誤紀錄與進度，換乾淨對話作一次修正後重試。不要無限制重送。無法繼續時明確保留未完成狀態，不以舊圖或其他繪圖服務補齊。
 
 ## 實測備註（Claude in Chrome）

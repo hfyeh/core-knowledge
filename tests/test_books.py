@@ -39,13 +39,19 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(self.ledger['books'][SR]['translation']['zh_chars'], 6)
 
     def redrawn(self):
-        (self.root / 'docs/redraw').mkdir(exist_ok=True)
-        (self.root / 'docs/redraw/registry.json').write_text(json.dumps({'books': {SR: {'status': 'complete'}}}))
+        (self.root / 'docs/redraw/books/sr').mkdir(parents=True, exist_ok=True)
+        (self.root / 'docs/redraw/books/sr/manifest.json').write_text(json.dumps({'book': SR, 'status': 'complete', 'items': []}))
 
     def test_retranslating_an_approved_reader_returns_it_to_review(self):
         self.redrawn()
         self.ledger['books'][SR]['state'] = 'approved'
         self.assertEqual(books.record_translation(self.root, self.ledger, SR)['state'], 'review')
+
+    def test_retranslation_with_figure_markers_returns_reader_to_translated(self):
+        self.redrawn()
+        self.ledger['books'][SR]['state'] = 'approved'
+        (self.root / SR).write_text((self.root / SR).read_text() + '\n<!-- figure -->\n')
+        self.assertEqual(books.record_translation(self.root, self.ledger, SR)['state'], 'translated')
 
     def test_retranslating_a_published_reader_is_refused(self):
         self.redrawn()

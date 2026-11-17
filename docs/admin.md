@@ -28,7 +28,7 @@
 - 刪掉含圖片的段落：先確認，再把該位置從 manifest 移除；圖檔留在 Git 歷史。
 - 這次修改新造成的目錄或站內錨點失效：拒絕存檔並指出位置（文件原本就有的失效錨點不擋）。
 - Science 與 TG 沒有 manifest，只做 Markdown 存檔與錨點檢查。
-- **完成證據調整**：目前「是否已提交」只認帶 `Redraw-Run` trailer 的 commit，你手動提交的改字會讓 `ck-redraw next` 誤判為 `resume_commit`。改為：trailer commit 證明「這次重繪做過」，之後任何一個樹中含相符 registry 紀錄的 commit 都可以證明「目前內容已提交」。
+- **完成證據調整**：目前「是否已提交」只認帶 `Redraw-Run` trailer 的 commit，你手動提交的改字會讓 `ck-redraw next` 誤判為 `resume_commit`。改為：trailer commit 證明「這次重繪做過」，HEAD 中的 manifest 與工作檔相同就證明「目前內容已提交」。
 
 ## 註記格式
 
@@ -57,7 +57,7 @@
    - 局部修改：上傳目前的圖，只改註記指定的部分；驗收不通過就標 `failed`、停止並回報（不自行重畫）。
    - 勾選重畫或新增位置：依正文與註記重新生成。
 3. 轉 WebP、更新 manifest（sha256、batch、visual_review）、`verify`、瀏覽器驗收、重新建立基準；註記標 `done` 與結果。
-4. 全部 `done` 才把狀態改回「待審核」；將該書（含你尚未提交的內文修改）、新圖、manifest、registry、`docs/books.json`、註記檔一起 commit。不需要 filter-branch（被取代的是我們自己生成的圖）。
+4. 全部 `done` 才把狀態改回「待審核」；將該書（含你尚未提交的內文修改）、新圖、manifest、`docs/books.json`、註記檔一起 commit。不需要 filter-branch（被取代的是我們自己生成的圖）。
 5. 遇到其他書有未提交的修改：不動它們，只提交本書路徑。
 
 ## 不做

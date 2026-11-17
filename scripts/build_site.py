@@ -19,7 +19,7 @@ from markdown.extensions.toc import slugify_unicode
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE_ROOT/'skills/ck-redraw/scripts'))
-from workflow import REGISTRY, completion_valid, digest, local, verify
+from workflow import completion_valid, digest, local, verify
 import books as ledger_lib
 
 SITE_NAME = 'Core Knowledge 正體中文重繪版'
@@ -269,15 +269,15 @@ def build(root,output,preview_manifest=None):
     else:
         # Only documents in state `published` in the shared ledger (docs/books.json) reach the public site.
         ledger=ledger_lib.load(root)['books']
-        registry=json.loads((root/REGISTRY).read_text())['books'] if (root/REGISTRY).is_file() else {}
+        manifests=ledger_lib.redraw_manifests(root)
         records=[]
         for book,state in ledger.items():
             if state.get('state')!='published' or not ledger_lib.redrawable(state):
                 continue
-            entry=registry.get(book,{})
-            if entry.get('status')!='complete' or not completion_valid(root,book,entry):
+            manifest=manifests.get(book,(None,None))[1]
+            if not completion_valid(root,book,manifest):
                 raise ValueError('Published book has missing/changed artwork or evidence: '+book)
-            records.append((book,json.loads(local(root,entry['manifest']).read_text())))
+            records.append((book,manifest))
     records.sort(key=lambda r:r[0])
     grades=catalog(root)
     # Books missing from the index still publish, in a trailing group.

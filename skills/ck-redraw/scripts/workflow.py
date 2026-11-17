@@ -11,7 +11,6 @@ import sys
 from urllib.parse import unquote, urlsplit
 import uuid
 
-REGISTRY = 'docs/redraw/registry.json'
 # Shared book state ledger lives in the repository's scripts/ (skills/ck-redraw/scripts -> repo root).
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts'))
 import books as ledger_lib  # noqa: E402
@@ -83,7 +82,7 @@ class Links(HTMLParser):
         if tag == 'a' and Path(unquote(urlsplit(url).path)).suffix.lower() not in IMAGE_SUFFIXES:
             return
         if url.startswith('data:'):
-            raise ValueError('Embedded image payload: use a targeted text-history scrub; do not archive the payload')
+            raise ValueError('Embedded image payload: do not archive the payload; replace it with a new image')
         logical_url = urlsplit(url)._replace(path=unquote(urlsplit(url).path)).geturl()
         self.items.append({'kind': 'image' if tag == 'img' else 'image_link', 'old_url': logical_url, 'rendered_url': url, 'alt': attrs.get('alt', '')})
 
@@ -103,51 +102,28 @@ def inventory(root, book):
     return {'schema': 1, 'book': book, 'source_markdown_sha256': digest(source), 'items': parser.items}
 
 
-def committed(root, book, entry):
-    log = git(root, 'log', '--all', '--format=%H%x00%B%x00').split('\0')
+def committed(root, book, manifest_rel, manifest):
+    """The run's trailer commit exists and HEAD holds this exact manifest.
+
+    Trailers identify the run (commit hashes may change); comparing the committed manifest catches a
+    run that was prepared again (e.g. a repair) but not committed yet.
+    """
+    log = git(root, 'log', '--all', '--format=%B%x00').split('\0')
     # A renamed book keeps its earlier paths in `renamed_from`; old commits carry those in their trailers.
-    names = {f'Redraw-Book: {name}' for name in [book, *entry.get('renamed_from', [])]}
-    for at in range(0, len(log) - 1, 2):
-        body = log[at + 1].splitlines()
-        if entry.get('legacy_commit_subject') and body and body[0] == entry['legacy_commit_subject']:
-            return log[at].strip()
-        if f"Redraw-Run: {entry.get('run_id')}" in body and names.intersection(body):
-            return log[at].strip()
-    return None
-
-
-def committed_content_matches(root, commit, book, entry):
-    """Trailers identify a run; the commit tree must also contain its deliverables."""
-    def read(path):
-        return subprocess.check_output(['git', '-C', str(root), 'show', f'{commit}:{path}'], stderr=subprocess.PIPE)
-    try:
-        if hashlib.sha256(read(book)).hexdigest() != entry.get('book_sha256'):
-            return False
-        raw = read(entry['manifest'])
-        if hashlib.sha256(raw).hexdigest() != entry.get('manifest_sha256'):
-            return False
-        manifest = json.loads(raw)
-        for item in manifest['items']:
-            path = local(root, str(Path(book).parent / unquote(urlsplit(item['new_url']).path))).relative_to(root).as_posix()
-            if hashlib.sha256(read(path)).hexdigest() != item['sha256']:
-                return False
-        if not entry.get('legacy_commit_subject'):
-            if json.loads(read(REGISTRY))['books'].get(book) != entry:
-                return False
-        return True
-    except (ValueError, OSError, KeyError, subprocess.CalledProcessError):
+    names = {f'Redraw-Book: {name}' for name in [book, *manifest.get('renamed_from', [])]}
+    run = f"Redraw-Run: {manifest.get('run_id')}"
+    legacy = manifest.get('legacy_commit_subject')
+    if not any((run in body.splitlines() and names.intersection(body.splitlines()))
+               or (legacy and body.splitlines()[:1] == [legacy]) for body in log):
         return False
+    shown = subprocess.run(['git', '-C', str(root), 'show', f'HEAD:{manifest_rel}'], capture_output=True)
+    return shown.returncode == 0 and shown.stdout == local(root, manifest_rel).read_bytes()
 
 
-def completion_valid(root, book, entry):
+def completion_valid(root, book, manifest):
+    """A finished redraw: manifest complete, every new picture present and referenced, browser QA kept."""
     try:
-        if digest(local(root, book)) != entry.get('book_sha256'):
-            return False
-        manifest_path = local(root, entry.get('manifest', 'missing-manifest'))
-        if not manifest_path.is_file() or digest(manifest_path) != entry.get('manifest_sha256'):
-            return False
-        manifest = json.loads(manifest_path.read_text())
-        if manifest.get('status') != entry.get('status'):
+        if not manifest or manifest.get('status') != 'complete' or manifest.get('book') != book:
             return False
         verify(root, manifest)
         browser_proof(manifest)
@@ -165,57 +141,48 @@ def browser_proof(manifest):
         raise ValueError('Missing or failed browser QA evidence for this book')
 
 
+def select(root):
+    """Pick the run to resume, else the next `translated` reader in curriculum order.
 
-def select(root, registry):
+    The ledger (docs/books.json) is the lifecycle; each book's manifest records its redraw run.
+    """
     entries = catalog(root)
-    records = registry.get('books', {})
-    
-    # Shared state ledger: only History & Geography readers in state `translated` start a new redraw.
+    manifests = ledger_lib.redraw_manifests(root)
     states = ledger_lib.load(root)['books']
-
     pending = []
+    for entry in entries:
+        book = entry['book']
+        rel, manifest = manifests.get(book, (None, None))
+        if not manifest:
+            continue
+        state = states.get(book, {}).get('state')
+        if manifest.get('status') != 'complete':
+            pending.append(dict(entry, reason='resume', manifest=rel))
+        elif state == 'translated':
+            # Sent back to `translated` (e.g. re-translated text-only): the finished run reopens.
+            pending.append(dict(entry, reason='reopen', manifest=rel,
+                                figure_placeholders=ledger_lib.figure_placeholders(root, book)))
+        elif not committed(root, book, rel, manifest):
+            pending.append(dict(entry, reason='resume_commit', manifest=rel))
+        elif not completion_valid(root, book, manifest):
+            pending.append(dict(entry, reason='repair_completion', manifest=rel))
+    if pending:
+        return pending[0]
     skipped_untranslated = []
     for entry in entries:
         book = entry['book']
-        record = records.get(book)
-        # `no_images` was an old skip marker; text-only books are now planned from scratch.
-        if not record or record.get('status') == 'no_images':
-            continue
-        if record.get('status') in ('complete', 'history_deferred'):
-            commit = committed(root, entry['book'], record)
-            # The trailer commit proves the run happened; the current content may be committed later
-            # (manual text edits re-baseline the hashes), so HEAD containing it also counts.
-            if not commit or not (committed_content_matches(root, 'HEAD', entry['book'], record)
-                                  or committed_content_matches(root, commit, entry['book'], record)):
-                pending.append(dict(entry, reason='resume_commit', record=record))
-            elif not completion_valid(root, entry['book'], record):
-                pending.append(dict(entry, reason='repair_completion', record=record))
-        else:
-            pending.append(dict(entry, reason='resume', record=record))
-    if pending:
-        return pending[0]
-    for entry in entries:
-        book = entry['book']
-        record = records.get(book, {})
-        if record.get('status') in ('complete', 'history_deferred'):
+        if book in manifests:
             continue
         if states.get(book, {}).get('state') != 'translated':
             skipped_untranslated.append(book)
             continue
-        source = local(root, book)
-        if not source.is_file():
+        if not local(root, book).is_file():
             raise ValueError('Indexed book is missing: ' + book)
         # Books without any image (text-only translations with `<!-- figure -->` markers) are
         # redrawn too: the agent plans every picture from the text.
         return dict(entry, reason='unstarted', existing_images=len(inventory(root, book)['items']),
-                    figure_placeholders=placeholders(root, book), skipped_untranslated=skipped_untranslated)
+                    figure_placeholders=ledger_lib.figure_placeholders(root, book), skipped_untranslated=skipped_untranslated)
     return {'book': None, 'reason': 'all_eligible_books_complete', 'skipped_untranslated': skipped_untranslated}
-
-
-def placeholders(root, book):
-    """Count `<!-- figure -->` markers that ck-trans leaves where an illustration belongs."""
-    return len(re.findall(r'<!--\s*figure\b', local(root, book).read_text()))
-
 
 
 def verify(root, manifest):
@@ -255,22 +222,17 @@ def verify(root, manifest):
 
 
 def rebaseline(root, book, drop_unreferenced=False):
-    """Re-record hashes after the book's Markdown was edited without changing its artwork.
+    """Re-check a finished redraw after its Markdown was edited without changing its artwork.
 
     Returns None for books without a finished redraw. Slots whose image is no longer referenced are
     only dropped from the manifest when `drop_unreferenced` is set; otherwise they are reported so a
     human can confirm the deletion first. New image references that the manifest does not know are
     refused: artwork only enters a book through the redraw/revise workflows.
     """
-    registry_path = root / REGISTRY
-    if not registry_path.is_file():
+    manifest_rel, manifest = ledger_lib.redraw_manifest(root, book)
+    if not manifest or manifest.get('status') != 'complete':
         return None
-    registry = json.loads(registry_path.read_text())
-    entry = registry.get('books', {}).get(book)
-    if not entry or entry.get('status') not in ('complete', 'history_deferred'):
-        return None
-    manifest_path = local(root, entry['manifest'])
-    manifest = json.loads(manifest_path.read_text())
+    manifest_path = local(root, manifest_rel)
     current = Counter(i['old_url'] for i in inventory(root, book)['items'])
     recorded = Counter(i.get('new_url') for i in manifest['items'])
     unknown = current - recorded
@@ -293,9 +255,8 @@ def rebaseline(root, book, drop_unreferenced=False):
             proof['gallery_cards'] = len(manifest['items'])
             proof.setdefault('adjustments', []).append({'removed_slots': sorted(dropped), 'by': 'text edit'})
     result = verify(root, manifest)
-    dump(manifest_path, manifest)
-    entry.update(book_sha256=digest(local(root, book)), manifest_sha256=digest(manifest_path))
-    dump(registry_path, registry)
+    if dropped:
+        dump(manifest_path, manifest)
     return dict(result, book=book, dropped=sorted(dropped))
 
 
@@ -318,15 +279,10 @@ def main():
     parser.add_argument('--drop-unreferenced', action='store_true', help='rebaseline: also drop slots whose image the text no longer uses')
     parser.add_argument('--book')
     parser.add_argument('--manifest')
-    parser.add_argument('--audit', help=argparse.SUPPRESS)
-    parser.add_argument('--defer-history', action='store_true',
-                        help=argparse.SUPPRESS)
     args = parser.parse_args()
     root = args.repo.resolve()
-    registry_path = root / REGISTRY
-    registry = json.loads(registry_path.read_text()) if registry_path.exists() else {'schema': 1, 'books': {}}
     if args.command == 'next':
-        result = select(root, registry)
+        result = select(root)
     elif args.command == 'inventory':
         result = inventory(root, args.book)
     elif args.command == 'rebaseline':
@@ -338,15 +294,11 @@ def main():
             entry = ledger_lib.load(root)['books'].get(args.book, ledger_lib.describe(args.book))
             if not ledger_lib.redrawable(entry):
                 raise ValueError('ck-redraw only applies to History & Geography student readers: ' + args.book)
-            known = registry['books'].get(args.book)
-            if known and known.get('status') == 'no_images':
-                known = None
-            choice = {'book': args.book, 'reason': 'unstarted'} if not known else {'book': args.book, 'reason': 'resume', 'record': known}
+            known = ledger_lib.redraw_manifest(root, args.book)[0]
+            choice = {'book': args.book, 'reason': 'resume', 'manifest': known} if known else {'book': args.book, 'reason': 'unstarted'}
         else:
-            choice = select(root, registry)
-        if choice['book'] is None:
-            result = choice
-        elif choice['reason'] != 'unstarted':
+            choice = select(root)
+        if choice['book'] is None or choice['reason'] != 'unstarted':
             result = choice
         else:
             book = choice['book']
@@ -354,70 +306,25 @@ def main():
             manifest_rel = f'docs/redraw/books/{book_id}/manifest.json'
             manifest_file = root / manifest_rel
             if manifest_file.exists():
-                manifest = json.loads(manifest_file.read_text())
-                if manifest['book'] != book:
-                    raise ValueError('Existing run belongs to another book')
-            else:
-                manifest = inventory(root, book)
-                manifest.update(book_id=book_id, run_id=str(uuid.uuid4()), status='in_progress', batches=[],
-                                owned_tracked_paths=[book, REGISTRY, manifest_rel],
-                                original_paths=sorted({i['old_local_path'] for i in manifest['items'] if i.get('old_local_path')}))
-                dump(manifest_file, manifest)
-            registry['books'][book] = {'status': manifest['status'], 'run_id': manifest['run_id'], 'manifest': manifest_rel}
-            dump(registry_path, registry)
-            result = dict(choice, record=registry['books'][book])
+                raise ValueError('A manifest for another run already exists: ' + manifest_rel)
+            manifest = inventory(root, book)
+            manifest.update(book_id=book_id, run_id=str(uuid.uuid4()), status='in_progress', batches=[],
+                            owned_tracked_paths=[book, ledger_lib.LEDGER, manifest_rel],
+                            original_paths=sorted({i['old_local_path'] for i in manifest['items'] if i.get('old_local_path')}))
+            dump(manifest_file, manifest)
+            result = dict(choice, manifest=manifest_rel)
     else:
         manifest_path = local(root, args.manifest)
         manifest = json.loads(manifest_path.read_text())
         result = verify(root, manifest)
         if args.command == 'prepare-complete':
             browser_proof(manifest)
-            left = placeholders(root, manifest['book'])
+            left = ledger_lib.figure_placeholders(root, manifest['book'])
             if left:
                 raise ValueError(f'{left} <!-- figure --> placeholder(s) remain; replace each with an image or remove it')
-            if not args.audit and not args.defer_history:
-                manifest['status'] = 'complete'
-                manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
-                dump(manifest_path, manifest)
-                registry['books'][manifest['book']] = {
-                    'status': 'complete', 'run_id': manifest['run_id'], 'manifest': args.manifest,
-                    'book_sha256': digest(local(root, manifest['book'])), 'manifest_sha256': digest(manifest_path)}
-                dump(registry_path, registry)
-                result['book_state'] = advance_state(root, manifest['book'])
-                result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
-                              state='prepared; not complete until the scoped commit exists')
-                print(json.dumps(result, ensure_ascii=False, indent=2))
-                return
-            if args.defer_history:
-                manifest['status'] = 'history_deferred'
-                manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
-                dump(manifest_path, manifest)
-                registry['books'][manifest['book']] = {
-                    'status': 'history_deferred', 'run_id': manifest['run_id'], 'manifest': args.manifest,
-                    'book_sha256': digest(local(root, manifest['book'])), 'manifest_sha256': digest(manifest_path)}
-                dump(registry_path, registry)
-                result['book_state'] = advance_state(root, manifest['book'])
-                result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
-                              state='prepared with history cleanup deferred; not done until the scoped commit exists')
-                print(json.dumps(result, ensure_ascii=False, indent=2))
-                return
-            audit_path = local(root, args.audit)
-            audit = json.loads(audit_path.read_text())
-            if audit.get('run_id') != manifest['run_id'] or audit.get('original_blobs_remaining') != 0 or audit.get('original_paths_remaining') != 0:
-                raise ValueError('History cleanup has not been verified for this run')
-            if manifest['original_paths'] and git(root, 'log', '--all', '--format=%H', '--', *manifest['original_paths']).strip():
-                raise ValueError('Original image paths remain in history')
-            for oid in audit.get('original_blob_ids', []):
-                if subprocess.run(['git', '-C', str(root), 'cat-file', '-e', oid], capture_output=True).returncode == 0:
-                    raise ValueError('An original image blob still exists: ' + oid)
             manifest['status'] = 'complete'
             manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
             dump(manifest_path, manifest)
-            entry = {'status': 'complete', 'run_id': manifest['run_id'], 'manifest': args.manifest,
-                     'history_audit': args.audit, 'book_sha256': digest(local(root, manifest['book'])),
-                     'manifest_sha256': digest(manifest_path)}
-            registry['books'][manifest['book']] = entry
-            dump(registry_path, registry)
             result['book_state'] = advance_state(root, manifest['book'])
             result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
                           state='prepared; not complete until the scoped commit exists')

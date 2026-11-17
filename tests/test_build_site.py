@@ -26,13 +26,13 @@ class SiteTests(unittest.TestCase):
     def save(self):
         proof = self.root/'proof.json'
         proof.write_text(json.dumps(self.manifest))
-        registry = self.root/'docs/redraw/registry.json'
-        registry.parent.mkdir(parents=True,exist_ok=True)
+        run = self.root/'docs/redraw/books/read-me/manifest.json'
+        run.parent.mkdir(parents=True,exist_ok=True)
+        run.write_text(json.dumps(self.manifest))
         (self.root/'docs/books.json').write_text(json.dumps({'books': {
             'books/read me.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'published'},
             'books/guide.md': {'subject': 'History & Geography', 'type': 'Teacher Guide', 'state': 'published'},
             'unfinished.md': {'subject': 'History & Geography', 'type': 'Student Reader', 'state': 'translated'}}}))
-        registry.write_text(json.dumps({'books': {'books/read me.md': {'status':'complete','manifest':'proof.json','book_sha256': hashlib.sha256(self.book.read_bytes()).hexdigest(),'manifest_sha256': hashlib.sha256(proof.read_bytes()).hexdigest()}, 'unfinished.md':{'status':'in_progress','manifest':'missing.json'}}}))
 
     def tearDown(self):
         self.tmp.cleanup()

@@ -23,7 +23,8 @@ import subprocess
 import sys
 
 LEDGER = 'docs/books.json'
-REDRAW_REGISTRY = 'docs/redraw/registry.json'
+# Each redraw run keeps its work in one manifest; the ledger state is the lifecycle.
+REDRAW_MANIFESTS = ('docs/redraw/books/*/manifest.json', 'docs/redraw-pilot/*/manifest.json')
 STATES = {
     'untranslated': '未處理',
     'translated': '已翻譯',
@@ -140,12 +141,32 @@ def migrate(ledger):
     return changed
 
 
+def redraw_manifests(root):
+    """Map each book to (repo-relative manifest path, manifest) of its redraw run."""
+    root = Path(root)
+    found = {}
+    for pattern in REDRAW_MANIFESTS:
+        for path in sorted(root.glob(pattern)):
+            manifest = json.loads(path.read_text())
+            if isinstance(manifest.get('book'), str) and isinstance(manifest.get('items'), list):
+                found[manifest['book']] = (path.relative_to(root).as_posix(), manifest)
+    return found
+
+
+def redraw_manifest(root, book):
+    return redraw_manifests(root).get(book, (None, None))
+
+
+def figure_placeholders(root, book):
+    """`<!-- figure -->` markers that ck-trans leaves where an illustration belongs."""
+    path = Path(root) / book
+    return len(re.findall(r'<!--\s*figure\b', path.read_text())) if path.is_file() else 0
+
+
 def redraw_done(root, book):
-    path = Path(root) / REDRAW_REGISTRY
-    if not path.is_file():
-        return False
-    record = json.loads(path.read_text()).get('books', {}).get(book, {})
-    return record.get('status') in ('complete', 'history_deferred')
+    """A finished redraw whose pictures still cover the text (no unfilled figure markers)."""
+    manifest = redraw_manifest(root, book)[1]
+    return bool(manifest) and manifest.get('status') == 'complete' and not figure_placeholders(root, book)
 
 
 def translated_state(root, entry, book):
@@ -234,7 +255,7 @@ def main():
     translated = sub.add_parser('record-translation', help='ck-trans: refresh metrics and advance state')
     translated.add_argument('book')
     translated.add_argument('--pdf', type=Path, help='Source PDF for word/page counts')
-    sub.add_parser('check', help='Validate the ledger against the rules and the redraw registry')
+    sub.add_parser('check', help='Validate the ledger against the rules and the redraw manifests')
     args = parser.parse_args()
     root = args.repo.resolve()
     ledger = load(root)
