@@ -1,7 +1,7 @@
 # 美索不達米亞 (Mesopotamia) —— 教師手冊
 
 **Core Knowledge History and Geography™ 1**  
-**單元 2 教師指南**
+**單元 2 教師手冊**
 
 ---
 
@@ -850,9 +850,12 @@
 
 - **搭配教學**：第三章
 - **內容說明**：左欄展示三個出土的早期蘇美象形符號，右欄依序列出三個英文單字：太陽（sun）、鳥（bird）、魚（fish）。學生仔細觀察圖像特徵，畫線連接至正確的詞彙：
-  - 第一個符號（像一條有鰭與尾巴的生物） $ightarrow$ **fish**（魚）
-  - 第二個符號（像光芒四射的日輪） $ightarrow$ **sun**（太陽）
-  - 第三個符號（像長著翅膀與尖喙的飛禽） $ightarrow$ **bird**（鳥）
+  - 第一個符號（像一條有鰭與尾巴的生物） $
+ightarrow$ **fish**（魚）
+  - 第二個符號（像光芒四射的日輪） $
+ightarrow$ **sun**（太陽）
+  - 第三個符號（像長著翅膀與尖喙的飛禽） $
+ightarrow$ **bird**（鳥）
 
 ---
 
@@ -873,6 +876,9 @@
 
 - **學習單 3.1（AP 3.1 早期文字）**：  
   由上至下三個象形符號與英文單字對應順序為：  
-  1. 魚圖案 $ightarrow$ **fish**  
-  2. 太陽圖案 $ightarrow$ **sun**  
-  3. 鳥圖案 $ightarrow$ **bird**
+  1. 魚圖案 $
+ightarrow$ **fish**  
+  2. 太陽圖案 $
+ightarrow$ **sun**  
+  3. 鳥圖案 $
+ightarrow$ **bird**

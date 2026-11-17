@@ -1,6 +1,6 @@
-# 探究力與運動（Investigating Forces）——教師指南
+# 探究力與運動（Investigating Forces）——教師手冊
 
-> **教師指南（Teacher Guide）**  
+> **教師手冊（Teacher Guide）**  
 > **核心知識科學系列（Core Knowledge Science™）**  
 > **美國小學三年級（Grade 3）· 單元 1**  
 > **ISBN: 978-1-68380-501-4**  
@@ -16,7 +16,7 @@
   - [課程標準與 NGSS 三維整合（Standards 與 3D Learning）](#課程標準與-ngss-三維整合standards-與-3d-learning)
   - [跨學科整合實踐（Integrated Practices: ELA, Math, Engineering）](#跨學科整合實踐integrated-practices-ela-math-engineering)
   - [教師必備專業背景知識（What Teachers Need to Know）](#教師必備專業背景知識what-teachers-need-to-know)
-  - [學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師指南使用架構using-the-student-reader-與-teacher-guide)
+  - [學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師手冊使用架構using-the-student-reader-與-teacher-guide)
   - [教學材料清單與課堂進度規劃（Materials and Equipment 與 Pacing Guide）](#教學材料清單與課堂進度規劃materials-and-equipment-與-pacing-guide)
 - [第一部分：力與運動（Part A: Forces and Motion）](#第一部分力與運動part-a-forces-and-motion)
   - [第 1 課：推力、拉力與運動（Lesson 1: Pushes, Pulls, and Motion）](#第-1-課推力拉力與運動lesson-1-pushes-pulls-and-motion)
@@ -112,7 +112,7 @@
 
 ---
 
-### 學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）
+### 學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）
 
 - **五段式教學循環（5E Instructional Model）：**
   - **Engage（聚焦導入）：** 透過晨間生活動作、拔河比賽或溜冰經驗引導學生進入情境。

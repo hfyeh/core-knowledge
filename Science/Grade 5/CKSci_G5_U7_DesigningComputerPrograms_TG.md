@@ -1,4 +1,4 @@
-# 單元 7：設計電腦程式（Designing Computer Programs）——教師指南
+# 單元 7：設計電腦程式（Designing Computer Programs）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

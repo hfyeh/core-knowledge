@@ -1,5 +1,5 @@
 # 探索光與聲音（Exploring Light and Sound）
-## 一年級教師指南（Teacher Guide）
+## 一年級教師手冊（Teacher Guide）
 
 ---
 

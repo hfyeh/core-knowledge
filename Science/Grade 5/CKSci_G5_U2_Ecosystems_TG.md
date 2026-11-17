@@ -1,4 +1,4 @@
-# 單元 2：生態系中的能量與物質（Energy and Matter in Ecosystems）——教師指南
+# 單元 2：生態系中的能量與物質（Energy and Matter in Ecosystems）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

@@ -1,4 +1,4 @@
-# 單元 3：生物體的構造與功能（Structures and Functions of Living Things）——教師指南
+# 單元 3：生物體的構造與功能（Structures and Functions of Living Things）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

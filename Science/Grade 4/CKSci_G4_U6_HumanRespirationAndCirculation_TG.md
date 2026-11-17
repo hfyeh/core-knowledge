@@ -1,4 +1,4 @@
-# 單元 6：人體的呼吸與循環（Human Respiration and Circulation）——教師指南
+# 單元 6：人體的呼吸與循環（Human Respiration and Circulation）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

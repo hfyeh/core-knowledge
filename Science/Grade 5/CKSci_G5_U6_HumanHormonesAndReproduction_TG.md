@@ -1,4 +1,4 @@
-# 單元 6：人體荷爾蒙與生殖（Human Hormones and Reproduction）——教師指南
+# 單元 6：人體荷爾蒙與生殖（Human Hormones and Reproduction）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

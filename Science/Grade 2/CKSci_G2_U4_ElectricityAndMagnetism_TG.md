@@ -1,4 +1,4 @@
-# 二年級科學：電與磁（教師指南）
+# 二年級科學：電與磁（教師手冊）
 # Electricity and Magnetism - Teacher Guide
 
 ## 目錄

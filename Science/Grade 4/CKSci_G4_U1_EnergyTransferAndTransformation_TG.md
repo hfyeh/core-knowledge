@@ -1,6 +1,6 @@
 # Core Knowledge Science (CKSci) 四年級 第一單元
 # 能量轉移與轉換 (Energy Transfer and Transformation)
-## 教師指南 (Teacher Guide)
+## 教師手冊 (Teacher Guide)
 
 ---
 

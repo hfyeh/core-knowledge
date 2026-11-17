@@ -1,4 +1,4 @@
-# 推與拉 教師指南 (Pushes and Pulls Teacher Guide)
+# 推與拉 教師手冊 (Pushes and Pulls Teacher Guide)
 
 **核心知識科學課程（Core Knowledge Science™）幼兒園階段（Grade K）**  
 **總編輯**：E. D. 赫許（E. D. Hirsch Jr.）  

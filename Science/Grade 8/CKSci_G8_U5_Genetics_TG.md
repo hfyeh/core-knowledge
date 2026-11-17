@@ -1,6 +1,6 @@
 # 單元 5：遺傳：為什麼生物彼此不同？（Genetics: Why Are Living Things Different from One Another?）
 
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 **Core Knowledge Science™ 8**  
 **版權聲明**：CC BY-NC-SA 4.0  
@@ -162,7 +162,10 @@ Myostatin 是一種屬於 TGF-$eta$ 超家族的自體分泌與旁分泌糖蛋�
   1. 引入分子水平探究：展示牛第 2 號染色體上的 myostatin（MSTN）基因。
   2. 比對 DNA 序列卡片：野生型牛隻擁有完整的 11 號外顯子序列，能合成形狀正常的 myostatin 蛋白，精準鎖定成肌細胞受體抑制分裂；
   3. 比利時藍牛的基因缺失了 11 個鹼基對，導致生成的蛋白質鏈折疊錯誤、完全喪失功能。
-  4. 學生總結「DNA 突變 $ightarrow$ 蛋白質結構改變 $ightarrow$ 細胞行為失控（無限增殖）$ightarrow$ 宏觀雙肌表型」的跨尺度因果鏈。
+  4. 學生總結「DNA 突變 $
+ightarrow$ 蛋白質結構改變 $
+ightarrow$ 細胞行為失控（無限增殖）$
+ightarrow$ 宏觀雙肌表型」的跨尺度因果鏈。
 
 ---
 

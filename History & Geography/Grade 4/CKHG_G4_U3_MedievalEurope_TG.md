@@ -1,4 +1,4 @@
-# 中古歐洲 教師指南 (Medieval Europe Teacher Guide)
+# 中古歐洲 教師手冊 (Medieval Europe Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）四年級**
 

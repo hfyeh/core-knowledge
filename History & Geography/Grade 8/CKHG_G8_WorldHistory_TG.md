@@ -1,11 +1,11 @@
-# 八年級世界歷史 教師指南 (World History - Teacher Guide)
+# 八年級世界歷史 教師手冊 (World History - Teacher Guide)
 
 ## 八年級世界歷史 第一卷：古代世界至中世紀時期 （World History: The Ancient World to the Medieval Era, Volume 1 - Teacher Guide）
 
 ---
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**  
-**八年級教師指南（Teacher Guide）**
+**八年級教師手冊（Teacher Guide）**
 
 ---
 
@@ -546,7 +546,7 @@
 ---
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**  
-**八年級教師指南（Teacher Guide）**
+**八年級教師手冊（Teacher Guide）**
 
 ---
 

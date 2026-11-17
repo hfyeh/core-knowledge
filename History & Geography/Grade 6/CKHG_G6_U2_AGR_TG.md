@@ -1,7 +1,7 @@
-# 古希臘與羅馬 教師指南 (Ancient Greece and Rome Teacher Guide)
+# 古希臘與羅馬 教師手冊 (Ancient Greece and Rome Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**六年級第二單元 教師指南**
+**六年級第二單元 教師手冊**
 
 ---
 

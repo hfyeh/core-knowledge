@@ -1,4 +1,4 @@
-# 電腦無處不在 教師指南 (Computers All Around Us Teacher Guide)
+# 電腦無處不在 教師手冊 (Computers All Around Us Teacher Guide)
 
 **核心知識電腦科學課程（Core Knowledge Computer Science™）幼兒園階段（Grade K）**  
 **總編輯**：E. D. 赫許（E. D. Hirsch Jr.）  

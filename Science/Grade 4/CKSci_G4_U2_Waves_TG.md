@@ -1,6 +1,6 @@
 # Core Knowledge Science (CKSci) 四年級 第二單元
 # 波的探究 (Investigating Waves)
-## 教師指南 (Teacher Guide)
+## 教師手冊 (Teacher Guide)
 
 ---
 

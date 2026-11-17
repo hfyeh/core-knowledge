@@ -1,4 +1,4 @@
-# 動植物的需求 教師指南 (Needs of Plants and Animals Teacher Guide)
+# 動植物的需求 教師手冊 (Needs of Plants and Animals Teacher Guide)
 
 **核心知識科學課程（Core Knowledge Science™）幼兒園階段（Grade K）**  
 **總編輯**：E. D. 赫許（E. D. Hirsch Jr.）  

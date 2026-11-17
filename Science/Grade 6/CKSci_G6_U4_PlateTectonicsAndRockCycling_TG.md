@@ -1,6 +1,6 @@
 # 六年級第四單元：板塊構造與岩石循環
 # Grade 6 Unit 4: Plate Tectonics and Rock Cycling
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 ---
 

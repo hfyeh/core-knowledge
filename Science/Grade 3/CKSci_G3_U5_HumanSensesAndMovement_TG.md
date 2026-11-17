@@ -1,6 +1,6 @@
 # Core Knowledge Science (CKSci) 三年級 第五單元
 # 人類感官與運動 (Human Senses and Movement)
-## 教師指南 (Teacher Guide)
+## 教師手冊 (Teacher Guide)
 
 ---
 

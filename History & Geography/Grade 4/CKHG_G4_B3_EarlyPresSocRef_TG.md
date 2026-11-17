@@ -1,7 +1,7 @@
-# 早期總統與社會改革家 教師指南 (Early Presidents and Social Reformers Teacher Guide)
+# 早期總統與社會改革家 教師手冊 (Early Presidents and Social Reformers Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**四年級教師指南（Teacher Guide）**
+**四年級教師手冊（Teacher Guide）**
 
 ---
 

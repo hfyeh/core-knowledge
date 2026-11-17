@@ -1,7 +1,7 @@
-# 美國的締造：移民、工業化與社會改革 教師指南 (The Making of America: Immigration, Industrialization, and Reform Teacher Guide)
+# 美國的締造：移民、工業化與社會改革 教師手冊 (The Making of America: Immigration, Industrialization, and Reform Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**六年級第二冊（涵蓋第7、8、9單元） 教師指南**
+**六年級第二冊（涵蓋第7、8、9單元） 教師手冊**
 
 ---
 

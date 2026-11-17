@@ -1,5 +1,5 @@
 # 人體系統（Human Body Systems）
-## 一年級教師指南（Teacher Guide）
+## 一年級教師手冊（Teacher Guide）
 
 ---
 

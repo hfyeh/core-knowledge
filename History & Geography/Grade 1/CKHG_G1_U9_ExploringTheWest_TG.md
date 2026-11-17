@@ -1,4 +1,4 @@
-# 第 1 級第 9 單元 教師指南：探索大西部 (Exploring the West)
+# 第 1 級第 9 單元 教師手冊：探索大西部 (Exploring the West)
 
 ## 目錄
 

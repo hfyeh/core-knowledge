@@ -1,4 +1,4 @@
-# 探索地圖與世界山脈 教師指南 (Exploring Maps and World Mountains Teacher Guide)
+# 探索地圖與世界山脈 教師手冊 (Exploring Maps and World Mountains Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）四年級**
 

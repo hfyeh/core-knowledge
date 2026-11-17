@@ -1,7 +1,7 @@
-# 美洲原住民與西向擴張：文化與衝突 教師指南 (Native Americans and Westward Expansion: Cultures and Conflicts Teacher Guide)
+# 美洲原住民與西向擴張：文化與衝突 教師手冊 (Native Americans and Westward Expansion: Cultures and Conflicts Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第三冊（涵蓋第12、13單元） 教師指南**
+**五年級第三冊（涵蓋第12、13單元） 教師手冊**
 
 ---
 

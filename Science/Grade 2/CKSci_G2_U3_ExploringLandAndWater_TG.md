@@ -1,4 +1,4 @@
-# 二年級科學：探索陸地與水（教師指南）
+# 二年級科學：探索陸地與水（教師手冊）
 # Exploring Land and Water - Teacher Guide
 
 ## 目錄

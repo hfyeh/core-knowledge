@@ -1,7 +1,7 @@
-# 大航海時代 教師指南 (The Age of Exploration Teacher Guide)
+# 大航海時代 教師手冊 (The Age of Exploration Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第三單元 教師指南**
+**五年級第三單元 教師手冊**
 
 ---
 

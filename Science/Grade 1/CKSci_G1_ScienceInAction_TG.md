@@ -1,4 +1,4 @@
-# 一年級科學：科學在行動——丹妮拉與塔依絲（教師指南）
+# 一年級科學：科學在行動——丹妮拉與塔依絲（教師手冊）
 # Science in Action: Daniela and Thaís - Teacher Guide
 
 ## 目錄

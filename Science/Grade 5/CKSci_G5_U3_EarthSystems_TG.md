@@ -1,4 +1,4 @@
-# 單元 3：地球系統模型（Modeling Earth’s Systems）——教師指南
+# 單元 3：地球系統模型（Modeling Earth’s Systems）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

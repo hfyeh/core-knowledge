@@ -1,7 +1,7 @@
-# 馬雅、阿茲特克與印加文明 教師指南 (Maya, Aztec, and Inca Civilizations Teacher Guide)
+# 馬雅、阿茲特克與印加文明 教師手冊 (Maya, Aztec, and Inca Civilizations Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第二單元 教師指南**
+**五年級第二單元 教師手冊**
 
 ---
 

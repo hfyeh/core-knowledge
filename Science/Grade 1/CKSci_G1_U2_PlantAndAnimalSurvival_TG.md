@@ -1,5 +1,5 @@
 # 動植物的生存機制（Plant and Animal Survival）
-## 一年級教師指南（Teacher Guide）
+## 一年級教師手冊（Teacher Guide）
 
 ---
 

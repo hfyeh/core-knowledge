@@ -1,7 +1,7 @@
 # 從殖民地到獨立 (From Colonies to Independence) —— 教師手冊
 
 **Core Knowledge History and Geography™ 1**  
-**單元 8 教師指南**
+**單元 8 教師手冊**
 
 ---
 

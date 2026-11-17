@@ -1,6 +1,6 @@
 # Core Knowledge Science (CKSci) 三年級 第八單元
 # 行動中的科學 (Science in Action)
-## 教師指南 (Teacher Guide)
+## 教師手冊 (Teacher Guide)
 
 ---
 

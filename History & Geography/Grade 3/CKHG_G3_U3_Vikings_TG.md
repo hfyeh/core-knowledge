@@ -1,4 +1,4 @@
-# 第 3 級第 3 單元 教師指南：維京人 (The Vikings)
+# 第 3 級第 3 單元 教師手冊：維京人 (The Vikings)
 
 ## 目錄
 
@@ -401,7 +401,10 @@
 
 ### 第五章延伸活動：文蘭北美探索圖與早於哥倫布五百年
 
-在教室地球儀上測量從挪威 $ightarrow$ 冰島 $ightarrow$ 格陵蘭 $ightarrow$ 紐芬蘭的「跳島航線」，討論這條北方航線相比於哥倫布橫渡大西洋中部有哪些地理優勢（各島之間航程較短，能中途靠岸補給淡水）。
+在教室地球儀上測量從挪威 $
+ightarrow$ 冰島 $
+ightarrow$ 格陵蘭 $
+ightarrow$ 紐芬蘭的「跳島航線」，討論這條北方航線相比於哥倫布橫渡大西洋中部有哪些地理優勢（各島之間航程較短，能中途靠岸補給淡水）。
 
 ---
 
@@ -412,7 +415,11 @@
 #### 本章學習重點
 1. 掌握北歐神話的世界觀基石——**世界之樹（Yggdrasill）**貫穿九大王國，樹根深植於冰霜巨人之國、冥界與諸神神國**阿斯嘉特（Asgard）**。
 2. 認識眾神之父**奧丁（Odin）**（犧牲一隻眼睛換取智慧泉水、兩隻渡鴉思想與記憶、女武神引導英靈回瓦爾哈拉）與雷神**索爾（Thor）**（雷神之錘妙爾尼爾庇護人間）。
-3. 掌握現代英語中星期二至星期五的命名淵源（Tyr $ightarrow$ Tuesday, Woden $ightarrow$ Wednesday, Thor $ightarrow$ Thursday, Frigg $ightarrow$ Friday）。
+3. 掌握現代英語中星期二至星期五的命名淵源（Tyr $
+ightarrow$ Tuesday, Woden $
+ightarrow$ Wednesday, Thor $
+ightarrow$ Thursday, Frigg $
+ightarrow$ Friday）。
 
 #### 核心詞彙（Core Vocabulary）
 - **世界之樹（Yggdrasill）**：專有名詞，北歐神話中支撐天地九大王國的巍峨參天巨樹。
@@ -451,10 +458,14 @@
 
 #### 理解查核（Check for Understanding）
 配對檢查（活動作業頁 6.2）：
-- 星期二（Tuesday） $ightarrow$ 戰神提爾（Tyr）
-- 星期三（Wednesday） $ightarrow$ 眾神之父奧丁（Woden）
-- 星期四（Thursday） $ightarrow$ 雷神索爾（Thor）
-- 星期五（Friday） $ightarrow$ 天后弗麗嘉（Frigg）
+- 星期二（Tuesday） $
+ightarrow$ 戰神提爾（Tyr）
+- 星期三（Wednesday） $
+ightarrow$ 眾神之父奧丁（Woden）
+- 星期四（Thursday） $
+ightarrow$ 雷神索爾（Thor）
+- 星期五（Friday） $
+ightarrow$ 天后弗麗嘉（Frigg）
 
 #### 統整核心問題
 神話傳說如何協助維京人理解世界？

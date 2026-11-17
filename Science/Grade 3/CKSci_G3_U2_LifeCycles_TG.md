@@ -1,6 +1,6 @@
-# 生命週期、特徵與變異（Life Cycles, Traits, and Variations）——教師指南
+# 生命週期、特徵與變異（Life Cycles, Traits, and Variations）——教師手冊
 
-> **教師指南（Teacher Guide）**  
+> **教師手冊（Teacher Guide）**  
 > **核心知識科學系列（Core Knowledge Science™）**  
 > **美國小學三年級（Grade 3）· 單元 2**  
 > **ISBN: 978-1-68380-504-5**  
@@ -16,7 +16,7 @@
   - [課程標準與 NGSS 三維整合（Standards 與 3D Learning）](#課程標準與-ngss-三維整合standards-與-3d-learning)
   - [跨學科整合實踐（Integrated Practices: ELA, Math, Art）](#跨學科整合實踐integrated-practices-ela-math-art)
   - [教師必備專業背景知識（What Teachers Need to Know）](#教師必備專業背景知識what-teachers-need-to-know)
-  - [學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師指南使用架構using-the-student-reader-與-teacher-guide)
+  - [學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師手冊使用架構using-the-student-reader-與-teacher-guide)
   - [教學材料清單與課堂進度規劃（Materials and Equipment 與 Pacing Guide）](#教學材料清單與課堂進度規劃materials-and-equipment-與-pacing-guide)
 - [第一部分：生物擁有生命週期（Part A: Organisms Have Life Cycles）](#第一部分生物擁有生命週期part-a-organisms-have-life-cycles)
   - [第 1 課：植物生命的開端（Lesson 1: The Beginning of Life for a Plant）](#第-1-課植物生命的開端lesson-1-the-beginning-of-life-for-a-plant)
@@ -106,7 +106,7 @@
 
 ---
 
-### 學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）
+### 學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）
 
 - **以現象驅動探究（Phenomenon-driven Inquiry）：**
   - 每個章節均由一個生動的自然界真實謎題導入：為什麼剛出生的火烈鳥不是粉紅色的？為什麼同一窩小貓的花紋五顏六色？為什麼英國工業區的飛蛾變成了黑色？

@@ -1,6 +1,6 @@
 # Core Knowledge Science (CKSci) 三年級 第七單元
 # 科學閱讀與思維探索 (Reading About Science)
-## 教師指南 (Teacher Guide)
+## 教師手冊 (Teacher Guide)
 
 ---
 

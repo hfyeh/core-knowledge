@@ -1,4 +1,4 @@
-# 經濟學啟蒙課 教師指南 (Lessons in Economics Teacher Guide)
+# 經濟學啟蒙課 教師手冊 (Lessons in Economics Teacher Guide)
 
 **Core Knowledge History and Geography™ 2**  
 **系列總編輯**：E. D. Hirsch Jr.  
@@ -127,7 +127,7 @@
 
 本單元包含三大核心教學資源：
 1. **學生讀本（Student Reader）**：7 個精緻章節，收錄 28 幅全彩繪圖與真實世界經濟活動照片。
-2. **教師指南（Teacher Guide）**：逐頁引導閱讀對話、核心詞彙解析、字面與推論性問題、課堂檢核與活動設計。
+2. **教師手冊（Teacher Guide）**：逐頁引導閱讀對話、核心詞彙解析、字面與推論性問題、課堂檢核與活動設計。
 3. **教師資源與多元評量（Teacher Resources）**：班級經濟壁畫創作活動、標準化評量試題 1-10、學生圖片作答卷、表現任務與評分規準、家長信與答案詳解。
 
 ### 課程時間分配指南

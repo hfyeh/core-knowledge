@@ -1,7 +1,7 @@
 # 古埃及 (Ancient Egypt) —— 教師手冊
 
 **Core Knowledge History and Geography™ 1**  
-**單元 3 教師指南**
+**單元 3 教師手冊**
 
 ---
 
@@ -917,10 +917,14 @@ Core Knowledge®、Core Knowledge 課程系列™、Core Knowledge 歷史與地�
 #### 學習單 4.1：看圖認神明
 - **搭配教學**：第四章
 - **內容核心**：神明與象徵符號連連看：
-  - 頭頂熾熱日輪的神明 $ightarrow$ **太陽神拉 (Sun God Ra)**
-  - 雄獅身軀與法老面孔的荒漠石雕 $ightarrow$ **獅身人面像 (The Sphinx)**
-  - 蘊含神聖守護力量的眼睛符號 $ightarrow$ **荷魯斯之眼 (Eye of Horus)**
-  - 長著機警野犬/胡狼頭部的水乃伊守護神 $ightarrow$ **阿努比斯 (Anubis)**
+  - 頭頂熾熱日輪的神明 $
+ightarrow$ **太陽神拉 (Sun God Ra)**
+  - 雄獅身軀與法老面孔的荒漠石雕 $
+ightarrow$ **獅身人面像 (The Sphinx)**
+  - 蘊含神聖守護力量的眼睛符號 $
+ightarrow$ **荷魯斯之眼 (Eye of Horus)**
+  - 長著機警野犬/胡狼頭部的水乃伊守護神 $
+ightarrow$ **阿努比斯 (Anubis)**
 
 #### 學習單 5.1：象形文字寫名字
 - **搭配教學**：第五章
@@ -942,4 +946,8 @@ Core Knowledge®、Core Knowledge 課程系列™、Core Knowledge 歷史與地�
 
 ##### 學習單參考解答
 - **學習單 4.1（AP 4.1 看圖認神明）**：  
-  連線順序為：太陽神拉圖案 $ightarrow$ Sun God Ra；獅身人面像圖案 $ightarrow$ The Sphinx；眼睛符號 $ightarrow$ Eye of Horus；胡狼頭神明 $ightarrow$ Anubis。
+  連線順序為：太陽神拉圖案 $
+ightarrow$ Sun God Ra；獅身人面像圖案 $
+ightarrow$ The Sphinx；眼睛符號 $
+ightarrow$ Eye of Horus；胡狼頭神明 $
+ightarrow$ Anubis。

@@ -1,4 +1,4 @@
-# 單元 1：物質的探究（Investigating Matter）——教師指南
+# 單元 1：物質的探究（Investigating Matter）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

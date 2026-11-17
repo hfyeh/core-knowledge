@@ -1,5 +1,5 @@
 # 簡單機械（Simple Machines）
-## 一年級教師指南（Teacher Guide）
+## 一年級教師手冊（Teacher Guide）
 
 ---
 

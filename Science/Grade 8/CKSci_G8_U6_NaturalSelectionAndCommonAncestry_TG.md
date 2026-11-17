@@ -1,6 +1,6 @@
 # 單元 6：天擇與共同祖先（Natural Selection and Common Ancestry）
 
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 **Core Knowledge Science™ 8**  
 **版權聲明**：CC BY-NC-SA 4.0  

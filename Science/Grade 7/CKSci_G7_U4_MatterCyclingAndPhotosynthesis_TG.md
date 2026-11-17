@@ -1,4 +1,4 @@
-# 單元 4：物質循環與光合作用（Matter Cycling and Photosynthesis）——教師指南
+# 單元 4：物質循環與光合作用（Matter Cycling and Photosynthesis）——教師手冊
 
 ## 目錄
 - [單元架構與教學指引](#單元架構與教學指引)

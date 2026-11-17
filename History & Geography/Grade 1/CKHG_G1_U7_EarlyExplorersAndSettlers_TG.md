@@ -1,7 +1,7 @@
 # 早期探險家與拓荒定居者 (Early Explorers and Settlers) —— 教師手冊
 
 **Core Knowledge History and Geography™ 1**  
-**單元 7 教師指南**
+**單元 7 教師手冊**
 
 ---
 

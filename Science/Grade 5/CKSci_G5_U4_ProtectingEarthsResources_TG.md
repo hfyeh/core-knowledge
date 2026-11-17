@@ -1,4 +1,4 @@
-# 單元 4：保護地球的資源（Protecting Earth’s Resources）——教師指南
+# 單元 4：保護地球的資源（Protecting Earth’s Resources）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

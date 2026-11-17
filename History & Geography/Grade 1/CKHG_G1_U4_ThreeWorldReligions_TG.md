@@ -1,7 +1,7 @@
 # 三大世界宗教 (Three World Religions) —— 教師手冊
 
 **Core Knowledge History and Geography™ 1**  
-**單元 4 教師指南**
+**單元 4 教師手冊**
 
 ---
 
@@ -683,7 +683,7 @@ Core Knowledge®、Core Knowledge 課程系列™、Core Knowledge 歷史與地�
 
 ### 學生專屬手冊：我的三大世界宗教小書
 
-教師指南第 73–86 頁提供了 14 頁可裁切裝訂的學生專屬學習小書《我的三大世界宗教小書》（My Book About Three World Religions）。教師可為每位學生複印裝訂一本，並由學生完成填空、著色與插畫創作：
+教師手冊第 73–86 頁提供了 14 頁可裁切裝訂的學生專屬學習小書《我的三大世界宗教小書》（My Book About Three World Religions）。教師可為每位學生複印裝訂一本，並由學生完成填空、著色與插畫創作：
 
 - **封面**：《我的三大世界宗教小書》——作者／繪者：＿＿＿＿＿＿
 - **第 1 頁**：宗教引導人們如何生活、如何行善。世界三大宗教是猶太教、基督教與伊斯蘭教。

@@ -1,11 +1,11 @@
-# 七年級美國史 教師指南 (A History of the United States - Teacher Guide)
+# 七年級美國史 教師手冊 (A History of the United States - Teacher Guide)
 
 ## 七年級美國史 第一卷：前殖民時代至十九世紀 （A History of the United States: Precolonial to the 1800s, Volume 1 - Teacher Guide）
 
 ---
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**  
-**七年級教師指南（Teacher Guide）**
+**七年級教師手冊（Teacher Guide）**
 
 ---
 
@@ -481,7 +481,7 @@
 ---
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**  
-**七年級教師指南（Teacher Guide）**
+**七年級教師手冊（Teacher Guide）**
 
 ---
 

@@ -1,4 +1,4 @@
-# 第 1 級第 10 單元 教師指南：公民素養啟蒙課 (Lessons in Civics)
+# 第 1 級第 10 單元 教師手冊：公民素養啟蒙課 (Lessons in Civics)
 
 ## 目錄
 

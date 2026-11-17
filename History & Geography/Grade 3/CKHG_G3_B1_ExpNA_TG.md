@@ -1,4 +1,4 @@
-# 探索北美洲與加拿大 教師指南 (Exploration of North America & Canada Teacher Guide)
+# 探索北美洲與加拿大 教師手冊 (Exploration of North America & Canada Teacher Guide)
 
 ## 目錄
 - [合輯架構與教學說明](#合輯架構與教學說明)

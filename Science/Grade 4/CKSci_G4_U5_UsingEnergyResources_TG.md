@@ -1,4 +1,4 @@
-# 單元 5：能源資源的利用（Using Energy Resources）——教師指南
+# 單元 5：能源資源的利用（Using Energy Resources）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

@@ -1,7 +1,7 @@
-# 從文藝復興到英格蘭黃金時代 教師指南 (From the Renaissance to England's Golden Age Teacher Guide)
+# 從文藝復興到英格蘭黃金時代 教師手冊 (From the Renaissance to England's Golden Age Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第一冊（涵蓋第4、5、6單元） 教師指南**
+**五年級第一冊（涵蓋第4、5、6單元） 教師手冊**
 
 ---
 

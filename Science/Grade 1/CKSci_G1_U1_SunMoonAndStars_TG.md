@@ -1,5 +1,5 @@
 # 太陽、月亮與星星（Sun, Moon, and Stars）
-## 一年級教師指南（Teacher Guide）
+## 一年級教師手冊（Teacher Guide）
 
 ---
 

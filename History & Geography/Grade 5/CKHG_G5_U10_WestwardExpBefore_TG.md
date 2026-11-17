@@ -1,7 +1,7 @@
-# 南北戰爭前的西進運動 教師指南 (Westward Expansion Before the Civil War Teacher Guide)
+# 南北戰爭前的西進運動 教師手冊 (Westward Expansion Before the Civil War Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第十單元 教師指南**
+**五年級第十單元 教師手冊**
 
 ---
 

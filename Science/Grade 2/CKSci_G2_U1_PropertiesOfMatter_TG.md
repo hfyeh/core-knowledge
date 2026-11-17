@@ -1,4 +1,4 @@
-# 二年級科學：物質的特性（教師指南）
+# 二年級科學：物質的特性（教師手冊）
 # Properties of Matter - Teacher Guide
 
 ## 目錄

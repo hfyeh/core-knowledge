@@ -1,4 +1,4 @@
-# 二年級科學：學習科學（教師指南）
+# 二年級科學：學習科學（教師手冊）
 # Learning About Science - Teacher Guide
 
 ## 目錄

@@ -1,8 +1,8 @@
-# 八年級世界歷史中的公民政治與經濟學 教師指南
+# 八年級世界歷史中的公民政治與經濟學 教師手冊
 # (Civics and Economics in World History, Grade 8 - Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**  
-**八年級教師指南（Teacher Guide）**
+**八年級教師手冊（Teacher Guide）**
 
 ---
 

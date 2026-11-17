@@ -1,7 +1,7 @@
-# 沙皇與將軍：早期俄羅斯與封建日本 教師指南 (Czars and Shoguns: Early Russia and Feudal Japan Teacher Guide)
+# 沙皇與將軍：早期俄羅斯與封建日本 教師手冊 (Czars and Shoguns: Early Russia and Feudal Japan Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第二冊（涵蓋第7、8單元） 教師指南**
+**五年級第二冊（涵蓋第7、8單元） 教師手冊**
 
 ---
 

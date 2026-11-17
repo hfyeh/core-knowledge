@@ -1,4 +1,4 @@
-# 制定憲法 教師指南 (Making the Constitution Teacher Guide)
+# 制定憲法 教師手冊 (Making the Constitution Teacher Guide)
 
 **Core Knowledge History and Geography™ 2**  
 **系列總編輯**：E. D. Hirsch Jr.  
@@ -106,9 +106,9 @@
 
 ### 單元教材架構與教學指引
 
-本單元包含學生讀本 (Student Book) 與本教師指南 (Teacher Guide)：
+本單元包含學生讀本 (Student Book) 與本教師手冊 (Teacher Guide)：
 - **學生讀本**：全彩大圖呈現歷史油畫、文物真跡與地圖，以簡潔有力、生動的故事體裁呈現制憲歷程。
-- **教師指南**：提供每章核心大問題、深厚的歷史背景知識、核心詞彙教學指引、逐頁提問引導（包含字面理解題、推論題、評價題與同儕討論 Turn and Talk）、課堂理解檢核與延伸活動。
+- **教師手冊**：提供每章核心大問題、深厚的歷史背景知識、核心詞彙教學指引、逐頁提問引導（包含字面理解題、推論題、評價題與同儕討論 Turn and Talk）、課堂理解檢核與延伸活動。
 - **教師資源區**：收錄課堂壁畫與小書製作活動、單元紙筆測驗試題與答案卷、評分規準量表、學生護照活動及完整學習單。
 
 ---

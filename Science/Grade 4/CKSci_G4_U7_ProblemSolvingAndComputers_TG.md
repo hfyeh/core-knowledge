@@ -1,4 +1,4 @@
-# 單元 7：問題解決與電腦科技（Problem Solving and Computers）——教師指南
+# 單元 7：問題解決與電腦科技（Problem Solving and Computers）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

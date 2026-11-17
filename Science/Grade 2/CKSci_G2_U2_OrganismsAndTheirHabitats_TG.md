@@ -1,4 +1,4 @@
-# 二年級科學：生物及其棲息地（教師指南）
+# 二年級科學：生物及其棲息地（教師手冊）
 # Organisms and Their Habitats - Teacher Guide
 
 ## 目錄

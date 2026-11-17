@@ -1,4 +1,4 @@
-# 單元 6：地球資源與人類影響（Earth's Resources and Human Impact）——教師指南
+# 單元 6：地球資源與人類影響（Earth's Resources and Human Impact）——教師手冊
 
 ## 目錄
 - [單元架構與教學指引](#單元架構與教學指引)

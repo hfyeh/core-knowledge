@@ -1,4 +1,4 @@
-# 單元 8：讀懂科學：科學素養與探究方法（Making Sense of Science）——教師指南
+# 單元 8：讀懂科學：科學素養與探究方法（Making Sense of Science）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

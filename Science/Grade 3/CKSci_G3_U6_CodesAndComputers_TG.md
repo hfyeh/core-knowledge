@@ -1,6 +1,6 @@
 # Core Knowledge Science (CKSci) 三年級 第六單元
 # 代碼與電腦 (Codes and Computers)
-## 教師指南 (Teacher Guide)
+## 教師手冊 (Teacher Guide)
 
 ---
 

@@ -1,6 +1,6 @@
-# 棲息地與環境變化（Habitats and Change）——教師指南
+# 棲息地與環境變化（Habitats and Change）——教師手冊
 
-> **教師指南（Teacher Guide）**  
+> **教師手冊（Teacher Guide）**  
 > **核心知識科學系列（Core Knowledge Science™）**  
 > **美國小學三年級（Grade 3）· 單元 3**  
 > **ISBN: 978-1-68380-507-6**  
@@ -16,7 +16,7 @@
   - [課程標準與 NGSS 三維整合（Standards 與 3D Learning）](#課程標準與-ngss-三維整合standards-與-3d-learning)
   - [跨學科整合實踐（Integrated Practices: ELA, Math, Social Studies）](#跨學科整合實踐integrated-practices-ela-math-social-studies)
   - [教師必備專業背景知識（What Teachers Need to Know）](#教師必備專業背景知識what-teachers-need-to-know)
-  - [學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師指南使用架構using-the-student-reader-與-teacher-guide)
+  - [學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師手冊使用架構using-the-student-reader-與-teacher-guide)
   - [教學材料清單與課堂進度規劃（Materials and Equipment 與 Pacing Guide）](#教學材料清單與課堂進度規劃materials-and-equipment-與-pacing-guide)
 - [第一部分：生物及其環境（Part A: Living Things and Their Environments）](#第一部分生物及其環境part-a-living-things-and-their-environments)
   - [第 1 課：生物生活在哪裡（Lesson 1: Where Organisms Live）](#第-1-課生物生活在哪裡lesson-1-where-organisms-live)
@@ -105,7 +105,7 @@
 
 ---
 
-### 學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）
+### 學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）
 
 - **真實情境案例引導：** 每一課均以一個極具衝擊力的真實情境開篇（如校園周圍的藍鴝鳥棲息地設計、班夫國家公園的高速公路綠橋、喜馬拉雅山巔的鯊魚牙齒化石）。
 - **對照探究與角色扮演：** 課堂設計了大量生動的動手實驗與情境辯論（如模擬鯨脂保溫冰水測試、外來入侵物種生態法庭扮演）。

@@ -1,4 +1,4 @@
-# 第 2 級第 1 單元 教師指南：古印度 (Ancient India)
+# 第 2 級第 1 單元 教師手冊：古印度 (Ancient India)
 
 ## 目錄
 

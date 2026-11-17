@@ -1,5 +1,5 @@
 # 實用的小幫手：電腦（Helpful Computers）
-## 一年級教師指南（Teacher Guide）
+## 一年級教師手冊（Teacher Guide）
 
 ---
 

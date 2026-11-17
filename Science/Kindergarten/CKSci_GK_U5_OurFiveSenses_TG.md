@@ -1,4 +1,4 @@
-# 我們的五種感官 教師指南 (Our Five Senses Teacher Guide)
+# 我們的五種感官 教師手冊 (Our Five Senses Teacher Guide)
 
 **核心知識科學課程（Core Knowledge Science™）幼兒園階段（Grade K）**  
 **總編輯**：E. D. 赫許（E. D. Hirsch Jr.）  

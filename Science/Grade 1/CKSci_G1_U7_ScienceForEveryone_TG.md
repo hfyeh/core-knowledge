@@ -1,5 +1,5 @@
 # 適合每個人的科學（Science for Everyone）
-## 一年級教師指南（Teacher Guide）
+## 一年級教師手冊（Teacher Guide）
 
 ---
 

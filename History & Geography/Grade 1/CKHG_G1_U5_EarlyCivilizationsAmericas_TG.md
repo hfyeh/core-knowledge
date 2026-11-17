@@ -1,7 +1,7 @@
 # 美洲早期文明 (Early Civilizations of the Americas) —— 教師手冊
 
 **Core Knowledge History and Geography™ 1**  
-**單元 5 教師指南**
+**單元 5 教師手冊**
 
 ---
 

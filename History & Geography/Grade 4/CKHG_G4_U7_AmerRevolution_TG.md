@@ -1,4 +1,4 @@
-# 美國獨立革命 教師指南 (The American Revolution Teacher Guide)
+# 美國獨立革命 教師手冊 (The American Revolution Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）四年級第 7 單元**
 

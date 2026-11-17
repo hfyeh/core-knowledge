@@ -1,4 +1,4 @@
-# 早期伊斯蘭文明與非洲王國 教師指南 (Early Islamic Civilization and African Kingdoms Teacher Guide)
+# 早期伊斯蘭文明與非洲王國 教師手冊 (Early Islamic Civilization and African Kingdoms Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）四年級**
 

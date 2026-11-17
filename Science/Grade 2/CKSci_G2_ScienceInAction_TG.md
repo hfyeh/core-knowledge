@@ -1,6 +1,6 @@
-# 行動中的科學：蘿拉與珊卓（Science in Action: Laura and Sandra）——教師指南
+# 行動中的科學：蘿拉與珊卓（Science in Action: Laura and Sandra）——教師手冊
 
-> **教師指南（Teacher Guide）**  
+> **教師手冊（Teacher Guide）**  
 > **核心知識科學系列（Core Knowledge Science™）**  
 > **美國小學二年級（Grade 2）· 單元 8**  
 > **ISBN: 979-8-88970-562-8**  
@@ -16,7 +16,7 @@
   - [課程標準與 NGSS 三維學習整合（Standards 與 3D Learning）](#課程標準與-ngss-三維學習整合standards-與-3d-learning)
   - [跨領域學科整合（Integrated Practices）](#跨領域學科整合integrated-practices)
   - [教師必備專業背景知識（What Teachers Need to Know）](#教師必備專業背景知識what-teachers-need-to-know)
-  - [學生讀本與教師指南的使用方法（Using the Student Book 與 Teacher Guide）](#學生讀本與教師指南的使用方法using-the-student-book-與-teacher-guide)
+  - [學生讀本與教師手冊的使用方法（Using the Student Book 與 Teacher Guide）](#學生讀本與教師手冊的使用方法using-the-student-book-與-teacher-guide)
   - [活動頁與線上資源運用（Activity Pages 與 Online Resources）](#活動頁與線上資源運用activity-pages-與-online-resources)
   - [教學材料與課堂進度規劃（Materials and Equipment 與 Pacing Guide）](#教學材料與課堂進度規劃materials-and-equipment-與-pacing-guide)
 - [第 1 課：鳥兒與橋樑（Lesson 1: Birds and Bridges）](#第-1-課鳥兒與橋樑lesson-1-birds-and-bridges)
@@ -126,10 +126,10 @@
 
 ---
 
-### 學生讀本與教師指南的使用方法（Using the Student Book 與 Teacher Guide）
+### 學生讀本與教師手冊的使用方法（Using the Student Book 與 Teacher Guide）
 
 - **大聲朗讀（Read Aloud）與全班共讀：** 本讀本圖文並茂，敘事生動。教師應充分利用插圖引導學生在閱讀前進行預測、閱讀中進行細節觀察、閱讀後進行概念推論。
-- **三維對話策略：** 教師指南在每一頁均設計了三種層次的提問：
+- **三維對話策略：** 教師手冊在每一頁均設計了三種層次的提問：
   - **字面事實提問（Literal Questions）：** 直接在文中尋找明確客觀的事實資訊；
   - **推論詮釋提問（Inferential Questions）：** 引導學生結合生活常識與文本線索進行邏輯推論；
   - **評價反思提問（Evaluative Questions）：** 促使學生聯繫自身經驗，發表個人觀點與科學反思。

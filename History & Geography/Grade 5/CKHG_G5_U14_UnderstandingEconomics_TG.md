@@ -1,6 +1,6 @@
 # 單元 14：認識經濟學（Understanding Economics）
 
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 **Core Knowledge History and Geography™ 5**  
 **版權聲明**：CC BY-NC-SA 4.0  

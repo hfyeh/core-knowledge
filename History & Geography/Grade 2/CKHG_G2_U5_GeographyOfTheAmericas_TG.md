@@ -1,4 +1,4 @@
-# 美洲地理 教師指南 (Geography of the Americas Teacher Guide)
+# 美洲地理 教師手冊 (Geography of the Americas Teacher Guide)
 
 **Core Knowledge History and Geography™ 2**  
 **系列總編輯**：E. D. Hirsch Jr.  
@@ -108,9 +108,9 @@
 
 ### 單元教材架構與教學指引
 
-本單元包含學生讀本 (Student Book) 與本教師指南 (Teacher Guide)：
+本單元包含學生讀本 (Student Book) 與本教師手冊 (Teacher Guide)：
 - **學生讀本**：全彩大圖呈現美洲真實景觀、動植物與人文古蹟，輔以簡明文字，主要由教師帶領全班進行朗讀與引導對話。
-- **教師指南**：提供每章核心大問題、詳細專業背景知識、核心詞彙教學指引、逐頁提問引導（包含字面理解題、推論題、評價題與同儕討論 Turn and Talk）、課堂理解檢核與延伸活動。
+- **教師手冊**：提供每章核心大問題、詳細專業背景知識、核心詞彙教學指引、逐頁提問引導（包含字面理解題、推論題、評價題與同儕討論 Turn and Talk）、課堂理解檢核與延伸活動。
 - **教師資源區**：收錄旅遊海報總結活動、全單元紙筆測驗試題與答案卷、評分規準量表、學生護照活動及完整學習單。
 
 ---

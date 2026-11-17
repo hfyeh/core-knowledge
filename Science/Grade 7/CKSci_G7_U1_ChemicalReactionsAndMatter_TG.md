@@ -1,6 +1,6 @@
 # 七年級第一單元：化學反應與物質
 # Grade 7 Unit 1: Chemical Reactions and Matter
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 ---
 

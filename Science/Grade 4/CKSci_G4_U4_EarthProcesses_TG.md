@@ -1,4 +1,4 @@
-# 單元 4：地球的動態歷程（Processes That Shape Earth）——教師指南
+# 單元 4：地球的動態歷程（Processes That Shape Earth）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

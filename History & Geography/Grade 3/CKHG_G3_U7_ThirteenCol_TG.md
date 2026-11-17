@@ -1,4 +1,4 @@
-# 十三殖民地 教師指南 (The Thirteen Colonies Teacher Guide)
+# 十三殖民地 教師手冊 (The Thirteen Colonies Teacher Guide)
 
 ## 目錄
 - [單元簡介：十三殖民地](#單元簡介十三殖民地)

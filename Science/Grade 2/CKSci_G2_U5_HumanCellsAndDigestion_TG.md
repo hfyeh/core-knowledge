@@ -1,4 +1,4 @@
-# 二年級科學：人體細胞與消化系統（教師指南）
+# 二年級科學：人體細胞與消化系統（教師手冊）
 # Human Cells and Digestion - Teacher Guide
 
 ## 目錄

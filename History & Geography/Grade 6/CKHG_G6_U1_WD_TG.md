@@ -1,7 +1,7 @@
-# 世界沙漠 教師指南 (World Deserts Teacher Guide)
+# 世界沙漠 教師手冊 (World Deserts Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**六年級第一單元 教師指南**
+**六年級第一單元 教師手冊**
 
 ---
 

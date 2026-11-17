@@ -1,4 +1,4 @@
-# 美國憲法 教師指南 (The United States Constitution Teacher Guide)
+# 美國憲法 教師手冊 (The United States Constitution Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）四年級第 8 單元**
 

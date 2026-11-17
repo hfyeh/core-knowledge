@@ -1,4 +1,4 @@
-# 中國歷代王朝 教師指南 (Dynasties of China Teacher Guide)
+# 中國歷代王朝 教師手冊 (Dynasties of China Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）四年級第 6 單元**
 

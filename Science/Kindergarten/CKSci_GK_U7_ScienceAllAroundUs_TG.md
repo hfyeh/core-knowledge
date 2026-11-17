@@ -1,4 +1,4 @@
-# 生活中的科學 教師指南 (Science All Around Us Teacher Guide)
+# 生活中的科學 教師手冊 (Science All Around Us Teacher Guide)
 
 **核心知識科學素養課程（Core Knowledge Science Literacy™）幼兒園階段（Grade K）**  
 **總編輯**：E. D. 赫許（E. D. Hirsch Jr.）  

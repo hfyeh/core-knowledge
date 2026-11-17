@@ -1,6 +1,6 @@
 # 單元 6：拉丁美洲的獨立（Independence for Latin America）
 
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 **Core Knowledge History and Geography™ 6**  
 **版權聲明**：CC BY-NC-SA 4.0  

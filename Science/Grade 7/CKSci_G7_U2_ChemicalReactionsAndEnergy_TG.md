@@ -1,6 +1,6 @@
 # 七年級第二單元：化學反應與能量
 # Grade 7 Unit 2: Chemical Reactions and Energy
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 ---
 

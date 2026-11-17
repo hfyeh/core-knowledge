@@ -1,7 +1,7 @@
 # 墨西哥文化 (The Culture of Mexico) —— 教師手冊
 
 **Core Knowledge History and Geography™ 1**  
-**單元 6 教師指南**
+**單元 6 教師手冊**
 
 ---
 

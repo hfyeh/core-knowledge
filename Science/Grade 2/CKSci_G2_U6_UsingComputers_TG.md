@@ -1,4 +1,4 @@
-# 二年級電腦科學：使用電腦（教師指南）
+# 二年級電腦科學：使用電腦（教師手冊）
 # Using Computers - Teacher Guide
 
 ## 目錄

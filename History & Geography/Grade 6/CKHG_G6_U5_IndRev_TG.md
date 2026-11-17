@@ -1,7 +1,7 @@
-# 工業革命：變革與挑戰 教師指南 (The Industrial Revolution: Changes and Challenges Teacher Guide)
+# 工業革命：變革與挑戰 教師手冊 (The Industrial Revolution: Changes and Challenges Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**六年級第五單元 教師指南**
+**六年級第五單元 教師手冊**
 
 ---
 

@@ -1,7 +1,7 @@
-# 啟蒙運動、法國大革命與浪漫主義 教師指南 (The Enlightenment, The French Revolution and Romanticism Teacher Guide)
+# 啟蒙運動、法國大革命與浪漫主義 教師手冊 (The Enlightenment, The French Revolution and Romanticism Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**六年級第一冊（涵蓋第3、4單元） 教師指南**
+**六年級第一冊（涵蓋第3、4單元） 教師手冊**
 
 ---
 

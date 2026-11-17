@@ -1,4 +1,4 @@
-# 最早的美洲人 教師指南 (The Earliest Americans Teacher Guide)
+# 最早的美洲人 教師手冊 (The Earliest Americans Teacher Guide)
 
 ## 目錄
 - [單元簡介：最早的美洲人](#單元簡介最早的美洲人)

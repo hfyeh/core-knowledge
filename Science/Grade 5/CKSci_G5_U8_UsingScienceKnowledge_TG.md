@@ -1,4 +1,4 @@
-# 單元 8：科學知識的運用（Using Science Knowledge）——教師指南
+# 單元 8：科學知識的運用（Using Science Knowledge）——教師手冊
 
 ## 目錄
 - [單元簡介](#單元簡介)

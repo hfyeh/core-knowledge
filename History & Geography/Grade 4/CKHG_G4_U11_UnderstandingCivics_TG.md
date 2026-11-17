@@ -1,6 +1,6 @@
 # 單元 11：認識公民學（Understanding Civics）
 
-## 教師指南（Teacher Guide）
+## 教師手冊（Teacher Guide）
 
 **Core Knowledge History and Geography™ 4**  
 **版權聲明**：CC BY-NC-SA 4.0  
@@ -128,10 +128,14 @@
      - 管理公立小學（州/地方）；
      - 修建公路與設立法院（共享）。
 2. **制衡三角迴路圖**：
-   - 國會通過法律 $ightarrow$ 總統若不同意可行使否決權（Veto）；
-   - 總統若行使否決權 $ightarrow$ 國會兩院若達三分之二多數可推翻否決；
-   - 法律生效後若侵害公民權益 $ightarrow$ 最高法院可依違憲審查宣告該法律無效；
-   - 最高法院大法官誰來任命？ $ightarrow$ 總統提名，參議院投票批准！
+   - 國會通過法律 $
+ightarrow$ 總統若不同意可行使否決權（Veto）；
+   - 總統若行使否決權 $
+ightarrow$ 國會兩院若達三分之二多數可推翻否決；
+   - 法律生效後若侵害公民權益 $
+ightarrow$ 最高法院可依違憲審查宣告該法律無效；
+   - 最高法院大法官誰來任命？ $
+ightarrow$ 總統提名，參議院投票批准！
 
 ---
 

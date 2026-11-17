@@ -1,7 +1,7 @@
-# 世界的湖泊 教師指南 (World Lakes Teacher Guide)
+# 世界的湖泊 教師手冊 (World Lakes Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第一單元 教師指南**
+**五年級第一單元 教師手冊**
 
 ---
 

@@ -1,6 +1,6 @@
-# 天氣與氣候（Weather and Climate）——教師指南
+# 天氣與氣候（Weather and Climate）——教師手冊
 
-> **教師指南（Teacher Guide）**  
+> **教師手冊（Teacher Guide）**  
 > **核心知識科學系列（Core Knowledge Science™）**  
 > **美國小學三年級（Grade 3）· 單元 4**  
 > **ISBN: 978-1-68380-510-6**  
@@ -16,7 +16,7 @@
   - [課程標準與 NGSS 三維整合（Standards 與 3D Learning）](#課程標準與-ngss-三維整合standards-與-3d-learning)
   - [跨學科整合實踐（Integrated Practices: ELA, Math, Engineering）](#跨學科整合實踐integrated-practices-ela-math-engineering)
   - [教師必備專業背景知識（What Teachers Need to Know）](#教師必備專業背景知識what-teachers-need-to-know)
-  - [學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師指南使用架構using-the-student-reader-與-teacher-guide)
+  - [學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）](#學生讀本與教師手冊使用架構using-the-student-reader-與-teacher-guide)
   - [教學材料清單與課堂進度規劃（Materials and Equipment 與 Pacing Guide）](#教學材料清單與課堂進度規劃materials-and-equipment-與-pacing-guide)
 - [第一部分：地球的大氣層（Part A: Earth's Atmosphere）](#第一部分地球的大氣層part-a-earths-atmosphere)
   - [第 1 課：大氣層與氣壓（Lesson 1: The Atmosphere and Air Pressure）](#第-1-課大氣層與氣壓lesson-1-the-atmosphere-and-air-pressure)
@@ -103,7 +103,7 @@
 
 ---
 
-### 學生讀本與教師指南使用架構（Using the Student Reader 與 Teacher Guide）
+### 學生讀本與教師手冊使用架構（Using the Student Reader 與 Teacher Guide）
 
 - **動手觀測站（Hands-on Stations）：** 本單元第 3 課特別設計了 4 個微型物理探究工作站（蒸發冷卻、外壁凝結、氣球氣壓流動、水下倒扣紙巾杯實驗），讓學童在 40 分鐘內親身驗證大氣的物理屬性。
 - **真實數據驅動：** 使用真實氣象站 24 小時觀測報表，引導學童經歷真實氣象學家的數據分析工作。

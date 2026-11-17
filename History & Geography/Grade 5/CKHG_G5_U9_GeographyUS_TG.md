@@ -1,7 +1,7 @@
-# 美國地理 教師指南 (The Geography of the United States Teacher Guide)
+# 美國地理 教師手冊 (The Geography of the United States Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**
-**五年級第九單元 教師指南**
+**五年級第九單元 教師手冊**
 
 ---
 

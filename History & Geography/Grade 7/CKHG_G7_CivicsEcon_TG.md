@@ -1,8 +1,8 @@
-# 七年級美國歷史中的公民政治與經濟學 教師指南
+# 七年級美國歷史中的公民政治與經濟學 教師手冊
 # (Civics and Economics in U.S. History, Grade 7 - Teacher Guide)
 
 **核心知識歷史與地理系列（Core Knowledge History and Geography™）**  
-**七年級教師指南（Teacher Guide）**
+**七年級教師手冊（Teacher Guide）**
 
 ---
 

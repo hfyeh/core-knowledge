@@ -1,4 +1,4 @@
-# 移民與公民身分 教師指南 (Immigration and Citizenship Teacher Guide)
+# 移民與公民身分 教師手冊 (Immigration and Citizenship Teacher Guide)
 
 **Core Knowledge History and Geography™ 2**  
 **系列總編輯**：E. D. Hirsch Jr.  
@@ -118,7 +118,7 @@
 
 本單元包含三大核心組件：
 1. **學生讀本（Student Reader）**：5 個核心章節，包含 42 幅全彩高解析度插圖、歷史文物、照片與文獻資料。
-2. **教師指南（Teacher Guide）**：包含教學目標、核心詞彙、背景指引、逐頁引導朗讀問題、字面與推論性對話、轉頭對話（Turn and Talk）以及理解檢核。
+2. **教師手冊（Teacher Guide）**：包含教學目標、核心詞彙、背景指引、逐頁引導朗讀問題、字面與推論性對話、轉頭對話（Turn and Talk）以及理解檢核。
 3. **教師資源與多元評量（Teacher Resources）**：包括單元統整大活動、標準化評量試題 1-10、學生圖片作答卷、表現任務與評分規準、《時光旅人護照》活動、課堂活動單與詳盡解答。
 
 ### 課程時間分配指南
