@@ -22,7 +22,7 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
    python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" next
    ```
 
-   預設只處理 `History & Geography/INDEX.md` 列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。新書只從共用書本帳本 `docs/books.json` 中狀態為 **已翻譯（`translated`）** 的讀本選取（狀態機見 `scripts/books.py`）。**本 skill 不適用於 Science 與教師指南**：`start --book` 會拒絕它們。
+   預設只處理 `History & Geography/INDEX.md` 列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。新書只從共用書本帳本 `docs/books.json` 中狀態為 **已翻譯（`translated`）** 的讀本選取（狀態機見 `scripts/books.py`）。**本 skill 不適用於 Science 與教師手冊**：`start --book` 會拒絕它們。
 3. `resume`、`resume_commit`、`repair_completion` 優先於新書。先讀該 run 的 manifest；完成旗標不代表工作已提交。已完成的書被改回「已翻譯」（例如重新翻譯成純文字）時也回報 `resume`：執行 `start` 把該 manifest 改回 `in_progress`，保留仍適用的新圖，為正文與 `<!-- figure -->` 標記補畫。`repair_completion` 先核對變更原因，保留使用者後續修改。
 4. `unstarted`（或上述重新開啟的 `resume`）執行同一腳本的 `start`。它建立 `docs/redraw/books/<book-id>/manifest.json`；進度只記在這份 manifest，書本生命週期只記在 `docs/books.json`。**大部分新書是零圖片的純文字譯本**（ck-trans 預設輸出，圖片位置只留 `<!-- figure -->`／`<!-- figure: cover -->` 標記）；它們照常被選取，`next` 會回報 `existing_images` 與 `figure_placeholders` 數。沒有符合範圍的書時直接回報。
 5. 完成紀錄的權威與中斷規則見 [references/state.md](references/state.md)。GK U1 試作的 manifest 在 `docs/redraw-pilot/ckhg-gk-u1/`；不要重跑試作或使用硬編碼的「永遠跳過第一本」。

@@ -59,12 +59,12 @@ class SiteTests(unittest.TestCase):
     def test_subject_page_groups_by_grade_in_index_order_and_publishes_guides(self):
         index=self.root/'History & Geography/INDEX.md'
         index.parent.mkdir()
-        (self.root/'books/guide.md').write_text('# 我的書 教師指南\n\n[單元介紹](#單元介紹)\n\n## 單元介紹\n\n教學重點\n')
-        index.write_text('## Kindergarten（幼兒園課程總覽）\n\n| 代號 | 單元名稱 | 學生讀本 | 教師指南 |\n| :--- | :--- | :--- | :--- |\n'
-                         '| `CKHG_GK_U1_Later` | 幼兒園未完成 | [學生讀本](<Kindergarten/later_SR.md>) | [教師指南](<Kindergarten/later_TG.md>) |\n\n'
-                         '## Grade 1（一年級課程總覽）\n\n| 代號 | 單元名稱 | 學生讀本 | 教師指南 |\n| :--- | :--- | :--- | :--- |\n'
-                         '| `CKHG_G1_U2_Mine` | 已完成單元 | [學生讀本](<../books/read me.md>) | [教師指南](<../books/guide.md>) |\n'
-                         '| `CKHG_G1U10_Later` | 一年級未完成 | [學生讀本](<Grade 1/later_SR.md>) | [教師指南](<Grade 1/later_TG.md>) |\n')
+        (self.root/'books/guide.md').write_text('# 我的書 教師手冊\n\n[單元介紹](#單元介紹)\n\n## 單元介紹\n\n教學重點\n')
+        index.write_text('## Kindergarten（幼兒園課程總覽）\n\n| 代號 | 單元名稱 | 學生讀本 | 教師手冊 |\n| :--- | :--- | :--- | :--- |\n'
+                         '| `CKHG_GK_U1_Later` | 幼兒園未完成 | [學生讀本](<Kindergarten/later_SR.md>) | [教師手冊](<Kindergarten/later_TG.md>) |\n\n'
+                         '## Grade 1（一年級課程總覽）\n\n| 代號 | 單元名稱 | 學生讀本 | 教師手冊 |\n| :--- | :--- | :--- | :--- |\n'
+                         '| `CKHG_G1_U2_Mine` | 已完成單元 | [學生讀本](<../books/read me.md>) | [教師手冊](<../books/guide.md>) |\n'
+                         '| `CKHG_G1U10_Later` | 一年級未完成 | [學生讀本](<Grade 1/later_SR.md>) | [教師手冊](<Grade 1/later_TG.md>) |\n')
         out=self.root/'dist'
         result=self.builder.build(self.root,out)
         self.assertEqual(result['guides'],1)
@@ -79,9 +79,9 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('id="more"',subject)
         book=next((out/'books').glob('*/index.html'))
         self.assertIn('教學重點',(book.parent/'tg/index.html').read_text())
-        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師指南</a>','>圖庫</a>']]
+        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師手冊</a>','>圖庫</a>']]
         self.assertEqual(tabs,sorted(tabs))
-        self.assertIn('href="'+'/'+book.parent.relative_to(out).as_posix()+'/tg/">教師指南</a>',subject)
+        self.assertIn('href="'+'/'+book.parent.relative_to(out).as_posix()+'/tg/">教師手冊</a>',subject)
         self.assertNotIn('>SR<',subject+book.read_text())
         self.assertNotIn('>TG<',subject+book.read_text())
         self.assertIn('This does not imply that the Core Knowledge Foundation endorses this adaptation.',(out/'license/index.html').read_text())
@@ -94,8 +94,8 @@ class SiteTests(unittest.TestCase):
         index=self.root/'History & Geography/INDEX.md'
         index.parent.mkdir()
         (self.root/'books/guide.md').write_text('# 指南\n')
-        index.write_text('## Grade 1\n\n| 代號 | 單元名稱 | 學生讀本 | 教師指南 |\n| :--- | :--- | :--- | :--- |\n'
-                         '| `CKHG_G1_U2_Mine` | 單元 | [學生讀本](<../books/read me.md>) | [教師指南](<../books/guide.md>) |\n')
+        index.write_text('## Grade 1\n\n| 代號 | 單元名稱 | 學生讀本 | 教師手冊 |\n| :--- | :--- | :--- | :--- |\n'
+                         '| `CKHG_G1_U2_Mine` | 單元 | [學生讀本](<../books/read me.md>) | [教師手冊](<../books/guide.md>) |\n')
         self.assertEqual(self.builder.build(self.root,self.root/'dist')['guides'],0)
         ledger['books']['books/read me.md']['state']='approved'
         (self.root/'docs/books.json').write_text(json.dumps(ledger))

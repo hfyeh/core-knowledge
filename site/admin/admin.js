@@ -50,7 +50,7 @@ async function showList() {
     <div class="toolbar">
       ${opt('subject', uniq('subject'), '全部學科')}
       ${opt('grade', uniq('grade'), '全部年級')}
-      ${opt('type', uniq('type'), '讀本與教師指南')}
+      ${opt('type', uniq('type'), '讀本與教師手冊')}
       <input type="search" data-f="q" placeholder="搜尋書名或路徑" value="${esc(listFilters.q)}">
     </div>
     <div class="chips" id="chips"></div>
@@ -67,7 +67,7 @@ async function showList() {
     tbody.innerHTML = rows.map(b => `<tr data-book="${esc(b.book)}">
       <td><b>${esc(b.title)}</b><span class="path">${esc(b.book)}</span></td>
       <td>${esc(b.subject === 'Science' ? '科學' : '歷史與地理')}<br><small>${esc(b.grade)}</small></td>
-      <td>${b.type === 'Teacher Guide' ? '教師指南' : '學生讀本'}</td>
+      <td>${b.type === 'Teacher Guide' ? '教師手冊' : '學生讀本'}</td>
       <td>${badge(b.state, b.label)}</td>
       <td>${b.draft_notes ? `草稿 ${b.draft_notes}` : ''}${b.pending_notes ? ` 待處理 ${b.pending_notes}` : ''}</td>
       <td>${b.state === 'approved' ? '<button class="btn btn--primary btn--small" data-row-to="published">發布</button>'
@@ -120,7 +120,7 @@ async function showBook(book, keepTab = false) {
   app.innerHTML = `
     <p><a href="#/">← 全部書籍</a></p>
     <div class="book-head">
-      <div><h1>${esc(c.title)}</h1><div class="meta">${esc(c.book)}<br>${esc(e.subject)}・${esc(e.grade)}・${e.type === 'Teacher Guide' ? '教師指南' : '學生讀本'}</div></div>
+      <div><h1>${esc(c.title)}</h1><div class="meta">${esc(c.book)}<br>${esc(e.subject)}・${esc(e.grade)}・${e.type === 'Teacher Guide' ? '教師手冊' : '學生讀本'}</div></div>
       <div class="panel state-box">
         <div class="row">狀態：${badge(e.state, c.label)}</div>
         <div class="row">${buttons || '<span class="meta">此狀態由 agent 推進，沒有可手動進行的操作</span>'}</div>

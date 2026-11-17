@@ -67,7 +67,7 @@ LICENSE_BODY = (
     '<p class="lede">本站是 Core Knowledge 教材的非官方、非營利正體中文翻譯改作。以下說明原著出處、授權條款與插圖來源。</p></section>'
     '<article class="prose prose--legal">'
     '<h2>原著與姓名標示</h2>'
-    '<p>本站的讀本與教師指南，翻譯並改編自美國 Core Knowledge® Foundation（核心知識基金會）出版的 '
+    '<p>本站的讀本與教師手冊，翻譯並改編自美國 Core Knowledge® Foundation（核心知識基金會）出版的 '
     'Core Knowledge History and Geography™（CKHG™）系列；Core Knowledge Science™（CKSci™）系列尚在製作中。'
     '原著由基金會以「創用 CC 姓名標示─非商業性─相同方式分享 4.0 國際」（CC BY-NC-SA 4.0）授權條款公開釋出。</p>'
     '<blockquote lang="en"><p>'+ATTRIBUTION+'</p></blockquote>'
@@ -231,7 +231,7 @@ def render_markdown(text, rewrite):
 def book_header(title, crumb, route, active, has_guide):
     """Breadcrumb plus the per-book tabs: student reader, teacher guide, gallery."""
     tabs=[]
-    for key,label,target,enabled in [('sr','學生讀本',route,True),('tg','教師指南',route+'tg/',has_guide),('gallery','圖庫',route+'gallery/',True)]:
+    for key,label,target,enabled in [('sr','學生讀本',route,True),('tg','教師手冊',route+'tg/',has_guide),('gallery','圖庫',route+'gallery/',True)]:
         if not enabled:
             tabs.append('<span class="is-disabled" aria-disabled="true">'+label+'</span>')
         elif key==active:
@@ -249,7 +249,7 @@ def book_card(unit, info):
         return ('<article class="book is-disabled" aria-disabled="true"><div class="book__cover book__cover--empty"><span>製作中</span></div>'
                 '<div class="book__body"><p class="book__unit">'+unit_label+'</p><h3>'+title+'</h3><p class="book__links"><span>尚未上線</span></p></div></article>')
     route=info['route']
-    guide='<a href="'+route+'tg/">教師指南</a>' if info['guide'] else '<span class="is-disabled" aria-disabled="true">教師指南</span>'
+    guide='<a href="'+route+'tg/">教師手冊</a>' if info['guide'] else '<span class="is-disabled" aria-disabled="true">教師手冊</span>'
     return ('<article class="book"><a class="book__cover" href="'+route+'" tabindex="-1" aria-hidden="true"><img loading="lazy" src="'+info['cover']+'" alt=""></a>'
             '<div class="book__body"><p class="book__unit">'+unit_label+'</p><h3><a href="'+route+'">'+title+'</a></h3>'
             '<p class="book__links"><a href="'+route+'">學生讀本</a>'+guide+'<a href="'+route+'gallery/">圖庫</a></p></div></article>')
@@ -347,7 +347,7 @@ def build(root,output,preview_manifest=None):
             if guide:
                 guide_text=local(root,guide).read_text()
                 guide_heading=re.search(r'^#\s+(.+)',guide_text,re.M)
-                guide_title=guide_heading[1].strip() if guide_heading else unit['title']+'｜教師指南'
+                guide_title=guide_heading[1].strip() if guide_heading else unit['title']+'｜教師手冊'
                 (folder/'tg').mkdir()
                 (folder/'tg/index.html').write_text(page(guide_title,header(active='tg')+'<article class="prose prose--guide">'+render_markdown(guide_text,functools.partial(rewrite,document=guide))+'</article>'))
             (folder/'gallery').mkdir()
@@ -374,7 +374,7 @@ def build(root,output,preview_manifest=None):
         (out/HISTORY_ROUTE.strip('/')/'index.html').write_text(page('歷史與地理｜'+SITE_NAME,
             '<section class="hero hero--subject"><p class="crumbs"><a href="/">首頁</a><span>›</span><b>歷史與地理</b></p>'
             '<p class="eyebrow">History &amp; Geography</p><h1>歷史與地理</h1>'
-            '<p class="lede">從幼兒園到八年級，依單元順序排列的學生讀本、教師指南與重繪插圖圖庫。</p>'
+            '<p class="lede">從幼兒園到八年級，依單元順序排列的學生讀本、教師手冊與重繪插圖圖庫。</p>'
             +('<nav class="chips" aria-label="快速跳到年級"><span class="chips__label">快速跳到</span>'+''.join(chips)+'</nav>' if chips else '')+'</section>'+''.join(sections),'list'))
 
         label=SITE_NAME+('｜本機預覽' if preview_manifest else '')

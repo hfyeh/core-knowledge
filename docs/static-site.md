@@ -16,11 +16,11 @@ npm run dev        # build dist/ with scripts/build_site.py, then `wrangler dev`
 - 首頁 `/`：兩個學科區塊。「歷史與地理」可進入；「科學」尚未完成，顯示為不可點擊。
 - `/history-geography/`：依 `History & Geography/INDEX.md` 的年級與單元順序列出全部書目；尚未完成重繪的單元顯示為不可點擊的「製作中」卡片。
 - `/license/`：版權宣告（原著姓名標示、CC BY-NC-SA 4.0、插圖來源、商標）；內容寫在 `scripts/build_site.py` 的 `LICENSE_BODY`，頁首與頁尾都有連結。
-- 每本書 `/books/<id>/`：分頁依序為學生讀本、教師指南（`tg/`）、圖庫（`gallery/`）。TG 取自索引同一列的教師指南連結，只隨已發布的書一起發布。
+- 每本書 `/books/<id>/`：分頁依序為學生讀本、教師手冊（`tg/`）、圖庫（`gallery/`）。TG 取自索引同一列的教師手冊連結，只隨已發布的書一起發布。
 
 Python Markdown 使用 tables、footnotes、toc 與中文 slug。圖片依內容 hash 命名並去重，連結轉成網站路徑。任何缺圖、校驗不符、站內失效連結／錨點、超過 Pages 上限的資產都讓建置失敗，保留前一次成功的本機輸出。
 
-預設只納入共用書本帳本 `docs/books.json` 中 狀態為 `published`（已發布）的文件；在管理頁「撤回」後回到「已審核」，下次建置就不再收錄。歷史地理讀本另須有狀態為 `complete` 的 redraw manifest，且新圖、引用與驗收證據相符；教師指南需自身已發布且所屬讀本已發布。Science 目前不公開。尚未重繪的書、原圖、Gemini 母圖、對話／提示詞、開發紀錄不複製到公開網站。新增完成紀錄後，下次建置自動納入該書。
+預設只納入共用書本帳本 `docs/books.json` 中 狀態為 `published`（已發布）的文件；在管理頁「撤回」後回到「已審核」，下次建置就不再收錄。歷史地理讀本另須有狀態為 `complete` 的 redraw manifest，且新圖、引用與驗收證據相符；教師手冊需自身已發布且所屬讀本已發布。Science 目前不公開。尚未重繪的書、原圖、Gemini 母圖、對話／提示詞、開發紀錄不複製到公開網站。新增完成紀錄後，下次建置自動納入該書。
 
 完成旗標寫入前，本機驗收可用：
 
