@@ -217,10 +217,6 @@ def placeholders(root, book):
     return len(re.findall(r'<!--\s*figure\b', local(root, book).read_text()))
 
 
-def originals_in_history(root, manifest):
-    paths = manifest.get('original_paths') or []
-    return bool(paths) and bool(git(root, 'log', '--all', '--format=%H', '--', *paths).strip())
-
 
 def verify(root, manifest):
     from PIL import Image
@@ -322,9 +318,9 @@ def main():
     parser.add_argument('--drop-unreferenced', action='store_true', help='rebaseline: also drop slots whose image the text no longer uses')
     parser.add_argument('--book')
     parser.add_argument('--manifest')
-    parser.add_argument('--audit')
+    parser.add_argument('--audit', help=argparse.SUPPRESS)
     parser.add_argument('--defer-history', action='store_true',
-                        help='Explicitly keep original images in history (also the default when no --audit is given)')
+                        help=argparse.SUPPRESS)
     args = parser.parse_args()
     root = args.repo.resolve()
     registry_path = root / REGISTRY
@@ -379,23 +375,20 @@ def main():
             left = placeholders(root, manifest['book'])
             if left:
                 raise ValueError(f'{left} <!-- figure --> placeholder(s) remain; replace each with an image or remove it')
-            # History cleanup only runs when the user asks for it (`--audit` after purge.py).
-            # Without an audit: nothing to clean -> complete; originals still in Git -> history_deferred.
-            if not args.audit and not originals_in_history(root, manifest):
+            if not args.audit and not args.defer_history:
                 manifest['status'] = 'complete'
                 manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
                 dump(manifest_path, manifest)
                 registry['books'][manifest['book']] = {
                     'status': 'complete', 'run_id': manifest['run_id'], 'manifest': args.manifest,
-                    'history': 'no_original_images_in_git',
                     'book_sha256': digest(local(root, manifest['book'])), 'manifest_sha256': digest(manifest_path)}
                 dump(registry_path, registry)
                 result['book_state'] = advance_state(root, manifest['book'])
                 result.update(commit_trailers=[f"Redraw-Book: {manifest['book']}", f"Redraw-Run: {manifest['run_id']}"],
-                              state='prepared (no original images in Git history); not complete until the scoped commit exists')
+                              state='prepared; not complete until the scoped commit exists')
                 print(json.dumps(result, ensure_ascii=False, indent=2))
                 return
-            if not args.audit or args.defer_history:
+            if args.defer_history:
                 manifest['status'] = 'history_deferred'
                 manifest['verification'] = dict(manifest.get('verification', {}), scripted=result)
                 dump(manifest_path, manifest)

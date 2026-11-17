@@ -275,8 +275,7 @@ def build(root,output,preview_manifest=None):
             if state.get('state')!='published' or not ledger_lib.redrawable(state):
                 continue
             entry=registry.get(book,{})
-            # Original images left in Git history (history_deferred) never reach the site; only new art does.
-            if entry.get('status') not in ('complete','history_deferred') or not completion_valid(root,book,entry):
+            if entry.get('status')!='complete' or not completion_valid(root,book,entry):
                 raise ValueError('Published book has missing/changed artwork or evidence: '+book)
             records.append((book,json.loads(local(root,entry['manifest']).read_text())))
     records.sort(key=lambda r:r[0])

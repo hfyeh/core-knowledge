@@ -215,7 +215,10 @@ class WorkflowTests(unittest.TestCase):
         self.ledger({book: 'translated'}, subject='History & Geography')
         return book
 
-    def test_prepare_complete_without_audit_completes_when_no_originals_in_git(self):
+    def test_prepare_complete_rejects_placeholders_and_completes_without_audit(self):
+        self.write('old.png', 'ORIGINAL')
+        self.git('add', 'old.png')
+        self.git('commit', '-qm', 'original')
         book = self.completion_fixture('<!-- figure -->\n![new](new.png)\n')
         failed = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json', ok=False)
         self.assertIn('placeholder', failed.stderr)
@@ -223,16 +226,8 @@ class WorkflowTests(unittest.TestCase):
         result = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json')
         self.assertIn('Redraw-Run: no-audit-run', result['commit_trailers'])
         entry = json.loads((self.root / 'docs/redraw/registry.json').read_text())['books'][book]
-        self.assertEqual((entry['status'], entry['history']), ('complete', 'no_original_images_in_git'))
-
-    def test_prepare_complete_without_audit_defers_when_originals_are_in_git(self):
-        self.write('old.png', 'ORIGINAL')
-        self.git('add', 'old.png')
-        self.git('commit', '-qm', 'original')
-        book = self.completion_fixture('![new](new.png)\n')
-        self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json')
-        entry = json.loads((self.root / 'docs/redraw/registry.json').read_text())['books'][book]
-        self.assertEqual(entry['status'], 'history_deferred')
+        self.assertEqual(entry['status'], 'complete')
+        self.assertEqual(json.loads((self.root / 'docs/books.json').read_text())['books'][book]['state'], 'review')
 
     def test_old_trailer_cannot_prove_uncommitted_repair_complete(self):
         from PIL import Image

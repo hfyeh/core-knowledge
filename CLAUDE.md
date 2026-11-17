@@ -6,11 +6,11 @@ The local admin (`npm run admin`, see [docs/admin.md](docs/admin.md)) lets the u
 
 # Book image redraws
 
-For each single-book redraw, follow [skills/ck-redraw/SKILL.md](skills/ck-redraw/SKILL.md). It defines selection/resume, the Chrome extension → Gemini route (ChatGPT extension for Codex; Claude in Chrome for Claude Code), context-based original illustrations, verification, a scoped commit, and exact-path history cleanup only on request.
+For each single-book redraw, follow [skills/ck-redraw/SKILL.md](skills/ck-redraw/SKILL.md). It defines selection/resume, the Chrome extension → Gemini route (ChatGPT extension for Codex; Claude in Chrome for Claude Code), context-based original illustrations, verification, and a scoped commit.
 
-Most books ck-redraw now picks are text-only translations with `<!-- figure -->` markers; it plans every image from the text. The user authorized a scoped commit after each completed book. Original-image history cleanup (local `git filter-branch`, removing the original image objects) runs only when the user asks for it; the default sequence is artwork/link verification → commit. Preserve other books and unrelated work; this does not authorize remote rewriting or push.
+Most books ck-redraw now picks are text-only translations with `<!-- figure -->` markers; it plans every image from the text. The user authorized a scoped commit after each completed book; the sequence is artwork/link verification → commit. Preserve other books and unrelated work; this does not authorize remote rewriting or push.
 
-Skill authoring/testing alone must not start another book or rewrite history.
+Skill authoring/testing alone must not start another book.
 
 Generated HTML belongs in ignored `dist/`, built by `scripts/build_site.py`. GitHub Actions builds it and deploys it to Cloudflare Workers (static assets); commit only source inputs and build configuration. See [docs/static-site.md](docs/static-site.md).
 
