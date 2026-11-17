@@ -22,9 +22,9 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
    python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" next
    ```
 
-   預設只處理 `History & Geography/INDEX.md`（相容舊版根目錄 `INDEX.md`）列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。新書只從共用書本帳本 `docs/books.json` 中狀態為 **已翻譯（`translated`）** 的讀本選取（狀態機見 `scripts/books.py`）。**本 skill 不適用於 Science 與教師指南**：`start --book` 會拒絕它們。
-3. `resume`、`resume_commit`、`repair_completion` 優先於新書。先讀該 run 的 manifest；完成旗標不代表工作已提交。`reopen` 表示已完成的書被改回「已翻譯」（例如重新翻譯成純文字），沿用同一個 manifest 把 `status` 改回 `in_progress`，保留仍適用的新圖，為正文與 `<!-- figure -->` 標記補畫。`repair_completion` 先核對變更原因，保留使用者後續修改。
-4. 只有 `unstarted` 才執行同一腳本的 `start`。它建立 `docs/redraw/books/<book-id>/manifest.json`；進度只記在這份 manifest，書本生命週期只記在 `docs/books.json`。**大部分新書是零圖片的純文字譯本**（ck-trans 預設輸出，圖片位置只留 `<!-- figure -->`／`<!-- figure: cover -->` 標記）；它們照常被選取，`next` 會回報 `existing_images` 與 `figure_placeholders` 數。沒有符合範圍的書時直接回報。
+   預設只處理 `History & Geography/INDEX.md` 列出的**歷史地理學生讀本**，幼兒園 → Grade 1 → … → Grade 8；同年級依索引列順序，不依檔名字典排序。新書只從共用書本帳本 `docs/books.json` 中狀態為 **已翻譯（`translated`）** 的讀本選取（狀態機見 `scripts/books.py`）。**本 skill 不適用於 Science 與教師指南**：`start --book` 會拒絕它們。
+3. `resume`、`resume_commit`、`repair_completion` 優先於新書。先讀該 run 的 manifest；完成旗標不代表工作已提交。已完成的書被改回「已翻譯」（例如重新翻譯成純文字）時也回報 `resume`：執行 `start` 把該 manifest 改回 `in_progress`，保留仍適用的新圖，為正文與 `<!-- figure -->` 標記補畫。`repair_completion` 先核對變更原因，保留使用者後續修改。
+4. `unstarted`（或上述重新開啟的 `resume`）執行同一腳本的 `start`。它建立 `docs/redraw/books/<book-id>/manifest.json`；進度只記在這份 manifest，書本生命週期只記在 `docs/books.json`。**大部分新書是零圖片的純文字譯本**（ck-trans 預設輸出，圖片位置只留 `<!-- figure -->`／`<!-- figure: cover -->` 標記）；它們照常被選取，`next` 會回報 `existing_images` 與 `figure_placeholders` 數。沒有符合範圍的書時直接回報。
 5. 完成紀錄的權威與中斷規則見 [references/state.md](references/state.md)。GK U1 試作的 manifest 在 `docs/redraw-pilot/ckhg-gk-u1/`；不要重跑試作或使用硬編碼的「永遠跳過第一本」。
 
 ## 設計與繪圖
@@ -46,14 +46,14 @@ description: Use when the user asks Codex or Claude Code to redraw the next Core
 
     它把 manifest 內每張成品轉成同名 `.webp`（品質 90）、同步改寫本書 Markdown 與 manifest 的 URL／SHA-256、驗證後刪除 PNG；重跑不會重複轉檔。之後的驗證、預覽、提交都以 WebP 為準，不提交 PNG 成品。母圖、下載檔與裁切草稿不入 Git：一律存放在已忽略的 `raw/redraw-artifacts/` 下（見 [artifacts.md](references/artifacts.md)），不要 `git add -f`；manifest 仍記錄其路徑、提示詞與對話 URL。
 
-    接著執行 `workflow.py --repo <repo> verify --manifest <manifest>`。先以 `scripts/build_site.py --preview-manifest <manifest>` 產生本機預覽，再以 Chrome 實際開啟閱讀頁與總覽，驗證內容區的圖片數、載入、章節錨點、表格及裁切，保存截圖。這一步不產生 commit。
+    接著執行 `workflow.py --repo <repo> verify --manifest <manifest>`。先以 `scripts/build_site.py --preview-manifest <manifest>` 產生本機預覽，再以 Chrome 實際開啟閱讀頁與總覽，驗證內容區的圖片數、載入、章節錨點、表格及裁切，截圖存到 `raw/redraw-artifacts/` 下（不入 Git），manifest 只記數字。這一步不產生 commit。
 12. 完成一本後執行：
 
     ```sh
     python3 "$skill_dir/scripts/workflow.py" --repo "$repo_root" prepare-complete --manifest '<manifest>'
     ```
 
-    `prepare-complete` 同時把 `docs/books.json` 中該書由 `translated`（或 `revision`）改為 **待審核（`review`）**；人工審核通過為「已審核」，在管理頁按「發布」後才會變成「已發布」並出現在公開網站。將該書、其 WebP 新圖、manifest、`docs/books.json`、驗收紀錄加入同一個 scoped commit（母圖不入庫）；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。**提交後 HEAD 的 manifest 與工作檔相同，才算完成。**提交前先看 `git diff --cached --name-only` 與 `docs/books.json` 的實際差異：其他 session 可能同時暫存了檔案或改了帳本，只提交本書的變更（必要時用暫時 index），保留他們的工作。
+    `prepare-complete` 同時把 `docs/books.json` 中該書由 `translated`（或 `revision`）改為 **待審核（`review`）**；人工審核通過為「已審核」，在管理頁按「發布」後才會變成「已發布」並出現在公開網站。將該書、其 WebP 新圖、manifest、`docs/books.json` 加入同一個 scoped commit（母圖與截圖不入庫）；HTML 由共用 builder 產生於忽略的 `dist/`，由 GitHub Actions 建置及部署 Cloudflare，不提交 HTML。**提交後 HEAD 的 manifest 與工作檔相同，才算完成。**提交前先看 `git diff --cached --name-only` 與 `docs/books.json` 的實際差異：其他 session 可能同時暫存了檔案或改了帳本，只提交本書的變更（必要時用暫時 index），保留他們的工作。
 13. 提交後驗證：`git status` 中本書 manifest 已乾淨、新圖與引用完整、正式建置成功、tracked index 無本次遺漏，其他工作仍保留；再執行 `next` 確認選書不會重複本書。只回報下一本名稱，不開始下一本。
 
 使用者已授權此 repo **每本完成後的 scoped commit**，無須重問；這不包括 push、force-push、改動遠端或刪除其他書的資料。工具自動審核若拒絕某操作，保留可接續進度並採安全替代；不可換通道繞過拒絕。

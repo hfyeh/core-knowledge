@@ -41,9 +41,7 @@ def git(root, *args):
 
 def catalog(root):
     entries, seen, grade = [], set(), None
-    index = root / 'INDEX.md'
-    if not index.is_file():
-        index = root / 'History & Geography/INDEX.md'
+    index = root / 'History & Geography/INDEX.md'
     for line in index.read_text().splitlines():
         if line.startswith('## Kindergarten'):
             grade = 0
@@ -99,7 +97,7 @@ def inventory(root, book):
         if not parts.scheme and not parts.netloc:
             path = local(root, str(Path(book).parent / unquote(parts.path)))
             item['old_local_path'] = path.relative_to(root).as_posix()
-    return {'schema': 1, 'book': book, 'source_markdown_sha256': digest(source), 'items': parser.items}
+    return {'schema': 1, 'book': book, 'items': parser.items}
 
 
 def committed(root, manifest_rel):
@@ -147,8 +145,8 @@ def select(root):
         if manifest.get('status') != 'complete':
             pending.append(dict(entry, reason='resume', manifest=rel))
         elif state == 'translated':
-            # Sent back to `translated` (e.g. re-translated text-only): the finished run reopens.
-            pending.append(dict(entry, reason='reopen', manifest=rel,
+            # Sent back to `translated` (e.g. re-translated text-only): `start` reopens the finished run.
+            pending.append(dict(entry, reason='resume', manifest=rel,
                                 figure_placeholders=ledger_lib.figure_placeholders(root, book)))
         elif not committed(root, rel):
             pending.append(dict(entry, reason='resume_commit', manifest=rel))
@@ -286,7 +284,14 @@ def main():
             choice = {'book': args.book, 'reason': 'resume', 'manifest': known} if known else {'book': args.book, 'reason': 'unstarted'}
         else:
             choice = select(root)
-        if choice['book'] is None or choice['reason'] != 'unstarted':
+        if choice['book'] is not None and choice['reason'] == 'resume' and choice.get('manifest'):
+            manifest_path = local(root, choice['manifest'])
+            manifest = json.loads(manifest_path.read_text())
+            if manifest.get('status') == 'complete':
+                manifest['status'] = 'in_progress'
+                dump(manifest_path, manifest)
+            result = choice
+        elif choice['book'] is None or choice['reason'] != 'unstarted':
             result = choice
         else:
             book = choice['book']
@@ -296,9 +301,7 @@ def main():
             if manifest_file.exists():
                 raise ValueError('A manifest for another run already exists: ' + manifest_rel)
             manifest = inventory(root, book)
-            manifest.update(book_id=book_id, run_id=str(uuid.uuid4()), status='in_progress', batches=[],
-                            owned_tracked_paths=[book, ledger_lib.LEDGER, manifest_rel],
-                            original_paths=sorted({i['old_local_path'] for i in manifest['items'] if i.get('old_local_path')}))
+            manifest.update(run_id=str(uuid.uuid4()), status='in_progress', batches=[])
             dump(manifest_file, manifest)
             result = dict(choice, manifest=manifest_rel)
     else:

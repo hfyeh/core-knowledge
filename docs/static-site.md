@@ -36,7 +36,7 @@ python3 scripts/build_site.py --preview-manifest 'docs/redraw/books/<book-id>/ma
 
 GitHub Actions 不執行 Gemini 繪圖或 filter-branch，也不把 HTML commit 回 Git。
 
-Repository：`https://github.com/hfyeh/core-knowledge`（private），預設分支 `master`。生成的讀本 HTML 已用 filter-branch 清除歷史及舊 blob，稽核見 `docs/redraw/html-history-cleanup.json`；使用者指定 games 內容不動。
+Repository：`https://github.com/hfyeh/core-knowledge`（private），預設分支 `master`。生成的讀本 HTML 不提交進 Git；使用者指定 games 內容不動。
 
 ### 從 Pages 遷移（2026-11-15 完成）
 

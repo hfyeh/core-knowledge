@@ -8,7 +8,7 @@
 2. 依工具 schema 列出當次可用分頁（如 `tabs_context_mcp`），選取與任務有關的 Gemini 頁，或用支援的建頁／導航工具開啟 `https://gemini.google.com/app`。分頁 ID 從當次結果取得；使用者 profile／帳戶仍須核對。
 3. 透過當前工具支援的頁面讀取、尋找控制項、輸入、點擊與截圖能力操作。重新讀取頁面後才使用 element reference；只有工具允許時才以頁面 JavaScript 讀取 DOM 及圖片載入資訊。登入或 CAPTCHA 交由使用者處理。
 4. 工具未啟用或無法連線時，保存進度並回報實際錯誤；讓使用者透過 `/chrome` 檢查連線，或以 `claude --chrome` 啟動。不要自行修改全域設定或安裝外掛。若目前工具沒有可用的必要功能，明確記錄缺少哪一項能力，不假裝已驗收。
-5. 下載使用 Gemini 頁面上的原尺寸下載按鈕，再用 Bash／Python 查驗本機實際下載檔。截圖用目前 Chrome 工具支援的保存方式寫入本書驗收目錄。長等待分段處理；斷線後重新列分頁、讀取 manifest，確認原請求是否完成再重送。
+5. 下載使用 Gemini 頁面上的原尺寸下載按鈕，再用 Bash／Python 查驗本機實際下載檔。截圖用目前 Chrome 工具支援的保存方式存到 `raw/redraw-artifacts/docs/redraw/books/<book-id>/verification/`（不入 Git）。長等待分段處理；斷線後重新列分頁、讀取 manifest，確認原請求是否完成再重送。
 
 設定與技能探索方式依 [Claude Code Chrome 文件](https://code.claude.com/docs/en/chrome) 與 [Claude Code skills 文件](https://code.claude.com/docs/en/skills)。這個 repo 的 `.claude/skills/ck-redraw` symlink 讓 `/ck-redraw` 載入同一份來源。
 
@@ -73,7 +73,7 @@
 
 ## 下載：先證明是哪張圖
 
-1. 看到本批生成圖及下載按鈕後，先落盤 `{batch_id, prompt, conversation_url, download_requested_at, existing_downloads}`。existing_downloads 包含檔名、mtime 與 size；不要將 URL 尚未成形的空白 app 頁當成成功對話。
+1. 看到本批生成圖及下載按鈕後，先把 `prompt`、`conversation`、`download_requested_at` 寫進 manifest 的這一批；按下載前在本機另記下載資料夾現有檔案（只供比對，不寫進 manifest）。不要將 URL 尚未成形的空白 app 頁當成成功對話。
 2. 按本批的「下載原尺寸圖片」，保持頁面直到下載確實完成；不要按完就切換／關閉。可使用所選工具明確支援的 download API；沒有時由本機檔案檢查確認下載。Codex 不要讓超過 node tool timeout 的 `waitForEvent` 重設整個 kernel。
 3. 下載目錄使用實際使用者路徑。在本機檔案系統找這次新增／改變的 Gemini 圖片，排除 `.crdownload`／暫存檔，確認大小穩定且能解碼。一次只啟動一個待收取下載；候選不唯一時辨認後再存，不猜最新檔案就是本批。
 4. 複製原檔至該書 `source/<batch-id>.png`，計算 hash，再更新 manifest 為 downloaded。不要只截圖當最後素材，也不要把舊下載誤配給新批次。

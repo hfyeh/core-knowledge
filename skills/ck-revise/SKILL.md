@@ -43,7 +43,7 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
 
 ## 完成
 
-1. 有新位置時，manifest 的瀏覽器驗收數字會不符：以 `python3 scripts/build_site.py --preview-manifest '<manifest>'` 建預覽，用 Chrome 開閱讀頁與圖庫實測，更新 manifest 的 `verification.browser`（`images`、`gallery_cards`、`unloaded`、`brokenAnchors`、`checked_at`、`screenshots`）。只改既有圖時也要開預覽檢查被改的圖。
+1. 有新位置時，manifest 的瀏覽器驗收數字會不符：以 `python3 scripts/build_site.py --preview-manifest '<manifest>'` 建預覽，用 Chrome 開閱讀頁與圖庫實測（截圖存到 `raw/redraw-artifacts/`，不入 Git），更新 manifest 的 `verification.browser`（`images`、`gallery_cards`、`unloaded`、`brokenAnchors`、`checked_at`、`screenshots`）。只改既有圖時也要開預覽檢查被改的圖。
 2. `python3 scripts/reviews.py finish --book '<book>'`：所有註記 `done` 才會成功；它再驗證一次並把狀態改回 `review`。有 `failed` 時不要 finish，書維持 `revision`，照樣提交已完成的部分並回報。
 3. 只 `git add` `finish` 輸出的 `paths`、本次新增／刪除的插圖檔，commit 訊息例如 `Revise <book> artwork per review notes`，不 push。不需要 filter-branch（被取代的是自己生成的圖）。
 

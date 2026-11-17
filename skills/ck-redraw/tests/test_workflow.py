@@ -46,7 +46,8 @@ class WorkflowTests(unittest.TestCase):
             'u2': 'History & Geography/Kindergarten/GKS_U2_SR.md',
             'u10': 'History & Geography/Kindergarten/U10_SR.md',
         }
-        self.write('INDEX.md', '## Grade 1\n| [學生讀本](<' + paths['g1'] + '>) |\n## Kindergarten\n' + '\n'.join('| [學生讀本](<' + paths[k] + '>) |' for k in ['u1', 'u2', 'u10']))
+        rel = lambda p: p.replace('History & Geography/', '')
+        self.write('History & Geography/INDEX.md', '## Grade 1\n| [學生讀本](<' + rel(paths['g1']) + '>) |\n## Kindergarten\n' + '\n'.join('| [學生讀本](<' + rel(paths[k]) + '>) |' for k in ['u1', 'u2', 'u10']))
         for path in paths.values():
             self.write(path, '# Book\n![figure](images/original.png)\n')
         self.ledger({p: 'translated' for p in paths.values()})
@@ -87,16 +88,6 @@ class WorkflowTests(unittest.TestCase):
         paths = self.catalog()
         self.run_manifest(paths['u2'], status='verified', run_id='two')
         self.assertEqual(self.run_script('workflow.py', 'next')['book'], paths['u2'])
-
-    def test_series_index_with_relative_links_resumes_pending_run(self):
-        paths = self.catalog()
-        index = self.root / 'INDEX.md'
-        self.write('History & Geography/INDEX.md', index.read_text().replace('History & Geography/', ''))
-        index.unlink()
-        self.run_manifest(paths['g1'], status='in_progress', run_id='one')
-        choice = self.run_script('workflow.py', 'next')
-        self.assertEqual(choice['book'], paths['g1'])
-        self.assertEqual(choice['reason'], 'resume')
 
     def test_inventory_finds_reference_images_html_and_plain_image_links(self):
         path = 'History & Geography/Kindergarten/U2_SR.md'
@@ -142,7 +133,8 @@ class WorkflowTests(unittest.TestCase):
         self.git('mv', old, new)
         manifest['book'] = new
         self.write(proof, json.dumps(manifest))
-        self.write('INDEX.md', (self.root / 'INDEX.md').read_text().replace(old, new))
+        index = self.root / 'History & Geography/INDEX.md'
+        self.write('History & Geography/INDEX.md', index.read_text().replace(old.replace('History & Geography/', ''), new.replace('History & Geography/', '')))
         self.ledger({p: ('review' if p == new else 'translated') for p in [new if p == old else p for p in paths.values()]})
         self.assertEqual(self.run_script('workflow.py', 'next')['reason'], 'resume_commit')
         self.git('add', '.')
@@ -171,7 +163,7 @@ class WorkflowTests(unittest.TestCase):
         Image.new('RGB', (8, 8), 'blue').save(image)
         self.git('add', '.')
         self.git('commit', '-qm', 'fixture')
-        manifest = {'book': book, 'run_id': 'external-run', 'original_paths': [], 'items': [{'slot_id': 'one', 'old_url': 'https://example.invalid/old.png', 'new_url': 'new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}]}
+        manifest = {'book': book, 'run_id': 'external-run', 'items': [{'slot_id': 'one', 'old_url': 'https://example.invalid/old.png', 'new_url': 'new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}]}
         self.write('manifest.json', json.dumps(manifest))
         failed = self.run_script('workflow.py', 'prepare-complete', '--manifest', 'manifest.json', ok=False)
         self.assertIn('browser QA', failed.stderr)
@@ -191,7 +183,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_zero_image_book_is_selected_and_started(self):
         book = 'History & Geography/Kindergarten/U1_SR.md'
-        self.write('INDEX.md', '## Kindergarten\n| [學生讀本](<' + book + '>) |\n')
+        self.write('History & Geography/INDEX.md', '## Kindergarten\n| [學生讀本](<' + book.replace('History & Geography/', '') + '>) |\n')
         self.write(book, '# Book\n\n<!-- figure: cover -->\n\nText.\n\n<!-- figure -->\n')
         self.ledger({book: 'translated'})
         self.git('add', '.')
@@ -201,14 +193,16 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual((choice['existing_images'], choice['figure_placeholders']), (0, 2))
         started = self.run_script('workflow.py', 'start')
         manifest = json.loads((self.root / started['manifest']).read_text())
-        self.assertEqual((manifest['items'], manifest['original_paths']), ([], []))
+        self.assertEqual((manifest['items'], manifest['status']), ([], 'in_progress'))
 
-    def test_finished_book_sent_back_to_translated_reopens(self):
+    def test_finished_book_sent_back_to_translated_is_resumed_and_reopened_by_start(self):
         paths = self.catalog()
         self.write(paths['u1'], '# Book\n<!-- figure -->\n')
         self.run_manifest(paths['u1'], status='complete', run_id='done')
         choice = self.run_script('workflow.py', 'next')
-        self.assertEqual((choice['book'], choice['reason'], choice['figure_placeholders']), (paths['u1'], 'reopen', 1))
+        self.assertEqual((choice['book'], choice['reason'], choice['figure_placeholders']), (paths['u1'], 'resume', 1))
+        self.run_script('workflow.py', 'start')
+        self.assertEqual(json.loads((self.root / choice['manifest']).read_text())['status'], 'in_progress')
 
     def completion_fixture(self, text):
         from PIL import Image
@@ -216,7 +210,7 @@ class WorkflowTests(unittest.TestCase):
         self.write(book, text)
         image = self.root / 'new.png'
         Image.new('RGB', (8, 8), 'blue').save(image)
-        manifest = {'book': book, 'run_id': 'run-1', 'original_paths': ['old.png'], 'items': [{'slot_id': 'one', 'old_url': 'new:one', 'new_url': 'new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}], 'verification': {'browser': {'images': 1, 'unloaded': 0, 'brokenAnchors': [], 'gallery_cards': 1}}}
+        manifest = {'book': book, 'run_id': 'run-1', 'items': [{'slot_id': 'one', 'old_url': 'new:one', 'new_url': 'new.png', 'sha256': hashlib.sha256(image.read_bytes()).hexdigest(), 'visual_review': {'status': 'pass'}}], 'verification': {'browser': {'images': 1, 'unloaded': 0, 'brokenAnchors': [], 'gallery_cards': 1}}}
         self.write('manifest.json', json.dumps(manifest))
         self.ledger({book: 'translated'}, subject='History & Geography')
         return book
