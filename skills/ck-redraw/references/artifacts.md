@@ -10,6 +10,8 @@
 
 - 沿用 GK U1 的固定風格描述，保留跨書一致性：`Warm contemporary children's atlas illustration, crisp shapes with subtle gouache texture, natural colors, clear silhouettes and age-appropriate scientific details.` 題材與人物細節可以改，核心風格不改成寫實敘事繪本、厚重水粉或深褐紙張質感。使用者另指定風格時依新指示調整。
 - 提示詞交代主體、環境、辨識特徵、構圖與必要標示；不要求模仿原圖、特定攝影作品或藝術家。
+- **只寫要畫什麼，不寫不要畫什麼的具體物件或字。** 寫出的禁止對象反而會被畫進去：古羅馬寫「no minarets」時，三次都出現宣禮塔；改寫成「古典羅馬式建築：白色列柱神廟、凱旋門、紅瓦屋頂」才正確。錯字也一樣，只描述正確字形的部件（例如「樁：左木右舂」），不寫出錯字。少數通用護欄（`No blood, no injuries` 這類）可以保留。
+- 結尾寫 `No panel titles, captions or panel numbers anywhere; write text only where a panel explicitly lists labels, spelled exactly as given.`；只寫「Spell every label exactly as given」時，Gemini 曾在每格加上英文標題。
 - 成品預設為滿版：每個有用格的自然場景延伸到四邊，沒有白邊、有色邊條、紙張邊、暈染留白或相框；物件圖也使用延伸到四邊的地面／環境。浮水印留白只放在會被丟棄的格或單幅右側區，不混入成品。依實際分隔線裁掉母圖格線／邊條，逐張檢查四邊與主體完整；不能假設 Gemini 遵守平均分格，也不能用 object-fit 裁掉重要內容來掩蓋圖檔的留邊。
 - 組合母圖的**最右下格固定是可丟棄的填充格，不安排素材**：3×2 最多5張、2×2最多3張。提示詞寫 `ONE landscape 3:2 image as a strict grid of SIX equal-sized panels: 3 columns by 2 rows, the bottom row also has exactly 3 panels of the same width as the top row`，右下格寫 `BOTTOM RIGHT: a simple filler panel with no people: just a calm plain blue sky with one small white cloud.`（2×2 同理）。要求「全白留白格」時，Gemini 約半數會把下排合併成兩個寬格、浮水印落進成品格；改成填充畫面後照格子畫。分格時永不採用填充格。少量尾批的多餘格同樣畫填充畫面。正文與測驗使用相同的新動物圖可減少辨識落差。
 - 單幅圖在**右側預留整段空白裁切區**，預設25%寬度，所有主體完整位於左側75%。依目標成品比例推算整張母圖比例，例如3:2成品可生成2:1母圖。先檢視實際邊界再裁切，不能切掉主體。
