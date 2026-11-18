@@ -468,7 +468,7 @@
 
 只要展開世界地圖仔細端詳，你就會發現澳洲是一座浩瀚的巨大島嶼。它極為獨特，因為它既是一座四面環海的宏偉海島，同時也是一個獨立國家，更單獨構成了一座大洲。
 
-![澳洲紐澳軍團日莊嚴紀念](images/CKHG_GK_U1_redrawn/ch09_australia_anzac_day-r1.webp)
+![澳洲紐澳軍團日莊嚴紀念](images/CKHG_GK_U1_redrawn/ch09_australia_anzac_day-r2.webp)
 
 *▲ 每年 4 月 25 日莊嚴舉行的「紐澳軍團日」（Anzac Day）。*
 

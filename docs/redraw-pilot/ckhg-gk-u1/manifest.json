@@ -1284,7 +1284,7 @@
       "index": 66,
       "old_url": "images/CKHG_GK_U1/ch09_australia_anzac_day.jpg",
       "alt": "澳洲紐澳軍團日莊嚴紀念",
-      "new_url": "images/CKHG_GK_U1_redrawn/ch09_australia_anzac_day-r1.webp",
+      "new_url": "images/CKHG_GK_U1_redrawn/ch09_australia_anzac_day-r2.webp",
       "brief": "Anzac Day dawn remembrance in Australia: families and veterans quietly gathered at a simple memorial, wreaths and warm dawn light. No battle or celebratory fireworks.",
       "reuse_from": null,
       "status": "ready",
@@ -1292,14 +1292,14 @@
         832,
         838
       ],
-      "batch": "revise-n6-35",
-      "sha256": "bb4bcbb4386b704a1000d56ec930f9ffe0902890d36d6f27a52c50ba8180f771",
+      "batch": "revise-n30-56",
+      "sha256": "aebf9e8ab0c7ba3a393c52f3b8afb67df90a60acbce0ca6ec1c992802859463b",
       "final_alt": "澳洲紐澳軍團日莊嚴紀念",
       "slot_id": "image-0067",
       "kind": "image",
       "visual_review": {
         "status": "pass",
-        "notes": "Local edit compared with previous version: only the English title in the sky was removed and filled with matching sunrise sky; memorial, wreaths, people, trees, colors and rounded-corner framing unchanged. No text remains (memorial plaque blank as before). Right padding strip cropped; bottom-right corner checked, no watermark."
+        "notes": "Removed cream outer border and rounded corners by extending eucalyptus trees, foliage, sunrise sky, ground, and shadows full-bleed to all 4 edges; monument, wreaths, people, composition, and colors preserved; right-side white crop margin and 5px seam trimmed; no watermark."
       }
     },
     {
@@ -2758,6 +2758,17 @@
       ],
       "status": "accepted",
       "note": "n28"
+    },
+    {
+      "id": "revise-n30-56",
+      "prompt": "Edit the attached image. The illustration on the left 75% has a thin cream-colored outer border with rounded corners, and the right 25% of the image is a solid pure white margin. Remove the cream-colored outer border and rounded corners around the illustration by extending the eucalyptus trees, foliage, sunrise sky, ground, and shadows seamlessly to fill the entire left 75% square frame edge-to-edge with sharp 90-degree corners (flush with the top, left, and bottom edges of the image, and flush with the vertical boundary of the right 25% white margin). Keep the war memorial monument, wreaths, all people, their clothing and faces, all existing composition, shapes, details, gouache texture, and colors completely unchanged. Keep the right 25% margin completely solid pure white.",
+      "conversation": "https://gemini.google.com/app/b70f4d66786b95b3",
+      "source": "/home/sharefun/Sources/core-knowledge/raw/redraw-artifacts/revise-gk-u1/n30_anzac_final.png",
+      "items": [
+        "image-0067"
+      ],
+      "status": "accepted",
+      "note": "n30"
     }
   ],
   "verification": {
