@@ -406,7 +406,7 @@
 
 除了雄偉壯觀的人類遺跡，大自然的奇珍同樣令人稱奇。舉世皆知的大貓熊只原生棲息在中國深山竹林之中。大貓熊是黑白雙色毛皮的珍稀熊科動物，牠們在竹林深處的大半日常時光，不是悠哉爬樹嬉戲，就是大口大口津津有味地咀嚼著翠綠新鮮的竹子。
 
-![嗅覺靈敏的馬來貘](images/CKHG_GK_U1_redrawn/ch08_malayan_tapir-r1.webp)
+![嗅覺靈敏的馬來貘](images/CKHG_GK_U1_redrawn/ch08_malayan_tapir-r2.webp)
 
 *▲ 原生於東南亞熱帶雨林深處的長鼻珍獸——馬來貘。*
 
@@ -474,31 +474,31 @@
 
 每年的 4 月 25 日，當地都會莊嚴舉行「紐澳軍團日」（Anzac Day）。這個全國紀念日是為了緬懷在戰火中英勇奮戰的澳洲與紐西蘭將士。這是一個人人低頭致敬、誠心道謝的感恩之日。
 
-![神聖壯麗的烏魯魯巨石](images/CKHG_GK_U1_redrawn/ch09_uluru_rock-r1.webp)
+![神聖壯麗的烏魯魯巨石](images/CKHG_GK_U1_redrawn/ch09_uluru_rock-r2.webp)
 
 *▲ 澳洲內陸紅色荒漠腹地的龐大砂岩巨石——烏魯魯巨石（Uluru Rock）。*
 
 在澳洲內陸廣袤荒涼的紅色沙漠腹地，孤傲地矗立著一塊龐大的單體砂岩巨石，稱為「烏魯魯巨石」（Uluru Rock，又稱艾爾斯岩）。澳洲的古老原住民（Aboriginal people）很早以前就給予這座巨石尊貴的名字。在原住民的傳統信仰中，這座聖石蘊藏著無與倫比的神聖力量，將他們的心靈與遠古造物的祖先精神世代相繫。
 
-![奔馳跳躍的澳洲袋鼠](images/CKHG_GK_U1_redrawn/ch09_kangaroo-r1.webp)
+![奔馳跳躍的澳洲袋鼠](images/CKHG_GK_U1_redrawn/ch09_kangaroo-r2.webp)
 
 *▲ 天賦異稟的跳躍健將——澳洲袋鼠與腹部育兒袋中的小袋鼠。*
 
 袋鼠是澳洲最著名的動物代表，牠們是天賦異稟的跳躍健將。袋鼠能夠以風馳電掣的驚人速度在莽原上跳躍飛奔。有趣的是，當牠們放慢速度想要慢步挪移時，反而必須借助粗壯有力的長尾巴作為「第五隻腳」來保持重心平穩。母袋鼠胸前生有專屬的育兒袋，專門用來妥善庇護並撫育稱為「joey」的小袋鼠寶寶。
 
-![尤加利樹上的可愛無尾熊](images/CKHG_GK_U1_redrawn/ch09_koala-r1.webp)
+![尤加利樹上的可愛無尾熊](images/CKHG_GK_U1_redrawn/ch09_koala-r2.webp)
 
 *▲ 終生偏好啃食尤加利樹葉的慵懶無尾熊（Koala）。*
 
 慵懶可愛的無尾熊生活在澳洲的尤加利樹林之間。牠們是極為專一的素食專家，終生只偏好啃食尤加利樹葉。因為樹葉本身蘊含著極為豐富的水分，無尾熊平時幾乎一輩子都不需要額外飲水。如同袋鼠一樣，母無尾熊腹部同樣長有育兒袋，能悉心呵護幼小的無尾熊幼崽平安長大。
 
-![酷寒冰封的極地大陸南極洲](images/CKHG_GK_U1_redrawn/ch09_antarctica_ice-r1.webp)
+![酷寒冰封的極地大陸南極洲](images/CKHG_GK_U1_redrawn/ch09_antarctica_ice-r2.webp)
 
 *▲ 全球最寒冷、風暴最狂暴的冰雪大陸——南極洲。*
 
 被厚厚冰層覆蓋的南極洲，是我們這趟環遊世界冒險的最後終點。南極洲是全地球溫度最低、氣候最乾燥，同時也是風暴最為狂暴肆虐的大洲。正因自然條件極度嚴苛，這裡完全沒有原生的常住居民。僅有來自世界各國的極地科學家與無畏的探險家駐紮在科考站，探索這片冰雪大陸的未知奧秘；偶爾也會有搭乘極地郵輪的觀光客前來一睹冰原風采。
 
-![南極洲冰原上的企鵝群](images/CKHG_GK_U1_redrawn/ch09_antarctic_penguins.webp)
+![南極洲冰原上的企鵝群](images/CKHG_GK_U1_redrawn/ch09_antarctic_penguins-r1.webp)
 
 *▲ 冰原上的游泳健將——南極企鵝。*
 
@@ -519,7 +519,7 @@
 
 | 編號 | 動物名稱 | 動物插圖 |
 | :---: | :--- | :---: |
-| 1 | **無尾熊 (Koala)** | ![無尾熊](images/CKHG_GK_U1_redrawn/quiz_01_koala-r1.webp) |
+| 1 | **無尾熊 (Koala)** | ![無尾熊](images/CKHG_GK_U1_redrawn/quiz_01_koala-r2.webp) |
 | 2 | **白頭海鵰 (Bald Eagle)** | ![白頭海鵰](images/CKHG_GK_U1_redrawn/quiz_02_bald_eagle.webp) |
 | 3 | **非洲象 (African Elephant)** | ![非洲象](images/CKHG_GK_U1_redrawn/quiz_03_african_elephant.webp) |
 | 4 | **鳳尾綠咬鵑 (Quetzal)** | ![鳳尾綠咬鵑](images/CKHG_GK_U1_redrawn/quiz_04_quetzal.webp) |
