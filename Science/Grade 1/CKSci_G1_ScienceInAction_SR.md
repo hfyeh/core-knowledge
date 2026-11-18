@@ -1,4 +1,4 @@
-# 科學在行動：丹妮拉與塔伊絲（Science in Action: Daniela and Thaís）
+# 科學動起來：丹妮拉與塔伊絲（Science in Action: Daniela and Thaís）
 
 <!-- figure: cover -->
 

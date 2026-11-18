@@ -1,4 +1,4 @@
-# 電腦就在我們身邊 (Computers All Around Us)
+# 電腦無處不在 (Computers All Around Us)
 
 ![封面：漢娜身旁漂浮著桌上型電腦、筆記型電腦、平板電腦和智慧型手機](images/U6_Computers_All_Around_Us_redrawn/cover.webp)
 

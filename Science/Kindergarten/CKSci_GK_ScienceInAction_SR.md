@@ -1,4 +1,4 @@
-# 科學在行動：凱爾與潔米森 (Science in Action: Kyle and Jamie)
+# 科學動起來：凱爾與潔米森 (Science in Action: Kyle and Jamie)
 
 <!-- figure: cover -->
 
