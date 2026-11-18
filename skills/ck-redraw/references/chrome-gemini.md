@@ -49,7 +49,7 @@ Antigravity（`agy`）沒有 `claude-in-chrome` 或 `node_repl`，改用 **`brow
    - 看到生成圖與「下載原尺寸圖片」按鈕後，先將 `prompt`、`conversation`（當前頁面 URL）、`download_requested_at` 寫入 manifest。
    - 透過 `snapshot` 取得該按鈕的 `ref`，呼叫 `download`（`page`, `ref`, `session`；或 `run` 內的 `page.download(ref)`）。`download` 會點擊該 ref、等待瀏覽器完成下載並直接回傳本機檔案路徑、檔名與大小。
    - 用 Python／Bash 驗證該檔案非空、可正常解碼並計算 hash，再複製到 `source/<batch-id>.png`。
-4. **上傳圖片（`ck-revise` 局部修改用）**：
+4. **上傳圖片（角色參考圖、`ck-revise` 局部修改）**：
    - 先用 Pillow 在原圖右側補白色裁切區（原寬 ÷ 0.75）。
    - 在新開的 Gemini 對話頁面 `snapshot` 找到「上傳與工具」按鈕並 `act` 點擊展開選單；接著若選單內有「上傳檔案」按鈕可直接 `act` 點擊觸發檔案選擇器（BrowserOS neo 在 agent 分頁會自動攔截並回傳 `{ fileChooserOpen: true }`），再用 `upload`（`page`, `file`, `session`，省略 `ref`）完成上傳；或透過 `snapshot`／`evaluate_in_page` 取得 `input[type=file]` 的 `ref` 後直接呼叫 `upload`。
 5. **預覽與截圖驗收**：
@@ -68,24 +68,24 @@ Antigravity（`agy`）沒有 `claude-in-chrome` 或 `node_repl`，改用 **`brow
 
 ## 實測備註（Claude in Chrome）
 
-- 非 Pro 模式的圖片生成約 30–40 秒完成；之後只**點一次**「下載原尺寸圖片」並等 15–20 秒，檔案才會出現在下載資料夾（過早檢查會誤以為沒下載，再點一次會產生重複的 `(1)` 檔，需以 `cmp` 確認相同後只留一份）。
+- 非 Pro 模式的圖片生成約 30–40 秒完成；之後只**點一次**「下載原尺寸圖片」並等 15–20 秒（偶爾超過 30 秒；頁面右上出現「正在下載原尺寸圖片…」時繼續等），檔案才會出現在下載資料夾（過早檢查會誤以為沒下載，再點一次會產生重複的 `(1)` 檔，需以 `cmp` 確認相同後只留一份）。
 - 組合母圖的版面不保證：Gemini 可能把兩格合併、在格內塞多個小圖，或把標籤重複。分格前先看母圖，依實際版面決定裁切框；有問題的格另開補圖批次重畫，不要硬裁。
 - 提示詞寫「do not draw panel numbers」，否則格角會出現小數字。
 - 用元素參照（`find` 取得的 ref）點擊輸入框、下載鈕，不用座標：座標點到上傳縮圖等位置時，曾讓分頁變成其他擴充功能頁，之後截圖與 JS 都會報「Cannot access a chrome-extension:// URL of different extension」；遇到時重新 navigate 回 Gemini 即可。
 - 同一對話多輪修改後，「下載原尺寸」取得的檔案可能和頁面預覽不同（預覽已修正、原尺寸檔仍是舊錯誤）。一律以下載檔驗收；不一致時開新對話，把修正寫進提示詞後一次生成。
 
-## 上傳圖片（Claude in Chrome，ck-revise 局部修改用）
+## 上傳圖片（Claude in Chrome：角色參考圖、ck-revise 局部修改）
 
 `file_upload` 只能上傳到 `<input type=file>`，不能點「上傳檔案」選單（會開原生檔案對話框）。Gemini 的圖片 input 只在「上傳與工具」選單打開時才存在，且 `find` 用描述找常常找不到或回傳錯的那一個。已驗證可行的流程（每張圖都在新對話重做）：
 
 1. `navigate` 到 `https://gemini.google.com/app`，等約 3 秒。
-2. `find`「上傳與工具 button」→ 用 ref 點擊，等約 2 秒讓選單展開。
+2. `find`「上傳與工具 button」→ 用 ref 點擊，等約 4 秒讓選單展開（等太短時 input 還不存在，下一步會回傳 `false`；再等 2 秒重試）。
 3. `javascript_tool` 為圖片 input 加上可找的標籤：
    ```js
    const i=[...document.querySelectorAll('input[type=file]')].find(e=>e.accept.startsWith('image/'));
-   i&&i.setAttribute('aria-label','IMGUPLOAD'); !!i
+   if(i){i.setAttribute('aria-label','IMGUPLOAD'); i.style.display='block';} !!i
    ```
-4. `find`「element labelled IMGUPLOAD」取得 ref，`file_upload` 上傳本機 PNG（單次總量 < 10 MB；repo 內 `raw/redraw-artifacts/` 路徑可用）。
+4. `find`「file input labelled IMGUPLOAD」取得 ref，`file_upload` 上傳本機 PNG（可一次傳多張，順序即附圖順序；單次總量 < 10 MB；repo 內 `raw/redraw-artifacts/` 路徑可用）。上傳後按 `Escape` 關選單。
 5. 等約 3 秒，`find` 提示詞輸入框 → ref 點擊 → `type` 提示詞 → `Return`。
 6. 約 45 秒後 `find`「下載原尺寸圖片」→ ref 點擊，等 15–20 秒再查下載資料夾。
 

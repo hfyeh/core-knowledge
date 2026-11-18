@@ -34,7 +34,18 @@
     "new_url": "相對於本書的新圖片 URL",
     "batch": "batch-01",
     "sha256": "最後輸出檔案 SHA-256",
+    "characters": [{"id": "linus", "stage": "child"}],
     "visual_review": {"status": "pass", "notes": "主體、細節、文字及裁切的實際檢視結果"}
+  }],
+  "characters": [{
+    "id": "linus",
+    "invariant": "跨時期不變的外觀特徵（逐字貼進每批提示詞）",
+    "stages": {"child": "該時期的年齡、髮型、服裝等特徵"},
+    "ref": "linus-family",
+    "ref_path": "raw/redraw-artifacts/docs/redraw/books/<book-id>/characters/linus-family.png（不入 Git、不公開）",
+    "ref_sha256": "參考圖 SHA-256",
+    "ref_prompt": "實際送出的參考圖提示詞",
+    "ref_conversation": "參考圖的 Gemini 對話 URL"
   }],
   "batches": [{
     "id": "batch-01",
