@@ -4,15 +4,18 @@ State machine (per document, keyed by repo-relative Markdown path):
 
   untranslated ─ck-trans→ translated ─ck-redraw→ review ─通過→ approved ─發布→ published
        └──────ck-trans (History TG)──────────────┘ ↑  │  ↑      │  ↑            │
-                                                   │  │  └重新審核┘  └────撤回────┘
-                                ck-revise (agent)  └──┴─退回修改→ revision
+                                ↑                  │  │  └─重審─┘  └────撤回────┘
+                                │ ck-revise／取消修改└──┴─修改→ revision
+                                └─────────重繪───────┘
 
 * History & Geography student readers: untranslated → translated → (redraw) → review → approved → published.
+  重繪 sends a student reader under review back to `translated` with `redraw_requested`, so ck-redraw
+  re-plans and redraws the whole book.
 * History & Geography teacher guides: untranslated → review (no redraw) → approved → published.
 * Science: for now never beyond `translated` (ck-redraw does not apply).
 * The public site shows exactly the documents in state `published`. Text and image notes may only be
   edited in untranslated/translated/review; approved and published books must be sent back to review
-  (重新審核, after 撤回 for a published book) before they change.
+  (重審, after 撤回 for a published book) before they change.
 """
 import argparse
 import hashlib
@@ -40,7 +43,8 @@ TRANSITIONS = {
     ('translated', 'review'): 'ck-redraw',
     ('review', 'approved'): 'human',
     ('review', 'revision'): 'human',
-    ('revision', 'review'): 'agent',
+    ('review', 'translated'): 'human',  # 重繪: ck-redraw redraws the whole book
+    ('revision', 'review'): 'ck-revise / human',  # human: 取消修改
     ('approved', 'published'): 'human',
     ('approved', 'review'): 'human',
     ('published', 'approved'): 'human',
@@ -109,7 +113,11 @@ def redrawable(entry):
 
 
 def allowed(entry, target):
-    return not (target in REVIEWED_STATES and max_state(entry) == 'translated')
+    """Whether the rules let this document reach `target` from its current state."""
+    if target in REVIEWED_STATES and max_state(entry) == 'translated':
+        return False
+    # 重繪 only makes sense for a document ck-redraw can pick up again.
+    return not (entry.get('state') == 'review' and target == 'translated' and not redrawable(entry))
 
 
 def transition(ledger, book, target):
@@ -126,6 +134,10 @@ def transition(ledger, book, target):
     if (current, target) not in TRANSITIONS:
         raise ValueError(f'{book}: transition {STATES.get(current, current)} → {STATES[target]} is not allowed')
     entry['state'] = target
+    if (current, target) == ('review', 'translated'):
+        entry['redraw_requested'] = True
+    else:
+        entry.pop('redraw_requested', None)
     return entry
 
 

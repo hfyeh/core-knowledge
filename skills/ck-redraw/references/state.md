@@ -34,13 +34,16 @@
     "new_url": "相對於本書的新圖片 URL",
     "batch": "batch-01",
     "sha256": "最後輸出檔案 SHA-256",
-    "characters": [{"id": "linus", "stage": "child"}],
+    "characters": [{"id": "linus", "stage": "child", "outfit": "rain", "acting": "這一幕的動作、表情、朝向與鏡頭距離"}],
     "visual_review": {"status": "pass", "notes": "主體、細節、文字及裁切的實際檢視結果"}
   }],
   "characters": [{
     "id": "linus",
     "invariant": "跨時期不變的外觀特徵（逐字貼進每批提示詞）",
-    "stages": {"child": "該時期的年齡、髮型、服裝等特徵"},
+    "stages": {"child": "該時期的年齡、身高比例、髮型等特徵（不含服裝）"},
+    "wardrobe": {"school": "依場合列出的服裝", "rain": "…"},
+    "signature": "換裝後仍認得出的招牌顏色或配件",
+    "personality": "性格與肢體習慣，供設計表情與姿態",
     "ref": "linus-family",
     "ref_path": "raw/redraw-artifacts/docs/redraw/books/<book-id>/characters/linus-family.png（不入 Git、不公開）",
     "ref_sha256": "參考圖 SHA-256",

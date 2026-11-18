@@ -5,14 +5,17 @@ const flashEl = document.getElementById('flash');
 let dirty = false;
 let listFilters = {subject: '', grade: '', type: '', state: '', q: ''};
 // Human transitions and their button labels; agent transitions (ck-trans, ck-redraw, ck-revise) are not offered here.
+// Listed in button order (left to right) for each state.
 const ACTIONS = {
-  'review>approved': {label: '通過', primary: true},
-  'review>revision': {label: '退回修改', warn: true},
-  'approved>published': {label: '發布', primary: true},
-  'approved>review': {label: '重新審核'},
-  'published>approved': {label: '撤回', warn: true},
+  'review>translated': {label: '重繪', warn: true, done: '已送回重繪，狀態改為「已翻譯」'},
+  'review>revision': {label: '修改', warn: true, done: '已送出修改，狀態改為「待修改」'},
+  'review>approved': {label: '通過', primary: true, done: '已通過審核'},
+  'approved>review': {label: '重審', done: '已改回待審核'},
+  'approved>published': {label: '發布', primary: true, done: '已發布'},
+  'published>approved': {label: '撤回', warn: true, done: '已撤回'},
+  'revision>review': {label: '取消修改', warn: true, done: '已取消修改，狀態改回「待審核」；未處理的註記回到草稿'},
 };
-const LOCKED = {approved: '已審核的書不可編輯；要修改請先按「重新審核」。', published: '已發布的書不可編輯；要修改請先「撤回」再「重新審核」。',
+const LOCKED = {approved: '已審核的書不可編輯；要修改請先按「重審」。', published: '已發布的書不可編輯；要修改請先「撤回」再「重審」。',
   revision: '待修改的書正由 agent 處理，暫時不可編輯。'};
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -26,6 +29,16 @@ async function api(path, body) {
   const data = await res.json().catch(() => ({error: res.statusText}));
   if (!res.ok) { const err = new Error(data.error || res.statusText); err.data = data; err.status = res.status; throw err; }
   return data;
+}
+const NEEDS_NOTES = '先到「編輯圖片」寫註記並儲存';
+// One button per legal human transition; 修改 stays disabled until image notes are drafted.
+function actionButtons(from, transitions, hasDraft, small = false) {
+  const legal = new Set(transitions.map(t => t.state));
+  return Object.entries(ACTIONS).filter(([key]) => key.startsWith(from + '>') && legal.has(key.split('>')[1])).map(([key, a]) => {
+    const to = key.split('>')[1];
+    const off = to === 'revision' && !hasDraft;
+    return `<button class="btn ${a.primary ? 'btn--primary' : ''} ${a.warn ? 'btn--warn' : ''} ${small ? 'btn--small' : ''}" data-to="${to}" ${off ? `disabled title="${NEEDS_NOTES}"` : ''}>${a.label}</button>`;
+  }).join(' ');
 }
 const badge = (state, label) => `<span class="badge badge--${esc(state)}">${esc(label)}</span>`;
 
@@ -42,7 +55,7 @@ function route() {
 // ---------- List ----------
 async function showList() {
   app.innerHTML = '<p>載入中…</p>';
-  const {states, books} = await api('/api/books');
+  let {states, books} = await api('/api/books');
   const uniq = key => [...new Set(books.map(b => b[key]).filter(Boolean))];
   const opt = (key, values, label) => `<select data-f="${key}"><option value="">${label}</option>${values.map(v => `<option ${listFilters[key] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
   app.innerHTML = `
@@ -54,7 +67,7 @@ async function showList() {
       <input type="search" data-f="q" placeholder="搜尋書名或路徑" value="${esc(listFilters.q)}">
     </div>
     <div class="chips" id="chips"></div>
-    <table class="books"><thead><tr><th>書名</th><th>學科／年級</th><th>類型</th><th>狀態</th><th>註記</th><th>操作</th></tr></thead><tbody></tbody></table>`;
+    <table class="books"><thead><tr><th>書名</th><th>學科／年級</th><th>類型</th><th>狀態</th><th>操作</th><th>註記</th></tr></thead><tbody></tbody></table>`;
   const tbody = app.querySelector('tbody');
   const chips = app.querySelector('#chips');
   function draw() {
@@ -69,9 +82,8 @@ async function showList() {
       <td>${esc(b.subject === 'Science' ? '科學' : '歷史與地理')}<br><small>${esc(b.grade)}</small></td>
       <td>${b.type === 'Teacher Guide' ? '教師手冊' : '學生讀本'}</td>
       <td>${badge(b.state, b.label)}</td>
-      <td>${b.draft_notes ? `草稿 ${b.draft_notes}` : ''}${b.pending_notes ? ` 待處理 ${b.pending_notes}` : ''}</td>
-      <td>${b.state === 'approved' ? '<button class="btn btn--primary btn--small" data-row-to="published">發布</button>'
-        : b.state === 'published' ? '<button class="btn btn--warn btn--small" data-row-to="approved">撤回</button>' : ''}</td></tr>`).join('')
+      <td class="actions">${actionButtons(b.state, b.transitions || [], b.draft_notes > 0, true)}</td>
+      <td>${b.draft_notes ? `草稿 ${b.draft_notes}` : ''}${b.pending_notes ? ` 待處理 ${b.pending_notes}` : ''}</td></tr>`).join('')
       || '<tr><td colspan="6">沒有符合條件的文件</td></tr>';
   }
   app.querySelectorAll('[data-f]').forEach(input => input.addEventListener('input', () => {
@@ -81,14 +93,16 @@ async function showList() {
   tbody.addEventListener('click', async e => {
     const tr = e.target.closest('tr[data-book]');
     if (!tr) return;
-    const action = e.target.closest('[data-row-to]');
+    if (e.target.closest('td.actions') && !e.target.closest('[data-to]')) return;
+    const action = e.target.closest('[data-to]');
     if (!action) { location.hash = '#/book/' + encodeURIComponent(tr.dataset.book); return; }
+    const row = books.find(b => b.book === tr.dataset.book);
+    const to = action.dataset.to;
     action.disabled = true;
     try {
-      const {entry} = await api('/api/state', {path: tr.dataset.book, state: action.dataset.rowTo});
-      const row = books.find(b => b.book === tr.dataset.book);
-      Object.assign(row, {state: entry.state, label: states[entry.state]});
-      flash(`「${row.title}」已${entry.state === 'published' ? '發布' : '撤回'}`);
+      await applyAction(row.book, row.state, to);
+      flash(`「${row.title}」${doneMessage(row.state, to)}`);
+      ({states, books} = await api('/api/books'));
       draw();
     } catch (err) { flash(err.message, true); action.disabled = false; }
   });
@@ -112,11 +126,7 @@ async function showBook(book, keepTab = false) {
   const c = current;
   const e = c.entry;
   const hasDraft = (draftRound()?.notes || []).length > 0;
-  const buttons = c.transitions.filter(t => ACTIONS[e.state + '>' + t.state]).map(t => {
-    const a = ACTIONS[e.state + '>' + t.state];
-    const off = t.state === 'revision' && !hasDraft;
-    return `<button class="btn ${a.primary ? 'btn--primary' : ''} ${a.warn ? 'btn--warn' : ''}" data-to="${t.state}" ${off ? 'disabled title="先到「編輯圖片」寫註記並儲存"' : ''}>${a.label}</button>`;
-  }).join('');
+  const buttons = actionButtons(e.state, c.transitions, hasDraft);
   app.innerHTML = `
     <p><a href="#/">← 全部書籍</a></p>
     <div class="book-head">
@@ -142,17 +152,21 @@ async function showBook(book, keepTab = false) {
 
 async function changeState(state) {
   if (dirty) { flash('有未儲存的修改，請先儲存', true); return; }
+  const from = current.entry.state;
   try {
-    if (state === 'revision') await sendBack();
-    else { await api('/api/state', {path: current.book, state}); flash('狀態已更新'); }
+    await applyAction(current.book, from, state);
+    flash(doneMessage(from, state));
     showBook(current.book, true);
   } catch (err) { flash(err.message, true); }
 }
-// 退回修改: the draft image notes go to the agent (review → revision).
-async function sendBack() {
-  await api('/api/submit', {path: current.book});
-  flash('已退回修改，狀態改為「待修改」');
+// 修改 sends the draft image notes to the agent (review → revision); every other action is a plain transition.
+async function applyAction(book, from, to) {
+  if (to === 'revision') return api('/api/submit', {path: book});
+  if (from === 'revision' && to === 'review' && !confirm('取消修改會把這本書收回「待審核」；agent 尚未處理的註記會回到草稿。確定嗎？')) throw new Error('已取消');
+  if (to === 'translated' && !confirm('重繪會把這本書送回「已翻譯」，由 ck-redraw 整本重新規劃並重畫所有插圖。確定嗎？')) throw new Error('已取消');
+  return api('/api/state', {path: book, state: to});
 }
+const doneMessage = (from, to) => ACTIONS[from + '>' + to]?.done || '狀態已更新';
 
 function drawTab() {
   app.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === activeTab));
@@ -250,8 +264,8 @@ function drawImages(tab) {
     <div class="toolbar">
       ${locked ? `<span class="notice">只有「待審核」的書可以編輯圖片。${esc(LOCKED[current.entry.state] || '')}</span>` : `
       <button class="btn" id="save-notes">儲存註記</button>
-      <button class="btn btn--warn" id="submit">退回修改</button>
-      <span class="meta">在要修改的圖下寫註記；未勾「整張重畫」時 agent 只做局部修改，失敗會停下來回報。「退回修改」會儲存註記並把書交給 ck-revise。</span>`}
+      <button class="btn btn--warn" id="submit">修改</button>
+      <span class="meta">在要修改的圖下寫註記；未勾「整張重畫」時 agent 只做局部修改，失敗會停下來回報。「修改」會儲存註記並把書交給 ck-revise。</span>`}
     </div>
     ${newNotes.length ? `<h3>新增插圖位置</h3><div class="slots">${newNotes.map(n => `
       <div class="slot new-note has-note" data-new="${esc(n.id)}"><div class="new-figure">${esc(n.id)}</div><div class="body">

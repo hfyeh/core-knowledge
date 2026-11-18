@@ -77,7 +77,7 @@ def slots(root, book):
 
 
 def transitions(root, book, entry):
-    """Legal next states; 退回修改 (revision) only where image notes are possible."""
+    """Legal next states; 修改 (revision) only where image notes are possible."""
     current = entry.get('state')
     return [{'state': target, 'label': ledger_lib.STATES[target], 'by': by}
             for (source, target), by in ledger_lib.TRANSITIONS.items()
@@ -133,6 +133,7 @@ class Handler(BaseHTTPRequestHandler):
                     rows.append(dict(book=book, title=title_of(self.root, book), label=ledger_lib.STATES.get(entry.get('state')),
                                      draft_notes=len((reviews.draft(data, create=False) or {'notes': []})['notes']),
                                      pending_notes=len(reviews.pending(self.root, book)),
+                                     transitions=transitions(self.root, book, entry),
                                      **{k: entry.get(k) for k in ('subject', 'grade', 'type', 'state')}))
                 return self.send(200, {'states': ledger_lib.STATES, 'books': rows})
             if url.path == '/api/book':
@@ -167,7 +168,10 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == '/api/state':
                 ledger = ledger_lib.load(self.root)
                 if body.get('state') == 'revision':
-                    raise ValueError('退回修改請用 /api/submit（需要圖片註記）')
+                    raise ValueError('修改請用 /api/submit（需要圖片註記）')
+                if ledger['books'][book].get('state') == 'revision' and body.get('state') == 'review':
+                    reviews.cancel(self.root, book)
+                    return self.send(200, {'entry': ledger_lib.load(self.root)['books'][book]})
                 entry = ledger_lib.transition(ledger, book, body.get('state'))
                 ledger_lib.save(self.root, ledger)
                 return self.send(200, {'entry': entry})
@@ -182,7 +186,7 @@ class Handler(BaseHTTPRequestHandler):
     def save_text(self, book, text, confirm_drop):
         entry = ledger_lib.load(self.root)['books'][book]
         if not ledger_lib.editable(entry):
-            raise ValueError(f'此狀態不可編輯（{ledger_lib.STATES.get(entry.get("state"))}）：已審核請先重新審核，已發布請先撤回')
+            raise ValueError(f'此狀態不可編輯（{ledger_lib.STATES.get(entry.get("state"))}）：已審核請先重審，已發布請先撤回')
         if not text.strip():
             raise ValueError('Refusing to save an empty document')
         text = text.replace('\r\n', '\n')

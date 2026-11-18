@@ -78,6 +78,19 @@ class LedgerTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=f'{state}->{target}'):
                 books.transition(self.ledger, SR, target)
 
+    def test_redraw_request_is_set_by_review_to_translated_and_cleared_later(self):
+        self.ledger['books'][SR]['state'] = 'review'
+        entry = books.transition(self.ledger, SR, 'translated')
+        self.assertTrue(entry['redraw_requested'])
+        entry = books.transition(self.ledger, SR, 'review')
+        self.assertNotIn('redraw_requested', entry)
+
+    def test_redraw_only_for_student_readers(self):
+        guide = 'History & Geography/Grade 1/X_TG.md'
+        self.ledger['books'][guide] = dict(books.describe(guide), state='review')
+        with self.assertRaises(ValueError):
+            books.transition(self.ledger, guide, 'translated')
+
     def test_transition_has_no_force(self):
         with self.assertRaises(TypeError):
             books.transition(self.ledger, SR, 'published', force=True)

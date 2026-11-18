@@ -170,7 +170,7 @@ class AdminServerTests(Fixture):
         with urlopen(self.base + '/api/book?path=' + quote(BOOK)) as res:
             data = json.loads(res.read())
         self.assertEqual([s['slot_id'] for s in data['slots']], ['image-0001', 'image-0002'])
-        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'revision'})
+        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'revision', 'translated'})
         self.assertTrue(data['editable'])
         self.assertTrue(data['can_note'])
 
@@ -210,6 +210,27 @@ class AdminServerTests(Fixture):
             row = json.loads(res.read())['books'][0]
         self.assertEqual(row['state'], 'review')
         self.assertNotIn('published', row)
+        self.assertEqual({t['state'] for t in row['transitions']}, {'approved', 'revision', 'translated'})
+
+    def test_cancel_revision_returns_open_notes_to_draft(self):
+        self.assertEqual(self.post('/api/notes', {'path': BOOK, 'notes': [
+            {'slot_id': 'image-0001', 'text': '甲'}, {'slot_id': 'image-0002', 'text': '乙'}]})[0], 200)
+        self.assertEqual(self.post('/api/submit', {'path': BOOK})[0], 200)
+        data = reviews.load(self.root, BOOK)
+        data['rounds'][0]['notes'][0]['status'] = 'done'
+        reviews.save(self.root, data)
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'review'})[0], 200)
+        self.assertEqual(self.state(), 'review')
+        data = reviews.load(self.root, BOOK)
+        self.assertEqual([[n['text'] for n in r['notes']] for r in data['rounds']], [['甲'], ['乙']])
+        self.assertIsNone(data['rounds'][-1]['submitted_at'])
+        self.assertEqual(reviews.pending(self.root, BOOK), [])
+
+    def test_redraw_sends_reader_back_to_translated(self):
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'translated'})[0], 200)
+        entry = books.load(self.root)['books'][BOOK]
+        self.assertEqual((entry['state'], entry['redraw_requested']), ('translated', True))
+        self.assertEqual([t['by'] for t in self.book()['transitions']], ['ck-redraw'])
 
     def test_save_rejected_when_not_editable(self):
         ledger = books.load(self.root)

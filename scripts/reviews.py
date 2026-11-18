@@ -3,7 +3,7 @@
 A note asks the agent to change one image slot (`slot_id`) or to draw a new image where the text has a
 `<!-- new-figure: <note-id> -->` marker. `redraw: false` means a local edit of the existing image only;
 `redraw: true` allows regenerating the whole picture. Notes are drafted in the last round until the
-human sends the book back (退回修改: `review` → `revision`); ck-revise then resolves every note and
+human sends the book back (修改: `review` → `revision`); ck-revise then resolves every note and
 `finish` returns the book to `review`. Notes can only be written while a redrawn book is in `review`.
 """
 import argparse
@@ -128,7 +128,7 @@ def sync_markers(root, book, text):
 
 
 def submit(root, book):
-    """退回修改: send a reviewed book with draft notes to the agent (review → revision)."""
+    """修改: send a reviewed book with draft notes to the agent (review → revision)."""
     require_note_state(root, book)
     data = load(root, book)
     rnd = draft(data, create=False)
@@ -141,6 +141,30 @@ def submit(root, book):
     ledger = ledger_lib.load(root)
     ledger_lib.transition(ledger, book, 'revision')
     rnd['submitted_at'] = now()
+    save(root, data)
+    ledger_lib.save(root, ledger)
+    return data
+
+
+def cancel(root, book):
+    """取消修改: take a book back from the agent (revision → review).
+
+    Notes the agent has not handled yet return to the draft round so they can be edited or sent again;
+    done and failed notes stay in their submitted round as history.
+    """
+    ledger = ledger_lib.load(root)
+    if ledger['books'].get(book, {}).get('state') != 'revision':
+        raise ValueError('只有待修改的書可以取消修改')
+    data = load(root, book)
+    returned = []
+    for rnd in data['rounds']:
+        if rnd.get('submitted_at'):
+            returned += [n for n in rnd['notes'] if n['status'] == OPEN]
+            rnd['notes'] = [n for n in rnd['notes'] if n['status'] != OPEN]
+    data['rounds'] = [r for r in data['rounds'] if r['notes'] or not r.get('submitted_at')]
+    if returned:
+        draft(data)['notes'][:0] = returned
+    ledger_lib.transition(ledger, book, 'review')
     save(root, data)
     ledger_lib.save(root, ledger)
     return data

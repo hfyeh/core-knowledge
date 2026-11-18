@@ -204,6 +204,28 @@ class WorkflowTests(unittest.TestCase):
         self.run_script('workflow.py', 'start')
         self.assertEqual(json.loads((self.root / choice['manifest']).read_text())['status'], 'in_progress')
 
+    def test_book_sent_back_by_redraw_is_a_redo(self):
+        paths = self.catalog()
+        self.write(paths['u1'], '# Book\n![a](images/a.webp)\n')
+        self.run_manifest(paths['u1'], status='complete', run_id='done')
+        ledger = json.loads((self.root / 'docs/books.json').read_text())
+        ledger['books'][paths['u1']]['redraw_requested'] = True
+        self.write('docs/books.json', json.dumps(ledger))
+        choice = self.run_script('workflow.py', 'next')
+        self.assertEqual((choice['book'], choice['reason']), (paths['u1'], 'redo'))
+        self.run_script('workflow.py', 'start')
+        self.assertEqual(json.loads((self.root / choice['manifest']).read_text())['status'], 'in_progress')
+
+    def test_start_refuses_a_finished_book_not_sent_back(self):
+        paths = self.catalog()
+        self.write(paths['u1'], '# Book\n![a](images/a.webp)\n')
+        self.run_manifest(paths['u1'], status='complete', run_id='done')
+        ledger = json.loads((self.root / 'docs/books.json').read_text())
+        ledger['books'][paths['u1']]['state'] = 'review'
+        self.write('docs/books.json', json.dumps(ledger))
+        failed = self.run_script('workflow.py', 'start', '--book', paths['u1'], ok=False)
+        self.assertIn('already fully redrawn', failed.stderr)
+
     def completion_fixture(self, text):
         from PIL import Image
         book = 'book.md'

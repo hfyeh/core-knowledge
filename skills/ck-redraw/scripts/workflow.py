@@ -145,8 +145,10 @@ def select(root):
         if manifest.get('status') != 'complete':
             pending.append(dict(entry, reason='resume', manifest=rel))
         elif state == 'translated':
-            # Sent back to `translated` (e.g. re-translated text-only): `start` reopens the finished run.
-            pending.append(dict(entry, reason='resume', manifest=rel,
+            # Sent back to `translated`: 重繪 in the admin (`redo`: redraw the whole book) or a
+            # re-translation (`resume`: fill the figure markers). `start` reopens the finished run.
+            redo = bool(states[book].get('redraw_requested'))
+            pending.append(dict(entry, reason='redo' if redo else 'resume', manifest=rel,
                                 figure_placeholders=ledger_lib.figure_placeholders(root, book)))
         elif not committed(root, rel):
             pending.append(dict(entry, reason='resume_commit', manifest=rel))
@@ -280,11 +282,16 @@ def main():
             entry = ledger_lib.load(root)['books'].get(args.book, ledger_lib.describe(args.book))
             if not ledger_lib.redrawable(entry):
                 raise ValueError('ck-redraw only applies to History & Geography student readers: ' + args.book)
-            known = ledger_lib.redraw_manifest(root, args.book)[0]
-            choice = {'book': args.book, 'reason': 'resume', 'manifest': known} if known else {'book': args.book, 'reason': 'unstarted'}
+            known, known_manifest = ledger_lib.redraw_manifest(root, args.book)
+            state = entry.get('state', 'untranslated')
+            if known_manifest and known_manifest.get('status') == 'complete' and state != 'translated':
+                raise ValueError(f'{args.book} is already fully redrawn ({ledger_lib.STATES.get(state, state)}); '
+                                 'press 重繪 in the admin to redraw it, or use ck-revise for image notes')
+            reason = 'redo' if entry.get('redraw_requested') else 'resume'
+            choice = {'book': args.book, 'reason': reason, 'manifest': known} if known else {'book': args.book, 'reason': 'unstarted'}
         else:
             choice = select(root)
-        if choice['book'] is not None and choice['reason'] == 'resume' and choice.get('manifest'):
+        if choice['book'] is not None and choice['reason'] in ('resume', 'redo') and choice.get('manifest'):
             manifest_path = local(root, choice['manifest'])
             manifest = json.loads(manifest_path.read_text())
             if manifest.get('status') == 'complete':

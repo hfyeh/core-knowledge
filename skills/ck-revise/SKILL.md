@@ -1,11 +1,11 @@
 ---
 name: ck-revise
-description: Use when the user asks Codex, Claude Code, or Antigravity to process image review notes left in the local admin (books in state 待修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through Chrome/BrowserOS neo.
+description: Use when the user asks Codex, Claude Code, or Antigravity to process image review notes left in the local admin (books in state 待修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through BrowserOS neo.
 ---
 
 # ck-revise：處理一本書的圖片註記
 
-使用者在本機管理頁（`npm run admin`）的「編輯圖片」對待審核的書寫註記並按「退回修改」後，書本狀態變成 **待修改（`revision`）**。一次呼叫處理**一本**：讀註記 → Gemini 修改／重畫 → 驗收 → 套用 → 狀態回到 **待審核（`review`）** → scoped commit。不 push。
+使用者在本機管理頁（`npm run admin`）的「編輯圖片」對待審核的書寫註記並按「修改」後，書本狀態變成 **待修改（`revision`）**。使用者也可能在管理頁按「取消修改」把書收回待審核；開始和套用每則註記前都確認書本仍是 `revision`，不是就停止並回報，不再處理。一次呼叫處理**一本**：讀註記 → Gemini 修改／重畫 → 驗收 → 套用 → 狀態回到 **待審核（`review`）** → scoped commit。不 push。
 
 註記與狀態工具：`scripts/reviews.py`（註記檔 `docs/books/reviews/<book-id>.json`）、`scripts/books.py`（共用狀態帳本 `docs/books.json`）。
 
@@ -27,7 +27,7 @@ python3 scripts/reviews.py next
 
 ## Gemini 操作
 
-讀 [ck-redraw 的 Chrome 連線指引](../ck-redraw/references/chrome-gemini.md) 與 [圖稿規則](../ck-redraw/references/artifacts.md)：Gemini web app、非 Pro 模式、兒童圖鑑風格、圖中英文寫成「中文（English）」、無浮水印、滿版、右側裁切區等規則全部適用。可上傳的只有本書目前的成品圖（局部修改，`slot` 的 `new_url`）與本書的角色參考圖，不得上傳原書圖片。上傳步驟（加白色裁切區，以及對應 runtime 的上傳方式：`file_upload` 或 BrowserOS neo 的 `upload`）見該指引的「上傳圖片」與對應環境章節。內容完全相同的成品圖（例如正文與測驗共用同一張）只需修改一次，再對各則註記分別 `apply` 同一個 PNG。下載檔與草稿放 `raw/redraw-artifacts/`，不入 Git。
+讀 [ck-redraw 的 BrowserOS neo 連線指引](../ck-redraw/references/browseros-gemini.md) 與 [圖稿規則](../ck-redraw/references/artifacts.md)：Gemini web app、非 Pro 模式、兒童圖鑑風格、圖中英文寫成「中文（English）」、無浮水印、滿版、右側裁切區等規則全部適用。可上傳的只有本書目前的成品圖（局部修改，`slot` 的 `new_url`）與本書的角色參考圖，不得上傳原書圖片。上傳步驟（加白色裁切區、BrowserOS neo 的 `upload`）見該指引的「上傳圖片」。內容完全相同的成品圖（例如正文與測驗共用同一張）只需修改一次，再對各則註記分別 `apply` 同一個 PNG。下載檔與草稿放 `raw/redraw-artifacts/`，不入 Git。
 
 ## 套用一則註記
 
@@ -43,7 +43,7 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
 
 ## 完成
 
-1. 有新位置時，manifest 的瀏覽器驗收數字會不符：以 `python3 scripts/build_site.py --preview-manifest '<manifest>'` 建預覽，用 Chrome 開閱讀頁與圖庫實測（截圖存到 `raw/redraw-artifacts/`，不入 Git），更新 manifest 的 `verification.browser`（`images`、`gallery_cards`、`unloaded`、`brokenAnchors`、`checked_at`、`screenshots`）。只改既有圖時也要開預覽檢查被改的圖。
+1. 有新位置時，manifest 的瀏覽器驗收數字會不符：以 `python3 scripts/build_site.py --preview-manifest '<manifest>'` 建預覽，用 BrowserOS neo 開閱讀頁與圖庫實測（截圖存到 `raw/redraw-artifacts/`，不入 Git），更新 manifest 的 `verification.browser`（`images`、`gallery_cards`、`unloaded`、`brokenAnchors`、`checked_at`、`screenshots`）。只改既有圖時也要開預覽檢查被改的圖。
 2. `python3 scripts/reviews.py finish --book '<book>'`：所有註記 `done` 才會成功；它再驗證一次並把狀態改回 `review`。有 `failed` 時不要 finish，書維持 `revision`，照樣提交已完成的部分並回報。
 3. 只 `git add` `finish` 輸出的 `paths`、本次新增／刪除的插圖檔，commit 訊息例如 `Revise <book> artwork per review notes`，不 push。不需要 filter-branch（被取代的是自己生成的圖）。
 
