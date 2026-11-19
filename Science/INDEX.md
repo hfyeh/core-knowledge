@@ -96,7 +96,7 @@
 | `CKSci_G4_U6_HumanRespirationAndCirculation` | 人體的呼吸與循環 (Human Respiration and Circulation) | [學生讀本](Grade%204/CKSci_G4_U6_HumanRespirationAndCirculation_SR.md) | [教師手冊（未完成）](Grade%204/CKSci_G4_U6_HumanRespirationAndCirculation_TG.md) |
 | `CKSci_G4_U7_ProblemSolvingAndComputers` | 問題解決與電腦科技 (Problem Solving and Computers) | [學生讀本](Grade%204/CKSci_G4_U7_ProblemSolvingAndComputers_SR.md) | [教師手冊（未完成）](Grade%204/CKSci_G4_U7_ProblemSolvingAndComputers_TG.md) |
 | `CKSci_G4_U8_MakingSenseOfScience` | 讀懂科學：科學素養與探究方法 (Making Sense of Science) | [學生讀本（未完成）](Grade%204/CKSci_G4_U8_MakingSenseOfScience_SR.md) | [教師手冊（未完成）](Grade%204/CKSci_G4_U8_MakingSenseOfScience_TG.md) |
-| `CKSci_G4_ScienceInAction` | 行動中的科學 (Science in Action) | [學生讀本（未完成）](Grade%204/CKSci_G4_ScienceInAction_SR.md) | [教師手冊（未完成）](Grade%204/CKSci_G4_ScienceInAction_TG.md) |
+| `CKSci_G4_ScienceInAction` | 行動中的科學 (Science in Action) | [學生讀本](Grade%204/CKSci_G4_ScienceInAction_SR.md) | [教師手冊（未完成）](Grade%204/CKSci_G4_ScienceInAction_TG.md) |
 
 
 ## Grade 5（五年級課程總覽）
