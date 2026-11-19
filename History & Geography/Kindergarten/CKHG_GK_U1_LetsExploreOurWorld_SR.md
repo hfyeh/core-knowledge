@@ -2,10 +2,6 @@
 
 ![封面](images/CKHG_GK_U1_redrawn/cover.webp)
 
-*▲ 幼兒園地理與歷史讀本：探索我們的世界！*
-
-**作者**：蘿西・麥考密克（Rosie McCormick）
-
 ---
 
 ## 目錄

@@ -1,9 +1,6 @@
 # 探索與移居美洲 (Exploring and Moving to America)
 
 ![封面](images/CKHG_GK_U3_redrawn/image-0001.webp)
-*▲ 幼兒園歷史與地理讀本：探索與移居美洲*
-
-**作者**：蘿西・麥考密克（Rosie McCormick）
 
 ---
 

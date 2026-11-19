@@ -2,10 +2,6 @@
 
 ![封面](images/CKHG_GK_U2_redrawn/cover.webp)
 
-*▲ 幼兒園歷史與地理讀本：美洲原住民；封面為三地景觀的拼接示意*
-
-**作者**：蘿西・麥考密克（Rosie McCormick）
-
 ---
 
 ## 目錄
