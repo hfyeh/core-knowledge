@@ -112,7 +112,7 @@
 | `CKSci_G5_U5_Astronomy` | 天文學：太空系統 (Astronomy: Space Systems) | [學生讀本](Grade%205/CKSci_G5_U5_Astronomy_SR.md) | [教師手冊（未完成）](Grade%205/CKSci_G5_U5_Astronomy_TG.md) |
 | `CKSci_G5_U6_HumanHormonesAndReproduction` | 人體荷爾蒙與生殖 (Human Hormones and Reproduction) | [學生讀本](Grade%205/CKSci_G5_U6_HumanHormonesAndReproduction_SR.md) | [教師手冊（未完成）](Grade%205/CKSci_G5_U6_HumanHormonesAndReproduction_TG.md) |
 | `CKSci_G5_U7_DesigningComputerPrograms` | 設計電腦程式 (Designing Computer Programs) | [學生讀本](Grade%205/CKSci_G5_U7_DesigningComputerPrograms_SR.md) | [教師手冊（未完成）](Grade%205/CKSci_G5_U7_DesigningComputerPrograms_TG.md) |
-| `CKSci_G5_U8_UsingScienceKnowledge` | 科學知識的運用 (Using Science Knowledge) | [學生讀本（未完成）](Grade%205/CKSci_G5_U8_UsingScienceKnowledge_SR.md) | [教師手冊（未完成）](Grade%205/CKSci_G5_U8_UsingScienceKnowledge_TG.md) |
+| `CKSci_G5_U8_UsingScienceKnowledge` | 科學知識的運用 (Using Science Knowledge) | [學生讀本](Grade%205/CKSci_G5_U8_UsingScienceKnowledge_SR.md) | [教師手冊（未完成）](Grade%205/CKSci_G5_U8_UsingScienceKnowledge_TG.md) |
 | `CKSci_G5_ScienceInAction` | 行動中的科學 (Science in Action) | [學生讀本](Grade%205/CKSci_G5_ScienceInAction_SR.md) | [教師手冊（未完成）](Grade%205/CKSci_G5_ScienceInAction_TG.md) |
 
 ## Grade 6（六年級課程總覽）
