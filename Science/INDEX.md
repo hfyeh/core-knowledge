@@ -125,7 +125,7 @@
 | `CKSci_G6_U2_ThermalEnergy` | 熱能與微觀熱傳遞 (Thermal Energy) | [學生讀本](Grade%206/CKSci_G6_U2_ThermalEnergy_SR.md) | [教師手冊（未完成）](Grade%206/CKSci_G6_U2_ThermalEnergy_TG.md) |
 | `CKSci_G6_U3_WeatherClimateWaterCycling` | 天氣、氣候與水循環 (Weather, Climate, and Water Cycling) | [學生讀本](Grade%206/CKSci_G6_U3_WeatherClimateWaterCycling_SR.md) | [教師手冊（未完成）](Grade%206/CKSci_G6_U3_WeatherClimateWaterCycling_TG.md) |
 | `CKSci_G6_U4_PlateTectonicsAndRockCycling` | 板塊構造與岩石循環 (Plate Tectonics and Rock Cycling) | [學生讀本](Grade%206/CKSci_G6_U4_PlateTectonicsAndRockCycling_SR.md) | [教師手冊（未完成）](Grade%206/CKSci_G6_U4_PlateTectonicsAndRockCycling_TG.md) |
-| `CKSci_G6_U5_NaturalHazards` | 自然災害與減災工程 (Natural Hazards) | [學生讀本（未完成）](Grade%206/CKSci_G6_U5_NaturalHazards_SR.md) | [教師手冊（未完成）](Grade%206/CKSci_G6_U5_NaturalHazards_TG.md) |
+| `CKSci_G6_U5_NaturalHazards` | 自然災害與減災工程 (Natural Hazards) | [學生讀本](Grade%206/CKSci_G6_U5_NaturalHazards_SR.md) | [教師手冊（未完成）](Grade%206/CKSci_G6_U5_NaturalHazards_TG.md) |
 | `CKSci_G6_U6_CellsAndSystems` | 細胞與生理系統 (Cells and Systems) | [學生讀本（未完成）](Grade%206/CKSci_G6_U6_CellsAndSystems_SR.md) | [教師手冊（未完成）](Grade%206/CKSci_G6_U6_CellsAndSystems_TG.md) |
 
 ## Grade 7（七年級課程總覽）
