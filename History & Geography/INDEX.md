@@ -56,7 +56,7 @@
 | `CKHG_G2_U4_AncientGreece` | 古希臘 | [學生讀本](<Grade 2/CKHG_G2_U4_AncientGreece_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U4_AncientGreece_TG.md>) |
 | `CKHG_G2_U5_GeographyOfTheAmericas` | 美洲地理 | [學生讀本](<Grade 2/CKHG_G2_U5_GeographyOfTheAmericas_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U5_GeographyOfTheAmericas_TG.md>) |
 | `CKHG_G2_U6_MakingTheConstitution` | 制定憲法 | [學生讀本](<Grade 2/CKHG_G2_U6_MakingTheConstitution_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U6_MakingTheConstitution_TG.md>) |
-| `CKHG_G2_U7_WarOf1812` | 1812 年戰爭 | [學生讀本](<Grade 2/CKHG_G2_U7_WarOf1812_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U7_WarOf1812_TG.md>) |
+| `CKHG_G2_U7_WarOf1812` | 1812 年戰爭 | [學生讀本](<Grade 2/CKHG_G2_U7_WarOf1812_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U7_WarOf1812_TG.md>) |
 | `CKHG_G2_U8_AmericansMoveWest` | 美國人向西拓展 | [學生讀本](<Grade 2/CKHG_G2_U8_AmericansMoveWest_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U8_AmericansMoveWest_TG.md>) |
 | `CKHG_G2_U9_CivilWar` | 南北戰爭 | [學生讀本](<Grade 2/CKHG_G2_U9_CivilWar_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U9_CivilWar_TG.md>) |
 | `CKHG_G2_U10_ImmigrationAndCitizenship` | 移民與公民身分 | [學生讀本](<Grade 2/CKHG_G2_U10_ImmigrationAndCitizenship_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U10_ImmigrationAndCitizenship_TG.md>) |
