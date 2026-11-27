@@ -51,7 +51,7 @@
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師手冊 |
 | :--- | :--- | :--- | :--- |
 | `CKHG_G2_U1_AncientIndia` | 古印度 | [學生讀本](<Grade 2/CKHG_G2_U1_AncientIndia_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U1_AncientIndia_TG.md>) |
-| `CKHG_G2_U2_AncientChina` | 古代中國 | [學生讀本](<Grade 2/CKHG_G2_U2_AncientChina_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U2_AncientChina_TG.md>) |
+| `CKHG_G2_U2_AncientChina` | 古代中國 | [學生讀本](<Grade 2/CKHG_G2_U2_AncientChina_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U2_AncientChina_TG.md>) |
 | `CKHG_G2_U3_CultureOfJapan` | 日本文化 | [學生讀本](<Grade 2/CKHG_G2_U3_CultureOfJapan_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U3_CultureOfJapan_TG.md>) |
 | `CKHG_G2_U4_AncientGreece` | 古希臘 | [學生讀本](<Grade 2/CKHG_G2_U4_AncientGreece_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U4_AncientGreece_TG.md>) |
 | `CKHG_G2_U5_GeographyOfTheAmericas` | 美洲地理 | [學生讀本](<Grade 2/CKHG_G2_U5_GeographyOfTheAmericas_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U5_GeographyOfTheAmericas_TG.md>) |
