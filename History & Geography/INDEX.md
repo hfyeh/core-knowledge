@@ -41,7 +41,7 @@
 | `CKHG_G1_U6_CultureOfMexico` | 墨西哥文化 | [學生讀本](<Grade 1/CKHG_G1_U6_CultureOfMexico_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U6_CultureOfMexico_TG.md>) |
 | `CKHG_G1_U7_EarlyExplorersAndSettlers` | 早期探險家與拓荒定居者 | [學生讀本](<Grade 1/CKHG_G1_U7_EarlyExplorersAndSettlers_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U7_EarlyExplorersAndSettlers_TG.md>) |
 | `CKHG_G1_U8_FromColoniesToIndependence` | 從殖民地到獨立 | [學生讀本](<Grade 1/CKHG_G1_U8_FromColoniesToIndependence_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U8_FromColoniesToIndependence_TG.md>) |
-| `CKHG_G1_U9_ExploringTheWest` | 探索大西部 | [學生讀本](<Grade 1/CKHG_G1_U9_ExploringTheWest_SR.md>) | [教師手冊（未完成）](<Grade 1/CKHG_G1_U9_ExploringTheWest_TG.md>) |
+| `CKHG_G1_U9_ExploringTheWest` | 探索大西部 | [學生讀本](<Grade 1/CKHG_G1_U9_ExploringTheWest_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U9_ExploringTheWest_TG.md>) |
 | `CKHG_G1_U10_LessonsInCivics` | 公民素養啟蒙課 | [學生讀本](<Grade 1/CKHG_G1_U10_LessonsInCivics_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U10_LessonsInCivics_TG.md>) |
 
 ---
