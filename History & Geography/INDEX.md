@@ -38,7 +38,7 @@
 | `CKHG_G1_U3_AncientEgypt` | 古埃及 | [學生讀本](<Grade 1/CKHG_G1_U3_AncientEgypt_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U3_AncientEgypt_TG.md>) |
 | `CKHG_G1_U4_ThreeWorldReligions` | 三大世界宗教 | [學生讀本](<Grade 1/CKHG_G1_U4_ThreeWorldReligions_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U4_ThreeWorldReligions_TG.md>) |
 | `CKHG_G1_U5_EarlyCivilizationsAmericas` | 美洲早期文明 | [學生讀本](<Grade 1/CKHG_G1_U5_EarlyCivilizationsAmericas_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U5_EarlyCivilizationsAmericas_TG.md>) |
-| `CKHG_G1_U6_CultureOfMexico` | 墨西哥文化 | [學生讀本](<Grade 1/CKHG_G1_U6_CultureOfMexico_SR.md>) | [教師手冊（未完成）](<Grade 1/CKHG_G1_U6_CultureOfMexico_TG.md>) |
+| `CKHG_G1_U6_CultureOfMexico` | 墨西哥文化 | [學生讀本](<Grade 1/CKHG_G1_U6_CultureOfMexico_SR.md>) | [教師手冊](<Grade 1/CKHG_G1_U6_CultureOfMexico_TG.md>) |
 | `CKHG_G1_U7_EarlyExplorersAndSettlers` | 早期探險家與拓荒定居者 | [學生讀本](<Grade 1/CKHG_G1_U7_EarlyExplorersAndSettlers_SR.md>) | [教師手冊（未完成）](<Grade 1/CKHG_G1_U7_EarlyExplorersAndSettlers_TG.md>) |
 | `CKHG_G1_U8_FromColoniesToIndependence` | 從殖民地到獨立 | [學生讀本](<Grade 1/CKHG_G1_U8_FromColoniesToIndependence_SR.md>) | [教師手冊（未完成）](<Grade 1/CKHG_G1_U8_FromColoniesToIndependence_TG.md>) |
 | `CKHG_G1_U9_ExploringTheWest` | 探索大西部 | [學生讀本](<Grade 1/CKHG_G1_U9_ExploringTheWest_SR.md>) | [教師手冊（未完成）](<Grade 1/CKHG_G1_U9_ExploringTheWest_TG.md>) |
