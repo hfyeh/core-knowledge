@@ -60,7 +60,7 @@
 | `CKHG_G2_U8_AmericansMoveWest` | 美國人向西拓展 | [學生讀本](<Grade 2/CKHG_G2_U8_AmericansMoveWest_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U8_AmericansMoveWest_TG.md>) |
 | `CKHG_G2_U9_CivilWar` | 南北戰爭 | [學生讀本](<Grade 2/CKHG_G2_U9_CivilWar_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U9_CivilWar_TG.md>) |
 | `CKHG_G2_U10_ImmigrationAndCitizenship` | 移民與公民身分 | [學生讀本](<Grade 2/CKHG_G2_U10_ImmigrationAndCitizenship_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U10_ImmigrationAndCitizenship_TG.md>) |
-| `CKHG_G2_U11_CivilRightsLeaders` | 民權領袖 | [學生讀本](<Grade 2/CKHG_G2_U11_CivilRightsLeaders_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U11_CivilRightsLeaders_TG.md>) |
+| `CKHG_G2_U11_CivilRightsLeaders` | 民權領袖 | [學生讀本](<Grade 2/CKHG_G2_U11_CivilRightsLeaders_SR.md>) | [教師手冊](<Grade 2/CKHG_G2_U11_CivilRightsLeaders_TG.md>) |
 | `CKHG_G2_U12_LessonsInEconomics` | 經濟學啟蒙課 | [學生讀本](<Grade 2/CKHG_G2_U12_LessonsInEconomics_SR.md>) | [教師手冊（未完成）](<Grade 2/CKHG_G2_U12_LessonsInEconomics_TG.md>) |
 
 ---
