@@ -69,7 +69,7 @@
 
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師手冊 |
 | :--- | :--- | :--- | :--- |
-| `CKHG_G3_U1_WorldRivers` | 世界河流 | [學生讀本](<Grade 3/CKHG_G3_U1_WorldRivers_SR.md>) | [教師手冊（未完成）](<Grade 3/CKHG_G3_U1_WorldRivers_TG.md>) |
+| `CKHG_G3_U1_WorldRivers` | 世界河流 | [學生讀本](<Grade 3/CKHG_G3_U1_WorldRivers_SR.md>) | [教師手冊](<Grade 3/CKHG_G3_U1_WorldRivers_TG.md>) |
 | `CKHG_G3_U2_AncientRome` | 古羅馬 | [學生讀本](<Grade 3/CKHG_G3_U2_AncientRome_SR.md>) | [教師手冊（未完成）](<Grade 3/CKHG_G3_U2_AncientRome_TG.md>) |
 | `CKHG_G3_U3_Vikings` | 維京人 | [學生讀本](<Grade 3/CKHG_G3_U3_Vikings_SR.md>) | [教師手冊（未完成）](<Grade 3/CKHG_G3_U3_Vikings_TG.md>) |
 | `CKHG_G3_U4_EarliestAmer` | 最早的美洲人 | [學生讀本](<Grade 3/CKHG_G3_U4_EarliestAmer_SR.md>) | [教師手冊（未完成）](<Grade 3/CKHG_G3_U4_EarliestAmer_TG.md>) |
