@@ -101,7 +101,7 @@
 | `CKHG_G5_U2_MayaAztecInca` | 馬雅、阿茲特克與印加 | [學生讀本](<Grade 5/CKHG_G5_U2_MayaAztecInca_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U2_MayaAztecInca_TG.md>) |
 | `CKHG_G5_U3_AgeExploration` | 大航海時代 | [學生讀本](<Grade 5/CKHG_G5_U3_AgeExploration_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U3_AgeExploration_TG.md>) |
 | `CKHG_G5_B1_RenaissanceAge` | 文藝復興與宗教改革 | [學生讀本](<Grade 5/CKHG_G5_B1_RenaissanceAge_SR.md>) | [教師手冊](<Grade 5/CKHG_G5_B1_RenaissanceAge_TG.md>) |
-| `CKHG_G5_B2_RussiaJapan` | 沙皇俄國與近代日本 | [學生讀本](<Grade 5/CKHG_G5_B2_RussiaJapan_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_B2_RussiaJapan_TG.md>) |
+| `CKHG_G5_B2_RussiaJapan` | 沙皇俄國與近代日本 | [學生讀本](<Grade 5/CKHG_G5_B2_RussiaJapan_SR.md>) | [教師手冊](<Grade 5/CKHG_G5_B2_RussiaJapan_TG.md>) |
 | `CKHG_G5_U9_GeographyUS` | 美國地理 | [學生讀本](<Grade 5/CKHG_G5_U9_GeographyUS_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U9_GeographyUS_TG.md>) |
 | `CKHG_G5_U10_WestwardExpBefore` | 內戰前的西進運動 | [學生讀本](<Grade 5/CKHG_G5_U10_WestwardExpBefore_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U10_WestwardExpBefore_TG.md>) |
 | `CKHG_G5_U11_CivilWar` | 美國內戰 | [學生讀本](<Grade 5/CKHG_G5_U11_CivilWar_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U11_CivilWar_TG.md>) |
