@@ -18,3 +18,14 @@ Hanna 漢娜; Lesia 莉西雅; Michael 邁克爾; Grandma 奶奶; electronic dev
 Chapter titles: 1 電子裝置（Electronic Devices）; 2 電腦（Computers）; 3 筆記型電腦（Laptops）; 4 平板電腦（Tablets）; 5 智慧型手機（Smartphones）; 6 連線的電腦（Connected Computers）; 7 遊戲裝置（Game Devices）; 8 告訴電腦要做什麼（Telling Computers What to Do）.
 Source typos (keep the meaning, translate correctly): "They keyboards" = The keyboards; "have touchscreen" = have touchscreens; "smart phones" = smartphones.
 - Avoid tautologies: "Email means electronic mail" → 「Email 的意思是「電子郵件」（electronic mail）。」 (do not write 電子郵件代表「電子郵件」).
+
+## Teacher Guide formatting (TG books only: copy this section into GUIDE.md; delete it for student readers)
+The PDF text arrives flat. Rebuild the page structure in Markdown instead of copying the flat lines:
+- Under the chapter `##` heading: the lesson title as `###`, then each lesson block as `####` with English in parentheses, e.g. `#### 主要教學目標（Primary Focus Objectives）`, `#### 教師必備知識（What Teachers Need to Know）`, `#### 所需教材（Materials Needed）`, `#### 核心詞彙（Core Vocabulary）`, `#### 核心課程（The Core Lesson）35分鐘`. Put the `**核心問題（The Big Question）：**` line in bold.
+- Objectives, materials, vocabulary entries, answers and steps are `- ` bullets (nest with two spaces, e.g. the example sentence under its vocabulary word). One `✓` per objective: drop duplicated glyphs (`✓ ✓`), stray bullets (`•`) and repeated labels left by the PDF (a lone `AP 1.2` line after it was already named).
+- Vocabulary: `**中文（english）**，名詞：定義。（第18頁）`, the example sentence and inflected forms on a nested bullet.
+- Student-reader text quoted in the lesson is a `> ` blockquote (keep its subheads in bold inside the quote; a blank `>` line between paragraphs).
+- Teaching-prompt labels are bold with English, followed by an em dash: `**核心詞彙（CORE VOCABULARY）——**`, `**輔助說明（SUPPORT）——**`, `**字面理解題（LITERAL）——**`, `**推論題（INFERENTIAL）——**`, `**評估題（EVALUATIVE）——**`; the expected answers follow as `- ` bullets.
+- Page markers from the reader margin become bold lines such as `**第18頁**`; captions or text printed in a picture become `（圖說：……）` / `（圖上文字：……）` lines.
+- Tables (pacing guides, answer keys) stay Markdown tables.
+
