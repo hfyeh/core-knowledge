@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900">
+  <defs>
+    <filter id="sketch" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.045 0" />
+    </filter>
+
+    <style>
+      .label-text {
+        font-family: system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        fill: #4a3b2f;
+        font-weight: 700;
+      }
+
+      .pendulum-group {
+        transform-box: view-box;
+        transform-origin: 510px 325px;
+        animation: pendulum-swing 2s ease-in-out infinite;
+      }
+
+      @keyframes pendulum-swing {
+        0%   { transform: rotate(-12deg); }
+        50%  { transform: rotate(12deg); }
+        100% { transform: rotate(-12deg); }
+      }
+
+      .gear-b-group {
+        transform-box: view-box;
+        transform-origin: 510px 415px;
+        animation: gear-b-tick 8s steps(8, end) infinite;
+      }
+
+      @keyframes gear-b-tick {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .gear-a-group {
+        transform-box: view-box;
+        transform-origin: 395px 415px;
+        animation: gear-a-tick 16s steps(16, end) infinite;
+      }
+
+      @keyframes gear-a-tick {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(-360deg); }
+      }
+
+      .minute-hand-group {
+        transform-box: view-box;
+        transform-origin: 395px 195px;
+        animation: hand-tick 60s steps(60, end) infinite;
+      }
+
+      @keyframes hand-tick {
+        0%   { transform: rotate(30deg); }
+        100% { transform: rotate(390deg); }
+      }
+
+      .tick-flash {
+        transform-box: view-box;
+        transform-origin: 625px 402px;
+        animation: tick-blink 1s ease-out infinite;
+      }
+
+      @keyframes tick-blink {
+        0%   { opacity: 1; transform: scale(1.06); }
+        38%  { opacity: 0.25; transform: scale(1); }
+        88%  { opacity: 0.25; transform: scale(1); }
+        100% { opacity: 1; transform: scale(1.06); }
+      }
+
+      .rope-grow {
+        transform-box: view-box;
+        transform-origin: 370px 415px;
+        animation: rope-descent 24s linear infinite;
+      }
+
+      @keyframes rope-descent {
+        0%   { opacity: 1; transform: scaleY(1); }
+        80%  { opacity: 1; transform: scaleY(1.4667); }
+        86%  { opacity: 0; transform: scaleY(1.5); }
+        88%  { opacity: 0; transform: scaleY(1); }
+        96%  { opacity: 1; transform: scaleY(1); }
+        100% { opacity: 1; transform: scaleY(1); }
+      }
+
+      .weight-move {
+        transform-box: view-box;
+        transform-origin: 370px 535px;
+        animation: weight-descent 24s linear infinite;
+      }
+
+      @keyframes weight-descent {
+        0%   { opacity: 1; transform: translateY(0px); }
+        80%  { opacity: 1; transform: translateY(56px); }
+        86%  { opacity: 0; transform: translateY(60px); }
+        88%  { opacity: 0; transform: translateY(0px); }
+        96%  { opacity: 1; transform: translateY(0px); }
+        100% { opacity: 1; transform: translateY(0px); }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="900" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="900" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+
+    
+    
+    <path d="M 272 288
+             L 272 168
+             Q 272 112 345 104
+             Q 500 72 655 104
+             Q 728 112 728 168
+             L 728 288
+             L 712 294
+             L 712 752
+             L 736 756
+             L 736 782
+             L 264 782
+             L 264 756
+             L 288 752
+             L 288 294 Z" fill="#d9a166" stroke-width="4.5" />
+
+    
+    <path d="M 304 282
+             L 304 172
+             Q 304 134 362 126
+             Q 500 98 638 126
+             Q 696 134 696 172
+             L 696 282
+             L 686 288
+             L 686 746
+             L 314 746
+             L 314 288 Z" fill="#fff9ed" stroke-width="3.5" />
+
+    
+    <line x1="288" y1="292" x2="712" y2="292" stroke-width="3.5" />
+
+    
+    <rect x="389" y="195" width="12" height="220" rx="4" fill="#c79558" stroke-width="3" />
+    <line x1="395" y1="202" x2="395" y2="408" stroke="#8c6239" stroke-width="2" stroke-dasharray="8 7" />
+
+    
+    <circle cx="395" cy="195" r="82" fill="#e5b567" stroke-width="4" />
+    <circle cx="395" cy="195" r="71" fill="#fffdf8" stroke-width="3" />
+
+    
+    <circle cx="395" cy="135" r="4.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="425" cy="143" r="3.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="447" cy="165" r="3.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="455" cy="195" r="4.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="447" cy="225" r="3.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="425" cy="247" r="3.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="395" cy="255" r="4.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="365" cy="247" r="3.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="343" cy="225" r="3.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="335" cy="195" r="4.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="343" cy="165" r="3.5" fill="#4a3b2f" stroke="none" />
+    <circle cx="365" cy="143" r="3.5" fill="#4a3b2f" stroke="none" />
+
+    
+    <g transform="rotate(-60 395 195)">
+      <path d="M 391 201 L 392 155 L 395 148 L 398 155 L 399 201 Z" fill="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g class="minute-hand-group">
+    <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 392 204 L 393 142 L 395 133 L 397 142 L 398 204 Z" fill="#d96b52" stroke-width="2.5" />
+      <circle cx="395" cy="195" r="6" fill="#eab64d" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g class="gear-a-group">
+    <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 465.0 415.0
+               L 464.6 407.4 L 478.8 409.1 L 478.8 420.9 L 464.6 422.6 L 463.7 428.7
+               L 460.4 435.5 L 474.1 442.4 L 469.6 453.2 L 455.6 449.4 L 452.4 454.6
+               L 446.8 459.7 L 457.1 471.0 L 448.8 479.3 L 437.5 469.0 L 432.6 472.6
+               L 425.5 475.1 L 430.7 489.5 L 419.8 494.0 L 413.2 480.2 L 407.4 481.7
+               L 399.8 481.2 L 399.1 496.5 L 387.3 496.5 L 386.6 481.2 L 380.5 480.3
+               L 373.7 477.0 L 367.2 490.8 L 356.3 486.3 L 360.5 472.1 L 355.4 468.9
+               L 350.3 463.3 L 339.4 474.0 L 331.1 465.7 L 341.0 454.1 L 337.4 449.2
+               L 334.9 442.1 L 320.9 447.6 L 316.4 436.7 L 329.8 429.8 L 328.3 424.0
+               L 328.8 416.4 L 313.9 415.9 L 313.9 404.1 L 328.8 403.6 L 329.7 397.5
+               L 333.0 390.7 L 319.6 383.8 L 324.1 372.9 L 338.1 376.7 L 341.3 371.6
+               L 346.9 366.5 L 336.6 355.2 L 344.9 346.9 L 356.2 357.2 L 361.1 353.6
+               L 368.2 351.1 L 363.0 336.7 L 373.9 332.2 L 380.5 346.0 L 386.3 344.5
+               L 393.9 345.0 L 394.6 329.7 L 406.4 329.7 L 407.1 345.0 L 413.2 345.9
+               L 420.0 349.2 L 426.5 335.4 L 437.4 339.9 L 433.2 354.1 L 438.3 357.3
+               L 443.4 362.9 L 454.3 352.2 L 462.6 360.5 L 452.7 372.1 L 456.3 377.0
+               L 458.8 384.1 L 472.8 378.6 L 477.3 389.5 L 463.9 396.4 L 465.4 402.2 Z" fill="#eab64d" stroke-width="3.5" />
+
+      
+      <circle cx="395" cy="415" r="55" fill="#fff9ed" stroke-width="3" />
+      <rect x="390" y="360" width="10" height="110" fill="#eab64d" stroke-width="2.5" />
+      <rect x="340" y="410" width="110" height="10" fill="#eab64d" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="395" cy="415" r="25" fill="#b8844c" stroke-width="3.5" />
+    <circle cx="395" cy="415" r="17" fill="#d9b382" stroke-width="2" />
+    <circle cx="395" cy="415" r="6" fill="#4a3b2f" stroke="none" />
+  </g>
+
+  
+  <g class="rope-grow">
+    <line x1="370" y1="415" x2="370" y2="535" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </g>
+
+  
+  <g class="weight-move">
+    <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <circle cx="370" cy="535" r="6" fill="none" stroke-width="3" />
+      
+      <rect x="350" y="540" width="40" height="72" rx="8" fill="#d96b52" stroke-width="3.5" />
+      
+      <line x1="351" y1="550" x2="389" y2="550" stroke-width="2.5" />
+      <line x1="351" y1="602" x2="389" y2="602" stroke-width="2.5" />
+      
+      <line x1="359" y1="556" x2="359" y2="596" stroke="#f5b89e" stroke-width="3" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#sketch)">
+    <path d="M 332 592 L 332 658 L 320 658 L 337 686 L 354 658 L 342 658 L 342 548 Z" fill="#2f7fc1" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="gear-b-group">
+    <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 535.9 404.3 L 550.7 431.8 L 529.8 434.8
+               L 520.7 440.9 L 510.0 459.0 L 499.3 440.9
+               L 490.2 434.8 L 469.3 431.8 L 484.1 404.3
+               L 484.1 393.5 L 469.3 376.2 L 490.2 373.2
+               L 499.3 367.1 L 510.0 349.0 L 520.7 367.1
+               L 529.8 373.2 L 550.7 376.2 L 535.9 393.5 Z" transform="rotate(22.5 510 415)" fill="#f2c45a" stroke-width="3.5" />
+      
+      <circle cx="510" cy="415" r="22" fill="#f2c45a" stroke-width="2.5" />
+      <circle cx="510" cy="401" r="4" fill="#fff9ed" stroke-width="2" />
+      <circle cx="524" cy="415" r="4" fill="#fff9ed" stroke-width="2" />
+      <circle cx="510" cy="429" r="4" fill="#fff9ed" stroke-width="2" />
+      <circle cx="496" cy="415" r="4" fill="#fff9ed" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g class="pendulum-group">
+    <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="505.5" y="325" width="9" height="340" rx="4" fill="#c79558" stroke-width="3" />
+
+      
+      <circle cx="510" cy="670" r="34" fill="#eab64d" stroke-width="4" />
+      <circle cx="510" cy="670" r="25" fill="#f7d57c" stroke-width="2" />
+      
+      <circle cx="501" cy="665" r="2.8" fill="#4a3b2f" stroke="none" />
+      <circle cx="519" cy="665" r="2.8" fill="#4a3b2f" stroke="none" />
+      <path d="M 503 676 Q 510 683 517 676" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <path d="M 510 315
+               C 484 315 466 336 465 362
+               L 477 380
+               L 485 373
+               L 478 358
+               C 480 342 494 333 510 333
+               C 526 333 540 342 542 358
+               L 535 373
+               L 543 380
+               L 555 362
+               C 554 336 536 315 510 315 Z" fill="#7d8ea3" stroke-width="3.5" />
+      
+      <circle cx="510" cy="325" r="10" fill="#9fb0c4" stroke-width="3" />
+      <circle cx="510" cy="325" r="3.5" fill="#4a3b2f" stroke="none" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#sketch)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <line x1="215" y1="195" x2="345" y2="195" stroke-width="3" />
+    <circle cx="345" cy="195" r="4" fill="#4a3b2f" />
+    <rect x="95" y="169" width="120" height="52" rx="18" fill="#fffaf0" stroke-width="3.5" />
+
+    
+    <line x1="215" y1="415" x2="306" y2="415" stroke-width="3" />
+    <circle cx="306" cy="415" r="4" fill="#4a3b2f" />
+    <rect x="95" y="389" width="120" height="52" rx="18" fill="#fffaf0" stroke-width="3.5" />
+
+    
+    <line x1="215" y1="576" x2="344" y2="576" stroke-width="3" />
+    <circle cx="344" cy="576" r="4" fill="#4a3b2f" />
+    <rect x="95" y="550" width="120" height="52" rx="18" fill="#fffaf0" stroke-width="3.5" />
+
+    
+    <line x1="245" y1="666" x2="316" y2="666" stroke="#2f7fc1" stroke-width="3" />
+    <rect x="55" y="640" width="190" height="52" rx="18" fill="#eef6fc" stroke="#2f7fc1" stroke-width="3.5" />
+
+    
+    <line x1="755" y1="340" x2="562" y2="340" stroke-width="3" />
+    <circle cx="562" cy="340" r="4" fill="#4a3b2f" />
+    <rect x="755" y="314" width="140" height="52" rx="18" fill="#fffaf0" stroke-width="3.5" />
+
+    
+    <line x1="755" y1="670" x2="560" y2="670" stroke-width="3" />
+    <circle cx="560" cy="670" r="4" fill="#4a3b2f" />
+    <rect x="755" y="644" width="120" height="52" rx="18" fill="#fffaf0" stroke-width="3.5" />
+
+    
+    <rect x="65" y="802" width="870" height="78" rx="22" fill="#f3ead8" stroke-width="3.5" />
+
+    
+    <line x1="115" y1="815" x2="115" y2="830" stroke-width="2.5" />
+    <rect x="103" y="830" width="24" height="34" rx="4" fill="#d96b52" stroke-width="2.5" />
+    <path d="M 136 822 L 136 854 L 130 854 L 139 868 L 148 854 L 142 854 L 142 822 Z" fill="#2f7fc1" stroke-width="2" />
+
+    
+    <path d="M 326 834 L 368 834 L 368 824 L 392 841 L 368 858 L 368 848 L 326 848 Z" fill="#2f7fc1" stroke-width="2.5" />
+
+    
+    <circle cx="430" cy="842" r="17" fill="#eab64d" stroke-width="2.5" />
+    <circle cx="430" cy="842" r="6" fill="#f3ead8" stroke-width="2" />
+    <path d="M 418 818 Q 432 810 445 820" fill="none" stroke="#2f7fc1" stroke-width="3" />
+    <polygon points="448,824 447,813 439,820" fill="#2f7fc1" stroke="none" />
+
+    
+    <path d="M 578 834 L 620 834 L 620 824 L 644 841 L 620 858 L 620 848 L 578 848 Z" fill="#2f7fc1" stroke-width="2.5" />
+
+    
+    <circle cx="684" cy="842" r="20" fill="#fffdf8" stroke-width="2.5" />
+    <polyline points="684,829 684,842 694,842" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 698 820 Q 711 828 710 842" fill="none" stroke="#2f7fc1" stroke-width="3" />
+    <polygon points="710,847 716,838 705,839" fill="#2f7fc1" stroke="none" />
+  </g>
+
+  
+  
+  <text x="500" y="56" text-anchor="middle" font-size="42" class="label-text" stroke="#fbf5e8" stroke-width="6" paint-order="stroke" stroke-linejoin="round">鐘擺時鐘裡面</text>
+
+  
+  <text x="155" y="205" text-anchor="middle" font-size="28" class="label-text">指針</text>
+  <text x="155" y="425" text-anchor="middle" font-size="28" class="label-text">齒輪</text>
+  <text x="155" y="586" text-anchor="middle" font-size="28" class="label-text">重物</text>
+  <text x="150" y="676" text-anchor="middle" font-size="27" class="label-text" fill="#1f5f94">重力往下拉</text>
+
+  <text x="825" y="350" text-anchor="middle" font-size="28" class="label-text">小卡榫</text>
+  <text x="815" y="680" text-anchor="middle" font-size="28" class="label-text">鐘擺</text>
+
+  
+  <g class="tick-flash">
+    <text x="625" y="412" text-anchor="middle" font-size="30" class="label-text" fill="#d96b52" stroke="#fff9ed" stroke-width="6" paint-order="stroke" stroke-linejoin="round">滴答</text>
+  </g>
+
+  
+  <text x="236" y="851" text-anchor="middle" font-size="28" class="label-text">重物往下拉</text>
+  <text x="512" y="851" text-anchor="middle" font-size="28" class="label-text">齒輪轉</text>
+  <text x="774" y="851" text-anchor="middle" font-size="28" class="label-text">指針轉</text>
+</svg>

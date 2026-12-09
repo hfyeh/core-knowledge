@@ -39,7 +39,11 @@
 
 戳破水氣球會發出聲響並濺起水花！
 
-<!-- figure -->
+![按下開關、刺破氣球、推玩具車：每個改變都是能量引起的](images/U1_EnergyTransferAndTransformation/S0_changes.svg)
+*圖 1.1：按下開關、刺破氣球、推玩具車：每個改變都是能量引起的。*
+
+![戳破水氣球：發出聲響，水花四濺](images/U1_EnergyTransferAndTransformation/water-balloon.jpg)
+*圖 1.2：戳破水氣球：發出聲響，水花四濺。*
 
 <!-- pdf page 8 -->
 
@@ -55,7 +59,8 @@
 
 這座海岸上發生的所有改變，都是能量作用的結果。
 
-<!-- figure -->
+![海浪拍打沙灘和岩石，海水、沙子和聲音都在改變](images/U1_EnergyTransferAndTransformation/waves-beach.jpg)
+*圖 1.3：海浪拍打沙灘和岩石，海水、沙子和聲音都在改變。*
 
 <!-- pdf page 9 -->
 
@@ -75,7 +80,11 @@
 
 在一座旋轉的旋轉木馬中，你可以觀察到許多種能量形式的證據。
 
-<!-- figure -->
+![轉動中的旋轉木馬：燈泡亮著，音樂響著](images/U1_EnergyTransferAndTransformation/carousel.jpg)
+*圖 1.4：轉動中的旋轉木馬：燈泡亮著，音樂響著。*
+
+![旋轉木馬上的能量：運動、聲音、光、熱，都來自電能](images/U1_EnergyTransferAndTransformation/S1_carousel.svg)
+*圖 1.5：旋轉木馬上的能量：運動、聲音、光、熱，都來自電能。*
 
 <!-- pdf page 10 -->
 
@@ -94,7 +103,8 @@
 
 當拉長橡皮筋的一端被放開時，會發生什麼事？啪！
 
-<!-- figure -->
+![電池裡儲存的能量，讓手電筒發光](images/U1_EnergyTransferAndTransformation/flashlight.jpg)
+*圖 1.6：電池裡儲存的能量，讓手電筒發光。*
 
 <!-- pdf page 11 -->
 
@@ -108,7 +118,7 @@
 
 這顆蘋果因為所在的位置而具有儲存的能量。
 
-<!-- figure -->
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A1_stored.js" poster="images/U1_EnergyTransferAndTransformation/labs/A1_stored_preview.webp" title="動手做：拉長的橡皮筋和舉高的蘋果"></ck-lab>
 
 <!-- pdf page 12 -->
 
@@ -124,7 +134,8 @@
 
 光與熱都是能量的形式，讓這隻貓咪能夠舒舒服服地睡個好覺。
 
-<!-- figure -->
+![陽光把能量傳到房間裡，讓貓咪暖洋洋的](images/U1_EnergyTransferAndTransformation/cat-sunlight.jpg)
+*圖 1.7：陽光把能量傳到房間裡，讓貓咪暖洋洋的。*
 
 ---
 
@@ -146,7 +157,8 @@
 > **想一想：描述運動（Think About Describing Motion）**
 > 移動中的物體可以透過其位置如何改變來描述。科學家會描述物體移動與改變位置的快慢。科學家還會描述物體移動的方向——向左、向右、向上、向下等等。
 
-<!-- figure -->
+![籃球穿過籃框落下，位置改變了](images/U1_EnergyTransferAndTransformation/basketball-hoop.jpg)
+*圖 2.1：籃球穿過籃框落下，位置改變了。*
 
 <!-- pdf page 14 -->
 
@@ -173,7 +185,8 @@
 
 落下的雨滴所具有的運動能量改變了水窪的表面。
 
-<!-- figure -->
+![雨滴打在水窪上，泛起一圈圈漣漪](images/U1_EnergyTransferAndTransformation/raindrops-puddle.jpg)
+*圖 2.2：雨滴打在水窪上，泛起一圈圈漣漪。*
 
 <!-- pdf page 16 -->
 
@@ -189,7 +202,10 @@
 
 當鐵鎚敲擊釘子時，鐵鎚的運動能量引起了改變。
 
-<!-- figure -->
+![舉起鐵鎚，要把釘子敲進木板](images/U1_EnergyTransferAndTransformation/hammer-nail.jpg)
+*圖 2.3：舉起鐵鎚，要把釘子敲進木板。*
+
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A2_hammer.js" poster="images/U1_EnergyTransferAndTransformation/labs/A2_hammer_preview.webp" title="動手做：鐵鎚與鐵釘"></ck-lab>
 
 <!-- pdf page 17 -->
 
@@ -202,7 +218,11 @@
 > **想一想：擺動（Think About Swinging Motion）**
 > 鐘擺臂運動的能量引起了齒輪的改變，但又是什麼讓鐘擺臂移動的呢？是重力！當鐘擺臂從兩側最高點擺動時，重力會將它往下拉。鐘擺時鐘內部也有重物或發條彈簧，可以幫助拉動或推動鐘擺。
 
-<!-- figure -->
+![掛鐘下方左右擺動的鐘擺](images/U1_EnergyTransferAndTransformation/pendulum-clock.jpg)
+*圖 2.4：掛鐘下方左右擺動的鐘擺。*
+
+![鐘擺時鐘的裡面：鐘擺擺動，帶動齒輪和指針](images/U1_EnergyTransferAndTransformation/S2_clock.svg)
+*圖 2.5：鐘擺時鐘的裡面：鐘擺擺動，帶動齒輪和指針。*
 
 <!-- pdf page 18 -->
 
@@ -216,7 +236,14 @@
 
 傳統風車與現代風力渦輪機都以實用的方式利用了來自移動空氣的能量。
 
-<!-- figure -->
+![傳統風車利用風的運動能量轉動葉片](images/U1_EnergyTransferAndTransformation/windmill.jpg)
+*圖 2.6：傳統風車利用風的運動能量轉動葉片。*
+
+![現代的風力渦輪機把風的運動能量變成電能](images/U1_EnergyTransferAndTransformation/wind-turbines.jpg)
+*圖 2.7：現代的風力渦輪機把風的運動能量變成電能。*
+
+![風車和風力渦輪機：風讓葉片轉動](images/U1_EnergyTransferAndTransformation/S3_turbine.svg)
+*圖 2.8：風車和風力渦輪機：風讓葉片轉動。*
 
 ---
 
@@ -235,7 +262,8 @@
 
 有些投手投出的棒球速度可以超過每小時100英里。球員會戴上厚重的手套來保護雙手。
 
-<!-- figure -->
+![捕手戴著厚厚的手套，接住飛得很快的球](images/U1_EnergyTransferAndTransformation/catcher-mitt.jpg)
+*圖 3.1：捕手戴著厚厚的手套，接住飛得很快的球。*
 
 <!-- pdf page 20 -->
 
@@ -265,7 +293,7 @@
 
 當球以更快的速度移動時，水桶位置的改變會更大。這意味著當球移動得愈快時，球的運動能量就愈大。
 
-<!-- figure -->
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A4_ramp.js" poster="images/U1_EnergyTransferAndTransformation/labs/A4_ramp_preview.webp" title="動手做：斜坡上的球撞水桶"></ck-lab>
 
 <!-- pdf page 22 -->
 
@@ -283,7 +311,7 @@
 
 輕輕拍彈的球所引起的改變，會少於用力拍彈的球。
 
-<!-- figure -->
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A3_bounce.js" poster="images/U1_EnergyTransferAndTransformation/labs/A3_bounce_preview.webp" title="動手做：拍彈一顆球"></ck-lab>
 
 ---
 
@@ -319,7 +347,7 @@
 
 所有形式的能量——包括光、熱、電和聲音——都是能量傳遞（移動）的方式。能量可以從一個物體傳遞到另一個物體，也可以從一個地方傳遞到另一個地方。你已經看過相互接觸的物體之間進行能量傳遞的例子。但是當你看到太陽的光時，你與太陽有接觸嗎？光可以在太空中進行長距離的能量傳遞。這種能量傳遞是在沒有物體運動或相互接觸的情況下發生的。
 
-<!-- figure -->
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A5_transfer.js" poster="images/U1_EnergyTransferAndTransformation/labs/A5_transfer_preview.webp" title="動手做：踢球撞球與一排鋼球"></ck-lab>
 
 <!-- pdf page 25 -->
 
@@ -347,7 +375,8 @@
 
 這杯熱茶的能量透過茶、杯子和湯匙之間的直接接觸進行傳遞。要小心熱的餐點或盤子，它們會把熱傳遞到你的手上！
 
-<!-- figure -->
+![熱從熱茶傳到杯子和湯匙](images/U1_EnergyTransferAndTransformation/S5_tea.svg)
+*圖 4.1：熱從熱茶傳到杯子和湯匙。*
 
 <!-- pdf page 27 -->
 
@@ -359,7 +388,8 @@
 
 電能透過像這樣粗大的電線，從發電廠傳遞到人們使用電力的一棟棟建築物。
 
-<!-- figure -->
+![沿著馬路架設的電線，把電能送到房子和學校](images/U1_EnergyTransferAndTransformation/power-lines.jpg)
+*圖 4.2：沿著馬路架設的電線，把電能送到房子和學校。*
 
 <!-- pdf page 28 -->
 
@@ -367,13 +397,15 @@
 
 工程師經常透過讓能量隨手可得且實用來解決問題。科學家和工程師致力於尋找更好、更新的方法來利用各種形式的能量，並將它們從一個地方傳遞到另一個地方。水力發電廠使用一系列的能量傳遞，使水的運動能量能夠被**轉換（convert）**為電能。
 
-<!-- figure -->
+![胡佛水壩把水蓄在巨大的水庫裡](images/U1_EnergyTransferAndTransformation/hoover-dam.jpg)
+*圖 4.3：胡佛水壩把水蓄在巨大的水庫裡。*
 
 <!-- pdf page 29 -->
 
 水力發電利用流動的水來帶動大型旋轉渦輪機。渦輪機的運動能量會引起產生電能的改變。接著，電的能量透過電線長途移動，從一個地方傳遞到另一個地方。
 
-<!-- figure -->
+![水力發電：流動的水帶動渦輪機，發電機產生電能](images/U1_EnergyTransferAndTransformation/S4_dam.svg)
+*圖 4.4：水力發電：流動的水帶動渦輪機，發電機產生電能。*
 
 <!-- pdf page 30 -->
 
@@ -383,7 +415,11 @@
 
 這些工程師正在建造安裝在水力發電水壩內部的渦輪機。流動水所具有的能量會傳遞給像這樣的渦輪機。接著，能量以電力的形式透過輸電線傳遞到人們工作和生活的建築物中。
 
-<!-- figure -->
+![水從水壩下方猛力沖出來](images/U1_EnergyTransferAndTransformation/dam-water.jpg)
+*圖 4.5：水從水壩下方猛力沖出來。*
+
+![工人在水壩裡安裝巨大的渦輪機](images/U1_EnergyTransferAndTransformation/turbine-install.jpg)
+*圖 4.6：工人在水壩裡安裝巨大的渦輪機。*
 
 ---
 
@@ -420,7 +456,10 @@
 
 保齡球的運動能量即將引起改變。
 
-<!-- figure -->
+![保齡球撞進球瓶](images/U1_EnergyTransferAndTransformation/bowling.jpg)
+*圖 5.1：保齡球撞進球瓶。*
+
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A6_bowling.js" poster="images/U1_EnergyTransferAndTransformation/labs/A6_bowling_preview.webp" deps="matter" title="動手做：保齡球與球瓶"></ck-lab>
 
 <!-- pdf page 33 -->
 
@@ -436,7 +475,10 @@
 
 汽車的設計是為了在碰撞中保護乘客。汽車前端比人員乘坐的內部更容易改變形狀。
 
-<!-- figure -->
+![碰撞測試後的汽車：車頭變形，乘客坐的地方完整](images/U1_EnergyTransferAndTransformation/crash-test.jpg)
+*圖 5.2：碰撞測試後的汽車：車頭變形，乘客坐的地方完整。*
+
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A8_crumple.js" poster="images/U1_EnergyTransferAndTransformation/labs/A8_crumple_preview.webp" title="動手做：汽車怎麼保護乘客？"></ck-lab>
 
 <!-- pdf page 34 -->
 
@@ -454,7 +496,11 @@
 > **想一想：太空（Think About Space）**
 > 太空中的碰撞不會發出聲音。在太空中是真空狀態，沒有空氣。因此，沒有物質微粒會受到碰撞振動的影響。在碰撞物體周圍沒有物質的情況下，聲音能量無法從振動的物體傳播開來。
 
-<!-- figure -->
+![鼓槌和鼓面碰撞，發出聲音](images/U1_EnergyTransferAndTransformation/drum.jpg)
+*圖 5.3：鼓槌和鼓面碰撞，發出聲音。*
+
+![碰撞讓鼓面振動，空氣也跟著振動，把聲音傳到耳朵](images/U1_EnergyTransferAndTransformation/S6_drum.svg)
+*圖 5.4：碰撞讓鼓面振動，空氣也跟著振動，把聲音傳到耳朵。*
 
 <!-- pdf page 35 -->
 
@@ -468,7 +514,7 @@
 
 哪張圖片展示了更快的速度？哪顆水氣球擁有更大的運動能量？
 
-<!-- figure -->
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A7_shape.js" poster="images/U1_EnergyTransferAndTransformation/labs/A7_shape_preview.webp" title="動手做：碰撞改變形狀"></ck-lab>
 
 <!-- pdf page 36 -->
 
@@ -480,7 +526,8 @@
 
 流星體的速度和重量在月球上造成了不同大小的隕石坑。
 
-<!-- figure -->
+![月球表面大大小小的隕石坑](images/U1_EnergyTransferAndTransformation/moon-craters.jpg)
+*圖 5.5：月球表面大大小小的隕石坑。*
 
 ---
 
@@ -497,7 +544,8 @@
 **問題：** 你想要把麵包加熱到恰到好處的溫度。
 **解決方案：** 烤麵包機將電能轉變成熱能、運動能量與聲音能量。烤得恰到好處的麵包在正合適的時間「叮！」的一聲彈起來。
 
-<!-- figure -->
+![烤麵包機和手機都在轉換能量](images/U1_EnergyTransferAndTransformation/S7_phone.svg)
+*圖 6.1：烤麵包機和手機都在轉換能量。*
 
 <!-- pdf page 38 -->
 
@@ -537,7 +585,7 @@
 **問題：** 人們需要電力來為他們使用的許多設備提供動力。
 **解決方案：** 發電機將來自旋轉部件的運動能量轉換為電能。
 
-<!-- figure -->
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A11_power.js" poster="images/U1_EnergyTransferAndTransformation/labs/A11_power_preview.webp" title="動手做：把運動和陽光變成電"></ck-lab>
 
 <!-- pdf page 40 -->
 
@@ -557,7 +605,7 @@
 **問題：** 人們希望無論走到哪裡都能與他人保持聯繫。
 **解決方案：** 配備可充電電池的智慧型手機可以儲存電力，並將其轉換為聲音、光和運動。
 
-<!-- figure -->
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A9_flashlight.js" poster="images/U1_EnergyTransferAndTransformation/labs/A9_flashlight_preview.webp" title="動手做：手電筒裡的電池"></ck-lab>
 
 <!-- pdf page 41 -->
 
@@ -573,7 +621,14 @@
 
 你甚至不必在地球上才能享受陽光！太陽能板解決了如何獲取運行國際太空站所需電力的問題。
 
-<!-- figure -->
+![小小的太陽能板正在幫手機充電](images/U1_EnergyTransferAndTransformation/solar-charger.jpg)
+*圖 6.2：小小的太陽能板正在幫手機充電。*
+
+![屋頂上鋪著太陽能板的房子](images/U1_EnergyTransferAndTransformation/solar-house.jpg)
+*圖 6.3：屋頂上鋪著太陽能板的房子。*
+
+![國際太空站的太陽能板](images/U1_EnergyTransferAndTransformation/iss-solar.jpg)
+*圖 6.4：國際太空站的太陽能板。*
 
 <!-- pdf page 42 -->
 
@@ -608,7 +663,8 @@
 
 湯瑪斯．阿爾瓦．愛迪生於1847年出生於俄亥俄州，是一個忙碌又好奇的男孩。七歲時，他離開學校，由母親在家自學。
 
-<!-- figure -->
+![湯瑪斯．愛迪生](images/U1_EnergyTransferAndTransformation/edison.jpg)
+*圖 7.1：湯瑪斯．愛迪生。*
 
 <!-- pdf page 44 -->
 
@@ -620,7 +676,11 @@
 
 愛迪生的碳絲燈泡——**燈絲（filament）**是燈泡中的細絲，當電穿過它時會發光。玻璃則保護著燈絲。
 
-<!-- figure -->
+![愛迪生的碳絲燈泡](images/U1_EnergyTransferAndTransformation/edison-bulb.jpg)
+*圖 7.2：愛迪生的碳絲燈泡。*
+
+![愛迪生的碳絲燈泡：電能在燈絲裡變成光和熱](images/U1_EnergyTransferAndTransformation/S8_bulb.svg)
+*圖 7.3：愛迪生的碳絲燈泡：電能在燈絲裡變成光和熱。*
 
 <!-- pdf page 45 -->
 
@@ -658,7 +718,8 @@
 
 路易斯．霍華德．拉提默於1848年出生於麻薩諸塞州切爾西（Chelsea, Massachusetts）。他最初為愛迪生的競爭對手工作，後來進入愛迪生自己的公司工作。
 
-<!-- figure -->
+![路易斯．霍華德．拉提默](images/U1_EnergyTransferAndTransformation/latimer.jpg)
+*圖 7.4：路易斯．霍華德．拉提默。*
 
 <!-- pdf page 48 -->
 
@@ -676,7 +737,16 @@ CFL（省電燈泡／緊湊型螢光燈）使用與霓虹燈相同的技術。�
 
 每一種新設計都在改進較早版本的解決方案——以更好的方式提供光線。同樣地，每一種版本的電池都在改進早期提供電能的方式。只要問題存在，人們就會繼續設計解決方案。
 
-<!-- figure -->
+![傳統燈泡：看得到燈絲](images/U1_EnergyTransferAndTransformation/bulb-classic.jpg)
+*圖 7.5：傳統燈泡：看得到燈絲。*
+
+![省電燈泡：螺旋形的燈管](images/U1_EnergyTransferAndTransformation/bulb-cfl.jpg)
+*圖 7.6：省電燈泡：螺旋形的燈管。*
+
+![LED 燈泡：用很少的電就很亮](images/U1_EnergyTransferAndTransformation/bulb-led.jpg)
+*圖 7.7：LED 燈泡：用很少的電就很亮。*
+
+<ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A10_bulbs.js" poster="images/U1_EnergyTransferAndTransformation/labs/A10_bulbs_preview.webp" title="動手做：燈泡比一比"></ck-lab>
 
 ---
 
