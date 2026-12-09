@@ -95,9 +95,12 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             books.transition(self.ledger, SR, 'published', force=True)
 
-    def test_science_never_goes_beyond_translated(self):
+    def test_science_reaches_review_and_stops_before_approved(self):
         self.ledger['books'][SCI]['state'] = 'translated'
-        for target in ('review', 'approved', 'published'):
+        self.assertEqual(books.transition(self.ledger, SCI, 'review')['state'], 'review')
+        self.assertEqual(books.transition(self.ledger, SCI, 'revision')['state'], 'revision')
+        self.assertEqual(books.transition(self.ledger, SCI, 'review')['state'], 'review')
+        for target in ('approved', 'published'):
             with self.assertRaises(ValueError):
                 books.transition(self.ledger, SCI, target)
 

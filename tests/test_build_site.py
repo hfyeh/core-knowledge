@@ -151,6 +151,20 @@ class SiteTests(unittest.TestCase):
         self.assertEqual((self.root/'proof.json').read_bytes(),proof)
         self.assertIn('預覽',(self.root/'dist/index.html').read_text())
 
+    def test_ck_lab_rewrites_module_and_poster_and_copies_core_runtime(self):
+        (self.root/'books/demo_lab.js').write_text('export const css="";export const html="<div>ok</div>";export function mount(){return {};}\n')
+        Image.new('RGB',(16,12),'blue').save(self.root/'books/demo_poster.webp')
+        self.book.write_text(self.book.read_text()+'\n<ck-lab src="demo_lab.js" poster="demo_poster.webp" deps="matter" title="測試實驗室"></ck-lab>\n')
+        out=self.root/'dist'
+        self.builder.build(self.root,out)
+        book_html=next((out/'books').glob('*/index.html')).read_text()
+        self.assertIn('/lab-core.js',book_html)
+        self.assertTrue((out/'lab-core.js').is_file())
+        self.assertTrue((out/'lab-core.css').is_file())
+        self.assertTrue((out/'vendor/matter.min.js').is_file())
+        self.assertEqual(len(list((out/'assets').glob('*.js'))),1)
+        self.assertEqual(len(list((out/'assets').glob('*.webp'))),1)
+
 
 if __name__ == '__main__':
     unittest.main()

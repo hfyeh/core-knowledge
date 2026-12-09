@@ -1,0 +1,177 @@
+:host {
+  display: block;
+  margin: 24px 0;
+  font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #1f3436;
+  --ck-brand: #a5dee4;
+  --ck-brand-soft: #e6f5f7;
+  --ck-brand-ink: #2b6f78;
+  --ck-brand-deep: #1f555c;
+  --ck-paper: #f4f8f8;
+  --ck-card: #ffffff;
+  --ck-ink: #1f3436;
+  --ck-muted: #5e7376;
+  --ck-line: #d7e6e8;
+  --ck-radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ck-shell {
+  background: var(--ck-card);
+  border: 1px solid var(--ck-line);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(31, 85, 92, 0.07);
+  overflow: hidden;
+}
+
+.ck-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  background: #fbfdfd;
+  border-bottom: 1px solid var(--ck-line);
+}
+
+.ck-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ck-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ck-brand-soft);
+  color: var(--ck-brand-deep);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ck-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ck-brand-deep);
+  line-height: 1.35;
+}
+
+.ck-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ck-line);
+  background: #ffffff;
+  color: var(--ck-brand-deep);
+  font: 600 13.5px/1.25 inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ck-btn:hover {
+  background: var(--ck-brand-soft);
+  border-color: var(--ck-brand-ink);
+}
+
+.ck-btn:active {
+  transform: scale(0.98);
+}
+
+.ck-btn--primary {
+  background: var(--ck-brand-deep);
+  color: #ffffff;
+  border-color: var(--ck-brand-deep);
+  padding: 11px 22px;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(31, 85, 92, 0.28);
+}
+
+.ck-btn--primary:hover {
+  background: var(--ck-brand-ink);
+  border-color: var(--ck-brand-ink);
+}
+
+.ck-facade {
+  position: relative;
+  background: var(--ck-paper);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-poster {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: top center;
+  filter: saturate(0.95);
+}
+
+.ck-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(244, 248, 248, 0.15) 0%, rgba(244, 248, 248, 0.72) 100%);
+  text-align: center;
+}
+
+.ck-facade--plain .ck-overlay {
+  position: static;
+  background: var(--ck-paper);
+  padding: 36px 16px;
+}
+
+.ck-note {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--ck-line);
+  font-size: 12.5px;
+  color: var(--ck-muted);
+}
+
+.ck-stage {
+  padding: 12px;
+  background: var(--ck-paper);
+}
+
+@media (max-width: 640px) {
+  .ck-bar {
+    padding: 10px 12px;
+  }
+  .ck-stage {
+    padding: 8px;
+  }
+  .ck-title {
+    font-size: 0.95rem;
+  }
+}

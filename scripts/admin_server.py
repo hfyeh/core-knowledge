@@ -35,16 +35,20 @@ def title_of(root, book):
 
 
 def render(root, book, text):
-    def rewrite(url):
+    def rewrite(url, allow_lab_asset=False):
         parts = urlsplit(url)
         if parts.scheme or parts.netloc or not parts.path:
+            return url
+        if allow_lab_asset and parts.path.startswith('/vendor/'):
             return url
         target = (root / Path(book).parent / unquote(parts.path)).resolve()
         if not target.is_relative_to(root):
             return '#'
-        if target.suffix.lower() in IMAGE_SUFFIXES:
+        suffix = target.suffix.lower()
+        if suffix in IMAGE_SUFFIXES or (allow_lab_asset and suffix == '.js'):
             return '/file/' + quote(target.relative_to(root).as_posix())
         return '#'
+    rewrite._supports_lab = True
     text = reviews.MARKER.sub(lambda m: '\n\n<div class="new-figure">新增插圖位置 ' + html.escape(m[1]) + '</div>\n\n', text)
     return build_site.render_markdown(text, rewrite)
 
@@ -120,11 +124,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, unquote(build_site.FAVICON.split(',', 1)[1]).encode(), 'image/svg+xml')
             if url.path == '/style.css':
                 return self.send(200, (ROOT / 'site/style.css').read_bytes(), 'text/css; charset=utf-8')
+            if url.path in ('/lab-core.js', '/lab-core.css', '/vendor/matter.min.js'):
+                asset = (ROOT / 'site' / url.path.lstrip('/')).resolve()
+                if not asset.is_file():
+                    return self.send(404, {'error': 'not found'})
+                kind = 'text/javascript; charset=utf-8' if asset.suffix == '.js' else 'text/css; charset=utf-8'
+                return self.send(200, asset.read_bytes(), kind)
             if url.path.startswith('/file/'):
                 target = local(self.root, unquote(url.path[len('/file/'):]))
-                if target.suffix.lower() not in IMAGE_SUFFIXES or not target.is_file():
+                suffix = target.suffix.lower()
+                if (suffix not in IMAGE_SUFFIXES and suffix != '.js') or not target.is_file():
                     return self.send(404, {'error': 'not found'})
-                return self.send(200, target.read_bytes(), mimetypes.guess_type(target.name)[0] or 'application/octet-stream')
+                kind = 'text/javascript; charset=utf-8' if suffix == '.js' else (mimetypes.guess_type(target.name)[0] or 'application/octet-stream')
+                return self.send(200, target.read_bytes(), kind)
             if url.path == '/api/books':
                 ledger = ledger_lib.load(self.root)
                 rows = []

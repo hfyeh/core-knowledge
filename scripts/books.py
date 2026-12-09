@@ -12,7 +12,7 @@ State machine (per document, keyed by repo-relative Markdown path):
   重繪 sends a student reader under review back to `translated` with `redraw_requested`, so ck-redraw
   re-plans and redraws the whole book.
 * History & Geography teacher guides: untranslated → review (no redraw) → approved → published.
-* Science: for now never beyond `translated` (ck-redraw does not apply).
+* Science: untranslated ─ck-trans→ translated ─ck-science→ review (revision ↔ review supported; stops before approved/published for now).
 * The public site shows exactly the documents in state `published`. Text and image notes may only be
   edited in untranslated/translated/review; approved and published books must be sent back to review
   (重審, after 撤回 for a published book) before they change.
@@ -99,7 +99,7 @@ def describe(book):
 def max_state(entry):
     """Highest state a document may reach under the current rules."""
     if entry.get('subject') != HISTORY:
-        return 'translated'
+        return 'review'
     return 'published'
 
 
@@ -114,7 +114,10 @@ def redrawable(entry):
 
 def allowed(entry, target):
     """Whether the rules let this document reach `target` from its current state."""
-    if target in REVIEWED_STATES and max_state(entry) == 'translated':
+    cap = max_state(entry)
+    if cap == 'translated' and target in REVIEWED_STATES:
+        return False
+    if cap == 'review' and target in ('approved', 'published'):
         return False
     # 重繪 only makes sense for a document ck-redraw can pick up again.
     return not (entry.get('state') == 'review' and target == 'translated' and not redrawable(entry))

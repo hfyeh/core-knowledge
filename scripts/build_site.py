@@ -105,6 +105,7 @@ def esc(value):
 
 
 def page(title, body, kind='read'):
+    lab_script = '<script type="module" src="/lab-core.js"></script>' if '<ck-lab' in body else ''
     return ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>'+esc(title)+'</title>'+FONTS+'<link rel="stylesheet" href="/style.css">'
@@ -114,7 +115,7 @@ def page(title, body, kind='read'):
             '<main>'+body+'</main><footer class="site-footer"><p><b>'+SITE_NAME+'</b></p>'
             '<p>本站為 Core Knowledge® Foundation 原著的非官方、非營利翻譯改作，以 '
             '<a href="'+CC_URL+'" rel="license">CC BY-NC-SA 4.0</a> 授權釋出。<a href="'+LICENSE_ROUTE+'">版權宣告</a></p>'
-            '</footer>'+TO_TOP+'</body></html>\n')
+            '</footer>'+TO_TOP+lab_script+'</body></html>\n')
 
 
 def catalog(root):
@@ -153,8 +154,11 @@ class Rewrite(HTMLParser):
         for key,value in attrs:
             if key == 'srcset':
                 raise ValueError('Normalize srcset into explicit image slots before publishing')
-            if value is not None and key in {'src','href'}:
-                value=self.rewrite(value)
+            if value is not None and key in {'src','href','poster','matter-src'}:
+                if getattr(self.rewrite, '_supports_lab', False):
+                    value=self.rewrite(value, allow_lab_asset=(tag=='ck-lab'))
+                else:
+                    value=self.rewrite(value)
             result.append(' '+key+('="'+html.escape(value,quote=True)+'"' if value is not None else ''))
         self.parts.append('<'+tag+''.join(result)+'>')
 
@@ -186,7 +190,7 @@ class Links(HTMLParser):
         attrs=dict(attrs)
         if attrs.get('id'):
             self.ids.add(attrs['id'])
-        for key in ['src','href']:
+        for key in ['src','href','poster','matter-src']:
             if attrs.get(key):
                 self.links.append(attrs[key])
 
@@ -324,18 +328,26 @@ def build(root,output,preview_manifest=None):
                 asset_urls[image]='/assets/'+filename
                 label=html.escape(item.get('final_alt',item.get('alt',item.get('brief',f'插圖 {n}'))))
                 cards.append('<figure><a href="/assets/'+filename+'"><img loading="lazy" src="/assets/'+filename+'" alt="'+label+'"></a><figcaption><b>'+str(n)+'</b>'+label+'</figcaption></figure>')
-            def rewrite(url,document=book):
+            def rewrite(url,document=book,allow_lab_asset=False):
                 parts=urlsplit(url)
                 if parts.scheme or parts.netloc or not parts.path:
                     return url
                 target=local(root,str(Path(document).parent/unquote(parts.path)))
                 if target in asset_urls:
                     return asset_urls[target]
+                if allow_lab_asset and target.is_file() and target.suffix.lower() in {'.js','.mjs','.webp','.png','.jpg','.jpeg','.svg'}:
+                    filename=digest(target)+target.suffix.lower()
+                    destination=out/'assets'/filename
+                    if not destination.exists():
+                        shutil.copyfile(target,destination)
+                    asset_urls[target]='/assets/'+filename
+                    return asset_urls[target]
                 relative=target.relative_to(root).as_posix()
                 for known in (routes,guides):
                     if relative in known:
                         return urlunsplit(('', '', known[relative],parts.query,parts.fragment))
                 raise ValueError('Unpublished local link in '+document+': '+url)
+            rewrite._supports_lab = True
             if grade:
                 slug,label=GRADES[grade['key']]
                 crumb='<a href="'+HISTORY_ROUTE+'">歷史與地理</a><span>›</span><a href="'+HISTORY_ROUTE+'#'+slug+'">'+label+'</a>'
@@ -393,6 +405,13 @@ def build(root,output,preview_manifest=None):
         (out/LICENSE_ROUTE.strip('/')).mkdir()
         (out/LICENSE_ROUTE.strip('/')/'index.html').write_text(page('版權宣告｜'+SITE_NAME,LICENSE_BODY,'list'))
         (out/'404.html').write_text(page('找不到頁面','<section class="hero"><h1>找不到頁面</h1><p class="lede"><a href="/">返回首頁</a></p></section>','list'))
+        if any('<ck-lab' in p.read_text(encoding='utf-8') for p in out.rglob('*.html')):
+            (out/'lab-core.css').write_bytes((SOURCE_ROOT/'site/lab-core.css').read_bytes())
+            (out/'lab-core.js').write_bytes((SOURCE_ROOT/'site/lab-core.js').read_bytes())
+            matter_src = SOURCE_ROOT/'site/vendor/matter.min.js'
+            if matter_src.is_file():
+                (out/'vendor').mkdir(exist_ok=True)
+                (out/'vendor/matter.min.js').write_bytes(matter_src.read_bytes())
         files=check_site(out)
         if output.exists():
             shutil.rmtree(output)
