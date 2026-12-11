@@ -8,7 +8,7 @@
 
 extract : per page -> WORK/pages/pNN.md (text blocks in reading order + a figure marker
           where artwork sits). Default is TEXT ONLY: the marker is `<!-- figure -->` and no
-          image is saved (every book is redrawn later by ck-redraw). With --images it also
+          image is saved (every book is redrawn later by ck-redraw-hg). With --images it also
           writes WORK/crops/pNN.png (artwork only, text removed) and WORK/sheets/*.png
           (numbered contact sheets: LOOK AT THEM) and the marker is an image link.
 split   : groups pages into chapters -> WORK/src/chNN.md (+ WORK/images/chNN_pPP.png with --images)

@@ -1,6 +1,6 @@
 ---
-name: ck-redraw
-description: Use when the user asks Codex, Claude Code, or Antigravity to redraw the next Core Knowledge History & Geography student reader in Gemini through BrowserOS neo, or to resume this repository's per-book redraw workflow.
+name: ck-redraw-hg
+description: Use when the user asks Codex, Claude Code, or Antigravity to redraw the next Core Knowledge History & Geography student reader in Gemini through BrowserOS neo, or to resume this repository's per-book redraw workflow. History & Geography (CKHG) books only — Science books go to ck-redraw-sci.
 ---
 
 # Core Knowledge：每次完成一本圖片重繪
@@ -9,7 +9,7 @@ description: Use when the user asks Codex, Claude Code, or Antigravity to redraw
 
 ## 執行環境與呼叫
 
-- 共用來源是 repo 的 `skills/ck-redraw/`。Claude Code 的 `.claude/skills/ck-redraw` 以相對 symlink 指向此目錄，在 repo 內使用 `/ck-redraw`；Codex 使用 `$ck-redraw`。腳本及 references 共用，不維護兩份流程。
+- 共用來源是 repo 的 `skills/ck-redraw-hg/`。Claude Code 的 `.claude/skills/ck-redraw-hg` 以相對 symlink 指向此目錄，在 repo 內使用 `/ck-redraw-hg`；Codex 使用 `$ck-redraw-hg`。腳本及 references 共用，不維護兩份流程。
 - 需要能存取本機 repo、執行 Python／Git、檢視新圖及操作已登入 Gemini 的 BrowserOS neo。只有聊天介面而沒有這些工具的 Claude 環境，無法完成整個流程。
 - Claude Code、Codex、Antigravity（`agy`）**一律使用 BrowserOS neo MCP（`browseros-neo`）**，不用 Claude in Chrome 或 ChatGPT extension。各 runtime 載入工具的方式見 [BrowserOS neo 連線指引](references/browseros-gemini.md)；繪圖服務固定為 Gemini web app。
 

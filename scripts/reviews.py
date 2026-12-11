@@ -16,7 +16,7 @@ import sys
 from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'skills/ck-redraw/scripts'))
+sys.path.insert(0, str(ROOT / 'skills/ck-redraw-hg/scripts'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import books as ledger_lib  # noqa: E402
 from workflow import browser_proof, digest, dump, local, rebaseline, verify  # noqa: E402

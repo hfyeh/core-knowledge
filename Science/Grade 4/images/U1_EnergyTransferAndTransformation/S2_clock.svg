@@ -104,7 +104,9 @@
         96%  { opacity: 1; transform: translateY(0px); }
         100% { opacity: 1; transform: translateY(0px); }
       }
-    </style>
+    
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
   </defs>
 
   

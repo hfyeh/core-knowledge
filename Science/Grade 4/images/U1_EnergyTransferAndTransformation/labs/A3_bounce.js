@@ -1,5 +1,5 @@
-export const css = ".lab{--bg:#ffffff;--soft:#f4f8f8;--border:#d7e6e8;--ink:#1f3436;--muted:#5e7376;--accent:#1f555c;--accent-soft:#e6f5f7;--warm:#f2a28a;--e-motion:#2f7fc1;--e-sound:#8a5cc2;font-family:system-ui,-apple-system,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;user-select:none}.lab *,.lab *::before,.lab *::after{box-sizing:border-box}.lab .top-bar{display:flex;align-items:center;gap:6px;margin-bottom:10px}.lab .steps{display:flex;flex:1;gap:6px;min-width:0}.lab .step-btn{flex:1;min-height:44px;padding:6px 6px;border:1px solid var(--border);border-radius:12px;background:#ffffff;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}.lab .step-btn .lbl-short{display:none}.lab:not(.wide) .step-btn .lbl-full{display:none}.lab:not(.wide) .step-btn .lbl-short{display:inline}.lab .step-btn.active{background:var(--accent);border-color:var(--accent);color:#ffffff}.lab .icon-btn{flex:0 0 44px;height:44px;border:1.5px solid var(--border);border-radius:12px;background:var(--soft);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}.lab .stage-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#dff3ff}.lab .scene{display:block;width:100%;touch-action:none;cursor:grab;outline:none}.lab .scene:active{cursor:grabbing}.lab .scene:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}.lab .panel{margin-top:10px;display:flex;flex-direction:column;gap:10px}.lab.wide .panel{display:grid;grid-template-columns:1.25fr 0.75fr;align-items:stretch;gap:12px}.lab .panel .card{min-width:0}.lab .card{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px}.lab .prompt{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink)}.lab .sub{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}.lab .book{margin:8px 0 0;padding:8px 10px;background:#ffffff;border-left:4px solid var(--accent);border-radius:8px;font-size:15px;font-weight:700;line-height:1.45;color:var(--accent)}.lab .choices{display:flex;gap:8px;flex-wrap:wrap}.lab .choice-btn{flex:1 1 88px;min-height:46px;padding:8px 10px;border:1.5px solid var(--border);border-radius:12px;background:#ffffff;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}.lab .choice-btn:hover{border-color:var(--accent);background:var(--accent-soft)}.lab .choice-btn.picked{border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}.lab .controls{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}.lab .controls-top{display:flex;flex-direction:column;gap:8px}.lab .action-row,.lab .secondary-row{display:flex;gap:8px;flex-wrap:wrap}.lab.wide .action-row{flex-direction:column}.lab .action-row:empty{display:none}.lab .nav-row{display:flex;gap:8px;margin-top:auto}.lab .nav-row .btn{flex:1 1 0;min-width:0}.lab .btn{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:#ffffff;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;line-height:1.2}.lab .btn.primary{background:var(--accent-soft);border:1.5px solid var(--accent);color:var(--accent)}.lab .btn.nav-prev{color:var(--accent)}.lab .btn.nav-next{background:var(--accent);border-color:var(--accent);color:#ffffff}.lab .btn:disabled{opacity:0.45;cursor:not-allowed}.lab button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}.lab .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:6px}.lab .badge.ok{background:#dcf5e8;color:#16653d}.lab .badge.diff{background:#fde9e2;color:#9a3f22}.lab .badge.hint{background:var(--accent-soft);color:var(--accent)}";
-export const html = "<div class=\"lab\"><div class=\"top-bar\"><div class=\"steps\" role=\"tablist\" aria-label=\"實驗步驟\"><button type=\"button\" class=\"step-btn active\" data-step=\"1\" role=\"tab\"><span class=\"lbl-full\">① 輕輕放下</span><span class=\"lbl-short\">① 輕放</span></button><button type=\"button\" class=\"step-btn\" data-step=\"2\" role=\"tab\"><span class=\"lbl-full\">② 用力丟</span><span class=\"lbl-short\">② 用力</span></button><button type=\"button\" class=\"step-btn\" data-step=\"3\" role=\"tab\"><span class=\"lbl-full\">③ 全力砸</span><span class=\"lbl-short\">③ 全力</span></button></div><button type=\"button\" class=\"icon-btn\" data-mute aria-label=\"開關聲音\" title=\"開關聲音\">🔊</button></div><div class=\"stage-wrap\"><canvas class=\"scene\" tabindex=\"0\" aria-label=\"拍彈一顆球實驗場景。按空白鍵放手或丟球，按 1、2、3 示範三種丟法。\"></canvas></div><div class=\"panel\"><div class=\"card\" data-msg></div><div class=\"controls\"><div class=\"controls-top\"><div class=\"action-row\" data-actions></div><div class=\"secondary-row\"><button type=\"button\" class=\"btn\" data-reset-all>全部重來</button></div></div><div class=\"nav-row\"><button type=\"button\" class=\"btn nav-prev\" data-prev>← 上一步</button><button type=\"button\" class=\"btn nav-next\" data-next>下一步 →</button></div></div></div></div>";
+export const css = ".lab{--bg:#ffffff;--soft:#f4f8f8;--border:#d7e6e8;--ink:#1f3436;--muted:#5e7376;--accent:#1f555c;--accent-soft:#e6f5f7;--warm:#f2a28a;--e-motion:#2f7fc1;--e-sound:#8a5cc2;font-family:system-ui,-apple-system,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;user-select:none}.lab *,.lab *::before,.lab *::after{box-sizing:border-box}.lab .top-bar{display:flex;align-items:center;gap:6px;margin-bottom:10px}.lab .steps{display:flex;flex:1;gap:6px;min-width:0}.lab .step-btn{flex:1;min-height:40px;padding:6px 6px;white-space:nowrap}.lab .step-btn .lbl-short{display:none}.lab:not(.wide) .step-btn .lbl-full{display:none}.lab:not(.wide) .step-btn .lbl-short{display:inline}.lab .icon-btn{flex:0 0 40px}.lab .stage-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#dff3ff}.lab .scene{display:block;width:100%;touch-action:none;cursor:grab;outline:none}.lab .scene:active{cursor:grabbing}.lab .scene:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}.lab .panel{margin-top:10px;display:flex;flex-direction:column;gap:10px}.lab.wide .panel{display:grid;grid-template-columns:1.25fr 0.75fr;align-items:stretch;gap:12px}.lab .panel .card{min-width:0}.lab .card{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px}.lab .prompt{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink)}.lab .sub{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}.lab .book{margin:8px 0 0;padding:8px 10px;background:#ffffff;border-left:4px solid var(--accent);border-radius:8px;font-size:15px;font-weight:700;line-height:1.45;color:var(--accent)}.lab .choices{display:flex;gap:8px;flex-wrap:wrap}.lab .choice-btn{flex:1 1 88px}.lab .controls{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}.lab .controls-top{display:flex;flex-direction:column;gap:8px}.lab .action-row,.lab .secondary-row{display:flex;gap:8px;flex-wrap:wrap}.lab.wide .action-row{flex-direction:column}.lab .action-row:empty{display:none}.lab .nav-row{display:flex;gap:8px;margin-top:auto}.lab .btn{flex:1 1 auto}.lab .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:6px}.lab .badge.ok{background:#dcf5e8;color:#16653d}.lab .badge.diff{background:#fde9e2;color:#9a3f22}.lab .badge.hint{background:var(--accent-soft);color:var(--accent)}";
+export const html = "<div class=\"lab\"><div class=\"top-bar\"><div class=\"steps ck-ui-tabs\" role=\"tablist\" aria-label=\"實驗步驟\"><button type=\"button\" class=\"step-btn ck-ui-tab is-active\" data-step=\"1\" role=\"tab\"><span class=\"lbl-full\">① 輕輕放下</span><span class=\"lbl-short\">① 輕放</span></button><button type=\"button\" class=\"step-btn ck-ui-tab\" data-step=\"2\" role=\"tab\"><span class=\"lbl-full\">② 用力丟</span><span class=\"lbl-short\">② 用力</span></button><button type=\"button\" class=\"step-btn ck-ui-tab\" data-step=\"3\" role=\"tab\"><span class=\"lbl-full\">③ 全力砸</span><span class=\"lbl-short\">③ 全力</span></button></div><button type=\"button\" class=\"icon-btn ck-ui-icon\" data-mute aria-label=\"開關聲音\" title=\"開關聲音\">🔊</button></div><div class=\"stage-wrap\"><canvas class=\"scene\" tabindex=\"0\" aria-label=\"拍彈一顆球實驗場景。按空白鍵放手或丟球，按 1、2、3 示範三種丟法。\"></canvas></div><div class=\"panel\"><div class=\"card\" data-msg></div><div class=\"controls\"><div class=\"controls-top\"><div class=\"action-row\" data-actions></div><div class=\"secondary-row\"><button type=\"button\" class=\"btn ck-ui-sec\" data-reset-all>全部重來</button></div></div><div class=\"nav-row ck-ui-nav\"><button type=\"button\" class=\"ck-ui-prev\" data-prev>← 上一步</button><button type=\"button\" class=\"ck-ui-next\" data-next>下一步 →</button></div></div></div></div>";
 export function mount(root, ctx) {
   const G = 9.8, E = 0.707, H0 = 0.9, SUB_DT = 1 / 240;
   const KID_H = 1.35, SHOULDER_X = 0.05, SHOULDER_Y = 0.96, ARM_LEN = 0.44, BALL_R = 0.105;
@@ -991,7 +991,7 @@ export function mount(root, ctx) {
   function updateUI() {
     stepBtns.forEach(btn => {
       const s = Number(btn.dataset.step);
-      btn.classList.toggle('active', s === step);
+      btn.classList.toggle('is-active', s === step);
       btn.classList.toggle('done', !!peaksMap[s]);
       btn.setAttribute('aria-selected', String(s === step));
     });
@@ -1009,18 +1009,18 @@ export function mount(root, ctx) {
           <span class="badge hint">先猜一猜</span>
           <p class="prompt">輕輕放下球，它會彈多高？</p>
           <div class="choices">
-            <button type="button" class="choice-btn" data-guess="膝蓋">🦵 到膝蓋</button>
-            <button type="button" class="choice-btn" data-guess="頭頂">🙂 到頭頂</button>
-            <button type="button" class="choice-btn" data-guess="比頭還高">⬆️ 比頭還高</button>
+            <button type="button" class="choice-btn ck-ui-choice" data-guess="膝蓋">🦵 到膝蓋</button>
+            <button type="button" class="choice-btn ck-ui-choice" data-guess="頭頂">🙂 到頭頂</button>
+            <button type="button" class="choice-btn ck-ui-choice" data-guess="比頭還高">⬆️ 比頭還高</button>
           </div>`;
       } else if (step === 2) {
         msgHtml = `
           <span class="badge hint">先猜一猜</span>
           <p class="prompt">用力往下丟，會彈得比剛剛？</p>
           <div class="choices">
-            <button type="button" class="choice-btn" data-guess="higher">⬆️ 比較高</button>
-            <button type="button" class="choice-btn" data-guess="lower">⬇️ 比較低</button>
-            <button type="button" class="choice-btn" data-guess="same">↔️ 一樣</button>
+            <button type="button" class="choice-btn ck-ui-choice" data-guess="higher">⬆️ 比較高</button>
+            <button type="button" class="choice-btn ck-ui-choice" data-guess="lower">⬇️ 比較低</button>
+            <button type="button" class="choice-btn ck-ui-choice" data-guess="same">↔️ 一樣</button>
           </div>`;
       }
       actHtml = '';
@@ -1031,10 +1031,10 @@ export function mount(root, ctx) {
           ? '抓住球往下甩，或按「示範」！'
           : '用最快速度往下甩，或按「示範」！';
       msgHtml = `<span class="badge hint">換你動手</span><p class="prompt">${pTxt}</p>`;
-      actHtml = `<button type="button" class="btn primary" data-demo>${step === 1 ? '放手' : '示範'}</button>`;
+      actHtml = `<button type="button" class="btn ck-ui-op" data-demo>${step === 1 ? '放手' : '示範'}</button>`;
     } else if (phase === 'running' || phase === 'replay') {
       msgHtml = `<span class="badge hint">${phase === 'replay' ? '慢動作重播中' : '仔細看喔！'}</span><p class="prompt">看看球彈多高、聲音有多大！</p>`;
-      actHtml = `<button type="button" class="btn primary" disabled>${phase === 'replay' ? '重播中…' : '進行中…'}</button>`;
+      actHtml = `<button type="button" class="btn ck-ui-op" disabled>${phase === 'replay' ? '重播中…' : '進行中…'}</button>`;
     } else if (phase === 'result') {
       const pk = peaksMap[step];
       const lbl = pk ? pk.label : peakLabelOf(ball.firstPeak || 0.45);
@@ -1055,8 +1055,8 @@ export function mount(root, ctx) {
         <p class="prompt">這次彈到「${lbl}」，聲音「${snd}」。</p>
         <p class="book">${book}</p>`;
       actHtml = `
-        <button type="button" class="btn" data-slow>慢動作再看一次</button>
-        <button type="button" class="btn" data-retry>再試一次</button>`;
+        <button type="button" class="btn ck-ui-sec" data-slow>慢動作再看一次</button>
+        <button type="button" class="btn ck-ui-sec" data-retry>再試一次</button>`;
     }
 
     msgEl.innerHTML = msgHtml;

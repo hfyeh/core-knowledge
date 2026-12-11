@@ -4,7 +4,7 @@ const app = document.getElementById('app');
 const flashEl = document.getElementById('flash');
 let dirty = false;
 let listFilters = {subject: '', grade: '', type: '', state: '', q: ''};
-// Human transitions and their button labels; agent transitions (ck-trans, ck-redraw, ck-revise) are not offered here.
+// Human transitions and their button labels; agent transitions (ck-trans, ck-redraw-hg, ck-revise) are not offered here.
 // Listed in button order (left to right) for each state.
 const ACTIONS = {
   'review>translated': {label: '重繪', warn: true, done: '已送回重繪，狀態改為「已翻譯」'},
@@ -163,7 +163,7 @@ async function changeState(state) {
 async function applyAction(book, from, to) {
   if (to === 'revision') return api('/api/submit', {path: book});
   if (from === 'revision' && to === 'review' && !confirm('取消修改會把這本書收回「待審核」；agent 尚未處理的註記會回到草稿。確定嗎？')) throw new Error('已取消');
-  if (to === 'translated' && !confirm('重繪會把這本書送回「已翻譯」，由 ck-redraw 整本重新規劃並重畫所有插圖。確定嗎？')) throw new Error('已取消');
+  if (to === 'translated' && !confirm('重繪會把這本書送回「已翻譯」，由 ck-redraw-hg 整本重新規劃並重畫所有插圖。確定嗎？')) throw new Error('已取消');
   return api('/api/state', {path: book, state: to});
 }
 const doneMessage = (from, to) => ACTIONS[from + '>' + to]?.done || '狀態已更新';
@@ -184,6 +184,12 @@ function drawEditor(tab) {
       ${locked ? `<span class="notice">${esc(LOCKED[current.entry.state] || '此狀態不可編輯。')}</span>` : `
       <button class="btn btn--primary" id="save">儲存</button>
       ${current.can_note ? '<button class="btn" id="figure" title="在游標位置插入，之後到「編輯圖片」寫下要畫什麼">插入新插圖位置</button>' : ''}
+      ${current.book.startsWith('Science/') ? `<span class="note-menu" id="asset-notes"><button class="btn" type="button" data-toggle>插入註記 ▾</button><span class="menu">
+        <button type="button" data-note="svg">✏️ 新增圖解（SVG）</button>
+        <button type="button" data-note="svg-anim">🎞️ 新增動圖（SVG）</button>
+        <button type="button" data-note="photo">📷 新增照片</button>
+        <button type="button" data-note="lab">🧪 新增互動 lab</button>
+        <button type="button" data-note="fix">🔧 修改游標所在的圖／lab</button></span></span>` : ''}
       <span class="meta" id="state-msg">直接修改內文；圖片引用會自動核對，存檔不會 commit。</span>`}
     </div>
     <div id="confirm"></div>
@@ -215,7 +221,50 @@ function drawEditor(tab) {
     pendingNewFigures.push({id, new_figure: true, redraw: true, text: ''});
     flash(`已插入 ${id}；儲存後到「編輯圖片」寫下要畫的內容`);
   });
+  const notes = tab.querySelector('#asset-notes');
+  if (notes) {
+    notes.querySelector('[data-toggle]').addEventListener('click', () => notes.classList.toggle('open'));
+    notes.querySelectorAll('[data-note]').forEach(b => b.addEventListener('click', () => {
+      notes.classList.remove('open');
+      insertAssetNote(md, b.dataset.note);
+    }));
+  }
   tab.querySelector('#save').addEventListener('click', () => save(md.value, false));
+}
+
+// Science asset annotations: <!-- svg|svg-anim|photo|lab: … --> adds an asset at the cursor;
+// <!-- svg-fix|photo-fix|lab-fix: … --> goes right after the image or lab nearest above the cursor.
+const NOTE_HINT = {
+  svg: '這裡要畫什麼圖解、標出哪些東西', 'svg-anim': '要動起來說明什麼過程、哪些東西在動', photo: '要什麼照片（實物、地點或人物）',
+  lab: '學生要動手做什麼、要看到什麼', fix: '要改什麼',
+};
+function insertAssetNote(md, kind) {
+  const text = md.value;
+  let at = md.selectionStart, type = kind;
+  if (kind === 'fix') {
+    const lines = text.slice(0, text.indexOf('\n', at) < 0 ? text.length : text.indexOf('\n', at)).split('\n');
+    let found = null, end = 0;
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const l = lines[i];
+      const m = l.match(/<ck-lab\b/) ? 'lab' : (l.match(/!\[[^\]]*\]\(([^)]+)\)/) || [])[1];
+      if (m) { found = m === 'lab' ? 'lab' : /\.svg(\?|$)/i.test(m) ? 'svg' : 'photo'; end = lines.slice(0, i + 1).join('\n').length; break; }
+    }
+    if (!found) { flash('游標上方找不到圖片或 lab；請把游標放在要修改的圖片或 lab 那一行（或其下方）', true); return; }
+    type = found + '-fix';
+    const next = text.slice(end).match(/^\n\*[^\n]*\*/);  // keep the caption line with its image
+    at = end + (next ? next[0].length : 0);
+  }
+  const hint = NOTE_HINT[kind];
+  // Keep exactly one blank line on each side of the marker.
+  const before = text.slice(0, at), after = text.slice(kind === 'fix' ? at : md.selectionEnd);
+  const pre = before === '' || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n';
+  const post = after.startsWith('\n\n') ? '' : after.startsWith('\n') ? '\n' : '\n\n';
+  const marker = `${pre}<!-- ${type}: ${hint} -->${post}`;
+  md.setRangeText(marker, at, kind === 'fix' ? at : md.selectionEnd, 'end');
+  const start = at + marker.indexOf(hint);
+  md.focus(); md.setSelectionRange(start, start + hint.length);
+  md.dispatchEvent(new Event('input'));
+  flash('已插入註記，直接輸入取代提示文字；儲存後請 agent 處理註記');
 }
 
 const pendingNewFigures = [];

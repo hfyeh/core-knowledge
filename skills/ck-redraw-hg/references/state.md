@@ -3,7 +3,7 @@
 ## 權威與排序
 
 - `History & Geography/INDEX.md` 是書籍與年級內單元次序的來源；連結相對於索引所在目錄解析。選書工具按 Kindergarten、Grade 1…8 排序，保留同年級的索引列順序；例如 U2 先於 U10。透過索引連結辨認學生讀本，不能只找 `CKHG*SR.md`：GK U2 的檔名以 `GKS` 開頭，某些書名使用 `Student-Reader`。
-- 共用書本帳本 `docs/books.json`（`scripts/books.py`）保存每份文件的處理狀態：未處理 → 已翻譯 → 待審核 → 已審核 → 已發布（另有待修改）。ck-redraw 只從「已翻譯」的歷史地理讀本開新 run，完成後改為「待審核」；公開網站只收狀態為 `published`（已發布）的文件。
+- 共用書本帳本 `docs/books.json`（`scripts/books.py`）保存每份文件的處理狀態：未處理 → 已翻譯 → 待審核 → 已審核 → 已發布（另有待修改）。ck-redraw-hg 只從「已翻譯」的歷史地理讀本開新 run，完成後改為「待審核」；公開網站只收狀態為 `published`（已發布）的文件。
 - 每本的 redraw run 只記在 `docs/redraw/books/<book-id>/manifest.json`（GK U1 試作在 `docs/redraw-pilot/ckhg-gk-u1/`）；工具掃描這些 manifest 的 `book` 欄位找到對應的書，沒有另外的登記表。書改名時只要更新 manifest 的 `book` 並一起提交。
 - 選書規則：manifest 未完成，或已完成但帳本被改回「已翻譯」→ `resume`（後者由 `start` 把 manifest 改回 `in_progress`）；manifest 完成但 HEAD 的 manifest 與工作檔不同（尚未提交）→ `resume_commit`；新圖或驗收證據不符 → `repair_completion`；沒有 manifest 的「已翻譯」讀本依課程順序 → `unstarted`。零圖片（純文字、只有 `<!-- figure -->` 標記）的讀本與有圖的書一樣會被選取。
 

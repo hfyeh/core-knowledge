@@ -4,8 +4,10 @@ Run `npm run admin` (or `python3 scripts/admin_server.py`) and open http://127.0
 It binds to 127.0.0.1, is never deployed, and never commits: Git stays in the human's hands.
 """
 import argparse
+import errno
 import html
 import json
+import re
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,7 +17,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-sys.path.insert(0, str(ROOT / 'skills/ck-redraw/scripts'))
+sys.path.insert(0, str(ROOT / 'skills/ck-redraw-hg/scripts'))
 import books as ledger_lib  # noqa: E402
 import build_site  # noqa: E402
 import reviews  # noqa: E402
@@ -50,7 +52,15 @@ def render(root, book, text):
         return '#'
     rewrite._supports_lab = True
     text = reviews.MARKER.sub(lambda m: '\n\n<div class="new-figure">新增插圖位置 ' + html.escape(m[1]) + '</div>\n\n', text)
+    text = ASSET_NOTE.sub(lambda m: '\n\n<div class="asset-note">' + ASSET_NOTE_LABEL[m[1] + (m[2] or '')]
+                          + '：' + html.escape(m[3].strip()) + '</div>\n\n', text)
     return build_site.render_markdown(text, rewrite)
+
+
+# Science asset annotations, handled by ck-svg (svg, svg-anim), ck-lab (lab) and cc-photo (photo).
+ASSET_NOTE = re.compile(r'<!--\s*(lab|photo|svg)(-fix|-anim)?:\s*([\s\S]*?)-->')
+ASSET_NOTE_LABEL = {'lab': '🧪 新增 lab', 'lab-fix': '🧪 修改 lab', 'photo': '📷 新增照片', 'photo-fix': '📷 修改照片',
+                    'svg': '✏️ 新增圖解', 'svg-anim': '🎞️ 新增動圖', 'svg-fix': '✏️ 修改圖解／動圖'}
 
 
 def broken_anchors(body):
@@ -230,7 +240,14 @@ def main():
     parser.add_argument('--repo', type=Path, default=ROOT)
     args = parser.parse_args()
     Handler.root = args.repo.resolve()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+    try:
+        server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+    except OSError as e:
+        if e.errno != errno.EADDRINUSE:
+            raise
+        raise SystemExit(f'Port {args.port} is already in use: another admin (or an agent\'s copy) is running. '
+                         f'Open http://127.0.0.1:{args.port}/ if it is yours, stop it '
+                         f'(`ss -ltnp | grep {args.port}` shows the process), or use --port.')
     print(f'Admin at http://127.0.0.1:{args.port}/ (local only; Ctrl+C to stop)', flush=True)
     try:
         server.serve_forever()

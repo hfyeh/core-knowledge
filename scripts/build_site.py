@@ -18,7 +18,7 @@ import markdown
 from markdown.extensions.toc import slugify_unicode
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(SOURCE_ROOT/'skills/ck-redraw/scripts'))
+sys.path.insert(0, str(SOURCE_ROOT/'skills/ck-redraw-hg/scripts'))
 from workflow import completion_valid, digest, local, verify
 import books as ledger_lib
 

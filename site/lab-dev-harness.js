@@ -21,6 +21,14 @@ export async function bootstrapDevLab(opts = {}) {
 
   const host = document.createElement('div');
   host.className = 'ck-dev-host';
+  // Shared ck-ui-* button styles live in lab-core.css, as in the real <ck-lab> shadow root.
+  if (!document.querySelector('link[data-ck-core-css]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = new URL('./lab-core.css', import.meta.url).href;
+    link.dataset.ckCoreCss = '';
+    document.head.appendChild(link);
+  }
   host.style.cssText = 'max-width:940px;margin:20px auto;padding:14px;background:#fff;border:1px solid #d7e6e8;border-radius:16px;';
   if (cssEl) {
     const st = document.createElement('style');

@@ -11,7 +11,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 import uuid
 
-# Shared book state ledger lives in the repository's scripts/ (skills/ck-redraw/scripts -> repo root).
+# Shared book state ledger lives in the repository's scripts/ (skills/ck-redraw-hg/scripts -> repo root).
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts'))
 import books as ledger_lib  # noqa: E402
 IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif', '.bmp', '.tif', '.tiff', '.ico'}
@@ -281,7 +281,7 @@ def main():
                 raise ValueError('Book not found: ' + args.book)
             entry = ledger_lib.load(root)['books'].get(args.book, ledger_lib.describe(args.book))
             if not ledger_lib.redrawable(entry):
-                raise ValueError('ck-redraw only applies to History & Geography student readers: ' + args.book)
+                raise ValueError('ck-redraw-hg only applies to History & Geography student readers: ' + args.book)
             known, known_manifest = ledger_lib.redraw_manifest(root, args.book)
             state = entry.get('state', 'untranslated')
             if known_manifest and known_manifest.get('status') == 'complete' and state != 'translated':

@@ -175,3 +175,181 @@
     font-size: 0.95rem;
   }
 }
+
+/* ===================================================================
+ * Shared lab UI buttons (ck-ui-*). Every lab uses these classes instead
+ * of styling its own buttons, so all labs match each other and the site
+ * (pill shapes, --brand surfaces, --brand-deep primary, like site/style.css).
+ * Labs keep only layout rules (flex, width, gap) for their buttons.
+ * =================================================================== */
+:host,
+.ck-dev-host {
+  --ck-brand: #a5dee4;
+  --ck-brand-soft: #e6f5f7;
+  --ck-brand-mid: #c2e8ec;
+  --ck-brand-ink: #2b6f78;
+  --ck-brand-deep: #1f555c;
+  --ck-ink: #1f3436;
+  --ck-muted: #5e7376;
+  --ck-line: #d7e6e8;
+}
+
+.ck-ui-tab,
+.ck-ui-choice,
+.ck-ui-op,
+.ck-ui-sec,
+.ck-ui-prev,
+.ck-ui-next,
+.ck-ui-icon {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+
+.ck-ui-choice,
+.ck-ui-op,
+.ck-ui-sec,
+.ck-ui-prev,
+.ck-ui-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 18px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.ck-ui-tab:focus-visible,
+.ck-ui-choice:focus-visible,
+.ck-ui-op:focus-visible,
+.ck-ui-sec:focus-visible,
+.ck-ui-prev:focus-visible,
+.ck-ui-next:focus-visible,
+.ck-ui-icon:focus-visible {
+  outline: 3px solid var(--ck-brand);
+  outline-offset: 2px;
+}
+
+.ck-ui-choice:active:not(:disabled),
+.ck-ui-op:active:not(:disabled),
+.ck-ui-sec:active:not(:disabled),
+.ck-ui-prev:active:not(:disabled),
+.ck-ui-next:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+/* Step tabs: same look as the site's reading-mode tabs (soft track, white active pill). */
+.ck-ui-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ck-brand-soft);
+}
+.ck-ui-tab {
+  flex: 1 1 auto;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ck-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ck-ui-tab:hover { color: var(--ck-brand-deep); }
+.ck-ui-tab.is-active,
+.ck-ui-tab[aria-selected="true"] {
+  background: #fff;
+  color: var(--ck-brand-deep);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(31, 52, 54, .14);
+}
+
+/* Guess options: white cards; chosen card turns soft teal with a deep border. */
+.ck-ui-choice {
+  border: 1.5px solid var(--ck-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ck-ink);
+}
+.ck-ui-choice:hover:not(:disabled) { border-color: var(--ck-brand); background: var(--ck-brand-soft); }
+.ck-ui-choice.is-selected,
+.ck-ui-choice[aria-pressed="true"] {
+  border: 2px solid var(--ck-brand-deep);
+  background: var(--ck-brand-soft);
+  color: var(--ck-brand-deep);
+}
+
+/* Operation buttons (demo, drop, wind…): brand surface pills. Selected one in a group is solid deep. */
+.ck-ui-op {
+  border: 1.5px solid var(--ck-brand);
+  border-radius: 999px;
+  background: var(--ck-brand);
+  color: var(--ck-brand-deep);
+}
+.ck-ui-op:hover:not(:disabled) { background: var(--ck-brand-mid); border-color: var(--ck-brand-ink); }
+.ck-ui-op.is-on,
+.ck-ui-op[aria-pressed="true"] {
+  background: var(--ck-brand-deep);
+  border-color: var(--ck-brand-deep);
+  color: #fff;
+}
+
+/* Secondary (retry, slow motion, start over) and previous: white outline pills. */
+.ck-ui-sec,
+.ck-ui-prev {
+  border: 1px solid var(--ck-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ck-brand-deep);
+}
+.ck-ui-sec:hover:not(:disabled),
+.ck-ui-prev:hover:not(:disabled) { background: var(--ck-brand-soft); border-color: var(--ck-brand-ink); }
+
+/* Next: the one solid primary button, always bottom-right of the lab. */
+.ck-ui-next {
+  border: 1px solid var(--ck-brand-deep);
+  border-radius: 999px;
+  background: var(--ck-brand-deep);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(31, 85, 92, .22);
+}
+.ck-ui-next:hover:not(:disabled) { background: var(--ck-brand-ink); border-color: var(--ck-brand-ink); }
+
+/* Icon buttons (mute): small white circle. */
+.ck-ui-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--ck-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ck-brand-deep);
+  font-size: 18px;
+}
+.ck-ui-icon:hover { background: var(--ck-brand-soft); border-color: var(--ck-brand-ink); }
+
+/* Navigation row: previous left, next right, equal widths. */
+.ck-ui-nav { display: flex; gap: 8px; }
+.ck-ui-nav > .ck-ui-prev,
+.ck-ui-nav > .ck-ui-next { flex: 1 1 0; min-width: 0; }
+
+.ck-ui-tab:disabled,
+.ck-ui-choice:disabled,
+.ck-ui-op:disabled,
+.ck-ui-sec:disabled,
+.ck-ui-prev:disabled,
+.ck-ui-next:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  box-shadow: none;
+}

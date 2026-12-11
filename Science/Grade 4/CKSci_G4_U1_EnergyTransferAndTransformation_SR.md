@@ -42,9 +42,6 @@
 ![按下開關、刺破氣球、推玩具車：每個改變都是能量引起的](images/U1_EnergyTransferAndTransformation/S0_changes.svg)
 *圖 1.1：按下開關、刺破氣球、推玩具車：每個改變都是能量引起的。*
 
-![戳破水氣球：發出聲響，水花四濺](images/U1_EnergyTransferAndTransformation/water-balloon.jpg)
-*圖 1.2：戳破水氣球：發出聲響，水花四濺。*
-
 <!-- pdf page 8 -->
 
 ### 改變是能量的證據（Change Is Evidence of Energy）
@@ -60,7 +57,7 @@
 這座海岸上發生的所有改變，都是能量作用的結果。
 
 ![海浪拍打沙灘和岩石，海水、沙子和聲音都在改變](images/U1_EnergyTransferAndTransformation/waves-beach.jpg)
-*圖 1.3：海浪拍打沙灘和岩石，海水、沙子和聲音都在改變。*
+*圖 1.2：海浪拍打沙灘和岩石，海水、沙子和聲音都在改變。*
 
 <!-- pdf page 9 -->
 
@@ -81,10 +78,10 @@
 在一座旋轉的旋轉木馬中，你可以觀察到許多種能量形式的證據。
 
 ![轉動中的旋轉木馬：燈泡亮著，音樂響著](images/U1_EnergyTransferAndTransformation/carousel.jpg)
-*圖 1.4：轉動中的旋轉木馬：燈泡亮著，音樂響著。*
+*圖 1.3：轉動中的旋轉木馬：燈泡亮著，音樂響著。*
 
 ![旋轉木馬上的能量：運動、聲音、光、熱，都來自電能](images/U1_EnergyTransferAndTransformation/S1_carousel.svg)
-*圖 1.5：旋轉木馬上的能量：運動、聲音、光、熱，都來自電能。*
+*圖 1.4：旋轉木馬上的能量：運動、聲音、光、熱，都來自電能。*
 
 <!-- pdf page 10 -->
 
@@ -104,7 +101,7 @@
 當拉長橡皮筋的一端被放開時，會發生什麼事？啪！
 
 ![電池裡儲存的能量，讓手電筒發光](images/U1_EnergyTransferAndTransformation/flashlight.jpg)
-*圖 1.6：電池裡儲存的能量，讓手電筒發光。*
+*圖 1.5：電池裡儲存的能量，讓手電筒發光。*
 
 <!-- pdf page 11 -->
 
@@ -135,7 +132,7 @@
 光與熱都是能量的形式，讓這隻貓咪能夠舒舒服服地睡個好覺。
 
 ![陽光把能量傳到房間裡，讓貓咪暖洋洋的](images/U1_EnergyTransferAndTransformation/cat-sunlight.jpg)
-*圖 1.7：陽光把能量傳到房間裡，讓貓咪暖洋洋的。*
+*圖 1.6：陽光把能量傳到房間裡，讓貓咪暖洋洋的。*
 
 ---
 
@@ -185,8 +182,8 @@
 
 落下的雨滴所具有的運動能量改變了水窪的表面。
 
-![雨滴打在水窪上，泛起一圈圈漣漪](images/U1_EnergyTransferAndTransformation/raindrops-puddle.jpg)
-*圖 2.2：雨滴打在水窪上，泛起一圈圈漣漪。*
+![雨滴打在水面上，泛起一圈圈漣漪](images/U1_EnergyTransferAndTransformation/raindrops-puddle.jpg)
+*圖 2.2：雨滴打在水面上，泛起一圈圈漣漪。*
 
 <!-- pdf page 16 -->
 
@@ -456,8 +453,8 @@
 
 保齡球的運動能量即將引起改變。
 
-![保齡球撞進球瓶](images/U1_EnergyTransferAndTransformation/bowling.jpg)
-*圖 5.1：保齡球撞進球瓶。*
+![保齡球沿著球道滾向球瓶，就要撞上了](images/U1_EnergyTransferAndTransformation/bowling.jpg)
+*圖 5.1：保齡球沿著球道滾向球瓶，就要撞上了。*
 
 <ck-lab src="images/U1_EnergyTransferAndTransformation/labs/A6_bowling.js" poster="images/U1_EnergyTransferAndTransformation/labs/A6_bowling_preview.webp" deps="matter" title="動手做：保齡球與球瓶"></ck-lab>
 
@@ -621,14 +618,11 @@
 
 你甚至不必在地球上才能享受陽光！太陽能板解決了如何獲取運行國際太空站所需電力的問題。
 
-![小小的太陽能板正在幫手機充電](images/U1_EnergyTransferAndTransformation/solar-charger.jpg)
-*圖 6.2：小小的太陽能板正在幫手機充電。*
-
 ![屋頂上鋪著太陽能板的房子](images/U1_EnergyTransferAndTransformation/solar-house.jpg)
-*圖 6.3：屋頂上鋪著太陽能板的房子。*
+*圖 6.2：屋頂上鋪著太陽能板的房子。*
 
 ![國際太空站的太陽能板](images/U1_EnergyTransferAndTransformation/iss-solar.jpg)
-*圖 6.4：國際太空站的太陽能板。*
+*圖 6.3：國際太空站的太陽能板。*
 
 <!-- pdf page 42 -->
 

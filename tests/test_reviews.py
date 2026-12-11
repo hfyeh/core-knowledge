@@ -14,7 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-sys.path.insert(0, str(ROOT / 'skills/ck-redraw/scripts'))
+sys.path.insert(0, str(ROOT / 'skills/ck-redraw-hg/scripts'))
 import books  # noqa: E402
 import reviews  # noqa: E402
 import workflow  # noqa: E402
@@ -230,7 +230,7 @@ class AdminServerTests(Fixture):
         self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'translated'})[0], 200)
         entry = books.load(self.root)['books'][BOOK]
         self.assertEqual((entry['state'], entry['redraw_requested']), ('translated', True))
-        self.assertEqual([t['by'] for t in self.book()['transitions']], ['ck-redraw'])
+        self.assertEqual([t['by'] for t in self.book()['transitions']], ['ck-redraw-hg / ck-redraw-sci'])
 
     def test_save_rejected_when_not_editable(self):
         ledger = books.load(self.root)

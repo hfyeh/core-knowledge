@@ -1,5 +1,5 @@
-export const css = ".lab{--bg:#f4f8f8;--card:#ffffff;--border:#d7e6e8;--text:#1f3436;--muted:#5e7376;--primary:#1f555c;--primary-soft:#e6f5f7;--accent:#f2a28a;--motion:#2f7fc1;--radius:14px;font-family:system-ui,-apple-system,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px;box-sizing:border-box;max-width:800px;margin:0 auto;overflow-x:hidden;line-height:1.5}.lab *,.lab *::before,.lab *::after{box-sizing:border-box}.lab-top{display:flex;align-items:center;gap:6px;margin-bottom:10px}.lab-steps{display:flex;flex:1;gap:6px;min-width:0}.lab-step-btn{flex:1 1 0;min-width:0;min-height:44px;padding:6px 8px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,border-color .15s,color .15s}.lab-step-btn .short-lbl{display:none}.lab-step-btn[aria-current=\"step\"]{background:var(--primary);border-color:var(--primary);color:#fff}.lab-step-btn:focus-visible,.lab-btn:focus-visible,.lab-opt:focus-visible,.lab-mute:focus-visible,.lab-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.lab-mute{flex:0 0 44px;width:44px;height:44px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);font-size:20px;cursor:pointer;display:grid;place-items:center}.lab-stage-wrap{position:relative;width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px}.lab-canvas{display:block;width:100%;touch-action:none;cursor:grab}.lab-canvas:active{cursor:grabbing}.lab-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}.lab-panel-main{display:flex;flex-direction:column;gap:10px}.lab-msg{font-size:16px;font-weight:700;margin:0}.lab-sub{font-size:15px;color:var(--muted);margin:4px 0 0}.lab-book{margin:6px 0 0;padding:8px 10px;background:var(--primary-soft);border-left:4px solid var(--primary);border-radius:6px;font-size:14px;color:var(--text)}.lab-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:4px}.lab-badge.ok{background:#dff4ea;color:#176944}.lab-badge.try{background:#fdece6;color:#9c3b1c}.lab-opts{display:flex;flex-wrap:wrap;gap:8px}.lab-opt{flex:1 1 110px;min-height:46px;padding:8px 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}.lab-opt:hover{border-color:var(--primary);background:var(--primary-soft)}.lab-lower{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}.lab-lower .lab-panel{min-width:0;justify-content:center}.lab-controls{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:200px}.lab-actions{display:flex;flex-direction:column;gap:8px}.lab-actions:empty{display:none}.lab-btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}.lab-btn.op{background:var(--primary-soft);border:1.5px solid var(--primary);color:var(--primary)}.lab-btn.nav-prev{color:var(--primary)}.lab-btn.nav-next{background:var(--primary);border-color:var(--primary);color:#fff}.lab-btn:disabled{opacity:0.45;cursor:not-allowed}.lab-nav{display:flex;gap:8px;margin-top:auto}.lab-nav .lab-btn{flex:1 1 0;min-width:0}.lab-kbd{font-size:13px;color:var(--muted);margin:0}@media (max-width:559px){.lab-top{gap:4px}.lab-steps{gap:4px}.lab-step-btn{padding:6px 4px;font-size:14px}.lab-step-btn .full-lbl{display:none}.lab-step-btn .short-lbl{display:inline}.lab-lower{grid-template-columns:1fr}.lab-controls{min-width:0}.lab-actions{flex-direction:row;flex-wrap:wrap}.lab-actions .lab-btn{flex:1 1 120px}}@media (min-width:560px){.lab-panel-main.row{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}.lab-panel-text{flex:1 1 auto}}";
-export const html = "<div class=\"lab\"><div class=\"lab-top\"><div class=\"lab-steps\" role=\"tablist\" aria-label=\"實驗步驟\"><button type=\"button\" class=\"lab-step-btn\" data-step=\"1\" aria-current=\"step\"><span class=\"full-lbl\">① 用手推</span><span class=\"short-lbl\">① 手推</span></button><button type=\"button\" class=\"lab-step-btn\" data-step=\"2\"><span class=\"full-lbl\">② 鐵鎚輕輕靠著</span><span class=\"short-lbl\">② 靠著</span></button><button type=\"button\" class=\"lab-step-btn\" data-step=\"3\"><span class=\"full-lbl\">③ 揮下去：慢 vs 快</span><span class=\"short-lbl\">③ 揮下去</span></button></div><button type=\"button\" class=\"lab-mute\" aria-label=\"切換音效\" title=\"切換音效\">🔊</button></div><div class=\"lab-stage-wrap\"><canvas class=\"lab-canvas\" tabindex=\"0\" aria-label=\"鐵鎚與鐵釘互動實驗場景\"></canvas></div><div class=\"lab-lower\"><div class=\"lab-panel\" aria-live=\"polite\"></div><div class=\"lab-controls\"><div class=\"lab-actions\" data-actions></div><div class=\"lab-nav\"><button type=\"button\" class=\"lab-btn nav-prev\" data-nav=\"prev\">← 上一步</button><button type=\"button\" class=\"lab-btn nav-next\" data-nav=\"next\">下一步 →</button></div></div></div></div>";
+export const css = ".lab{--bg:#f4f8f8;--card:#ffffff;--border:#d7e6e8;--text:#1f3436;--muted:#5e7376;--primary:#1f555c;--primary-soft:#e6f5f7;--accent:#f2a28a;--motion:#2f7fc1;--radius:14px;font-family:system-ui,-apple-system,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px;box-sizing:border-box;max-width:800px;margin:0 auto;overflow-x:hidden;line-height:1.5}.lab *,.lab *::before,.lab *::after{box-sizing:border-box}.lab-top{display:flex;align-items:center;gap:6px;margin-bottom:10px}.lab-steps{display:flex;flex:1;gap:6px;min-width:0}.lab-step-btn{flex:1 1 0;min-width:0;min-height:40px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lab-step-btn .short-lbl{display:none}.lab-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.lab-mute{flex:0 0 40px}.lab-stage-wrap{position:relative;width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px}.lab-canvas{display:block;width:100%;touch-action:none;cursor:grab}.lab-canvas:active{cursor:grabbing}.lab-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}.lab-panel-main{display:flex;flex-direction:column;gap:10px}.lab-msg{font-size:16px;font-weight:700;margin:0}.lab-sub{font-size:15px;color:var(--muted);margin:4px 0 0}.lab-book{margin:6px 0 0;padding:8px 10px;background:var(--primary-soft);border-left:4px solid var(--primary);border-radius:6px;font-size:14px;color:var(--text)}.lab-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:4px}.lab-badge.ok{background:#dff4ea;color:#176944}.lab-badge.try{background:#fdece6;color:#9c3b1c}.lab-opts{display:flex;flex-wrap:wrap;gap:8px}.lab-opt{flex:1 1 110px}.lab-lower{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}.lab-lower .lab-panel{min-width:0;justify-content:center}.lab-controls{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:200px}.lab-actions{display:flex;flex-direction:column;gap:8px}.lab-actions:empty{display:none}.lab-nav{display:flex;gap:8px;margin-top:auto}.lab-kbd{font-size:13px;color:var(--muted);margin:0}@media (max-width:559px){.lab-top{gap:4px}.lab-steps{gap:4px}.lab-step-btn{padding:6px 4px}.lab-opt{padding:9px 10px;white-space:nowrap}.lab-step-btn .full-lbl{display:none}.lab-step-btn .short-lbl{display:inline}.lab-lower{grid-template-columns:1fr}.lab-controls{min-width:0}.lab-actions{flex-direction:row;flex-wrap:wrap}.lab-actions .lab-btn{flex:1 1 120px}}@media (min-width:560px){.lab-panel-main.row{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}.lab-panel-text{flex:1 1 auto}}";
+export const html = "<div class=\"lab\"><div class=\"lab-top\"><div class=\"lab-steps ck-ui-tabs\" role=\"tablist\" aria-label=\"實驗步驟\"><button type=\"button\" class=\"lab-step-btn ck-ui-tab is-active\" data-step=\"1\" aria-current=\"step\"><span class=\"full-lbl\">① 用手推</span><span class=\"short-lbl\">① 手推</span></button><button type=\"button\" class=\"lab-step-btn ck-ui-tab\" data-step=\"2\"><span class=\"full-lbl\">② 鐵鎚輕輕靠著</span><span class=\"short-lbl\">② 靠著</span></button><button type=\"button\" class=\"lab-step-btn ck-ui-tab\" data-step=\"3\"><span class=\"full-lbl\">③ 揮下去：慢 vs 快</span><span class=\"short-lbl\">③ 揮下去</span></button></div><button type=\"button\" class=\"lab-mute ck-ui-icon\" aria-label=\"切換音效\" title=\"切換音效\">🔊</button></div><div class=\"lab-stage-wrap\"><canvas class=\"lab-canvas\" tabindex=\"0\" aria-label=\"鐵鎚與鐵釘互動實驗場景\"></canvas></div><div class=\"lab-lower\"><div class=\"lab-panel\" aria-live=\"polite\"></div><div class=\"lab-controls\"><div class=\"lab-actions\" data-actions></div><div class=\"lab-nav ck-ui-nav\"><button type=\"button\" class=\"ck-ui-prev\" data-nav=\"prev\">← 上一步</button><button type=\"button\" class=\"ck-ui-next\" data-nav=\"next\">下一步 →</button></div></div></div></div>";
 export function mount(root, ctx) {
   const signal = ctx.signal;
   const wrap = root.querySelector('.lab-stage-wrap');
@@ -326,7 +326,9 @@ export function mount(root, ctx) {
 
   function renderPanel() {
     stepBtns.forEach(b => {
-      b.setAttribute('aria-current', Number(b.dataset.step) === S.step ? 'step' : 'false');
+      const active = Number(b.dataset.step) === S.step;
+      b.setAttribute('aria-current', active ? 'step' : 'false');
+      b.classList.toggle('is-active', active);
     });
     prevBtn.disabled = S.step === 1;
     nextBtn.disabled = S.step === 3;
@@ -338,9 +340,9 @@ export function mount(root, ctx) {
           <div class="lab-panel-main">
             <div><p class="lab-msg">先猜猜看：用手用力推釘子頭，釘子會進去嗎？</p></div>
             <div class="lab-opts">
-              <button type="button" class="lab-opt" data-guess="many">⬇️ 會進去很多</button>
-              <button type="button" class="lab-opt" data-guess="little">↘️ 一點點</button>
-              <button type="button" class="lab-opt" data-guess="none">✋ 推不動</button>
+              <button type="button" class="lab-opt ck-ui-choice" data-guess="many">⬇️ 會進去很多</button>
+              <button type="button" class="lab-opt ck-ui-choice" data-guess="little">↘️ 一點點</button>
+              <button type="button" class="lab-opt ck-ui-choice" data-guess="none">✋ 推不動</button>
             </div>
           </div>`;
       } else if (S.phase === 'act') {
@@ -351,7 +353,7 @@ export function mount(root, ctx) {
               <p class="lab-sub">也可以按「示範」看看結果。</p>
             </div>
             <div class="lab-actions">
-              <button type="button" class="lab-btn op" data-act="demo">示範</button>
+              <button type="button" class="lab-btn ck-ui-op" data-act="demo">示範</button>
             </div>
           </div>`;
       } else {
@@ -364,7 +366,7 @@ export function mount(root, ctx) {
               <p class="lab-book">課本說：「想像一下用雙手把釘子推進一塊木頭裡。那幾乎是不可能做到的事。」</p>
             </div>
             <div class="lab-actions">
-              <button type="button" class="lab-btn" data-act="retry">再試一次</button>
+              <button type="button" class="lab-btn ck-ui-sec" data-act="retry">再試一次</button>
             </div>
           </div>`;
       }
@@ -377,7 +379,7 @@ export function mount(root, ctx) {
               <p class="lab-sub">看看只靠著不動的鐵鎚，能不能推釘子。</p>
             </div>
             <div class="lab-actions">
-              <button type="button" class="lab-btn op" data-act="demo">示範</button>
+              <button type="button" class="lab-btn ck-ui-op" data-act="demo">示範</button>
             </div>
           </div>`;
       } else {
@@ -388,7 +390,7 @@ export function mount(root, ctx) {
               <p class="lab-book">課本說：「把鐵鎚輕輕靠在釘子頭上……你依然無法讓釘子移動進木頭中。」</p>
             </div>
             <div class="lab-actions">
-              <button type="button" class="lab-btn" data-act="retry">再試一次</button>
+              <button type="button" class="lab-btn ck-ui-sec" data-act="retry">再試一次</button>
             </div>
           </div>`;
       }
@@ -399,9 +401,9 @@ export function mount(root, ctx) {
           <div class="lab-panel-main">
             <div><p class="lab-msg">先猜猜看：鐵鎚揮得比較快，釘子會？</p></div>
             <div class="lab-opts">
-              <button type="button" class="lab-opt" data-guess="more">🔨 進去比較多</button>
-              <button type="button" class="lab-opt" data-guess="less">🤏 進去比較少</button>
-              <button type="button" class="lab-opt" data-guess="same">⚖️ 一樣多</button>
+              <button type="button" class="lab-opt ck-ui-choice" data-guess="more">🔨 進去比較多</button>
+              <button type="button" class="lab-opt ck-ui-choice" data-guess="less">🤏 進去比較少</button>
+              <button type="button" class="lab-opt ck-ui-choice" data-guess="same">⚖️ 一樣多</button>
             </div>
           </div>`;
       } else if (S.phase === 'act') {
@@ -413,7 +415,7 @@ export function mount(root, ctx) {
               <p class="lab-kbd">鍵盤：按住空白鍵舉起、放開揮下；按 1 慢慢揮、按 2 用力揮。</p>
             </div>
             <div class="lab-actions">
-              <button type="button" class="lab-btn op" data-act="demo">示範</button>
+              <button type="button" class="lab-btn ck-ui-op" data-act="demo">示範</button>
             </div>
           </div>`;
       } else {
@@ -426,9 +428,9 @@ export function mount(root, ctx) {
               <p class="lab-book">課本說：「移動中的鐵鎚具有運動的能量，可以把釘子打進木頭裡。」</p>
             </div>
             <div class="lab-actions">
-              <button type="button" class="lab-btn op" data-act="demo">示範</button>
-              ${S.lastSwing ? `<button type="button" class="lab-btn" data-act="replay">慢動作再看一次</button>` : ''}
-              ${done ? `<button type="button" class="lab-btn" data-act="new-nail">換一根釘子</button>` : `<button type="button" class="lab-btn" data-act="retry">再試一次</button>`}
+              <button type="button" class="lab-btn ck-ui-op" data-act="demo">示範</button>
+              ${S.lastSwing ? `<button type="button" class="lab-btn ck-ui-sec" data-act="replay">慢動作再看一次</button>` : ''}
+              ${done ? `<button type="button" class="lab-btn ck-ui-sec" data-act="new-nail">換一根釘子</button>` : `<button type="button" class="lab-btn ck-ui-sec" data-act="retry">再試一次</button>`}
             </div>
           </div>`;
       }

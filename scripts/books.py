@@ -1,18 +1,18 @@
-"""Shared book state ledger (docs/books.json) used by ck-trans, ck-redraw, the site builder and the local admin.
+"""Shared book state ledger (docs/books.json) used by ck-trans, ck-redraw-hg, the site builder and the local admin.
 
 State machine (per document, keyed by repo-relative Markdown path):
 
-  untranslated ─ck-trans→ translated ─ck-redraw→ review ─通過→ approved ─發布→ published
+  untranslated ─ck-trans→ translated ─ck-redraw-hg→ review ─通過→ approved ─發布→ published
        └──────ck-trans (History TG)──────────────┘ ↑  │  ↑      │  ↑            │
                                 ↑                  │  │  └─重審─┘  └────撤回────┘
                                 │ ck-revise／取消修改└──┴─修改→ revision
                                 └─────────重繪───────┘
 
 * History & Geography student readers: untranslated → translated → (redraw) → review → approved → published.
-  重繪 sends a student reader under review back to `translated` with `redraw_requested`, so ck-redraw
+  重繪 sends a student reader under review back to `translated` with `redraw_requested`, so ck-redraw-hg
   re-plans and redraws the whole book.
 * History & Geography teacher guides: untranslated → review (no redraw) → approved → published.
-* Science: untranslated ─ck-trans→ translated ─ck-science→ review (revision ↔ review supported; stops before approved/published for now).
+* Science: untranslated ─ck-trans→ translated ─ck-redraw-sci→ review (revision ↔ review supported; stops before approved/published for now).
 * The public site shows exactly the documents in state `published`. Text and image notes may only be
   edited in untranslated/translated/review; approved and published books must be sent back to review
   (重審, after 撤回 for a published book) before they change.
@@ -40,10 +40,10 @@ STATES = {
 TRANSITIONS = {
     ('untranslated', 'translated'): 'ck-trans',
     ('untranslated', 'review'): 'ck-trans',
-    ('translated', 'review'): 'ck-redraw',
+    ('translated', 'review'): 'ck-redraw-hg / ck-redraw-sci',
     ('review', 'approved'): 'human',
     ('review', 'revision'): 'human',
-    ('review', 'translated'): 'human',  # 重繪: ck-redraw redraws the whole book
+    ('review', 'translated'): 'human',  # 重繪: ck-redraw-hg redraws the whole book
     ('revision', 'review'): 'ck-revise / human',  # human: 取消修改
     ('approved', 'published'): 'human',
     ('approved', 'review'): 'human',
@@ -119,7 +119,7 @@ def allowed(entry, target):
         return False
     if cap == 'review' and target in ('approved', 'published'):
         return False
-    # 重繪 only makes sense for a document ck-redraw can pick up again.
+    # 重繪 only makes sense for a document ck-redraw-hg can pick up again.
     return not (entry.get('state') == 'review' and target == 'translated' and not redrawable(entry))
 
 

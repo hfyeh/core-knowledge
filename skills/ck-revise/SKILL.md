@@ -21,13 +21,13 @@ python3 scripts/reviews.py next
 
 - 每則註記只針對一張圖（`slot_id`），或文字中的 `<!-- new-figure: nX -->` 位置（`new_figure: true`，一律是新畫）。
 - `redraw: false`：**只能局部修改**。把目前的成品圖上傳到 Gemini，請它只改註記指出的部分，其餘構圖、人物、色調保持不變。修改後驗收不通過（改到其他地方、整張變樣、仍未達成註記）就執行 `reviews.py fail --book … --note … --message "<具體原因>"`，**不得自行改成整張重畫**。
-- `redraw: true` 或新位置：依正文脈絡與註記重新生成整張；沿用 ck-redraw 的風格與規則。畫面中有 manifest `characters` 記錄的人物時，同時上傳其參考圖並逐字貼上設定描述（見 [ck-redraw 的角色設定](../ck-redraw/references/characters.md)）。
+- `redraw: true` 或新位置：依正文脈絡與註記重新生成整張；沿用 ck-redraw-hg 的風格與規則。畫面中有 manifest `characters` 記錄的人物時，同時上傳其參考圖並逐字貼上設定描述（見 [ck-redraw-hg 的角色設定](../ck-redraw-hg/references/characters.md)）。
 - 只處理圖片；**不修改正文文字**（文字由使用者自己在管理頁改）。新位置的 alt 由你依註記與上下文撰寫。
 - 使用者在管理頁對本書的未提交文字修改要保留，與本次修正一起提交；其他書的未提交修改一律不碰。
 
 ## Gemini 操作
 
-讀 [ck-redraw 的 BrowserOS neo 連線指引](../ck-redraw/references/browseros-gemini.md) 與 [圖稿規則](../ck-redraw/references/artifacts.md)：Gemini web app、非 Pro 模式、兒童圖鑑風格、圖中英文寫成「中文（English）」、無浮水印、滿版、右側裁切區等規則全部適用。可上傳的只有本書目前的成品圖（局部修改，`slot` 的 `new_url`）與本書的角色參考圖，不得上傳原書圖片。上傳步驟（加白色裁切區、BrowserOS neo 的 `upload`）見該指引的「上傳圖片」。內容完全相同的成品圖（例如正文與測驗共用同一張）只需修改一次，再對各則註記分別 `apply` 同一個 PNG。下載檔與草稿放 `raw/redraw-artifacts/`，不入 Git。
+讀 [ck-redraw-hg 的 BrowserOS neo 連線指引](../ck-redraw-hg/references/browseros-gemini.md) 與 [圖稿規則](../ck-redraw-hg/references/artifacts.md)：Gemini web app、非 Pro 模式、兒童圖鑑風格、圖中英文寫成「中文（English）」、無浮水印、滿版、右側裁切區等規則全部適用。可上傳的只有本書目前的成品圖（局部修改，`slot` 的 `new_url`）與本書的角色參考圖，不得上傳原書圖片。上傳步驟（加白色裁切區、BrowserOS neo 的 `upload`）見該指引的「上傳圖片」。內容完全相同的成品圖（例如正文與測驗共用同一張）只需修改一次，再對各則註記分別 `apply` 同一個 PNG。下載檔與草稿放 `raw/redraw-artifacts/`，不入 Git。
 
 ## 套用一則註記
 
