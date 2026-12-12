@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="100%" height="100%">
+  <defs>
+    
+    <filter id="hand-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="watercolor-fill" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="14" result="wash" />
+      <feDisplacementMap in="SourceGraphic" in2="wash" scale="6.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.045 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="700" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="700" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#watercolor-fill)">
+    <path d="M -10 -10 L 1110 -10 L 1110 142 C 960 158, 840 128, 700 148 C 560 168, 410 132, 260 152 C 130 168, 50 145, -10 155 Z" fill="#364a6b" opacity="0.88" />
+    <path d="M -10 -10 L 1110 -10 L 1110 112 C 920 125, 740 98, 550 118 C 360 138, 170 105, -10 122 Z" fill="#293a56" opacity="0.55" />
+  </g>
+
+  
+  <g transform="translate(125, 82)">
+    <circle cx="2" cy="2" r="34" fill="#f6df88" filter="url(#watercolor-fill)" />
+    <circle cx="0" cy="0" r="33" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    
+    <path d="M 10 -24 A 28 28 0 0 1 12 24 A 22 22 0 0 0 10 -24 Z" fill="#e5c565" opacity="0.6" filter="url(#watercolor-fill)" />
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#watercolor-fill)">
+      <path d="M 18 115 L 54 115 L 62 595 L 12 595 Z" fill="#8f725b" opacity="0.8" />
+      <path d="M 76 135 L 106 135 L 114 590 L 70 590 Z" fill="#a18268" opacity="0.75" />
+      
+      <path d="M -15 70 C 45 65, 115 88, 145 132 C 165 162, 132 195, 88 192 C 52 212, 12 202, -15 190 Z" fill="#4f6b5c" opacity="0.85" />
+    </g>
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+      <path d="M 20 185 L 14 592" stroke-width="3.8" />
+      <path d="M 52 185 L 60 592" stroke-width="3.8" />
+      <path d="M 78 190 L 72 588" stroke-width="3.2" />
+      <path d="M 104 185 L 112 588" stroke-width="3.2" />
+      
+      <path d="M 33 240 L 32 310 M 41 360 L 42 440 M 28 470 L 29 535 M 89 270 L 90 345 M 95 410 L 94 490" stroke-width="2.2" />
+      
+      <path d="M -10 74 C 48 68, 114 90, 142 132 C 162 160, 130 192, 86 190 C 50 208, 14 198, -10 188" stroke-width="3.6" />
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#watercolor-fill)">
+      <path d="M -10 595 C 210 582, 460 605, 720 592 C 890 584, 1010 596, 1110 590 L 1110 710 L -10 710 Z" fill="#cfd4b0" opacity="0.78" />
+      <path d="M -10 628 C 280 618, 620 636, 1110 622 L 1110 710 L -10 710 Z" fill="#bcc399" opacity="0.55" />
+    </g>
+    
+    <path d="M -10 595 C 210 582, 460 604, 720 592 C 890 584, 1010 595, 1110 590" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <g>
+      <path d="M 155 594 L 146 566 L 163 586 L 168 556 L 176 586 L 190 568 L 182 594 Z" fill="#7d9b64" filter="url(#watercolor-fill)" />
+      <path d="M 155 593 L 146 566 L 163 586 L 168 556 L 176 586 L 190 568 L 182 593" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g>
+      <path d="M 790 592 L 776 552 L 798 580 L 806 538 L 818 578 L 832 544 L 836 582 L 852 558 L 844 592 Z" fill="#7d9b64" filter="url(#watercolor-fill)" />
+      <path d="M 790 592 L 776 552 L 798 580 L 806 538 L 818 578 L 832 544 L 836 582 L 852 558 L 844 592" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(868, 578)">
+    
+    <g filter="url(#watercolor-fill)">
+      
+      <ellipse cx="4" cy="2" rx="28" ry="17" transform="rotate(-8 4 2)" fill="#9e8f82" />
+      
+      <ellipse cx="-22" cy="-2" rx="15" ry="11" transform="rotate(-18 -22 -2)" fill="#a8998c" />
+      
+      <circle cx="-14" cy="-14" r="8" fill="#9e8f82" />
+      <circle cx="-14" cy="-14" r="4.5" fill="#dfb3a8" />
+      <circle cx="-6" cy="-12" r="7" fill="#8c7d71" />
+    </g>
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+      
+      <path d="M 31 4 C 52 2, 66 -12, 78 -6 C 88 -1, 84 12, 95 10" stroke-width="2.8" />
+      
+      <path d="M -35 2 C -32 -8, -22 -12, -14 -10 C -6 -16, 14 -16, 26 -7 C 34 -1, 33 11, 22 15 C 6 19, -18 17, -29 9 C -34 6, -36 4, -35 2 Z" stroke-width="3.2" />
+      
+      <path d="M -19 -11 C -22 -20, -10 -23, -7 -14" stroke-width="3" />
+      <path d="M -9 -11 C -9 -19, 1 -18, 0 -10" stroke-width="2.8" />
+      
+      <path d="M -12 14 L -17 19 M 12 15 L 16 19" stroke-width="2.8" />
+      
+      <path d="M -33 2 L -45 -2 M -33 5 L -45 6" stroke-width="1.8" />
+    </g>
+    
+    <circle cx="-24" cy="-3" r="3" fill="#2b211a" />
+    <circle cx="-25" cy="-4" r="1" fill="#ffffff" />
+    <circle cx="-35" cy="2" r="2.3" fill="#4a3b2f" />
+  </g>
+
+  
+  <g>
+    <path d="M 885 596 L 878 564 L 896 588 L 906 554 L 914 588 L 928 568 L 920 596 Z" fill="#89a86e" filter="url(#watercolor-fill)" />
+    <path d="M 885 596 L 878 564 L 896 588 L 906 554 L 914 588 L 928 568 L 920 596" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g fill="none" stroke="#7d919e" stroke-linecap="round" opacity="0.42" filter="url(#hand-ink)">
+    
+    <path d="M 555 152 C 625 112, 705 108, 775 132" stroke-width="2.6" />
+    <path d="M 585 168 C 650 134, 720 132, 782 154" stroke-width="2.2" />
+    
+    <path d="M 215 118 C 280 96, 355 104, 415 142" stroke-width="2.5" />
+    <path d="M 200 136 C 265 118, 338 124, 396 158" stroke-width="2.1" />
+  </g>
+
+  
+  <g id="owl">
+    
+    <g transform="translate(2, 2)" filter="url(#watercolor-fill)">
+      
+      <path d="M 432 252 C 385 185, 305 135, 205 132 C 185 132, 178 146, 198 158 C 176 164, 175 178, 196 186 C 178 194, 180 208, 202 214 C 188 222, 194 234, 214 238 C 258 258, 325 282, 395 298 Z" fill="#c99563" />
+      
+      <path d="M 426 254 C 378 192, 305 148, 224 142 C 250 175, 315 215, 405 272 Z" fill="#9c6e49" />
+
+      
+      <path d="M 366 376 L 288 416 L 302 428 L 296 442 L 315 446 L 316 460 L 388 414 Z" fill="#be8a5a" />
+
+      
+      <path d="M 420 278 C 375 302, 355 352, 374 396 C 394 434, 456 442, 508 416 C 546 396, 558 345, 532 302 Z" fill="#f3e1c3" />
+      
+      <path d="M 418 282 C 378 304, 358 348, 372 388 C 396 362, 418 326, 434 294 Z" fill="#9b6e4a" />
+
+      
+      <path d="M 505 268 C 565 188, 658 134, 768 136 C 788 136, 792 152, 770 162 C 792 168, 792 184, 768 192 C 788 200, 784 216, 760 222 C 776 230, 770 246, 745 248 C 756 258, 746 270, 722 270 C 668 292, 598 312, 526 318 Z" fill="#d9a570" />
+      
+      <path d="M 512 268 C 570 198, 655 152, 742 152 C 702 188, 635 228, 536 286 Z" fill="#a87952" />
+      <path d="M 522 276 C 585 222, 655 188, 724 186 C 682 218, 616 252, 532 298 Z" fill="#ecd5b2" opacity="0.85" />
+
+      
+      <ellipse cx="484" cy="286" rx="46" ry="42" fill="#b38259" />
+      
+      <path d="M 488 260 C 468 250, 448 264, 452 288 C 455 308, 474 322, 494 322 C 514 322, 528 306, 526 286 C 524 264, 506 252, 488 260 Z" fill="#faeed9" />
+
+      
+      <path d="M 488 402 L 548 432 L 538 446 L 476 418 Z" fill="#ebd6b5" />
+      <path d="M 516 392 L 584 426 L 574 442 L 504 410 Z" fill="#f3e2c6" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+      
+      <path d="M 432 252 C 385 185, 305 135, 205 132 C 185 132, 178 146, 198 158 C 176 164, 175 178, 196 186 C 178 194, 180 208, 202 214 C 188 222, 194 234, 214 238 C 258 258, 325 282, 395 298" stroke-width="3.8" />
+      
+      <path d="M 198 158 L 285 178 M 196 186 L 292 204 M 202 214 L 302 228" stroke-width="2.4" />
+      <path d="M 412 258 C 362 206, 298 172, 238 164 M 398 272 C 348 228, 292 202, 244 196" stroke-width="2.6" />
+
+      
+      <path d="M 366 376 L 288 416 L 302 428 L 296 442 L 315 446 L 316 460 L 388 414" stroke-width="3.6" />
+      <path d="M 302 428 L 372 390 M 315 446 L 380 404" stroke-width="2.3" />
+      <path d="M 322 402 L 332 414 M 342 392 L 352 404 M 330 422 L 340 434 M 350 410 L 360 422" stroke-width="2.4" />
+
+      
+      <path d="M 434 276 C 382 296, 355 348, 374 396 C 390 432, 444 440, 494 422" stroke-width="3.8" />
+      
+      <path d="M 426 342 Q 434 350 442 342 M 454 346 Q 462 354 470 346 M 482 342 Q 490 350 498 342" stroke-width="2.5" />
+      <path d="M 414 366 Q 422 374 430 366 M 442 372 Q 450 380 458 372 M 470 368 Q 478 376 486 368" stroke-width="2.5" />
+      <path d="M 424 392 Q 432 400 440 392 M 452 396 Q 460 404 468 396" stroke-width="2.5" />
+
+      
+      <path d="M 505 268 C 565 188, 658 134, 768 136 C 788 136, 792 152, 770 162 C 792 168, 792 184, 768 192 C 788 200, 784 216, 760 222 C 776 230, 770 246, 745 248 C 756 258, 746 270, 722 270 C 668 292, 598 312, 526 318" stroke-width="4" />
+      
+      <path d="M 770 162 L 664 186 M 768 192 L 656 212 M 760 222 L 648 236 M 745 248 L 638 258" stroke-width="2.5" />
+      
+      <path d="M 522 268 C 578 206, 652 166, 726 164" stroke-width="2.8" />
+      <path d="M 532 282 C 588 232, 652 200, 712 198" stroke-width="2.8" />
+      <path d="M 556 244 Q 566 252 576 242 Q 586 250 596 240 Q 606 248 616 238 Q 626 246 636 236" stroke-width="2.3" />
+      <path d="M 568 264 Q 578 272 588 262 Q 598 270 608 260 Q 618 268 628 258" stroke-width="2.3" />
+
+      
+      <path d="M 454 256 L 444 234 L 468 248 C 482 243, 498 244, 510 250 L 530 236 L 520 258 C 534 272, 534 302, 518 318 C 504 330, 476 330, 458 316 C 442 302, 442 272, 454 256 Z" stroke-width="3.8" />
+      
+      <path d="M 488 262 C 470 252, 452 266, 455 288 C 458 306, 475 320, 494 320 C 512 320, 525 304, 523 286 C 521 266, 505 254, 488 262 Z" stroke-width="2.8" />
+
+      
+      <path d="M 488 402 L 548 432 M 476 418 L 538 446" stroke-width="3.4" />
+      <path d="M 516 392 L 584 426 M 504 410 L 574 442" stroke-width="3.6" />
+    </g>
+
+    
+    
+    <g transform="translate(472, 285)">
+      <circle cx="0" cy="0" r="14.5" fill="#4a3b2f" />
+      <circle cx="0" cy="0" r="12" fill="#e8ab38" />
+      <circle cx="1.5" cy="0.5" r="6.8" fill="#231a14" />
+      <circle cx="-2.5" cy="-3.5" r="2.6" fill="#ffffff" />
+    </g>
+    
+    <g transform="translate(503, 286)">
+      <circle cx="0" cy="0" r="15.5" fill="#4a3b2f" />
+      <circle cx="0" cy="0" r="13" fill="#e8ab38" />
+      <circle cx="1.5" cy="0.5" r="7.4" fill="#231a14" />
+      <circle cx="-2.8" cy="-3.8" r="2.8" fill="#ffffff" />
+    </g>
+
+    
+    <g>
+      <path d="M 489 296 C 503 295, 518 302, 524 316 C 514 313, 505 312, 495 313 C 490 310, 488 302, 489 296 Z" fill="#6b584c" />
+      <path d="M 493 312 C 502 312, 510 313, 515 316 C 508 320, 498 319, 493 312 Z" fill="#4a3b2f" />
+      <path d="M 489 296 C 503 295, 518 302, 524 316 C 514 313, 505 312, 495 313" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    
+    <g id="left-talons">
+      
+      <path d="M 544 434 C 556 424, 568 422, 578 426" fill="none" stroke="#786353" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 546 438 C 562 434, 576 436, 586 442" fill="none" stroke="#786353" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 544 442 C 556 446, 566 452, 574 460" fill="none" stroke="#786353" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 540 442 C 534 452, 532 460, 536 468" fill="none" stroke="#786353" stroke-width="5" stroke-linecap="round" />
+      
+      <path d="M 577 425 C 584 427, 588 432, 587 439 C 584 434, 580 431, 576 429 Z" fill="#2b211a" />
+      <path d="M 585 441 C 593 444, 596 450, 594 457 C 591 451, 587 447, 583 445 Z" fill="#2b211a" />
+      <path d="M 573 459 C 579 464, 580 471, 576 477 C 575 471, 573 466, 570 463 Z" fill="#2b211a" />
+      <path d="M 536 467 C 539 473, 544 476, 550 475 C 544 472, 541 469, 540 465 Z" fill="#2b211a" />
+    </g>
+
+    
+    <g id="right-talons">
+      
+      <path d="M 580 428 C 595 416, 610 414, 622 418" fill="none" stroke="#856e5c" stroke-width="6" stroke-linecap="round" />
+      <path d="M 582 433 C 600 428, 616 430, 628 437" fill="none" stroke="#856e5c" stroke-width="6" stroke-linecap="round" />
+      <path d="M 580 438 C 595 442, 608 449, 618 458" fill="none" stroke="#856e5c" stroke-width="6" stroke-linecap="round" />
+      <path d="M 576 439 C 570 450, 568 460, 573 469" fill="none" stroke="#856e5c" stroke-width="5.5" stroke-linecap="round" />
+      
+      <path d="M 621 417 C 629 419, 634 425, 633 433 C 629 427, 625 424, 620 422 Z" fill="#2b211a" />
+      <path d="M 627 436 C 636 440, 640 447, 637 455 C 634 448, 630 444, 625 441 Z" fill="#2b211a" />
+      <path d="M 617 457 C 624 463, 626 471, 621 478 C 620 471, 617 466, 613 462 Z" fill="#2b211a" />
+      <path d="M 573 468 C 577 475, 583 479, 590 477 C 583 474, 579 470, 578 465 Z" fill="#2b211a" />
+    </g>
+  </g>
+
+  
+
+  
+  <g id="label-eyes">
+    
+    <path d="M 505 110 C 503 175, 502 225, 502 266" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="502" cy="266" r="4.5" fill="#4a3b2f" />
+    
+    <rect x="394" y="34" width="224" height="76" rx="22" ry="22" fill="#fffdf7" opacity="0.96" filter="url(#watercolor-fill)" />
+    <rect x="394" y="34" width="224" height="76" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    
+    <text x="506" y="66" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">大眼睛</text>
+    <text x="506" y="94" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="500" fill="#6b5645">黑暗中看得清楚</text>
+  </g>
+
+  
+  <g id="label-wings">
+    
+    <path d="M 822 192 C 792 196, 765 202, 736 208" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="736" cy="208" r="4.5" fill="#4a3b2f" />
+    
+    <rect x="822" y="154" width="232" height="76" rx="22" ry="22" fill="#fffdf7" opacity="0.96" filter="url(#watercolor-fill)" />
+    <rect x="822" y="154" width="232" height="76" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    
+    <text x="938" y="186" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">寬大的翅膀</text>
+    <text x="938" y="214" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="500" fill="#6b5645">安靜地滑翔</text>
+  </g>
+
+  
+  <g id="label-beak">
+    
+    <path d="M 822 332 C 718 326, 620 320, 532 315" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="532" cy="315" r="4.5" fill="#4a3b2f" />
+    
+    <rect x="822" y="294" width="222" height="76" rx="22" ry="22" fill="#fffdf7" opacity="0.96" filter="url(#watercolor-fill)" />
+    <rect x="822" y="294" width="222" height="76" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    
+    <text x="933" y="326" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">鉤狀喙</text>
+    <text x="933" y="354" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="500" fill="#6b5645">撕開食物</text>
+  </g>
+
+  
+  <g id="label-talons">
+    
+    <path d="M 588 534 C 602 516, 612 500, 620 484" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="620" cy="484" r="4.5" fill="#4a3b2f" />
+    
+    <rect x="346" y="498" width="242" height="76" rx="22" ry="22" fill="#fffdf7" opacity="0.96" filter="url(#watercolor-fill)" />
+    <rect x="346" y="498" width="242" height="76" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    
+    <text x="467" y="530" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">利爪（talons）</text>
+    <text x="467" y="558" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="500" fill="#6b5645">抓住獵物</text>
+  </g>
+</svg>

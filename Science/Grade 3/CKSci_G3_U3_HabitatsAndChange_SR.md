@@ -1,6 +1,6 @@
 # 棲息地與環境變化 (Habitats and Change)
 
-<!-- figure: cover -->
+![草原上的一群美洲野牛](images/U3_HabitatsAndChange/cover-bison-herd.jpg)
 
 ---
 
@@ -35,7 +35,9 @@
 
 海洋中的珊瑚礁是小丑魚的棲息地。魚可以在那裡獲得食物，而且在那裡能受到保護，不被其他動物吃掉。
 
-<!-- figure -->
+![躲在海葵裡的小丑魚](images/U3_HabitatsAndChange/clownfish-reef.jpg)
+
+*圖 1.1：珊瑚礁是小丑魚的棲息地。*
 
 <!-- pdf page 7 -->
 ### 非常寒冷的棲息地
@@ -52,7 +54,11 @@
 
 海洋中的某些地方非常寒冷，水面上甚至漂浮著冰塊。
 
-<!-- figure -->
+![雪地上的白色野兔](images/U3_HabitatsAndChange/arctic-hare.jpg)
+
+![漂著冰塊的寒冷海面](images/U3_HabitatsAndChange/sea-ice-ocean.jpg)
+
+*圖 1.2：野兔白色的毛皮能保暖（上）；寒冷的海面上漂著冰塊（下）。*
 
 <!-- pdf page 8 -->
 ### 非常乾燥的棲息地
@@ -69,7 +75,11 @@
 
 敏狐生活在炎熱乾燥的棲息地。
 
-<!-- figure -->
+![長著仙人掌的沙漠](images/U3_HabitatsAndChange/desert-cactus.jpg)
+
+![有一對大耳朵的敏狐](images/U3_HabitatsAndChange/fennec-fox.jpg)
+
+*圖 1.3：沙漠植物只需要很少的水（上）；敏狐的大耳朵幫牠散熱（下）。*
 
 <!-- pdf page 9 -->
 ### 森林棲息地
@@ -84,7 +94,11 @@
 
 浣熊是生活在森林棲息地中的眾多動物之一。
 
-<!-- figure -->
+![常綠樹森林](images/U3_HabitatsAndChange/evergreen-forest.jpg)
+
+![森林裡的浣熊](images/U3_HabitatsAndChange/raccoon.jpg)
+
+*圖 1.4：大部分是常綠樹的森林（上）；浣熊生活在森林裡（下）。*
 
 <!-- pdf page 10 -->
 ### 水域棲息地
@@ -99,7 +113,11 @@
 
 這些烏龜生活在池塘棲息地中。牠們從水中爬出來，在陽光下曬暖身體。
 
-<!-- figure -->
+![海面下的巨藻林](images/U3_HabitatsAndChange/kelp-forest.jpg)
+
+![在池塘木頭上曬太陽的烏龜](images/U3_HabitatsAndChange/pond-turtles.jpg)
+
+*圖 1.5：巨藻長在海面下（上）；池塘裡的烏龜爬出水面曬太陽（下）。*
 
 <!-- pdf page 11 -->
 ### 棲息地與生態系統
@@ -114,7 +132,9 @@
 
 > **須知詞彙（Word to Know）：** 當生物與非生物互動時，它們會互相影響。有時，它們會引起生態系統的改變。
 
-<!-- figure -->
+![森林生態系統：鳥、樹、蚯蚓、草和陽光、雨水、土壤、溪水、岩石互相影響](images/U3_HabitatsAndChange/forest-ecosystem.svg)
+
+*圖 1.6：生態系統：一個地方的生物和非生物互相影響。*
 
 ---
 
@@ -132,7 +152,9 @@
 
 鴨子有光澤的羽毛表面覆蓋著油脂。油脂使羽毛具有防水性。這是一種適應特徵，能幫助鴨子在水域棲息地中生存。
 
-<!-- figure -->
+![水面上的鴨子](images/U3_HabitatsAndChange/duck-feathers.jpg)
+
+*圖 2.1：鴨子的羽毛有油脂，可以防水。*
 
 <!-- pdf page 13 -->
 ### 適應幫助生物獲取食物
@@ -149,7 +171,11 @@
 
 > **須知詞彙（Word to Know）：** 優勢（advantage）是指一種有幫助的條件。具有優勢的特徵會讓生物更容易生存。
 
-<!-- figure -->
+![長頸鹿吃高處的樹葉](images/U3_HabitatsAndChange/giraffe-eating.jpg)
+
+![正在吃草的轉角牛羚](images/U3_HabitatsAndChange/topi.jpg)
+
+*圖 2.2：長頸鹿用長脖子吃高處的葉子（上）；轉角牛羚用又長又窄的口鼻部找嫩草（下）。*
 
 <!-- pdf page 14 -->
 以其他動物為食的動物通常必須捕捉食物。這些動物具有與僅以植物為食的動物不同的適應特徵。
@@ -158,7 +184,11 @@
 
 貓頭鷹寬大的翼展是另一種適應特徵。貓頭鷹可以安靜地滑翔，悄悄接近牠要捕捉作為食物的動物。
 
-<!-- figure -->
+![張開翅膀的貓頭鷹](images/U3_HabitatsAndChange/owl-flying.jpg)
+
+![貓頭鷹的適應特徵：大眼睛、鉤狀喙、利爪、寬大的翅膀](images/U3_HabitatsAndChange/owl-adaptations.svg)
+
+*圖 2.3：貓頭鷹的大眼睛、鉤狀喙、利爪和寬大的翅膀，都幫牠在夜裡抓食物。*
 
 <!-- pdf page 15 -->
 ### 適應幫助生物自我防禦
@@ -173,7 +203,11 @@
 
 > **想一想融入環境（Think About Blending In）：** 偽裝在不同的棲息地中看起來各不相同。在不同的棲息地中，什麼樣的色彩花紋才能形成偽裝？例如，一隻在沙質海床上具有偽裝的動物會是什麼樣子？那在枝葉茂密的熱帶樹木上呢？
 
-<!-- figure -->
+![巨人柱仙人掌的刺](images/U3_HabitatsAndChange/saguaro-spines.jpg)
+
+![沙地上的角蝰](images/U3_HabitatsAndChange/horned-viper.jpg)
+
+*圖 2.4：巨人柱的刺讓動物很難啃（上）；角蝰的花紋顏色融入沙子（下）。*
 
 <!-- pdf page 16 -->
 箭毒蛙生活在雨林棲息地中。牠是一種體型非常小且顏色鮮豔的動物。箭毒蛙有毒！牠鮮豔的顏色是一種警告。當其他動物看到牠時，就知道不能吃這隻蛙。箭毒蛙的警戒色是一種適應特徵，為牠提供了對抗掠食者的良好防禦。
@@ -184,7 +218,11 @@
 
 水豚的蹼足是遺傳特徵。
 
-<!-- figure -->
+![顏色鮮豔的箭毒蛙](images/U3_HabitatsAndChange/poison-dart-frog.jpg)
+
+![水豚](images/U3_HabitatsAndChange/capybara.jpg)
+
+*圖 2.5：箭毒蛙鮮豔的警戒色（上）；水豚會跳進水裡躲避掠食者（下）。*
 
 <!-- pdf page 17 -->
 ### 適應幫助生物尋找配偶
@@ -197,7 +235,9 @@
 
 > **須知詞彙（Word to Know）：** 優勢地位（dominance）是指勝過其他個體的力量或權力。
 
-<!-- figure -->
+![有長尾羽的雄長尾巧織雀](images/U3_HabitatsAndChange/widowbird.jpg)
+
+*圖 2.6：雄長尾巧織雀用長長的尾羽吸引雌鳥。*
 
 ---
 
@@ -215,7 +255,9 @@
 
 狼生活在稱為狼群（pack）的家族群體中。個體和群體的行為有助於狼群生存。行為特徵也是適應特徵。
 
-<!-- figure -->
+![一群狼](images/U3_HabitatsAndChange/wolf-pack.jpg)
+
+*圖 3.1：狼群一起生活。*
 
 <!-- pdf page 19 -->
 ### 成群捕食幫助個體生存
@@ -226,7 +268,9 @@
 
 母獅們朝獵物靠近，公獅則留在後方。
 
-<!-- figure -->
+![獅群狩獵三步驟：從遠處觀察、圍成一圈慢慢靠近、一起撲上去](images/U3_HabitatsAndChange/lions-hunting.svg)
+
+*圖 3.2：母獅分工合作，從四周慢慢包圍獵物。*
 
 <!-- pdf page 20 -->
 海豚是生活在海洋棲息地中的哺乳動物。牠們生活在稱為海豚群（pod）的群體中。有時海豚群中的單隻海豚會自己單獨捕食，但海豚經常一起合作捕食。
@@ -235,7 +279,9 @@
 
 海豚通力合作，將魚群驅趕成緊密的球狀。這種行為如何讓海豚更容易獲得足夠的食物？
 
-<!-- figure -->
+![海豚圍住魚群把魚趕成魚球，再輪流衝進去吃魚](images/U3_HabitatsAndChange/dolphins-bait-ball.svg)
+
+*圖 3.3：海豚合作把魚趕成魚球，再輪流衝進去吃。*
 
 <!-- pdf page 21 -->
 ### 群體提供數量上的安全保障
@@ -248,7 +294,9 @@
 
 成群聚在一起是一種行為特徵。這是一種適應特徵，能幫助動物在棲息地中生存。
 
-<!-- figure -->
+![一大群牛羚](images/U3_HabitatsAndChange/wildebeest-herd.jpg)
+
+*圖 3.4：牛羚成大群活動，比較安全。*
 
 <!-- pdf page 22 -->
 狐獴生活在非洲南部炎熱乾燥的棲息地中。一個狐獴群體最多可達四十隻狐獴，稱為狐獴群（mob）。群體中的所有成員都有不同的工作分工。
@@ -259,7 +307,9 @@
 
 你能看出哪一隻狐獴是哨兵嗎？
 
-<!-- figure -->
+![站崗的狐獴](images/U3_HabitatsAndChange/meerkat-sentinel.jpg)
+
+*圖 3.5：站崗的狐獴哨兵。*
 
 <!-- pdf page 23 -->
 ### 動物群體常共同照顧幼崽
@@ -272,7 +322,9 @@
 
 面臨危險時，成年大象會包圍小象以確保牠們的安全。
 
-<!-- figure -->
+![象群中的小象](images/U3_HabitatsAndChange/elephant-herd-calf.jpg)
+
+*圖 3.6：象群一起照顧小象。*
 
 ---
 
@@ -290,7 +342,9 @@
 
 這隻鳥從其生態系統中的樹木獲得庇護所並尋找食物。如果一場變化殺死了森林中的所有樹木，這隻鳥可能會發生什麼事？
 
-<!-- figure -->
+![樹上的鳥](images/U3_HabitatsAndChange/woodpecker-tree.jpg)
+
+*圖 4.1：這隻鳥靠樹木獲得庇護和食物。*
 
 <!-- pdf page 25 -->
 ### 自然事件會破壞生態系統
@@ -303,7 +357,9 @@
 
 海灘生態系統中的動植物受到了颶風的影響。
 
-<!-- figure -->
+![颶風過後受損的海灘](images/U3_HabitatsAndChange/hurricane-beach.jpg)
+
+*圖 4.2：颶風過後的海灘。*
 
 <!-- pdf page 26 -->
 在自然災害發生後，生物可能很難找到食物和水。某些動物所食用的植物可能被沖走了，小型獵物可能消失了。有時動物在自然災害中受傷，可能無法狩獵。水質也可能變得不安全而無法飲用。
@@ -312,7 +368,9 @@
 
 森林大火後，樹木可能需要很多年才能重新長成。但苔蘚、雜草和其他小型植物可能會很快在裸露的地面上開始生長。這些改變如何影響火災前生活在森林裡的動物？
 
-<!-- figure -->
+![大火後的森林，地上長出新的小植物](images/U3_HabitatsAndChange/forest-after-fire.jpg)
+
+*圖 4.3：森林大火後，小植物先長出來。*
 
 <!-- pdf page 27 -->
 ### 入侵物種會破壞生態系統
@@ -328,7 +386,9 @@
 
 這種椿象是一種入侵昆蟲。大量的椿象群體會摧毀水果和蔬菜作物。
 
-<!-- figure -->
+![椿象](images/U3_HabitatsAndChange/stink-bug.jpg)
+
+*圖 4.4：入侵的椿象會摧毀水果和蔬菜。*
 
 <!-- pdf page 28 -->
 獅子魚就是一種入侵物種。獅子魚原產於南太平洋和印度洋，但現在大西洋中也發現了牠們的蹤跡。獅子魚食量很大，以超過四十種不同的魚類和其他小型海洋動物為食。
@@ -337,7 +397,11 @@
 
 獅子魚有毒。在牠們入侵的地區，牠們沒有任何天敵。在這些地區，獅子魚的數量正在迅速增長，正在危害海洋生態系統。
 
-<!-- figure -->
+![珊瑚礁上的獅子魚](images/U3_HabitatsAndChange/lionfish.jpg)
+
+![沒有獅子魚和獅子魚來了的珊瑚礁比較：鸚哥魚變少，藻類變多，珊瑚受傷](images/U3_HabitatsAndChange/lionfish-reef.svg)
+
+*圖 4.5：獅子魚吃掉鸚哥魚，藻類越長越多，珊瑚礁就受傷了。*
 
 <!-- pdf page 29 -->
 ### 族群過剩會破壞生態系統
@@ -349,8 +413,6 @@
 赤潮是族群過剩的另一個例子。在鹹水棲息地中，藻類有時繁殖得太快。藻類將水染成紅色、橙色或粉紅色。水中的氧氣可能變得稀少。魚類吃下這些藻類後可能會死亡；以魚類為食的鳥類也可能生病甚至死亡。整個沿海生態系統都會受到影響。
 
 某些藻類的過度繁殖會引發赤潮，這可能導致魚類和其他動物死亡。
-
-<!-- figure -->
 
 ---
 
@@ -365,7 +427,9 @@
 
 這些樹木在森林棲息地中被砍倒。這種改變會如何影響生活在樹木之中及周圍的動物？
 
-<!-- figure -->
+![森林裡被砍倒的樹](images/U3_HabitatsAndChange/logging-clearcut.jpg)
+
+*圖 5.1：森林裡的樹被砍倒。*
 
 <!-- pdf page 31 -->
 ### 建築物與道路破壞生態系統
@@ -378,7 +442,9 @@
 
 紅毛猩猩需要雨林提供食物和庇護所。當人類砍伐牠們的棲息地時，紅毛猩猩就無法在那裡生存。
 
-<!-- figure -->
+![樹上的紅毛猩猩](images/U3_HabitatsAndChange/orangutan.jpg)
+
+*圖 5.2：紅毛猩猩住在雨林的樹上。*
 
 <!-- pdf page 32 -->
 > **詞彙（Vocabulary）：**
@@ -390,7 +456,9 @@
 
 動物在試圖穿過道路時可能會被撞死。像這樣的標誌可以提醒駕駛注意動物。
 
-<!-- figure -->
+![注意烏龜的道路標誌](images/U3_HabitatsAndChange/turtle-crossing-sign.jpg)
+
+*圖 5.3：提醒駕駛注意烏龜的標誌。*
 
 <!-- pdf page 33 -->
 ### 人類用水破壞生態系統
@@ -403,7 +471,11 @@
 
 這是胡佛水壩（Hoover Dam）。它攔截蓄積來自科羅拉多河的水。人們將這些水用於飲用、農業和發電。
 
-<!-- figure -->
+![胡佛水壩](images/U3_HabitatsAndChange/hoover-dam.jpg)
+
+![鮭魚在河裡孵化、游到海洋長大、再游回河流產卵，水壩擋住回家的路](images/U3_HabitatsAndChange/salmon-migration-dam.svg)
+
+*圖 5.4：胡佛水壩（上）；鮭魚在河和海之間遷徙，水壩會擋住牠們（下）。*
 
 <!-- pdf page 34 -->
 生活在城鎮中的人們需要淡水。社區通常從河流和湖泊中獲取淡水。有時人們使用的水量過大，導致河流和湖泊的水位下降。
@@ -414,7 +486,9 @@
 
 從河流中抽取過多的水會導致河流乾涸。
 
-<!-- figure -->
+![乾涸龜裂的河床](images/U3_HabitatsAndChange/dry-riverbed.jpg)
+
+*圖 5.5：河流乾涸了。*
 
 <!-- pdf page 35 -->
 ### 氣候變遷破壞生態系統
@@ -430,7 +504,9 @@
 
 一隻北極熊在海冰的洞口等待海豹浮出水面。
 
-<!-- figure -->
+![海冰上的北極熊](images/U3_HabitatsAndChange/polar-bear-seal-hole.jpg)
+
+*圖 5.6：北極熊在海冰上等海豹。*
 
 ---
 
@@ -449,7 +525,9 @@
 
 如果有越來越多的人搬進這隻赤狐的棲息地，牠還能生存下去嗎？
 
-<!-- figure -->
+![赤狐](images/U3_HabitatsAndChange/red-fox.jpg)
+
+*圖 6.1：赤狐。*
 
 <!-- pdf page 37 -->
 ### 北極熊對棲息地改變的反應
@@ -460,14 +538,20 @@
 
 有些北極熊可能必須走很長的路，才能找到可以捕獵海豹的海冰。
 
-<!-- figure -->
+![走路的北極熊](images/U3_HabitatsAndChange/polar-bear-walking.jpg)
+
+*圖 6.2：北極熊要走很遠的路找海冰。*
 
 <!-- pdf page 38 -->
 北極熊正在以不同的方式應對海冰減少的情況。有些北極熊游很遠的泳或走很長的路去尋找海冰，這消耗的能量超過了牠們能補充的能量。其他北極熊在最溫暖的幾個月裡乾脆不進食。少數甚至嘗試跳進海裡捕捉海豹。
 
 北極熊必須改變牠們的自然行為。有些能夠生存下來，其他則在苦苦掙扎。由於難以獲取食物，一些成年北極熊因此死亡。吃不飽的熊父母也無法餵養幼熊。成年熊可能缺乏尋找配偶和繁殖所需的能量。
 
-<!-- figure -->
+![游泳的北極熊](images/U3_HabitatsAndChange/polar-bear-swimming.jpg)
+
+![以前海冰多，北極熊站在冰上抓海豹；現在海冰變少，北極熊要游很遠](images/U3_HabitatsAndChange/polar-bear-sea-ice.svg)
+
+*圖 6.3：海冰變少、變遠，北極熊要游很遠才抓得到海豹。*
 
 <!-- pdf page 39 -->
 ### 鮭魚對棲息地改變的反應
@@ -478,7 +562,9 @@
 
 鮭魚在淡水中產卵。較溫暖的河水會影響魚卵和幼鮭的存活。
 
-<!-- figure -->
+![在河裡產卵的鮭魚](images/U3_HabitatsAndChange/salmon-spawning.jpg)
+
+*圖 6.4：鮭魚在河裡產卵。*
 
 ---
 
@@ -498,7 +584,9 @@
 
 獵人捕殺了大量的白犀牛，以致於剩下的數量所剩無幾。北白犀只是保育人士正努力保護的物種之一。
 
-<!-- figure -->
+![白犀牛](images/U3_HabitatsAndChange/white-rhino.jpg)
+
+*圖 7.1：白犀牛。*
 
 <!-- pdf page 41 -->
 ### 利用河狸壩修復棲息地
@@ -511,7 +599,9 @@
 
 > **須知詞彙（Word to Know）：** 復育（restore）意味著讓某事物恢復原狀。當人們復育棲息地或族群時，他們是在修復由大自然或人類所造成的破壞。
 
-<!-- figure -->
+![河狸壩形成池塘和溼地，幼鮭在池塘裡長大](images/U3_HabitatsAndChange/beaver-dam-pond.svg)
+
+*圖 7.2：河狸壩形成池塘和溼地，幫助鮭魚和許多生物。*
 
 <!-- pdf page 42 -->
 河狸還以其他方式幫助棲息地和生態系統。牠們的水壩促成了溼地的形成。溼地是指陸地被水覆蓋的地方。溼地為大量生物提供了棲息地。牠們可以減緩森林火災和洪水，還能過濾河流和溪流中的水，有助於保持水質清潔。
@@ -520,7 +610,9 @@
 
 保育人士也將河狸安置在高山的河流棲息地中。牠們的水壩使河流和溪流充盈。水流從高山流下，為山腳下的乾燥土地提供了水分。
 
-<!-- figure -->
+![用樹枝建造的河狸壩](images/U3_HabitatsAndChange/beaver-dam.jpg)
+
+*圖 7.3：河狸用樹枝建造的水壩。*
 
 <!-- pdf page 43 -->
 ### 建造更安全的道路以修復棲息地
@@ -531,7 +623,11 @@
 
 動物行走在人類建造的橋樑上。這座橋建成後，被撞死的動物減少了。
 
-<!-- figure -->
+![跨越公路的野生動物通道](images/U3_HabitatsAndChange/wildlife-overpass.jpg)
+
+*圖 7.4：跨越公路的野生動物通道。*
+
+<ck-lab src="images/U3_HabitatsAndChange/labs/L2_crossing.js" poster="images/U3_HabitatsAndChange/labs/L2_crossing_preview.webp" title="動手做：幫動物安全過馬路"></ck-lab>
 
 <!-- pdf page 44 -->
 野生動物通道有許多種類。有些跨越道路上方，可供較大型動物使用，例如加拿大馬鹿、鹿、熊和駝鹿。有些則是穿過道路下方的隧道，可供較小型動物使用，例如陸龜、青蛙和獾。
@@ -542,7 +638,9 @@
 
 這是魚道的一個例子。魚沿著魚道向上游，以到達水壩的另一端。
 
-<!-- figure -->
+![水壩旁的魚道](images/U3_HabitatsAndChange/fish-ladder.jpg)
+
+*圖 7.5：魚道讓魚游到水壩的另一邊。*
 
 <!-- pdf page 45 -->
 ### 解決海龜棲息地的問題
@@ -557,7 +655,9 @@
 
 孵化後，小海龜便朝著大海前進。
 
-<!-- figure -->
+![爬向大海的小海龜](images/U3_HabitatsAndChange/turtle-hatchlings.jpg)
+
+*圖 7.6：受到保護的海龜巢孵出小海龜，爬向大海。*
 
 ---
 
@@ -579,7 +679,9 @@
 
 這個化石看起來像今天存活的任何動物嗎？
 
-<!-- figure -->
+![三葉蟲化石](images/U3_HabitatsAndChange/trilobite-fossil.jpg)
+
+*圖 8.1：三葉蟲化石。*
 
 <!-- pdf page 47 -->
 ### 骨骼變成化石
@@ -592,7 +694,11 @@
 
 透過研究這些化石骨骼，科學家可能會如何描述這隻恐龍生活的棲息地？
 
-<!-- figure -->
+![博物館裡的恐龍骨架](images/U3_HabitatsAndChange/dinosaur-skeleton.jpg)
+
+![骨骼變成化石的四個步驟](images/U3_HabitatsAndChange/bone-fossilization.svg)
+
+*圖 8.2：骨骼變成化石：被泥土蓋住、軟的部分爛掉、骨頭變成石頭、很多年後被發現。*
 
 <!-- pdf page 48 -->
 ### 外殼變成化石
@@ -603,7 +709,9 @@
 
 如果這些化石外殼是在高山上被發現的呢？這能告訴我們關於古代棲息地如何變化的什麼訊息？
 
-<!-- figure -->
+![岩床上的菊石化石](images/U3_HabitatsAndChange/shell-fossils.jpg)
+
+*圖 8.3：菊石的外殼化石。*
 
 <!-- pdf page 49 -->
 ### 植物變成化石
@@ -614,7 +722,9 @@
 
 這是一顆生活在很久以前樹木上的松果化石。這樣的化石能為古代棲息地提供證據嗎？松樹今天生活在什麼樣的棲息地中？
 
-<!-- figure -->
+![松果化石](images/U3_HabitatsAndChange/pinecone-fossil.jpg)
+
+*圖 8.4：松果化石。*
 
 <!-- pdf page 50 -->
 ### 永凍土能保存柔軟的身體部位
@@ -627,7 +737,9 @@
 
 永凍土化石幫助科學家了解猛獁象活著時的樣子。如果牠長成這樣，牠生活在什麼樣的棲息地中？
 
-<!-- figure -->
+![永凍土裡保存下來的小猛獁象](images/U3_HabitatsAndChange/baby-mammoth.jpg)
+
+*圖 8.5：永凍土裡保存的小猛獁象。*
 
 <!-- pdf page 51 -->
 ### 琥珀能保存生物
@@ -638,7 +750,9 @@
 
 如果琥珀來自樹木，這告訴了我們關於這些被困生物的棲息地的什麼訊息？
 
-<!-- figure -->
+![琥珀裡的昆蟲](images/U3_HabitatsAndChange/insect-amber.jpg)
+
+*圖 8.6：琥珀裡的昆蟲。*
 
 ---
 
@@ -656,7 +770,9 @@
 
 這個化石屬於過去生活的一種鱷魚。它與今天存活的鱷魚物種有何相似之處？又有何不同？
 
-<!-- figure -->
+![古代鱷魚的化石](images/U3_HabitatsAndChange/crocodile-fossil.jpg)
+
+*圖 9.1：古代鱷魚的化石。*
 
 <!-- pdf page 53 -->
 ### 有些化石非常古老，有些則較為近期
@@ -667,7 +783,11 @@
 
 在這些岩層中，哪裡是最古老的岩石？哪裡是最年輕的岩層？
 
-<!-- figure -->
+![一層一層的岩層](images/U3_HabitatsAndChange/rock-layers.jpg)
+
+*圖 9.2：一層一層的岩層。*
+
+<ck-lab src="images/U3_HabitatsAndChange/labs/L1_layers.js" poster="images/U3_HabitatsAndChange/labs/L1_layers_preview.webp" title="動手做：哪一層最古老？"></ck-lab>
 
 <!-- pdf page 54 -->
 ### 陸塊可能移動過的證據
@@ -678,7 +798,11 @@
 
 珊瑚化石提供了一條線索，表明陸地可能移動到了地球表面較寒冷的部分。
 
-<!-- figure -->
+![珊瑚化石](images/U3_HabitatsAndChange/coral-fossil.jpg)
+
+![很久以前長滿珊瑚的陸地在溫暖的赤道附近，後來慢慢移到寒冷的北極](images/U3_HabitatsAndChange/arctic-coral-land-moved.svg)
+
+*圖 9.3：珊瑚化石（上）；長過珊瑚的陸地可能慢慢移到了北極（下）。*
 
 <!-- pdf page 55 -->
 ### 古代熱帶雨林棲息地發生改變的證據
@@ -691,7 +815,9 @@
 
 這是一片蕨類葉子的化石。它可能來自一個曾經是熱帶森林的地區。
 
-<!-- figure -->
+![蕨類葉子化石](images/U3_HabitatsAndChange/fern-fossil.jpg)
+
+*圖 9.4：蕨類葉子化石。*
 
 <!-- pdf page 56 -->
 ### 化石是生命隨時間改變的證據
@@ -704,7 +830,9 @@
 
 這些足跡表明恐龍曾在科羅拉多州的這處地點附近漫遊。
 
-<!-- figure -->
+![岩石上的恐龍足跡](images/U3_HabitatsAndChange/dinosaur-tracks.jpg)
+
+*圖 9.5：岩石上的恐龍足跡。*
 
 <!-- pdf page 57 -->
 ### 化石是某些生物現已絕種的證據
@@ -719,7 +847,9 @@
 
 這隻猛獁象很可能生活在寒冷的棲息地中。
 
-<!-- figure -->
+![猛獁象](images/U3_HabitatsAndChange/mammoth-knight.jpg)
+
+*圖 9.6：生活在寒冷棲息地的猛獁象。*
 
 ---
 
@@ -734,7 +864,9 @@
 
 恐龍的棲息地隨著時間推移而改變，結果導致恐龍物種走向絕種。
 
-<!-- figure -->
+![恐龍和牠們的棲息地](images/U3_HabitatsAndChange/dinosaurs-knight.jpg)
+
+*圖 10.1：恐龍和牠們的棲息地。*
 
 <!-- pdf page 59 -->
 ### 棲息地改變導致恐龍絕種
@@ -749,7 +881,11 @@
 
 當火山噴發時，煙霧和火山灰充斥著空氣，並可能導致棲息地發生改變。
 
-<!-- figure -->
+![噴發中的火山](images/U3_HabitatsAndChange/volcano-eruption.jpg)
+
+![恐龍絕種的兩種想法：小行星撞地球或火山大噴發，都讓天空變暗、植物長不好、恐龍沒東西吃](images/U3_HabitatsAndChange/dinosaur-extinction-ideas.svg)
+
+*圖 10.2：恐龍絕種的兩種想法，後面的結果都一樣：沒有陽光 → 植物長不好 → 恐龍沒東西吃。*
 
 <!-- pdf page 60 -->
 ### 棲息地改變會導致廣泛的大滅絕
@@ -760,7 +896,9 @@
 
 像這樣的小行星可能曾撞擊地球並引發了大滅絕。
 
-<!-- figure -->
+![太空中的小行星](images/U3_HabitatsAndChange/asteroid.jpg)
+
+*圖 10.3：小行星。*
 
 <!-- pdf page 61 -->
 ### 棲息地改變在近代引發了絕種
@@ -771,7 +909,9 @@
 
 這隻黑犀牛是西部黑犀牛的近親，牠也可能走向絕種。
 
-<!-- figure -->
+![黑犀牛](images/U3_HabitatsAndChange/black-rhino.jpg)
+
+*圖 10.4：黑犀牛。*
 
 <!-- pdf page 62 -->
 旅鴿是一種北美洲的鳥類。人們認為牠的肉很美味，同時也認為這些鳥是害鳥。獵人開槍射殺並毒害牠們，還摧毀了牠們的鳥巢。旅鴿在 1900 年代初期走向了絕種。
@@ -782,7 +922,9 @@
 
 人類活動導致了聖赫勒拿橄欖樹的絕種。
 
-<!-- figure -->
+![旅鴿](images/U3_HabitatsAndChange/passenger-pigeon.jpg)
+
+*圖 10.5：已經絕種的旅鴿。*
 
 <!-- pdf page 63 -->
 ### 棲息地改變威脅許多生物
@@ -798,7 +940,11 @@
 
 遠東豹面臨絕種的危險。
 
-<!-- figure -->
+![亞洲象](images/U3_HabitatsAndChange/sumatran-elephant.jpg)
+
+![遠東豹](images/U3_HabitatsAndChange/amur-leopard.jpg)
+
+*圖 10.6：瀕危的亞洲象（上）和遠東豹（下）。*
 
 ---
 
