@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="100%" height="100%">
+  <defs>
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter id="hand-drawn-line" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="5" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="hand-drawn-box" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="18" result="boxNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="boxNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="turbulence" baseFrequency="0.12" numOctaves="3" seed="9" result="crayonTex" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonTex" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displacedFill" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="21" result="grain" />
+      <feColorMatrix type="matrix" values="0.3 0 0 0 0.5  0 0.3 0 0 0.45  0 0 0.3 0 0.4  0 0 0 0.08 0" in="grain" result="softGrain" />
+      <feComposite operator="over" in="softGrain" in2="displacedFill" />
+    </filter>
+
+    
+    <linearGradient id="hardness-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea7249" />
+      <stop offset="50%" stop-color="#9ad6f7" />
+      <stop offset="100%" stop-color="#f2e1be" />
+    </linearGradient>
+
+    
+    <marker id="ink-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 2 2 L 10 6 L 2 10 Q 4 6 2 2 Z" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="700" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="700" fill="#c7b293" filter="url(#paper-texture)" />
+
+  
+  <rect x="18" y="18" width="964" height="664" rx="22" fill="none" stroke="#dfd2bc" stroke-width="2.5" filter="url(#hand-drawn-box)" />
+
+  
+  <text x="500" y="58" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="bold" fill="#4a3b2f" letter-spacing="1.5">
+    膝關節：骨頭、肌腱、韌帶、軟骨
+  </text>
+  <path d="M 255 72 Q 500 77 745 71" fill="none" stroke="#dfa972" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+  
+
+  
+  <g id="femur">
+    
+    <path d="M 448 103 L 526 103 C 527 165, 530 225, 542 256 C 562 272, 578 296, 574 324 C 570 342, 540 346, 514 338 C 498 333, 474 333, 458 338 C 432 346, 402 342, 398 324 C 394 296, 410 272, 430 256 C 442 225, 446 165, 448 103 Z" fill="#f4e6c8" filter="url(#crayon-fill)" />
+    
+    <path d="M 508 106 L 523 106 C 524 168, 528 225, 539 256 C 558 272, 573 296, 569 322 C 566 336, 546 341, 526 337 C 542 325, 546 296, 528 268 C 514 242, 510 175, 508 106 Z" fill="#e6d0a7" opacity="0.65" filter="url(#crayon-fill)" />
+    
+    <path d="M 445 105 L 523 105 C 524 167, 527 227, 539 258 C 559 274, 575 298, 571 326 C 567 344, 537 348, 511 340 C 495 335, 471 335, 455 340 C 429 348, 399 344, 395 326 C 391 298, 407 274, 427 258 C 439 227, 443 167, 445 105 Z" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+    
+    <g id="cute-bone-face">
+      <circle cx="471" cy="176" r="3.5" fill="#4a3b2f" />
+      <circle cx="499" cy="176" r="3.5" fill="#4a3b2f" />
+      <ellipse cx="463" cy="183" rx="5" ry="3" fill="#f0b299" opacity="0.65" />
+      <ellipse cx="507" cy="183" rx="5" ry="3" fill="#f0b299" opacity="0.65" />
+      <path d="M 479 183 Q 485 190 491 183" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <text x="484" y="232" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#6d5743">
+      大腿骨（股骨）
+    </text>
+  </g>
+
+  
+  <g id="tibia">
+    
+    <path d="M 402 406 C 430 400, 538 400, 566 406 C 576 410, 578 428, 566 438 C 546 452, 530 468, 526 502 L 522 622 L 448 622 L 444 502 C 440 468, 424 452, 404 438 C 392 428, 394 410, 402 406 Z" fill="#f4e6c8" filter="url(#crayon-fill)" />
+    
+    <path d="M 538 407 C 550 407, 560 408, 564 410 C 573 414, 574 429, 563 438 C 544 452, 528 468, 524 502 L 520 620 L 502 620 L 506 502 C 509 468, 522 448, 538 407 Z" fill="#e6d0a7" opacity="0.65" filter="url(#crayon-fill)" />
+    
+    <path d="M 399 408 C 427 402, 535 402, 563 408 C 573 412, 575 430, 563 440 C 543 454, 527 470, 523 504 L 519 624 L 445 624 L 441 504 C 437 470, 421 454, 401 440 C 389 430, 391 412, 399 408 Z" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+    
+    <text x="483" y="542" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#6d5743">
+      小腿骨（脛骨）
+    </text>
+  </g>
+
+  
+  <g id="cartilage">
+    
+    <path d="M 404 343 C 430 351, 456 344, 483 343 C 510 344, 536 351, 562 343 C 569 349, 567 366, 556 369 C 514 373, 452 373, 410 369 C 399 366, 397 349, 404 343 Z" fill="#9ad6f7" filter="url(#crayon-fill)" />
+    <path d="M 402 344 C 428 352, 454 345, 483 344 C 512 345, 538 352, 564 344 C 571 350, 569 367, 558 370 C 514 374, 452 374, 408 370 C 397 367, 395 350, 402 344 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+    
+    <path d="M 408 377 C 452 373, 514 373, 558 377 C 569 380, 570 397, 558 401 C 512 397, 454 397, 408 401 C 396 397, 397 380, 408 377 Z" fill="#8bcbf0" filter="url(#crayon-fill)" />
+    <path d="M 406 378 C 452 374, 514 374, 560 378 C 571 381, 572 398, 560 402 C 512 398, 454 398, 406 402 C 394 398, 395 381, 406 378 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+    
+    <path d="M 426 356 Q 483 359 538 356" fill="none" stroke="#d9f1fe" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 426 388 Q 483 386 538 388" fill="none" stroke="#cbeafd" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="ligaments">
+    
+    <path d="M 380 296 C 388 292, 400 296, 401 306 L 401 434 C 400 444, 388 448, 380 444 C 374 440, 374 300, 380 296 Z" fill="#ffffff" filter="url(#crayon-fill)" />
+    <path d="M 378 297 C 386 293, 398 297, 399 307 L 399 435 C 398 445, 386 449, 378 445 C 372 441, 372 301, 378 297 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    
+    <path d="M 386 314 L 386 428" fill="none" stroke="#ded6c6" stroke-width="2" stroke-linecap="round" />
+    <path d="M 381 306 L 393 308 M 381 436 L 393 434" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+    
+    <path d="M 568 296 C 576 292, 588 296, 590 306 L 590 434 C 588 444, 576 448, 568 444 C 563 440, 563 300, 568 296 Z" fill="#ffffff" filter="url(#crayon-fill)" />
+    <path d="M 566 297 C 574 293, 586 297, 588 307 L 588 435 C 586 445, 574 449, 566 445 C 561 441, 561 301, 566 297 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    
+    <path d="M 575 314 L 575 428" fill="none" stroke="#ded6c6" stroke-width="2" stroke-linecap="round" />
+    <path d="M 570 308 L 582 306 M 570 434 L 582 436" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="muscle-and-tendon">
+    
+    <path d="M 398 264 C 376 280, 355 308, 353 355 C 351 400, 353 434, 364 456 C 374 476, 402 487, 444 491 C 451 491, 452 477, 444 476 C 408 472, 386 463, 378 447 C 369 429, 368 398, 370 355 C 372 315, 391 290, 414 268 Z" fill="#ffffff" filter="url(#crayon-fill)" />
+    <path d="M 396 265 C 374 281, 353 309, 351 356 C 349 401, 351 435, 362 457 C 372 477, 400 488, 442 492 C 449 492, 450 478, 442 477 C 406 473, 384 464, 376 448 C 367 430, 366 399, 368 356 C 370 316, 389 291, 412 269 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    
+    <path d="M 396 278 C 374 298, 360 324, 359 362 C 358 404, 362 438, 376 458 C 388 474, 410 482, 436 485" fill="none" stroke="#ded6c6" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 437 478 L 437 491" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <path d="M 445 104 C 446 150, 445 205, 436 242 C 432 256, 424 266, 414 272 L 398 270 C 386 256, 377 225, 376 186 C 375 145, 400 113, 445 104 Z" fill="#ea7249" filter="url(#crayon-fill)" />
+    
+    <path d="M 444 108 C 445 152, 444 205, 435 242 C 431 255, 424 265, 414 271 L 406 270 C 420 250, 428 218, 429 182 C 430 148, 436 124, 444 108 Z" fill="#d65a33" opacity="0.55" filter="url(#crayon-fill)" />
+    
+    <path d="M 443 105 C 444 151, 443 206, 434 243 C 430 257, 422 267, 412 273 L 396 271 C 384 257, 375 226, 374 187 C 373 146, 398 114, 443 105 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    
+    <path d="M 424 124 Q 391 185 401 255 M 434 134 Q 418 188 408 257" fill="none" stroke="#c44e29" stroke-width="2.3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+    
+    <text x="408" y="181" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="bold" fill="#fffaf2">
+      大腿
+    </text>
+    <text x="408" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="bold" fill="#fffaf2">
+      肌肉
+    </text>
+  </g>
+
+  
+
+  
+  <g id="label-tendon">
+    <path d="M 278 364 Q 312 360 347 365" fill="none" stroke="#fbf5e8" stroke-width="7" stroke-linecap="round" />
+    <path d="M 278 364 Q 312 360 347 365" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-line)" />
+
+    <rect x="28" y="322" width="250" height="84" rx="20" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-box)" />
+    <text x="46" y="357" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f">
+      肌腱（tendon）
+    </text>
+    <text x="46" y="388" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" fill="#5b4837">
+      連接肌肉和骨頭
+    </text>
+  </g>
+
+  
+  <g id="label-bone">
+    <path d="M 642 166 Q 584 161 527 168" fill="none" stroke="#fbf5e8" stroke-width="7" stroke-linecap="round" />
+    <path d="M 642 166 Q 584 161 527 168" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-line)" />
+
+    <rect x="642" y="124" width="322" height="84" rx="20" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-box)" />
+    <text x="660" y="159" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f">
+      骨骼（bone）
+    </text>
+    <text x="660" y="190" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" fill="#5b4837">
+      很硬，不會彎
+    </text>
+  </g>
+
+  
+  <g id="label-ligament">
+    <path d="M 642 296 Q 618 304 592 315" fill="none" stroke="#fbf5e8" stroke-width="7" stroke-linecap="round" />
+    <path d="M 642 296 Q 618 304 592 315" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-line)" />
+
+    <rect x="642" y="254" width="322" height="84" rx="20" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-box)" />
+    <text x="660" y="289" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f">
+      韌帶（ligament）
+    </text>
+    <text x="660" y="320" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" fill="#5b4837">
+      連接骨頭和骨頭
+    </text>
+  </g>
+
+  
+  <g id="label-cartilage">
+    <path d="M 642 426 Q 588 386 522 372" fill="none" stroke="#fbf5e8" stroke-width="7" stroke-linecap="round" />
+    <path d="M 642 426 Q 588 386 522 372" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-line)" />
+
+    <rect x="642" y="384" width="322" height="84" rx="20" fill="#eff9fe" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-box)" />
+    <text x="660" y="419" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f">
+      軟骨（cartilage）
+    </text>
+    <text x="660" y="450" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" fill="#5b4837">
+      骨頭之間的軟墊
+    </text>
+  </g>
+
+  
+  <g id="hardness-scale">
+    <rect x="596" y="538" width="368" height="122" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-box)" />
+
+    <text x="780" y="568" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="bold" fill="#7c6652">
+      軟硬程度比一比
+    </text>
+
+    
+    <rect x="626" y="582" width="308" height="22" rx="11" fill="url(#hardness-grad)" filter="url(#crayon-fill)" />
+    <rect x="626" y="582" width="308" height="22" rx="11" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+
+    
+    <line x1="728" y1="584" x2="728" y2="602" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="3 2" />
+    <line x1="832" y1="584" x2="832" y2="602" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="3 2" />
+
+    
+    <text x="780" y="638" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f">
+      軟 ← 肌肉 — 軟骨 — 骨頭 → 硬
+    </text>
+  </g>
+</svg>

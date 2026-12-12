@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <defs>
+    
+    <filter id="sketch-line" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.72
+                                           0 0 0 0 0.65
+                                           0 0 0 0 0.55
+                                           0 0 0 0.045 0" in="paperNoise" result="tintedPaper" />
+      <feComposite in="tintedPaper" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <marker id="brown-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#4a3b2f" />
+    </marker>
+    <marker id="nerve-arrow-yellow" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#d99a1e" />
+    </marker>
+    <marker id="nerve-arrow-orange" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#d96b27" />
+    </marker>
+
+    
+    
+    <path id="path-sensory" d="M 391,214 C 377,198 361,184 340,170" fill="none" />
+    
+    <path id="path-motor" d="M 320,192 C 297,228 289,283 293,343 C 295,370 333,386 376,405" fill="none" />
+  </defs>
+
+  <style>
+    /* 5 秒完整循環（5s = 100%）：
+       0%  - 18% (0.9s)：桌球從右飛向球拍前方
+       18% - 24% (0.3s)：短暫停頓，眼睛耳朵感應波紋亮起
+       24% - 42% (0.9s)：綠色電訊號沿黃色感覺神經傳到大腦
+       42% - 54% (0.6s)：大腦閃亮決定「打回去！」
+       54% - 72% (0.9s)：綠色電訊號沿脊椎、手臂運動神經傳到肌肉
+       72% - 86% (0.7s)：手臂肌肉收縮鼓起，拉動前臂骨骼往前揮拍擊球，球彈回右邊
+       86% - 100%(0.7s)：停頓呈現完整擊球狀態（與靜態預設圖一致），隨後重複
+    */
+
+    .label-title {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .label-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-sub {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      fill: #6e5846;
+    }
+
+    /* 1. 眼睛與耳朵偵測波紋 */
+    .sense-wave {
+      animation: pulse-sense 5s infinite ease-in-out;
+    }
+    @keyframes pulse-sense {
+      0%, 14% { opacity: 0.35; }
+      18%, 26% { opacity: 1; }
+      35%, 100% { opacity: 0.85; }
+    }
+
+    /* 3. 大腦思考閃一下（中心點移至 320, 173） */
+    .brain-flash {
+      transform-origin: 320px 173px;
+      animation: flash-brain 5s infinite ease-in-out;
+    }
+    @keyframes flash-brain {
+      0%, 40% { fill: #f4a7b9; transform: scale(1); }
+      46% { fill: #ffe066; transform: scale(1.09); }
+      51% { fill: #ff9eb5; transform: scale(1.03); }
+      55%, 100% { fill: #f4a7b9; transform: scale(1); }
+    }
+
+    .brain-pulse-ring {
+      transform-origin: 320px 173px;
+      animation: ring-brain 5s infinite ease-out;
+    }
+    @keyframes ring-brain {
+      0%, 41% { opacity: 0; transform: scale(0.9); }
+      46% { opacity: 0.9; transform: scale(1.15); }
+      54%, 100% { opacity: 0; transform: scale(1.28); }
+    }
+
+    /* 5A. 手臂肌肉平時狀態（放鬆較扁） */
+    .muscle-relaxed {
+      animation: hide-relaxed 5s infinite ease-in-out;
+    }
+    @keyframes hide-relaxed {
+      0%, 70% { opacity: 1; }
+      75%, 94% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* 5B. 手臂肌肉收縮鼓起狀態（靜態預設可見，動畫中於 72% 鼓起） */
+    .muscle-flexed {
+      transform-origin: 370px 403px;
+      animation: show-flexed 5s infinite ease-in-out;
+    }
+    @keyframes show-flexed {
+      0%, 70% { opacity: 0; transform: scale(0.85); }
+      75% { opacity: 1; transform: scale(1.12); }
+      80%, 94% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.85); }
+    }
+
+    /* 5C. 前臂骨骼與桌球拍揮擊動作（樞紐精準鎖定在手肘圓心 413, 436，確保全程連在手肘上不斷開、不重疊） */
+    .forearm-swing {
+      transform-origin: 413px 436px;
+      animation: swing-paddle 5s infinite ease-in-out;
+    }
+    @keyframes swing-paddle {
+      0%, 70% { transform: rotate(-20deg); }
+      77% { transform: rotate(8deg); }
+      83%, 94% { transform: rotate(0deg); }
+      100% { transform: rotate(-20deg); }
+    }
+
+    /* 桌球飛行軌跡：靜態停在球拍擊球點 (560, 348) */
+    .pingpong-ball {
+      animation: ball-flight 5s infinite cubic-bezier(0.25, 0.8, 0.35, 1);
+    }
+    @keyframes ball-flight {
+      0% { transform: translate(310px, -95px); }
+      18% { transform: translate(24px, -10px); }
+      72% { transform: translate(12px, -4px); }
+      77% { transform: translate(0px, 0px); }
+      89% { transform: translate(330px, -110px); }
+      95%, 100% { transform: translate(310px, -95px); }
+    }
+
+    /* 擊球瞬間弧線提示 */
+    .hit-arc {
+      animation: show-hit-arc 5s infinite ease-in-out;
+    }
+    @keyframes show-hit-arc {
+      0%, 74% { opacity: 0; }
+      77%, 93% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="header-group">
+    <text x="42" y="48" class="label-title">從看到球到打回去：身體怎麼合作？</text>
+    <text x="44" y="77" class="label-sub">感覺 → 神經 → 大腦 → 神經 → 肌肉 → 骨骼動起來</text>
+
+    
+    <g transform="translate(865, 22)">
+      <path d="M 14,6 C 95,2 215,3 292,8 C 304,10 308,46 294,54 C 210,59 90,58 14,53 C 3,50 3,10 14,6 Z" fill="#fff3cc" filter="url(#crayon-fill)" />
+      <path d="M 14,6 C 95,2 215,3 292,8 C 304,10 308,46 294,54 C 210,59 90,58 14,53 C 3,50 3,10 14,6 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="154" y="38" text-anchor="middle" class="label-text">一切都在一瞬間發生！</text>
+    </g>
+  </g>
+
+  
+  <g id="child-body">
+    
+    <path d="M 240,253
+             C 227,228 227,173 255,142
+             C 283,112 341,112 373,142
+             C 399,166 405,196 408,212
+             L 421,230 L 406,240
+             C 406,256 400,270 385,275
+             L 367,278 L 367,306
+             C 397,320 415,353 417,398
+             L 417,600 L 235,600 L 237,388
+             C 239,343 253,316 280,304
+             L 280,282
+             C 257,278 247,268 240,253 Z" fill="#f7e2c8" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 277,306
+             C 310,316 345,316 370,306
+             C 400,322 415,356 417,403
+             L 417,600 L 235,600 L 237,393
+             C 240,348 253,320 277,306 Z" fill="#d9eaf2" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 237,254
+             C 219,230 219,170 249,136
+             C 280,104 347,104 380,136
+             C 397,153 405,172 407,184
+             C 390,172 370,150 340,140
+             C 297,130 257,150 249,192
+             C 245,213 257,232 271,234
+             C 267,250 251,260 237,254 Z" fill="#6e533e" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 240,253
+             C 227,228 227,173 255,142
+             C 283,112 341,112 373,142
+             C 399,166 405,196 408,212
+             L 421,230 L 406,240
+             C 406,256 400,270 385,275
+             L 367,278 L 367,306
+             C 397,320 415,353 417,398
+             L 417,600 M 235,600 L 237,388
+             C 239,343 253,316 280,304
+             L 280,282" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+    
+    <path d="M 237,254
+             C 219,230 219,170 249,136
+             C 280,104 347,104 380,136
+             C 397,153 405,172 407,184
+             C 390,172 370,150 340,140" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#sketch-line)" />
+
+    
+    <path d="M 391,259 Q 400,262 405,257" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-line)" />
+  </g>
+
+  
+  <g id="internal-anatomy">
+    
+    <g fill="#f2ece1" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-line)">
+      <rect x="280" y="270" width="16" height="12" rx="4" />
+      <rect x="278" y="288" width="17" height="13" rx="4" />
+      <rect x="277" y="307" width="18" height="14" rx="4" />
+      <rect x="277" y="327" width="18" height="14" rx="4" />
+      <rect x="278" y="347" width="18" height="14" rx="4" />
+      <rect x="280" y="367" width="18" height="14" rx="4" />
+      <rect x="282" y="387" width="18" height="14" rx="4" />
+      <rect x="284" y="407" width="18" height="14" rx="4" />
+    </g>
+
+    
+    <g id="brain-organ">
+      
+      <ellipse cx="320" cy="173" rx="44" ry="31" fill="none" stroke="#ffe066" stroke-width="6" class="brain-pulse-ring" />
+      
+      <path d="M 280,178
+               C 275,160 291,143 313,143
+               C 330,141 349,146 359,160
+               C 367,172 363,190 349,196
+               C 337,201 323,196 313,200
+               C 297,204 283,193 280,178 Z" fill="#f4a7b9" class="brain-flash" filter="url(#crayon-fill)" />
+      <path d="M 280,178
+               C 275,160 291,143 313,143
+               C 330,141 349,146 359,160
+               C 367,172 363,190 349,196
+               C 337,201 323,196 313,200
+               C 297,204 283,193 280,178 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      
+      <path d="M 297,162 Q 311,154 323,163 M 329,158 Q 343,156 349,168 M 293,180 Q 307,174 320,182 M 327,181 Q 340,177 347,185" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-line)" />
+    </g>
+
+    
+    <g id="sensory-nerve-group">
+      
+      <path d="M 391,216 C 377,200 361,186 343,174" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" filter="url(#sketch-line)" />
+      <path d="M 294,228 C 299,214 305,204 312,193" fill="none" stroke="#4a3b2f" stroke-width="7" stroke-linecap="round" filter="url(#sketch-line)" />
+      
+      <path d="M 391,216 C 377,200 361,186 343,174" fill="none" stroke="#f5b82e" stroke-width="4.5" stroke-linecap="round" marker-end="url(#nerve-arrow-yellow)" />
+      <path d="M 294,228 C 299,214 305,204 312,193" fill="none" stroke="#f5b82e" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="motor-nerve-group">
+      <path d="M 320,194 C 297,228 289,283 293,343 C 295,370 333,386 373,404" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" filter="url(#sketch-line)" />
+      <path d="M 320,194 C 297,228 289,283 293,343 C 295,370 333,386 373,404" fill="none" stroke="#f28c38" stroke-width="4.5" stroke-linecap="round" marker-end="url(#nerve-arrow-orange)" />
+    </g>
+
+    
+    <g id="sense-organs">
+      
+      <ellipse cx="393" cy="214" rx="10" ry="7" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+      <circle cx="397" cy="214" r="4" fill="#4a3b2f" />
+      
+      <path d="M 383,202 Q 394,198 403,203" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-line)" />
+
+      
+      <g id="ear-organ">
+        <path d="M 295,212
+                 C 278,208 271,226 277,242
+                 C 282,253 296,253 301,243
+                 C 304,236 303,224 295,212 Z" fill="#f4cfa8" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+        <path d="M 291,220 C 283,221 282,235 290,238" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-line)" />
+      </g>
+
+      
+      <g class="sense-wave" fill="none" stroke="#1f9e6e" stroke-width="2.8" stroke-linecap="round" filter="url(#sketch-line)">
+        
+        <path d="M 417,205 Q 425,214 417,223" />
+        <path d="M 426,200 Q 437,214 426,228" />
+        
+        <path d="M 266,220 Q 258,231 266,242" />
+        <path d="M 257,215 Q 247,231 257,247" />
+      </g>
+    </g>
+
+    
+    <g id="arm-system">
+      
+      <path d="M 321,334 C 350,343 393,383 423,424 C 431,435 419,452 405,446 C 370,430 330,393 311,364" fill="#f7e2c8" filter="url(#crayon-fill)" />
+      <path d="M 321,334 C 350,343 393,383 423,424 C 431,435 419,452 405,446 C 370,430 330,393 311,364" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#sketch-line)" />
+
+      
+      <path d="M 333,352 L 413,436" stroke="#f7f3eb" stroke-width="11" stroke-linecap="round" />
+      <path d="M 333,352 L 413,436" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-line)" />
+      
+      <circle cx="333" cy="352" r="6" fill="#f7f3eb" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <path d="M 343,353 Q 373,366 399,406 Q 375,394 343,353 Z" fill="#e86f58" stroke="#4a3b2f" stroke-width="3" class="muscle-relaxed" filter="url(#sketch-line)" />
+
+      
+      <g class="muscle-flexed">
+        <path d="M 341,352 C 363,340 393,363 401,406 C 379,398 355,378 341,352 Z" fill="#e3533b" filter="url(#crayon-fill)" />
+        <path d="M 341,352 C 363,340 393,363 401,406 C 379,398 355,378 341,352 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+        
+        <path d="M 359,360 Q 373,360 383,374" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <path d="M 399,396 L 385,378" fill="none" stroke="#1f9e6e" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+
+      
+      <g class="forearm-swing">
+        
+        <path d="M 407,424 L 491,394 C 501,390 509,404 499,413 L 418,447 C 404,451 397,431 407,424 Z" fill="#f7e2c8" filter="url(#crayon-fill)" />
+        <path d="M 407,424 L 491,394 C 501,390 509,404 499,413 L 418,447 C 404,451 397,431 407,424 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+        
+        <line x1="413" y1="433" x2="487" y2="402" stroke="#f7f3eb" stroke-width="7" stroke-linecap="round" />
+        <line x1="413" y1="433" x2="487" y2="402" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#sketch-line)" />
+        <line x1="415" y1="440" x2="489" y2="409" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" filter="url(#sketch-line)" />
+
+        
+        <path d="M 487,402 L 509,382 L 517,390 L 495,410 Z" fill="#c98a4b" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+        
+        <ellipse cx="497" cy="402" rx="11" ry="9" fill="#f7e2c8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+
+        
+        <g transform="translate(529, 362) rotate(-32)">
+          <ellipse cx="0" cy="0" rx="26" ry="34" fill="#d94e43" filter="url(#crayon-fill)" />
+          <ellipse cx="0" cy="0" rx="26" ry="34" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-line)" />
+        </g>
+      </g>
+
+      
+      <circle cx="413" cy="436" r="7" fill="#f7f3eb" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+  </g>
+
+  
+  
+  <g id="signal-dot-1">
+    <circle r="9" fill="#1f9e6e" opacity="0">
+      <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.24;0.42;1" calcMode="linear">
+        <mpath href="#path-sensory" />
+      </animateMotion>
+      <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.23;0.25;0.41;0.43;1" />
+    </circle>
+  </g>
+
+  
+  <g id="signal-dot-2">
+    <circle r="9" fill="#1f9e6e" opacity="0">
+      <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.54;0.72;1" calcMode="linear">
+        <mpath href="#path-motor" />
+      </animateMotion>
+      <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.53;0.55;0.71;0.73;1" />
+    </circle>
+  </g>
+
+  
+  <circle cx="367" cy="192" r="5" fill="#1f9e6e" opacity="0.55" />
+  <circle cx="297" cy="353" r="5" fill="#1f9e6e" opacity="0.55" />
+
+  
+  <g id="pingpong-scene">
+    
+    <g class="hit-arc">
+      <path d="M 513,304 Q 560,323 563,380" fill="none" stroke="#1f9e6e" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#brown-arrow)" filter="url(#sketch-line)" />
+      <path d="M 805,273 Q 665,313 573,350" fill="none" stroke="#8c7561" stroke-width="2.8" stroke-dasharray="8 7" stroke-linecap="round" />
+      <path d="M 577,340 Q 690,283 840,243" fill="none" stroke="#1f9e6e" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#brown-arrow)" />
+    </g>
+
+    
+    <g class="pingpong-ball">
+      <circle cx="560" cy="348" r="15" fill="#fff7d6" filter="url(#crayon-fill)" />
+      <circle cx="560" cy="348" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <path d="M 551,353 Q 560,359 569,352" fill="none" stroke="#c9b693" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  
+  <g id="label-step-1">
+    
+    <path d="M 555,212 C 505,212 465,213 428,214" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#brown-arrow)" filter="url(#sketch-line)" />
+    
+    <path d="M 555,204 C 500,192 435,248 365,260 C 332,265 308,260 293,253" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#brown-arrow)" filter="url(#sketch-line)" />
+
+    <g transform="translate(560, 180)">
+      <path d="M 14,5 C 95,1 225,2 308,6 C 320,8 322,50 308,56 C 225,61 95,60 14,55 C 2,52 2,9 14,5 Z" fill="#fffdf7" filter="url(#crayon-fill)" />
+      <path d="M 14,5 C 95,1 225,2 308,6 C 320,8 322,50 308,56 C 225,61 95,60 14,55 C 2,52 2,9 14,5 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+      <text x="160" y="37" text-anchor="middle" class="label-text">① 眼睛、耳朵感覺到球</text>
+    </g>
+  </g>
+
+  
+  <g id="label-step-2">
+    <path d="M 225,272 C 268,262 325,236 365,196" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#brown-arrow)" filter="url(#sketch-line)" />
+    <g transform="translate(24, 248)">
+      <path d="M 14,5 C 80,1 185,2 252,6 C 264,8 266,52 252,58 C 185,63 80,62 14,57 C 2,54 2,9 14,5 Z" fill="#fff8dc" filter="url(#crayon-fill)" />
+      <path d="M 14,5 C 80,1 185,2 252,6 C 264,8 266,52 252,58 C 185,63 80,62 14,57 C 2,54 2,9 14,5 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+      <text x="133" y="38" text-anchor="middle" class="label-text">② 神經把訊息送到大腦</text>
+    </g>
+  </g>
+
+  
+  <g id="label-step-3">
+    <path d="M 466,128 L 366,160" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#brown-arrow)" filter="url(#sketch-line)" />
+    <g transform="translate(468, 92)">
+      <path d="M 14,5 C 88,1 205,2 282,6 C 294,8 296,50 282,56 C 205,61 88,60 14,55 C 2,52 2,9 14,5 Z" fill="#ffeef2" filter="url(#crayon-fill)" />
+      <path d="M 14,5 C 88,1 205,2 282,6 C 294,8 296,50 282,56 C 205,61 88,60 14,55 C 2,52 2,9 14,5 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+      <text x="148" y="37" text-anchor="middle" class="label-text">③ 大腦決定：打回去！</text>
+    </g>
+  </g>
+
+  
+  <g id="label-step-4">
+    <path d="M 218,395 C 250,388 278,383 312,380" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#brown-arrow)" filter="url(#sketch-line)" />
+    <g transform="translate(24, 372)">
+      <path d="M 14,5 C 72,1 165,2 226,6 C 238,8 240,50 226,56 C 165,61 72,60 14,55 C 2,52 2,9 14,5 Z" fill="#fff2e6" filter="url(#crayon-fill)" />
+      <path d="M 14,5 C 72,1 165,2 226,6 C 238,8 240,50 226,56 C 165,61 72,60 14,55 C 2,52 2,9 14,5 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+      <text x="120" y="37" text-anchor="middle" class="label-text">④ 神經叫肌肉收縮</text>
+    </g>
+  </g>
+
+  
+  <g id="label-step-5">
+    <path d="M 580,474 C 520,457 460,428 400,392" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#brown-arrow)" filter="url(#sketch-line)" />
+    <g transform="translate(583, 450)">
+      <path d="M 14,5 C 92,1 215,2 296,6 C 308,8 310,52 296,58 C 215,63 92,62 14,57 C 2,54 2,9 14,5 Z" fill="#eaf7f1" filter="url(#crayon-fill)" />
+      <path d="M 14,5 C 92,1 215,2 296,6 C 308,8 310,52 296,58 C 215,63 92,62 14,57 C 2,54 2,9 14,5 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+      <text x="155" y="38" text-anchor="middle" class="label-text">⑤ 肌肉拉動骨骼，揮拍</text>
+    </g>
+  </g>
+
+  
+  <g id="legend-bar" transform="translate(465, 575)">
+    <path d="M 10,4 C 160,1 460,1 690,4 C 700,6 702,42 690,46 C 460,49 160,49 10,46 C 2,44 2,6 10,4 Z" fill="#f4ebd9" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-line)" />
+    <circle cx="42" cy="25" r="8" fill="#1f9e6e" />
+    <text x="58" y="31" class="label-sub">神經傳遞的電訊號</text>
+
+    <line x1="230" y1="25" x2="262" y2="25" stroke="#f5b82e" stroke-width="5" stroke-linecap="round" />
+    <text x="272" y="31" class="label-sub">感覺神經</text>
+
+    <line x1="375" y1="25" x2="407" y2="25" stroke="#f28c38" stroke-width="5" stroke-linecap="round" />
+    <text x="417" y="31" class="label-sub">運動神經</text>
+
+    <rect x="515" y="17" width="22" height="16" rx="6" fill="#e3533b" stroke="#4a3b2f" stroke-width="2" />
+    <text x="546" y="31" class="label-sub">收縮的肌肉</text>
+  </g>
+</svg>

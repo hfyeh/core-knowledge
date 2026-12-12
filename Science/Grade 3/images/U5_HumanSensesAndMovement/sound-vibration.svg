@@ -1,0 +1,503 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter id="hand-drawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="5" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="grain" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    <style>
+      .ink {
+        stroke: #4a3b2f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-weight: 700;
+        fill: #4a3b2f;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-weight: 800;
+        fill: #4a3b2f;
+        text-anchor: start;
+      }
+
+      /* 總循環：9秒（清楚慢速呈現：敲鼓 -&gt; 鼓面振動 -&gt; 空氣粒子疏密波傳遞 -&gt; 耳膜振動 -&gt; 停頓0.6秒） */
+
+      /* 1. 鼓棒敲擊動作 */
+      @keyframes stick-hit {
+        0%, 6%   { transform: rotate(-18deg); }
+        10%      { transform: rotate(2deg); }
+        14%, 100%{ transform: rotate(-7deg); }
+      }
+      .drumstick-anim {
+        transform-origin: 95px 155px;
+        animation: stick-hit 9s ease-in-out infinite;
+      }
+
+      /* 2. 鼓面快速上下振動（靜止時停在微凹/清晰形態） */
+      @keyframes drumhead-vibrate {
+        0%, 9%   { transform: translateY(0px) scaleY(1); }
+        11%      { transform: translateY(5px) scaleY(0.86); }
+        13%      { transform: translateY(-4px) scaleY(1.12); }
+        15%      { transform: translateY(4px) scaleY(0.88); }
+        17%      { transform: translateY(-3px) scaleY(1.10); }
+        19%      { transform: translateY(3px) scaleY(0.90); }
+        21%      { transform: translateY(-2px) scaleY(1.06); }
+        23%      { transform: translateY(2px) scaleY(0.94); }
+        25%      { transform: translateY(-1px) scaleY(1.03); }
+        27%, 100%{ transform: translateY(0px) scaleY(1); }
+      }
+      .drum-top-anim {
+        transform-origin: 205px 255px;
+        animation: drumhead-vibrate 9s ease-in-out infinite;
+      }
+
+      /* 鼓邊振動提示弧線閃動 */
+      @keyframes vib-arc-flash {
+        0%, 9%   { opacity: 0.25; }
+        12%, 24% { opacity: 1; }
+        30%, 100%{ opacity: 0.85; }
+      }
+      .vib-indicator {
+        animation: vib-arc-flash 9s ease-in-out infinite;
+      }
+
+      /* 3. 上方聲波弧線依序由左往右擴散 */
+      @keyframes wave-pulse-1 {
+        0%, 10%  { opacity: 0.25; transform: translateX(0px); }
+        18%      { opacity: 1; transform: translateX(10px); }
+        32%, 100%{ opacity: 0.75; transform: translateX(16px); }
+      }
+      @keyframes wave-pulse-2 {
+        0%, 18%  { opacity: 0.25; transform: translateX(0px); }
+        28%      { opacity: 1; transform: translateX(10px); }
+        42%, 100%{ opacity: 0.75; transform: translateX(16px); }
+      }
+      @keyframes wave-pulse-3 {
+        0%, 28%  { opacity: 0.25; transform: translateX(0px); }
+        38%      { opacity: 1; transform: translateX(10px); }
+        52%, 100%{ opacity: 0.75; transform: translateX(16px); }
+      }
+      @keyframes wave-pulse-4 {
+        0%, 38%  { opacity: 0.25; transform: translateX(0px); }
+        48%      { opacity: 1; transform: translateX(10px); }
+        62%, 100%{ opacity: 0.75; transform: translateX(16px); }
+      }
+      @keyframes wave-pulse-5 {
+        0%, 48%  { opacity: 0.25; transform: translateX(0px); }
+        58%      { opacity: 1; transform: translateX(10px); }
+        72%, 100%{ opacity: 0.75; transform: translateX(16px); }
+      }
+      .sw-1 { animation: wave-pulse-1 9s ease-out infinite; }
+      .sw-2 { animation: wave-pulse-2 9s ease-out infinite; }
+      .sw-3 { animation: wave-pulse-3 9s ease-out infinite; }
+      .sw-4 { animation: wave-pulse-4 9s ease-out infinite; }
+      .sw-5 { animation: wave-pulse-5 9s ease-out infinite; }
+
+      /* 4. 空氣粒子原地左右擺動，形成由左往右傳遞的疏密波（靜止frame呈現自然疏密分佈） */
+      @keyframes air-col-1 {
+        0%, 10%  { transform: translateX(0px); }
+        16%      { transform: translateX(19px); }
+        23%      { transform: translateX(-11px); }
+        29%      { transform: translateX(7px); }
+        35%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-2 {
+        0%, 15%  { transform: translateX(0px); }
+        21%      { transform: translateX(19px); }
+        28%      { transform: translateX(-11px); }
+        34%      { transform: translateX(7px); }
+        40%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-3 {
+        0%, 20%  { transform: translateX(0px); }
+        26%      { transform: translateX(19px); }
+        33%      { transform: translateX(-11px); }
+        39%      { transform: translateX(7px); }
+        45%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-4 {
+        0%, 25%  { transform: translateX(0px); }
+        31%      { transform: translateX(19px); }
+        38%      { transform: translateX(-11px); }
+        44%      { transform: translateX(7px); }
+        50%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-5 {
+        0%, 30%  { transform: translateX(0px); }
+        36%      { transform: translateX(19px); }
+        43%      { transform: translateX(-11px); }
+        49%      { transform: translateX(7px); }
+        55%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-6 {
+        0%, 35%  { transform: translateX(0px); }
+        41%      { transform: translateX(19px); }
+        48%      { transform: translateX(-11px); }
+        54%      { transform: translateX(7px); }
+        60%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-7 {
+        0%, 40%  { transform: translateX(0px); }
+        46%      { transform: translateX(19px); }
+        53%      { transform: translateX(-11px); }
+        59%      { transform: translateX(7px); }
+        65%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-8 {
+        0%, 45%  { transform: translateX(0px); }
+        51%      { transform: translateX(19px); }
+        58%      { transform: translateX(-11px); }
+        64%      { transform: translateX(7px); }
+        70%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-9 {
+        0%, 50%  { transform: translateX(0px); }
+        56%      { transform: translateX(19px); }
+        63%      { transform: translateX(-11px); }
+        69%      { transform: translateX(7px); }
+        75%, 100%{ transform: translateX(0px); }
+      }
+      @keyframes air-col-10 {
+        0%, 55%  { transform: translateX(0px); }
+        61%      { transform: translateX(19px); }
+        68%      { transform: translateX(-11px); }
+        74%      { transform: translateX(7px); }
+        80%, 100%{ transform: translateX(0px); }
+      }
+
+      .col-1  { animation: air-col-1  9s ease-in-out infinite; }
+      .col-2  { animation: air-col-2  9s ease-in-out infinite; }
+      .col-3  { animation: air-col-3  9s ease-in-out infinite; }
+      .col-4  { animation: air-col-4  9s ease-in-out infinite; }
+      .col-5  { animation: air-col-5  9s ease-in-out infinite; }
+      .col-6  { animation: air-col-6  9s ease-in-out infinite; }
+      .col-7  { animation: air-col-7  9s ease-in-out infinite; }
+      .col-8  { animation: air-col-8  9s ease-in-out infinite; }
+      .col-9  { animation: air-col-9  9s ease-in-out infinite; }
+      .col-10 { animation: air-col-10 9s ease-in-out infinite; }
+
+      /* 5. 耳膜在最後一排空氣粒子推擠時跟著左右振動（60% ~ 85%，之後停0.5秒以上再重來） */
+      @keyframes eardrum-vibrate {
+        0%, 58%  { transform: translateX(0px) scaleX(1); }
+        61%      { transform: translateX(6px) scaleX(0.85); }
+        64%      { transform: translateX(-5px) scaleX(1.12); }
+        67%      { transform: translateX(5px) scaleX(0.88); }
+        70%      { transform: translateX(-4px) scaleX(1.08); }
+        73%      { transform: translateX(4px) scaleX(0.90); }
+        76%      { transform: translateX(-2px) scaleX(1.04); }
+        79%      { transform: translateX(2px) scaleX(0.95); }
+        82%, 100%{ transform: translateX(0px) scaleX(1); }
+      }
+      .eardrum-anim {
+        transform-origin: 1038px 342px;
+        animation: eardrum-vibrate 9s ease-in-out infinite;
+      }
+
+      @keyframes eardrum-wave-flash {
+        0%, 58%  { opacity: 0.35; }
+        62%, 78% { opacity: 1; }
+        84%, 100%{ opacity: 0.85; }
+      }
+      .eardrum-indicator {
+        animation: eardrum-wave-flash 9s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#f3e8d2" opacity="0.35" filter="url(#paper-grain)" />
+
+  
+  <text x="48" y="54" font-size="28" class="title-text">聲音是振動，靠空氣傳到耳朵</text>
+  <line x1="48" y1="68" x2="435" y2="68" stroke="#d9825b" stroke-width="4" stroke-linecap="round" />
+
+  
+  <g id="sound-waves-group" filter="url(#hand-drawn)">
+    
+    <path class="sw-1" d="M 332 145 Q 354 185 332 225" fill="none" stroke="#6ea8b8" stroke-width="4.5" stroke-linecap="round" />
+    <path class="sw-2" d="M 412 135 Q 440 185 412 235" fill="none" stroke="#6ea8b8" stroke-width="4.5" stroke-linecap="round" />
+    <path class="sw-3" d="M 495 128 Q 528 185 495 242" fill="none" stroke="#6ea8b8" stroke-width="4" stroke-linecap="round" />
+    <path class="sw-4" d="M 582 122 Q 618 185 582 248" fill="none" stroke="#6ea8b8" stroke-width="3.8" stroke-linecap="round" />
+    <path class="sw-5" d="M 672 118 Q 712 185 672 252" fill="none" stroke="#6ea8b8" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <path d="M 718 185 L 775 185" fill="none" stroke="#6ea8b8" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 763 176 L 778 185 L 763 194" fill="none" stroke="#6ea8b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="label-sound-wave">
+    <path d="M 488 62 C 515 58, 565 58, 592 62 C 608 65, 610 98, 592 102 C 562 106, 515 106, 488 102 C 470 98, 472 65, 488 62 Z" fill="#e7f3f6" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="540" y="82" font-size="22" class="label-text">聲波</text>
+  </g>
+
+  
+  <g id="drum-section">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 103 262 L 106 418 C 145 446, 265 446, 304 418 L 307 262 Z" fill="#e2725b" opacity="0.92" />
+      
+      <path d="M 104 326 C 155 348, 255 348, 306 326 L 306 364 C 255 386, 155 386, 104 364 Z" fill="#f3c669" opacity="0.9" />
+      
+      <path d="M 105 408 C 148 438, 262 438, 305 408 L 304 426 C 262 454, 148 454, 106 426 Z" fill="#c98a4b" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 105 260 L 108 422 C 148 450, 262 450, 302 422 L 305 260" fill="none" stroke="#4a3b2f" stroke-width="4.5" />
+      <path d="M 107 406 C 148 434, 262 434, 303 406" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M 122 280 L 145 415 L 172 288 L 205 422 L 238 288 L 265 415 L 288 280" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g class="drum-top-anim">
+      <g filter="url(#crayon-fill)">
+        <ellipse cx="205" cy="256" rx="103" ry="34" fill="#fffaf0" />
+        <ellipse cx="205" cy="256" rx="84" ry="25" fill="#f7ebd2" opacity="0.7" />
+      </g>
+      <g filter="url(#hand-drawn)">
+        <ellipse cx="205" cy="256" rx="101" ry="32" fill="none" stroke="#4a3b2f" stroke-width="4.5" />
+        <path d="M 104 256 L 104 272 C 145 300, 265 300, 306 272 L 306 256" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      </g>
+    </g>
+
+    
+    <g class="vib-indicator" filter="url(#hand-drawn)">
+      <path d="M 155 212 Q 205 198 255 212" fill="none" stroke="#d9534f" stroke-width="3.5" />
+      <path d="M 168 202 Q 205 191 242 202" fill="none" stroke="#d9534f" stroke-width="3" />
+      
+      <path d="M 316 238 Q 326 256 316 274" fill="none" stroke="#d9534f" stroke-width="3.5" />
+      <path d="M 326 232 Q 338 256 326 280" fill="none" stroke="#d9534f" stroke-width="3" />
+    </g>
+
+    
+    <g class="drumstick-anim">
+      <g filter="url(#crayon-fill)">
+        <path d="M 62 128 L 194 242 L 188 249 L 56 136 Z" fill="#d49b54" />
+        <circle cx="195" cy="247" r="13" fill="#f2d399" />
+      </g>
+      <g filter="url(#hand-drawn)">
+        <path d="M 60 130 L 188 242" fill="none" stroke="#4a3b2f" stroke-width="4" />
+        <path d="M 55 136 L 183 248" fill="none" stroke="#4a3b2f" stroke-width="4" />
+        <path d="M 60 130 C 54 128, 50 133, 55 136" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <circle cx="195" cy="247" r="12" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      </g>
+    </g>
+
+    
+    <g id="label-drum-vibrate">
+      <path d="M 152 472 C 175 468, 235 468, 258 472 C 274 475, 275 510, 258 514 C 232 518, 175 518, 152 514 C 135 510, 136 475, 152 472 Z" fill="#fde4dc" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="205" y="493" font-size="22" class="label-text">振動</text>
+    </g>
+  </g>
+
+  
+  <g id="air-particles-section">
+    
+    <path d="M 340 272 L 855 288 L 855 412 L 340 422 Z" fill="#e8eff2" opacity="0.45" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <g class="col-1" fill="#68a6c4" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="372" cy="292" r="7.5" />
+        <circle cx="370" cy="318" r="7.5" />
+        <circle cx="373" cy="345" r="7.5" />
+        <circle cx="371" cy="372" r="7.5" />
+        <circle cx="372" cy="398" r="7.5" />
+      </g>
+
+      
+      <g class="col-2" fill="#5294b5" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="414" cy="295" r="7.5" />
+        <circle cx="416" cy="321" r="7.5" />
+        <circle cx="413" cy="347" r="7.5" />
+        <circle cx="415" cy="374" r="7.5" />
+        <circle cx="414" cy="400" r="7.5" />
+      </g>
+
+      
+      <g class="col-3" fill="#5294b5" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="446" cy="293" r="7.5" />
+        <circle cx="445" cy="319" r="7.5" />
+        <circle cx="447" cy="346" r="7.5" />
+        <circle cx="446" cy="373" r="7.5" />
+        <circle cx="445" cy="399" r="7.5" />
+      </g>
+
+      
+      <g class="col-4" fill="#7bb6d1" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="494" cy="296" r="7.5" />
+        <circle cx="496" cy="322" r="7.5" />
+        <circle cx="493" cy="348" r="7.5" />
+        <circle cx="495" cy="374" r="7.5" />
+        <circle cx="494" cy="400" r="7.5" />
+      </g>
+
+      
+      <g class="col-5" fill="#7bb6d1" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="552" cy="296" r="7.5" />
+        <circle cx="551" cy="322" r="7.5" />
+        <circle cx="553" cy="348" r="7.5" />
+        <circle cx="552" cy="374" r="7.5" />
+        <circle cx="551" cy="399" r="7.5" />
+      </g>
+
+      
+      <g class="col-6" fill="#5294b5" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="604" cy="298" r="7.5" />
+        <circle cx="606" cy="323" r="7.5" />
+        <circle cx="603" cy="349" r="7.5" />
+        <circle cx="605" cy="374" r="7.5" />
+        <circle cx="604" cy="398" r="7.5" />
+      </g>
+
+      
+      <g class="col-7" fill="#5294b5" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="636" cy="299" r="7.5" />
+        <circle cx="635" cy="324" r="7.5" />
+        <circle cx="637" cy="349" r="7.5" />
+        <circle cx="636" cy="374" r="7.5" />
+        <circle cx="635" cy="398" r="7.5" />
+      </g>
+
+      
+      <g class="col-8" fill="#7bb6d1" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="686" cy="301" r="7.5" />
+        <circle cx="688" cy="325" r="7.5" />
+        <circle cx="685" cy="350" r="7.5" />
+        <circle cx="687" cy="374" r="7.5" />
+        <circle cx="686" cy="397" r="7.5" />
+      </g>
+
+      
+      <g class="col-9" fill="#68a6c4" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="742" cy="303" r="7.5" />
+        <circle cx="741" cy="327" r="7.5" />
+        <circle cx="743" cy="350" r="7.5" />
+        <circle cx="742" cy="374" r="7.5" />
+        <circle cx="741" cy="396" r="7.5" />
+      </g>
+
+      
+      <g class="col-10" fill="#5294b5" stroke="#4a3b2f" stroke-width="2.5">
+        <circle cx="796" cy="306" r="7.5" />
+        <circle cx="798" cy="329" r="7.5" />
+        <circle cx="795" cy="351" r="7.5" />
+        <circle cx="797" cy="373" r="7.5" />
+        <circle cx="796" cy="394" r="7.5" />
+      </g>
+
+      
+      <path d="M 422 432 L 442 432" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 426 427 L 420 432 L 426 437" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 438 427 L 444 432 L 438 437" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+
+      <path d="M 612 432 L 632 432" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 616 427 L 610 432 L 616 437" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 628 427 L 634 432 L 628 437" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <path d="M 475 432 L 582 432" fill="none" stroke="#d9825b" stroke-width="3.5" />
+      <path d="M 571 424 L 585 432 L 571 440" fill="none" stroke="#d9825b" stroke-width="3.5" />
+
+      <path d="M 665 432 L 772 432" fill="none" stroke="#d9825b" stroke-width="3.5" />
+      <path d="M 761 424 L 775 432 L 761 440" fill="none" stroke="#d9825b" stroke-width="3.5" />
+    </g>
+
+    
+    <g id="label-air-particles">
+      <path d="M 412 472 C 480 467, 690 467, 758 472 C 778 475, 779 512, 758 515 C 685 520, 480 520, 412 515 C 392 512, 393 475, 412 472 Z" fill="#e4f1f7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="585" y="493" font-size="22" class="label-text">空氣粒子把振動一個傳一個</text>
+    </g>
+  </g>
+
+  
+  <g id="ear-section">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 885 255 C 865 160, 965 105, 1055 135 C 1138 162, 1168 265, 1138 355 C 1115 422, 1058 468, 995 462 C 942 456, 912 422, 912 385 L 875 378 L 875 315 Z" fill="#f5cbb0" />
+      
+      <path d="M 862 315 L 1036 312 C 1072 310, 1098 328, 1098 352 C 1098 378, 1070 392, 1034 388 L 862 382 L 862 405 L 1045 415 C 1098 415, 1126 382, 1126 348 C 1126 310, 1092 282, 1040 285 L 862 292 Z" fill="#e89e84" />
+      
+      <path d="M 858 314 L 1035 314 C 1052 314, 1052 382, 1035 382 L 858 380 Z" fill="#fae3d4" />
+    </g>
+
+    
+    <g class="col-10" filter="url(#hand-drawn)" fill="#5294b5" stroke="#4a3b2f" stroke-width="2.2">
+      <circle cx="888" cy="332" r="6.5" />
+      <circle cx="890" cy="350" r="6.5" />
+      <circle cx="887" cy="367" r="6.5" />
+      <circle cx="945" cy="334" r="6.5" />
+      <circle cx="947" cy="350" r="6.5" />
+      <circle cx="944" cy="366" r="6.5" />
+      <circle cx="1002" cy="335" r="6.5" />
+      <circle cx="1004" cy="350" r="6.5" />
+      <circle cx="1001" cy="365" r="6.5" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 885 275 C 865 170, 960 105, 1055 132 C 1140 158, 1170 262, 1140 356 C 1118 426, 1058 470, 992 464 C 940 458, 912 426, 910 392" fill="none" stroke="#4a3b2f" stroke-width="4.5" />
+      
+      <path d="M 922 252 C 918 192, 978 155, 1042 175 C 1098 192, 1118 258, 1098 312" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 955 262 C 958 225, 995 205, 1035 218" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <path d="M 862 292 L 1038 286 C 1092 284, 1126 312, 1126 348 C 1126 386, 1092 414, 1038 412 L 862 404" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      <path d="M 862 315 L 1036 314" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 862 380 L 1036 382" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g class="eardrum-anim">
+      <g filter="url(#crayon-fill)">
+        <ellipse cx="1038" cy="348" rx="9" ry="34" transform="rotate(-12 1038 348)" fill="#f4a261" />
+      </g>
+      <g filter="url(#hand-drawn)">
+        <ellipse cx="1038" cy="348" rx="8" ry="34" transform="rotate(-12 1038 348)" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      </g>
+    </g>
+
+    
+    <g class="eardrum-indicator" filter="url(#hand-drawn)">
+      <path d="M 1054 328 Q 1064 348 1054 368" fill="none" stroke="#d9534f" stroke-width="3.2" />
+      <path d="M 1064 333 Q 1073 348 1064 363" fill="none" stroke="#d9534f" stroke-width="2.8" />
+    </g>
+
+    
+    <g id="label-eardrum">
+      
+      <path d="M 1038 386 L 1038 468" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6,5" filter="url(#hand-drawn)" />
+      <circle cx="1038" cy="384" r="4" fill="#4a3b2f" />
+
+      <path d="M 942 472 C 980 468, 1096 468, 1134 472 C 1152 475, 1153 510, 1134 514 C 1094 518, 980 518, 942 514 C 924 510, 925 475, 942 472 Z" fill="#fde4dc" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="1038" y="493" font-size="22" class="label-text">耳膜跟著振動</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter id="hand-drawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="5" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <pattern id="paper-texture" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="#fbf5e8" />
+      <filter id="paper-noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" />
+      </filter>
+      <rect width="200" height="200" filter="url(#paper-noise)" />
+    </pattern>
+
+    
+    <marker id="light-arrow" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3 6 Z" fill="#e69d24" stroke="#4a3b2f" stroke-width="1" stroke-linejoin="round" />
+    </marker>
+
+    
+    <marker id="nerve-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  
+  <rect width="1200" height="600" fill="#fbf5e8" />
+  <rect width="1200" height="600" fill="url(#paper-texture)" />
+
+  
+  <g transform="translate(45, 32)">
+    <rect x="0" y="0" width="380" height="54" rx="18" fill="#f4e6cc" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="190" y="36" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="bold" fill="#4a3b2f" text-anchor="middle">眼睛的構造與光的路線</text>
+  </g>
+
+  
+  <g id="front-eye-section">
+    
+    <rect x="45" y="112" width="320" height="365" rx="26" fill="#f7eedc" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 6" filter="url(#hand-drawn)" />
+    
+    <text x="205" y="152" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="bold" fill="#4a3b2f" text-anchor="middle">從正面看眼睛</text>
+
+    
+    <g transform="translate(205, 255)">
+      
+      <path d="M -115 2 C -65 -68, 65 -68, 117 2 C 65 70, -65 70, -115 2 Z" fill="#fffdf9" filter="url(#crayon-fill)" />
+      
+      <path d="M -108 -3 C -60 -58, 60 -58, 108 -3 C 60 -36, -60 -36, -108 -3 Z" fill="#e8dfd1" filter="url(#crayon-fill)" />
+
+      
+      <circle cx="2" cy="1" r="48" fill="#9c6b43" filter="url(#crayon-fill)" />
+      <circle cx="0" cy="0" r="47" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+      
+      <g stroke="#754c29" stroke-width="2" stroke-linecap="round" opacity="0.65" filter="url(#hand-drawn)">
+        <line x1="0" y1="-42" x2="0" y2="-28" />
+        <line x1="0" y1="28" x2="0" y2="42" />
+        <line x1="-42" y1="0" x2="-28" y2="0" />
+        <line x1="28" y1="0" x2="42" y2="0" />
+        <line x1="-30" y1="-30" x2="-20" y2="-20" />
+        <line x1="20" y1="20" x2="30" y2="30" />
+        <line x1="30" y1="-30" x2="20" y2="-20" />
+        <line x1="-20" y1="20" x2="-30" y2="30" />
+      </g>
+
+      
+      <circle cx="0" cy="0" r="21" fill="#362b23" filter="url(#crayon-fill)" />
+      <circle cx="0" cy="0" r="21" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+
+      
+      <path d="M -115 0 C -65 -68, 65 -68, 115 0 C 65 68, -65 68, -115 0 Z" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      
+      <path d="M -88 -26 C -45 -62, 45 -62, 88 -26" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+    </g>
+
+    
+    <g>
+      <path d="M 166 275 L 122 332" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <circle cx="166" cy="275" r="4" fill="#4a3b2f" />
+      <rect x="62" y="332" width="136" height="58" rx="16" fill="#f3dfc1" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="130" y="357" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">虹膜（iris）</text>
+      <text x="130" y="379" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" fill="#6b5645" text-anchor="middle">有顏色的部分</text>
+    </g>
+
+    
+    <g>
+      <path d="M 212 262 L 265 375" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <circle cx="212" cy="262" r="4" fill="#4a3b2f" />
+      <rect x="208" y="375" width="144" height="58" rx="16" fill="#e9e2d8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="280" y="400" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">瞳孔（pupil）</text>
+      <text x="280" y="422" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" fill="#6b5645" text-anchor="middle">中央黑色開口</text>
+    </g>
+  </g>
+
+  
+  <g id="side-eye-section">
+    
+    
+    <g id="optic-nerve-and-brain">
+      
+      <path d="M 832 252 C 885 252, 915 268, 965 262 L 965 292 C 915 298, 885 282, 832 282 Z" fill="#f6cf65" filter="url(#crayon-fill)" />
+      
+      <path d="M 832 252 C 885 252, 915 268, 968 262" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 832 282 C 885 282, 915 298, 968 292" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn)" />
+      
+      <path d="M 862 267 L 938 275" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#nerve-arrow)" filter="url(#hand-drawn)" />
+
+      
+      <g transform="translate(1055, 268)">
+        
+        <path d="M -82 12 C -92 -28, -55 -62, -10 -60 C 35 -64, 82 -35, 80 12 C 78 44, 48 56, 15 48 C 12 64, -12 66, -18 48 C -52 54, -76 38, -82 12 Z" fill="#f5b8b0" filter="url(#crayon-fill)" />
+        
+        <path d="M -82 12 C -92 -28, -55 -62, -10 -60 C 35 -64, 82 -35, 80 12 C 78 44, 48 56, 15 48 C 12 64, -12 66, -18 48 C -52 54, -76 38, -82 12 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+        
+        <path d="M -45 -22 C -25 -35, -5 -20, 5 -35" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+        <path d="M 15 -22 C 35 -30, 50 -12, 42 5" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+        <path d="M -52 10 C -32 2, -18 18, -5 10" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+        <path d="M 10 22 C 28 18, 42 28, 52 20" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+        <text x="0" y="92" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#4a3b2f" text-anchor="middle">大腦</text>
+      </g>
+    </g>
+
+    
+    <g id="eyeball-cross-section">
+      
+      <path d="M 520 185 C 555 122, 635 98, 710 105 C 795 113, 845 178, 845 267 C 845 356, 795 421, 710 429 C 635 436, 555 412, 520 349" fill="#f5efe2" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="695" cy="267" r="142" fill="#fcf7eb" filter="url(#crayon-fill)" />
+
+      
+      <path d="M 655 124 C 750 116, 822 175, 825 252" fill="none" stroke="#f28c68" stroke-width="14" stroke-linecap="round" filter="url(#crayon-fill)" />
+      <path d="M 825 282 C 822 359, 750 418, 655 410" fill="none" stroke="#f28c68" stroke-width="14" stroke-linecap="round" filter="url(#crayon-fill)" />
+      
+      <path d="M 655 130 C 745 122, 815 178, 818 252" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 818 282 C 815 356, 745 412, 655 404" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 522 185 C 466 218, 466 316, 522 349 C 495 316, 495 218, 522 185 Z" fill="#cbe8f5" fill-opacity="0.7" filter="url(#crayon-fill)" />
+      
+      <path d="M 522 185 C 464 218, 464 316, 522 349" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 522 195 C 482 224, 482 310, 522 339" fill="none" stroke="#5d8aa8" stroke-width="2" stroke-linecap="round" filter="url(#hand-drawn)" />
+
+      
+      
+      <path d="M 520 185 C 534 192, 540 212, 536 232 L 520 232 C 516 212, 514 195, 520 185 Z" fill="#9c6b43" filter="url(#crayon-fill)" />
+      <path d="M 520 185 C 534 192, 540 212, 536 232 L 520 232 C 516 212, 514 195, 520 185 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      
+      <path d="M 520 349 C 534 342, 540 322, 536 302 L 520 302 C 516 322, 514 339, 520 349 Z" fill="#9c6b43" filter="url(#crayon-fill)" />
+      <path d="M 520 349 C 534 342, 540 322, 536 302 L 520 302 C 516 322, 514 339, 520 349 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <line x1="545" y1="158" x2="572" y2="205" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="4 3" filter="url(#hand-drawn)" />
+      <line x1="545" y1="376" x2="572" y2="329" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="4 3" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 572 203 C 602 232, 602 302, 572 331 C 544 302, 544 232, 572 203 Z" fill="#d8effa" fill-opacity="0.78" filter="url(#crayon-fill)" />
+      <path d="M 572 203 C 602 232, 602 302, 572 331 C 544 302, 544 232, 572 203 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      
+      <path d="M 564 222 C 556 245, 556 285, 564 308" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+    </g>
+
+    
+    <g id="light-rays">
+      
+      <polyline points="385,235 486,238 528,244 574,246 818,267" fill="none" stroke="#ffe07d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+      <polyline points="385,299 486,296 528,290 574,288 818,267" fill="none" stroke="#ffe07d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+
+      
+      <path d="M 385 235 L 442 237" fill="none" stroke="#e69d24" stroke-width="4" stroke-linecap="round" marker-end="url(#light-arrow)" filter="url(#hand-drawn)" />
+      <polyline points="445,237 486,238 528,244 574,246 814,267" fill="none" stroke="#e69d24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 385 299 L 442 297" fill="none" stroke="#e69d24" stroke-width="4" stroke-linecap="round" marker-end="url(#light-arrow)" filter="url(#hand-drawn)" />
+      <polyline points="445,297 486,296 528,290 574,288 814,267" fill="none" stroke="#e69d24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="818" cy="267" r="9" fill="#ffbe2e" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+      <circle cx="818" cy="267" r="3.5" fill="#fff9e6" />
+
+      
+      <rect x="378" y="180" width="76" height="36" rx="12" fill="#fff3c4" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+      <text x="416" y="204" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="bold" fill="#4a3b2f" text-anchor="middle">光線</text>
+    </g>
+
+    
+    
+    
+    <g id="label-1">
+      <path d="M 488 214 L 468 122" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <circle cx="488" cy="214" r="4" fill="#4a3b2f" />
+      <rect x="382" y="76" width="176" height="46" rx="15" fill="#d9eef8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="470" y="106" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">① 角膜（cornea）</text>
+    </g>
+
+    
+    <g id="label-2">
+      <path d="M 528 267 L 456 385" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <circle cx="528" cy="267" r="4.5" fill="#4a3b2f" />
+      <rect x="385" y="385" width="122" height="46" rx="15" fill="#e9e2d8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="446" y="415" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">② 瞳孔</text>
+    </g>
+
+    
+    <g id="label-3">
+      <path d="M 576 212 L 625 82" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <circle cx="576" cy="212" r="4" fill="#4a3b2f" />
+      <rect x="572" y="36" width="172" height="46" rx="15" fill="#e1f2fa" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="658" y="66" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">③ 水晶體（lens）</text>
+    </g>
+
+    
+    <g id="label-4">
+      <path d="M 796 168 L 856 112" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <circle cx="796" cy="168" r="4" fill="#4a3b2f" />
+      <rect x="815" y="66" width="184" height="46" rx="15" fill="#fbd7c8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="907" y="96" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">④ 視網膜（retina）</text>
+    </g>
+
+    
+    <g id="label-5">
+      <path d="M 885 282 L 885 385" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <circle cx="885" cy="282" r="4" fill="#4a3b2f" />
+      <rect x="752" y="385" width="286" height="46" rx="15" fill="#fae5a5" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="895" y="415" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">⑤ 視神經（optic nerve） → 大腦</text>
+    </g>
+
+  </g>
+
+  
+  <g id="light-pathway-banner" transform="translate(45, 502)">
+    <rect x="0" y="0" width="1110" height="68" rx="22" fill="#f5e7ce" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    
+    <text x="32" y="42" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#4a3b2f">光的路線：</text>
+
+    
+    <rect x="155" y="13" width="118" height="42" rx="13" fill="#d9eef8" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <text x="214" y="41" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#4a3b2f" text-anchor="middle">① 角膜</text>
+    <text x="294" y="42" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#4a3b2f" text-anchor="middle">→</text>
+
+    
+    <rect x="315" y="13" width="118" height="42" rx="13" fill="#e9e2d8" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <text x="374" y="41" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#4a3b2f" text-anchor="middle">② 瞳孔</text>
+    <text x="454" y="42" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#4a3b2f" text-anchor="middle">→</text>
+
+    
+    <rect x="475" y="13" width="136" height="42" rx="13" fill="#e1f2fa" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <text x="543" y="41" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#4a3b2f" text-anchor="middle">③ 水晶體</text>
+    <text x="632" y="42" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#4a3b2f" text-anchor="middle">→</text>
+
+    
+    <rect x="653" y="13" width="136" height="42" rx="13" fill="#fbd7c8" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <text x="721" y="41" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#4a3b2f" text-anchor="middle">④ 視網膜</text>
+    <text x="810" y="42" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#4a3b2f" text-anchor="middle">→</text>
+
+    
+    <rect x="831" y="13" width="136" height="42" rx="13" fill="#fae5a5" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <text x="899" y="41" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#4a3b2f" text-anchor="middle">⑤ 視神經</text>
+    <text x="988" y="42" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#4a3b2f" text-anchor="middle">→</text>
+
+    
+    <rect x="1008" y="13" width="84" height="42" rx="13" fill="#f5b8b0" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <text x="1050" y="41" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#4a3b2f" text-anchor="middle">大腦</text>
+  </g>
+</svg>

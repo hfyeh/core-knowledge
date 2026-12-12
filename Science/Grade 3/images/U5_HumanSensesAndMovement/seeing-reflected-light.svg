@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%">
+  <defs>
+    
+    <filter id="sketchy" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="4" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.8  0 0 0 0 0.7  0 0 0 0.08 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="atop" />
+    </filter>
+
+    
+    <filter id="paper-bg" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" seed="2" result="paperNoise" />
+      <feDiffuseLighting in="paperNoise" lighting-color="#fbf5e8" surfaceScale="1.2" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 2px;
+    }
+    .label-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .bubble-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .bottom-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1.5px;
+    }
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-bg)" />
+
+  
+  <text x="600" y="54" text-anchor="middle" class="title-text">看見東西：光從物體反射進眼睛</text>
+
+  
+  <g filter="url(#sketchy)">
+    
+    <g class="ink-line" stroke="#e3a600" stroke-width="4.5">
+      <line x1="145" y1="45" x2="145" y2="22" />
+      <line x1="205" y1="68" x2="222" y2="50" />
+      <line x1="230" y1="125" x2="255" y2="125" />
+      <line x1="85" y1="68" x2="68" y2="50" />
+      <line x1="60" y1="125" x2="35" y2="125" />
+      <line x1="82" y1="185" x2="64" y2="202" />
+    </g>
+    
+    <circle cx="148" cy="127" r="56" fill="#f7c844" filter="url(#crayon-texture)" />
+    
+    <circle cx="145" cy="125" r="56" fill="none" class="ink-line" stroke-width="4" />
+    
+    <circle cx="128" cy="118" r="4" fill="#4a3b2f" />
+    <circle cx="162" cy="118" r="4" fill="#4a3b2f" />
+    <path d="M 134 134 Q 145 146 156 134" fill="none" class="ink-line" stroke-width="3.5" />
+    
+    <ellipse cx="118" cy="130" rx="7" ry="4" fill="#ea8a5c" opacity="0.6" />
+    <ellipse cx="172" cy="130" rx="7" ry="4" fill="#ea8a5c" opacity="0.6" />
+  </g>
+
+  
+  <g filter="url(#sketchy)">
+    
+    <path d="M 330 432 L 730 428 L 725 456 L 335 460 Z" fill="#d9b382" filter="url(#crayon-texture)" />
+    <path d="M 328 430 L 732 426 L 728 455 L 332 458 Z" fill="none" class="ink-line" stroke-width="4" />
+    
+    <path d="M 375 458 L 372 525 L 396 525 L 398 458 Z" fill="#c49a6c" />
+    <path d="M 375 458 L 372 525 L 396 525 L 398 458" fill="none" class="ink-line" stroke-width="3.8" />
+    <path d="M 662 456 L 664 525 L 688 525 L 685 456 Z" fill="#c49a6c" />
+    <path d="M 662 456 L 664 525 L 688 525 L 685 456" fill="none" class="ink-line" stroke-width="3.8" />
+
+    
+    <ellipse cx="525" cy="426" rx="34" ry="7" fill="#b89872" opacity="0.65" />
+
+    
+    <circle cx="527" cy="392" r="37" fill="#f27d24" filter="url(#crayon-texture)" />
+    
+    <path d="M 505 375 Q 514 366 526 368" fill="none" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round" />
+    
+    <circle cx="525" cy="390" r="36" fill="none" class="ink-line" stroke-width="4" />
+  </g>
+
+  
+  <g filter="url(#sketchy)">
+    
+    <path d="M 885 415 Q 925 405 975 420 L 995 525 L 860 525 Z" fill="#6ba392" filter="url(#crayon-texture)" />
+    <path d="M 885 415 Q 925 405 975 420 L 995 525 M 860 525 L 885 415" fill="none" class="ink-line" stroke-width="4" />
+
+    
+    <path d="M 910 385 L 910 416 L 945 416 L 945 385" fill="#f5cfb0" />
+    <path d="M 910 388 L 910 415 M 945 385 L 945 415" fill="none" class="ink-line" stroke-width="3.8" />
+
+    
+    <path d="M 895 275 
+             C 875 278, 868 302, 870 322 
+             L 856 340 
+             L 870 346 
+             C 870 368, 882 388, 912 390 
+             C 948 392, 975 365, 975 325 
+             C 975 288, 945 270, 895 275 Z" fill="#f5cfb0" filter="url(#crayon-texture)" />
+    <path d="M 895 275 
+             C 875 278, 868 302, 870 322 
+             L 856 340 
+             L 870 346 
+             C 870 368, 882 388, 912 390 
+             C 948 392, 975 365, 975 325" fill="none" class="ink-line" stroke-width="4" />
+
+    
+    <path d="M 871 362 Q 880 366 887 361" fill="none" class="ink-line" stroke-width="3.2" />
+
+    
+    <path d="M 872 292 
+             C 868 260, 902 242, 945 248 
+             C 985 255, 1002 292, 992 335 
+             C 985 360, 965 372, 952 368 
+             C 955 342, 948 318, 932 315 
+             C 922 315, 918 335, 926 345 
+             C 912 342, 908 315, 912 298 
+             C 895 298, 882 296, 872 292 Z" fill="#5c4433" filter="url(#crayon-texture)" />
+    <path d="M 872 292 
+             C 868 260, 902 242, 945 248 
+             C 985 255, 1002 292, 992 335 
+             C 985 360, 965 372, 952 368 
+             C 955 342, 948 318, 932 315 
+             C 922 315, 918 335, 926 345 
+             C 912 342, 908 315, 912 298 
+             C 895 298, 882 296, 872 292 Z" fill="none" class="ink-line" stroke-width="4" />
+
+    
+    <path d="M 932 322 C 942 320, 946 338, 935 344" fill="none" class="ink-line" stroke-width="3.2" />
+
+    
+    <ellipse cx="884" cy="318" rx="6" ry="9" fill="#ffffff" />
+    <ellipse cx="884" cy="318" rx="6" ry="9" fill="none" class="ink-line" stroke-width="3" />
+    <ellipse cx="881" cy="318" rx="3.2" ry="5.5" fill="#4a3b2f" />
+    
+    <path d="M 875 304 Q 884 300 892 304" fill="none" class="ink-line" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#sketchy)">
+    
+    <line x1="205" y1="168" x2="486" y2="362" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+    
+    <line x1="192" y1="184" x2="472" y2="376" stroke="#e3a600" stroke-width="2.5" stroke-dasharray="10 8" stroke-linecap="round" />
+    
+    <path d="M 465 362 L 490 365 L 480 342" fill="none" stroke="#e3a600" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="565" y1="378" x2="862" y2="322" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+    
+    <line x1="569" y1="394" x2="858" y2="338" stroke="#e3a600" stroke-width="2.5" stroke-dasharray="10 8" stroke-linecap="round" />
+    
+    <path d="M 842 313 L 866 321 L 847 337" fill="none" stroke="#e3a600" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  <g>
+    <g filter="url(#sketchy)">
+      <rect x="235" y="210" width="166" height="44" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="318" y="239" text-anchor="middle" class="label-text">① 光照到球</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#sketchy)">
+      <rect x="558" y="275" width="184" height="44" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="650" y="304" text-anchor="middle" class="label-text">② 光從球反射</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#sketchy)">
+      <rect x="692" y="362" width="184" height="44" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="784" y="391" text-anchor="middle" class="label-text">③ 光進入眼睛</text>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#sketchy)">
+      
+      <circle cx="950" cy="236" r="7" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="966" cy="218" r="11" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <path d="M 805 195 
+               C 775 195, 762 170, 775 148 
+               C 765 120, 790 92, 825 96 
+               C 845 72, 895 70, 920 90 
+               C 950 70, 1005 72, 1028 96 
+               C 1065 92, 1095 118, 1085 148 
+               C 1098 172, 1082 198, 1050 198 
+               C 1025 208, 985 205, 965 196 
+               C 935 208, 885 208, 860 196 
+               C 838 205, 818 202, 805 195 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      
+      <circle cx="812" cy="132" r="14" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <circle cx="872" cy="132" r="14" fill="#f27d24" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <path d="M 918 140 Q 932 120 946 140" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 924 128 Q 932 122 940 128" fill="none" stroke="#e3a600" stroke-width="3" stroke-linecap="round" />
+
+      
+      <line x1="974" y1="132" x2="988" y2="132" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <polyline points="983,127 989,132 983,137" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="1010" y1="132" x2="996" y2="132" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <polyline points="1001,127 995,132 1001,137" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <circle cx="1056" cy="132" r="11" fill="#f27d24" stroke="#4a3b2f" stroke-width="2.8" />
+      <path d="M 1036 125 L 1042 125 M 1034 132 L 1041 132 M 1036 139 L 1042 139" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <text x="812" y="172" text-anchor="middle" class="bubble-text">圓形</text>
+    <text x="872" y="172" text-anchor="middle" class="bubble-text">橘色</text>
+    <text x="932" y="172" text-anchor="middle" class="bubble-text">光滑</text>
+    <text x="992" y="172" text-anchor="middle" class="bubble-text">靠近</text>
+    <text x="1052" y="172" text-anchor="middle" class="bubble-text">在動</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#sketchy)">
+      <rect x="425" y="538" width="350" height="46" rx="23" fill="#f7e8c8" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="600" y="570" text-anchor="middle" class="bottom-text">沒有光，就看不見。</text>
+  </g>
+</svg>

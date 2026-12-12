@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%">
+  <defs>
+    
+    <filter id="sketch-line" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="27" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="5" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.045 0" in="paperNoise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <marker id="sound-arrow" viewBox="0 0 16 16" refX="10" refY="8" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M 2 2 L 13 8 L 2 14 Q 5 8 2 2 Z" fill="#e06d53" stroke="#4a3b2f" stroke-width="1.5" stroke-linejoin="round" />
+    </marker>
+
+    
+    <marker id="label-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+      <circle cx="5" cy="5" r="3.5" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="640" fill="#ffffff" filter="url(#paper-texture)" pointer-events="none" />
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <rect x="28" y="88" width="286" height="466" rx="22" fill="#eef5f7" opacity="0.72" />
+    
+    <rect x="314" y="88" width="858" height="466" rx="22" fill="#f7ebd8" opacity="0.82" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    <line x1="314" y1="88" x2="314" y2="554" stroke="#8c735b" stroke-width="3" stroke-dasharray="10,8" stroke-linecap="round" />
+    <rect x="28" y="88" width="1144" height="466" rx="22" fill="none" stroke="#c8b7a2" stroke-width="2.5" />
+  </g>
+
+  
+  <text x="600" y="54" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="32" font-weight="800" fill="#4a3b2f" letter-spacing="2">
+    耳朵的構造與聲音的路線
+  </text>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-weight="700">
+    <rect x="102" y="102" width="138" height="36" rx="18" fill="#dcebf0" stroke="#7da3b0" stroke-width="2" filter="url(#sketch-line)" />
+    <text x="171" y="126" text-anchor="middle" font-size="20" fill="#3a5e6b">看得到</text>
+
+    <rect x="615" y="102" width="256" height="36" rx="18" fill="#efe0c9" stroke="#b59876" stroke-width="2" filter="url(#sketch-line)" />
+    <text x="743" y="126" text-anchor="middle" font-size="20" fill="#6b5139">在頭裡面，看不到</text>
+  </g>
+
+  
+  
+  
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 312 215
+             C 265 182, 188 195, 178 272
+             C 170 332, 198 378, 204 422
+             C 210 468, 256 484, 294 452
+             C 306 442, 312 426, 314 405
+             L 314 378
+             C 285 378, 265 362, 268 338
+             C 271 314, 295 310, 314 312
+             Z" fill="#f6c7a3" opacity="0.92" />
+    
+    <path d="M 272 246 C 232 238, 212 276, 224 328 C 232 360, 255 375, 275 366" fill="#eab086" opacity="0.7" />
+
+    
+    <path d="M 310 314
+             C 365 314, 422 308, 476 312
+             L 468 386
+             C 416 382, 362 384, 310 382
+             Z" fill="#f4d5b8" opacity="0.95" />
+    
+    <path d="M 312 292 C 370 292, 428 286, 486 292 L 480 314 C 425 308, 365 314, 312 314 Z" fill="#e8b892" opacity="0.75" />
+    <path d="M 312 382 C 365 384, 418 382, 472 386 L 466 408 C 415 404, 362 406, 312 404 Z" fill="#e8b892" opacity="0.75" />
+
+    
+    <path d="M 476 294
+             C 520 278, 608 278, 646 304
+             C 664 335, 658 384, 632 404
+             C 590 416, 514 408, 468 388
+             Z" fill="#fff9ed" opacity="0.92" />
+
+    
+    <ellipse cx="473" cy="349" rx="11" ry="40" transform="rotate(10 473 349)" fill="#b9d8ea" opacity="0.95" />
+
+    
+    
+    <path d="M 476 344 C 492 336, 508 322, 518 310 C 527 302, 538 308, 534 320 C 528 332, 512 346, 480 352 Z" fill="#fffdf7" />
+    
+    <path d="M 532 308 C 546 300, 566 305, 572 318 C 577 328, 566 348, 556 352 C 547 354, 545 338, 535 326 Z" fill="#f7eed7" />
+    
+    <path d="M 568 334 L 598 324 L 602 356 L 568 344 Z" fill="#fffdf7" />
+    <ellipse cx="603" cy="340" rx="6" ry="17" fill="#efe2c4" />
+
+    
+    <path d="M 612 325
+             C 618 286, 665 268, 706 286
+             C 748 304, 762 355, 738 394
+             C 714 432, 658 438, 624 410
+             C 602 392, 602 358, 612 325 Z" fill="#f3a694" opacity="0.92" />
+    
+    <path d="M 638 342
+             C 645 316, 678 308, 702 322
+             C 724 336, 728 368, 710 388
+             C 692 406, 660 402, 648 382" fill="#f8c2b4" opacity="0.85" />
+
+    
+    <path d="M 736 322
+             C 778 302, 822 282, 868 258
+             L 878 276
+             C 832 300, 788 320, 744 342
+             Z" fill="#fbd45b" opacity="0.95" />
+
+    
+    <path d="M 885 256
+             C 862 252, 852 224, 868 206
+             C 864 182, 888 162, 914 168
+             C 932 150, 968 152, 984 172
+             C 1012 168, 1034 190, 1026 216
+             C 1042 234, 1030 264, 1004 268
+             C 992 284, 962 286, 946 274
+             C 924 284, 896 276, 885 256 Z" fill="#f4b8c8" opacity="0.92" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 312 214
+             C 262 180, 185 196, 176 272
+             C 168 334, 196 380, 202 424
+             C 208 470, 256 486, 294 452
+             C 305 442, 311 428, 313 408" stroke-width="4.5" />
+    
+    <path d="M 284 226 C 236 212, 202 248, 206 304 C 209 342, 228 366, 232 396 C 235 418, 254 432, 274 422" stroke-width="3.5" />
+    <path d="M 296 274 C 266 270, 250 294, 258 326 C 264 352, 286 364, 306 362" stroke-width="3.2" />
+
+    
+    <path d="M 304 312 C 362 312, 420 306, 476 310" stroke-width="4.2" />
+    <path d="M 304 382 C 362 384, 416 382, 468 386" stroke-width="4.2" />
+
+    
+    <path d="M 476 310 C 516 280, 606 278, 642 302" stroke-width="3.2" />
+    <path d="M 468 386 C 512 410, 594 414, 628 402" stroke-width="3.2" />
+
+    
+    <ellipse cx="473" cy="349" rx="10" ry="39" transform="rotate(10 473 349)" stroke-width="4" fill="#b9d8ea" fill-opacity="0.35" />
+
+    
+    
+    <path d="M 475 344 C 492 335, 507 321, 518 309 C 527 301, 538 307, 533 320 C 527 332, 510 347, 479 352 Z" stroke-width="3.4" />
+    
+    <path d="M 532 308 C 546 299, 566 305, 572 318 C 577 329, 566 349, 556 352 C 547 354, 545 337, 535 326 Z" stroke-width="3.4" />
+    
+    <path d="M 568 334 L 598 324 M 568 344 L 598 354" stroke-width="3.4" />
+    <path d="M 578 337 L 594 331 L 594 348 L 578 341 Z" stroke-width="2.5" />
+    <ellipse cx="602" cy="339" rx="5.5" ry="16" stroke-width="3.4" />
+
+    
+    <path d="M 608 326
+             C 616 284, 666 266, 708 286
+             C 750 306, 762 358, 736 396
+             C 710 434, 654 438, 620 408
+             C 596 386, 598 348, 616 322
+             C 636 296, 678 292, 704 312
+             C 730 332, 730 368, 708 388
+             C 686 408, 654 402, 642 380
+             C 632 362, 642 338, 662 334
+             C 680 330, 694 344, 688 360
+             C 684 370, 670 370, 666 360" stroke-width="4.2" />
+
+    
+    <path d="M 738 322 C 780 302, 824 282, 868 258" stroke-width="4" />
+    <path d="M 744 342 C 788 320, 832 300, 878 276" stroke-width="4" />
+    
+    <path d="M 742 332 C 784 311, 828 291, 873 267" stroke="#e5a922" stroke-width="3.2" />
+
+    
+    <path d="M 885 256
+             C 862 252, 852 224, 868 206
+             C 864 182, 888 162, 914 168
+             C 932 150, 968 152, 984 172
+             C 1012 168, 1034 190, 1026 216
+             C 1042 234, 1030 264, 1004 268
+             C 992 284, 962 286, 946 274
+             C 924 284, 896 276, 885 256 Z" stroke-width="4" />
+    
+    <path d="M 946 168 C 948 195, 944 232, 946 270" stroke-width="2.8" />
+    <path d="M 892 204 C 908 198, 922 206, 924 218" stroke-width="2.8" />
+    <path d="M 896 238 C 912 234, 926 240, 930 250" stroke-width="2.8" />
+    <path d="M 970 198 C 986 194, 1000 202, 1002 214" stroke-width="2.8" />
+    <path d="M 968 236 C 984 232, 998 238, 1002 248" stroke-width="2.8" />
+  </g>
+
+  
+  
+  
+  <g filter="url(#sketch-line)" fill="none" stroke-linecap="round">
+    
+    <path d="M 68 292 C 86 322, 86 368, 68 398" stroke="#4a90c2" stroke-width="4" />
+    <path d="M 98 276 C 122 316, 122 374, 98 414" stroke="#4a90c2" stroke-width="4.5" />
+    <path d="M 130 262 C 158 310, 158 380, 130 428" stroke="#4a90c2" stroke-width="4.5" />
+    <path d="M 162 282 C 182 318, 182 372, 162 408" stroke="#5ba3d6" stroke-width="3.8" />
+
+    
+    <path d="M 118 345
+             L 255 347
+             L 458 349
+             L 535 326
+             L 615 344
+             C 655 352, 690 368, 725 340
+             L 865 270
+             L 928 236" stroke="#e06d53" stroke-width="4" stroke-dasharray="10,8" marker-end="url(#sound-arrow)" />
+  </g>
+
+  
+  <text x="106" y="246" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#35729e">
+    聲波
+  </text>
+
+  
+  
+  
+
+  
+  <g filter="url(#sketch-line)" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round">
+    
+    <line x1="170" y1="484" x2="218" y2="444" marker-end="url(#label-dot)" />
+    
+    <line x1="382" y1="226" x2="388" y2="306" marker-end="url(#label-dot)" />
+    
+    <line x1="435" y1="472" x2="466" y2="394" marker-end="url(#label-dot)" />
+    
+    <line x1="566" y1="226" x2="554" y2="298" marker-end="url(#label-dot)" />
+    
+    <line x1="696" y1="472" x2="686" y2="426" marker-end="url(#label-dot)" />
+    
+    <line x1="922" y1="352" x2="835" y2="294" marker-end="url(#label-dot)" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f">
+
+    
+    <g>
+      <rect x="46" y="482" width="234" height="54" rx="26" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="163" y="516" text-anchor="middle" font-size="22" font-weight="700">① 外耳（outer ear）</text>
+    </g>
+
+    
+    <g>
+      <rect x="322" y="168" width="128" height="54" rx="26" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="386" y="203" text-anchor="middle" font-size="23" font-weight="700">② 耳道</text>
+    </g>
+
+    
+    <g>
+      <rect x="314" y="472" width="244" height="54" rx="26" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="436" y="506" text-anchor="middle" font-size="22" font-weight="700">③ 耳膜（eardrum）</text>
+    </g>
+
+    
+    <g>
+      <rect x="478" y="168" width="184" height="54" rx="26" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="570" y="203" text-anchor="middle" font-size="23" font-weight="700">④ 三塊小骨頭</text>
+    </g>
+
+    
+    <g>
+      <rect x="634" y="472" width="132" height="54" rx="26" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="700" y="507" text-anchor="middle" font-size="23" font-weight="700">⑤ 耳蝸</text>
+    </g>
+
+    
+    <g>
+      <rect x="836" y="352" width="234" height="56" rx="27" fill="#fff9db" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="953" y="388" text-anchor="middle" font-size="23" font-weight="700">⑥ 聽神經 → 大腦</text>
+    </g>
+
+  </g>
+
+  
+  <g>
+    <rect x="115" y="572" width="970" height="46" rx="23" fill="#fff5e4" stroke="#b59876" stroke-width="2.5" filter="url(#sketch-line)" />
+    <text x="600" y="602" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      聲音的路線： ① 外耳 → ② 耳道 → ③ 耳膜 → ④ 三塊小骨頭 → ⑤ 耳蝸 → ⑥ 聽神經 → 大腦
+    </text>
+  </g>
+</svg>

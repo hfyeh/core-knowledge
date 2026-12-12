@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%" id="wobble-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="4" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.45
+        0 0 0 0 0.36
+        0 0 0 0 0.25
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+    </filter>
+
+    
+    <marker id="arrow-brown" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 2 2 L 10 6 L 2 10 Q 4 6 2 2 Z" fill="#4a3b2f" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 2 2 L 10 6 L 2 10 Q 4 6 2 2 Z" fill="#2f7e85" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 2 2 L 10 6 L 2 10 Q 4 6 2 2 Z" fill="#c96528" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#d8c7a8" filter="url(#paper-grain)" />
+
+  
+  <text x="42" y="52" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="29" font-weight="700" fill="#4a3b2f">
+    人工電子耳怎麼幫助聽力？
+  </text>
+
+  
+  <g filter="url(#wobble-ink)">
+    <rect x="615" y="20" width="545" height="44" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="887" y="49" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+    學習順序：① 麥克風 ➔ ② 植入物 ➔ ③ 耳蝸神經 ➔ ④ 大腦
+  </text>
+
+  
+  <g id="speaker">
+    
+    <path d="M 55 470 C 58 405, 82 375, 118 375 C 154 375, 176 405, 180 470 Z" fill="#8ecae6" filter="url(#crayon-fill)" transform="translate(2,2)" />
+    
+    <circle cx="118" cy="318" r="46" fill="#fbd7b9" filter="url(#crayon-fill)" transform="translate(2,1)" />
+    
+    <path d="M 72 315 C 70 278, 98 264, 130 268 C 152 271, 164 286, 162 302 C 145 292, 122 294, 102 306 C 95 322, 85 332, 74 328 Z" fill="#6b4c35" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 55 470 C 58 405, 82 375, 118 375 C 154 375, 176 405, 180 470" stroke-width="3.5" />
+      <circle cx="118" cy="318" r="46" stroke-width="3.5" />
+      <path d="M 73 312 C 72 278, 98 264, 130 268 C 152 271, 164 286, 162 302 C 145 292, 122 294, 102 306 C 94 322, 85 332, 74 326" stroke-width="3.5" />
+      
+      <circle cx="136" cy="312" r="3.2" fill="#4a3b2f" />
+      <path d="M 131 301 Q 137 297 143 301" stroke-width="2.5" />
+      
+      <path d="M 133 334 Q 146 334 150 342 Q 140 350 133 334 Z" fill="#e57a6b" stroke-width="2.5" />
+    </g>
+    
+    <circle cx="122" cy="328" r="6.5" fill="#f29b8e" opacity="0.75" />
+  </g>
+
+  
+  <g filter="url(#wobble-ink)">
+    <path d="M 162 178 C 162 162, 176 152, 196 152 L 266 152 C 286 152, 300 162, 300 178 L 300 212 C 300 228, 286 238, 266 238 L 212 238 L 178 262 L 190 238 C 172 236, 162 226, 162 212 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+  <text x="233" y="205" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="26" font-weight="700" fill="#4a3b2f">
+    你好！
+  </text>
+
+  
+  <g filter="url(#wobble-ink)" fill="none" stroke-linecap="round">
+    <path d="M 225 322 Q 242 338 225 354" stroke="#3b9ab2" stroke-width="4" />
+    <path d="M 258 308 Q 282 336 258 364" stroke="#3b9ab2" stroke-width="4" />
+    <path d="M 294 294 Q 325 334 294 374" stroke="#3b9ab2" stroke-width="4" />
+    <path d="M 332 280 Q 370 330 332 380" stroke="#3b9ab2" stroke-width="3.5" stroke-dasharray="10 6" />
+    <path d="M 374 286 L 542 296" stroke="#3b9ab2" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrow-teal)" />
+  </g>
+  <text x="315" y="272" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#2f7e85">
+    聲波
+  </text>
+
+  
+  
+  <path d="M 505 530
+           C 502 485, 498 462, 495 452
+           L 442 448
+           C 428 446, 424 434, 430 422
+           C 424 414, 425 404, 434 398
+           L 436 388
+           L 406 372
+           C 400 368, 402 360, 408 354
+           L 435 326
+           C 432 290, 432 255, 442 215
+           C 462 125, 555 68, 695 66
+           C 845 64, 955 145, 965 268
+           C 972 348, 932 412, 882 448
+           L 876 530 Z" fill="#fce0c4" filter="url(#crayon-fill)" transform="translate(3,3)" />
+
+  
+  <path d="M 555 245
+           C 545 155, 610 92, 715 92
+           C 815 92, 882 148, 878 242
+           C 874 315, 845 392, 785 432
+           C 732 456, 668 442, 622 416
+           C 596 402, 592 385, 608 350
+           C 618 320, 565 288, 555 245 Z" fill="#fff7ea" opacity="0.9" filter="url(#crayon-fill)" />
+
+  
+  <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 505 530
+             C 502 485, 498 462, 495 452
+             L 442 448
+             C 428 446, 424 434, 430 422
+             C 424 414, 425 404, 434 398
+             L 436 388
+             L 406 372
+             C 400 368, 402 360, 408 354
+             L 435 326
+             C 432 290, 432 255, 442 215
+             C 462 125, 555 68, 695 66
+             C 845 64, 955 145, 965 268
+             C 972 348, 932 412, 882 448
+             L 876 530" stroke-width="4.2" />
+    
+    <path d="M 464 316 Q 474 307 484 316" stroke-width="3" />
+    <path d="M 460 299 Q 473 292 486 298" stroke-width="2.8" />
+    <path d="M 434 418 Q 448 424 456 416" stroke-width="2.8" />
+  </g>
+  <circle cx="484" cy="346" r="8" fill="#f3a698" opacity="0.55" />
+
+  
+  <g id="brain">
+    
+    <path d="M 594 234
+             C 572 202, 584 142, 634 116
+             C 680 94, 752 92, 804 116
+             C 848 136, 868 184, 854 234
+             C 842 270, 804 286, 766 278
+             C 738 294, 692 288, 670 272
+             C 634 280, 608 262, 594 234 Z" fill="#f6b6a8" filter="url(#crayon-fill)" transform="translate(2,2)" />
+
+    
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 594 234
+               C 572 202, 584 142, 634 116
+               C 680 94, 752 92, 804 116
+               C 848 136, 868 184, 854 234
+               C 842 270, 804 286, 766 278
+               C 738 294, 692 288, 670 272
+               C 634 280, 608 262, 594 234 Z" stroke-width="3.8" />
+      
+      <path d="M 628 158 C 650 142, 678 152, 684 174" stroke-width="2.8" />
+      <path d="M 708 132 C 734 124, 762 136, 764 160" stroke-width="2.8" />
+      <path d="M 786 150 C 814 146, 832 166, 824 190" stroke-width="2.8" />
+      <path d="M 638 218 C 662 206, 690 214, 698 236" stroke-width="2.8" />
+      <path d="M 726 200 C 754 190, 778 202, 780 226" stroke-width="2.8" />
+    </g>
+  </g>
+
+  
+  <g id="cochlear-nerve">
+    
+    <path d="M 768 352
+             C 782 336, 792 310, 796 274
+             L 816 276
+             C 810 318, 798 348, 778 368 Z" fill="#ffd639" filter="url(#crayon-fill)" transform="translate(1,1)" />
+
+    
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 768 352 C 782 336, 792 310, 796 274" stroke-width="3.2" />
+      <path d="M 778 368 C 800 348, 810 318, 816 276" stroke-width="3.2" />
+    </g>
+
+    
+    <path d="M 792 338 L 806 292" fill="none" stroke="#c96528" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#arrow-orange)" />
+  </g>
+
+  
+  <g id="ear-anatomy">
+    
+    <path d="M 542 355 C 595 353, 660 353, 718 355 L 718 379 C 660 377, 595 377, 542 379 Z" fill="#ebd0b3" filter="url(#crayon-fill)" />
+    
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 542 355 C 595 353, 660 353, 718 355" stroke-width="3.2" />
+      <path d="M 542 379 C 595 377, 660 377, 718 379" stroke-width="3.2" />
+      
+      <ellipse cx="684" cy="367" rx="4.5" ry="12" fill="#f5dcc0" stroke-width="2.6" />
+    </g>
+
+    
+    <circle cx="748" cy="366" r="30" fill="#f8c878" filter="url(#crayon-fill)" transform="translate(2,1)" />
+    
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 718 374
+               C 716 352, 732 335, 752 336
+               C 772 337, 782 355, 777 374
+               C 772 391, 752 399, 736 391
+               C 723 384, 722 365, 734 355
+               C 745 347, 761 352, 763 364
+               C 765 374, 754 381, 746 376
+               C 740 372, 742 363, 749 363" stroke-width="3.4" />
+    </g>
+  </g>
+
+  
+  <g id="cochlear-implant-system">
+    
+    <path d="M 564 282
+             C 568 268, 588 268, 595 282
+             C 604 304, 602 346, 592 374
+             C 586 386, 570 384, 568 370
+             C 574 344, 574 306, 564 282 Z" fill="#6ec6ca" filter="url(#crayon-fill)" transform="translate(2,1)" />
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 564 282
+               C 568 268, 588 268, 595 282
+               C 604 304, 602 346, 592 374
+               C 586 386, 570 384, 568 370
+               C 574 344, 574 306, 564 282 Z" stroke-width="3.5" />
+    </g>
+    
+    <circle cx="580" cy="285" r="2.2" fill="#4a3b2f" />
+    <circle cx="580" cy="294" r="2.2" fill="#4a3b2f" />
+
+    
+    <path d="M 556 322
+             C 534 314, 516 332, 520 364
+             C 523 392, 538 412, 556 406
+             C 565 402, 565 390, 558 384
+             L 542 380
+             L 542 354
+             L 556 350 Z" fill="#fbd7b9" filter="url(#crayon-fill)" />
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 556 322
+               C 534 314, 516 332, 520 364
+               C 523 392, 538 412, 556 406
+               C 565 402, 565 390, 558 384" stroke-width="3.5" />
+      
+      <path d="M 548 336 C 536 336, 530 350, 536 364" stroke-width="2.6" />
+    </g>
+
+    
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 594 282 C 685 304, 835 294, 932 214" stroke-width="3.2" />
+    </g>
+
+    
+    <circle cx="948" cy="206" r="19" fill="#6ec6ca" filter="url(#crayon-fill)" transform="translate(1,1)" />
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f">
+      <circle cx="948" cy="206" r="19" stroke-width="3.5" />
+      <circle cx="948" cy="206" r="8" stroke-width="2.2" />
+    </g>
+
+    
+    <g transform="rotate(72 912 226)">
+      <rect x="890" y="215" width="44" height="22" rx="10" fill="#f59b5c" filter="url(#crayon-fill)" />
+      <rect x="890" y="215" width="44" height="22" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#wobble-ink)" />
+    </g>
+
+    
+    <g filter="url(#wobble-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 905 247 C 896 308, 868 372, 795 380 C 774 382, 762 376, 753 367" stroke-width="3.2" />
+    </g>
+    
+    <circle cx="897" cy="292" r="3" fill="#e86f2c" />
+    <circle cx="876" cy="342" r="3" fill="#e86f2c" />
+    <circle cx="832" cy="374" r="3" fill="#e86f2c" />
+    <circle cx="785" cy="380" r="3" fill="#e86f2c" />
+  </g>
+
+  
+  
+  <g filter="url(#wobble-ink)">
+    <rect x="1008" y="136" width="114" height="34" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 1012 168 L 972 194" fill="none" stroke="#4a3b2f" stroke-width="2.6" marker-end="url(#arrow-brown)" />
+  </g>
+  <text x="1065" y="159" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">
+    圓形磁片
+  </text>
+
+  
+  <text x="628" y="403" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#6b5644">
+    耳道
+  </text>
+  <text x="748" y="424" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#6b5644">
+    耳蝸（蝸牛殼形）
+  </text>
+
+  
+  <g filter="url(#wobble-ink)">
+    <rect x="195" y="76" width="320" height="68" rx="22" fill="#e6f6f7" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 488 144 Q 535 198 564 265" fill="none" stroke="#4a3b2f" stroke-width="3.2" marker-end="url(#arrow-brown)" />
+  </g>
+  <text x="355" y="105" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">
+    ① 麥克風（戴在耳朵後面）
+  </text>
+  <text x="355" y="131" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="19" font-weight="700" fill="#236b70">
+    接收聲音
+  </text>
+
+  
+  <g filter="url(#wobble-ink)">
+    <rect x="892" y="446" width="280" height="62" rx="22" fill="#fdece0" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <path d="M 972 446 L 922 254" fill="none" stroke="#4a3b2f" stroke-width="3" marker-end="url(#arrow-brown)" />
+    
+    <path d="M 926 446 L 866 368" fill="none" stroke="#4a3b2f" stroke-width="3" marker-end="url(#arrow-brown)" />
+  </g>
+  <text x="1032" y="484" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+    ② 植入物刺激耳蝸神經
+  </text>
+
+  
+  <g filter="url(#wobble-ink)">
+    <rect x="920" y="312" width="246" height="72" rx="22" fill="#fff6d6" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <path d="M 920 344 L 818 324" fill="none" stroke="#4a3b2f" stroke-width="3.2" marker-end="url(#arrow-brown)" />
+    
+    <path d="M 956 312 Q 922 262 862 234" fill="none" stroke="#4a3b2f" stroke-width="3.2" marker-end="url(#arrow-brown)" />
+  </g>
+  <text x="1043" y="343" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+    ③ 耳蝸神經
+  </text>
+  <text x="1043" y="371" text-anchor="middle" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#b84a27">
+    → ④ 大腦
+  </text>
+</svg>

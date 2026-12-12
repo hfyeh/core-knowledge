@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" width="1000" height="860">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="14" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.19  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%" id="hand-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="5" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <g filter="url(#paper-texture)">
+    <rect x="0" y="0" width="1000" height="860" fill="#fbf5e8" />
+  </g>
+
+  
+  <g filter="url(#hand-wobble)">
+    <rect x="215" y="18" width="570" height="86" rx="24" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="255" y1="64" x2="745" y2="64" stroke="#d8c8b4" stroke-width="2" stroke-dasharray="6 5" />
+  </g>
+  <text x="500" y="52" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="29" font-weight="700" fill="#4a3b2f">
+    神經系統：大腦、脊髓和神經
+  </text>
+  <text x="500" y="91" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="600" fill="#6b533e">
+    大腦和脊髓是中心，神經像電線一樣通到全身
+  </text>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(2.5, 2.5)">
+    
+    <ellipse cx="344" cy="198" rx="10" ry="15" fill="#f5dec6" />
+    <ellipse cx="456" cy="198" rx="10" ry="15" fill="#f5dec6" />
+    <ellipse cx="400" cy="194" rx="55" ry="62" fill="#f7e3ce" />
+
+    
+    <path d="M 383 252
+         L 383 280
+         C 355 282, 336 286, 322 298
+         L 266 344
+         L 224 378
+         L 206 358
+         C 201 354, 194 359, 198 365
+         L 211 384
+         L 180 374
+         C 174 372, 171 381, 178 384
+         L 205 392
+         L 172 393
+         C 165 393, 165 403, 172 403
+         L 205 401
+         L 177 412
+         C 171 415, 175 423, 182 421
+         L 210 409
+         L 190 426
+         C 185 430, 192 437, 198 432
+         L 222 412
+         L 238 396
+         L 286 362
+         L 338 326
+         L 344 494
+         L 340 764
+         L 310 774
+         C 302 777, 304 788, 314 788
+         L 366 788
+         C 373 788, 374 778, 368 772
+         L 368 532
+         C 378 522, 422 522, 432 532
+         L 432 772
+         C 426 778, 427 788, 434 788
+         L 486 788
+         C 496 788, 498 777, 490 774
+         L 460 764
+         L 456 494
+         L 462 326
+         L 514 362
+         L 562 396
+         L 578 412
+         L 602 432
+         C 608 437, 615 430, 610 426
+         L 590 409
+         L 618 421
+         C 625 423, 629 415, 623 412
+         L 595 401
+         L 628 403
+         C 635 403, 635 393, 628 393
+         L 595 392
+         L 622 384
+         C 629 381, 626 372, 620 374
+         L 589 384
+         L 602 365
+         C 606 359, 599 354, 594 358
+         L 576 378
+         L 534 344
+         L 478 298
+         C 464 286, 445 282, 417 280
+         L 417 252 Z" fill="#f7e3ce" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 480 306 C 498 302, 520 314, 528 332 C 516 344, 492 338, 476 322 Z" fill="#eab0a0" fill-opacity="0.7" />
+  </g>
+  <g filter="url(#hand-wobble)">
+    <path d="M 480 306 C 498 302, 520 314, 528 332 C 516 344, 492 338, 476 322 Z" fill="none" stroke="#9e5a49" stroke-width="2" stroke-dasharray="4 3" />
+  </g>
+
+  
+  <g filter="url(#hand-wobble)">
+    
+    <path d="M 346 186 C 334 186, 334 212, 347 211" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M 454 186 C 466 186, 466 212, 453 211" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+
+    
+    <ellipse cx="400" cy="194" rx="55" ry="62" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+
+    
+    <circle cx="383" cy="227" r="3.2" fill="#4a3b2f" />
+    <circle cx="417" cy="227" r="3.2" fill="#4a3b2f" />
+    <path d="M 392 238 Q 400 245 408 238" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 383 253
+         L 383 280
+         C 355 282, 336 286, 322 298
+         L 266 344
+         L 224 378
+         L 206 358
+         C 201 354, 194 359, 198 365
+         L 211 384
+         L 180 374
+         C 174 372, 171 381, 178 384
+         L 205 392
+         L 172 393
+         C 165 393, 165 403, 172 403
+         L 205 401
+         L 177 412
+         C 171 415, 175 423, 182 421
+         L 210 409
+         L 190 426
+         C 185 430, 192 437, 198 432
+         L 222 412
+         L 238 396
+         L 286 362
+         L 338 326
+         L 344 494
+         L 340 764
+         L 310 774
+         C 302 777, 304 788, 314 788
+         L 366 788
+         C 373 788, 374 778, 368 772
+         L 368 532
+         C 378 522, 422 522, 432 532
+         L 432 772
+         C 426 778, 427 788, 434 788
+         L 486 788
+         C 496 788, 498 777, 490 774
+         L 460 764
+         L 456 494
+         L 462 326
+         L 514 362
+         L 562 396
+         L 578 412
+         L 602 432
+         C 608 437, 615 430, 610 426
+         L 590 409
+         L 618 421
+         C 625 423, 629 415, 623 412
+         L 595 401
+         L 628 403
+         C 635 403, 635 393, 628 393
+         L 595 392
+         L 622 384
+         C 629 381, 626 372, 620 374
+         L 589 384
+         L 602 365
+         C 606 359, 599 354, 594 358
+         L 576 378
+         L 534 344
+         L 478 298
+         C 464 286, 445 282, 417 280
+         L 417 253" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 353 176
+         C 353 139, 447 139, 447 176
+         C 447 201, 428 212, 416 222
+         L 416 482
+         C 416 492, 384 492, 384 482
+         L 384 222
+         C 372 212, 353 201, 353 176 Z" fill="#cbeaff" fill-opacity="0.34" />
+  </g>
+  <g filter="url(#hand-wobble)">
+    <path d="M 353 176
+         C 353 139, 447 139, 447 176
+         C 447 201, 428 212, 416 222
+         L 416 482
+         C 416 492, 384 492, 384 482
+         L 384 222
+         C 372 212, 353 201, 353 176 Z" fill="none" stroke="#3b7db0" stroke-width="3.2" stroke-dasharray="7 5" />
+  </g>
+
+  
+  
+  <g filter="url(#hand-wobble)">
+    <path d="M 400 205 L 400 474" fill="none" stroke="#4a3b2f" stroke-width="23" stroke-linecap="round" />
+    <path d="M 400 205 L 400 474" fill="none" stroke="#ffd026" stroke-width="18" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-wobble)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 392 290 C 360 292, 336 299, 314 316 L 266 352 L 222 388" stroke="#f0ad14" stroke-width="3.6" />
+    
+    <path d="M 332 304 C 312 318, 294 336, 274 348" stroke="#f0ad14" stroke-width="2.3" />
+    <path d="M 278 345 C 260 362, 246 376, 228 386" stroke="#f0ad14" stroke-width="2.3" />
+    
+    <path d="M 222 388 L 201 362" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 222 388 L 179 379" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 222 388 L 173 398" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 222 388 L 179 416" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 222 388 L 194 429" stroke="#f0ad14" stroke-width="2.4" />
+
+    
+    <path d="M 408 290 C 440 292, 464 299, 486 316 L 534 352 L 578 388" stroke="#f0ad14" stroke-width="3.6" />
+    
+    <path d="M 468 304 C 488 318, 506 336, 526 348" stroke="#f0ad14" stroke-width="2.3" />
+    <path d="M 522 345 C 540 362, 554 376, 572 386" stroke="#f0ad14" stroke-width="2.3" />
+    
+    <path d="M 578 388 L 599 362" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 578 388 L 621 379" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 578 388 L 627 398" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 578 388 L 621 416" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 578 388 L 606 429" stroke="#f0ad14" stroke-width="2.4" />
+
+    
+    <path d="M 392 330 C 374 334, 359 343, 348 356" stroke="#f0ad14" stroke-width="2.6" />
+    <path d="M 408 330 C 426 334, 441 343, 452 356" stroke="#f0ad14" stroke-width="2.6" />
+    <path d="M 392 368 C 372 373, 358 384, 348 398" stroke="#f0ad14" stroke-width="2.6" />
+    <path d="M 408 368 C 428 373, 442 384, 452 398" stroke="#f0ad14" stroke-width="2.6" />
+    <path d="M 392 406 C 372 411, 358 423, 350 438" stroke="#f0ad14" stroke-width="2.6" />
+    <path d="M 408 406 C 428 411, 442 423, 450 438" stroke="#f0ad14" stroke-width="2.6" />
+    <path d="M 392 444 C 374 450, 361 462, 352 476" stroke="#f0ad14" stroke-width="2.6" />
+    <path d="M 408 444 C 426 450, 439 462, 448 476" stroke="#f0ad14" stroke-width="2.6" />
+
+    
+    <path d="M 395 472 C 378 494, 366 520, 362 565 L 356 680 L 352 768" stroke="#f0ad14" stroke-width="3.6" />
+    <path d="M 365 545 C 356 568, 350 595, 348 625" stroke="#f0ad14" stroke-width="2.3" />
+    <path d="M 359 635 C 362 662, 364 690, 362 720" stroke="#f0ad14" stroke-width="2.3" />
+    
+    <path d="M 352 768 L 316 781" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 352 768 L 336 782" stroke="#f0ad14" stroke-width="2.3" />
+    <path d="M 352 768 L 358 782" stroke="#f0ad14" stroke-width="2.3" />
+
+    
+    <path d="M 405 472 C 422 494, 434 520, 438 565 L 444 680 L 448 768" stroke="#f0ad14" stroke-width="3.6" />
+    <path d="M 435 545 C 444 568, 450 595, 452 625" stroke="#f0ad14" stroke-width="2.3" />
+    <path d="M 441 635 C 438 662, 436 690, 438 720" stroke="#f0ad14" stroke-width="2.3" />
+    
+    <path d="M 448 768 L 484 781" stroke="#f0ad14" stroke-width="2.4" />
+    <path d="M 448 768 L 464 782" stroke="#f0ad14" stroke-width="2.3" />
+    <path d="M 448 768 L 442 782" stroke="#f0ad14" stroke-width="2.3" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(2, 1.5)">
+    <path d="M 362 182
+         C 356 164, 372 146, 392 148
+         C 397 144, 403 144, 408 148
+         C 428 146, 444 164, 438 182
+         C 444 195, 432 208, 415 206
+         C 406 211, 394 211, 385 206
+         C 368 208, 356 195, 362 182 Z" fill="#f59ab0" />
+  </g>
+  
+  <g filter="url(#hand-wobble)">
+    <path d="M 362 182
+         C 356 164, 372 146, 392 148
+         C 397 144, 403 144, 408 148
+         C 428 146, 444 164, 438 182
+         C 444 195, 432 208, 415 206
+         C 406 211, 394 211, 385 206
+         C 368 208, 356 195, 362 182 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+    
+    <path d="M 400 148 L 400 205" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 372 167 C 380 163, 388 168, 392 164" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M 369 185 C 378 182, 386 188, 393 184" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M 428 167 C 420 163, 412 168, 408 164" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M 431 185 C 422 182, 414 188, 407 184" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-wobble)">
+    
+    
+    <line x1="560" y1="360" x2="526" y2="334" stroke="#d95326" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="518,328 532,331 525,341" fill="#d95326" />
+
+    
+    <line x1="508" y1="320" x2="472" y2="294" stroke="#d95326" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="464,288 478,291 471,301" fill="#d95326" />
+
+    
+    <line x1="428" y1="268" x2="428" y2="225" stroke="#d95326" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="428,215 422,228 434,228" fill="#d95326" />
+
+    
+    
+    <line x1="413" y1="220" x2="413" y2="264" stroke="#1f7a5c" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="413,274 407,261 419,261" fill="#1f7a5c" />
+
+    
+    <line x1="436" y1="302" x2="486" y2="322" stroke="#1f7a5c" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="496,326 482,327 487,316" fill="#1f7a5c" />
+
+    
+    <line x1="516" y1="350" x2="550" y2="376" stroke="#1f7a5c" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="558,382 544,379 551,369" fill="#1f7a5c" />
+  </g>
+
+  
+  <g filter="url(#hand-wobble)">
+    
+    <rect x="528" y="232" width="174" height="38" rx="14" fill="#fff3ed" stroke="#d95326" stroke-width="2.5" />
+    <path d="M 552 270 L 534 322" fill="none" stroke="#d95326" stroke-width="2" stroke-dasharray="4 3" />
+
+    
+    <line x1="512" y1="306" x2="538" y2="288" stroke="#9e5a49" stroke-width="2" />
+
+    
+    <rect x="646" y="366" width="174" height="38" rx="14" fill="#edf8f4" stroke="#1f7a5c" stroke-width="2.5" />
+    <path d="M 646 385 L 564 385" fill="none" stroke="#1f7a5c" stroke-width="2" stroke-dasharray="4 3" />
+  </g>
+  <text x="615" y="256" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#b83c14">
+    感覺神經（往上回報）
+  </text>
+  <text x="560" y="292" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#8c4838">
+    肌肉
+  </text>
+  <text x="733" y="390" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#165e46">
+    運動神經（往下指揮）
+  </text>
+
+  
+  <g filter="url(#hand-wobble)">
+    
+    <rect x="34" y="136" width="206" height="52" rx="18" fill="#fdeef2" stroke="#4a3b2f" stroke-width="3.2" />
+    <line x1="240" y1="162" x2="360" y2="176" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="360" cy="176" r="4" fill="#4a3b2f" />
+
+    
+    <rect x="30" y="206" width="214" height="52" rx="18" fill="#e4f3fc" stroke="#4a3b2f" stroke-width="3.2" />
+    <line x1="244" y1="232" x2="383" y2="255" stroke="#3b7db0" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="383" cy="255" r="4" fill="#3b7db0" />
+
+    
+    <rect x="24" y="458" width="226" height="52" rx="18" fill="#fef6db" stroke="#4a3b2f" stroke-width="3.2" />
+    <line x1="250" y1="478" x2="400" y2="425" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="400" cy="425" r="4.5" fill="#4a3b2f" />
+
+    
+    <rect x="34" y="556" width="206" height="52" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <line x1="155" y1="556" x2="215" y2="404" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="215" cy="404" r="3.8" fill="#4a3b2f" />
+    <line x1="240" y1="582" x2="360" y2="582" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="360" cy="582" r="3.8" fill="#4a3b2f" />
+  </g>
+
+  
+  <text x="137" y="169" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">
+    大腦（brain）
+  </text>
+
+  <text x="137" y="239" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#2c5f85">
+    中樞神經系統
+  </text>
+
+  <text x="137" y="491" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+    脊髓（spinal cord）
+  </text>
+
+  <text x="137" y="589" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">
+    神經（nerve）
+  </text>
+
+  
+  <g filter="url(#hand-wobble)">
+    
+    <rect x="556" y="486" width="414" height="196" rx="22" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="574" y="534" width="378" height="58" rx="14" fill="#fff2eb" stroke="#d95326" stroke-width="2.2" />
+    
+    <line x1="588" y1="563" x2="620" y2="563" stroke="#d95326" stroke-width="4" stroke-linecap="round" />
+    <polygon points="630,563 616,555 616,571" fill="#d95326" />
+
+    
+    <rect x="574" y="606" width="378" height="58" rx="14" fill="#ebf7f2" stroke="#1f7a5c" stroke-width="2.2" />
+    
+    <line x1="588" y1="635" x2="620" y2="635" stroke="#1f7a5c" stroke-width="4" stroke-linecap="round" />
+    <polygon points="630,635 616,627 616,643" fill="#1f7a5c" />
+  </g>
+
+  
+  <text x="763" y="518" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">
+    神經傳遞訊息的兩個方向
+  </text>
+
+  <text x="638" y="569" text-anchor="start" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#b83c14">
+    感覺神經：身體 → 大腦（傳回感覺）
+  </text>
+
+  <text x="638" y="641" text-anchor="start" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#165e46">
+    運動神經：大腦 → 肌肉（叫肌肉動）
+  </text>
+</svg>

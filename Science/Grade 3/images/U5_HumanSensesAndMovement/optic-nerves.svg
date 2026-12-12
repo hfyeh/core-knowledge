@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="100%" height="100%">
+  <defs>
+    
+    <filter id="paper-bg" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="4" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="roughFill" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0.07 0" in="grain" result="tint" />
+      <feComposite in="tint" in2="roughFill" operator="atop" />
+    </filter>
+
+    
+    <clipPath id="clip-left-eye-view">
+      <rect x="55" y="140" width="200" height="125" rx="12" />
+    </clipPath>
+    <clipPath id="clip-right-eye-view">
+      <rect x="745" y="140" width="200" height="125" rx="12" />
+    </clipPath>
+
+    
+    <g id="apple-tree">
+      
+      <path d="M -10,12 L -13,55 Q 0,59 13,55 L 10,12 Z" fill="#a36e44" transform="translate(2, 1.5)" filter="url(#crayon-fill)" />
+      
+      <path d="M -34,16 C -54,16 -62,-4 -48,-18 C -52,-36 -34,-50 -16,-44 C -8,-60 14,-60 22,-44 C 40,-50 56,-34 50,-16 C 62,-2 52,18 32,16 C 18,22 -18,22 -34,16 Z" fill="#7eb36a" transform="translate(2.5, 2)" filter="url(#crayon-fill)" />
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -10,12 C -11,28 -13,44 -15,56" />
+        <path d="M 10,12 C 11,28 13,44 15,56" />
+        <path d="M -17,57 Q 0,54 17,57" />
+        
+        <path d="M -34,16 C -54,16 -62,-4 -48,-18 C -52,-36 -34,-50 -16,-44 C -8,-60 14,-60 22,-44 C 40,-50 56,-34 50,-16 C 62,-2 52,18 32,16 C 18,22 -18,22 -34,16 Z" />
+      </g>
+      
+      <g transform="translate(1.2, 1.2)" filter="url(#crayon-fill)">
+        <circle cx="-20" cy="-24" r="7.5" fill="#e25746" />
+        <circle cx="18" cy="-26" r="7.5" fill="#e25746" />
+        <circle cx="-26" cy="0" r="7.5" fill="#e25746" />
+        <circle cx="16" cy="-1" r="7.5" fill="#e25746" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="-20" cy="-24" r="7.5" />
+        <path d="M -20,-31.5 L -18,-35" />
+        <circle cx="18" cy="-26" r="7.5" />
+        <path d="M 18,-33.5 L 20,-37" />
+        <circle cx="-26" cy="0" r="7.5" />
+        <path d="M -26,-7.5 L -24,-11" />
+        <circle cx="16" cy="-1" r="7.5" />
+        <path d="M 16,-8.5 L 18,-12" />
+      </g>
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="680" fill="#fbf5e8" filter="url(#paper-bg)" />
+
+  
+  <use href="#apple-tree" transform="translate(500, 76)" />
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#9e8b76" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round">
+    <path d="M 488,138 L 432,178" />
+    <path d="M 512,138 L 568,178" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#d5c2a3" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 358,235 C 358,185 415,168 488,166 L 500,154 L 512,166 C 585,168 642,185 642,235 C 642,265 635,295 628,325 C 635,365 635,435 612,472 C 582,504 418,504 388,472 C 365,435 365,365 372,325 C 365,295 358,265 358,235 Z" />
+    
+    <path d="M 358,228 C 340,226 338,266 360,268" />
+    <path d="M 642,228 C 660,226 662,266 640,268" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <path d="M 418,246 C 422,282 462,298 490,308 L 490,362 L 510,362 L 510,308 C 538,298 578,282 582,246 L 566,246 C 562,272 528,286 500,296 C 472,286 438,272 434,246 Z" fill="#f6c844" />
+  </g>
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 418,246 C 422,282 462,298 490,308 L 490,358" />
+    
+    <path d="M 582,246 C 578,282 538,298 510,308 L 510,358" />
+    
+    <path d="M 434,246 C 438,272 472,286 500,296 C 528,286 562,272 566,246" />
+    
+    <path d="M 495,322 L 500,328 L 505,322" stroke-width="2.5" />
+    <path d="M 495,338 L 500,344 L 505,338" stroke-width="2.5" />
+  </g>
+
+  
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <path d="M 425,180 C 435,180 441,185 444,191 C 453,196 458,206 458,217 C 458,235 443,249 425,249 C 407,249 392,235 392,217 C 392,206 397,196 406,191 C 409,185 415,180 425,180 Z" fill="#fffdf8" />
+      
+      <path d="M 398,228 C 404,242 416,247 425,247 C 434,247 446,242 452,228" fill="none" stroke="#e88765" stroke-width="5" stroke-linecap="round" />
+      
+      <ellipse cx="428" cy="193" rx="11" ry="6.5" fill="#5e8394" />
+      <ellipse cx="428" cy="192" rx="5.5" ry="3.5" fill="#3a2d24" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 425,180 C 435,180 441,185 444,191 C 453,196 458,206 458,217 C 458,235 443,249 425,249 C 407,249 392,235 392,217 C 392,206 397,196 406,191 C 409,185 415,180 425,180 Z" />
+      <path d="M 412,191 Q 426,186 440,191" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g>
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <path d="M 575,180 C 585,180 591,185 594,191 C 603,196 608,206 608,217 C 608,235 593,249 575,249 C 557,249 542,235 542,217 C 542,206 547,196 556,191 C 559,185 565,180 575,180 Z" fill="#fffdf8" />
+      
+      <path d="M 548,228 C 554,242 566,247 575,247 C 584,247 596,242 602,228" fill="none" stroke="#e88765" stroke-width="5" stroke-linecap="round" />
+      
+      <ellipse cx="572" cy="193" rx="11" ry="6.5" fill="#5e8394" />
+      <ellipse cx="572" cy="192" rx="5.5" ry="3.5" fill="#3a2d24" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 575,180 C 585,180 591,185 594,191 C 603,196 608,206 608,217 C 608,235 593,249 575,249 C 557,249 542,235 542,217 C 542,206 547,196 556,191 C 559,185 565,180 575,180 Z" />
+      <path d="M 560,191 Q 574,186 588,191" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+      
+      <path d="M 498,358 C 476,352 444,358 424,376 C 402,394 396,426 408,452 C 420,476 452,488 482,484 C 492,482 498,478 498,472 Z" fill="#f3b4ae" />
+      
+      <path d="M 502,358 C 524,352 556,358 576,376 C 598,394 604,426 592,452 C 580,476 548,488 518,484 C 508,482 502,478 502,472 Z" fill="#f3b4ae" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 491,358 L 491,448 C 476,458 462,464 448,468 L 452,476 C 470,472 486,464 500,456 C 514,464 530,472 548,476 L 552,468 C 538,464 524,458 509,448 L 509,358 Z" fill="#f6c844" opacity="0.92" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 491,360 L 491,448 C 476,458 462,464 448,468" />
+      <path d="M 509,360 L 509,448 C 524,458 538,464 552,468" />
+      <path d="M 464,473 C 478,469 490,463 500,457 C 510,463 522,469 536,473" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 497,358 C 475,352 444,358 424,376 C 402,394 396,426 408,452 C 420,476 452,488 482,484 C 492,482 497,478 497,472" />
+      
+      <path d="M 503,358 C 525,352 556,358 576,376 C 598,394 604,426 592,452 C 580,476 548,488 518,484 C 508,482 503,478 503,472" />
+      
+      <path d="M 432,394 C 446,388 462,394 472,386" stroke-width="2.8" />
+      <path d="M 418,424 C 434,418 450,428 468,420" stroke-width="2.8" />
+      <path d="M 430,452 C 444,446 458,452 472,446" stroke-width="2.8" />
+      
+      <path d="M 568,394 C 554,388 538,394 528,386" stroke-width="2.8" />
+      <path d="M 582,424 C 566,418 550,428 532,420" stroke-width="2.8" />
+      <path d="M 570,452 C 556,446 542,452 528,446" stroke-width="2.8" />
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+      <rect x="45" y="128" width="220" height="148" rx="18" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="45" y="128" width="220" height="148" rx="18" />
+      
+      <rect x="55" y="140" width="200" height="125" rx="12" stroke="#cbbba0" stroke-width="2" stroke-dasharray="5 5" />
+      
+      <path d="M 268,202 L 382,214" stroke-width="2.6" stroke-dasharray="5 5" />
+      <path d="M 374,208 L 384,214 L 373,219" stroke-width="2.6" />
+    </g>
+    
+    <g clip-path="url(#clip-left-eye-view)">
+      <use href="#apple-tree" transform="translate(188, 204) scale(0.84)" />
+    </g>
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="75" y="102" width="160" height="36" rx="18" fill="#fdf0c8" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <rect x="75" y="102" width="160" height="36" rx="18" />
+    </g>
+    <text x="155" y="126" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">左眼看到的</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+      <rect x="735" y="128" width="220" height="148" rx="18" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="735" y="128" width="220" height="148" rx="18" />
+      
+      <rect x="745" y="140" width="200" height="125" rx="12" stroke="#cbbba0" stroke-width="2" stroke-dasharray="5 5" />
+      
+      <path d="M 732,202 L 618,214" stroke-width="2.6" stroke-dasharray="5 5" />
+      <path d="M 626,208 L 616,214 L 627,219" stroke-width="2.6" />
+    </g>
+    
+    <g clip-path="url(#clip-right-eye-view)">
+      <use href="#apple-tree" transform="translate(812, 204) scale(0.84)" />
+    </g>
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="765" y="102" width="160" height="36" rx="18" fill="#fdf0c8" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <rect x="765" y="102" width="160" height="36" rx="18" />
+    </g>
+    <text x="845" y="126" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">右眼看到的</text>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)" transform="translate(1, 1)">
+      <circle cx="500" cy="496" r="6" fill="#fffdf7" />
+      <circle cx="500" cy="513" r="9.5" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <circle cx="500" cy="496" r="6" />
+      <circle cx="500" cy="513" r="9.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+      <path d="M 380,536 C 415,526 585,526 620,536 C 656,542 674,572 666,602 C 674,634 652,662 614,664 C 565,668 435,668 386,664 C 348,662 326,634 334,602 C 326,572 344,542 380,536 Z" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 380,536 C 415,526 585,526 620,536 C 656,542 674,572 666,602 C 674,634 652,662 614,664 C 565,668 435,668 386,664 C 348,662 326,634 334,602 C 326,572 344,542 380,536 Z" />
+    </g>
+
+    
+    <use href="#apple-tree" transform="translate(500, 608) scale(0.86)" />
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="386" y="514" width="228" height="36" rx="18" fill="#fdf0c8" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <rect x="386" y="514" width="228" height="36" rx="18" />
+    </g>
+    <text x="500" y="538" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">大腦合成一個畫面</text>
+  </g>
+
+  
+
+  
+  <g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round">
+      <path d="M 358,248 L 395,232" />
+    </g>
+    <circle cx="395" cy="232" r="3.5" fill="#4a3b2f" />
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="276" y="232" width="86" height="38" rx="19" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <rect x="276" y="232" width="86" height="38" rx="19" />
+    </g>
+    <text x="319" y="257" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">眼睛</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round">
+      <path d="M 378,322 L 486,322" />
+    </g>
+    <circle cx="486" cy="322" r="3.5" fill="#4a3b2f" />
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="218" y="302" width="160" height="40" rx="20" fill="#fdf0c8" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <rect x="218" y="302" width="160" height="40" rx="20" />
+    </g>
+    <text x="298" y="328" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">視神經匯合</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round">
+      <path d="M 636,306 L 552,276" />
+    </g>
+    <circle cx="552" cy="276" r="3.5" fill="#4a3b2f" />
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="636" y="288" width="256" height="40" rx="20" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <rect x="636" y="288" width="256" height="40" rx="20" />
+    </g>
+    <text x="764" y="314" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">視神經（optic nerve）</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round">
+      <path d="M 652,418 L 602,418" />
+    </g>
+    <circle cx="602" cy="418" r="3.5" fill="#4a3b2f" />
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="652" y="398" width="96" height="40" rx="20" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+      <rect x="652" y="398" width="96" height="40" rx="20" />
+    </g>
+    <text x="700" y="424" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">大腦</text>
+  </g>
+</svg>
