@@ -1,0 +1,359 @@
+<svg viewBox="0 0 1200 520" width="1200" height="520" xmlns="http://www.w3.org/2000/svg" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobble-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="9" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#d8c39e" filter="url(#paper-grain)" />
+
+  
+  <g>
+    <rect x="282" y="16" width="640" height="48" rx="18" fill="#f5e4bd" filter="url(#crayon-fill)" />
+    <rect x="280" y="14" width="640" height="48" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#wobble-ink)" />
+    <text x="600" y="46" text-anchor="middle" font-size="25" font-weight="700" fill="#4a3b2f">2006 年：冥王星變成矮行星</text>
+  </g>
+
+  
+  <g>
+    
+    <rect x="348" y="281" width="465" height="22" rx="8" fill="#e8a848" opacity="0.25" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 350 283 L 378 283 L 378 271 L 403 292 L 378 313 L 378 301 L 350 301 Z" fill="#e8a848" transform="translate(1.5,1.5)" filter="url(#crayon-fill)" />
+    <path d="M 350 283 L 378 283 L 378 271 L 403 292 L 378 313 L 378 301 L 350 301 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#wobble-ink)" />
+
+    
+    <path d="M 776 283 L 804 283 L 804 271 L 829 292 L 804 313 L 804 301 L 776 301 Z" fill="#e8a848" transform="translate(1.5,1.5)" filter="url(#crayon-fill)" />
+    <path d="M 776 283 L 804 283 L 804 271 L 829 292 L 804 313 L 804 301 L 776 301 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#wobble-ink)" />
+  </g>
+
+  
+  <g>
+    
+    <rect x="97" y="78" width="176" height="36" rx="16" fill="#efe2c6" filter="url(#crayon-fill)" />
+    <rect x="95" y="76" width="176" height="36" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="183" y="101" text-anchor="middle" font-size="20" font-weight="700" fill="#4a3b2f">2006 年以前</text>
+
+    
+    <rect x="107" y="122" width="156" height="36" rx="16" fill="#f6d89c" filter="url(#crayon-fill)" />
+    <rect x="105" y="120" width="156" height="36" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="183" y="145" text-anchor="middle" font-size="21" font-weight="700" fill="#4a3b2f">9 顆行星</text>
+
+    
+    <rect x="24" y="168" width="324" height="254" rx="22" fill="#f7eed9" filter="url(#crayon-fill)" />
+    <rect x="22" y="166" width="324" height="254" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#wobble-ink)" />
+
+    
+    <line x1="38" y1="292" x2="334" y2="292" stroke="#c8b79c" stroke-width="2.5" stroke-dasharray="6 6" />
+
+    
+    <circle cx="47" cy="293" r="6.5" fill="#a89f91" filter="url(#crayon-fill)" />
+    <circle cx="46" cy="292" r="6.5" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="46" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">水星</text>
+
+    
+    <circle cx="80" cy="293" r="8.5" fill="#e6be7a" filter="url(#crayon-fill)" />
+    <circle cx="79" cy="292" r="8.5" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="79" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">金星</text>
+
+    
+    <circle cx="114" cy="293" r="9" fill="#6ba3be" filter="url(#crayon-fill)" />
+    <path d="M 109 288 Q 114 287 116 291 Q 112 295 109 293 Z" fill="#7db37a" filter="url(#crayon-fill)" />
+    <circle cx="113" cy="292" r="9" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="113" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">地球</text>
+
+    
+    <circle cx="147" cy="293" r="7.5" fill="#d47356" filter="url(#crayon-fill)" />
+    <circle cx="146" cy="292" r="7.5" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="146" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">火星</text>
+
+    
+    <circle cx="184" cy="293" r="17" fill="#d9a773" filter="url(#crayon-fill)" />
+    <path d="M 168 288 Q 183 286 198 288 M 169 296 Q 183 298 197 296" stroke="#b97b49" stroke-width="2.5" fill="none" filter="url(#wobble-ink)" />
+    <circle cx="183" cy="292" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="183" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">木星</text>
+
+    
+    <circle cx="224" cy="293" r="13.5" fill="#e5c57b" filter="url(#crayon-fill)" />
+    <circle cx="223" cy="292" r="13.5" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <ellipse cx="223" cy="292" rx="22" ry="5.5" transform="rotate(-18 223 292)" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="223" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">土星</text>
+
+    
+    <circle cx="261" cy="293" r="11" fill="#88c7cf" filter="url(#crayon-fill)" />
+    <circle cx="260" cy="292" r="11" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="260" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">天王星</text>
+
+    
+    <circle cx="294" cy="293" r="11" fill="#5c85c4" filter="url(#crayon-fill)" />
+    <circle cx="293" cy="292" r="11" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="293" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">海王星</text>
+
+    
+    <circle cx="325" cy="292" r="13.5" fill="#fbe3cf" stroke="#b84a27" stroke-width="2.5" stroke-dasharray="4 3" filter="url(#wobble-ink)" />
+    <circle cx="326" cy="293" r="6.5" fill="#c9b29b" filter="url(#crayon-fill)" />
+    <circle cx="325" cy="292" r="6.5" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="323" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#a83819">冥王星</text>
+
+    
+    <text x="184" y="392" text-anchor="middle" font-size="16" font-weight="700" fill="#6b5847">水星到冥王星</text>
+  </g>
+
+  
+  <g>
+    
+    <rect x="432" y="78" width="320" height="42" rx="18" fill="#f9dec9" filter="url(#crayon-fill)" />
+    <rect x="430" y="76" width="320" height="42" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#wobble-ink)" />
+    <text x="590" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#4a3b2f">科學家討論了一整個星期</text>
+
+    
+    <rect x="408" y="132" width="366" height="290" rx="22" fill="#faf3e3" fill-opacity="0.78" />
+    <rect x="406" y="130" width="366" height="290" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#wobble-ink)" />
+
+    
+    <g>
+      
+      <line x1="530" y1="142" x2="686" y2="142" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+      
+      <rect x="538" y="144" width="142" height="90" rx="10" fill="#fffdf7" filter="url(#crayon-fill)" />
+      <rect x="536" y="142" width="142" height="90" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+
+      
+      <circle cx="585" cy="183" r="20" fill="#c9b29b" filter="url(#crayon-fill)" />
+      <circle cx="584" cy="182" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+      
+      <circle cx="578" cy="179" r="2.2" fill="#4a3b2f" />
+      <circle cx="590" cy="179" r="2.2" fill="#4a3b2f" />
+      <path d="M 581 187 Q 584 189 587 187" stroke="#4a3b2f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+
+      
+      <circle cx="645" cy="168" r="11" fill="#7db37a" opacity="0.65" filter="url(#crayon-fill)" />
+      <circle cx="645" cy="168" r="11" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#wobble-ink)" />
+      <line x1="630" y1="191" x2="662" y2="191" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="630" y1="202" x2="656" y2="202" stroke="#b84a27" stroke-width="2.5" stroke-linecap="round" />
+
+      <text x="584" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b2f">冥王星</text>
+    </g>
+
+    
+    <g>
+      
+      <path d="M 492 325 C 492 292, 548 292, 548 325 Z" fill="#dfa446" filter="url(#crayon-fill)" />
+      <path d="M 490 325 C 490 290, 548 290, 548 325" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#wobble-ink)" />
+      
+      <circle cx="520" cy="272" r="20" fill="#7a4b32" filter="url(#crayon-fill)" />
+      <circle cx="519" cy="271" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#wobble-ink)" />
+      
+      <path d="M 501 266 C 501 247, 537 247, 537 266" fill="#261b16" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+      
+      <circle cx="513" cy="271" r="5" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="526" cy="271" r="5" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="518" y1="271" x2="521" y2="271" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="513" cy="271" r="1.8" fill="#4a3b2f" />
+      <circle cx="526" cy="271" r="1.8" fill="#4a3b2f" />
+      
+      <path d="M 515 281 Q 520 284 524 281" stroke="#4a3b2f" stroke-width="2.3" fill="none" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 442 308 Q 426 266 432 226" stroke="#4e9a9c" stroke-width="13" stroke-linecap="round" fill="none" filter="url(#crayon-fill)" />
+      <path d="M 442 308 Q 426 266 432 226" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" fill="none" filter="url(#wobble-ink)" />
+      <circle cx="432" cy="221" r="7.5" fill="#d99b6c" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+
+      
+      <path d="M 426 348 C 426 306, 482 306, 482 348 Z" fill="#4e9a9c" filter="url(#crayon-fill)" />
+      <path d="M 425 348 C 425 304, 482 304, 482 348" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#wobble-ink)" />
+
+      
+      <circle cx="443" cy="276" r="12" fill="#3b281e" filter="url(#wobble-ink)" />
+      <circle cx="458" cy="268" r="13" fill="#3b281e" filter="url(#wobble-ink)" />
+      <circle cx="472" cy="277" r="11" fill="#3b281e" filter="url(#wobble-ink)" />
+
+      
+      <circle cx="457" cy="285" r="20" fill="#d99b6c" filter="url(#crayon-fill)" />
+      <circle cx="456" cy="284" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#wobble-ink)" />
+
+      
+      <circle cx="455" cy="283" r="2.2" fill="#4a3b2f" />
+      <circle cx="466" cy="283" r="2.2" fill="#4a3b2f" />
+      <ellipse cx="461" cy="292" rx="3.5" ry="2.8" fill="#a84a38" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 642 326 C 642 288, 700 288, 700 326 Z" fill="#d66b4c" filter="url(#crayon-fill)" />
+      <path d="M 640 326 C 640 286, 700 286, 700 326" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#wobble-ink)" />
+
+      
+      <path d="M 652 296 L 614 212" stroke="#d66b4c" stroke-width="12" stroke-linecap="round" fill="none" filter="url(#crayon-fill)" />
+      <path d="M 652 296 L 614 212" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" fill="none" filter="url(#wobble-ink)" />
+      
+      <circle cx="612" cy="208" r="6.5" fill="#f0c69f" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble-ink)" />
+      <line x1="609" y1="203" x2="601" y2="193" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#wobble-ink)" />
+
+      
+      <circle cx="689" cy="252" r="10" fill="#2e231d" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+      
+      <circle cx="672" cy="268" r="20" fill="#f0c69f" filter="url(#crayon-fill)" />
+      <circle cx="671" cy="267" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#wobble-ink)" />
+      
+      <path d="M 653 262 C 655 245, 689 245, 690 264 C 680 256, 663 256, 653 262 Z" fill="#2e231d" />
+      
+      <circle cx="662" cy="267" r="2.2" fill="#4a3b2f" />
+      <circle cx="674" cy="267" r="2.2" fill="#4a3b2f" />
+      <path d="M 664 276 Q 668 279 672 276" stroke="#4a3b2f" stroke-width="2.3" fill="none" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 698 350 C 698 308, 754 308, 754 350 Z" fill="#6ea171" filter="url(#crayon-fill)" />
+      <path d="M 696 350 C 696 306, 754 306, 754 350" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#wobble-ink)" />
+      
+      <path d="M 706 286 C 704 260, 748 260, 748 296 C 742 302, 712 302, 706 286 Z" fill="#6b3e26" filter="url(#wobble-ink)" />
+      
+      <circle cx="726" cy="285" r="20" fill="#cfa078" filter="url(#crayon-fill)" />
+      <circle cx="725" cy="284" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#wobble-ink)" />
+      
+      <path d="M 707 278 C 712 264, 738 264, 744 279" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+      
+      <circle cx="716" cy="284" r="2.2" fill="#4a3b2f" />
+      <circle cx="728" cy="284" r="2.2" fill="#4a3b2f" />
+      <path d="M 718 293 Q 722 295 726 293" stroke="#4a3b2f" stroke-width="2.3" fill="none" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      
+      <rect x="498" y="352" width="12" height="54" rx="4" fill="#a87948" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+      <rect x="670" y="352" width="12" height="54" rx="4" fill="#a87948" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+
+      
+      <ellipse cx="592" cy="342" rx="126" ry="30" fill="#d4a26a" filter="url(#crayon-fill)" />
+      <ellipse cx="590" cy="340" rx="126" ry="30" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#wobble-ink)" />
+
+      
+      <polygon points="512,334 542,330 548,344 518,348" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble-ink)" />
+      <polygon points="628,332 658,336 652,350 622,346" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble-ink)" />
+      
+      <circle cx="586" cy="332" r="10" fill="#6ba3be" stroke="#4a3b2f" stroke-width="2.6" filter="url(#wobble-ink)" />
+      <path d="M 578 345 L 594 345 M 586 342 L 586 345" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#wobble-ink)" />
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <rect x="922" y="78" width="176" height="36" rx="16" fill="#efe2c6" filter="url(#crayon-fill)" />
+    <rect x="920" y="76" width="176" height="36" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="1008" y="101" text-anchor="middle" font-size="20" font-weight="700" fill="#4a3b2f">2006 年以後</text>
+
+    
+    <rect x="866" y="122" width="156" height="36" rx="16" fill="#cde4c9" filter="url(#crayon-fill)" />
+    <rect x="864" y="120" width="156" height="36" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="942" y="145" text-anchor="middle" font-size="21" font-weight="700" fill="#4a3b2f">8 顆行星</text>
+
+    
+    <rect x="834" y="168" width="222" height="254" rx="22" fill="#f2f6eb" filter="url(#crayon-fill)" />
+    <rect x="832" y="166" width="222" height="254" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#wobble-ink)" />
+
+    
+    <line x1="844" y1="292" x2="1046" y2="292" stroke="#b5c4ae" stroke-width="2.5" stroke-dasharray="6 6" />
+
+    
+    <circle cx="851" cy="293" r="6" fill="#a89f91" filter="url(#crayon-fill)" />
+    <circle cx="850" cy="292" r="6" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="850" y="256" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">水星</text>
+
+    
+    <circle cx="877" cy="293" r="8" fill="#e6be7a" filter="url(#crayon-fill)" />
+    <circle cx="876" cy="292" r="8" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="876" y="336" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">金星</text>
+
+    
+    <circle cx="904" cy="293" r="8.5" fill="#6ba3be" filter="url(#crayon-fill)" />
+    <path d="M 899 288 Q 904 287 906 291 Q 902 295 899 293 Z" fill="#7db37a" filter="url(#crayon-fill)" />
+    <circle cx="903" cy="292" r="8.5" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="903" y="256" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">地球</text>
+
+    
+    <circle cx="930" cy="293" r="7" fill="#d47356" filter="url(#crayon-fill)" />
+    <circle cx="929" cy="292" r="7" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="929" y="336" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">火星</text>
+
+    
+    <circle cx="959" cy="293" r="15.5" fill="#d9a773" filter="url(#crayon-fill)" />
+    <path d="M 945 288 Q 958 286 972 288 M 946 296 Q 958 298 971 296" stroke="#b97b49" stroke-width="2.2" fill="none" filter="url(#wobble-ink)" />
+    <circle cx="958" cy="292" r="15.5" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="958" y="248" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">木星</text>
+
+    
+    <circle cx="991" cy="293" r="12" fill="#e5c57b" filter="url(#crayon-fill)" />
+    <circle cx="990" cy="292" r="12" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <ellipse cx="990" cy="292" rx="19.5" ry="5" transform="rotate(-18 990 292)" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble-ink)" />
+    <text x="990" y="336" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">土星</text>
+
+    
+    <circle cx="1018" cy="293" r="10" fill="#88c7cf" filter="url(#crayon-fill)" />
+    <circle cx="1017" cy="292" r="10" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="1017" y="256" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">天王星</text>
+
+    
+    <circle cx="1041" cy="293" r="10" fill="#5c85c4" filter="url(#crayon-fill)" />
+    <circle cx="1040" cy="292" r="10" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+    <text x="1040" y="336" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3b2f">海王星</text>
+
+    
+    <text x="943" y="392" text-anchor="middle" font-size="16" font-weight="700" fill="#4f664a">水星到海王星</text>
+
+    
+    <rect x="1066" y="182" width="116" height="232" rx="18" fill="#fbe6d0" filter="url(#crayon-fill)" />
+    <rect x="1064" y="180" width="116" height="232" rx="18" fill="none" stroke="#b84a27" stroke-width="3.6" filter="url(#wobble-ink)" />
+
+    
+    <text x="1122" y="213" text-anchor="middle" font-size="18" font-weight="700" fill="#8f3417">矮行星</text>
+    <text x="1122" y="233" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e3824">（dwarf planet）</text>
+
+    
+    <path d="M 1052 292 Q 1072 280 1094 298" fill="none" stroke="#b84a27" stroke-width="2.8" stroke-dasharray="4 3" stroke-linecap="round" filter="url(#wobble-ink)" />
+    <path d="M 1089 299 L 1096 300 L 1094 292" fill="none" stroke="#b84a27" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)" />
+
+    
+    <circle cx="1123" cy="316" r="15" fill="#c9b29b" filter="url(#crayon-fill)" />
+    <circle cx="1122" cy="315" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    
+    <circle cx="1117" cy="313" r="2" fill="#4a3b2f" />
+    <circle cx="1127" cy="313" r="2" fill="#4a3b2f" />
+    <path d="M 1118 319 Q 1122 323 1126 319" stroke="#4a3b2f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+
+    <text x="1122" y="358" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">冥王星</text>
+  </g>
+
+  
+  <g>
+    <rect x="82" y="446" width="1040" height="54" rx="20" fill="#f7e5bc" filter="url(#crayon-fill)" />
+    <rect x="80" y="444" width="1040" height="54" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#wobble-ink)" />
+    <text x="600" y="479" text-anchor="middle" font-size="21" font-weight="700" fill="#4a3b2f">科學家討論後改變了分類：行星從 9 顆變成 8 顆，冥王星改稱矮行星。</text>
+  </g>
+</svg>

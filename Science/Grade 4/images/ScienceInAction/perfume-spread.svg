@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%" role="img" aria-label="香味怎麼傳到房間另一頭？香水粒子在空氣中擴散並傳到珀兒鼻子的科學說明圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.72
+                                           0 0 0 0 0.65
+                                           0 0 0 0 0.54
+                                           0 0 0 0.045 0" in="noise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="8" result="wcNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wcNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur in="displaced" stdDeviation="0.4" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .explain-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .speech-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+
+    /* 8 秒一輪循環動畫：0~4s 粒子從瓶口彎曲飄散至鼻子，4.0~4.5s 停頓 0.5s，4.5~7.5s 持續擴散淡出，7.5~8.0s 停頓 0.5s */
+    .particle {
+      animation: diffuse-particle 8s linear infinite;
+    }
+
+    @keyframes diffuse-particle {
+      0% {
+        transform: translate(var(--sx), var(--sy)) scale(0.35);
+        opacity: 0;
+      }
+      8% {
+        transform: translate(var(--sx), var(--sy)) scale(0.95);
+        opacity: 0.92;
+      }
+      22% {
+        transform: translate(var(--w1x), var(--w1y)) scale(1);
+        opacity: 0.94;
+      }
+      38% {
+        transform: translate(var(--w2x), var(--w2y)) scale(1);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.96;
+      }
+      56.25% {
+        transform: translate(0px, 0px) scale(1.06);
+        opacity: 0.96;
+      }
+      82% {
+        transform: translate(var(--ex), var(--ey)) scale(0.92);
+        opacity: 0.72;
+      }
+      93.75% {
+        transform: translate(var(--ex), var(--ey)) scale(0.6);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(var(--sx), var(--sy)) scale(0.35);
+        opacity: 0;
+      }
+    }
+
+    /* 對話框預設不透明（靜態列印可見），動畫播放時於第 4 秒（50%）粒子抵達鼻子後出現 */
+    .speech-bubble-group {
+      animation: show-speech 8s linear infinite;
+    }
+
+    @keyframes show-speech {
+      0%, 47% {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+      56.25% {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+      86% {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+      93.75%, 100% {
+        opacity: 0;
+        transform: translateY(0px);
+      }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#9b8977" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8" opacity="0.72">
+    <path d="M 210 198 C 330 140, 480 125, 655 142" />
+    <path d="M 644 134 L 658 142 L 643 149" stroke-dasharray="none" />
+
+    <path d="M 218 216 C 390 212, 620 202, 868 202" />
+    <path d="M 856 194 L 870 202 L 856 210" stroke-dasharray="none" />
+
+    <path d="M 212 232 C 340 278, 500 296, 685 282" />
+    <path d="M 673 275 L 687 282 L 674 290" stroke-dasharray="none" />
+  </g>
+
+  
+  <g id="left-table-and-perfume">
+    
+    <g filter="url(#watercolor-fill)">
+      
+      <rect x="75" y="348" width="22" height="90" rx="5" fill="#c78b52" />
+      <rect x="247" y="348" width="22" height="90" rx="5" fill="#c78b52" />
+      <rect x="48" y="324" width="248" height="26" rx="8" fill="#dfa86e" />
+
+      
+      <rect x="135" y="242" width="74" height="82" rx="18" fill="#d7edf2" />
+      
+      <path d="M 137 274 L 207 274 L 207 308 C 207 318 200 324 190 324 L 154 324 C 144 324 137 318 137 308 Z" fill="#f3c677" />
+      
+      <rect x="159" y="223" width="26" height="20" rx="4" fill="#bddbe3" />
+
+      
+      <rect x="229" y="303" width="28" height="21" rx="6" fill="#e2b15b" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 73 348 L 73 436 L 94 436 L 94 348" />
+      <path d="M 245 348 L 245 436 L 266 436 L 266 348" />
+      
+      <rect x="46" y="322" width="248" height="26" rx="8" />
+
+      
+      <rect x="133" y="240" width="74" height="82" rx="18" />
+      
+      <path d="M 135 273 Q 170 278 205 273" stroke-width="3" />
+      
+      <path d="M 157 240 L 157 222 L 183 222 L 183 240" />
+      <ellipse cx="170" cy="222" rx="13" ry="3.5" stroke-width="3" />
+
+      
+      <rect x="227" y="301" width="28" height="21" rx="6" />
+      <line x1="232" y1="308" x2="250" y2="308" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g id="pearl-character">
+    
+    <g filter="url(#watercolor-fill)">
+      
+      <path d="M 944 414 L 972 414 L 974 428 L 936 428 C 936 420 940 414 944 414 Z" fill="#dfd2be" />
+      <path d="M 982 414 L 1010 414 L 1012 428 L 976 428 C 976 420 978 414 982 414 Z" fill="#dfd2be" />
+      
+      <rect x="954" y="336" width="20" height="80" rx="6" fill="#5e7991" />
+      <rect x="984" y="336" width="20" height="80" rx="6" fill="#5e7991" />
+      
+      <path d="M 948 250 C 948 240 1010 240 1010 250 L 1016 338 L 944 338 Z" fill="#e27d60" />
+      
+      <path d="M 986 260 L 966 312 L 978 318 L 1000 266 Z" fill="#e27d60" />
+      <circle cx="970" cy="318" r="8" fill="#f3c49d" />
+      
+      <rect x="973" y="226" width="16" height="22" fill="#f3c49d" />
+      
+      <circle cx="1032" cy="176" r="22" fill="#463327" />
+      
+      <path d="M 942 186 C 942 156 1018 154 1018 192 C 1018 224 996 236 972 236 C 954 236 942 224 942 212 L 930 205 L 942 197 Z" fill="#f3c49d" />
+      
+      <path d="M 941 186 C 942 152 1020 150 1020 194 C 1020 212 1012 222 1002 224 C 1002 204 996 188 978 184 C 962 181 950 185 941 186 Z" fill="#463327" />
+      
+      <circle cx="956" cy="212" r="7" fill="#eca08b" opacity="0.55" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 943 413 L 971 413 L 973 427 L 935 427 C 935 419 939 413 943 413 Z" />
+      <path d="M 981 413 L 1009 413 L 1011 427 L 975 427 C 975 419 977 413 981 413 Z" />
+      
+      <path d="M 953 336 L 953 413 M 972 336 L 972 413" />
+      <path d="M 983 336 L 983 413 M 1002 336 L 1002 413" />
+      
+      <path d="M 947 250 C 947 240 1009 240 1009 250 L 1015 336 L 943 336 Z" />
+      
+      <path d="M 985 260 L 965 311" />
+      <path d="M 999 266 L 978 317" />
+      <circle cx="969" cy="317" r="7.5" />
+      
+      <path d="M 972 234 L 972 243 M 988 230 L 988 243" />
+      
+      <circle cx="1031" cy="175" r="21" />
+      <path d="M 1013 172 L 1020 182" stroke-width="4.5" />
+      
+      <path d="M 941 186 C 941 155 1017 153 1017 192 C 1017 224 995 235 971 235 C 953 235 941 223 941 211 L 928 204 L 941 196 Z" />
+      
+      <path d="M 941 186 C 952 184 964 180 979 183 C 996 187 1001 203 1001 223" />
+      
+      <circle cx="956" cy="195" r="3.2" fill="#4a3b2f" />
+      <path d="M 951 188 Q 956 185 961 188" stroke-width="2.8" />
+      
+      <path d="M 946 218 Q 953 223 960 218" stroke-width="3" />
+    </g>
+  </g>
+
+  
+  <g id="perfume-particles" stroke="#7c3a8a" stroke-width="1.4" opacity="0.95">
+    <circle class="particle" cx="182" cy="204" r="5.5" fill="#cf75de" style="--sx: -12px; --sy: 18px; --w1x: -8px; --w1y: 6px; --w2x: -3px; --w2y: -4px; --ex: 16px; --ey: -22px;" />
+    <circle class="particle" cx="198" cy="186" r="6" fill="#c263d1" style="--sx: -28px; --sy: 36px; --w1x: -18px; --w1y: 14px; --w2x: -8px; --w2y: 10px; --ex: 24px; --ey: -28px;" />
+    <circle class="particle" cx="215" cy="215" r="5.5" fill="#d986e6" style="--sx: -45px; --sy: 7px; --w1x: -30px; --w1y: -12px; --w2x: -14px; --w2y: 10px; --ex: 28px; --ey: -14px;" />
+    <circle class="particle" cx="236" cy="172" r="6.5" fill="#b857c7" style="--sx: -66px; --sy: 50px; --w1x: -44px; --w1y: 20px; --w2x: -20px; --w2y: -8px; --ex: 32px; --ey: -26px;" />
+    <circle class="particle" cx="252" cy="234" r="6" fill="#cf75de" style="--sx: -82px; --sy: -12px; --w1x: -55px; --w1y: -24px; --w2x: -25px; --w2y: 12px; --ex: 34px; --ey: 18px;" />
+    <circle class="particle" cx="278" cy="195" r="6.5" fill="#c263d1" style="--sx: -108px; --sy: 27px; --w1x: -72px; --w1y: 6px; --w2x: -35px; --w2y: -14px; --ex: 38px; --ey: -16px;" />
+    <circle class="particle" cx="304" cy="154" r="6" fill="#d986e6" style="--sx: -134px; --sy: 68px; --w1x: -90px; --w1y: 34px; --w2x: -42px; --w2y: 18px; --ex: 36px; --ey: -24px;" />
+    <circle class="particle" cx="318" cy="228" r="6.5" fill="#b857c7" style="--sx: -148px; --sy: -6px; --w1x: -98px; --w1y: -22px; --w2x: -46px; --w2y: 14px; --ex: 42px; --ey: 12px;" />
+    <circle class="particle" cx="345" cy="268" r="6" fill="#cf75de" style="--sx: -175px; --sy: -46px; --w1x: -115px; --w1y: -42px; --w2x: -54px; --w2y: -12px; --ex: 40px; --ey: 24px;" />
+    <circle class="particle" cx="368" cy="182" r="7" fill="#c263d1" style="--sx: -198px; --sy: 40px; --w1x: -130px; --w1y: 14px; --w2x: -62px; --w2y: -16px; --ex: 44px; --ey: -20px;" />
+    <circle class="particle" cx="405" cy="166" r="7.5" fill="#b857c7" style="--sx: -235px; --sy: 56px; --w1x: -155px; --w1y: 24px; --w2x: -74px; --w2y: -14px; --ex: 42px; --ey: -18px;" />
+    <circle class="particle" cx="422" cy="218" r="6.5" fill="#d986e6" style="--sx: -252px; --sy: 4px; --w1x: -168px; --w1y: -18px; --w2x: -80px; --w2y: 16px; --ex: 48px; --ey: -8px;" />
+    <circle class="particle" cx="448" cy="256" r="6" fill="#cf75de" style="--sx: -278px; --sy: -34px; --w1x: -184px; --w1y: -36px; --w2x: -88px; --w2y: 10px; --ex: 46px; --ey: 20px;" />
+    <circle class="particle" cx="476" cy="142" r="6.5" fill="#c263d1" style="--sx: -306px; --sy: 80px; --w1x: -202px; --w1y: 42px; --w2x: -96px; --w2y: 18px; --ex: 44px; --ey: -22px;" />
+    <circle class="particle" cx="495" cy="296" r="6" fill="#b857c7" style="--sx: -325px; --sy: -74px; --w1x: -215px; --w1y: -54px; --w2x: -102px; --w2y: -18px; --ex: 45px; --ey: 22px;" />
+    <circle class="particle" cx="524" cy="198" r="7" fill="#d986e6" style="--sx: -354px; --sy: 24px; --w1x: -234px; --w1y: -8px; --w2x: -112px; --w2y: 18px; --ex: 50px; --ey: -12px;" />
+    <circle class="particle" cx="556" cy="242" r="6.5" fill="#cf75de" style="--sx: -386px; --sy: -20px; --w1x: -254px; --w1y: -28px; --w2x: -122px; --w2y: 14px; --ex: 52px; --ey: 14px;" />
+    <circle class="particle" cx="584" cy="158" r="6.5" fill="#c263d1" style="--sx: -414px; --sy: 64px; --w1x: -272px; --w1y: 32px; --w2x: -130px; --w2y: -16px; --ex: 48px; --ey: -20px;" />
+    <circle class="particle" cx="612" cy="282" r="6" fill="#b857c7" style="--sx: -442px; --sy: -60px; --w1x: -290px; --w1y: -46px; --w2x: -140px; --w2y: 12px; --ex: 50px; --ey: 18px;" />
+    <circle class="particle" cx="638" cy="212" r="7" fill="#cf75de" style="--sx: -468px; --sy: 10px; --w1x: -308px; --w1y: -16px; --w2x: -148px; --w2y: 18px; --ex: 52px; --ey: -10px;" />
+    <circle class="particle" cx="668" cy="138" r="6" fill="#d986e6" style="--sx: -498px; --sy: 84px; --w1x: -328px; --w1y: 46px; --w2x: -158px; --w2y: 20px; --ex: 46px; --ey: -18px;" />
+    <circle class="particle" cx="694" cy="252" r="6.5" fill="#c263d1" style="--sx: -524px; --sy: -30px; --w1x: -345px; --w1y: -32px; --w2x: -165px; --w2y: 14px; --ex: 54px; --ey: 12px;" />
+    <circle class="particle" cx="726" cy="182" r="6.5" fill="#b857c7" style="--sx: -556px; --sy: 40px; --w1x: -366px; --w1y: 14px; --w2x: -176px; --w2y: -18px; --ex: 48px; --ey: -16px;" />
+    <circle class="particle" cx="755" cy="292" r="6" fill="#cf75de" style="--sx: -585px; --sy: -70px; --w1x: -385px; --w1y: -50px; --w2x: -185px; --w2y: -14px; --ex: 46px; --ey: 20px;" />
+    <circle class="particle" cx="782" cy="224" r="6.5" fill="#d986e6" style="--sx: -612px; --sy: -2px; --w1x: -404px; --w1y: -20px; --w2x: -194px; --w2y: 16px; --ex: 45px; --ey: -8px;" />
+    <circle class="particle" cx="812" cy="156" r="6" fill="#c263d1" style="--sx: -642px; --sy: 66px; --w1x: -424px; --w1y: 34px; --w2x: -204px; --w2y: -16px; --ex: 42px; --ey: -16px;" />
+    <circle class="particle" cx="846" cy="245" r="6.5" fill="#b857c7" style="--sx: -676px; --sy: -23px; --w1x: -446px; --w1y: -28px; --w2x: -214px; --w2y: 14px; --ex: 32px; --ey: 16px;" />
+    <circle class="particle" cx="888" cy="196" r="6.5" fill="#cf75de" style="--sx: -718px; --sy: 26px; --w1x: -474px; --w1y: 4px; --w2x: -228px; --w2y: -16px; --ex: 22px; --ey: -14px;" />
+    <circle class="particle" cx="912" cy="204" r="7" fill="#b857c7" style="--sx: -742px; --sy: 18px; --w1x: -490px; --w1y: -10px; --w2x: -236px; --w2y: 12px; --ex: 14px; --ey: -8px;" />
+    <circle class="particle" cx="902" cy="218" r="6.5" fill="#d986e6" style="--sx: -732px; --sy: 4px; --w1x: -484px; --w1y: -16px; --w2x: -232px; --w2y: 14px; --ex: 18px; --ey: 10px;" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 44 68 Q 210 73 375 67" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <rect x="295" y="76" width="368" height="48" rx="18" fill="#f7eef8" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 432 124 Q 422 142 411 157" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 408 147 L 410 158 L 420 154" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="102" y="366" width="136" height="40" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="1032" y="264" width="76" height="40" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="615" y="446" width="545" height="54" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  
+  <g class="speech-bubble-group">
+    <g filter="url(#hand-ink)">
+      <path d="M 852 62 L 976 62 C 988 62 996 70 996 82 L 996 106 C 996 118 988 126 976 126 L 944 126 L 952 146 L 924 126 L 852 126 C 840 126 832 118 832 106 L 832 82 C 832 70 840 62 852 62 Z" fill="#fff8e6" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+    <text class="speech-text" x="914" y="103" text-anchor="middle">好香！</text>
+  </g>
+
+  
+  <g id="labels-layer">
+    <text class="title-text" x="46" y="56">香味怎麼傳到房間另一頭？</text>
+    <text class="label-text" x="479" y="107" text-anchor="middle">香味粒子（看不見，這裡放大畫）</text>
+    <text class="label-text" x="170" y="393" text-anchor="middle">打開的香水</text>
+    <text class="label-text" x="1070" y="291" text-anchor="middle">珀兒</text>
+    <text class="explain-text" x="887" y="480" text-anchor="middle">粒子在空氣中四處飄散 → 傳到鼻子 → 聞到香味</text>
+  </g>
+</svg>

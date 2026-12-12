@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.19  0 0 0 0.045 0" in="noise" result="grain" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="8" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="3" seed="14" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" result="softEdge" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="21" result="pigment" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="pigment" result="pigmentAlpha" />
+      <feComposite in="pigmentAlpha" in2="softEdge" operator="in" result="maskedPigment" />
+      <feBlend in="softEdge" in2="maskedPigment" mode="multiply" />
+    </filter>
+
+    
+    <clipPath id="sun-clip">
+      <rect x="0" y="0" width="220" height="520" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="38" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" letter-spacing="1">我們的太陽系（The Solar System）</text>
+
+  
+  
+  <g id="rocky-label">
+    <rect x="204" y="62" width="318" height="42" rx="16" ry="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="363" y="89" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">岩石行星：表面是堅硬的岩石</text>
+    
+    <path d="M 196 146 Q 196 130 214 130 L 348 130 Q 363 130 363 114 Q 363 130 378 130 L 512 130 Q 530 130 530 146" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="gas-label">
+    <rect x="614" y="62" width="322" height="42" rx="16" ry="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="775" y="89" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">氣體行星：主要由氣體構成</text>
+    
+    <path d="M 556 146 Q 556 130 576 130 L 760 130 Q 775 130 775 114 Q 775 130 790 130 L 974 130 Q 994 130 994 146" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="sun-group" clip-path="url(#sun-clip)">
+    
+    <g filter="url(#hand-ink)" stroke-linecap="round">
+      <path d="M 114 136 L 142 110" stroke="#f39c12" stroke-width="6" />
+      <path d="M 134 176 L 172 158" stroke="#e67e22" stroke-width="6.5" />
+      <path d="M 146 222 L 182 214" stroke="#f5b041" stroke-width="6" />
+      <path d="M 150 270 L 192 270" stroke="#e67e22" stroke-width="7" />
+      <path d="M 146 318 L 182 326" stroke="#f5b041" stroke-width="6" />
+      <path d="M 134 364 L 170 382" stroke="#e67e22" stroke-width="6.5" />
+      <path d="M 112 402 L 138 426" stroke="#f39c12" stroke-width="6" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="-26" cy="268" r="164" fill="#ffca4b" />
+      <path d="M 65 118 A 164 164 0 0 1 65 422 A 145 164 0 0 0 65 118 Z" fill="#f7962e" opacity="0.72" />
+      <circle cx="52" cy="212" r="28" fill="#ffe082" opacity="0.65" />
+    </g>
+
+    
+    <circle cx="-30" cy="270" r="164" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-ink)" />
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 46 244 Q 56 232 66 244" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+      <path d="M 84 244 Q 94 232 104 244" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+      
+      <ellipse cx="42" cy="264" rx="9" ry="5.5" fill="#e86f3a" opacity="0.55" />
+      <ellipse cx="108" cy="264" rx="9" ry="5.5" fill="#e86f3a" opacity="0.55" />
+      
+      <path d="M 62 266 Q 75 282 88 266" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="sun-label">
+    <rect x="14" y="436" width="214" height="66" rx="16" ry="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="121" y="463" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">太陽（Sun）：</text>
+    <text x="121" y="488" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">恆星，自己會發光</text>
+  </g>
+
+  
+  
+  <g id="mercury">
+    <g filter="url(#crayon-fill)">
+      <circle cx="226" cy="269" r="16.5" fill="#c4b8ab" />
+      <path d="M 227 253 A 16 16 0 0 1 227 285 A 12 16 0 0 0 227 253 Z" fill="#9e9082" opacity="0.7" />
+      <circle cx="220" cy="265" r="3" fill="#8e8073" />
+      <circle cx="229" cy="274" r="2.5" fill="#8e8073" />
+    </g>
+    <circle cx="225" cy="270" r="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <rect x="181" y="352" width="88" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="225" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">水星</text>
+    <text x="225" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Mercury）</text>
+  </g>
+
+  
+  <g id="venus">
+    <g filter="url(#crayon-fill)">
+      <circle cx="317" cy="269" r="24.5" fill="#f3ca78" />
+      <path d="M 295 262 Q 316 256 338 263" fill="none" stroke="#dfa64b" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 296 276 Q 318 282 337 275" fill="none" stroke="#dfa64b" stroke-width="4" stroke-linecap="round" />
+      <path d="M 318 246 A 24 24 0 0 1 318 294 A 18 24 0 0 0 318 246 Z" fill="#d99a3e" opacity="0.55" />
+    </g>
+    <circle cx="316" cy="270" r="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <rect x="275" y="352" width="82" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="316" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">金星</text>
+    <text x="316" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Venus）</text>
+  </g>
+
+  
+  <g id="earth">
+    <g filter="url(#crayon-fill)">
+      <circle cx="409" cy="269" r="26.5" fill="#5da0d6" />
+      
+      <path d="M 392 256 Q 402 250 407 259 Q 411 268 401 273 Q 391 271 392 256 Z" fill="#76b554" />
+      <path d="M 413 266 Q 424 263 428 273 Q 425 284 415 283 Q 410 276 413 266 Z" fill="#76b554" />
+      <path d="M 401 284 Q 408 283 411 290 Q 403 293 401 284 Z" fill="#76b554" />
+      
+      <path d="M 396 251 Q 412 248 422 253" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+    </g>
+    <circle cx="408" cy="270" r="26" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <rect x="367" y="352" width="82" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="408" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">地球</text>
+    <text x="408" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Earth）</text>
+  </g>
+
+  
+  <g id="mars">
+    <g filter="url(#crayon-fill)">
+      <circle cx="503" cy="269" r="20.5" fill="#df6f46" />
+      <path d="M 490 264 Q 502 259 514 266 Q 509 275 496 274 Z" fill="#b84b27" opacity="0.7" />
+      <path d="M 496 251 Q 502 249 508 251" fill="none" stroke="#fbf5e8" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <circle cx="502" cy="270" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <rect x="461" y="352" width="82" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="502" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">火星</text>
+    <text x="502" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Mars）</text>
+  </g>
+
+  
+  
+  <g id="jupiter">
+    <g filter="url(#crayon-fill)">
+      <circle cx="613" cy="269" r="50.5" fill="#f0d5ae" />
+      
+      <path d="M 571 244 Q 612 239 653 244" fill="none" stroke="#cc7b49" stroke-width="7" stroke-linecap="round" />
+      <path d="M 564 261 Q 612 257 660 261" fill="none" stroke="#e0a46b" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 565 278 Q 612 275 659 278" fill="none" stroke="#c87444" stroke-width="7.5" stroke-linecap="round" />
+      <path d="M 574 296 Q 612 293 650 296" fill="none" stroke="#dfa36c" stroke-width="6" stroke-linecap="round" />
+      
+      <ellipse cx="631" cy="285" rx="11" ry="7" fill="#c95236" stroke="#a63e26" stroke-width="1.5" />
+    </g>
+    <circle cx="612" cy="270" r="50" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    <rect x="567" y="352" width="90" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="612" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">木星</text>
+    <text x="612" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Jupiter）</text>
+  </g>
+
+  
+  <g id="saturn">
+    
+    <g transform="rotate(-17 748 270)">
+      <path d="M 674 270 A 74 19 0 0 1 822 270" fill="none" stroke="#d9b775" stroke-width="11" filter="url(#crayon-fill)" />
+      <path d="M 674 270 A 74 19 0 0 1 822 270" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="749" cy="269" r="39.5" fill="#edd086" />
+      <path d="M 713 256 Q 748 252 783 256" fill="none" stroke="#d4af59" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 712 283 Q 748 287 784 283" fill="none" stroke="#cfa74e" stroke-width="5.5" stroke-linecap="round" />
+    </g>
+    <circle cx="748" cy="270" r="39" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+
+    
+    <g transform="rotate(-17 748 270)">
+      <path d="M 674 270 A 74 19 0 0 0 822 270" fill="none" stroke="#e6c888" stroke-width="11" filter="url(#crayon-fill)" />
+      <path d="M 684 270 A 64 14 0 0 0 812 270" fill="none" stroke="#c29a52" stroke-width="3" />
+      <path d="M 674 270 A 74 19 0 0 0 822 270" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    </g>
+
+    <rect x="704" y="352" width="88" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="748" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">土星</text>
+    <text x="748" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Saturn）</text>
+  </g>
+
+  
+  <g id="uranus">
+    <g filter="url(#crayon-fill)">
+      <circle cx="863" cy="269" r="30.5" fill="#89ccd6" />
+      <path d="M 836 263 Q 862 259 888 263" fill="none" stroke="#afe1e8" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 864 240 A 30 30 0 0 1 864 300 A 22 30 0 0 0 864 240 Z" fill="#68aeb9" opacity="0.55" />
+    </g>
+    <circle cx="862" cy="270" r="30" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+    <rect x="817" y="352" width="90" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="862" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">天王星</text>
+    <text x="862" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Uranus）</text>
+  </g>
+
+  
+  <g id="neptune">
+    <g filter="url(#crayon-fill)">
+      <circle cx="959" cy="269" r="29.5" fill="#4e80c9" />
+      <path d="M 934 261 Q 958 257 982 261" fill="none" stroke="#6f9ee0" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="951" cy="276" rx="7" ry="4.5" fill="#365fa3" />
+      <path d="M 960 241 A 29 29 0 0 1 960 299 A 21 29 0 0 0 960 241 Z" fill="#355fa3" opacity="0.55" />
+    </g>
+    <circle cx="958" cy="270" r="29" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+    <rect x="913" y="352" width="90" height="62" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="958" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">海王星</text>
+    <text x="958" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="13.5" font-weight="600" fill="#4a3b2f">（Neptune）</text>
+  </g>
+
+  
+  <g id="pluto-and-dwarf-planets">
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="1093" cy="256" r="12.5" fill="#c9d5e3" />
+      <path d="M 1087 254 Q 1093 250 1098 255 Q 1094 261 1087 254 Z" fill="#eef5fc" />
+    </g>
+    <circle cx="1092" cy="257" r="12" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="1058" cy="227" r="5.5" fill="#bdd0e4" />
+      <circle cx="1136" cy="233" r="6.5" fill="#cfe0f0" />
+      <circle cx="1126" cy="288" r="6" fill="#b4c8de" />
+      <circle cx="1064" cy="294" r="5" fill="#d3e3f2" />
+      <circle cx="1156" cy="264" r="4.5" fill="#bed2e6" />
+    </g>
+    <g fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)">
+      <circle cx="1058" cy="227" r="5.5" />
+      <circle cx="1136" cy="233" r="6.5" />
+      <circle cx="1126" cy="288" r="6" />
+      <circle cx="1064" cy="294" r="5" />
+      <circle cx="1156" cy="264" r="4.5" />
+    </g>
+
+    
+    <rect x="1012" y="352" width="176" height="86" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="1100" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">冥王星（Pluto）</text>
+    <text x="1100" y="400" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">和其他矮行星：</text>
+    <text x="1100" y="423" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="15" font-weight="600" fill="#4a3b2f">非常遙遠、非常寒冷</text>
+  </g>
+</svg>

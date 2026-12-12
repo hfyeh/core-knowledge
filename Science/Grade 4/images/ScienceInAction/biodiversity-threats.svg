@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, &#39;Heiti TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="3" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.80
+        0 0 0 0 0.72
+        0 0 0 0.08 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="textured" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="textured" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="8" result="lineNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="lineNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="15" result="paintNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="displacedPaint" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.9 0" in="displacedPaint" />
+    </filter>
+
+    
+    <clipPath id="biodiversity-circle-clip">
+      <circle cx="600" cy="168" r="96" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="600" y="38" text-anchor="middle" font-size="25" font-weight="bold" fill="#4a3b2f" letter-spacing="1">為什麼物種在消失？</text>
+
+  
+  
+  
+  <g clip-path="url(#biodiversity-circle-clip)">
+    
+    <rect x="498" y="66" width="204" height="204" fill="#e6f1e4" filter="url(#watercolor-fill)" />
+    
+    <g filter="url(#watercolor-fill)">
+      <circle cx="535" cy="145" r="46" fill="#9bc488" />
+      <circle cx="600" cy="135" r="52" fill="#88b874" />
+      <circle cx="665" cy="148" r="45" fill="#9bc488" />
+      
+      <ellipse cx="600" cy="242" rx="115" ry="42" fill="#77a864" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M524 222 L528 158 L540 158 L544 222 Z" fill="#9c7252" stroke-width="3" />
+      <path d="M506 160 C498 138, 514 114, 536 116 C558 114, 572 136, 562 160 Z" fill="#7eb069" stroke-width="3" />
+
+      
+      <path d="M652 224 L656 162 L668 162 L672 224 Z" fill="#9c7252" stroke-width="3" />
+      <path d="M634 164 C626 142, 642 120, 664 122 C686 120, 698 142, 688 164 Z" fill="#6fa35b" stroke-width="3" />
+
+      
+      <path d="M593 218 L596 140 L607 140 L610 218 Z" fill="#8c6244" stroke-width="3" />
+      <path d="M566 144 C558 116, 578 92, 602 94 C626 92, 644 116, 636 144 Z" fill="#89bd73" stroke-width="3.2" />
+
+      
+      <g transform="translate(546, 102)">
+        <ellipse cx="0" cy="0" rx="13" ry="9" fill="#6ca8c9" stroke-width="2.8" />
+        <circle cx="9" cy="-5" r="6.5" fill="#6ca8c9" stroke-width="2.8" />
+        <path d="M15 -6 L22 -4 L15 -2 Z" fill="#e69d45" stroke-width="2.2" />
+        <path d="M-12 -1 L-21 -6 L-19 3 Z" fill="#5792b3" stroke-width="2.5" />
+        <path d="M-3 -1 C2 -8, 8 -5, 4 2" fill="#8ec2de" stroke-width="2.2" />
+        <circle cx="11" cy="-6" r="1.4" fill="#4a3b2f" stroke="none" />
+      </g>
+
+      
+      <g transform="translate(646, 105)">
+        <path d="M-2 0 C-15 -14, -22 -2, -13 6 C-20 12, -10 18, -2 6 Z" fill="#f0a848" stroke-width="2.6" />
+        <path d="M2 0 C15 -14, 22 -2, 13 6 C20 12, 10 18, 2 6 Z" fill="#f0a848" stroke-width="2.6" />
+        <ellipse cx="0" cy="3" rx="2.5" ry="9" fill="#5c4738" stroke-width="2.2" />
+        <path d="M-1 -6 Q-6 -13 -9 -12 M1 -6 Q6 -13 9 -12" fill="none" stroke-width="2" />
+      </g>
+
+      
+      <g transform="translate(625, 174)">
+        <ellipse cx="-3" cy="-9" rx="7" ry="4.5" fill="#ffffff" fill-opacity="0.85" stroke-width="2.2" />
+        <ellipse cx="4" cy="-8" rx="6.5" ry="4" fill="#ffffff" fill-opacity="0.85" stroke-width="2.2" />
+        <ellipse cx="0" cy="0" rx="12" ry="8.5" fill="#f2c84b" stroke-width="2.8" />
+        <path d="M-4 -8 L-4 8 M2 -8.5 L2 8.5 M7 -6 L7 6" fill="none" stroke-width="2.6" />
+        <path d="M-12 0 L-16 0" fill="none" stroke-width="2.5" />
+        <circle cx="8" cy="-2" r="1.4" fill="#4a3b2f" stroke="none" />
+      </g>
+
+      
+      <g transform="translate(572, 222)">
+        
+        <path d="M-16 8 C-25 6, -26 16, -14 16" fill="#6fb359" stroke-width="2.8" />
+        <path d="M16 8 C25 6, 26 16, 14 16" fill="#6fb359" stroke-width="2.8" />
+        
+        <ellipse cx="0" cy="4" rx="19" ry="13" fill="#7ec466" stroke-width="3" />
+        <ellipse cx="0" cy="7" rx="11" ry="7" fill="#bfe09b" stroke="none" />
+        
+        <circle cx="-8" cy="-8" r="5.5" fill="#7ec466" stroke-width="2.8" />
+        <circle cx="8" cy="-8" r="5.5" fill="#7ec466" stroke-width="2.8" />
+        <circle cx="-8" cy="-8" r="2.2" fill="#4a3b2f" stroke="none" />
+        <circle cx="8" cy="-8" r="2.2" fill="#4a3b2f" stroke="none" />
+        
+        <path d="M-8 3 Q0 9 8 3" fill="none" stroke-width="2.4" />
+      </g>
+    </g>
+  </g>
+
+  
+  <circle cx="600" cy="168" r="98" fill="none" stroke="#4a3b2f" stroke-width="4.2" filter="url(#hand-drawn-line)" />
+
+  
+  <g filter="url(#hand-drawn-line)">
+    <rect x="377" y="274" width="450" height="38" rx="18" fill="#f3ebd8" transform="translate(2, 2)" />
+    <rect x="375" y="272" width="450" height="38" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="600" y="297" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a3b2f">生物多樣性（biodiversity）：各式各樣的生物</text>
+
+  
+  
+  
+  <g>
+    
+    <g filter="url(#watercolor-fill)">
+      
+      <rect x="78" y="106" width="76" height="38" rx="6" fill="#eab54d" />
+      <rect x="94" y="76" width="42" height="32" rx="4" fill="#f2c86b" />
+      <rect x="70" y="142" width="92" height="22" rx="11" fill="#7a726b" />
+      <path d="M168 110 C182 118, 184 148, 168 160 L158 160 L158 110 Z" fill="#d98a3c" />
+      
+      <path d="M214 162 L218 134 L240 134 L244 162 Z" fill="#a67a58" />
+      <path d="M248 148 L292 124 L298 136 L254 160 Z" fill="#9c704e" />
+      <ellipse cx="298" cy="122" rx="26" ry="18" fill="#8db876" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <rect x="92" y="74" width="42" height="32" rx="4" stroke-width="3.2" />
+      <rect x="100" y="81" width="26" height="18" rx="2" fill="#dcebf2" stroke-width="2.5" />
+      
+      <rect x="76" y="106" width="76" height="36" rx="5" stroke-width="3.4" />
+      <path d="M138 106 L138 88 L144 88" stroke-width="3" />
+      
+      <rect x="68" y="142" width="92" height="22" rx="11" stroke-width="3.5" />
+      <circle cx="84" cy="153" r="6" fill="#b8afa6" stroke-width="2.5" />
+      <circle cx="114" cy="153" r="6" fill="#b8afa6" stroke-width="2.5" />
+      <circle cx="144" cy="153" r="6" fill="#b8afa6" stroke-width="2.5" />
+      
+      <path d="M152 130 L166 130 M152 146 L166 146" stroke-width="3.2" />
+      <path d="M166 108 C182 116, 184 148, 166 162 L159 162 L159 108 Z" stroke-width="3.4" />
+
+      
+      <path d="M210 162 L216 133 L238 133 L244 162 Z" stroke-width="3.2" />
+      <ellipse cx="227" cy="133" rx="11" ry="4" fill="#e6cfa8" stroke-width="2.5" />
+      
+      <path d="M246 148 L290 123 L296 134 L252 160 Z" stroke-width="3.2" />
+      <ellipse cx="249" cy="154" rx="4" ry="7" transform="rotate(-28 249 154)" fill="#e6cfa8" stroke-width="2.5" />
+      <path d="M280 122 C276 106, 296 98, 312 106 C326 112, 324 132, 306 136 C294 140, 282 134, 280 122 Z" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)">
+      <rect x="52" y="188" width="275" height="38" rx="18" fill="#f3ebd8" transform="translate(2, 2)" />
+      <rect x="50" y="186" width="275" height="38" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="187.5" y="211" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a3b2f">棲地喪失（habitat loss）</text>
+
+    
+    <g filter="url(#hand-drawn-line)">
+      <path d="M336 125 L452 144 L454 132 L488 156 L448 171 L450 159 L334 140 Z" fill="#b85c56" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g>
+    
+    <g filter="url(#watercolor-fill)">
+      
+      <rect x="903" y="54" width="16" height="90" rx="8" fill="#fffdf8" />
+      <circle cx="911" cy="150" r="16" fill="#d95b52" />
+      <rect x="907" y="66" width="8" height="78" rx="4" fill="#d95b52" />
+      
+      <path d="M956 164 L972 110 L1126 110 L1142 164 Z" fill="#d99b66" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M903 136 L903 60 A8 8 0 0 1 919 60 L919 136 A16 16 0 1 1 903 136 Z" stroke-width="3.3" />
+      
+      <path d="M924 68 L931 68 M924 84 L930 84 M924 100 L931 100 M924 116 L930 116" stroke-width="2.6" />
+      
+      <path d="M886 84 Q881 74 886 64 Q891 54 886 46" stroke="#b85c56" stroke-width="2.6" />
+      <path d="M938 80 Q933 70 938 60 Q943 50 938 42" stroke="#b85c56" stroke-width="2.6" />
+
+      
+      <path d="M954 164 L970 108 L1124 108 L1140 164 Z" stroke-width="3.4" />
+      <path d="M998 108 L1008 128 L992 146 L1004 164" stroke-width="3" />
+      <path d="M1008 128 L1034 134 L1052 120" stroke-width="2.8" />
+      <path d="M1076 108 L1068 132 L1086 148 L1074 164" stroke-width="3" />
+      <path d="M1034 134 L1042 156" stroke-width="2.6" />
+      <path d="M1086 148 L1116 142" stroke-width="2.6" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)">
+      <rect x="867" y="188" width="290" height="38" rx="18" fill="#f3ebd8" transform="translate(2, 2)" />
+      <rect x="865" y="186" width="290" height="38" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="1010" y="211" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a3b2f">氣候變遷（climate change）</text>
+
+    
+    <g filter="url(#hand-drawn-line)">
+      <path d="M864 125 L748 144 L746 132 L712 156 L752 171 L750 159 L866 140 Z" fill="#b85c56" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g>
+    
+    <g filter="url(#watercolor-fill)">
+      <ellipse cx="190" cy="358" rx="44" ry="30" fill="#c7c979" />
+      <circle cx="170" cy="328" r="13" fill="#c7c979" />
+      <circle cx="210" cy="328" r="13" fill="#c7c979" />
+      <path d="M146 368 C130 364, 128 386, 152 386 Z" fill="#b5b86a" />
+      <path d="M234 368 C250 364, 252 386, 228 386 Z" fill="#b5b86a" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M148 366 C130 360, 126 386, 152 386" fill="#b8ba6c" stroke-width="3.2" />
+      <path d="M232 366 C250 360, 254 386, 228 386" fill="#b8ba6c" stroke-width="3.2" />
+      
+      <ellipse cx="190" cy="356" rx="43" ry="29" fill="#c7c979" stroke-width="3.4" />
+      
+      <circle cx="170" cy="327" r="12" fill="#c7c979" stroke-width="3.2" />
+      <circle cx="210" cy="327" r="12" fill="#c7c979" stroke-width="3.2" />
+      
+      <path d="M160 325 L180 328" stroke-width="2.8" />
+      <path d="M200 328 L220 325" stroke-width="2.8" />
+      <path d="M166 330 L174 335 M174 330 L166 335" stroke-width="2.4" />
+      <path d="M206 330 L214 335 M214 330 L206 335" stroke-width="2.4" />
+      
+      <path d="M174 352 Q182 346 190 352 Q198 358 206 352" fill="none" stroke-width="2.8" />
+      
+      <circle cx="164" cy="364" r="5" fill="#b85c56" stroke-width="2.2" />
+      <circle cx="182" cy="372" r="6" fill="#b85c56" stroke-width="2.2" />
+      <circle cx="204" cy="368" r="5.5" fill="#b85c56" stroke-width="2.2" />
+      <circle cx="218" cy="356" r="4.5" fill="#b85c56" stroke-width="2.2" />
+      <circle cx="192" cy="340" r="4" fill="#b85c56" stroke-width="2" />
+      <circle cx="154" cy="350" r="4" fill="#b85c56" stroke-width="2" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)">
+      <rect x="74" y="424" width="236" height="38" rx="18" fill="#f3ebd8" transform="translate(2, 2)" />
+      <rect x="72" y="422" width="236" height="38" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="190" y="447" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a3b2f">疾病（disease）</text>
+
+    
+    <g filter="url(#hand-drawn-line)">
+      <path d="M276 326 L456 238 L451 227 L494 228 L468 262 L463 251 L283 339 Z" fill="#b85c56" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g>
+    
+    <g filter="url(#hand-drawn-line)">
+      <rect x="385" y="334" width="775" height="162" rx="24" fill="#f4ecda" stroke="#8f7d6b" stroke-width="2.4" stroke-dasharray="10 6" />
+    </g>
+
+    
+    <g>
+      <g filter="url(#watercolor-fill)">
+        
+        <circle cx="445" cy="353" r="11" fill="#362820" />
+        <circle cx="445" cy="376" r="18" fill="#362820" />
+        
+        <circle cx="445" cy="379" r="14" fill="#c4875a" />
+        
+        <path d="M423 448 L427 402 L463 402 L467 448 Z" fill="#88a378" />
+        
+        <path d="M430 448 L430 480 L442 480 L445 456 L448 480 L460 480 L460 448 Z" fill="#6b7a8c" />
+        
+        <rect x="456" y="406" width="26" height="32" rx="3" fill="#f7e39c" />
+      </g>
+
+      <g filter="url(#hand-drawn-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <circle cx="445" cy="353" r="10" fill="#362820" stroke-width="3" />
+        <path d="M429 378 C428 362, 462 362, 461 378" fill="#362820" stroke-width="3" />
+        
+        <circle cx="445" cy="380" r="14" fill="#c4875a" stroke-width="3" />
+        <circle cx="441" cy="378" r="1.6" fill="#4a3b2f" stroke="none" />
+        <circle cx="450" cy="378" r="1.6" fill="#4a3b2f" stroke="none" />
+        <path d="M441 385 Q445.5 389 450 385" fill="none" stroke-width="2.2" />
+        
+        <path d="M423 446 L427 401 L463 401 L467 446 Z" fill="#88a378" stroke-width="3" />
+        <path d="M445 401 L445 446" fill="none" stroke-width="2.4" />
+        
+        <path d="M430 446 L430 480 L442 480 L445 456 L448 480 L460 480 L460 446 Z" fill="#6b7a8c" stroke-width="3" />
+        
+        <path d="M427 408 L442 424 L456 422" fill="none" stroke="#c4875a" stroke-width="5.5" />
+        <path d="M427 408 L442 424 L456 422" fill="none" stroke-width="2.8" />
+        <rect x="456" y="405" width="26" height="32" rx="3" fill="#f7e39c" stroke-width="2.8" />
+        <path d="M461 413 L476 413 M461 420 L476 420 M461 427 L472 427" fill="none" stroke-width="2" />
+      </g>
+    </g>
+
+    
+    <g>
+      <g filter="url(#watercolor-fill)">
+        <rect x="556" y="416" width="12" height="64" fill="#8c6244" />
+        <rect x="514" y="366" width="96" height="52" rx="6" fill="#deb887" />
+      </g>
+      <g filter="url(#hand-drawn-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="556" y="416" width="12" height="64" fill="#8c6244" stroke-width="3" />
+        <rect x="514" y="366" width="96" height="52" rx="6" fill="#deb887" stroke-width="3.2" />
+      </g>
+      <text x="562" y="399" text-anchor="middle" font-size="19" font-weight="bold" fill="#4a3b2f" letter-spacing="2">保護區</text>
+    </g>
+
+    
+    <g>
+      <g filter="url(#watercolor-fill)">
+        
+        <path d="M632 480 C636 462, 668 462, 672 480 Z" fill="#8c6244" />
+        
+        <path d="M652 468 L652 436" stroke="#7a5438" stroke-width="4" />
+        <ellipse cx="644" cy="436" rx="10" ry="6" fill="#7cb368" />
+        <ellipse cx="660" cy="432" rx="10" ry="6" fill="#8bc276" />
+        
+        <circle cx="708" cy="388" r="14" fill="#f0c39e" />
+        <path d="M690 450 L694 408 L724 408 L728 450 Z" fill="#db885c" />
+        <path d="M686 450 L678 476 L694 476 L706 458 L718 478 L730 476 L724 450 Z" fill="#5e8299" />
+      </g>
+
+      <g filter="url(#hand-drawn-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M632 480 C636 462, 668 462, 672 480 Z" fill="#8c6244" stroke-width="3" />
+        <path d="M652 468 L652 434" fill="none" stroke-width="3.2" />
+        <path d="M652 440 C642 442, 634 434, 642 428 C648 424, 652 434, 652 440 Z" fill="#7cb368" stroke-width="2.6" />
+        <path d="M652 435 C662 437, 670 429, 662 423 C656 419, 652 429, 652 435 Z" fill="#8bc276" stroke-width="2.6" />
+
+        
+        <circle cx="708" cy="388" r="14" fill="#f0c39e" stroke-width="3" />
+        <path d="M694 386 C694 368, 722 368, 722 386 C718 378, 700 378, 694 386 Z" fill="#4a3728" stroke-width="2.8" />
+        <circle cx="703" cy="387" r="1.6" fill="#4a3b2f" stroke="none" />
+        <circle cx="712" cy="387" r="1.6" fill="#4a3b2f" stroke="none" />
+        <path d="M703 394 Q707.5 398 712 394" fill="none" stroke-width="2.2" />
+
+        
+        <path d="M690 448 L694 407 L724 407 L728 448 Z" fill="#db885c" stroke-width="3" />
+        <path d="M690 448 L678 478 L694 478 L706 458 L716 478 L730 478 L724 448 Z" fill="#5e8299" stroke-width="3" />
+        
+        <path d="M694 416 L678 438 L666 446" fill="none" stroke="#f0c39e" stroke-width="5.5" />
+        <path d="M694 416 L678 438 L666 446" fill="none" stroke-width="2.8" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)">
+      <rect x="764" y="376" width="376" height="76" rx="20" fill="#e8dec8" transform="translate(2, 2)" />
+      <rect x="762" y="374" width="376" height="76" rx="20" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="950" y="405" text-anchor="middle" font-size="19" font-weight="bold" fill="#4a3b2f">保育（conservation）：</text>
+    <text x="950" y="434" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a3b2f">了解威脅，保護生物</text>
+  </g>
+</svg>

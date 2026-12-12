@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="4" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.65  0 0 0 0 0.56  0 0 0 0 0.44  0 0 0 0.065 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="11" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="23" result="brushNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="brushNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="shiftedFill" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="9" result="pigmentGrain" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0.84" in="pigmentGrain" result="pigmentAlpha" />
+      <feComposite operator="in" in="shiftedFill" in2="pigmentAlpha" />
+    </filter>
+
+    
+    <g id="sick-thermometer">
+      <g transform="rotate(-38)">
+        
+        <g filter="url(#watercolor-fill)">
+          <rect x="-5" y="-22" width="10" height="32" rx="5" fill="#ffffff" />
+          <circle cx="0" cy="13" r="8" fill="#e85d4a" />
+          <rect x="-2.5" y="-12" width="5" height="24" rx="2" fill="#e85d4a" />
+        </g>
+        
+        <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M -5 -17 L -5 6 A 8 8 0 1 0 5 6 L 5 -17 A 5 5 0 0 0 -5 -17 Z" />
+          <line x1="2" y1="-11" x2="5" y2="-11" stroke-width="2.2" />
+          <line x1="2" y1="-5" x2="5" y2="-5" stroke-width="2.2" />
+          <line x1="2" y1="1" x2="5" y2="1" stroke-width="2.2" />
+        </g>
+      </g>
+    </g>
+
+    
+    <marker id="arrow-brown" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#4a3b2f" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#d97b29" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#3d916b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#5b6ec2" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#d8c8ae" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="462" y="10" width="276" height="44" rx="20" fill="#f7e3b5" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="462" y="10" width="276" height="44" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="40" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f">個人化醫療</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="176" y="75" width="118" height="27" rx="12" fill="#efe2c8" />
+    <rect x="302" y="75" width="96" height="27" rx="12" fill="#efe2c8" />
+    <rect x="408" y="75" width="96" height="27" rx="12" fill="#efe2c8" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="2.5" fill="none">
+    <rect x="176" y="75" width="118" height="27" rx="12" />
+    <rect x="302" y="75" width="96" height="27" rx="12" />
+    <rect x="408" y="75" width="96" height="27" rx="12" />
+  </g>
+  <text x="235" y="94" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f">基因（genes）</text>
+  <text x="350" y="94" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f">住在哪裡</text>
+  <text x="456" y="94" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f">生活方式</text>
+
+  
+  
+  <use href="#sick-thermometer" x="40" y="108" />
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 65 186 C 65 168 131 168 131 186 L 134 196 L 62 196 Z" fill="#f5a642" />
+    <path d="M 67 180 L 129 180 L 131 187 L 65 187 Z" fill="#ffd885" />
+    
+    <circle cx="75" cy="144" r="5.5" fill="#e0a370" />
+    <circle cx="121" cy="144" r="5.5" fill="#e0a370" />
+    <circle cx="98" cy="142" r="23" fill="#e0a370" />
+    
+    <path d="M 74 138 C 72 117 124 117 122 138 L 116 128 L 106 132 L 98 124 L 89 132 L 80 127 Z" fill="#3b2b20" />
+    
+    <ellipse cx="83" cy="148" rx="4.5" ry="3" fill="#e87a64" />
+    <ellipse cx="113" cy="148" rx="4.5" ry="3" fill="#e87a64" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 64 195 C 65 168 131 168 132 195" />
+    <circle cx="98" cy="142" r="23" />
+    <path d="M 75 136 C 73 115 123 115 121 136 L 115 127 L 106 131 L 98 123 L 89 131 L 81 127 Z" />
+    
+    <path d="M 84 136 L 91 139" stroke-width="2.6" />
+    <path d="M 112 136 L 105 139" stroke-width="2.6" />
+    <circle cx="88" cy="143" r="1.8" fill="#4a3b2f" />
+    <circle cx="108" cy="143" r="1.8" fill="#4a3b2f" />
+    <path d="M 92 154 Q 98 150 104 154" stroke-width="2.6" />
+  </g>
+  <text x="98" y="210" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">小男孩</text>
+
+  
+  
+  <g filter="url(#watercolor-fill)" stroke-width="4" stroke-linecap="round">
+    <line x1="223" y1="122" x2="247" y2="122" stroke="#f28c38" />
+    <line x1="227" y1="134" x2="243" y2="134" stroke="#4a90d9" />
+    <line x1="227" y1="150" x2="243" y2="150" stroke="#f28c38" />
+    <line x1="223" y1="162" x2="247" y2="162" stroke="#4a90d9" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round">
+    <path d="M 221 114 C 221 132 249 136 249 152 C 249 162 244 167 241 170" />
+    <path d="M 249 114 C 249 132 221 136 221 152 C 221 162 226 167 229 170" />
+    <line x1="224" y1="122" x2="246" y2="122" stroke-width="2.4" />
+    <line x1="224" y1="162" x2="246" y2="162" stroke-width="2.4" />
+  </g>
+  <text x="235" y="191" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">基因組合一</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <polygon points="325,138 342,122 359,138" fill="#e5735c" />
+    <rect x="328" y="138" width="28" height="22" fill="#ffe4a3" />
+    <path d="M 322 162 Q 336 155 350 162 Q 364 169 378 162 L 378 171 L 322 171 Z" fill="#6ab5e8" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="324,138 342,121 360,138" />
+    <polyline points="328,138 328,158 356,158 356,138" />
+    <rect x="338" y="146" width="8" height="12" />
+    <path d="M 320 162 Q 334 155 348 162 Q 362 169 376 162" />
+    <path d="M 324 170 Q 338 164 352 170 Q 364 175 375 170" stroke-width="2.5" />
+  </g>
+  <text x="350" y="191" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">住海邊</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 426 146 L 436 135 L 446 143 L 458 145 C 462 146 463 152 459 153 L 425 153 Z" fill="#eb6b56" />
+    
+    <ellipse cx="473" cy="153" rx="14" ry="8" fill="#ffffff" />
+    <circle cx="470" cy="151" r="5" fill="#68b86b" />
+    <circle cx="477" cy="153" r="4" fill="#f2994a" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 426 146 L 436 135 L 446 143 L 458 145 C 462 146 463 153 459 153 L 425 153 Z" />
+    <line x1="425" y1="150" x2="460" y2="150" stroke-width="2" />
+    <ellipse cx="473" cy="153" rx="14" ry="8" />
+    <circle cx="470" cy="151" r="4.5" />
+  </g>
+  <text x="456" y="191" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">愛運動</text>
+
+
+  
+  
+  <use href="#sick-thermometer" x="40" y="245" />
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <circle cx="98" cy="249" r="10" fill="#6b442a" />
+    <path d="M 73 284 C 71 258 125 258 123 284 L 125 304 L 71 304 Z" fill="#6b442a" />
+    
+    <path d="M 64 326 C 66 306 130 306 132 326 L 134 334 L 62 334 Z" fill="#6bb592" />
+    
+    <circle cx="98" cy="280" r="22" fill="#f7d3ba" />
+    
+    <path d="M 76 277 C 79 260 117 260 120 277 C 110 270 90 270 76 277 Z" fill="#6b442a" />
+    
+    <ellipse cx="84" cy="286" rx="4.5" ry="3" fill="#e87a64" />
+    <ellipse cx="112" cy="286" rx="4.5" ry="3" fill="#e87a64" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="98" cy="249" r="9.5" />
+    <path d="M 64 333 C 66 306 130 306 132 333" />
+    <circle cx="98" cy="280" r="22" />
+    <path d="M 76 277 C 80 260 116 260 120 277" />
+    
+    <path d="M 85 275 L 91 278" stroke-width="2.6" />
+    <path d="M 111 275 L 105 278" stroke-width="2.6" />
+    <circle cx="88" cy="282" r="1.8" fill="#4a3b2f" />
+    <circle cx="108" cy="282" r="1.8" fill="#4a3b2f" />
+    <path d="M 93 292 Q 98 289 103 292" stroke-width="2.6" />
+  </g>
+  <text x="98" y="349" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">年輕女性</text>
+
+  
+  
+  <g filter="url(#watercolor-fill)" stroke-width="4" stroke-linecap="round">
+    <line x1="223" y1="260" x2="247" y2="260" stroke="#5cb58c" />
+    <line x1="227" y1="272" x2="243" y2="272" stroke="#9b72cf" />
+    <line x1="227" y1="288" x2="243" y2="288" stroke="#5cb58c" />
+    <line x1="223" y1="300" x2="247" y2="300" stroke="#9b72cf" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round">
+    <path d="M 221 252 C 221 270 249 274 249 290 C 249 300 244 305 241 308" />
+    <path d="M 249 252 C 249 270 221 274 221 290 C 221 300 226 305 229 308" />
+    <line x1="224" y1="260" x2="246" y2="260" stroke-width="2.4" />
+    <line x1="224" y1="300" x2="246" y2="300" stroke-width="2.4" />
+  </g>
+  <text x="235" y="329" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">基因組合二</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="328" y="256" width="22" height="48" rx="2" fill="#8bb5d9" />
+    <rect x="352" y="268" width="20" height="36" rx="2" fill="#b8c9d9" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="328" y="256" width="22" height="48" rx="2" />
+    <rect x="352" y="268" width="20" height="36" rx="2" />
+    
+    <line x1="334" y1="265" x2="337" y2="265" stroke-width="2.5" />
+    <line x1="342" y1="265" x2="345" y2="265" stroke-width="2.5" />
+    <line x1="334" y1="275" x2="337" y2="275" stroke-width="2.5" />
+    <line x1="342" y1="275" x2="345" y2="275" stroke-width="2.5" />
+    <line x1="334" y1="285" x2="337" y2="285" stroke-width="2.5" />
+    <line x1="342" y1="285" x2="345" y2="285" stroke-width="2.5" />
+    <line x1="358" y1="277" x2="361" y2="277" stroke-width="2.5" />
+    <line x1="365" y1="277" x2="368" y2="277" stroke-width="2.5" />
+    <line x1="358" y1="287" x2="361" y2="287" stroke-width="2.5" />
+    <line x1="365" y1="287" x2="368" y2="287" stroke-width="2.5" />
+  </g>
+  <text x="350" y="329" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">住城市</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 442 262 A 14 14 0 1 0 455 283 A 11 11 0 1 1 442 262 Z" fill="#f7cf65" />
+    
+    <rect x="462" y="282" width="18" height="19" rx="3" fill="#d98a5f" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 442 262 A 14 14 0 1 0 455 283 A 11 11 0 1 1 442 262 Z" />
+    <rect x="462" y="282" width="18" height="19" rx="3" />
+    <path d="M 480 286 C 486 286 486 296 480 296" />
+    <path d="M 467 276 Q 465 271 468 267" stroke-width="2.2" />
+    <path d="M 474 276 Q 472 271 475 267" stroke-width="2.2" />
+  </g>
+  <text x="456" y="329" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">常熬夜</text>
+
+
+  
+  
+  <use href="#sick-thermometer" x="40" y="382" />
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 64 463 C 66 443 130 443 132 463 L 134 471 L 62 471 Z" fill="#8896d6" />
+    
+    <circle cx="75" cy="412" r="8" fill="#eae6df" />
+    <circle cx="121" cy="412" r="8" fill="#eae6df" />
+    
+    <circle cx="98" cy="417" r="22" fill="#9c623e" />
+    
+    <path d="M 88 426 Q 98 421 108 426 Q 98 431 88 426 Z" fill="#eae6df" />
+    
+    <ellipse cx="83" cy="422" rx="4.2" ry="2.8" fill="#d96b59" />
+    <ellipse cx="113" cy="422" rx="4.2" ry="2.8" fill="#d96b59" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 64 470 C 66 443 130 443 132 470" />
+    <path d="M 76 413 C 69 412 69 402 78 402" />
+    <path d="M 120 413 C 127 412 127 402 118 402" />
+    <circle cx="98" cy="417" r="22" />
+    
+    <circle cx="89" cy="416" r="6" stroke-width="2.4" />
+    <circle cx="107" cy="416" r="6" stroke-width="2.4" />
+    <line x1="95" y1="416" x2="101" y2="416" stroke-width="2.4" />
+    
+    <path d="M 84 408 L 91 410" stroke-width="2.4" />
+    <path d="M 112 408 L 105 410" stroke-width="2.4" />
+    <path d="M 89 426 Q 98 422 107 426" stroke-width="2.8" />
+  </g>
+  <text x="98" y="486" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">老爺爺</text>
+
+  
+  
+  <g filter="url(#watercolor-fill)" stroke-width="4" stroke-linecap="round">
+    <line x1="223" y1="398" x2="247" y2="398" stroke="#e05a4f" />
+    <line x1="227" y1="410" x2="243" y2="410" stroke="#f2c14e" />
+    <line x1="227" y1="426" x2="243" y2="426" stroke="#e05a4f" />
+    <line x1="223" y1="438" x2="247" y2="438" stroke="#f2c14e" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round">
+    <path d="M 221 390 C 221 408 249 412 249 428 C 249 438 244 443 241 446" />
+    <path d="M 249 390 C 249 408 221 412 221 428 C 221 438 226 443 229 446" />
+    <line x1="224" y1="398" x2="246" y2="398" stroke-width="2.4" />
+    <line x1="224" y1="438" x2="246" y2="438" stroke-width="2.4" />
+  </g>
+  <text x="235" y="467" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">基因組合三</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <polygon points="322,442 346,404 368,442" fill="#89bd7e" />
+    <polygon points="344,442 364,414 380,442" fill="#6ca362" />
+    <polygon points="332,426 344,415 356,426" fill="#d9825b" />
+    <rect x="335" y="426" width="18" height="16" fill="#fff0c9" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="322,442 343,406 353,421" />
+    <polyline points="354,424 364,412 379,442" />
+    <polygon points="332,427 344,416 356,427" />
+    <rect x="335" y="427" width="18" height="15" />
+  </g>
+  <text x="350" y="467" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">住山區</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 426 426 L 435 416 L 445 423 L 457 425 C 460 426 461 432 457 433 L 425 433 Z" fill="#6fa3d2" />
+    
+    <path d="M 462 424 L 486 424 C 485 435 463 435 462 424 Z" fill="#f2b866" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 426 426 L 435 416 L 445 423 L 457 425 C 460 426 461 433 457 433 L 425 433 Z" />
+    <path d="M 462 424 L 486 424 C 485 436 463 436 462 424 Z" />
+    <path d="M 470 418 Q 468 413 471 409" stroke-width="2.2" />
+    <path d="M 478 418 Q 476 413 479 409" stroke-width="2.2" />
+  </g>
+  <text x="456" y="467" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#4a3b2f">早起散步</text>
+
+
+  
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round">
+    <path d="M 510 152 Q 555 162 596 248" marker-end="url(#arrow-brown)" />
+    <path d="M 510 285 L 592 285" marker-end="url(#arrow-brown)" />
+    <path d="M 510 418 Q 555 408 596 322" marker-end="url(#arrow-brown)" />
+  </g>
+
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 634 366 C 636 286 732 286 734 366 Z" fill="#ffffff" />
+    
+    <path d="M 668 286 L 684 316 L 700 286 Z" fill="#d9e6f2" />
+    
+    <circle cx="684" cy="252" r="24" fill="#3b2b20" />
+    <circle cx="684" cy="257" r="21" fill="#f5cca8" />
+    <path d="M 663 253 C 666 235 702 235 705 253 C 696 245 674 245 663 253 Z" fill="#3b2b20" />
+    
+    <rect x="640" y="324" width="26" height="34" rx="4" transform="rotate(-14 653 341)" fill="#f5a642" />
+    <rect x="671" y="320" width="26" height="34" rx="4" fill="#6bb592" />
+    <rect x="702" y="324" width="26" height="34" rx="4" transform="rotate(14 715 341)" fill="#8896d6" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="684" cy="257" r="21" />
+    <path d="M 663 254 C 664 233 704 233 705 254" />
+    <circle cx="676" cy="257" r="5.5" stroke-width="2.4" />
+    <circle cx="692" cy="257" r="5.5" stroke-width="2.4" />
+    <line x1="681.5" y1="257" x2="686.5" y2="257" stroke-width="2.4" />
+    <circle cx="676" cy="257" r="1.5" fill="#4a3b2f" />
+    <circle cx="692" cy="257" r="1.5" fill="#4a3b2f" />
+    <path d="M 679 268 Q 684 272 689 268" stroke-width="2.5" />
+    
+    <path d="M 634 366 C 636 286 732 286 734 366" />
+    <polyline points="668,287 684,316 700,287" stroke-width="2.6" />
+    <polyline points="664,291 672,308 684,316" stroke-width="2.4" />
+    <polyline points="704,291 696,308 684,316" stroke-width="2.4" />
+    
+    <rect x="640" y="324" width="26" height="34" rx="4" transform="rotate(-14 653 341)" stroke-width="2.8" />
+    <rect x="671" y="320" width="26" height="34" rx="4" stroke-width="2.8" />
+    <rect x="702" y="324" width="26" height="34" rx="4" transform="rotate(14 715 341)" stroke-width="2.8" />
+    
+    <line x1="677" y1="330" x2="691" y2="330" stroke-width="2.2" />
+    <line x1="677" y1="338" x2="691" y2="338" stroke-width="2.2" />
+  </g>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="602" y="378" width="164" height="54" rx="16" fill="#fff8eb" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="602" y="378" width="164" height="54" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="684" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f">穿實驗袍的研究員</text>
+  <text x="684" y="422" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f">看著三份資料</text>
+
+
+  
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round">
+    <path d="M 762 248 Q 804 162 848 152" marker-end="url(#arrow-brown)" />
+    <path d="M 766 285 L 848 285" marker-end="url(#arrow-brown)" />
+    <path d="M 762 322 Q 804 408 848 418" marker-end="url(#arrow-brown)" />
+  </g>
+
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="875" y="114" width="32" height="12" rx="4" fill="#fff8eb" />
+    <rect x="870" y="126" width="42" height="54" rx="10" fill="#f59b42" />
+    <rect x="876" y="138" width="30" height="24" rx="4" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="875" y="114" width="32" height="12" rx="4" />
+    <rect x="870" y="126" width="42" height="54" rx="10" />
+    <rect x="876" y="138" width="30" height="24" rx="4" stroke-width="2.2" />
+    <line x1="883" y1="147" x2="899" y2="147" stroke-width="2.4" />
+    <line x1="883" y1="154" x2="895" y2="154" stroke-width="2.4" />
+  </g>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="875" y="251" width="32" height="12" rx="4" fill="#fff8eb" />
+    <rect x="870" y="263" width="42" height="54" rx="10" fill="#5cb58c" />
+    <rect x="876" y="275" width="30" height="24" rx="4" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="875" y="251" width="32" height="12" rx="4" />
+    <rect x="870" y="263" width="42" height="54" rx="10" />
+    <rect x="876" y="275" width="30" height="24" rx="4" stroke-width="2.2" />
+    <line x1="883" y1="284" x2="899" y2="284" stroke-width="2.4" />
+    <line x1="883" y1="291" x2="895" y2="291" stroke-width="2.4" />
+  </g>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="875" y="388" width="32" height="12" rx="4" fill="#fff8eb" />
+    <rect x="870" y="400" width="42" height="54" rx="10" fill="#7b8cd6" />
+    <rect x="876" y="412" width="30" height="24" rx="4" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="875" y="388" width="32" height="12" rx="4" />
+    <rect x="870" y="400" width="42" height="54" rx="10" />
+    <rect x="876" y="412" width="30" height="24" rx="4" stroke-width="2.2" />
+    <line x1="883" y1="421" x2="899" y2="421" stroke-width="2.4" />
+    <line x1="883" y1="428" x2="895" y2="428" stroke-width="2.4" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 926 132 C 942 132 940 272 956 285 C 940 298 942 438 926 438" />
+  </g>
+  <g filter="url(#watercolor-fill)">
+    <rect x="968" y="236" width="206" height="98" rx="22" fill="#f7e3b5" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="968" y="236" width="206" height="98" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="1071" y="276" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">為每個人</text>
+  <text x="1071" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">量身設計的藥</text>
+
+
+  
+  <g filter="url(#hand-drawn-ink)" fill="none" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 885 110 C 875 74 850 64 810 64 L 145 64 C 115 64 104 75 100 108" stroke="#d97b29" marker-end="url(#arrow-orange)" />
+
+    
+    <path d="M 878 247 C 865 224 845 218 815 218 L 155 218 C 132 218 122 232 116 254" stroke="#3d916b" marker-end="url(#arrow-green)" />
+
+    
+    <path d="M 885 458 C 875 484 850 491 810 491 L 145 491 C 122 491 114 484 109 472" stroke="#5b6ec2" marker-end="url(#arrow-blue)" />
+  </g>
+
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="240" y="505" width="720" height="44" rx="22" fill="#f7e3b5" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="240" y="505" width="720" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">一樣的病，不一樣的人 → 不一樣的藥</text>
+</svg>

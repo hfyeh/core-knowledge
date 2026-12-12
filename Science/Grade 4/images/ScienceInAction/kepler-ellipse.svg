@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">克卜勒：行星的軌道是橢圓形</title>
+  <desc id="desc">給四年級學生的手繪風科學圖解，說明行星繞太陽運行的軌道是橢圓形，太陽位於偏左的焦點而非正中心，且行星離太陽近時走得快、離太陽遠時走得慢。</desc>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.78
+        0 0 0 0 0.71
+        0 0 0 0 0.58
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-soft">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="19" result="softNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="3" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="34" y="22" width="468" height="54" rx="18" fill="#f5e6c8" transform="translate(3, 3)" />
+    <rect x="34" y="22" width="468" height="54" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+  <text x="268" y="58" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="29" font-weight="700" fill="#4a3b2f" letter-spacing="1">克卜勒：行星的軌道是橢圓形</text>
+
+  
+  <g filter="url(#hand-drawn-soft)">
+    <path d="M 855 88 Q 830 106 802 122" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 813 123 L 800 123 L 806 111" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="995" y="76" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="600" fill="#6b5645">為了看清楚，形狀畫得比較扁</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <ellipse cx="645" cy="255" rx="325" ry="145" fill="none" stroke="#dfd1b8" stroke-width="10" />
+    
+    <ellipse cx="645" cy="255" rx="325" ry="145" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-dasharray="14 8" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-soft)">
+    <line x1="515" y1="255" x2="632" y2="255" stroke="#8c7561" stroke-width="2.5" stroke-dasharray="6 6" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-soft)">
+    <path d="M 636 246 L 654 264 M 654 246 L 636 264" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    
+    <rect x="609" y="192" width="72" height="36" rx="13" fill="#fffdf7" transform="translate(2, 2)" />
+    <rect x="609" y="192" width="72" height="36" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="645" y="217" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">中心</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <circle cx="468" cy="258" r="36" fill="#f7be38" filter="url(#crayon-texture)" />
+    <circle cx="466" cy="256" r="28" fill="#fad66b" opacity="0.7" />
+    
+    <path d="M 465 204 L 465 213
+             M 465 297 L 465 306
+             M 414 255 L 423 255
+             M 507 255 L 516 255
+             M 429 219 L 436 226
+             M 494 284 L 501 291
+             M 501 219 L 494 226
+             M 436 284 L 429 291" stroke="#e58e26" stroke-width="5" stroke-linecap="round" />
+    <path d="M 465 204 L 465 213
+             M 465 297 L 465 306
+             M 414 255 L 423 255
+             M 507 255 L 516 255
+             M 429 219 L 436 226
+             M 494 284 L 501 291
+             M 501 219 L 494 226
+             M 436 284 L 429 291" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <circle cx="465" cy="255" r="36" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <circle cx="454" cy="250" r="3.2" fill="#4a3b2f" />
+    <circle cx="476" cy="250" r="3.2" fill="#4a3b2f" />
+    <ellipse cx="448" cy="258" rx="4.5" ry="2.5" fill="#e67e51" opacity="0.65" />
+    <ellipse cx="482" cy="258" rx="4.5" ry="2.5" fill="#e67e51" opacity="0.65" />
+    <path d="M 458 261 Q 465 268 472 261" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-soft)">
+    <path d="M 468 326 L 466 311" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 461 317 L 466 309 L 472 316" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="383" y="328" width="176" height="40" rx="14" fill="#fff3d6" transform="translate(2, 2)" />
+    <rect x="383" y="328" width="176" height="40" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="471" y="355" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">太陽不在正中間</text>
+
+  
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 294 202 Q 281 260 295 316 L 285 318 L 303 340 L 315 313 L 305 315 Q 292 260 304 204 Z" fill="#eb6b47" transform="translate(2, 2)" />
+    <path d="M 294 202 Q 281 260 295 316 L 285 318 L 303 340 L 315 313 L 305 315 Q 292 260 304 204 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <circle cx="322" cy="257" r="17" fill="#5da9c9" filter="url(#crayon-texture)" />
+    <path d="M 307 251 Q 320 245 333 252" fill="none" stroke="#a8dce8" stroke-width="4" stroke-linecap="round" />
+    <circle cx="320" cy="255" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  
+  <g filter="url(#hand-drawn-soft)">
+    <rect x="24" y="232" width="234" height="46" rx="15" fill="#fde4dc" transform="translate(2, 2)" />
+    <rect x="24" y="232" width="234" height="46" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="141" y="262" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">離太陽近：走得快</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 612 424 L 664 424 L 664 416 L 684 429 L 664 442 L 664 434 L 612 434 Z" fill="#f09848" transform="translate(2, 2)" />
+    <path d="M 612 424 L 664 424 L 664 416 L 684 429 L 664 442 L 664 434 L 612 434 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <circle cx="647" cy="402" r="17" fill="#5da9c9" filter="url(#crayon-texture)" />
+    <path d="M 632 396 Q 645 390 658 397" fill="none" stroke="#a8dce8" stroke-width="4" stroke-linecap="round" />
+    <circle cx="645" cy="400" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 995 278 L 995 250 L 986 250 L 1000 230 L 1014 250 L 1005 250 L 1005 278 Z" fill="#f3b856" transform="translate(2, 2)" />
+    <path d="M 995 278 L 995 250 L 986 250 L 1000 230 L 1014 250 L 1005 250 L 1005 278 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <circle cx="972" cy="257" r="17" fill="#5da9c9" filter="url(#crayon-texture)" />
+    <path d="M 957 251 Q 970 245 983 252" fill="none" stroke="#a8dce8" stroke-width="4" stroke-linecap="round" />
+    <circle cx="970" cy="255" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  
+  <g filter="url(#hand-drawn-soft)">
+    <rect x="1022" y="218" width="154" height="72" rx="15" fill="#fef3d8" transform="translate(2, 2)" />
+    <rect x="1022" y="218" width="154" height="72" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="1099" y="248" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">離太陽遠：</text>
+  <text x="1099" y="276" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">走得慢</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 678 86 L 626 86 L 626 94 L 606 81 L 626 68 L 626 76 L 678 76 Z" fill="#f09848" transform="translate(2, 2)" />
+    <path d="M 678 86 L 626 86 L 626 94 L 606 81 L 626 68 L 626 76 L 678 76 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <circle cx="647" cy="112" r="17" fill="#5da9c9" filter="url(#crayon-texture)" />
+    <path d="M 632 106 Q 645 100 658 107" fill="none" stroke="#a8dce8" stroke-width="4" stroke-linecap="round" />
+    <circle cx="645" cy="110" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="30" y="382" width="352" height="154" rx="18" fill="#fffdf8" transform="translate(3, 3)" />
+    <rect x="30" y="382" width="352" height="154" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <circle cx="114" cy="444" r="34" fill="#b7dfd0" filter="url(#crayon-texture)" />
+    <circle cx="112" cy="442" r="34" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <ellipse cx="272" cy="444" rx="60" ry="25" fill="#f4c79e" filter="url(#crayon-texture)" />
+    <ellipse cx="270" cy="442" rx="60" ry="25" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="112" y="514" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">圓形</text>
+  <text x="270" y="514" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">橢圓形（ellipse）</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 1042 548 Q 1046 492 1086 488 L 1126 488 Q 1162 492 1168 548 Z" fill="#6ca6bd" transform="translate(2, 2)" />
+    <path d="M 1042 548 Q 1046 492 1086 488 L 1126 488 Q 1162 492 1168 548" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+
+    
+    <path d="M 1054 504 Q 1026 484 1012 454" fill="none" stroke="#6ca6bd" stroke-width="15" stroke-linecap="round" />
+    <path d="M 1054 504 Q 1026 484 1012 454" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="1008" cy="447" r="9" fill="#dca377" />
+    <path d="M 1005 440 L 997 427" stroke="#dca377" stroke-width="6" stroke-linecap="round" />
+    <circle cx="1008" cy="447" r="9" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 1005 440 L 997 427" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="1097" y="472" width="18" height="20" rx="6" fill="#dca377" />
+    <path d="M 1098 474 L 1098 490 M 1114 474 L 1114 490" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <ellipse cx="1107" cy="443" rx="31" ry="33" fill="#e2ab80" transform="translate(2, 2)" />
+    <ellipse cx="1105" cy="441" rx="31" ry="33" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+
+    
+    <path d="M 1074 438
+             Q 1068 416 1084 405
+             Q 1095 394 1112 397
+             Q 1132 396 1138 414
+             Q 1142 428 1135 438
+             Q 1126 420 1110 421
+             Q 1092 418 1074 438 Z" fill="#3f2e22" />
+    <path d="M 1074 438
+             Q 1068 416 1084 405
+             Q 1095 394 1112 397
+             Q 1132 396 1138 414
+             Q 1142 428 1135 438
+             Q 1126 420 1110 421
+             Q 1092 418 1074 438 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+
+    
+    <circle cx="1094" cy="441" r="3" fill="#4a3b2f" />
+    <circle cx="1115" cy="441" r="3" fill="#4a3b2f" />
+    <path d="M 1097 454 Q 1105 462 1113 454" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-soft)">
+    <rect x="932" y="494" width="88" height="36" rx="12" fill="#fffdf7" transform="translate(2, 2)" />
+    <rect x="932" y="494" width="88" height="36" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="976" y="519" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">丹尼爾</text>
+</svg>

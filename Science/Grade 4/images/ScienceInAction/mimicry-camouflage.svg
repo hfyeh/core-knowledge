@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="8" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="5" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="lens-clip">
+      <circle cx="932" cy="292" r="64" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#d8c8ae" filter="url(#paper-texture)" />
+
+  
+  <line x1="600" y1="22" x2="600" y2="498" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+
+  
+  
+  
+  <g id="left-mimicry">
+    
+    <rect x="168" y="24" width="268" height="50" rx="18" fill="#fae4bc" filter="url(#crayon-fill)" />
+    <rect x="165" y="22" width="270" height="50" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="300" y="55" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f">擬態（mimicry）</text>
+
+    
+    <g id="scared-bird">
+      
+      <path d="M 526 118 Q 542 136 534 156" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 538 124 Q 552 140 546 158" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 498 166 L 528 158 L 520 176 L 532 184 L 496 182 Z" fill="#5c8ab5" filter="url(#crayon-fill)" />
+      <path d="M 496 164 L 525 156 L 518 174 L 530 182 L 494 180 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <ellipse cx="472" cy="164" rx="34" ry="26" transform="rotate(24 472 164)" fill="#78a6cf" filter="url(#crayon-fill)" />
+      
+      <path d="M 442 152 Q 446 180 478 186 Q 460 172 456 150 Z" fill="#f7e5be" filter="url(#crayon-fill)" />
+      <ellipse cx="470" cy="162" rx="34" ry="26" transform="rotate(24 470 162)" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="456" cy="128" r="22" fill="#78a6cf" filter="url(#crayon-fill)" />
+      <circle cx="454" cy="127" r="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="445" cy="123" r="6.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="443" cy="125" r="3" fill="#4a3b2f" />
+
+      
+      <polygon points="434,126 416,123 433,134" fill="#f0a830" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <polygon points="433,134 419,138 435,140" fill="#e08b24" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 476 152 Q 505 130 515 148 Q 498 164 478 164 Z" fill="#5c8ab5" filter="url(#crayon-fill)" />
+      <path d="M 474 150 Q 503 128 513 146 Q 496 162 476 162 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 462 186 L 452 198 M 452 198 L 444 196 M 452 198 L 448 205" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 475 189 L 467 202 M 467 202 L 459 201 M 467 202 L 464 209" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+    </g>
+
+    
+    <g id="bird-bubble-left">
+      <path d="M 244 96 L 404 96 Q 416 96 416 108 L 416 132 Q 416 144 404 144 L 392 144 L 410 156 L 374 144 L 244 144 Q 232 144 232 132 L 232 108 Q 232 96 244 96 Z" fill="#fffdf7" filter="url(#crayon-fill)" />
+      <path d="M 242 94 L 402 94 Q 414 94 414 106 L 414 130 Q 414 142 402 142 L 390 142 L 408 154 L 372 142 L 242 142 Q 230 142 230 130 L 230 106 Q 230 94 242 94 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <text x="322" y="125" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="700" fill="#a83226">危險！不要吃</text>
+    </g>
+
+    
+    <g id="hornet">
+      
+      <ellipse cx="132" cy="246" rx="34" ry="13" transform="rotate(-26 132 246)" fill="#fffdf7" fill-opacity="0.82" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <ellipse cx="144" cy="256" rx="28" ry="10" transform="rotate(-14 144 256)" fill="#fffdf7" fill-opacity="0.75" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 164 294 L 174 316 L 184 322" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 150 298 L 154 324 L 162 332" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 138 296 L 134 325 L 126 334" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <polygon points="62,334 40,345 66,342" fill="#4a3b2f" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+
+      
+      <ellipse cx="102" cy="316" rx="40" ry="22" transform="rotate(-22 102 316)" fill="#f4c430" filter="url(#crayon-fill)" />
+      
+      <path d="M 118 295 Q 126 312 124 329" fill="none" stroke="#3b2e24" stroke-width="7.5" stroke-linecap="round" filter="url(#crayon-fill)" />
+      <path d="M 99 302 Q 107 320 105 336" fill="none" stroke="#3b2e24" stroke-width="8" stroke-linecap="round" filter="url(#crayon-fill)" />
+      <path d="M 80 311 Q 87 326 86 340" fill="none" stroke="#3b2e24" stroke-width="7" stroke-linecap="round" filter="url(#crayon-fill)" />
+      
+      <ellipse cx="100" cy="315" rx="40" ry="22" transform="rotate(-22 100 315)" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+
+      
+      <ellipse cx="152" cy="285" rx="20" ry="16" transform="rotate(-15 152 285)" fill="#5c4632" filter="url(#crayon-fill)" />
+      <ellipse cx="150" cy="284" rx="20" ry="16" transform="rotate(-15 150 284)" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="182" cy="270" r="15" fill="#f4c430" filter="url(#crayon-fill)" />
+      <circle cx="180" cy="269" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+      
+      <ellipse cx="185" cy="267" rx="4.5" ry="7" transform="rotate(-12 185 267)" fill="#3b2e24" />
+      
+      <path d="M 188 256 L 198 242 L 210 245" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 193 260 L 206 250 L 216 255" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <rect x="52" y="376" width="166" height="40" rx="13" fill="#fff8eb" filter="url(#crayon-fill)" />
+      <rect x="50" y="374" width="166" height="40" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="133" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">胡蜂（會螫人）</text>
+    </g>
+
+    
+    <g id="mimic-compare">
+      <text x="300" y="295" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="48" font-weight="700" fill="#4a3b2f">≈</text>
+      <rect x="234" y="314" width="136" height="38" rx="13" fill="#fae4bc" filter="url(#crayon-fill)" />
+      <rect x="232" y="312" width="136" height="38" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="300" y="338" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">看起來很像</text>
+    </g>
+
+    
+    <g id="parasitoid-wasp">
+      
+      <ellipse cx="470" cy="246" rx="34" ry="12" transform="rotate(26 470 246)" fill="#fffdf7" fill-opacity="0.82" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <ellipse cx="458" cy="256" rx="28" ry="9.5" transform="rotate(14 458 256)" fill="#fffdf7" fill-opacity="0.75" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 436 294 L 426 316 L 416 322" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 450 298 L 446 324 L 438 332" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 462 296 L 466 325 L 474 334" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <ellipse cx="500" cy="316" rx="39" ry="20" transform="rotate(22 500 316)" fill="#eb7a34" filter="url(#crayon-fill)" />
+      
+      <path d="M 482 295 Q 474 312 476 329" fill="none" stroke="#3b2e24" stroke-width="7.5" stroke-linecap="round" filter="url(#crayon-fill)" />
+      <path d="M 501 302 Q 493 320 495 336" fill="none" stroke="#3b2e24" stroke-width="8" stroke-linecap="round" filter="url(#crayon-fill)" />
+      <path d="M 520 311 Q 513 326 514 339" fill="none" stroke="#3b2e24" stroke-width="7" stroke-linecap="round" filter="url(#crayon-fill)" />
+      
+      <ellipse cx="498" cy="315" rx="39" ry="20" transform="rotate(22 498 315)" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+
+      
+      <ellipse cx="450" cy="285" rx="19" ry="15" transform="rotate(15 450 285)" fill="#5c4632" filter="url(#crayon-fill)" />
+      <ellipse cx="448" cy="284" rx="19" ry="15" transform="rotate(15 448 284)" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="420" cy="270" r="14.5" fill="#eb7a34" filter="url(#crayon-fill)" />
+      <circle cx="418" cy="269" r="14.5" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+      
+      <ellipse cx="413" cy="267" rx="4.5" ry="7" transform="rotate(12 413 267)" fill="#3b2e24" />
+      
+      <path d="M 410 256 L 398 240 L 385 244" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 405 260 L 391 249 L 380 254" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <rect x="378" y="376" width="176" height="40" rx="13" fill="#fff8eb" filter="url(#crayon-fill)" />
+      <rect x="376" y="374" width="176" height="40" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="464" y="401" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">擬寄生蜂（無毒）</text>
+    </g>
+
+    
+    <rect x="58" y="442" width="488" height="48" rx="15" fill="#f7dcb0" filter="url(#crayon-fill)" />
+    <rect x="56" y="440" width="488" height="48" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="300" y="471" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">看起來像危險的東西 → 嚇走敵人</text>
+  </g>
+
+  
+  
+  
+  <g id="right-camouflage">
+    
+    <rect x="758" y="24" width="288" height="50" rx="18" fill="#dce6d1" filter="url(#crayon-fill)" />
+    <rect x="755" y="22" width="290" height="50" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="900" y="55" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f">偽裝（camouflage）</text>
+
+    
+    <g id="searching-bird">
+      
+      <path d="M 672 176 L 642 170 L 648 186 L 638 195 L 674 191 Z" fill="#6b9473" filter="url(#crayon-fill)" />
+      <path d="M 670 174 L 640 168 L 646 184 L 636 193 L 672 189 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <ellipse cx="702" cy="172" rx="33" ry="25" transform="rotate(-14 702 172)" fill="#84ad8c" filter="url(#crayon-fill)" />
+      
+      <path d="M 730 160 Q 726 188 696 193 Q 714 179 716 158 Z" fill="#f7e5be" filter="url(#crayon-fill)" />
+      <ellipse cx="700" cy="170" rx="33" ry="25" transform="rotate(-14 700 170)" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="716" cy="134" r="21.5" fill="#84ad8c" filter="url(#crayon-fill)" />
+      <circle cx="714" cy="133" r="21.5" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="723" cy="129" r="6" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="725" cy="131" r="2.8" fill="#4a3b2f" />
+      
+      <path d="M 716 120 Q 723 116 730 121" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+
+      
+      <polygon points="735,133 752,135 735,142" fill="#f0a830" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 696 160 Q 672 146 664 164 Q 682 174 696 172 Z" fill="#6b9473" filter="url(#crayon-fill)" />
+      <path d="M 694 158 Q 670 144 662 162 Q 680 172 694 170 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 696 194 L 694 212 M 694 212 L 702 214 M 694 212 L 687 215" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 710 192 L 710 210 M 710 210 L 718 212 M 710 210 L 703 213" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+    </g>
+
+    
+    <g id="bird-bubble-right">
+      <path d="M 786 96 L 926 96 Q 938 96 938 108 L 938 132 Q 938 144 926 144 L 802 144 L 764 152 L 788 144 Q 774 144 774 132 L 774 108 Q 774 96 786 96 Z" fill="#fffdf7" filter="url(#crayon-fill)" />
+      <path d="M 784 94 L 924 94 Q 936 94 936 106 L 936 130 Q 936 142 924 142 L 800 142 L 762 150 L 786 142 Q 772 142 772 130 L 772 106 Q 772 94 784 94 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <text x="855" y="125" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">？在哪裡？</text>
+    </g>
+
+    
+    <g id="tree-branch">
+      
+      <path d="M 624 374 Q 780 342 925 304 Q 1055 270 1172 248 L 1172 268 Q 1055 294 928 332 Q 782 374 624 412 Z" fill="#69462c" filter="url(#crayon-fill)" />
+      
+      <path d="M 744 344 Q 774 302 812 272 L 824 280 Q 788 312 764 340 Z" fill="#69462c" filter="url(#crayon-fill)" />
+      
+      <path d="M 1110 260 Q 1126 226 1156 222 Q 1148 252 1110 260 Z" fill="#70613b" filter="url(#crayon-fill)" />
+      <path d="M 1108 258 Q 1124 224 1154 220 Q 1146 250 1108 258 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 1132 274 Q 1158 278 1176 302 Q 1146 302 1132 274 Z" fill="#655634" filter="url(#crayon-fill)" />
+      <path d="M 1130 272 Q 1156 276 1174 300 Q 1144 300 1130 272 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+      
+      <path d="M 656 382 Q 724 366 786 350" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 804 352 Q 864 336 912 322" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 964 306 Q 1030 288 1094 274" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-drawn)" />
+      <path d="M 822 336 Q 852 328 874 322" fill="none" stroke="#855b3b" stroke-width="3" stroke-linecap="round" />
+
+      
+      <path d="M 622 372 Q 684 358 742 343 Q 772 301 810 271 L 822 279 Q 786 311 762 338 Q 845 318 923 302 Q 1053 268 1170 246" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <path d="M 622 410 Q 780 372 926 330 Q 1053 292 1170 266" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn)" />
+    </g>
+
+    
+    <g id="camo-wasp-base" opacity="0.88">
+      
+      <ellipse cx="922" cy="285" rx="22" ry="7" transform="rotate(-16 922 285)" fill="#7a5638" fill-opacity="0.55" stroke="#573923" stroke-width="1.8" />
+      
+      <ellipse cx="912" cy="298" rx="22" ry="10.5" transform="rotate(-15 912 298)" fill="#634229" stroke="#543722" stroke-width="2" />
+      
+      <ellipse cx="939" cy="291" rx="11" ry="8.5" transform="rotate(-15 939 291)" fill="#5e3e26" stroke="#543722" stroke-width="2" />
+      
+      <circle cx="955" cy="286" r="8" fill="#5e3e26" stroke="#543722" stroke-width="2" />
+      <path d="M 961 280 L 970 273 L 977 275" fill="none" stroke="#543722" stroke-width="1.8" stroke-linecap="round" />
+      
+      <path d="M 932 298 L 929 308 M 942 296 L 941 306 M 949 293 L 951 303" fill="none" stroke="#543722" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    
+    <g clip-path="url(#lens-clip)">
+      
+      <circle cx="932" cy="292" r="64" fill="#fbf5e8" fill-opacity="0.34" />
+
+      
+      <g transform="translate(932, 292) scale(1.16) translate(-932, -292)">
+        
+        <ellipse cx="921" cy="283" rx="23" ry="7.5" transform="rotate(-16 921 283)" fill="#9c7450" fill-opacity="0.72" stroke="#4a3b2f" stroke-width="2.4" />
+        <ellipse cx="927" cy="286" rx="19" ry="6" transform="rotate(-10 927 286)" fill="#9c7450" fill-opacity="0.65" stroke="#4a3b2f" stroke-width="2" />
+        
+        <path d="M 930 298 L 926 309 L 921 311" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M 940 296 L 939 307 L 935 310" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M 948 293 L 951 304 L 955 306" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+        
+        <ellipse cx="911" cy="298" rx="22" ry="11" transform="rotate(-15 911 298)" fill="#6b462b" stroke="#4a3b2f" stroke-width="2.8" />
+        
+        <ellipse cx="939" cy="291" rx="11.5" ry="9" transform="rotate(-15 939 291)" fill="#5e3c24" stroke="#4a3b2f" stroke-width="2.8" />
+        
+        <circle cx="955" cy="286" r="8.5" fill="#6b462b" stroke="#4a3b2f" stroke-width="2.8" />
+        <ellipse cx="958" cy="285" rx="2.8" ry="4.2" transform="rotate(-12 958 285)" fill="#3b2819" />
+        
+        <path d="M 961 280 L 971 272 L 979 275" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+        <path d="M 963 283 L 974 278 L 981 281" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g id="magnifying-glass">
+      
+      <path d="M 982 338 L 1038 394 Q 1044 400 1038 406 L 1030 414 Q 1024 420 1018 414 L 962 358 Z" fill="#9c6a44" filter="url(#crayon-fill)" />
+      <path d="M 980 336 L 1036 392 Q 1042 398 1036 404 L 1028 412 Q 1022 418 1016 412 L 960 356 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      
+      <circle cx="932" cy="292" r="65" fill="none" stroke="#c9b69c" stroke-width="9" filter="url(#hand-drawn)" />
+      <circle cx="932" cy="292" r="68" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+      <circle cx="932" cy="292" r="61" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn)" />
+      
+      <path d="M 888 264 A 48 48 0 0 1 914 246" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.8" />
+    </g>
+
+    
+    <rect x="688" y="382" width="248" height="40" rx="13" fill="#fff8eb" filter="url(#crayon-fill)" />
+    <rect x="686" y="380" width="248" height="40" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="810" y="407" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">深褐色小蜂（跟樹枝同色）</text>
+
+    
+    <rect x="658" y="442" width="488" height="48" rx="15" fill="#d5e2c8" filter="url(#crayon-fill)" />
+    <rect x="656" y="440" width="488" height="48" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="900" y="471" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">跟背景一樣 → 敵人找不到</text>
+  </g>
+</svg>

@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" style="max-width: 1200px; height: auto; display: block; font-family: &#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif;">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.78
+        0 0 0 0 0.65
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="over" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.2" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ray-glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <linearGradient id="tube-glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b7d4e2" stop-opacity="0.52" />
+      <stop offset="22%" stop-color="#eef7fb" stop-opacity="0.35" />
+      <stop offset="78%" stop-color="#d5e8f2" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#9cbdd0" stop-opacity="0.52" />
+    </linearGradient>
+
+    
+    <linearGradient id="mirror-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#bce2f4" />
+      <stop offset="100%" stop-color="#87bdd8" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="48" y="45" font-size="26" font-weight="800" fill="#4a3b2f" letter-spacing="0.5">
+    牛頓的反射式望遠鏡（Newton's Reflecting Telescope）
+  </text>
+
+  
+  <g id="telescope-back">
+    
+    <path d="M 840 185 A 16 90 0 0 0 840 365" fill="#bdd5e0" fill-opacity="0.35" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 174 187 L 626 187 L 626 130 L 674 130 L 674 187 L 840 187 L 840 363 L 174 363 Z" fill="url(#tube-glass)" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 156 183 C 156 179, 176 179, 176 183 L 176 367 C 176 371, 156 371, 156 367 Z" fill="#d68d63" filter="url(#crayon-fill)" />
+    <path d="M 157 183 C 157 179, 175 179, 175 183 L 175 367 C 175 371, 157 371, 157 367 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g id="mirrors">
+    
+    
+    <path d="M 176 193 L 213 193 Q 186 275 213 357 L 176 357 Z" fill="#8fa3b0" filter="url(#crayon-fill)" />
+    
+    <path d="M 203 193 L 214 193 Q 188 275 214 357 L 203 357 Q 177 275 203 193 Z" fill="url(#mirror-surface)" />
+    
+    <path d="M 176 193 L 213 193 Q 187 275 213 357 L 176 357 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <path d="M 203 194 Q 178 275 203 356" fill="none" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-drawn)" />
+
+    
+    <line x1="650" y1="300" x2="650" y2="365" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <polygon points="622,301 676,247 683,254 629,308" fill="#8fa3b0" filter="url(#crayon-fill)" />
+    <line x1="622" y1="301" x2="676" y2="247" stroke="#e8f8ff" stroke-width="4" />
+    <polygon points="622,301 676,247 683,254 629,308" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <ellipse cx="650" cy="142" rx="21" ry="6" fill="#bce3f5" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g id="light-rays" filter="url(#ray-glow)">
+    
+    <polyline points="1042,212 204,212 658.6,266.4 658.6,122" fill="none" stroke="#f5b800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <polyline points="1042,235 196,235 655.6,269.4 655.6,122" fill="none" stroke="#f5b800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <polyline points="1042,315 196,315 643.5,281.5 643.5,122" fill="none" stroke="#f5b800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <polyline points="1042,338 204,338 639.1,285.9 639.1,122" fill="none" stroke="#f5b800" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="ray-arrows" fill="none" stroke="#d98a00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    
+    <polyline points="932,205 918,212 932,219" />
+    <polyline points="932,228 918,235 932,242" />
+    <polyline points="932,308 918,315 932,322" />
+    <polyline points="932,331 918,338 932,345" />
+
+    
+    <polyline points="495,205 481,212 495,219" />
+    <polyline points="495,228 481,235 495,242" />
+    <polyline points="495,308 481,315 495,322" />
+    <polyline points="495,331 481,338 495,345" />
+
+    
+    <polyline points="382,226 396,234 381,240" />
+    <polyline points="382,244 396,250 381,257" />
+    <polyline points="381,293 396,300 382,306" />
+    <polyline points="381,310 396,316 382,324" />
+
+    
+    <polyline points="633,172 640,159 646,172" />
+    <polyline points="651,172 657,159 663,172" />
+  </g>
+
+  
+  <g id="telescope-front" filter="url(#hand-drawn)">
+    
+    <line x1="175" y1="185" x2="626" y2="185" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    
+    <line x1="674" y1="185" x2="840" y2="185" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    
+    <line x1="175" y1="365" x2="840" y2="365" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+
+    
+    <line x1="626" y1="185" x2="626" y2="132" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    <line x1="674" y1="185" x2="674" y2="132" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    
+    <rect x="619" y="124" width="62" height="10" rx="5" fill="#d68d63" stroke="#4a3b2f" stroke-width="3.4" />
+
+    
+    <path d="M 840 185 A 16 90 0 0 1 840 365" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="target-star">
+    
+    <polygon points="1095,236 1106,261 1133,264 1112,282 1118,309 1095,295 1072,309 1078,282 1057,264 1084,261" fill="#ffd447" filter="url(#crayon-fill)" />
+    
+    <polygon points="1095,236 1106,261 1133,264 1112,282 1118,309 1095,295 1072,309 1078,282 1057,264 1084,261" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    
+    <text x="1095" y="340" font-size="19" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      星星（star）
+    </text>
+  </g>
+
+  
+  <g id="observer-eye">
+    
+    <path d="M 608 72 C 608 42, 676 42, 680 76 C 682 91, 677 104, 666 109 C 657 113, 636 113, 626 108 C 614 102, 608 88, 608 72 Z" fill="#ecc19c" filter="url(#crayon-fill)" />
+    
+    <path d="M 605 76 C 602 45, 638 32, 668 44 C 682 50, 687 64, 683 75 C 674 63, 658 58, 636 62 C 623 64, 614 72, 605 76 Z" fill="#4a3b2f" filter="url(#hand-drawn)" />
+    
+    <path d="M 608 74 C 608 42, 676 42, 680 76 C 682 91, 676 105, 664 109 C 653 113, 635 113, 625 108 C 613 102, 608 88, 608 74 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-drawn)" />
+    
+    <path d="M 637 83 Q 650 78 663 83" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <path d="M 622 97 Q 629 102 635 98" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+
+    
+    <ellipse cx="650" cy="96" rx="14" ry="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn)" />
+    <circle cx="650" cy="98.5" r="5" fill="#4a3b2f" />
+    <circle cx="648" cy="96.5" r="1.6" fill="#ffffff" />
+  </g>
+
+  
+  
+  <g id="label-concave">
+    <rect x="44" y="76" width="406" height="54" rx="20" fill="#fffdf6" filter="url(#crayon-fill)" />
+    <rect x="44" y="76" width="406" height="54" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="247" y="110" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      凹面鏡（curved mirror）：收集光線
+    </text>
+    
+    <path d="M 164 130 Q 174 162 195 184" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <polyline points="183,182 196,185 194,172" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g id="label-eyepiece">
+    <rect x="718" y="94" width="202" height="52" rx="20" fill="#fffdf6" filter="url(#crayon-fill)" />
+    <rect x="718" y="94" width="202" height="52" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="819" y="127" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      目鏡（eyepiece）
+    </text>
+    
+    <path d="M 718 124 Q 700 130 684 142" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <polyline points="695,143 683,143 688,132" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <text x="955" y="192" font-size="18" font-weight="700" fill="#7a5300" text-anchor="middle">
+    平行光線（parallel light rays）
+  </text>
+
+  
+  <g id="label-flat">
+    <rect x="458" y="384" width="424" height="52" rx="20" fill="#fffdf6" filter="url(#crayon-fill)" />
+    <rect x="458" y="384" width="424" height="52" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="670" y="417" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      平面鏡（flat mirror）：把光轉向旁邊
+    </text>
+    
+    <path d="M 618 384 Q 626 335 642 296" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <polyline points="631,303 643,295 644,309" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g id="bottom-takeaway">
+    <rect x="285" y="454" width="630" height="50" rx="22" fill="#f6e3b4" filter="url(#crayon-fill)" />
+    <rect x="285" y="454" width="630" height="50" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-drawn)" />
+    <text x="600" y="486" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">
+      用鏡子代替透鏡 → 牛頓的發明（1668 年）
+    </text>
+  </g>
+</svg>

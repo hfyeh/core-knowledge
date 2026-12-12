@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="21" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="roughFill" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="paperSpeck" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" in="paperSpeck" result="softSpeck" />
+      <feComposite operator="over" in="softSpeck" in2="roughFill" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 2px;
+    }
+    .card-label {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .card-label-sm {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 18.5px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .diagram-note {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .diagram-good {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #277549;
+    }
+    .diagram-bad {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #b84030;
+    }
+    .table-header {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .table-planet {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .badge-planet {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      fill: #1f633d;
+    }
+    .badge-dwarf {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 17.5px;
+      font-weight: 800;
+      fill: #9e3324;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#8b7355" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-wobble)">
+    <rect x="445" y="10" width="310" height="40" rx="20" fill="#f3e5c3" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="39" text-anchor="middle" class="title-text">行星的三個條件</text>
+
+  
+  
+  
+
+  
+  <g id="card-1">
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="28" y="62" width="366" height="272" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <circle cx="211" cy="166" r="74" fill="none" stroke="#8b7355" stroke-width="3" stroke-dasharray="9 7" />
+      
+      <path d="M 152 118 L 143 128 L 156 130" fill="none" stroke="#6b5643" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 270 214 L 279 204 L 266 202" fill="none" stroke="#6b5643" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="sun">
+      <g filter="url(#crayon-fill)">
+        <circle cx="213" cy="168" r="30" fill="#f7be3b" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <circle cx="211" cy="166" r="29" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        
+        <line x1="211" y1="126" x2="211" y2="132" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="211" y1="200" x2="211" y2="206" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="171" y1="166" x2="177" y2="166" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="245" y1="166" x2="251" y2="166" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="183" y1="138" x2="188" y2="143" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="234" y1="189" x2="239" y2="194" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="239" y1="138" x2="234" y2="143" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="188" y1="189" x2="183" y2="194" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        
+        <circle cx="202" cy="162" r="2.6" fill="#4a3b2f" />
+        <circle cx="220" cy="162" r="2.6" fill="#4a3b2f" />
+        <path d="M 203 171 Q 211 178 219 171" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <text x="211" y="222" text-anchor="middle" class="diagram-note">太陽</text>
+    </g>
+
+    
+    <g id="orbiting-body">
+      <g filter="url(#crayon-fill)">
+        <circle cx="281" cy="139" r="18" fill="#5da6cf" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <circle cx="279" cy="137" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      </g>
+      <text x="324" y="142" text-anchor="middle" class="diagram-note">天體</text>
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="64" y="274" width="294" height="44" rx="22" fill="#f7e8c6" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="211" y="303" text-anchor="middle" class="card-label">① 繞著太陽轉</text>
+  </g>
+
+  
+  <g id="card-2">
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="417" y="62" width="366" height="272" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <line x1="600" y1="84" x2="600" y2="256" stroke="#b5a38c" stroke-width="2.5" stroke-dasharray="6 6" />
+    </g>
+
+    
+    <g id="round-sphere">
+      <g filter="url(#crayon-fill)">
+        <circle cx="513" cy="152" r="44" fill="#67b394" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <circle cx="511" cy="150" r="43" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        
+        <circle cx="499" cy="145" r="2.8" fill="#4a3b2f" />
+        <circle cx="523" cy="145" r="2.8" fill="#4a3b2f" />
+        <path d="M 503 157 Q 511 164 519 157" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+        
+        <path d="M 465 224 L 476 236 L 496 213" fill="none" stroke="#2e8b57" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text x="530" y="232" text-anchor="middle" class="diagram-good">圓球</text>
+    </g>
+
+    
+    <g id="potato-rock">
+      <g filter="url(#crayon-fill)">
+        <path d="M 656 120 C 674 104, 710 108, 725 127 C 740 146, 731 182, 706 191 C 681 200, 646 189, 642 163 C 638 142, 643 131, 656 120 Z" fill="#c79b63" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <path d="M 654 118 C 672 102, 708 106, 723 125 C 738 144, 729 180, 704 189 C 679 198, 644 187, 640 161 C 636 140, 641 129, 654 118 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        
+        <ellipse cx="673" cy="138" rx="7" ry="4.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+        <ellipse cx="702" cy="164" rx="8" ry="5" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+        <circle cx="667" cy="170" r="3.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <path d="M 636 215 L 656 235 M 656 215 L 636 235" fill="none" stroke="#c94a38" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+      <text x="704" y="232" text-anchor="middle" class="diagram-bad">歪扭石塊</text>
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="453" y="274" width="294" height="44" rx="22" fill="#f7e8c6" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="600" y="303" text-anchor="middle" class="card-label">② 外形是圓的</text>
+  </g>
+
+  
+  <g id="card-3">
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="806" y="62" width="366" height="272" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <line x1="826" y1="168" x2="1152" y2="168" stroke="#b5a38c" stroke-width="2.5" stroke-dasharray="6 6" />
+    </g>
+
+    
+    <g id="clean-orbit">
+      <text x="832" y="92" class="diagram-good">軌道乾淨</text>
+      <g filter="url(#hand-wobble)">
+        
+        <path d="M 832 132 Q 970 104 1106 132" fill="none" stroke="#6b5643" stroke-width="3.5" stroke-linecap="round" />
+        
+        <path d="M 880 105 L 873 95 L 885 96" fill="none" stroke="#6b5643" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 898 117 Q 888 106 875 96" fill="none" stroke="#6b5643" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round" />
+        <polygon points="862,86 871,84 874,92 865,95" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.5" />
+
+        <path d="M 1058 148 L 1067 156 L 1055 157" fill="none" stroke="#6b5643" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 1038 134 Q 1050 144 1065 155" fill="none" stroke="#6b5643" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round" />
+        <polygon points="1072,152 1082,150 1084,159 1074,161" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+
+      
+      <g filter="url(#crayon-fill)">
+        <circle cx="972" cy="120" r="19" fill="#5da6cf" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <circle cx="970" cy="118" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        
+        <path d="M 1122 118 L 1132 129 L 1150 107" fill="none" stroke="#2e8b57" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g id="cluttered-orbit">
+      <text x="832" y="194" class="diagram-bad">軌道充滿小石塊</text>
+      <g filter="url(#hand-wobble)">
+        
+        <path d="M 832 236 Q 970 208 1106 236" fill="none" stroke="#6b5643" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+
+      
+      <g filter="url(#crayon-fill)">
+        <circle cx="972" cy="224" r="15" fill="#a794ba" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <circle cx="970" cy="222" r="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        
+        <polygon points="846,227 858,224 861,235 848,238" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.8" />
+        <polygon points="884,218 897,216 900,228 886,230" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.8" />
+        <polygon points="924,213 936,211 938,222 925,224" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.8" />
+        <polygon points="1002,213 1015,212 1017,223 1004,225" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.8" />
+        <polygon points="1042,219 1054,217 1057,228 1043,231" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.8" />
+        <polygon points="1080,227 1093,225 1095,236 1082,239" fill="#c79b63" stroke="#4a3b2f" stroke-width="2.8" />
+
+        
+        <path d="M 1124 212 L 1144 232 M 1144 212 L 1124 232" fill="none" stroke="#c94a38" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="826" y="274" width="326" height="44" rx="22" fill="#f7e8c6" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="989" y="303" text-anchor="middle" class="card-label-sm">③ 清除軌道附近的其他物體</text>
+  </g>
+
+  
+  
+  
+  <g id="comparison-table">
+    
+    <g filter="url(#hand-wobble)">
+      
+      <rect x="28" y="350" width="1144" height="194" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M 28 368 Q 28 350 46 350 L 1154 350 Q 1172 350 1172 368 L 1172 398 L 28 398 Z" fill="#efe2c4" />
+      
+      <path d="M 28 470 L 1172 470 L 1172 526 Q 1172 544 1154 544 L 46 544 Q 28 544 28 526 Z" fill="#f8f1e1" />
+
+      
+      <line x1="28" y1="398" x2="1172" y2="398" stroke="#4a3b2f" stroke-width="3.5" />
+      <line x1="28" y1="470" x2="1172" y2="470" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <line x1="236" y1="350" x2="236" y2="544" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="456" y1="350" x2="456" y2="544" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="676" y1="350" x2="676" y2="544" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="916" y1="350" x2="916" y2="544" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <text x="132" y="381" text-anchor="middle" class="table-header">太空天體</text>
+    <text x="346" y="381" text-anchor="middle" class="table-header">① 繞著太陽轉</text>
+    <text x="566" y="381" text-anchor="middle" class="table-header">② 外形是圓的</text>
+    <text x="796" y="381" text-anchor="middle" class="table-header">③ 清除軌道附近物體</text>
+    <text x="1044" y="381" text-anchor="middle" class="table-header">分類結果</text>
+
+    
+    <g id="row-earth">
+      
+      <g filter="url(#crayon-fill)">
+        <circle cx="80" cy="435" r="18" fill="#5da6cf" />
+        <path d="M 69 428 Q 77 424 81 432 Q 86 437 78 444 Q 70 442 69 428 Z" fill="#67b394" />
+        <path d="M 86 423 Q 94 426 92 435 Q 86 435 86 423 Z" fill="#67b394" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <circle cx="78" cy="434" r="17" fill="none" stroke="#4a3b2f" stroke-width="3" />
+        
+        <path d="M 332 434 L 343 446 L 363 422" fill="none" stroke="#2e8b57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 552 434 L 563 446 L 583 422" fill="none" stroke="#2e8b57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 782 434 L 793 446 L 813 422" fill="none" stroke="#2e8b57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        
+        <rect x="942" y="413" width="204" height="42" rx="21" fill="#e1f0e6" stroke="#2e8b57" stroke-width="3" />
+      </g>
+      <text x="148" y="442" text-anchor="middle" class="table-planet">地球</text>
+      <text x="1044" y="441" text-anchor="middle" class="badge-planet">行星（planet）</text>
+    </g>
+
+    
+    <g id="row-pluto">
+      
+      <g filter="url(#crayon-fill)">
+        <circle cx="80" cy="508" r="14" fill="#d4b48c" />
+      </g>
+      <g filter="url(#hand-wobble)">
+        <circle cx="78" cy="507" r="13.5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+        
+        <path d="M 332 507 L 343 519 L 363 495" fill="none" stroke="#2e8b57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 552 507 L 563 519 L 583 495" fill="none" stroke="#2e8b57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 785 496 L 807 518 M 807 496 L 785 518" fill="none" stroke="#c94a38" stroke-width="5" stroke-linecap="round" />
+        
+        <rect x="932" y="486" width="224" height="42" rx="21" fill="#f9e6dd" stroke="#c94a38" stroke-width="3" />
+      </g>
+      <text x="148" y="515" text-anchor="middle" class="table-planet">冥王星</text>
+      <text x="1044" y="514" text-anchor="middle" class="badge-dwarf">矮行星（dwarf planet）</text>
+    </g>
+  </g>
+</svg>

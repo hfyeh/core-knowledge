@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="4" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0.06 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="11" result="brush" />
+      <feDisplacementMap in="SourceGraphic" in2="brush" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <g id="storm-cloud-unit">
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M -56,14 C -74,14 -82,-4 -70,-18 C -72,-38 -52,-52 -34,-44 C -24,-64 12,-66 24,-46 C 44,-54 66,-38 62,-18 C 78,-8 76,16 56,18 L -56,18 Z" fill="#636e78" transform="translate(3, 2)" />
+        <path d="M -46,-10 C -52,-26 -36,-42 -20,-36 C -10,-52 16,-52 24,-36 C 38,-40 50,-28 46,-14 Z" fill="#7d8994" transform="translate(-2, -1)" />
+        
+        <polygon points="-4,16 -20,44 -3,44 -14,74 22,36 4,36 16,16" fill="#ffd23f" transform="translate(2, 1)" />
+      </g>
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -56,14 C -74,14 -82,-4 -70,-18 C -72,-38 -52,-52 -34,-44 C -24,-64 12,-66 24,-46 C 44,-54 66,-38 62,-18 C 78,-8 76,16 56,18 Z" stroke-width="4" />
+        <path d="M -38,-22 C -30,-32 -14,-32 -8,-22" stroke-width="2.5" opacity="0.55" />
+        
+        <polygon points="-4,16 -20,44 -3,44 -14,74 22,36 4,36 16,16" stroke-width="3.2" />
+        
+        <line x1="-42" y1="26" x2="-34" y2="44" stroke-width="3" />
+        <line x1="-26" y1="30" x2="-18" y2="48" stroke-width="3" />
+        <line x1="26" y1="26" x2="34" y2="44" stroke-width="3" />
+        <line x1="42" y1="28" x2="50" y2="46" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <g id="map-tree">
+      <g filter="url(#crayon-fill)">
+        <circle cx="2" cy="3" r="19" fill="#89b674" />
+        <circle cx="-6" cy="-4" r="12" fill="#a2cc8c" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+        <path d="M -16,-6 C -22,-16 -8,-25 2,-20 C 14,-25 24,-14 18,-3 C 24,8 14,21 2,18 C -10,22 -22,12 -16,2 C -20,-1 -19,-4 -16,-6 Z" />
+        <path d="M -5,4 C -2,8 4,8 7,3" stroke-width="2.4" />
+      </g>
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#4a3b2f" filter="url(#paper-grain)" />
+
+  
+  <g id="top-down-map">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 24,36 C 140,22 290,34 395,72 C 465,98 445,215 370,255 C 275,305 110,295 36,245 C 12,210 10,85 24,36 Z" fill="#dfecd2" />
+      <path d="M 520,24 C 660,18 820,25 940,56 C 980,95 945,195 865,220 C 760,250 610,235 535,185 C 485,145 485,55 520,24 Z" fill="#e4efda" />
+      <path d="M 885,115 C 995,95 1135,105 1172,155 C 1188,225 1165,305 1085,325 C 995,342 900,310 875,245 C 860,195 865,140 885,115 Z" fill="#d8e8c8" />
+      <path d="M 35,345 C 145,325 270,360 315,435 C 330,475 260,502 150,498 C 65,495 22,465 24,415 C 25,380 28,360 35,345 Z" fill="#e2eed7" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#9ab389" stroke-width="2.5" stroke-dasharray="14 8" opacity="0.7">
+      <path d="M 30,42 C 142,28 286,40 390,76 C 458,100 438,210 365,250" />
+      <path d="M 890,120 C 998,102 1130,112 1166,160 C 1180,222 1158,300 1080,318" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 18,285 Q 240,262 475,274 T 985,242" fill="none" stroke="#efe0c2" stroke-width="22" stroke-linecap="round" />
+      <path d="M 795,258 Q 815,355 775,505" fill="none" stroke="#efe0c2" stroke-width="18" stroke-linecap="round" />
+      <path d="M 455,20 Q 470,145 450,272" fill="none" stroke="#efe0c2" stroke-width="16" stroke-linecap="round" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#8c775c" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+      <path d="M 18,275 Q 240,252 475,264 T 980,232" />
+      <path d="M 18,295 Q 240,272 475,284 T 990,252" />
+      <path d="M 786,265 Q 804,358 766,505" />
+      <path d="M 804,265 Q 822,358 784,505" />
+    </g>
+
+    
+    <use href="#map-tree" transform="translate(68, 108) scale(0.95)" />
+    <use href="#map-tree" transform="translate(106, 92) scale(0.8)" />
+    <use href="#map-tree" transform="translate(76, 442) scale(1.05)" />
+    <use href="#map-tree" transform="translate(122, 462) scale(0.82)" />
+    <use href="#map-tree" transform="translate(835, 58) scale(0.92)" />
+    <use href="#map-tree" transform="translate(878, 72) scale(0.78)" />
+    <use href="#map-tree" transform="translate(1148, 292) scale(0.95)" />
+  </g>
+
+  
+  <g id="title-badge">
+    <rect x="34" y="20" width="236" height="48" rx="22" fill="#fff7e4" filter="url(#crayon-fill)" />
+    <rect x="34" y="20" width="236" height="48" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="152" y="52" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">風帶著風暴移動</text>
+  </g>
+
+  
+  <g id="storm-progression">
+    
+    <g transform="translate(175, 166) scale(0.90)" opacity="0.44">
+      <use href="#storm-cloud-unit" />
+    </g>
+
+    
+    <g id="wind-arrow-1">
+      <g filter="url(#crayon-fill)">
+        <path d="M 252,155 L 304,155 L 304,141 L 336,166 L 304,191 L 304,177 L 252,177 Z" fill="#6ab4de" transform="translate(2, 2)" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 252,155 L 304,155 L 304,141 L 336,166 L 304,191 L 304,177 L 252,177 Z" />
+        <path d="M 246,144 Q 268,138 286,144" stroke-width="2.6" />
+        <path d="M 248,188 Q 266,194 284,188" stroke-width="2.6" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(415, 166) scale(0.95)" opacity="0.72">
+      <use href="#storm-cloud-unit" />
+    </g>
+
+    
+    <g id="wind-arrow-2">
+      <g filter="url(#crayon-fill)">
+        <path d="M 494,152 L 552,152 L 552,135 L 590,166 L 552,197 L 552,180 L 494,180 Z" fill="#4fa3d4" transform="translate(2, 2)" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 494,152 L 552,152 L 552,135 L 590,166 L 552,197 L 552,180 L 494,180 Z" />
+        <path d="M 488,138 Q 514,130 536,138" stroke-width="2.8" />
+        <path d="M 490,194 Q 514,202 536,194" stroke-width="2.8" />
+      </g>
+    </g>
+
+    
+    <g id="wind-label">
+      <rect x="458" y="54" width="164" height="46" rx="22" fill="#e6f4fc" filter="url(#crayon-fill)" />
+      <rect x="458" y="54" width="164" height="46" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <path d="M 540,102 L 540,126" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+      <text x="540" y="85" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">風（wind）</text>
+    </g>
+
+    
+    <g transform="translate(675, 166) scale(1.0)">
+      <use href="#storm-cloud-unit" />
+      
+      <g filter="url(#hand-ink)" fill="#4a3b2f" stroke="#4a3b2f" stroke-linecap="round">
+        <circle cx="-12" cy="-14" r="3.5" />
+        <circle cx="16" cy="-14" r="3.5" />
+        <path d="M -2,-5 Q 3,-1 8,-5" fill="none" stroke-width="3" />
+        <ellipse cx="-21" cy="-8" rx="5" ry="3" fill="#e08b79" stroke="none" opacity="0.7" />
+        <ellipse cx="25" cy="-8" rx="5" ry="3" fill="#e08b79" stroke="none" opacity="0.7" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="dan-and-house">
+    
+    <g transform="translate(1058, 198)">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <rect x="-46" y="-12" width="92" height="58" rx="4" fill="#f5e3be" transform="translate(2, 2)" />
+        
+        <polygon points="-58,-8 0,-52 58,-8 46,2 -46,2" fill="#de7c56" transform="translate(2, 1)" />
+        
+        <rect x="24" y="-44" width="14" height="24" fill="#c96844" />
+        
+        <rect x="-12" y="14" width="24" height="32" rx="3" fill="#9c6b43" />
+        <rect x="-36" y="12" width="16" height="16" rx="2" fill="#bfe0f2" />
+        <rect x="20" y="12" width="16" height="16" rx="2" fill="#bfe0f2" />
+      </g>
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-46" y="-10" width="92" height="56" rx="3" stroke-width="4" />
+        <polygon points="-58,-8 0,-52 58,-8 46,2 -46,2" stroke-width="4" />
+        <polyline points="24,-33 24,-44 38,-44 38,-22" stroke-width="3.5" />
+        <rect x="-12" y="14" width="24" height="32" rx="2" stroke-width="3.2" />
+        <circle cx="6" cy="31" r="2" fill="#4a3b2f" />
+        <rect x="-36" y="12" width="16" height="16" rx="2" stroke-width="3" />
+        <rect x="20" y="12" width="16" height="16" rx="2" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <g id="house-label">
+      <rect x="996" y="84" width="124" height="44" rx="20" fill="#fff7e4" filter="url(#crayon-fill)" />
+      <rect x="996" y="84" width="124" height="44" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <text x="1058" y="114" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">丹的家</text>
+    </g>
+
+    
+    <g transform="translate(972, 226)">
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M -14,14 C -14,4 14,4 14,14 L 16,36 L -16,36 Z" fill="#588db8" />
+        
+        <circle cx="0" cy="-6" r="14" fill="#d6986f" />
+        
+        <path d="M -14,-8 C -16,-22 16,-22 14,-8 C 12,-14 -12,-14 -14,-8 Z" fill="#3b2b20" />
+        
+        <rect x="-24" y="14" width="14" height="16" rx="3" fill="#fff7e4" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-6" r="14" stroke-width="3.5" />
+        <path d="M -14,-8 C -15,-22 15,-22 14,-8" stroke-width="4" />
+        <path d="M -14,14 C -14,4 14,4 14,14 L 16,36 L -16,36 Z" stroke-width="3.5" />
+        
+        <circle cx="-6" cy="-6" r="2" fill="#4a3b2f" />
+        <circle cx="3" cy="-6" r="2" fill="#4a3b2f" />
+        <path d="M -5,1 Q -1,4 3,1" stroke-width="2.5" />
+        
+        <path d="M -12,16 L -18,22" stroke-width="3.2" />
+        <rect x="-25" y="14" width="13" height="15" rx="3" stroke-width="2.8" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="distance-measurements">
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#6e5a49" stroke-width="2.8" stroke-dasharray="6 6" stroke-linecap="round">
+      <line x1="175" y1="248" x2="175" y2="306" />
+      <line x1="415" y1="248" x2="415" y2="348" />
+      <line x1="675" y1="248" x2="675" y2="390" />
+      
+      <line x1="972" y1="268" x2="972" y2="390" />
+    </g>
+
+    
+    <g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+        <line x1="175" y1="306" x2="972" y2="306" stroke-dasharray="10 8" />
+        <line x1="175" y1="298" x2="175" y2="314" />
+        <line x1="972" y1="298" x2="972" y2="314" />
+      </g>
+      <rect x="524" y="290" width="98" height="32" rx="14" fill="#fff7e4" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <text x="573" y="313" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">3 公里</text>
+    </g>
+
+    
+    <g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+        <line x1="415" y1="348" x2="972" y2="348" stroke-dasharray="10 8" />
+        <line x1="415" y1="340" x2="415" y2="356" />
+        <line x1="972" y1="340" x2="972" y2="356" />
+      </g>
+      <rect x="644" y="332" width="98" height="32" rx="14" fill="#fff7e4" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <text x="693" y="355" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">2 公里</text>
+    </g>
+
+    
+    <g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+        <line x1="675" y1="390" x2="972" y2="390" stroke-dasharray="10 8" />
+        <line x1="675" y1="382" x2="675" y2="398" />
+        <line x1="972" y1="382" x2="972" y2="398" />
+      </g>
+      <rect x="774" y="374" width="98" height="32" rx="14" fill="#fff7e4" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <text x="823" y="397" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">1 公里</text>
+    </g>
+
+    
+    <g id="observation-callout">
+      <rect x="208" y="432" width="800" height="58" rx="24" fill="#fff2cc" filter="url(#crayon-fill)" />
+      <rect x="208" y="432" width="800" height="58" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <text x="608" y="468" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">3 公里 → 2 公里 → 1 公里 ｜ 閃電到雷聲的秒數越來越少：風暴越來越近</text>
+    </g>
+  </g>
+
+  
+  <g id="compass-rose" transform="translate(1108, 434)">
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="0" cy="0" r="36" fill="#fff8e8" />
+      
+      <polygon points="0,-32 8,0 -8,0" fill="#de7c56" />
+      
+      <polygon points="0,32 8,0 -8,0" fill="#b8a388" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="0" r="36" stroke-width="3.5" />
+      <polygon points="0,-32 8,0 0,32 -8,0" stroke-width="2.8" />
+      <line x1="-26" y1="0" x2="26" y2="0" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="4" fill="#4a3b2f" />
+    </g>
+    
+    <text x="0" y="-44" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">北</text>
+    <text x="52" y="7" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">東</text>
+    <text x="0" y="60" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">南</text>
+    <text x="-52" y="7" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">西</text>
+  </g>
+</svg>

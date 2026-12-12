@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="丹看見的三種雲：卷雲、積雲與積雨雲的高度和特徵圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.55
+        0 0 0 0 0.48
+        0 0 0 0 0.38
+        0 0 0 0.055 0" in="paperNoise" result="tintedGrain" />
+    </filter>
+
+    
+    <linearGradient id="sky-watercolor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe4f2" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#e2f0f7" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#f2f7f9" stop-opacity="0.50" />
+    </linearGradient>
+
+    
+    <linearGradient id="cb-tower-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f6f2" />
+      <stop offset="32%" stop-color="#efede8" />
+      <stop offset="58%" stop-color="#d5dbe3" />
+      <stop offset="78%" stop-color="#9aa3b2" />
+      <stop offset="90%" stop-color="#707988" />
+      <stop offset="100%" stop-color="#555e6d" />
+    </linearGradient>
+
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .axis-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#crayon-wash)">
+    <rect x="118" y="22" width="1056" height="468" rx="22" fill="url(#sky-watercolor)" />
+    
+    <path d="M 118 490 L 1174 490 L 1174 528 Q 1174 538 1162 538 L 130 538 Q 118 538 118 528 Z" fill="#dbe3c2" />
+    <path d="M 122 504 Q 420 498 720 505 T 1170 502 L 1170 536 L 122 536 Z" fill="#e5d7be" opacity="0.65" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 68 470 L 68 82" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    <path d="M 55 98 L 68 76 L 81 98" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 58 470 L 78 470" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+  <text x="68" y="58" text-anchor="middle" class="axis-text">高</text>
+  <text x="36" y="268" text-anchor="middle" class="axis-text">高</text>
+  <text x="36" y="294" text-anchor="middle" class="axis-text">度</text>
+  <text x="68" y="502" text-anchor="middle" class="axis-text">低</text>
+
+  
+  <text x="148" y="58" class="title-text">丹看見的三種雲</text>
+
+  
+  <g id="cirrus-clouds">
+    
+    <g filter="url(#crayon-wash)">
+      <path d="M 206 108 Q 256 84 320 96 Q 282 106 224 114 Z" fill="#ffffff" opacity="0.9" />
+      <path d="M 346 92 Q 406 70 473 84 Q 424 96 360 100 Z" fill="#ffffff" opacity="0.9" />
+      <path d="M 442 115 Q 502 95 570 106 Q 521 118 458 123 Z" fill="#ffffff" opacity="0.9" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      
+      <path d="M 200 110 Q 254 82 324 95" stroke-width="3" />
+      <path d="M 216 117 Q 266 96 312 105" stroke-width="2.2" />
+      <path d="M 242 94 Q 272 81 302 85" stroke-width="2" />
+      
+      <path d="M 342 92 Q 404 68 478 83" stroke-width="3" />
+      <path d="M 358 100 Q 410 82 463 91" stroke-width="2.2" />
+      <path d="M 386 79 Q 420 66 452 71" stroke-width="2" />
+      
+      <path d="M 438 117 Q 500 93 574 105" stroke-width="3" />
+      <path d="M 454 124 Q 506 107 558 114" stroke-width="2.2" />
+    </g>
+  </g>
+
+  
+  <g id="cumulus-clouds">
+    
+    <g filter="url(#crayon-wash)">
+      
+      <path d="M 158 324 L 294 324 C 304 324 307 307 296 300 C 299 285 282 275 268 282 C 260 262 227 261 218 280 C 205 271 185 279 187 295 C 170 296 164 310 158 324 Z" fill="#fffdf8" />
+      <path d="M 162 316 L 292 316 L 292 324 L 160 324 Z" fill="#d9e6f0" />
+
+      
+      <path d="M 314 316 L 484 316 C 495 316 499 295 484 287 C 488 267 467 252 449 263 C 440 236 398 232 384 257 C 370 239 338 246 336 269 C 316 268 302 284 308 300 C 298 305 302 316 314 316 Z" fill="#fffdf8" />
+      <path d="M 316 306 L 482 306 L 482 316 L 316 316 Z" fill="#d9e6f0" />
+
+      
+      <path d="M 218 374 L 344 374 C 352 374 355 360 345 354 C 347 341 332 333 320 339 C 312 323 284 323 277 338 C 265 331 248 338 250 351 C 235 352 227 363 218 374 Z" fill="#fffdf8" />
+      <path d="M 222 367 L 342 367 L 342 374 L 220 374 Z" fill="#d9e6f0" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 156 322 L 292 322 C 302 322 305 305 294 298 C 297 283 280 273 266 280 C 258 260 225 259 216 278 C 203 269 183 277 185 293 C 168 294 162 308 156 322 Z" />
+
+      
+      <path d="M 312 314 L 482 314 C 493 314 497 293 482 285 C 486 265 465 250 447 261 C 438 234 396 230 382 255 C 368 237 336 244 334 267 C 314 266 300 282 306 298 C 296 303 300 314 312 314 Z" />
+
+      
+      <path d="M 216 372 L 342 372 C 350 372 353 358 343 352 C 345 339 330 331 318 337 C 310 321 282 321 275 336 C 263 329 246 336 248 349 C 233 350 225 361 216 372 Z" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <circle cx="386" cy="281" r="3.2" fill="#4a3b2f" />
+      <circle cx="414" cy="281" r="3.2" fill="#4a3b2f" />
+      <path d="M 394 289 Q 400 296 406 289" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="cumulonimbus-cloud">
+    
+    <g filter="url(#crayon-wash)">
+      <path d="M 832 384
+               C 812 374 812 344 834 334
+               C 818 318 824 288 848 280
+               C 838 256 854 228 878 228
+               C 866 200 882 172 904 174
+               C 892 152 900 132 918 126
+               C 864 122 794 116 752 102
+               C 734 94 738 72 768 64
+               C 844 48 1042 46 1132 62
+               C 1156 68 1158 90 1138 98
+               C 1102 112 1054 118 1016 124
+               C 1036 132 1046 154 1036 176
+               C 1060 176 1076 202 1066 228
+               C 1090 232 1104 260 1092 284
+               C 1114 294 1116 322 1098 336
+               C 1120 348 1118 376 1096 384
+               C 1066 394 1024 388 990 392
+               C 952 397 904 397 868 392
+               C 850 390 840 388 832 384 Z" fill="url(#cb-tower-grad)" />
+
+      
+      <path d="M 985 66
+               C 1056 64 1108 70 1132 78
+               C 1142 84 1132 94 1102 100
+               L 1006 118
+               C 1026 134 1034 156 1024 178
+               C 1048 182 1062 206 1052 230
+               C 1076 236 1088 262 1076 286
+               C 1098 296 1100 322 1084 338
+               C 1102 350 1100 374 1080 382
+               L 975 388
+               C 996 335 1002 225 985 66 Z" fill="#8b95a5" opacity="0.32" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 830 382
+               C 810 372 810 342 832 332
+               C 816 316 822 286 846 278
+               C 836 254 852 226 876 226
+               C 864 198 880 170 902 172
+               C 890 150 898 130 916 124
+               C 862 120 792 114 750 100
+               C 732 92 736 70 766 62
+               C 842 46 1040 44 1130 60
+               C 1154 66 1156 88 1136 96
+               C 1100 110 1052 116 1014 122
+               C 1034 130 1044 152 1034 174
+               C 1058 174 1074 200 1064 226
+               C 1088 230 1102 258 1090 282
+               C 1112 292 1114 320 1096 334
+               C 1118 346 1116 374 1094 382
+               C 1064 392 1022 386 988 390
+               C 950 395 902 395 866 390
+               C 848 388 838 386 830 382 Z" />
+
+      
+      <path d="M 886 254 C 906 238 934 244 942 264" stroke-width="2.8" />
+      <path d="M 998 242 C 1016 224 1044 228 1052 248" stroke-width="2.8" />
+      <path d="M 914 194 C 934 178 962 182 970 202" stroke-width="2.6" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 940 286 L 953 291" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 992 286 L 979 291" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="948" cy="299" r="3.6" fill="#4a3b2f" />
+      <circle cx="984" cy="299" r="3.6" fill="#4a3b2f" />
+      <ellipse cx="966" cy="313" rx="6" ry="4.5" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" stroke="#4f7ba3" stroke-width="3.2" stroke-linecap="round">
+      <line x1="848" y1="400" x2="834" y2="432" />
+      <line x1="828" y1="446" x2="814" y2="478" />
+
+      <line x1="886" y1="402" x2="872" y2="434" />
+      <line x1="866" y1="448" x2="852" y2="480" />
+
+      <line x1="924" y1="404" x2="910" y2="436" />
+      <line x1="904" y1="450" x2="890" y2="482" />
+
+      <line x1="1012" y1="404" x2="998" y2="436" />
+      <line x1="992" y1="450" x2="978" y2="482" />
+
+      <line x1="1050" y1="402" x2="1036" y2="434" />
+      <line x1="1030" y1="448" x2="1016" y2="480" />
+
+      <line x1="1086" y1="400" x2="1072" y2="432" />
+      <line x1="1066" y1="446" x2="1052" y2="478" />
+    </g>
+
+    
+    <g>
+      <polygon points="956,384 930,432 956,432 940,482 992,422 964,422 982,384" fill="#f7c234" filter="url(#crayon-wash)" />
+      <polygon points="954,382 928,430 954,430 938,480 990,420 962,420 980,382" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+  </g>
+
+  
+  <g id="horizon-and-scale">
+    
+    <path d="M 116 490 Q 640 487 1176 490" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <g filter="url(#crayon-wash)">
+      <circle cx="152" cy="466" r="15" fill="#95b87a" />
+    </g>
+    <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round">
+      <line x1="152" y1="478" x2="152" y2="490" />
+      <circle cx="152" cy="465" r="14" fill="none" />
+    </g>
+
+    
+    <g id="small-house">
+      
+      <g filter="url(#crayon-wash)">
+        <rect x="184" y="454" width="58" height="36" fill="#fff4df" />
+        <polygon points="176,456 213,430 250,456" fill="#d97b54" />
+        <rect x="206" y="468" width="14" height="22" fill="#9e7456" />
+        <rect x="225" y="464" width="11" height="11" fill="#b8d8eb" />
+      </g>
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="183" y="453" width="58" height="37" />
+        <polygon points="175,455 212,429 249,455" />
+        <rect x="205" y="467" width="14" height="23" />
+        <rect x="224" y="463" width="11" height="11" />
+      </g>
+    </g>
+
+    
+    <g id="character-dan">
+      
+      <g filter="url(#crayon-wash)">
+        <circle cx="278" cy="454" r="9.5" fill="#e6b692" />
+        <path d="M 269 452 C 269 442 287 442 287 451 C 282 448 274 448 269 452 Z" fill="#3c2d23" />
+        <path d="M 271 464 L 285 464 L 287 478 L 269 478 Z" fill="#6396bf" />
+      </g>
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="278" cy="454" r="9.5" />
+        <path d="M 269 451 C 270 442 286 442 287 450" />
+        
+        <circle cx="282" cy="452" r="1.3" fill="#4a3b2f" />
+        
+        <path d="M 271 464 L 285 464 L 286 478 L 270 478 Z" />
+        <line x1="274" y1="478" x2="273" y2="490" />
+        <line x1="282" y1="478" x2="283" y2="490" />
+        
+        <line x1="285" y1="467" x2="297" y2="454" />
+        <line x1="271" y1="467" x2="264" y2="476" />
+      </g>
+    </g>
+  </g>
+
+  
+  
+  <g id="label-cirrus">
+    <rect x="172" y="138" width="404" height="44" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="374" y="166" text-anchor="middle" class="label-text">卷雲（cirrus）：高高的、薄薄的，像絲</text>
+  </g>
+
+  
+  <g id="label-cumulus">
+    <line x1="436" y1="354" x2="352" y2="354" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="352" cy="354" r="4" fill="#4a3b2f" filter="url(#hand-ink)" />
+    <rect x="436" y="331" width="372" height="46" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="622" y="360" text-anchor="middle" class="label-text">積雲（cumulus）：像棉花球，天氣好</text>
+  </g>
+
+  
+  <g id="label-cumulonimbus">
+    <line x1="806" y1="236" x2="848" y2="236" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="848" cy="236" r="4" fill="#4a3b2f" filter="url(#hand-ink)" />
+    <rect x="506" y="198" width="300" height="74" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="656" y="227" text-anchor="middle" class="label-text">積雨雲（cumulonimbus）：</text>
+    <text x="656" y="256" text-anchor="middle" class="label-text">像高塔，頂部像鐵砧，帶來雷雨</text>
+  </g>
+</svg>

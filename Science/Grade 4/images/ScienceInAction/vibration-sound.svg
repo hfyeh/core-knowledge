@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" role="img" aria-label="振動發出聲音：鋼琴、單簧管、鼓與雷聲的振動傳播示意圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-soft">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="19" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.045 0" />
+    </filter>
+  </defs>
+
+  <style>
+    text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      user-select: none;
+    }
+
+    /* 1. 琴弦、簧片、鼓面快速小幅度上下振動（約 0.11 秒來回，幅度 2.5px） */
+    .fast-vibrate {
+      animation: micro-vibrate 0.11s infinite alternate ease-in-out;
+    }
+
+    @keyframes micro-vibrate {
+      0% { transform: translateY(-2.5px); }
+      100% { transform: translateY(2.5px); }
+    }
+
+    /* 2. 敲擊與吹氣動作節奏（2.4 秒一輪，動作結束後停頓約 0.6 秒） */
+    .piano-hammer-anim {
+      transform-origin: 96px 176px;
+      animation: hammer-strike 2.4s infinite ease-in-out;
+    }
+
+    @keyframes hammer-strike {
+      0%, 10% { transform: rotate(0deg); }
+      18% { transform: rotate(9deg); }
+      28% { transform: rotate(-1.5deg); }
+      36%, 100% { transform: rotate(0deg); }
+    }
+
+    .drumstick-anim {
+      transform-origin: 842px 62px;
+      animation: stick-hit 2.4s infinite ease-in-out;
+    }
+
+    @keyframes stick-hit {
+      0%, 10% { transform: rotate(0deg); }
+      18% { transform: rotate(-9deg); }
+      28% { transform: rotate(1.5deg); }
+      36%, 100% { transform: rotate(0deg); }
+    }
+
+    .air-puff-anim {
+      animation: air-flow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes air-flow {
+      0% { transform: translateX(-4px); opacity: 0.55; }
+      25%, 70% { transform: translateX(4px); opacity: 1; }
+      80%, 100% { transform: translateX(-4px); opacity: 0.55; }
+    }
+
+    /* 3. 上排三格聲波弧線：從發聲處一道一道往外擴散、變淡（1.2 秒一輪） */
+    .wave-arc-1 {
+      animation: ripple-out 1.2s infinite ease-out 0s;
+    }
+    .wave-arc-2 {
+      animation: ripple-out 1.2s infinite ease-out 0.25s;
+    }
+    .wave-arc-3 {
+      animation: ripple-out 1.2s infinite ease-out 0.5s;
+    }
+
+    @keyframes ripple-out {
+      0% {
+        opacity: 0.95;
+        transform: translateX(0px);
+      }
+      75% {
+        opacity: 0.2;
+        transform: translateX(14px);
+      }
+      100% {
+        opacity: 0.95;
+        transform: translateX(0px);
+      }
+    }
+
+    /* 4. 下排雷聲波：每 4 秒傳一次（12 秒大循環內傳 3 次，每次結束後停頓超過 0.5 秒） */
+    .thunder-cloud-anim {
+      transform-origin: 185px 395px;
+      animation: cloud-rumble 4s infinite ease-in-out;
+    }
+
+    @keyframes cloud-rumble {
+      0%, 4% { transform: scale(1) translate(0, 0); }
+      7% { transform: scale(1.03) translate(-2px, -1px); }
+      10% { transform: scale(1.02) translate(2px, 1px); }
+      13% { transform: scale(1.03) translate(-1px, 1px); }
+      18%, 100% { transform: scale(1) translate(0, 0); }
+    }
+
+    .lightning-anim {
+      animation: bolt-flash 4s infinite ease-in-out;
+    }
+
+    @keyframes bolt-flash {
+      0%, 3% { opacity: 0.85; }
+      6% { opacity: 1; }
+      9% { opacity: 0.45; }
+      12% { opacity: 1; }
+      22%, 100% { opacity: 0.85; }
+    }
+
+    /* 雷聲波一圈一圈從左向右傳到莉莉 */
+    .thunder-wave-1 { animation: thunder-travel 4s infinite ease-in-out 0.15s; }
+    .thunder-wave-2 { animation: thunder-travel 4s infinite ease-in-out 0.35s; }
+    .thunder-wave-3 { animation: thunder-travel 4s infinite ease-in-out 0.55s; }
+    .thunder-wave-4 { animation: thunder-travel 4s infinite ease-in-out 0.95s; }
+    .thunder-wave-5 { animation: thunder-travel 4s infinite ease-in-out 1.35s; }
+    .thunder-wave-6 { animation: thunder-travel 4s infinite ease-in-out 1.75s; }
+
+    @keyframes thunder-travel {
+      0%, 10% {
+        opacity: 0.35;
+        transform: translateX(0px);
+      }
+      30% {
+        opacity: 1;
+        transform: translateX(22px);
+      }
+      55% {
+        opacity: 0.3;
+        transform: translateX(46px);
+      }
+      85%, 100% {
+        opacity: 0.35;
+        transform: translateX(0px);
+      }
+    }
+
+    /* 雷聲傳到莉莉時（約第 2.2 秒～3.3 秒），莉莉身體微微震動、震動線閃動一下，之後停 0.7 秒 */
+    .lily-body-anim {
+      transform-origin: 1015px 440px;
+      animation: lily-feel-thunder 4s infinite ease-in-out;
+    }
+
+    @keyframes lily-feel-thunder {
+      0%, 52% { transform: translateX(0px); }
+      56% { transform: translateX(3px); }
+      60% { transform: translateX(-2.5px); }
+      64% { transform: translateX(2.5px); }
+      68% { transform: translateX(-1.5px); }
+      74%, 100% { transform: translateX(0px); }
+    }
+
+    .lily-vibe-lines {
+      animation: vibe-flash 4s infinite ease-in-out;
+    }
+
+    @keyframes vibe-flash {
+      0%, 50% { opacity: 0.25; transform: scale(0.96); }
+      56% { opacity: 1; transform: scale(1.06); }
+      61% { opacity: 0.4; transform: scale(0.98); }
+      66% { opacity: 1; transform: scale(1.06); }
+      73% { opacity: 0.95; transform: scale(1.02); }
+      84%, 100% { opacity: 0.25; transform: scale(0.96); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+
+  
+  <rect x="14" y="12" width="1172" height="536" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+  
+  
+  
+  <g id="panel-piano">
+    
+    <rect x="36" y="32" width="358" height="248" rx="16" fill="#f6ecda" filter="url(#watercolor-soft)" />
+    
+    <rect x="32" y="28" width="364" height="254" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <rect x="56" y="54" width="26" height="148" rx="4" fill="#d99b52" filter="url(#watercolor-soft)" />
+    <rect x="54" y="52" width="26" height="148" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <circle cx="67" cy="92" r="7" fill="#8d99ae" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+    
+    <path d="M 262 76 L 278 76 L 278 112 L 262 112 Z" fill="#c47d3b" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+    
+    <g class="fast-vibrate">
+      <line x1="74" y1="92" x2="264" y2="92" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M 115 85 Q 168 81 225 85" fill="none" stroke="#b57c4a" stroke-width="2" stroke-dasharray="5 4" opacity="0.75" />
+      <path d="M 115 99 Q 168 103 225 99" fill="none" stroke="#b57c4a" stroke-width="2" stroke-dasharray="5 4" opacity="0.75" />
+    </g>
+
+    
+    <g class="piano-hammer-anim">
+      
+      <circle cx="96" cy="176" r="8" fill="#c47d3b" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <line x1="99" y1="171" x2="152" y2="118" stroke="#d99b52" stroke-width="7" stroke-linecap="round" />
+      <line x1="99" y1="171" x2="152" y2="118" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <path d="M 145 123 C 141 111 148 96 158 95 C 168 96 173 111 167 123 Z" fill="#e07a5f" filter="url(#watercolor-soft)" />
+      <path d="M 145 123 C 141 111 148 96 158 95 C 168 96 173 111 167 123 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <ellipse cx="157" cy="103" rx="7" ry="6" fill="#fff8eb" />
+    </g>
+
+    
+    <g id="piano-waves" fill="none" stroke="#3b8ea5" stroke-linecap="round" filter="url(#hand-ink)">
+      <path class="wave-arc-1" d="M 294 74 Q 306 92 294 110" stroke-width="4" opacity="1" />
+      <path class="wave-arc-2" d="M 314 66 Q 330 92 314 118" stroke-width="3.8" opacity="0.88" />
+      <path class="wave-arc-3" d="M 334 58 Q 354 92 334 126" stroke-width="3.5" opacity="0.76" />
+    </g>
+
+    
+    <rect x="52" y="218" width="324" height="46" rx="23" fill="#fffdf7" />
+    <rect x="52" y="218" width="324" height="46" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="214" y="248" text-anchor="middle" font-size="21" font-weight="700" fill="#4a3b2f">琴槌敲琴弦 → 琴弦振動</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-clarinet">
+    
+    <rect x="422" y="32" width="358" height="248" rx="16" fill="#f6ecda" filter="url(#watercolor-soft)" />
+    
+    <rect x="418" y="28" width="364" height="254" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g class="air-puff-anim">
+      <text x="464" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#3b8ea5">吹氣</text>
+      <path d="M 434 110 Q 456 104 478 110" fill="none" stroke="#3b8ea5" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 472 105 L 481 110 L 472 115" fill="none" stroke="#3b8ea5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+      <path d="M 430 128 Q 455 123 482 128" fill="none" stroke="#3b8ea5" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 476 123 L 485 128 L 476 133" fill="none" stroke="#3b8ea5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+      <path d="M 436 146 Q 458 142 478 146" fill="none" stroke="#3b8ea5" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 472 141 L 481 146 L 472 151" fill="none" stroke="#3b8ea5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <path d="M 496 122 C 532 103 585 94 644 92 L 644 156 C 592 154 542 144 496 128 Z" fill="#627585" filter="url(#watercolor-soft)" />
+    <path d="M 496 122 C 532 103 585 94 644 92 L 644 156 C 592 154 542 144 496 128 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g class="fast-vibrate">
+      <path d="M 622 155 L 499 136 C 497 135 498 131 502 131 L 622 148 Z" fill="#eab866" filter="url(#watercolor-soft)" />
+      <path d="M 622 155 L 499 136 C 497 135 498 131 502 131 L 622 148 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <rect x="604" y="89" width="18" height="71" rx="4" fill="#f0c35b" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <circle cx="613" cy="166" r="5" fill="#f0c35b" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <g id="clarinet-waves" fill="none" stroke="#3b8ea5" stroke-linecap="round" filter="url(#hand-ink)">
+      <path class="wave-arc-1" d="M 668 106 Q 680 124 668 142" stroke-width="4" opacity="1" />
+      <path class="wave-arc-2" d="M 688 98 Q 704 124 688 150" stroke-width="3.8" opacity="0.88" />
+      <path class="wave-arc-3" d="M 708 90 Q 728 124 708 158" stroke-width="3.5" opacity="0.76" />
+    </g>
+
+    
+    <rect x="462" y="218" width="276" height="46" rx="23" fill="#fffdf7" />
+    <rect x="462" y="218" width="276" height="46" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="600" y="248" text-anchor="middle" font-size="21" font-weight="700" fill="#4a3b2f">吹氣 → 簧片振動</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-drum">
+    
+    <rect x="808" y="32" width="358" height="248" rx="16" fill="#f6ecda" filter="url(#watercolor-soft)" />
+    
+    <rect x="804" y="28" width="364" height="254" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <path d="M 868 124 L 868 182 C 868 197 1006 197 1006 182 L 1006 124 Z" fill="#dc6f54" filter="url(#watercolor-soft)" />
+    <path d="M 865 122 L 865 180 C 865 196 1005 196 1005 180 L 1005 122" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-ink)" />
+    
+    <path d="M 875 134 L 898 186 L 920 137 L 942 188 L 964 137 L 986 186 L 998 135" fill="none" stroke="#f7e3b5" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g class="fast-vibrate">
+      <ellipse cx="935" cy="122" rx="70" ry="18" fill="#fff8eb" />
+      <ellipse cx="935" cy="122" rx="70" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+      
+      <ellipse cx="935" cy="122" rx="36" ry="8" fill="none" stroke="#d99b52" stroke-width="2" stroke-dasharray="4 3" />
+    </g>
+
+    
+    <g class="drumstick-anim">
+      <line x1="842" y1="62" x2="928" y2="117" stroke="#e2a65b" stroke-width="7.5" stroke-linecap="round" />
+      <line x1="842" y1="62" x2="928" y2="117" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+      <circle cx="931" cy="119" r="6.5" fill="#e2a65b" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="drum-waves" fill="none" stroke="#3b8ea5" stroke-linecap="round" filter="url(#hand-ink)">
+      <path class="wave-arc-1" d="M 1028 104 Q 1040 122 1028 140" stroke-width="4" opacity="1" />
+      <path class="wave-arc-2" d="M 1048 96 Q 1064 122 1048 148" stroke-width="3.8" opacity="0.88" />
+      <path class="wave-arc-3" d="M 1068 88 Q 1088 122 1068 156" stroke-width="3.5" opacity="0.76" />
+    </g>
+
+    
+    <rect x="824" y="218" width="324" height="46" rx="23" fill="#fffdf7" />
+    <rect x="824" y="218" width="324" height="46" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="986" y="248" text-anchor="middle" font-size="21" font-weight="700" fill="#4a3b2f">鼓棒敲鼓面 → 鼓面振動</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-thunder">
+    
+    <rect x="36" y="306" width="1128" height="222" rx="18" fill="#f6ecda" filter="url(#watercolor-soft)" />
+    
+    <rect x="32" y="302" width="1136" height="226" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g class="thunder-cloud-anim">
+      
+      <path d="M 96 446 C 68 446 56 420 74 398 C 66 372 90 348 118 354 C 126 322 168 310 198 326 C 228 310 268 324 274 356 C 302 356 318 382 304 406 C 318 428 302 450 274 448 Z" fill="#8ca3b8" filter="url(#watercolor-soft)" />
+      
+      <path d="M 92 444 C 64 444 52 418 70 396 C 62 370 86 346 114 352 C 122 320 164 308 194 324 C 224 308 264 322 270 354 C 298 354 314 380 300 404 C 314 426 298 448 270 446 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 155 376 L 172 383" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 218 376 L 201 383" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="165" cy="392" r="5" fill="#4a3b2f" />
+      <circle cx="208" cy="392" r="5" fill="#4a3b2f" />
+      
+      <ellipse cx="186" cy="408" rx="9" ry="7" fill="#4a3b2f" />
+
+      
+      <g class="lightning-anim">
+        <polygon points="184,434 158,476 182,476 168,516 218,466 190,466 206,434" fill="#f4c44e" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      </g>
+    </g>
+
+    
+    <g id="thunder-waves" fill="none" stroke-linecap="round" filter="url(#hand-ink)">
+      
+      <path class="thunder-wave-1" d="M 336 364 Q 356 400 336 436" stroke="#e07a5f" stroke-width="4.5" opacity="1" />
+      <path class="thunder-wave-2" d="M 372 352 Q 398 400 372 448" stroke="#e07a5f" stroke-width="4.2" opacity="0.92" />
+      <path class="thunder-wave-3" d="M 408 340 Q 440 400 408 460" stroke="#e07a5f" stroke-width="4" opacity="0.84" />
+
+      
+      <path class="thunder-wave-4" d="M 540 344 Q 572 400 540 456" stroke="#3b8ea5" stroke-width="3.8" opacity="0.78" />
+      <path class="thunder-wave-5" d="M 690 344 Q 722 400 690 456" stroke="#3b8ea5" stroke-width="3.6" opacity="0.72" />
+      <path class="thunder-wave-6" d="M 840 344 Q 872 400 840 456" stroke="#3b8ea5" stroke-width="3.5" opacity="0.68" />
+    </g>
+
+    
+    <g id="lily-character" class="lily-body-anim">
+      
+      <circle cx="990" cy="346" r="14" fill="#4a3b2f" filter="url(#hand-ink)" />
+      <circle cx="1044" cy="346" r="14" fill="#4a3b2f" filter="url(#hand-ink)" />
+
+      
+      <circle cx="1017" cy="362" r="26" fill="#f3c69f" filter="url(#watercolor-soft)" />
+      <circle cx="1017" cy="362" r="26" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+
+      
+      <path d="M 991 360 C 991 340 1004 333 1017 333 C 1030 333 1043 340 1043 360 C 1035 351 1026 349 1017 352 C 1008 349 999 351 991 360 Z" fill="#4a3b2f" filter="url(#hand-ink)" />
+
+      
+      <circle cx="1006" cy="363" r="3.2" fill="#4a3b2f" />
+      <circle cx="1024" cy="363" r="3.2" fill="#4a3b2f" />
+      <ellipse cx="1014" cy="375" rx="4.5" ry="5.5" fill="#d96b52" stroke="#4a3b2f" stroke-width="2.2" />
+
+      
+      <path d="M 996 390 L 1038 390 L 1044 438 L 990 438 Z" fill="#6b9e8a" filter="url(#watercolor-soft)" />
+      <path d="M 996 390 L 1038 390 L 1044 438 L 990 438 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 994 396 L 972 418" stroke="#f3c69f" stroke-width="7" stroke-linecap="round" />
+      <path d="M 994 396 L 972 418" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 1040 396 L 1062 418" stroke="#f3c69f" stroke-width="7" stroke-linecap="round" />
+      <path d="M 1040 396 L 1062 418" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 990 438 L 1044 438 L 1052 468 L 982 468 Z" fill="#e09f3e" filter="url(#watercolor-soft)" />
+      <path d="M 990 438 L 1044 438 L 1052 468 L 982 468 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <line x1="1004" y1="468" x2="1004" y2="504" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="1030" y1="468" x2="1030" y2="504" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="999" cy="508" rx="9" ry="5" fill="#d96b52" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <ellipse cx="1035" cy="508" rx="9" ry="5" fill="#d96b52" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+
+      
+      <g class="lily-vibe-lines" fill="none" stroke="#d95338" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)">
+        
+        <path d="M 960 396 Q 952 412 960 428" opacity="1" />
+        <path d="M 950 402 Q 944 412 950 422" opacity="0.9" />
+        
+        <path d="M 1074 396 Q 1082 412 1074 428" opacity="1" />
+        <path d="M 1084 402 Q 1090 412 1084 422" opacity="0.9" />
+        
+        <path d="M 974 474 Q 968 486 974 498" opacity="0.95" />
+        <path d="M 1060 474 Q 1066 486 1060 498" opacity="0.95" />
+      </g>
+
+      
+      <text x="1116" y="422" text-anchor="middle" font-size="20" font-weight="700" fill="#4a3b2f">莉莉</text>
+    </g>
+
+    
+    <rect x="330" y="472" width="560" height="46" rx="23" fill="#fffdf7" />
+    <rect x="330" y="472" width="560" height="46" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="610" y="502" text-anchor="middle" font-size="21" font-weight="700" fill="#4a3b2f">雷聲很大：振動傳過空氣，連身體都感覺得到</text>
+  </g>
+
+  
+  <rect x="0" y="0" width="1200" height="560" filter="url(#paper-grain)" pointer-events="none" />
+</svg>

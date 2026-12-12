@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="用藥的三種方式圖解：吸入、塗在皮膚上、吞服">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="14" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.42
+        0 0 0 0 0.33
+        0 0 0 0 0.22
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="19" result="brushNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="brushNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <g id="background-layer">
+    <rect x="0" y="0" width="1200" height="480" fill="#fbf5e8" />
+    
+    <ellipse cx="220" cy="250" rx="230" ry="190" fill="#f5ead4" opacity="0.55" filter="url(#watercolor-fill)" />
+    <ellipse cx="600" cy="240" rx="240" ry="195" fill="#f6ecda" opacity="0.55" filter="url(#watercolor-fill)" />
+    <ellipse cx="980" cy="250" rx="230" ry="190" fill="#f4e9d3" opacity="0.55" filter="url(#watercolor-fill)" />
+    <rect x="0" y="0" width="1200" height="480" fill="#4a3b2f" filter="url(#paper-grain)" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 330 53 Q 600 57 870 52" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  
+  
+  
+  <g id="panel-1-inhale">
+    
+    <rect x="30" y="70" width="360" height="390" rx="22" fill="#f8f0df" opacity="0.75" filter="url(#watercolor-fill)" />
+    <rect x="30" y="70" width="360" height="390" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g transform="translate(2, 2)" filter="url(#watercolor-fill)">
+      <rect x="65" y="84" width="290" height="44" rx="21" fill="#d9eaed" />
+    </g>
+    <rect x="65" y="84" width="290" height="44" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g transform="translate(2.5, 2)" filter="url(#watercolor-fill)">
+      
+      <path d="M 162 248 Q 225 236 288 248 L 298 378 L 152 378 Z" fill="#82b4c9" opacity="0.82" />
+      
+      <rect x="210" y="226" width="28" height="24" rx="8" fill="#d99b72" />
+      <circle cx="226" cy="194" r="40" fill="#d99b72" />
+      
+      <path d="M 186 190 C 180 164, 204 146, 232 148 C 258 150, 274 172, 266 196 C 260 182, 246 172, 224 174 C 204 175, 193 182, 186 190 Z" fill="#3d2b20" />
+      
+      <rect x="132" y="176" width="22" height="26" rx="4" fill="#cfd8dc" />
+      <path d="M 128 196 L 158 196 L 164 218 L 184 214 L 184 226 L 146 230 C 134 231, 128 224, 128 212 Z" fill="#4f93b0" />
+      
+      <ellipse cx="142" cy="222" rx="16" ry="12" fill="#d99b72" />
+      
+      <path d="M 206 232 L 222 280" stroke="#f0b6ad" stroke-width="11" stroke-linecap="round" />
+      <path d="M 216 278 C 194 276, 178 302, 180 338 C 181 352, 202 354, 214 344 Z" fill="#f2a298" />
+      <path d="M 226 278 C 248 276, 266 302, 264 338 C 263 352, 242 354, 228 344 Z" fill="#f2a298" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 162 248 Q 225 236 288 248 L 298 378 L 152 378 Z" stroke-width="3.8" />
+      
+      <path d="M 206 244 Q 224 256 242 244" stroke-width="3" />
+      
+      <path d="M 188 188 C 185 162, 206 147, 231 149 C 256 151, 270 172, 265 196 C 261 218, 244 233, 224 233 C 204 233, 190 222, 188 205" stroke-width="3.8" />
+      
+      <path d="M 187 188 C 194 176, 208 172, 225 173 C 244 174, 258 182, 265 195" stroke-width="3.5" />
+      <path d="M 202 156 Q 214 164 224 154 Q 236 164 248 156" stroke-width="3" />
+      
+      <path d="M 206 190 Q 212 186 218 190" stroke-width="3.2" />
+      <path d="M 234 190 Q 240 186 246 190" stroke-width="3.2" />
+      <ellipse cx="196" cy="214" rx="7" ry="9" stroke-width="3.2" fill="#b86b5e" />
+
+      
+      <rect x="132" y="176" width="22" height="20" rx="3" stroke-width="3.2" />
+      <path d="M 128 196 L 158 196 L 164 216 L 185 212 L 185 225 L 146 229 C 134 230, 128 223, 128 212 Z" stroke-width="3.5" />
+      <path d="M 130 216 C 126 226, 138 236, 152 232 C 160 229, 162 221, 154 218" stroke-width="3.2" />
+
+      
+      <path d="M 204 232 L 218 278" stroke-width="3" stroke-dasharray="4 3" />
+      <path d="M 212 230 L 225 278" stroke-width="3" stroke-dasharray="4 3" />
+      <path d="M 216 278 C 194 276, 178 302, 180 338 C 181 352, 202 354, 214 344 Z" stroke-width="3.2" />
+      <path d="M 226 278 C 248 276, 266 302, 264 338 C 263 352, 242 354, 228 344 Z" stroke-width="3.2" />
+
+      
+      <path d="M 189 216 Q 208 220 216 254 L 220 282" stroke="#d14928" stroke-width="4.2" />
+      
+      <path d="M 220 282 L 198 312" stroke="#d14928" stroke-width="4" />
+      <path d="M 196 300 L 197 314 L 210 310" stroke="#d14928" stroke-width="4" />
+      <path d="M 220 282 L 243 312" stroke="#d14928" stroke-width="4" />
+      <path d="M 231 310 L 244 314 L 245 300" stroke="#d14928" stroke-width="4" />
+
+      
+      <line x1="56" y1="394" x2="364" y2="394" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 6" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="panel-2-skin">
+    
+    <rect x="420" y="70" width="360" height="390" rx="22" fill="#f8f0df" opacity="0.75" filter="url(#watercolor-fill)" />
+    <rect x="420" y="70" width="360" height="390" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g transform="translate(2, 2)" filter="url(#watercolor-fill)">
+      <rect x="442" y="84" width="316" height="44" rx="21" fill="#f7dfd0" />
+    </g>
+    <rect x="442" y="84" width="316" height="44" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g transform="translate(2.5, 2)" filter="url(#watercolor-fill)">
+      
+      <circle cx="496" cy="162" r="16" fill="#2e211b" />
+      <circle cx="576" cy="162" r="16" fill="#2e211b" />
+      
+      <path d="M 476 246 Q 536 234 594 246 L 604 378 L 466 378 Z" fill="#e58e70" />
+      
+      <rect x="522" y="224" width="26" height="24" rx="8" fill="#a86f4c" />
+      <circle cx="536" cy="192" r="38" fill="#a86f4c" />
+      
+      <path d="M 498 188 C 498 160, 520 150, 536 150 C 554 150, 574 162, 574 188 C 562 176, 548 172, 536 174 C 522 172, 508 176, 498 188 Z" fill="#2e211b" />
+      
+      <path d="M 564 268 L 716 286 C 732 288, 734 314, 714 316 L 558 308 Z" fill="#a86f4c" />
+      
+      <path d="M 562 256 L 598 262 L 594 312 L 556 308 Z" fill="#e58e70" />
+      
+      <path d="M 678 182 L 712 198 L 690 242 L 664 230 Z" fill="#89b8c7" />
+      
+      <path d="M 636 226 C 654 214, 682 224, 684 246 C 685 260, 668 274, 646 276 L 626 276 C 618 276, 618 266, 628 264 L 644 262 Z" fill="#a86f4c" />
+      
+      <path d="M 612 276 Q 644 268 678 278 Q 674 287 644 286 Q 616 285 612 276 Z" fill="#fffdf5" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 505 174 A 15 15 0 1 1 516 156" stroke-width="3.5" />
+      <path d="M 556 156 A 15 15 0 1 1 567 174" stroke-width="3.5" />
+      <circle cx="536" cy="192" r="38" stroke-width="3.8" />
+      <path d="M 500 185 C 510 174, 524 172, 536 174 C 548 172, 562 174, 572 185" stroke-width="3.5" />
+      
+      <circle cx="522" cy="192" r="2.8" fill="#4a3b2f" />
+      <circle cx="550" cy="192" r="2.8" fill="#4a3b2f" />
+      <path d="M 527 207 Q 536 215 545 207" stroke-width="3.2" />
+
+      
+      <path d="M 476 246 Q 536 234 594 246 L 604 378 L 466 378 Z" stroke-width="3.8" />
+      <path d="M 562 256 L 598 262 L 594 312 L 556 308" stroke-width="3.5" />
+
+      
+      <path d="M 597 268 L 716 286 C 732 288, 734 314, 714 316 L 595 308" stroke-width="3.8" />
+
+      
+      <path d="M 612 276 Q 644 268 678 278 Q 674 287 644 286 Q 616 285 612 276 Z" stroke-width="3" />
+
+      
+      <path d="M 678 182 L 712 198 L 690 242 L 664 230 Z" stroke-width="3.2" />
+      <path d="M 672 234 L 666 245" stroke-width="3.5" />
+      <path d="M 642 224 C 660 218, 682 228, 682 248 C 682 262, 666 273, 646 275 L 626 275 C 618 275, 618 265, 628 263 L 646 261" stroke-width="3.5" />
+
+      
+      <path d="M 624 286 L 624 307 M 618 300 L 624 308 L 630 300" stroke="#d14928" stroke-width="3.6" />
+      <path d="M 646 287 L 646 308 M 640 301 L 646 309 L 652 301" stroke="#d14928" stroke-width="3.6" />
+      <path d="M 668 288 L 668 309 M 662 302 L 668 310 L 674 302" stroke="#d14928" stroke-width="3.6" />
+
+      
+      <line x1="446" y1="394" x2="754" y2="394" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 6" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="panel-3-swallow">
+    
+    <rect x="810" y="70" width="360" height="390" rx="22" fill="#f8f0df" opacity="0.75" filter="url(#watercolor-fill)" />
+    <rect x="810" y="70" width="360" height="390" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g transform="translate(2, 2)" filter="url(#watercolor-fill)">
+      <rect x="860" y="84" width="260" height="44" rx="21" fill="#dfeed8" />
+    </g>
+    <rect x="860" y="84" width="260" height="44" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g transform="translate(2.5, 2)" filter="url(#watercolor-fill)">
+      
+      <path d="M 936 246 Q 998 234 1060 246 L 1070 378 L 926 378 Z" fill="#89b88d" opacity="0.82" />
+      
+      <rect x="984" y="224" width="26" height="24" rx="8" fill="#f2c5a5" />
+      <circle cx="998" cy="192" r="38" fill="#f2c5a5" />
+      
+      <path d="M 958 206 C 956 168, 976 148, 1000 148 C 1024 148, 1042 168, 1040 206 C 1034 184, 1020 174, 998 174 C 978 174, 964 184, 958 206 Z" fill="#4f3729" />
+      
+      <path d="M 994 232 L 996 296" stroke="#f5c68c" stroke-width="10" stroke-linecap="round" />
+      <path d="M 992 294 C 1018 286, 1042 304, 1036 332 C 1030 356, 992 360, 978 342 C 970 332, 978 314, 990 310 Z" fill="#f6bd78" />
+      
+      <path d="M 882 246 L 918 246 L 914 294 L 886 294 Z" fill="#e6f4fa" />
+      <path d="M 884 262 L 916 262 L 914 294 L 886 294 Z" fill="#9cd3eb" />
+      
+      <ellipse cx="916" cy="274" rx="14" ry="12" fill="#f2c5a5" />
+      
+      <ellipse cx="956" cy="226" rx="13" ry="10" fill="#f2c5a5" />
+      <ellipse cx="974" cy="214" rx="7" ry="5" fill="#ffd166" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 960 206 C 957 168, 976 149, 1000 149 C 1024 149, 1041 168, 1038 206" stroke-width="3.8" />
+      <path d="M 962 192 C 966 216, 980 230, 998 230 C 1016 230, 1030 216, 1034 192" stroke-width="3.8" />
+      <path d="M 963 188 C 976 175, 990 173, 1002 175 C 1016 177, 1028 181, 1035 189" stroke-width="3.5" />
+      
+      <circle cx="984" cy="192" r="2.8" fill="#4a3b2f" />
+      <circle cx="1012" cy="192" r="2.8" fill="#4a3b2f" />
+      <ellipse cx="992" cy="212" rx="7.5" ry="6.5" stroke-width="3.2" fill="#c97768" />
+
+      
+      <ellipse cx="974" cy="214" rx="7" ry="5" stroke-width="3" fill="#ffd166" />
+      <path d="M 944 232 C 942 220, 956 214, 966 220 C 972 224, 968 234, 956 234" stroke-width="3.2" />
+
+      
+      <path d="M 882 246 L 918 246 L 914 294 L 886 294 Z" stroke-width="3.5" />
+      <path d="M 885 262 Q 900 265 915 262" stroke-width="2.8" />
+      <path d="M 915 263 C 928 263, 930 284, 915 284" stroke-width="3.4" />
+
+      
+      <path d="M 936 246 Q 998 234 1060 246 L 1070 378 L 926 378 Z" stroke-width="3.8" />
+
+      
+      <path d="M 990 230 L 992 294" stroke-width="3" stroke-dasharray="4 3" />
+      <path d="M 998 230 L 1000 292" stroke-width="3" stroke-dasharray="4 3" />
+      <path d="M 992 294 C 1018 286, 1042 304, 1036 332 C 1030 356, 992 360, 978 342 C 970 332, 978 314, 990 310 Z" stroke-width="3.2" />
+
+      
+      <path d="M 993 218 L 995 296 Q 996 318 1012 325" stroke="#d14928" stroke-width="4.2" />
+      <path d="M 1002 316 L 1014 326 L 1000 331" stroke="#d14928" stroke-width="4" />
+
+      
+      <line x1="836" y1="394" x2="1144" y2="394" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 6" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="text-layer" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f" text-anchor="middle">
+    
+    <text x="600" y="42" font-size="28" font-weight="700" letter-spacing="1">用藥的三種方式：都能讓藥進入身體</text>
+
+    
+    <text x="210" y="113" font-size="22" font-weight="700">吸入（breathe in）</text>
+    <text x="210" y="430" font-size="20" font-weight="600">藥從嘴巴吸進去，直接到達肺部。</text>
+
+    
+    <text x="600" y="113" font-size="22" font-weight="700">塗在皮膚上（on the skin）</text>
+    <text x="600" y="430" font-size="20" font-weight="600">藥塗在皮膚上，透過皮膚被吸收。</text>
+
+    
+    <text x="990" y="113" font-size="22" font-weight="700">吞服（swallow）</text>
+    <text x="990" y="430" font-size="20" font-weight="600">藥配水吞下去，經食道進入胃裡。</text>
+  </g>
+</svg>
