@@ -1,0 +1,445 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.78
+        0 0 0 0 0.66
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="roughFill" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="19" result="speck" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.08 0" in="speck" result="softSpeck" />
+      <feComposite in="softSpeck" in2="roughFill" operator="atop" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="4" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-fine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9" result="fineWobble" />
+      <feDisplacementMap in="SourceGraphic" in2="fineWobble" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="title-banner">
+    <rect x="332" y="18" width="536" height="54" rx="22" fill="#f7ebd2" filter="url(#crayon-fill)" />
+    <rect x="330" y="16" width="540" height="56" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#sketch-line)" />
+    <text x="600" y="53" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="700" fill="#4a3b2f" letter-spacing="1.5">按下按鈕，給阿爾戈指令</text>
+  </g>
+
+  
+  <g id="jenni-character">
+    
+    <g id="jenni-shoes">
+      
+      <path d="M 102 496 Q 94 522 100 532 L 154 532 Q 160 518 144 506 L 134 496 Z" fill="#f7f6f2" filter="url(#crayon-fill)" />
+      <path d="M 98 523 L 154 523 L 153 532 L 99 532 Z" fill="#d9cfc1" />
+      
+      <path d="M 100 495 Q 92 522 98 532 L 153 532 Q 159 518 143 505 L 133 495 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      <path d="M 98 523 L 153 523" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 122 503 L 132 506 M 126 510 L 136 513" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+
+      
+      <path d="M 164 496 L 164 532 L 222 532 Q 228 518 210 506 L 196 496 Z" fill="#f7f6f2" filter="url(#crayon-fill)" />
+      <path d="M 164 523 L 222 523 L 221 532 L 164 532 Z" fill="#d9cfc1" />
+      
+      <path d="M 163 495 L 163 532 L 221 532 Q 227 518 209 505 L 195 495 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      <path d="M 163 523 L 221 523" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 184 503 L 194 506 M 188 510 L 198 513" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g id="jenni-jeans">
+      <path d="M 118 378 L 102 496 L 137 496 L 154 422 L 164 496 L 198 496 L 194 378 Z" fill="#527fb0" filter="url(#crayon-fill)" />
+      <path d="M 116 378 L 100 496 L 136 496 L 153 420 L 163 496 L 197 496 L 193 378 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <path d="M 122 392 Q 132 402 140 390" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g id="jenni-back-arm">
+      <path d="M 186 286 L 228 314 L 220 330 L 178 308 Z" fill="#d89b74" filter="url(#crayon-fill)" />
+      <path d="M 185 285 L 228 313 L 220 329 L 177 307" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+    </g>
+
+    
+    <g id="jenni-shirt">
+      <path d="M 116 272 Q 155 266 192 274 L 208 312 L 190 322 L 195 380 L 114 380 L 118 324 L 98 316 Z" fill="#f27d42" filter="url(#crayon-fill)" />
+      <path d="M 115 271 Q 155 265 191 273 L 207 311 L 189 321 L 194 379 L 113 379 L 117 323 L 97 315 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <path d="M 136 271 Q 155 286 174 272" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g id="jenni-head">
+      
+      <rect x="145" y="254" width="20" height="20" rx="6" fill="#d89b74" />
+      <path d="M 145 256 L 145 272 M 165 256 L 165 272" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+
+      
+      <path d="M 94 218 C 78 212 76 190 88 180 C 80 162 94 140 112 138 C 122 120 148 114 166 122 C 186 116 210 128 214 148 C 228 158 228 182 216 194 C 226 208 218 228 202 232 C 194 244 176 246 164 240 L 132 240 C 114 246 96 236 94 218 Z" fill="#2d2624" filter="url(#crayon-fill)" />
+      <path d="M 93 217 C 77 211 75 189 87 179 C 79 161 93 139 111 137 C 121 119 147 113 165 121 C 185 115 209 127 213 147 C 227 157 227 181 215 193 C 225 207 217 227 201 231" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+      
+      <ellipse cx="156" cy="202" rx="50" ry="54" fill="#d89b74" filter="url(#crayon-fill)" />
+      <ellipse cx="155" cy="201" rx="50" ry="54" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+
+      
+      <path d="M 103 176 Q 155 136 207 176 L 201 189 Q 155 152 109 189 Z" fill="#f4c430" filter="url(#crayon-fill)" />
+      <path d="M 102 175 Q 155 135 208 175 L 202 188 Q 155 151 108 188 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+      
+      <path d="M 106 184 C 112 172 126 172 132 182 C 138 170 154 170 160 182 C 168 170 184 172 190 184 C 196 176 204 180 206 190 C 194 188 184 192 178 186 C 168 192 156 190 148 185 C 138 192 124 190 116 185 C 110 190 104 188 106 184 Z" fill="#2d2624" />
+      <path d="M 106 185 C 114 191 124 189 132 183 C 142 191 154 190 162 183 C 172 191 184 190 192 184 C 198 189 204 189 206 187" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+
+      
+      
+      <path d="M 131 195 Q 139 190 147 195" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 167 195 Q 175 190 183 195" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      
+      <ellipse cx="140" cy="207" rx="5.5" ry="6.5" fill="#4a3b2f" />
+      <circle cx="142" cy="204.5" r="2" fill="#fffdf8" />
+      <ellipse cx="174" cy="207" rx="5.5" ry="6.5" fill="#4a3b2f" />
+      <circle cx="176" cy="204.5" r="2" fill="#fffdf8" />
+      
+      <ellipse cx="126" cy="220" rx="8" ry="4.5" fill="#e07a5f" opacity="0.45" />
+      <ellipse cx="187" cy="220" rx="8" ry="4.5" fill="#e07a5f" opacity="0.45" />
+      
+      <path d="M 157 213 Q 160 217 156 219" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 146 228 Q 158 238 170 227" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g id="jenni-small-controller">
+      <rect x="218" y="302" width="44" height="30" rx="7" transform="rotate(-12 240 317)" fill="#d5dce0" filter="url(#crayon-fill)" />
+      <rect x="217" y="301" width="44" height="30" rx="7" transform="rotate(-12 239 316)" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      
+      <rect x="224" y="306" width="16" height="9" rx="2" transform="rotate(-12 232 310)" fill="#264653" />
+      <circle cx="249" cy="316" r="4" fill="#e63946" />
+    </g>
+
+    
+    <g id="jenni-pressing-arm">
+      <path d="M 106 318 Q 145 352 192 332 L 229 316 Q 236 314 234 321 L 204 342 Q 146 372 100 326 Z" fill="#d89b74" filter="url(#crayon-fill)" />
+      <path d="M 105 317 Q 145 351 191 331 L 228 315 Q 235 313 233 320 L 203 341 Q 145 371 99 325" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+    </g>
+
+    
+    <rect x="92" y="544" width="138" height="36" rx="14" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="91" y="543" width="140" height="37" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+    <text x="161" y="568" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">珍妮（Jenni）</text>
+  </g>
+
+  
+  <g id="controller-zoom">
+    
+    <line x1="262" y1="304" x2="346" y2="230" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6,6" stroke-linecap="round" filter="url(#sketch-fine)" />
+    <line x1="262" y1="326" x2="346" y2="412" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6,6" stroke-linecap="round" filter="url(#sketch-fine)" />
+
+    
+    <circle cx="416" cy="323" r="111" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <circle cx="415" cy="322" r="112" fill="none" stroke="#4a3b2f" stroke-width="4.2" filter="url(#sketch-line)" />
+
+    
+    <rect x="348" y="246" width="136" height="154" rx="22" fill="#d5dce0" filter="url(#crayon-fill)" />
+    <rect x="346" y="244" width="138" height="156" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-line)" />
+
+    
+    <rect x="368" y="262" width="96" height="44" rx="8" fill="#264653" />
+    <rect x="367" y="261" width="97" height="45" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-fine)" />
+    
+    <path d="M 384 286 Q 396 272 408 286 T 432 286 T 448 282" fill="none" stroke="#4ecdc4" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    
+    <rect x="383" y="318" width="22" height="20" rx="5" fill="#f7f6f2" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-fine)" />
+    <polygon points="394,322 388,332 400,332" fill="#4a3b2f" />
+    
+    <rect x="383" y="366" width="22" height="20" rx="5" fill="#f7f6f2" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-fine)" />
+    <polygon points="394,382 388,372 400,372" fill="#4a3b2f" />
+    
+    <rect x="359" y="342" width="22" height="20" rx="5" fill="#f7f6f2" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-fine)" />
+    <polygon points="364,352 374,346 374,358" fill="#4a3b2f" />
+    
+    <rect x="407" y="342" width="22" height="20" rx="5" fill="#f4a261" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-fine)" />
+    <polygon points="424,352 414,346 414,358" fill="#4a3b2f" />
+
+    
+    <circle cx="454" cy="352" r="18" fill="#e63946" filter="url(#crayon-fill)" />
+    <circle cx="454" cy="352" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-fine)" />
+    
+    <path d="M 454 342 L 454 351" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" />
+    <path d="M 448 346 A 8 8 0 1 0 460 346" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="354" y="446" width="124" height="40" rx="16" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="353" y="445" width="126" height="41" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="416" y="473" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">控制器</text>
+
+    
+    <rect x="272" y="544" width="286" height="36" rx="14" fill="#f7ebd2" filter="url(#crayon-fill)" />
+    <rect x="271" y="543" width="288" height="37" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+    <text x="415" y="568" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">按按鈕 ＝ 給指令 ➔ 做出回應</text>
+  </g>
+
+  
+  <g id="command-arrow">
+    
+    <rect x="562" y="264" width="92" height="38" rx="15" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="561" y="263" width="94" height="39" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="608" y="290" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">指令</text>
+
+    
+    <line x1="534" y1="322" x2="668" y2="322" stroke="#4a3b2f" stroke-width="4.5" stroke-dasharray="12,9" stroke-linecap="round" />
+    <path d="M 658 308 L 680 322 L 658 336" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+  </g>
+
+  
+
+  
+  <g id="panel-highfive">
+    
+    <rect x="694" y="92" width="470" height="150" rx="18" fill="#fffdf8" filter="url(#crayon-fill)" />
+    <rect x="692" y="90" width="474" height="153" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-line)" />
+
+    
+    <rect x="708" y="104" width="98" height="34" rx="14" fill="#f7ebd2" filter="url(#crayon-fill)" />
+    <rect x="707" y="103" width="100" height="35" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+    <text x="757" y="127" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">① 擊掌</text>
+
+    
+    <g id="highfive-jenni-hand">
+      
+      <path d="M 730 226 L 774 196 L 792 216 L 752 238 Z" fill="#f27d42" filter="url(#crayon-fill)" />
+      <path d="M 730 225 L 774 195 L 792 215 L 752 237" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <path d="M 776 198 L 838 168 Q 846 144 854 148 Q 856 156 852 164 L 866 150 Q 873 153 866 164 L 874 160 Q 879 165 870 173 L 874 173 Q 877 179 866 184 Q 852 192 840 190 L 790 214 Z" fill="#d89b74" filter="url(#crayon-fill)" />
+      <path d="M 775 197 L 837 167 Q 845 143 853 147 Q 855 155 851 163 L 865 149 Q 872 152 865 163 L 873 159 Q 878 164 869 172 L 873 172 Q 876 178 865 183 Q 851 191 839 189 L 789 213" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+    </g>
+
+    
+    <path d="M 862 136 Q 878 132 888 142" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+    <path d="M 868 196 Q 882 198 892 190" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+
+    
+    <g id="algo-highfive">
+      
+      <path d="M 1018 202 Q 1054 196 1056 168 Q 1058 148 1072 146" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#sketch-line)" />
+      <circle cx="1076" cy="145" r="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-fine)" />
+
+      
+      <ellipse cx="985" cy="198" rx="34" ry="32" fill="#e6eaed" filter="url(#crayon-fill)" />
+      <ellipse cx="984" cy="197" rx="34" ry="32" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+
+      
+      <circle cx="1017" cy="186" r="6" fill="#e63946" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-fine)" />
+
+      
+      <rect x="963" y="184" width="24" height="20" rx="4" fill="#264653" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-fine)" />
+      <path d="M 969 195 L 975 189 L 981 195" fill="none" stroke="#4ecdc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 956 184 Q 918 176 888 164 Q 878 162 880 172 Q 884 180 896 182 Q 926 192 954 198" fill="#e6eaed" filter="url(#crayon-fill)" />
+      <path d="M 956 183 Q 918 175 888 163 Q 878 161 880 171 Q 884 179 896 181 Q 926 191 954 197" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+      
+      <ellipse cx="972" cy="226" rx="11" ry="7" fill="#e6eaed" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <ellipse cx="998" cy="226" rx="11" ry="7" fill="#e6eaed" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-fine)" />
+
+      
+      <ellipse cx="974" cy="144" rx="36" ry="31" fill="#e6eaed" filter="url(#crayon-fill)" />
+      
+      <path d="M 944 126 L 940 100 L 964 116 Z" fill="#e6eaed" />
+      <path d="M 942 114 L 940 100 L 952 108 Z" fill="#2a9d8f" />
+      <path d="M 944 126 L 940 100 L 964 116" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <path d="M 984 116 L 1006 100 L 1002 126 Z" fill="#e6eaed" />
+      <path d="M 994 108 L 1006 100 L 1004 114 Z" fill="#2a9d8f" />
+      <path d="M 984 116 L 1006 100 L 1002 126" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <ellipse cx="973" cy="143" rx="36" ry="31" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+
+      
+      <circle cx="959" cy="142" r="7.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="961" cy="139.5" r="2.5" fill="#fffdf8" />
+      <circle cx="985" cy="142" r="7.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="987" cy="139.5" r="2.5" fill="#fffdf8" />
+      
+      <path d="M 967 153 Q 972 158 975 153 Q 978 158 983 153" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#sketch-fine)" />
+      
+      <path d="M 946 144 L 930 140 M 945 150 L 928 150 M 946 156 L 931 160" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 998 144 L 1014 140 M 999 150 L 1016 150 M 998 156 L 1013 160" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <text x="1150" y="125" text-anchor="end" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">阿爾戈（Algo）</text>
+  </g>
+
+  
+  <g id="panel-purr">
+    
+    <rect x="694" y="254" width="470" height="150" rx="18" fill="#fffdf8" filter="url(#crayon-fill)" />
+    <rect x="692" y="252" width="474" height="153" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-line)" />
+
+    
+    <rect x="708" y="266" width="98" height="34" rx="14" fill="#f7ebd2" filter="url(#crayon-fill)" />
+    <rect x="707" y="265" width="100" height="35" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+    <text x="757" y="289" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">② 呼嚕</text>
+
+    
+    <g id="algo-purr">
+      
+      <path d="M 886 364 Q 914 360 916 336 Q 918 320 930 318" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#sketch-line)" />
+      <circle cx="934" cy="317" r="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-fine)" />
+
+      
+      <ellipse cx="852" cy="360" rx="35" ry="32" fill="#e6eaed" filter="url(#crayon-fill)" />
+      <ellipse cx="851" cy="359" rx="35" ry="32" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+
+      
+      <circle cx="885" cy="348" r="6" fill="#e63946" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-fine)" />
+
+      
+      <rect x="826" y="346" width="24" height="20" rx="4" fill="#264653" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-fine)" />
+      <path d="M 831 356 Q 835 351 838 356 T 845 356" fill="none" stroke="#4ecdc4" stroke-width="2.6" stroke-linecap="round" />
+
+      
+      <ellipse cx="836" cy="388" rx="11" ry="7" fill="#e6eaed" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <ellipse cx="864" cy="388" rx="11" ry="7" fill="#e6eaed" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-fine)" />
+
+      
+      <ellipse cx="842" cy="306" rx="36" ry="31" fill="#e6eaed" filter="url(#crayon-fill)" />
+      
+      <path d="M 812 288 L 808 262 L 832 278 Z" fill="#e6eaed" />
+      <path d="M 810 276 L 808 262 L 820 270 Z" fill="#2a9d8f" />
+      <path d="M 812 288 L 808 262 L 832 278" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <path d="M 852 278 L 874 262 L 870 288 Z" fill="#e6eaed" />
+      <path d="M 862 270 L 874 262 L 872 276 Z" fill="#2a9d8f" />
+      <path d="M 852 278 L 874 262 L 870 288" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <ellipse cx="841" cy="305" rx="36" ry="31" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+
+      
+      <path d="M 821 304 Q 828 297 835 304" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 847 304 Q 854 297 861 304" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#sketch-fine)" />
+      
+      <path d="M 835 315 Q 840 320 843 315 Q 846 320 851 315" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#sketch-fine)" />
+      
+      <path d="M 814 306 L 798 302 M 813 312 L 796 312 M 814 318 L 799 322" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 866 306 L 882 302 M 867 312 L 884 312 M 866 318 L 881 322" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g id="purr-arcs">
+      <path d="M 892 284 Q 900 294 892 304" fill="none" stroke="#2a9d8f" stroke-width="3.2" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 902 280 Q 912 294 902 308" fill="none" stroke="#2a9d8f" stroke-width="3.2" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 912 276 Q 924 294 912 312" fill="none" stroke="#2a9d8f" stroke-width="3.2" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g id="purr-speech">
+      <path d="M 946 282 L 1132 282 Q 1148 282 1148 298 L 1148 326 Q 1148 342 1132 342 L 964 342 L 946 354 L 952 342 Q 934 342 934 326 L 934 298 Q 934 282 946 282 Z" fill="#f7ebd2" filter="url(#crayon-fill)" />
+      <path d="M 946 281 L 1132 281 Q 1148 281 1148 297 L 1148 325 Q 1148 341 1132 341 L 964 341 L 946 353 L 952 341 Q 934 341 934 325 L 934 297 Q 934 281 946 281 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#sketch-line)" />
+      <text x="1041" y="319" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">呼嚕～我很開心</text>
+    </g>
+  </g>
+
+  
+  <g id="panel-play">
+    
+    <rect x="694" y="416" width="470" height="150" rx="18" fill="#fffdf8" filter="url(#crayon-fill)" />
+    <rect x="692" y="414" width="474" height="153" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-line)" />
+
+    
+    <rect x="708" y="428" width="98" height="34" rx="14" fill="#f7ebd2" filter="url(#crayon-fill)" />
+    <rect x="707" y="427" width="100" height="35" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#sketch-line)" />
+    <text x="757" y="451" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">③ 玩耍</text>
+
+    
+    <g id="algo-pounce">
+      
+      <path d="M 818 492 Q 792 478 794 454 Q 796 440 784 436" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#sketch-line)" />
+      <circle cx="780" cy="434" r="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-fine)" />
+
+      
+      <path d="M 822 522 L 798 544 L 814 548 L 836 528" fill="#e6eaed" filter="url(#crayon-fill)" />
+      <path d="M 822 522 L 798 544 L 814 548 L 836 528" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+      
+      <ellipse cx="868" cy="512" rx="44" ry="28" transform="rotate(-10 868 512)" fill="#e6eaed" filter="url(#crayon-fill)" />
+      <ellipse cx="867" cy="511" rx="44" ry="28" transform="rotate(-10 867 511)" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+
+      
+      <circle cx="856" cy="485" r="6" fill="#e63946" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-fine)" />
+
+      
+      <rect x="892" y="512" width="22" height="18" rx="4" transform="rotate(-10 903 521)" fill="#264653" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-fine)" />
+
+      
+      <path d="M 910 518 L 958 514 Q 968 514 966 523 Q 964 530 952 530 L 908 532" fill="#e6eaed" filter="url(#crayon-fill)" />
+      <path d="M 910 518 L 958 514 Q 968 514 966 523 Q 964 530 952 530 L 908 532" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+
+      
+      <ellipse cx="924" cy="476" rx="34" ry="29" fill="#e6eaed" filter="url(#crayon-fill)" />
+      
+      <path d="M 896 458 L 894 434 L 916 450 Z" fill="#e6eaed" />
+      <path d="M 895 446 L 894 434 L 905 442 Z" fill="#2a9d8f" />
+      <path d="M 896 458 L 894 434 L 916 450" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <path d="M 934 450 L 954 434 L 950 458 Z" fill="#e6eaed" />
+      <path d="M 944 442 L 954 434 L 952 446 Z" fill="#2a9d8f" />
+      <path d="M 934 450 L 954 434 L 950 458" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)" />
+      
+      <ellipse cx="923" cy="475" rx="34" ry="29" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+
+      
+      <circle cx="914" cy="475" r="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="917" cy="473" r="2.3" fill="#fffdf8" />
+      <circle cx="938" cy="475" r="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="941" cy="473" r="2.3" fill="#fffdf8" />
+      
+      <path d="M 922 486 Q 926 491 930 486 Q 934 491 938 486" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#sketch-fine)" />
+      
+      <path d="M 900 476 L 884 472 M 899 482 L 882 482 M 900 488 L 885 492" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 948 476 L 964 472 M 949 482 L 966 482 M 948 488 L 963 492" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g id="yarn-ball">
+      
+      <path d="M 976 544 Q 994 534 1010 544 T 1044 542" fill="none" stroke="#e76f51" stroke-width="4" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 976 544 Q 994 534 1010 544 T 1044 542" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#sketch-fine)" />
+
+      
+      <circle cx="1068" cy="516" r="30" fill="#e76f51" filter="url(#crayon-fill)" />
+      <circle cx="1067" cy="515" r="30" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+      
+      <path d="M 1044 502 Q 1066 492 1088 504" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 1040 518 Q 1068 508 1094 522" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 1052 490 Q 1044 516 1058 540" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+      <path d="M 1074 488 Q 1068 516 1080 540" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#sketch-fine)" />
+    </g>
+  </g>
+</svg>

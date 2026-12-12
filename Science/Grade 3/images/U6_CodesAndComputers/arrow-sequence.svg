@@ -1,0 +1,574 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="按照順序按箭頭，阿爾戈就會跳舞">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="14" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.19  0 0 0 0.045 0" in="grain" result="warmGrain" />
+      <feComposite in="warmGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="5" result="crayonTex" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonTex" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+      font-weight: 700;
+    }
+
+    .step-num {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+      font-size: 20px;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    /* 上方六個舞步方塊動畫（總循環 11 秒） */
+    .tile-group {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tile-bg {
+      fill: #2a9d8f;
+    }
+
+    .tile-1 { animation: tile-pop-1 11s ease-in-out infinite; }
+    .tile-bg-1 { animation: tile-color-1 11s ease-in-out infinite; }
+
+    .tile-2 { animation: tile-pop-2 11s ease-in-out infinite; }
+    .tile-bg-2 { animation: tile-color-2 11s ease-in-out infinite; }
+
+    .tile-3 { animation: tile-pop-3 11s ease-in-out infinite; }
+    .tile-bg-3 { animation: tile-color-3 11s ease-in-out infinite; }
+
+    .tile-4 { animation: tile-pop-4 11s ease-in-out infinite; }
+    .tile-bg-4 { animation: tile-color-4 11s ease-in-out infinite; }
+
+    .tile-5 { animation: tile-pop-5 11s ease-in-out infinite; }
+    .tile-bg-5 { animation: tile-color-5 11s ease-in-out infinite; }
+
+    .tile-6 { animation: tile-pop-6 11s ease-in-out infinite; }
+    .tile-bg-6 { animation: tile-color-6 11s ease-in-out infinite; }
+
+    /* Step 1: 4.5% - 15.5% */
+    @keyframes tile-pop-1 {
+      0%, 4.4% { transform: scale(1); }
+      7.5%, 14.5% { transform: scale(1.15); }
+      16.5%, 100% { transform: scale(1); }
+    }
+    @keyframes tile-color-1 {
+      0%, 4.4% { fill: #2a9d8f; }
+      6.5%, 14.5% { fill: #f48c25; }
+      16.5%, 100% { fill: #2a9d8f; }
+    }
+
+    /* Step 2: 15.5% - 26.4% */
+    @keyframes tile-pop-2 {
+      0%, 15.4% { transform: scale(1); }
+      18.5%, 25.4% { transform: scale(1.15); }
+      27.4%, 100% { transform: scale(1); }
+    }
+    @keyframes tile-color-2 {
+      0%, 15.4% { fill: #2a9d8f; }
+      17.5%, 25.4% { fill: #f48c25; }
+      27.4%, 100% { fill: #2a9d8f; }
+    }
+
+    /* Step 3: 26.4% - 37.3% */
+    @keyframes tile-pop-3 {
+      0%, 26.3% { transform: scale(1); }
+      29.4%, 36.3% { transform: scale(1.15); }
+      38.3%, 100% { transform: scale(1); }
+    }
+    @keyframes tile-color-3 {
+      0%, 26.3% { fill: #2a9d8f; }
+      28.4%, 36.3% { fill: #f48c25; }
+      38.3%, 100% { fill: #2a9d8f; }
+    }
+
+    /* Step 4: 37.3% - 48.2% */
+    @keyframes tile-pop-4 {
+      0%, 37.2% { transform: scale(1); }
+      40.3%, 47.2% { transform: scale(1.15); }
+      49.2%, 100% { transform: scale(1); }
+    }
+    @keyframes tile-color-4 {
+      0%, 37.2% { fill: #2a9d8f; }
+      39.3%, 47.2% { fill: #f48c25; }
+      49.2%, 100% { fill: #2a9d8f; }
+    }
+
+    /* Step 5: 48.2% - 59.1% */
+    @keyframes tile-pop-5 {
+      0%, 48.1% { transform: scale(1); }
+      51.2%, 58.1% { transform: scale(1.15); }
+      60.1%, 100% { transform: scale(1); }
+    }
+    @keyframes tile-color-5 {
+      0%, 48.1% { fill: #2a9d8f; }
+      50.2%, 58.1% { fill: #f48c25; }
+      60.1%, 100% { fill: #2a9d8f; }
+    }
+
+    /* Step 6: 59.1% - 70.0% */
+    @keyframes tile-pop-6 {
+      0%, 59.0% { transform: scale(1); }
+      62.1%, 69.0% { transform: scale(1.15); }
+      71.0%, 100% { transform: scale(1); }
+    }
+    @keyframes tile-color-6 {
+      0%, 59.0% { fill: #2a9d8f; }
+      61.1%, 69.0% { fill: #f48c25; }
+      71.0%, 100% { fill: #2a9d8f; }
+    }
+
+    /* 阿爾戈在 5x5 舞池移動與彈跳（每格 74px，每步結束停 0.5 秒） */
+    .algo-mover {
+      animation: algo-dance-path 11s ease-in-out infinite;
+    }
+
+    @keyframes algo-dance-path {
+      0%, 4.5% { transform: translate(0px, 0px); }
+      /* Step 1: 往上 (0, -74) + 彈跳 */
+      7.7% { transform: translate(0px, -48px); }
+      10.9%, 15.5% { transform: translate(0px, -74px); }
+      /* Step 2: 往右 (74, -74) + 彈跳 */
+      18.6% { transform: translate(37px, -88px); }
+      21.8%, 26.4% { transform: translate(74px, -74px); }
+      /* Step 3: 往下 (74, 0) + 彈跳 */
+      29.5% { transform: translate(74px, -46px); }
+      32.7%, 37.3% { transform: translate(74px, 0px); }
+      /* Step 4: 往左 (0, 0) + 彈跳 */
+      40.5% { transform: translate(37px, -14px); }
+      43.6%, 48.2% { transform: translate(0px, 0px); }
+      /* Step 5: 往上 (0, -74) + 彈跳 */
+      51.4% { transform: translate(0px, -48px); }
+      54.5%, 59.1% { transform: translate(0px, -74px); }
+      /* Step 6: 往上 (0, -148) + 彈跳 */
+      62.3% { transform: translate(0px, -122px); }
+      65.5%, 70.0% { transform: translate(0px, -148px); }
+      /* 跳完轉一圈 + 停 1 秒 */
+      74.5% { transform: translate(0px, -162px); }
+      79.1%, 89.1% { transform: translate(0px, -148px); }
+      /* 回到中間重新開始 */
+      96.4%, 100% { transform: translate(0px, 0px); }
+    }
+
+    /* 六步跳完轉一圈 */
+    .algo-spinner {
+      transform-origin: 695px 347px;
+      animation: algo-spin-finale 11s ease-in-out infinite;
+    }
+
+    @keyframes algo-spin-finale {
+      0%, 70.0% { transform: rotate(0deg); }
+      79.1%, 89.1% { transform: rotate(360deg); }
+      89.2%, 100% { transform: rotate(0deg); }
+    }
+
+    /* 胸口螢幕音符（六步完成後亮起） */
+    .chest-note {
+      opacity: 0;
+      animation: note-appear 11s ease-in-out infinite;
+    }
+
+    @keyframes note-appear {
+      0%, 69.5% { opacity: 0; }
+      72.0%, 89.1% { opacity: 1; }
+      92.0%, 100% { opacity: 0; }
+    }
+
+    /* 舞池上的虛線軌跡與小箭頭（靜止無動畫時預設完整顯示，播放動畫時隨舞步逐步出現） */
+    .trail-1 { animation: trail-show-1 11s linear infinite; }
+    .trail-2 { animation: trail-show-2 11s linear infinite; }
+    .trail-3 { animation: trail-show-3 11s linear infinite; }
+    .trail-4 { animation: trail-show-4 11s linear infinite; }
+    .trail-5 { animation: trail-show-5 11s linear infinite; }
+    .trail-6 { animation: trail-show-6 11s linear infinite; }
+
+    @keyframes trail-show-1 {
+      0%, 5.5% { opacity: 0; }
+      10.5%, 89.1% { opacity: 0.85; }
+      93.0%, 100% { opacity: 0; }
+    }
+    @keyframes trail-show-2 {
+      0%, 16.5% { opacity: 0; }
+      21.5%, 89.1% { opacity: 0.85; }
+      93.0%, 100% { opacity: 0; }
+    }
+    @keyframes trail-show-3 {
+      0%, 27.4% { opacity: 0; }
+      32.4%, 89.1% { opacity: 0.85; }
+      93.0%, 100% { opacity: 0; }
+    }
+    @keyframes trail-show-4 {
+      0%, 38.3% { opacity: 0; }
+      43.3%, 89.1% { opacity: 0.85; }
+      93.0%, 100% { opacity: 0; }
+    }
+    @keyframes trail-show-5 {
+      0%, 49.2% { opacity: 0; }
+      54.2%, 89.1% { opacity: 0.85; }
+      93.0%, 100% { opacity: 0; }
+    }
+    @keyframes trail-show-6 {
+      0%, 60.1% { opacity: 0; }
+      65.1%, 89.1% { opacity: 0.85; }
+      93.0%, 100% { opacity: 0; }
+    }
+
+    /* 珍妮按壓控制器微動 */
+    .jenni-hand-press {
+      animation: controller-tap 11s ease-in-out infinite;
+    }
+
+    @keyframes controller-tap {
+      0%, 4.0%, 11.5%, 15.0%, 22.5%, 26.0%, 33.5%, 37.0%, 44.5%, 48.0%, 55.5%, 59.0%, 66.5%, 100% {
+        transform: translate(0px, 0px);
+      }
+      6.5%, 17.5%, 28.5%, 39.5%, 50.5%, 61.5% {
+        transform: translate(2px, 2px);
+      }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="top-sequence-bar">
+    
+    <rect x="92" y="16" width="1016" height="126" rx="26" ry="26" fill="#f5ebd6" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+    <rect x="92" y="16" width="1016" height="126" rx="26" ry="26" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+
+    
+    <rect x="118" y="34" width="236" height="90" rx="20" ry="20" fill="#fde8c8" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+    <rect x="118" y="34" width="236" height="90" rx="20" ry="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    <text x="236" y="72" class="label-text" font-size="25" text-anchor="middle">舞步順序</text>
+    <text x="236" y="106" class="label-text" font-size="21" text-anchor="middle">順序（sequence）</text>
+
+    
+    <text x="435" y="42" class="step-num">1</text>
+    <text x="545" y="42" class="step-num">2</text>
+    <text x="655" y="42" class="step-num">3</text>
+    <text x="765" y="42" class="step-num">4</text>
+    <text x="875" y="42" class="step-num">5</text>
+    <text x="985" y="42" class="step-num">6</text>
+
+    
+    <g class="tile-group tile-1">
+      <rect class="tile-bg tile-bg-1" x="396" y="50" width="78" height="78" rx="15" ry="15" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <rect x="396" y="50" width="78" height="78" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M435 67 L417 87 H428 V111 H442 V87 H453 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="tile-group tile-2">
+      <rect class="tile-bg tile-bg-2" x="506" y="50" width="78" height="78" rx="15" ry="15" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <rect x="506" y="50" width="78" height="78" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M567 89 L547 71 V82 H523 V96 H547 V107 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="tile-group tile-3">
+      <rect class="tile-bg tile-bg-3" x="616" y="50" width="78" height="78" rx="15" ry="15" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <rect x="616" y="50" width="78" height="78" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M655 111 L673 91 H662 V67 H648 V91 H637 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="tile-group tile-4">
+      <rect class="tile-bg tile-bg-4" x="726" y="50" width="78" height="78" rx="15" ry="15" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <rect x="726" y="50" width="78" height="78" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M743 89 L763 107 V96 H787 V82 H763 V71 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="tile-group tile-5">
+      <rect class="tile-bg tile-bg-5" x="836" y="50" width="78" height="78" rx="15" ry="15" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <rect x="836" y="50" width="78" height="78" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M875 67 L857 87 H868 V111 H882 V87 H893 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="tile-group tile-6">
+      <rect class="tile-bg tile-bg-6" x="946" y="50" width="78" height="78" rx="15" ry="15" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <rect x="946" y="50" width="78" height="78" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M985 67 L967 87 H978 V111 H992 V87 H1003 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="dance-floor">
+    
+    <rect x="510" y="162" width="370" height="370" rx="18" ry="18" fill="#fffdf8" filter="url(#crayon-fill)" transform="translate(3, 3)" />
+
+    
+    <rect x="658" y="310" width="74" height="74" fill="#f3e6ce" filter="url(#crayon-fill)" />
+
+    
+    <g stroke="#cbbba6" stroke-width="2.2" filter="url(#hand-drawn-line)">
+      
+      <line x1="584" y1="162" x2="584" y2="532" />
+      <line x1="658" y1="162" x2="658" y2="532" />
+      <line x1="732" y1="162" x2="732" y2="532" />
+      <line x1="806" y1="162" x2="806" y2="532" />
+      
+      <line x1="510" y1="236" x2="880" y2="236" />
+      <line x1="510" y1="310" x2="880" y2="310" />
+      <line x1="510" y1="384" x2="880" y2="384" />
+      <line x1="510" y1="458" x2="880" y2="458" />
+    </g>
+
+    
+    <rect x="510" y="162" width="370" height="370" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn-line)" />
+
+    
+    <g id="dance-trail" stroke-linecap="round" stroke-linejoin="round">
+      
+      <g class="trail-1" opacity="0.85">
+        <line x1="688" y1="343" x2="688" y2="275" stroke="#d97236" stroke-width="3.5" stroke-dasharray="6 6" />
+        <path d="M688 302 L682 313 L694 313 Z" fill="#d97236" />
+      </g>
+
+      
+      <g class="trail-2" opacity="0.85">
+        <line x1="690" y1="273" x2="767" y2="273" stroke="#d97236" stroke-width="3.5" stroke-dasharray="6 6" />
+        <path d="M736 273 L725 267 L725 279 Z" fill="#d97236" />
+      </g>
+
+      
+      <g class="trail-3" opacity="0.85">
+        <line x1="769" y1="275" x2="769" y2="345" stroke="#d97236" stroke-width="3.5" stroke-dasharray="6 6" />
+        <path d="M769 318 L763 307 L775 307 Z" fill="#d97236" />
+      </g>
+
+      
+      <g class="trail-4" opacity="0.85">
+        <line x1="767" y1="347" x2="704" y2="347" stroke="#d97236" stroke-width="3.5" stroke-dasharray="6 6" />
+        <path d="M728 347 L739 341 L739 353 Z" fill="#d97236" />
+      </g>
+
+      
+      <g class="trail-5" opacity="0.85">
+        <line x1="702" y1="345" x2="702" y2="275" stroke="#2a9d8f" stroke-width="3.5" stroke-dasharray="6 6" />
+        <path d="M702 302 L696 313 L708 313 Z" fill="#2a9d8f" />
+      </g>
+
+      
+      <g class="trail-6" opacity="0.85">
+        <line x1="702" y1="272" x2="695" y2="201" stroke="#2a9d8f" stroke-width="3.5" stroke-dasharray="6 6" />
+        <path d="M698 228 L692 239 L704 239 Z" fill="#2a9d8f" />
+        <circle cx="695" cy="199" r="5" fill="#2a9d8f" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g class="algo-mover">
+    <g class="algo-spinner" id="algo-character">
+      
+      <ellipse cx="695" cy="379" rx="22" ry="6" fill="#cbbba6" opacity="0.55" />
+
+      
+      <path d="M669 365 C653 361, 651 344, 660 335" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <circle cx="660" cy="333" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-line)" />
+
+      
+      <circle cx="667" cy="353" r="5.5" fill="#e76f51" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-drawn-line)" />
+      <line x1="667" y1="349.5" x2="667" y2="353" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+
+      
+      <ellipse cx="695" cy="360" rx="23" ry="19" fill="#eef2f5" filter="url(#crayon-fill)" transform="translate(1.5, 1.5)" />
+      <ellipse cx="695" cy="360" rx="23" ry="19" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+
+      
+      <ellipse cx="685" cy="377" rx="7" ry="4" fill="#dce3e8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+      <ellipse cx="705" cy="377" rx="7" ry="4" fill="#dce3e8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+
+      
+      <rect x="684" y="349" width="22" height="19" rx="4" ry="4" fill="#23413d" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-drawn-line)" />
+      
+      <circle cx="695" cy="358.5" r="2.2" fill="#80ed99" opacity="0.7" />
+      
+      <g class="chest-note" fill="#ffd166" stroke="#ffd166" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="691" cy="363" r="2.3" />
+        <circle cx="699" cy="361.5" r="2.3" />
+        <path d="M693.2 363 V354 L701.2 352.5 V361.5" fill="none" stroke-width="2" />
+      </g>
+
+      
+      
+      <path d="M673 324 L669 306 L685 316 Z" fill="#eef2f5" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <path d="M671 314 L669 306 L677 311 Z" fill="#2a9d8f" />
+      
+      <path d="M717 324 L721 306 L705 316 Z" fill="#eef2f5" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <path d="M719 314 L721 306 L713 311 Z" fill="#2a9d8f" />
+
+      
+      <ellipse cx="695" cy="331" rx="26" ry="21" fill="#eef2f5" filter="url(#crayon-fill)" transform="translate(1.5, 1.5)" />
+      <ellipse cx="695" cy="331" rx="26" ry="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+
+      
+      <circle cx="685" cy="330" r="6" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="683.2" cy="328" r="2" fill="#ffffff" />
+      <circle cx="705" cy="330" r="6" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="703.2" cy="328" r="2" fill="#ffffff" />
+
+      
+      <polygon points="695,335 692.5,338 697.5,338" fill="#4a3b2f" />
+      <path d="M690 340 Q692.5 343 695 340 Q697.5 343 700 340" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+      
+      <g stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round">
+        <line x1="673" y1="333" x2="662" y2="331" />
+        <line x1="673" y1="337" x2="661" y2="337" />
+        <line x1="674" y1="341" x2="663" y2="343" />
+
+        <line x1="717" y1="333" x2="728" y2="331" />
+        <line x1="717" y1="337" x2="729" y2="337" />
+        <line x1="716" y1="341" x2="727" y2="343" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="algo-label-group">
+    <path d="M936 347 Q906 347 886 347" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    <path d="M884 347 L895 341 M884 347 L895 353" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    <rect x="942" y="321" width="174" height="52" rx="18" ry="18" fill="#e1f2ef" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+    <rect x="942" y="321" width="174" height="52" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    <text x="1029" y="355" class="label-text" font-size="21" text-anchor="middle">阿爾戈（Algo）</text>
+  </g>
+
+  
+  <g id="jenni-and-controller">
+    
+    <rect x="116" y="168" width="164" height="50" rx="18" ry="18" fill="#fde4cf" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+    <rect x="116" y="168" width="164" height="50" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    <text x="198" y="201" class="label-text" font-size="21" text-anchor="middle">珍妮（Jenni）</text>
+
+    
+    <g>
+      <path d="M174 424 L170 492 L194 492 L198 446 L204 492 L228 492 L224 424 Z" fill="#4a78a8" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <path d="M174 424 L170 492 L194 492 L198 446 L204 492 L228 492 L224 424 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M167 492 H195 Q202 492 203 503 H164 Q164 495 167 492 Z" fill="#f9f8f4" filter="url(#crayon-fill)" transform="translate(1.5, 1.5)" />
+      <path d="M167 492 H195 Q202 492 203 503 H164 Q164 495 167 492 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <line x1="165" y1="499" x2="202" y2="499" stroke="#4a3b2f" stroke-width="2.2" />
+
+      
+      <path d="M203 492 H231 Q239 492 240 503 H201 Q201 495 203 492 Z" fill="#f9f8f4" filter="url(#crayon-fill)" transform="translate(1.5, 1.5)" />
+      <path d="M203 492 H231 Q239 492 240 503 H201 Q201 495 203 492 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <line x1="202" y1="499" x2="239" y2="499" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    <g>
+      <path d="M164 352 Q199 344 234 352 L246 376 L230 383 L226 426 H172 L168 383 L152 376 Z" fill="#f27d38" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <path d="M164 352 Q199 344 234 352 L246 376 L230 383 L226 426 H172 L168 383 L152 376 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <rect x="191" y="336" width="16" height="16" rx="5" fill="#d99b72" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-line)" />
+
+    
+    <g>
+      <path d="M150 302 C140 288, 146 266, 162 258 C168 242, 190 236, 206 240 C224 236, 244 246, 248 264 C260 276, 256 298, 244 310 C248 324, 236 336, 222 334 L174 334 C158 336, 146 322, 150 302 Z" fill="#2c221e" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <path d="M150 302 C140 288, 146 266, 162 258 C168 242, 190 236, 206 240 C224 236, 244 246, 248 264 C260 276, 256 298, 244 310 C248 324, 236 336, 222 334 L174 334 C158 336, 146 322, 150 302 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g>
+      <ellipse cx="201" cy="297" rx="39" ry="38" fill="#d99b72" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <ellipse cx="201" cy="297" rx="39" ry="38" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn-line)" />
+
+      
+      <path d="M164 282 C170 266, 186 264, 194 274 C202 262, 222 264, 232 278 C226 260, 204 252, 184 256 C170 260, 162 270, 164 282 Z" fill="#2c221e" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-line)" />
+
+      
+      <path d="M164 274 Q200 246 236 272" fill="none" stroke="#f4c430" stroke-width="9" stroke-linecap="round" />
+      <path d="M164 274 Q200 246 236 272" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+      
+      <circle cx="194" cy="296" r="4.2" fill="#4a3b2f" />
+      <circle cx="195.2" cy="294.6" r="1.4" fill="#ffffff" />
+      <circle cx="220" cy="296" r="4.2" fill="#4a3b2f" />
+      <circle cx="221.2" cy="294.6" r="1.4" fill="#ffffff" />
+
+      
+      <path d="M188 287 Q194 284 199 287" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M215 287 Q220 284 226 287" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+
+      
+      <ellipse cx="185" cy="306" rx="5.5" ry="3.2" fill="#e76f51" opacity="0.4" />
+      <ellipse cx="228" cy="306" rx="5.5" ry="3.2" fill="#e76f51" opacity="0.4" />
+      <path d="M201 308 Q208 316 216 308" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M158 378 Q174 398 258 394" fill="none" stroke="#d99b72" stroke-width="11" stroke-linecap="round" />
+      <path d="M158 378 Q174 398 258 394" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+      
+      <g id="remote-controller" transform="rotate(-8 294 378)">
+        
+        <rect x="252" y="330" width="84" height="98" rx="16" ry="16" fill="#d8dce0" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+        <rect x="252" y="330" width="84" height="98" rx="16" ry="16" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn-line)" />
+
+        
+        <rect x="264" y="341" width="42" height="22" rx="5" ry="5" fill="#b8deda" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-drawn-line)" />
+
+        
+        <circle cx="321" cy="352" r="7.5" fill="#e63946" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-drawn-line)" />
+
+        
+        <g fill="#ffffff" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round">
+          
+          <rect x="285" y="370" width="18" height="16" rx="4" />
+          <path d="M294 373 L289 381 H299 Z" fill="#4a3b2f" stroke="none" />
+          
+          <rect x="285" y="404" width="18" height="16" rx="4" />
+          <path d="M294 417 L289 409 H299 Z" fill="#4a3b2f" stroke="none" />
+          
+          <rect x="266" y="387" width="18" height="16" rx="4" />
+          <path d="M270 395 L278 390 V400 Z" fill="#4a3b2f" stroke="none" />
+          
+          <rect x="304" y="387" width="18" height="16" rx="4" />
+          <path d="M318 395 L310 390 V400 Z" fill="#4a3b2f" stroke="none" />
+        </g>
+      </g>
+
+      
+      <g class="jenni-hand-press">
+        <path d="M236 376 Q254 388 276 392" fill="none" stroke="#d99b72" stroke-width="11" stroke-linecap="round" />
+        <path d="M236 376 Q254 388 276 392" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+        <circle cx="278" cy="392" r="7.5" fill="#d99b72" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      </g>
+
+      
+      <rect x="256" y="440" width="96" height="40" rx="14" ry="14" fill="#e9ecef" filter="url(#crayon-fill)" transform="translate(1.5, 1.5)" />
+      <rect x="256" y="440" width="96" height="40" rx="14" ry="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      <text x="304" y="466" class="label-text" font-size="19" text-anchor="middle">控制器</text>
+    </g>
+  </g>
+</svg>

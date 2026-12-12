@@ -1,0 +1,487 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="12" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.80
+        0 0 0 0 0.70
+        0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-fine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="19" result="fineNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fineNoise" scale="1.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="3" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="B" result="roughFill" />
+      <feComponentTransfer in="roughFill">
+        <feFuncA type="linear" slope="0.93" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="38" y="74" width="340" height="390" rx="22" fill="#fffcf5" stroke="#4a3b2f" stroke-width="4" />
+    
+    <rect x="430" y="74" width="340" height="390" rx="22" fill="#fffcf5" stroke="#4a3b2f" stroke-width="4" />
+    
+    <rect x="822" y="74" width="340" height="390" rx="22" fill="#fffcf5" stroke="#4a3b2f" stroke-width="4" />
+
+    
+    <g transform="translate(2, 2)" filter="url(#crayon-fill)">
+      <path d="M 384 259 L 407 259 L 407 247 L 426 269 L 407 291 L 407 279 L 384 279 Z" fill="#e9a84c" />
+    </g>
+    <path d="M 384 259 L 407 259 L 407 247 L 426 269 L 407 291 L 407 279 L 384 279 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <g transform="translate(2, 2)" filter="url(#crayon-fill)">
+      <path d="M 776 259 L 799 259 L 799 247 L 818 269 L 799 291 L 799 279 L 776 279 Z" fill="#e9a84c" />
+    </g>
+    <path d="M 776 259 L 799 259 L 799 247 L 818 269 L 799 291 L 799 279 L 776 279 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <circle cx="78" cy="72" r="26" fill="#f3c64f" stroke="#4a3b2f" stroke-width="4" />
+    <rect x="118" y="49" width="180" height="46" rx="18" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <circle cx="470" cy="72" r="26" fill="#f3c64f" stroke="#4a3b2f" stroke-width="4" />
+    <rect x="526" y="49" width="148" height="46" rx="18" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <circle cx="862" cy="72" r="26" fill="#f3c64f" stroke="#4a3b2f" stroke-width="4" />
+    <rect x="910" y="49" width="164" height="46" rx="18" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="275" y="486" width="650" height="54" rx="22" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+
+  
+  <g id="panel-1-art">
+    
+    <g filter="url(#hand-drawn)">
+      
+      <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+        <ellipse cx="316" cy="147" rx="24" ry="9" fill="#9c6644" />
+        <path d="M 284 150 L 291 174 Q 316 181 341 174 L 348 150 Z" fill="#5784a8" />
+      </g>
+      <ellipse cx="316" cy="147" rx="24" ry="9" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M 284 150 L 291 174 Q 316 181 341 174 L 348 150 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M 308 163 L 324 163 M 312 159 L 312 167 M 316 159 L 316 167 M 320 159 L 320 167" stroke="#fbf5e8" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <g transform="translate(88, 175)">
+        <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+          <polygon points="18,4 6,42 30,42" fill="#f07d48" />
+          <polygon points="13,20 23,20 25,28 11,28" fill="#ffffff" />
+          <rect x="2" y="41" width="32" height="7" rx="3" fill="#f07d48" />
+        </g>
+        <polygon points="18,4 6,42 30,42" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        <rect x="2" y="41" width="32" height="7" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      </g>
+
+      
+      <g transform="translate(232, 200)">
+        <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+          <polygon points="18,4 6,42 30,42" fill="#f07d48" />
+          <polygon points="13,20 23,20 25,28 11,28" fill="#ffffff" />
+          <rect x="2" y="41" width="32" height="7" rx="3" fill="#f07d48" />
+        </g>
+        <polygon points="18,4 6,42 30,42" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        <rect x="2" y="41" width="32" height="7" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      </g>
+
+      
+      <g transform="translate(76, 362)">
+        <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+          <polygon points="20,4 6,46 34,46" fill="#f07d48" />
+          <polygon points="14,22 26,22 28,31 12,31" fill="#ffffff" />
+          <rect x="2" y="45" width="36" height="8" rx="3" fill="#f07d48" />
+        </g>
+        <polygon points="20,4 6,46 34,46" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        <rect x="2" y="45" width="36" height="8" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      </g>
+
+      
+      <g transform="translate(284, 355)">
+        <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+          <polygon points="20,4 6,46 34,46" fill="#f07d48" />
+          <polygon points="14,22 26,22 28,31 12,31" fill="#ffffff" />
+          <rect x="2" y="45" width="36" height="8" rx="3" fill="#f07d48" />
+        </g>
+        <polygon points="20,4 6,46 34,46" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        <rect x="2" y="45" width="36" height="8" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(182, 298)">
+      <g filter="url(#hand-drawn)">
+        
+        <g transform="translate(2, 2)" filter="url(#crayon-fill)">
+          
+          <path d="M -32 32 Q -62 24 -56 -6" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+          <circle cx="-56" cy="-10" r="7" fill="#2a9d8f" />
+          
+          <rect x="-39" y="12" width="8" height="11" rx="3" transform="rotate(-25 -35 17)" fill="#e63946" />
+          
+          <rect x="-24" y="46" width="14" height="16" rx="6" fill="#dce2e6" />
+          <rect x="10" y="46" width="14" height="16" rx="6" fill="#dce2e6" />
+          <ellipse cx="0" cy="30" rx="34" ry="28" fill="#e8ecef" />
+          
+          <rect x="-15" y="18" width="30" height="23" rx="5" fill="#d8f3dc" />
+          
+          <polygon points="-32,-38 -38,-68 -12,-50" fill="#e8ecef" />
+          <polygon points="32,-38 38,-68 12,-50" fill="#e8ecef" />
+          
+          <polygon points="-34,-50 -38,-68 -21,-56" fill="#2a9d8f" />
+          <polygon points="34,-50 38,-68 21,-56" fill="#2a9d8f" />
+          <ellipse cx="0" cy="-24" rx="40" ry="33" fill="#e8ecef" />
+        </g>
+
+        
+        <path d="M -32 32 Q -62 24 -56 -6" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+        <circle cx="-56" cy="-10" r="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+        <rect x="-39" y="12" width="8" height="11" rx="3" transform="rotate(-25 -35 17)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        <rect x="-24" y="46" width="14" height="16" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <rect x="10" y="46" width="14" height="16" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <ellipse cx="0" cy="30" rx="34" ry="28" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        <rect x="-15" y="18" width="30" height="23" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+        <path d="M -32 -38 L -38 -68 L -12 -50" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+        <path d="M 32 -38 L 38 -68 L 12 -50" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+        <ellipse cx="0" cy="-24" rx="40" ry="33" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn-fine)">
+        
+        <circle cx="-16" cy="-25" r="11" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.8" />
+        <path d="M -16 -25 m 0 -1 a 1.5 1.5 0 1 1 -1.5 1.5 a 3.5 3.5 0 1 1 3.5 3.5 a 6 6 0 1 1 -6 -6 a 8.5 8.5 0 0 1 9 4" fill="none" stroke="#2a9d8f" stroke-width="2.4" stroke-linecap="round" />
+        
+        <circle cx="16" cy="-25" r="11" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.8" />
+        <path d="M 16 -25 m 0 -1 a 1.5 1.5 0 1 1 -1.5 1.5 a 3.5 3.5 0 1 1 3.5 3.5 a 6 6 0 1 1 -6 -6 a 8.5 8.5 0 0 1 9 4" fill="none" stroke="#2a9d8f" stroke-width="2.4" stroke-linecap="round" />
+        
+        <polygon points="-3,-13 3,-13 0,-9" fill="#4a3b2f" />
+        <path d="M -7 -5 Q -3 -8 0 -5 Q 3 -2 7 -5" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <line x1="-36" y1="-22" x2="-52" y2="-25" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="-37" y1="-16" x2="-53" y2="-16" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="-36" y1="-10" x2="-51" y2="-7" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <line x1="36" y1="-22" x2="52" y2="-25" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="37" y1="-16" x2="53" y2="-16" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="36" y1="-10" x2="51" y2="-7" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <path d="M -9 30 L -3 24 L 3 34 L 9 26" fill="none" stroke="#e76f51" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)">
+        <path d="M -58 46 C -76 68, 76 68, 60 44" fill="none" stroke="#e76f51" stroke-width="4" stroke-linecap="round" />
+        <polygon points="55,36 70,45 56,53" fill="#e76f51" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M 56 26 C 74 44, -74 44, -58 24" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 7" />
+        <polygon points="-52,16 -67,25 -53,33" fill="#4a3b2f" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="panel-2-art">
+    
+    <g transform="translate(500, 274) scale(0.86)">
+      <g filter="url(#hand-drawn)">
+        
+        <g transform="translate(2, 2)" filter="url(#crayon-fill)">
+          
+          <path d="M -42 -58 C -56 -64, -58 -86, -42 -94 C -38 -114, -14 -120, 0 -112 C 14 -120, 38 -114, 42 -94 C 58 -86, 56 -64, 42 -58 C 46 -44, 34 -34, 24 -40 L -24 -40 C -34 -34, -46 -44, -42 -58 Z" fill="#2b2523" />
+          
+          <rect x="-8" y="-44" width="16" height="16" rx="5" fill="#d8a47f" />
+          <ellipse cx="0" cy="-70" rx="34" ry="31" fill="#d8a47f" />
+          
+          <path d="M -32 -78 Q -22 -94 -8 -84 Q 2 -96 14 -84 Q 24 -94 32 -78 Q 22 -102 0 -102 Q -22 -102 -32 -78 Z" fill="#2b2523" />
+          
+          <path d="M -31 -82 Q 0 -108 31 -82" fill="none" stroke="#f3c64f" stroke-width="8" stroke-linecap="round" />
+          
+          <path d="M -22 26 L -24 88 L -5 88 L 0 48 L 5 88 L 24 88 L 22 26 Z" fill="#457b9d" />
+          <path d="M -27 88 L -4 88 L -3 102 L -31 102 Q -32 93 -27 88 Z" fill="#f8f9fa" />
+          <path d="M 4 88 L 27 88 Q 32 93 31 102 L 3 102 Z" fill="#f8f9fa" />
+          
+          <path d="M -26 -30 L 26 -30 L 34 -4 L 22 2 L 22 28 L -22 28 L -22 2 L -34 -4 Z" fill="#f07d48" />
+          
+          <path d="M -26 -16 Q -34 10 -6 14 L 18 10" fill="none" stroke="#d8a47f" stroke-width="11" stroke-linecap="round" />
+        </g>
+
+        
+        <path d="M -42 -58 C -56 -64, -58 -86, -42 -94 C -38 -114, -14 -120, 0 -112 C 14 -120, 38 -114, 42 -94 C 58 -86, 56 -64, 42 -58 C 46 -44, 34 -34, 24 -40 L -24 -40 C -34 -34, -46 -44, -42 -58 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+        <ellipse cx="0" cy="-70" rx="34" ry="31" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+        
+        <path d="M -31 -82 Q 0 -108 31 -82" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+        
+        <path d="M -26 -30 L 26 -30 L 34 -4 L 22 2 L 22 28 L -22 28 L -22 2 L -34 -4 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+        
+        <path d="M -22 28 L -24 88 L -5 88 L 0 48 L 5 88 L 24 88 L 22 28" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+        <path d="M -27 88 L -4 88 L -3 102 L -31 102 Q -32 93 -27 88 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M 4 88 L 27 88 Q 32 93 31 102 L 3 102 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        
+        <path d="M -26 -16 Q -34 10 -6 14 L 18 10" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn-fine)">
+        <circle cx="-11" cy="-68" r="3.5" fill="#4a3b2f" />
+        <circle cx="13" cy="-68" r="3.5" fill="#4a3b2f" />
+        <path d="M 1 -63 L 3 -59 L 0 -58" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M -5 -52 Q 2 -47 9 -52" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      
+      <g transform="translate(56, 4) rotate(-8)">
+        <g filter="url(#hand-drawn)">
+          <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+            <rect x="-24" y="-34" width="48" height="68" rx="11" fill="#cfd4d8" />
+            
+            <rect x="-16" y="-26" width="32" height="17" rx="4" fill="#8d99ae" />
+            
+            <circle cx="11" cy="14" r="9" fill="#e63946" />
+          </g>
+          <rect x="-24" y="-34" width="48" height="68" rx="11" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+          <rect x="-16" y="-26" width="32" height="17" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+          
+          <polygon points="-10,3 -14,9 -6,9" fill="#4a3b2f" />
+          <polygon points="-10,25 -14,19 -6,19" fill="#4a3b2f" />
+          <polygon points="-19,14 -13,10 -13,18" fill="#4a3b2f" />
+          <polygon points="-1,14 -7,10 -7,18" fill="#4a3b2f" />
+          
+          <circle cx="11" cy="14" r="9" fill="none" stroke="#4a3b2f" stroke-width="3" />
+        </g>
+        
+        <g filter="url(#hand-drawn-fine)">
+          <path d="M 22 4 Q 28 10 24 18" fill="none" stroke="#e63946" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 16 14 L 16 10 M 13.5 11.5 A 4 4 0 1 0 18.5 11.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+      </g>
+
+      
+      <g filter="url(#hand-drawn)">
+        <path d="M 26 -14 Q 44 -4 62 12" fill="none" stroke="#d8a47f" stroke-width="10" stroke-linecap="round" />
+        <path d="M 26 -14 Q 44 -4 62 12" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="65" cy="14" r="6" fill="#d8a47f" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(684, 305)">
+      <g filter="url(#hand-drawn)">
+        <g transform="translate(2, 2)" filter="url(#crayon-fill)">
+          
+          <path d="M 46 10 Q 68 14 70 30" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+          <circle cx="70" cy="34" r="6.5" fill="#8d99ae" />
+          
+          <rect x="14" y="-14" width="11" height="7" rx="3" fill="#8d99ae" />
+          
+          <ellipse cx="14" cy="12" rx="38" ry="22" fill="#e8ecef" />
+          
+          <rect x="-54" y="22" width="26" height="11" rx="5.5" fill="#dce2e6" />
+          <rect x="-38" y="25" width="26" height="11" rx="5.5" fill="#e8ecef" />
+          
+          <rect x="-24" y="4" width="22" height="19" rx="4" fill="#1d242b" />
+          
+          <polygon points="-44,-22 -48,-48 -26,-32" fill="#e8ecef" />
+          <polygon points="8,-22 14,-48 -8,-32" fill="#e8ecef" />
+          <polygon points="-46,-33 -48,-48 -35,-38" fill="#2a9d8f" />
+          <polygon points="10,-33 14,-48 1,-38" fill="#2a9d8f" />
+          <ellipse cx="-18" cy="-8" rx="35" ry="28" fill="#e8ecef" />
+        </g>
+
+        
+        <path d="M 46 10 Q 68 14 70 30" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+        <circle cx="70" cy="34" r="6.5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+        <rect x="14" y="-14" width="11" height="7" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        <ellipse cx="14" cy="12" rx="38" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        <rect x="-54" y="22" width="26" height="11" rx="5.5" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+        <rect x="-38" y="25" width="26" height="11" rx="5.5" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+        <rect x="-24" y="4" width="22" height="19" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+        <path d="M -44 -22 L -48 -48 L -26 -32" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+        <path d="M 8 -22 L 14 -48 L -8 -32" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+        <ellipse cx="-18" cy="-8" rx="35" ry="28" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn-fine)">
+        
+        <circle cx="-32" cy="-8" r="9.5" fill="#5c636a" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M -38 -8 L -26 -8" stroke="#2b2d42" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="-4" cy="-8" r="9.5" fill="#5c636a" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M -10 -8 L 2 -8" stroke="#2b2d42" stroke-width="2.4" stroke-linecap="round" />
+        
+        <polygon points="-21,2 -15,2 -18,6" fill="#4a3b2f" />
+        <line x1="-23" y1="10" x2="-13" y2="10" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <line x1="-48" y1="-4" x2="-62" y2="-6" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+        <line x1="-49" y1="1" x2="-63" y2="1" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+        <line x1="-48" y1="6" x2="-61" y2="8" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+        <line x1="12" y1="-4" x2="26" y2="-6" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+        <line x1="13" y1="1" x2="27" y2="1" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+        <line x1="12" y1="6" x2="25" y2="8" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="485" y="400" width="230" height="44" rx="16" fill="#f8edeb" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g id="panel-3-art">
+    
+    <g filter="url(#hand-drawn)">
+      <g transform="translate(866, 178)">
+        <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+          <polygon points="16,4 5,38 27,38" fill="#f07d48" />
+          <polygon points="11,18 21,18 23,25 9,25" fill="#ffffff" />
+          <rect x="2" y="37" width="28" height="6" rx="3" fill="#f07d48" />
+        </g>
+        <polygon points="16,4 5,38 27,38" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+        <rect x="2" y="37" width="28" height="6" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+
+      <g transform="translate(1012, 188)">
+        <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+          <polygon points="16,4 5,38 27,38" fill="#f07d48" />
+          <polygon points="11,18 21,18 23,25 9,25" fill="#ffffff" />
+          <rect x="2" y="37" width="28" height="6" rx="3" fill="#f07d48" />
+        </g>
+        <polygon points="16,4 5,38 27,38" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+        <rect x="2" y="37" width="28" height="6" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(918, 286)">
+      <g filter="url(#hand-drawn)">
+        <g transform="translate(2, 2)" filter="url(#crayon-fill)">
+          
+          <path d="M -32 24 Q -62 12 -54 -20" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+          <circle cx="-54" cy="-24" r="7.5" fill="#2a9d8f" />
+          
+          <rect x="-38" y="4" width="8" height="11" rx="3" transform="rotate(-25 -34 9)" fill="#2a9d8f" />
+          
+          <rect x="-24" y="44" width="13" height="18" rx="6" transform="rotate(14 -18 52)" fill="#dce2e6" />
+          <rect x="-4" y="46" width="13" height="18" rx="6" transform="rotate(-12 2 54)" fill="#e8ecef" />
+          <rect x="14" y="44" width="13" height="18" rx="6" transform="rotate(-18 20 52)" fill="#e8ecef" />
+          
+          <ellipse cx="2" cy="28" rx="34" ry="27" fill="#e8ecef" />
+          
+          <rect x="-6" y="16" width="30" height="23" rx="5" fill="#e6fcf5" />
+          
+          <polygon points="-24,-38 -28,-68 -4,-50" fill="#e8ecef" />
+          <polygon points="36,-38 42,-68 18,-50" fill="#e8ecef" />
+          
+          <polygon points="-26,-50 -28,-68 -13,-56" fill="#2a9d8f" />
+          <polygon points="38,-50 42,-68 26,-56" fill="#2a9d8f" />
+          <ellipse cx="6" cy="-24" rx="39" ry="32" fill="#e8ecef" />
+        </g>
+
+        
+        <path d="M -32 24 Q -62 12 -54 -20" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+        <circle cx="-54" cy="-24" r="7.5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+        <rect x="-38" y="4" width="8" height="11" rx="3" transform="rotate(-25 -34 9)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        <rect x="-24" y="44" width="13" height="18" rx="6" transform="rotate(14 -18 52)" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <rect x="-4" y="46" width="13" height="18" rx="6" transform="rotate(-12 2 54)" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <rect x="14" y="44" width="13" height="18" rx="6" transform="rotate(-18 20 52)" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <ellipse cx="2" cy="28" rx="34" ry="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        <rect x="-6" y="16" width="30" height="23" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+        <path d="M -24 -38 L -28 -68 L -4 -50" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+        <path d="M 36 -38 L 42 -68 L 18 -50" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+        <ellipse cx="6" cy="-24" rx="39" ry="32" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn-fine)">
+        
+        <circle cx="-8" cy="-25" r="10.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.8" />
+        <circle cx="-11" cy="-28" r="3.2" fill="#ffffff" />
+        
+        <circle cx="22" cy="-25" r="10.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.8" />
+        <circle cx="19" cy="-28" r="3.2" fill="#ffffff" />
+        
+        <polygon points="5,-13 11,-13 8,-9" fill="#4a3b2f" />
+        <path d="M 2 -6 Q 8 -1 14 -6" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+        
+        <line x1="-28" y1="-22" x2="-43" y2="-25" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="-29" y1="-16" x2="-44" y2="-16" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="-28" y1="-10" x2="-42" y2="-7" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <line x1="39" y1="-22" x2="54" y2="-25" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="40" y1="-16" x2="55" y2="-16" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="39" y1="-10" x2="53" y2="-7" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <path d="M 1 28 L 7 34 L 18 21" fill="none" stroke="#2a9d8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <line x1="974" y1="316" x2="1032" y2="316" stroke="#2a9d8f" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="9 6" />
+      <polygon points="1044,316 1029,307 1029,325" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <g transform="translate(1.5, 1.5)" filter="url(#crayon-fill)">
+        <ellipse cx="1096" cy="304" rx="28" ry="10" fill="#9c6644" />
+        <path d="M 1058 308 L 1066 336 Q 1096 344 1126 336 L 1134 308 Z" fill="#5784a8" />
+      </g>
+      <ellipse cx="1096" cy="304" rx="28" ry="10" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+      <path d="M 1058 308 L 1066 336 Q 1096 344 1126 336 L 1134 308 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+      <path d="M 1087 323 L 1105 323 M 1091 319 L 1091 327 M 1096 319 L 1096 327 M 1101 319 L 1101 327" stroke="#fbf5e8" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="877" y="400" width="230" height="44" rx="16" fill="#e6fcf5" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" fill="#4a3b2f" text-anchor="middle">
+    
+    <text x="78" y="82" font-size="28" font-weight="800">1</text>
+    <text x="470" y="82" font-size="28" font-weight="800">2</text>
+    <text x="862" y="82" font-size="28" font-weight="800">3</text>
+
+    
+    <text x="208" y="81" font-size="24" font-weight="700">出問題了</text>
+    <text x="600" y="81" font-size="24" font-weight="700">關機</text>
+    <text x="992" y="81" font-size="24" font-weight="700">再開機</text>
+
+    
+    <text x="600" y="430" font-size="21" font-weight="700">關閉電源（OFF）</text>
+    <text x="992" y="430" font-size="21" font-weight="700">重新開啟（ON）</text>
+
+    
+    <text x="600" y="521" font-size="25" font-weight="700">重新啟動（reboot）：關機，再重新開啟。</text>
+  </g>
+</svg>

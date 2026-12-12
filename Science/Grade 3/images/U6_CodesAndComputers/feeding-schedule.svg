@@ -1,0 +1,464 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="阿爾戈的餵食設定：開啟（ON）或關閉（OFF）圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.016" numOctaves="2" seed="4" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <marker id="arrow-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 2 2 L 10 6 L 2 10 Z" fill="#278548" />
+    </marker>
+
+    
+    <g id="algo-feeding-vignette">
+      
+      <g filter="url(#crayon-texture)">
+        
+        <circle cx="28" cy="48" r="7" fill="#7be0a2" opacity="0.65" />
+        
+        <ellipse cx="64" cy="79" rx="23" ry="18" fill="#dfe5ea" />
+        
+        <rect x="47" y="90" width="9" height="14" rx="4" fill="#cfd7de" />
+        <rect x="61" y="92" width="9" height="14" rx="4" fill="#dfe5ea" />
+        <rect x="74" y="89" width="9" height="14" rx="4" fill="#cfd7de" />
+        
+        <ellipse cx="86" cy="52" rx="26" ry="22" fill="#eef2f5" />
+        
+        <polygon points="65,36 62,16 80,30" fill="#eef2f5" />
+        <polygon points="94,30 110,16 107,37" fill="#eef2f5" />
+        
+        <polygon points="63.5,26 62,16 71.5,23.5" fill="#2a9d8f" />
+        <polygon points="101.5,23.5 110,16 108.5,27" fill="#2a9d8f" />
+        
+        <polygon points="164,104 172,84 212,84 220,104" fill="#e58467" />
+        
+        <ellipse cx="192" cy="83" rx="17" ry="6" fill="#9c663b" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 42 74 Q 24 68 28 49" fill="none" stroke-width="3.2" />
+        <circle cx="28" cy="48" r="5.5" fill="#38b864" stroke-width="2.8" />
+
+        
+        <rect x="47" y="57" width="10" height="6" rx="2.5" transform="rotate(-24 52 60)" fill="#e07a5f" stroke-width="2.5" />
+
+        
+        <rect x="46" y="89" width="9" height="14" rx="4.5" fill="#cfd7de" stroke-width="2.8" />
+        <rect x="73" y="88" width="9" height="14" rx="4.5" fill="#cfd7de" stroke-width="2.8" />
+
+        
+        <ellipse cx="63" cy="78" rx="23" ry="18" fill="#e4e9ed" stroke-width="3.2" />
+
+        
+        <rect x="59" y="91" width="9" height="14" rx="4.5" fill="#eef2f5" stroke-width="2.8" />
+
+        
+        <rect x="72" y="71" width="14" height="13" rx="2.5" fill="#23494d" stroke-width="2.4" />
+        <path d="M 75 79 L 83 79 L 81.5 82 L 76.5 82 Z" fill="#6ee7b7" stroke="none" />
+        <circle cx="79" cy="76.5" r="2" fill="#fcd34d" stroke="none" />
+
+        
+        <polygon points="65,36 62,16 80,30" fill="#eef2f5" stroke-width="3.2" />
+        <polygon points="94,30 110,16 107,37" fill="#eef2f5" stroke-width="3.2" />
+        
+        <polygon points="63.5,26 62,16 71.5,23.5" fill="#2a9d8f" stroke-width="2.5" />
+        <polygon points="101.5,23.5 110,16 108.5,27" fill="#2a9d8f" stroke-width="2.5" />
+        <ellipse cx="86" cy="52" rx="26" ry="22" fill="#f3f6f8" stroke-width="3.4" />
+
+        
+        <circle cx="81" cy="50" r="6.2" fill="#2a9d8f" stroke-width="2.4" />
+        <circle cx="101" cy="50" r="6.2" fill="#2a9d8f" stroke-width="2.4" />
+        <circle cx="79.5" cy="48.2" r="2" fill="#ffffff" stroke="none" />
+        <circle cx="99.5" cy="48.2" r="2" fill="#ffffff" stroke="none" />
+
+        
+        <polygon points="91,55 95,55 93,58" fill="#4a3b2f" stroke="none" />
+        <path d="M 88 60 Q 91 63 93 59 Q 95 63 98 60" fill="none" stroke-width="2.2" />
+
+        
+        <line x1="63" y1="53" x2="53" y2="51" stroke-width="1.8" />
+        <line x1="63" y1="57" x2="52" y2="57" stroke-width="1.8" />
+        <line x1="64" y1="61" x2="54" y2="63" stroke-width="1.8" />
+
+        <line x1="109" y1="53" x2="119" y2="51" stroke-width="1.8" />
+        <line x1="110" y1="57" x2="120" y2="57" stroke-width="1.8" />
+        <line x1="109" y1="61" x2="118" y2="63" stroke-width="1.8" />
+
+        
+        <path d="M 124 84 L 148 84" fill="none" stroke="#278548" stroke-width="3" />
+        <path d="M 142 79 L 150 84 L 142 89" fill="none" stroke="#278548" stroke-width="3" />
+
+        
+        <ellipse cx="192" cy="83" rx="16" ry="5.5" fill="#8c5830" stroke-width="2.5" />
+        <circle cx="185" cy="81" r="2.2" fill="#b87a46" stroke="none" />
+        <circle cx="192" cy="80" r="2.5" fill="#b87a46" stroke="none" />
+        <circle cx="199" cy="81.5" r="2.2" fill="#b87a46" stroke="none" />
+        <polygon points="163,104 171,84 213,84 221,104" fill="#e07a5f" stroke-width="3.2" />
+        <line x1="168" y1="94" x2="216" y2="94" stroke-width="2" />
+      </g>
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="24" y="13" width="828" height="48" rx="18" fill="#fff9eb" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="44" y="45" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="23" font-weight="800" fill="#4a3b2f">
+    阿爾戈的餵食設定：開啟（ON）或關閉（OFF）
+  </text>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="24" y="72" width="828" height="342" rx="26" fill="#e6e1d6" stroke="#4a3b2f" stroke-width="4" />
+    
+    <rect x="38" y="86" width="800" height="314" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.4" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="72" cy="107" rx="13" ry="4.5" fill="#8c5830" stroke-width="2.2" />
+    <circle cx="67" cy="105.5" r="1.8" fill="#b87a46" stroke="none" />
+    <circle cx="72" cy="104.8" r="2" fill="#b87a46" stroke="none" />
+    <circle cx="77" cy="105.8" r="1.8" fill="#b87a46" stroke="none" />
+    <polygon points="50,124 57,108 87,108 94,124" fill="#2a9d8f" stroke-width="2.8" />
+  </g>
+
+  
+  <text x="104" y="122" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">
+    餵食設定
+  </text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="366" y="95" width="456" height="36" rx="13" fill="#f4ede0" stroke="#4a3b2f" stroke-width="2.4" />
+  </g>
+  <text x="594" y="119" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">
+    每個時間只有兩種狀態：開啟（ON）或關閉（OFF）
+  </text>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="48" y="156" width="38" height="108" rx="11" fill="#efe6d5" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="67" y="202" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">上</text>
+  <text x="67" y="228" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">午</text>
+
+  
+  <rect x="94" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="122.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">12:00</text>
+  <line x1="103" y1="190" x2="142" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="99.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="111.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="132" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="122.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="155" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="183.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">1:00</text>
+  <line x1="164" y1="190" x2="203" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="160.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="172.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="193" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="183.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="216" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="244.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">2:00</text>
+  <line x1="225" y1="190" x2="264" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="221.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="233.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="254" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="244.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="277" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="305.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">3:00</text>
+  <line x1="286" y1="190" x2="325" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="282.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="294.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="315" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="305.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="338" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="366.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">4:00</text>
+  <line x1="347" y1="190" x2="386" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="343.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="355.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="376" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="366.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="399" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="427.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">5:00</text>
+  <line x1="408" y1="190" x2="447" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="404.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="416.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="437" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="427.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="460" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="488.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">6:00</text>
+  <line x1="469" y1="190" x2="508" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="465.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="477.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="498" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="488.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="521" y="156" width="57" height="108" rx="11" fill="#dcf5e4" stroke="#278548" stroke-width="3.2" />
+  <text x="549.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="15.5" font-weight="900" fill="#1b6635">7:00</text>
+  <line x1="530" y1="190" x2="569" y2="190" stroke="#96d4ab" stroke-width="1.8" />
+  <rect x="526.5" y="203" width="46" height="24" rx="12" fill="#38b864" stroke="#4a3b2f" stroke-width="2.4" />
+  <circle cx="560.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.2" />
+  <text x="541" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="10" font-weight="900" fill="#ffffff">ON</text>
+  <text x="549.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12.5" font-weight="800" fill="#1b6635">開啟</text>
+
+  
+  <rect x="582" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="610.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">8:00</text>
+  <line x1="591" y1="190" x2="630" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="587.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="599.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="620" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="610.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="643" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="671.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">9:00</text>
+  <line x1="652" y1="190" x2="691" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="648.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="660.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="681" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="671.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="704" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="732.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">10:00</text>
+  <line x1="713" y1="190" x2="752" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="709.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="721.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="742" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="732.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="765" y="156" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="793.5" y="180" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">11:00</text>
+  <line x1="774" y1="190" x2="813" y2="190" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="770.5" y="203" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="782.5" cy="215" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="803" y="219" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="793.5" y="249" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="48" y="284" width="38" height="108" rx="11" fill="#efe6d5" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="67" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">下</text>
+  <text x="67" y="356" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">午</text>
+
+  
+  <rect x="94" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="122.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">12:00</text>
+  <line x1="103" y1="318" x2="142" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="99.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="111.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="132" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="122.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="155" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="183.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">1:00</text>
+  <line x1="164" y1="318" x2="203" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="160.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="172.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="193" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="183.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="216" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="244.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">2:00</text>
+  <line x1="225" y1="318" x2="264" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="221.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="233.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="254" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="244.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="277" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="305.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">3:00</text>
+  <line x1="286" y1="318" x2="325" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="282.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="294.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="315" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="305.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="338" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="366.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">4:00</text>
+  <line x1="347" y1="318" x2="386" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="343.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="355.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="376" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="366.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="399" y="284" width="57" height="108" rx="11" fill="#dcf5e4" stroke="#278548" stroke-width="3.2" />
+  <text x="427.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="15.5" font-weight="900" fill="#1b6635">5:00</text>
+  <line x1="408" y1="318" x2="447" y2="318" stroke="#96d4ab" stroke-width="1.8" />
+  <rect x="404.5" y="331" width="46" height="24" rx="12" fill="#38b864" stroke="#4a3b2f" stroke-width="2.4" />
+  <circle cx="438.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.2" />
+  <text x="419" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="10" font-weight="900" fill="#ffffff">ON</text>
+  <text x="427.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12.5" font-weight="800" fill="#1b6635">開啟</text>
+
+  
+  <rect x="460" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="488.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">6:00</text>
+  <line x1="469" y1="318" x2="508" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="465.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="477.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="498" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="488.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="521" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="549.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">7:00</text>
+  <line x1="530" y1="318" x2="569" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="526.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="538.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="559" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="549.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="582" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="610.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">8:00</text>
+  <line x1="591" y1="318" x2="630" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="587.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="599.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="620" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="610.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="643" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="671.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">9:00</text>
+  <line x1="652" y1="318" x2="691" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="648.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="660.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="681" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="671.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="704" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="732.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">10:00</text>
+  <line x1="713" y1="318" x2="752" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="709.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="721.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="742" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="732.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <rect x="765" y="284" width="57" height="108" rx="11" fill="#f4efe4" stroke="#8c8273" stroke-width="2" />
+  <text x="793.5" y="308" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="14" font-weight="700" fill="#595045">11:00</text>
+  <line x1="774" y1="318" x2="813" y2="318" stroke="#d6cebe" stroke-width="1.5" />
+  <rect x="770.5" y="331" width="46" height="24" rx="12" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="2.2" />
+  <circle cx="782.5" cy="343" r="8.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2" />
+  <text x="803" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="9.5" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="793.5" y="377" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="12" font-weight="600" fill="#7a7165">關閉</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="24" y="425" width="828" height="82" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+
+  <text x="48" y="473" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">
+    開關對照：
+  </text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="164" y="443" width="112" height="46" rx="23" fill="#c7c4bc" stroke="#4a3b2f" stroke-width="3.4" />
+    <circle cx="188" cy="466" r="16.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="241" y="472" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">OFF</text>
+  <text x="290" y="474" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#595249">
+    關閉（OFF）
+  </text>
+
+  
+  <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 434 458 L 486 458" />
+    <path d="M 476 451 L 486 458 L 476 465" />
+    <path d="M 486 474 L 434 474" />
+    <path d="M 444 467 L 434 474 L 444 481" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="512" y="443" width="112" height="46" rx="23" fill="#38b864" stroke="#4a3b2f" stroke-width="3.4" />
+    <circle cx="600" cy="466" r="16.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="552" y="472" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16.5" font-weight="900" fill="#ffffff">ON</text>
+  <text x="638" y="474" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#1b6635">
+    開啟（ON）
+  </text>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="886" y="46" width="290" height="214" rx="20" fill="#fffaf0" stroke="#278548" stroke-width="3.6" />
+    <rect x="904" y="60" width="254" height="34" rx="12" fill="#dcf5e4" stroke="#278548" stroke-width="2.4" />
+  </g>
+  <text x="1031" y="83" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#1b6635">
+    上午 7:00（ON）→ 餵食
+  </text>
+  <use href="#algo-feeding-vignette" transform="translate(916, 108)" />
+  <text x="1031" y="244" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">
+    阿爾戈走向飯碗吃早餐
+  </text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="886" y="292" width="290" height="215" rx="20" fill="#fffaf0" stroke="#278548" stroke-width="3.6" />
+    <rect x="904" y="306" width="254" height="34" rx="12" fill="#dcf5e4" stroke="#278548" stroke-width="2.4" />
+  </g>
+  <text x="1031" y="329" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#1b6635">
+    下午 5:00（ON）→ 餵食
+  </text>
+  <use href="#algo-feeding-vignette" transform="translate(916, 354)" />
+  <text x="1031" y="491" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">
+    阿爾戈走向飯碗吃晚餐
+  </text>
+
+  
+  
+  <circle cx="549.5" cy="156" r="4.5" fill="#278548" />
+  <path d="M 549.5 156 L 549.5 144 L 882 144" fill="none" stroke="#278548" stroke-width="3.4" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)" />
+
+  
+  <circle cx="427.5" cy="284" r="4.5" fill="#278548" />
+  <path d="M 427.5 284 L 427.5 274 L 869 274 L 869 398 L 882 398" fill="none" stroke="#278548" stroke-width="3.4" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)" />
+</svg>

@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="8" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise" />
+      <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="14" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="21" result="cNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="cNoise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#f5ebd6" opacity="0.35" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="28" y="16" width="445" height="62" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="492" y="18" width="680" height="58" rx="16" fill="#f3ecdc" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="250" y="56" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="27" font-weight="800" fill="#4a3b2f">阿爾戈（Algo）的其他設定</text>
+  <text x="832" y="54" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">同一種開啟（ON）／關閉（OFF）設定，就能排出阿爾戈一整天的作息！</text>
+
+  
+  
+  <g id="jenni-character" filter="url(#hand-ink)">
+    
+    <path d="M 66 184 C 54 174, 56 154, 70 146 C 72 130, 92 122, 110 124 C 128 122, 148 130, 150 146 C 164 154, 166 174, 154 184 C 162 198, 154 216, 138 218 L 82 218 C 66 216, 58 198, 66 184 Z" fill="#2b2523" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <path d="M 88 296 L 84 378 L 106 378 L 110 322 L 114 378 L 136 378 L 132 296 Z" fill="#4e79a7" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <path d="M 74 378 L 108 378 L 108 395 L 70 395 C 68 387, 70 381, 74 378 Z" fill="#f7f5f0" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 112 378 L 146 378 C 150 381, 152 387, 150 395 L 112 395 Z" fill="#f7f5f0" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <line x1="72" y1="390" x2="107" y2="390" stroke="#4a3b2f" stroke-width="2" />
+    <line x1="113" y1="390" x2="148" y2="390" stroke="#4a3b2f" stroke-width="2" />
+
+    
+    <path d="M 78 228 C 72 232, 66 248, 64 264 L 82 268 L 82 300 L 138 300 L 138 268 L 156 264 C 154 248, 148 232, 142 228 Z" fill="#f2843b" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <circle cx="110" cy="178" r="39" fill="#e5b38c" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <path d="M 72 164 C 76 142, 92 134, 110 134 C 128 134, 144 142, 148 164 C 138 154, 126 156, 116 162 C 108 154, 96 156, 86 162 C 80 158, 75 160, 72 164 Z" fill="#2b2523" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 73 160 C 84 134, 136 134, 147 160" fill="none" stroke="#f6c945" stroke-width="8" stroke-linecap="round" />
+    <path d="M 73 160 C 84 134, 136 134, 147 160" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <circle cx="97" cy="179" r="3.8" fill="#4a3b2f" />
+    <circle cx="125" cy="179" r="3.8" fill="#4a3b2f" />
+    <ellipse cx="89" cy="188" rx="5.5" ry="3" fill="#e07a5f" opacity="0.45" />
+    <ellipse cx="133" cy="188" rx="5.5" ry="3" fill="#e07a5f" opacity="0.45" />
+    <path d="M 104 191 Q 112 199 120 191" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 68 264 Q 82 280 112 276" fill="none" stroke="#e5b38c" stroke-width="11" stroke-linecap="round" />
+    <path d="M 68 264 Q 82 280 112 276" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 152 264 Q 162 274 156 278" fill="none" stroke="#e5b38c" stroke-width="11" stroke-linecap="round" />
+    <path d="M 152 264 Q 162 274 156 278" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="112" y="246" width="82" height="50" rx="12" fill="#d6d8dc" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <path d="M 127 262 L 127 282 M 118 272 L 136 272" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    
+    <circle cx="145" cy="259" r="4.5" fill="#e04f44" stroke="#4a3b2f" stroke-width="2" />
+    
+    <rect x="154" y="255" width="33" height="32" rx="5" fill="#fcfaf4" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="158" y1="264" x2="183" y2="264" stroke="#6c63b5" stroke-width="3" />
+    <line x1="158" y1="272" x2="183" y2="272" stroke="#f08a38" stroke-width="3" />
+    <line x1="158" y1="280" x2="183" y2="280" stroke="#2a9d8f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="46" y="405" width="124" height="32" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="108" y="427" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">珍妮（Jenni）</text>
+
+  
+  <g id="algo-character" filter="url(#hand-ink)">
+    
+    <path d="M 152 512 C 126 508, 118 486, 130 468" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    <circle cx="132" cy="464" r="6.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <rect x="148" y="485" width="9" height="12" rx="3" fill="#e04f44" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <ellipse cx="188" cy="506" rx="34" ry="28" fill="#eef1f4" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <ellipse cx="171" cy="531" rx="10" ry="6" fill="#dce1e7" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="205" cy="531" rx="10" ry="6" fill="#dce1e7" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="175" y="492" width="26" height="23" rx="5" fill="#243836" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <circle cx="188" cy="503.5" r="6.5" fill="none" stroke="#4fd1c5" stroke-width="2.2" />
+    <path d="M 188 499.5 L 188 503.5 L 191.5 505.5" fill="none" stroke="#4fd1c5" stroke-width="2" stroke-linecap="round" />
+
+    
+    <ellipse cx="188" cy="452" rx="33" ry="27" fill="#eef1f4" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <path d="M 161 434 L 157 411 L 178 426 Z" fill="#eef1f4" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 159 422 L 157 411 L 168 419 Z" fill="#2a9d8f" />
+    <path d="M 215 434 L 219 411 L 198 426 Z" fill="#eef1f4" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 217 422 L 219 411 L 208 419 Z" fill="#2a9d8f" />
+
+    
+    <circle cx="176" cy="451" r="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="200" cy="451" r="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="174" cy="449" r="2.2" fill="#ffffff" />
+    <circle cx="198" cy="449" r="2.2" fill="#ffffff" />
+
+    
+    <polygon points="185,459 191,459 188,463" fill="#2a9d8f" />
+    <path d="M 182 465 Q 185 469 188 465 Q 191 469 194 465" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+
+    
+    <line x1="147" y1="451" x2="161" y2="453" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    <line x1="146" y1="457" x2="161" y2="457" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    <line x1="148" y1="463" x2="161" y2="461" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="215" y1="453" x2="229" y2="451" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    <line x1="215" y1="457" x2="230" y2="457" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    <line x1="215" y1="461" x2="228" y2="463" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="125" y="544" width="132" height="32" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="191" y="566" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">阿爾戈（Algo）</text>
+
+  
+  <line x1="187" y1="255" x2="274" y2="104" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="8 6" stroke-linecap="round" />
+  <line x1="187" y1="287" x2="274" y2="574" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="8 6" stroke-linecap="round" />
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <rect x="276" y="96" width="896" height="486" rx="28" fill="#d6d8dc" stroke="#4a3b2f" stroke-width="4" />
+
+    
+    <path d="M 314 110 L 314 130 M 304 120 L 324 120" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" />
+    <circle cx="348" cy="120" r="8" fill="#e04f44" stroke="#4a3b2f" stroke-width="2.6" />
+
+    
+    <rect x="294" y="142" width="860" height="424" rx="18" fill="#fcfaf4" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <text x="372" y="127" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">控制器螢幕（Controller Screen）— 阿爾戈一日作息表</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="435" y="152" width="258" height="26" rx="8" fill="#efe6d2" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="699" y="152" width="38" height="26" rx="8" fill="#f7e1c4" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="743" y="152" width="390" height="26" rx="8" fill="#e4ecf2" stroke="#4a3b2f" stroke-width="2" />
+  </g>
+  <text x="564" y="170" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="800" fill="#4a3b2f">上午</text>
+  <text x="718" y="170" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">中午</text>
+  <text x="938" y="170" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="800" fill="#4a3b2f">下午</text>
+
+  
+  <text x="370" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#6b5847">項目 ＼ 時間</text>
+  <text x="454" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">6點</text>
+  <text x="498" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">7點</text>
+  <text x="542" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">8點</text>
+  <text x="586" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">9點</text>
+  <text x="630" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">10點</text>
+  <text x="674" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">11點</text>
+  <text x="718" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">12點</text>
+  <text x="762" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">1點</text>
+  <text x="806" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">2點</text>
+  <text x="850" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">3點</text>
+  <text x="894" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">4點</text>
+  <text x="938" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">5點</text>
+  <text x="982" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">6點</text>
+  <text x="1026" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">7點</text>
+  <text x="1070" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">8點</text>
+  <text x="1114" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#4a3b2f">9點</text>
+
+  
+  <line x1="312" y1="214" x2="1136" y2="214" stroke="#4a3b2f" stroke-width="2.5" />
+
+  
+  <g id="row-sleep">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="312" y="224" width="116" height="52" rx="11" fill="#eceaf8" stroke="#4a3b2f" stroke-width="2.8" />
+      
+      <path d="M 322 241 Q 337 244 352 241 Q 349 250 352 259 Q 337 256 322 259 Q 325 250 322 241 Z" fill="#8b83cc" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 329 249 Q 332 252 335 249" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 339 249 Q 342 252 345 249" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+    <text x="387" y="257" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="800" fill="#4a3b2f">睡覺</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="435" y="224" width="38" height="52" rx="7" fill="#6c63b5" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="479" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="523" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="567" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="611" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="655" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="699" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      
+      <rect x="743" y="224" width="38" height="52" rx="7" fill="#6c63b5" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="787" y="224" width="38" height="52" rx="7" fill="#6c63b5" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="831" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="875" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="919" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="963" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="1007" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="1051" y="224" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      
+      <rect x="1095" y="224" width="38" height="52" rx="7" fill="#6c63b5" stroke="#4a3b2f" stroke-width="2.6" />
+    </g>
+    
+    <text x="454" y="256" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+    <text x="762" y="256" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+    <text x="806" y="256" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+    <text x="1114" y="256" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+  </g>
+
+  
+  <g id="row-play">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="312" y="290" width="116" height="52" rx="11" fill="#fdf0e4" stroke="#4a3b2f" stroke-width="2.8" />
+      
+      <circle cx="337" cy="316" r="11.5" fill="#f08a38" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 328 311 Q 337 316 346 310 M 327 319 Q 338 315 347 321 M 334 305 Q 339 316 333 327" fill="none" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" />
+    </g>
+    <text x="387" y="323" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="800" fill="#4a3b2f">玩耍</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="435" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="479" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      
+      <rect x="523" y="290" width="38" height="52" rx="7" fill="#f08a38" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="567" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="611" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="655" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="699" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="743" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="787" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="831" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      
+      <rect x="875" y="290" width="38" height="52" rx="7" fill="#f08a38" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="919" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      
+      <rect x="963" y="290" width="38" height="52" rx="7" fill="#f08a38" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="1007" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="1051" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="1095" y="290" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+    </g>
+    
+    <text x="542" y="322" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+    <text x="894" y="322" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+    <text x="982" y="322" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+  </g>
+
+  
+  <g id="row-meow">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="312" y="356" width="116" height="52" rx="11" fill="#e4f4f1" stroke="#4a3b2f" stroke-width="2.8" />
+      
+      <polygon points="324,376 323,367 331,373" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+      <polygon points="346,376 347,367 339,373" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+      <ellipse cx="335" cy="383" rx="12" ry="10" fill="#eef1f4" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="331" cy="381" r="1.8" fill="#2a9d8f" />
+      <circle cx="339" cy="381" r="1.8" fill="#2a9d8f" />
+      <ellipse cx="335" cy="387" rx="3.2" ry="2.6" fill="#e07a5f" stroke="#4a3b2f" stroke-width="1.5" />
+    </g>
+    <text x="390" y="389" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">喵喵叫</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="435" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      
+      <rect x="479" y="356" width="38" height="52" rx="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="523" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="567" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="611" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="655" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="699" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="743" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="787" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="831" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="875" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      
+      <rect x="919" y="356" width="38" height="52" rx="7" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="963" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="1007" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="1051" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+      <rect x="1095" y="356" width="38" height="52" rx="7" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+    </g>
+    
+    <text x="498" y="388" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+    <text x="938" y="388" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#ffffff">ON</text>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 498 411 L 491 421 L 505 421 Z" fill="#e4f4f1" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="424" y="420" width="148" height="30" rx="12" fill="#e4f4f1" stroke="#4a3b2f" stroke-width="2.4" />
+
+    <path d="M 938 411 L 931 421 L 945 421 Z" fill="#e4f4f1" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="864" y="420" width="148" height="30" rx="12" fill="#e4f4f1" stroke="#4a3b2f" stroke-width="2.4" />
+  </g>
+  <text x="498" y="440" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13.5" font-weight="700" fill="#1f6f65">吃飯時間（上午7點）</text>
+  <text x="938" y="440" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13.5" font-weight="700" fill="#1f6f65">吃飯時間（下午5點）</text>
+
+  
+  <line x1="312" y1="462" x2="1136" y2="462" stroke="#4a3b2f" stroke-width="2.5" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="312" y="474" width="446" height="74" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <rect x="380" y="497" width="24" height="24" rx="5" fill="#6c63b5" stroke="#4a3b2f" stroke-width="2.2" />
+    <rect x="408" y="497" width="24" height="24" rx="5" fill="#f08a38" stroke="#4a3b2f" stroke-width="2.2" />
+    <rect x="436" y="497" width="24" height="24" rx="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.2" />
+    
+    <rect x="582" y="497" width="24" height="24" rx="5" fill="#e2ded5" stroke="#8c8275" stroke-width="2.2" />
+  </g>
+  <text x="328" y="516" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">圖例：</text>
+  <text x="468" y="516" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">開啟（ON）</text>
+  <text x="614" y="516" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">關閉（OFF）</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="772" y="474" width="364" height="74" rx="14" fill="#f6efe0" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="790" y="502" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="800" fill="#4a3b2f">看表格找一找：</text>
+  <text x="790" y="528" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="700" fill="#4a3b2f">阿爾戈在哪些時間睡覺（含午睡）與玩耍呢？</text>
+</svg>

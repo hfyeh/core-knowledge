@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" seed="12" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" result="paperNoise" seed="5" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0" in="paperNoise" result="softNoise" />
+      <feComposite operator="in" in="softNoise" in2="SourceGraphic" result="texturedNoise" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="texturedNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-bg-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="8" result="bgNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.78  0 0 0 0 0.71  0 0 0 0 0.58  0 0 0 0.06 0" in="bgNoise" result="tintedNoise" />
+      <feComposite operator="over" in="tintedNoise" in2="SourceGraphic" />
+    </filter>
+
+    <style>
+      .ink {
+        stroke: #4a3b2f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        filter: url(#sketch-wobble);
+      }
+      .ink-fill {
+        stroke: #4a3b2f;
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: url(#sketch-wobble);
+      }
+      .crayon {
+        filter: url(#crayon-texture);
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        fill: #4a3b2f;
+        font-weight: 700;
+      }
+      .sub-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        fill: #4a3b2f;
+        font-weight: 500;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-bg-filter)" />
+
+  
+  <g transform="translate(36, 22)">
+    <rect x="4" y="4" width="490" height="48" rx="16" fill="#f4d58d" class="crayon" />
+    <rect x="0" y="0" width="490" height="48" rx="16" class="ink" stroke-width="3.5" />
+    <text x="245" y="32" text-anchor="middle" font-size="24" class="label-text">把功勞歸給娜塔莉（致謝 credit）</text>
+  </g>
+
+  
+  <g id="left-scene" transform="translate(45, 95)">
+    
+    
+    <g transform="translate(20, 295)">
+      <path d="M 10,28 L 325,28 L 365,68 L 45,68 Z" fill="#b8c0ff" class="crayon" />
+      <path d="M 8,25 L 325,25 L 368,66 L 45,66 Z" class="ink" stroke-width="3.5" />
+      
+      <ellipse cx="346" cy="46" rx="12" ry="21" fill="#9ea8f5" class="crayon" />
+      <ellipse cx="346" cy="46" rx="12" ry="21" class="ink" stroke-width="3" />
+    </g>
+
+    
+    <g id="mom-downward-dog" transform="translate(65, 130)">
+      
+      <path d="M 122,72 L 58,185 L 42,188" class="ink" stroke-width="14" stroke="#f0c8a8" />
+      <path d="M 122,72 L 58,185 L 42,188" class="ink" stroke-width="3.5" />
+
+      
+      <path d="M 178,42 L 245,185 L 265,188" class="ink" stroke-width="16" stroke="#577590" />
+      <path d="M 178,42 L 245,185 L 265,188" class="ink" stroke-width="3.5" />
+
+      
+      
+      <path d="M 112,68 L 168,26 L 192,48 L 142,95 Z" fill="#6a994e" class="crayon" />
+      <path d="M 110,66 L 168,24 L 192,46 L 140,94 Z" class="ink" stroke-width="3.5" />
+      
+      <path d="M 138,48 L 154,68" class="ink" stroke-width="2.5" />
+
+      
+      <path d="M 168,24 Q 192,15 205,45 L 262,192 L 240,195 L 185,62 Z" fill="#4a6fa5" class="crayon" />
+      <path d="M 168,24 Q 192,15 205,45 L 262,192 L 240,195 L 185,62" class="ink" stroke-width="3.5" />
+      
+      <path d="M 240,194 L 265,192 L 272,198 L 238,200 Z" fill="#ffffff" class="ink-fill" />
+
+      
+      <path d="M 135,75 L 70,195 L 48,198" stroke="#6a994e" stroke-width="18" stroke-linecap="round" fill="none" class="crayon" />
+      <path d="M 142,80 L 74,196 L 46,198 L 52,188 L 122,68" class="ink" stroke-width="3.5" />
+      
+      <ellipse cx="46" cy="195" rx="12" ry="6" fill="#f3cbb2" class="ink-fill" />
+
+      
+      <g id="mom-upside-down-head" transform="translate(178, 108)">
+        
+        <circle cx="0" cy="44" r="18" fill="#4a3222" class="crayon" />
+        <circle cx="0" cy="44" r="18" class="ink" stroke-width="3.5" />
+        
+        <path d="M -12,30 Q 0,34 12,30" stroke="#e07a5f" stroke-width="4" class="ink" style="fill:none" />
+
+        
+        <circle cx="0" cy="0" r="32" fill="#f5d0b5" class="crayon" />
+        <circle cx="0" cy="0" r="32" class="ink" stroke-width="3.5" />
+
+        
+        <path d="M -30,6 Q -28,32 0,32 Q 28,32 30,6 Q 15,20 0,14 Q -15,20 -30,6 Z" fill="#4a3222" class="crayon" />
+        <path d="M -30,6 Q -28,32 0,32 Q 28,32 30,6 Q 15,20 0,14 Q -15,20 -30,6 Z" class="ink" stroke-width="3" />
+
+        
+        
+        <path d="M -16,12 Q -10,16 -4,12" class="ink" stroke-width="2.5" />
+        <path d="M 4,12 Q 10,16 16,12" class="ink" stroke-width="2.5" />
+        
+        <path d="M -15,3 Q -10,9 -5,3" class="ink" stroke-width="3" />
+        <path d="M 5,3 Q 10,9 15,3" class="ink" stroke-width="3" />
+        
+        <path d="M -2,-4 Q 0,-7 2,-4" class="ink" stroke-width="2.5" />
+        
+        <path d="M -11,-13 Q 0,-24 11,-13 Z" fill="#e07a5f" class="crayon" />
+        <path d="M -11,-13 Q 0,-24 11,-13" class="ink" stroke-width="3" />
+        
+        <ellipse cx="-19" cy="-4" rx="5" ry="3" fill="#f28482" opacity="0.6" />
+        <ellipse cx="19" cy="-4" rx="5" ry="3" fill="#f28482" opacity="0.6" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(8, 12)">
+      <path d="M 22,0 L 315,0 Q 337,0 337,22 L 337,58 Q 337,80 315,80 L 185,80 L 175,112 L 155,80 L 22,80 Q 0,80 0,58 L 0,22 Q 0,0 22,0 Z" fill="#ffffff" class="crayon" />
+      <path d="M 22,0 L 315,0 Q 337,0 337,22 L 337,58 Q 337,80 315,80 L 185,80 L 175,112 L 155,80 L 22,80 Q 0,80 0,58 L 0,22 Q 0,0 22,0 Z" class="ink" stroke-width="3.5" />
+      <text x="168" y="48" text-anchor="middle" font-size="23" class="label-text">我真替你們感到驕傲！</text>
+    </g>
+
+    
+    <g id="algo-downward-dog" transform="translate(365, 225)">
+      
+      <path d="M 0,105 L 135,105 L 152,126 L 16,126 Z" fill="#a8dadc" class="crayon" />
+      <path d="M 0,105 L 135,105 L 152,126 L 16,126 Z" class="ink" stroke-width="3" />
+
+      
+      <path d="M 108,32 Q 125,5 142,14" class="ink" stroke-width="3.5" />
+      <circle cx="144" cy="15" r="6" fill="#2a9d8f" class="ink-fill" />
+
+      
+      <rect x="82" y="24" width="12" height="6" rx="2" transform="rotate(-35 82 24)" fill="#e63946" class="ink-fill" />
+
+      
+      <path d="M 48,68 Q 72,34 102,28 Q 124,26 122,52 Q 116,74 84,86 Q 56,92 48,68 Z" fill="#e5e9ec" class="crayon" />
+      <path d="M 48,68 Q 72,34 102,28 Q 124,26 122,52 Q 116,74 84,86 Q 56,92 48,68 Z" class="ink" stroke-width="3.5" />
+
+      
+      <g transform="translate(65, 62) rotate(-25)">
+        <rect x="0" y="0" width="20" height="16" rx="3" fill="#1d3557" class="ink-fill" />
+        <path d="M 4,9 L 8,12 L 16,5" stroke="#2a9d8f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      </g>
+
+      
+      <path d="M 52,78 L 24,112 L 16,112" stroke="#cfd6dc" stroke-width="9" stroke-linecap="round" fill="none" />
+      <path d="M 52,78 L 24,112 L 16,112" class="ink" stroke-width="3" />
+      <path d="M 62,84 L 38,115 L 30,115" stroke="#e5e9ec" stroke-width="9" stroke-linecap="round" fill="none" />
+      <path d="M 62,84 L 38,115 L 30,115" class="ink" stroke-width="3" />
+
+      
+      <path d="M 106,56 L 122,110 L 130,110" stroke="#cfd6dc" stroke-width="9" stroke-linecap="round" fill="none" />
+      <path d="M 106,56 L 122,110 L 130,110" class="ink" stroke-width="3" />
+      <path d="M 116,58 L 134,113 L 142,113" stroke="#e5e9ec" stroke-width="9" stroke-linecap="round" fill="none" />
+      <path d="M 116,58 L 134,113 L 142,113" class="ink" stroke-width="3" />
+
+      
+      <g transform="translate(36, 76)">
+        
+        <ellipse cx="0" cy="0" rx="24" ry="20" fill="#e5e9ec" class="crayon" />
+        <ellipse cx="0" cy="0" rx="24" ry="20" class="ink" stroke-width="3.5" />
+
+        
+        <path d="M -20,-10 L -24,-30 L -6,-18 Z" fill="#e5e9ec" class="ink-fill" />
+        <path d="M -22,-20 L -24,-30 L -14,-23 Z" fill="#2a9d8f" stroke="none" />
+        <path d="M -20,-10 L -24,-30 L -6,-18" class="ink" stroke-width="3" />
+
+        
+        <path d="M 6,-18 L 22,-30 L 20,-10 Z" fill="#e5e9ec" class="ink-fill" />
+        <path d="M 14,-23 L 22,-30 L 21,-19 Z" fill="#2a9d8f" stroke="none" />
+        <path d="M 6,-18 L 22,-30 L 20,-10" class="ink" stroke-width="3" />
+
+        
+        <circle cx="-9" cy="-2" r="5.5" fill="#2a9d8f" class="ink-fill" />
+        <circle cx="-10.5" cy="-3.5" r="1.8" fill="#ffffff" />
+        <circle cx="8" cy="-2" r="5.5" fill="#2a9d8f" class="ink-fill" />
+        <circle cx="6.5" cy="-3.5" r="1.8" fill="#ffffff" />
+
+        
+        <path d="M -4,6 Q 0,9 0,5 Q 0,9 4,6" class="ink" stroke-width="2.2" />
+
+        
+        <path d="M -20,1 L -33,-2 M -20,5 L -34,5 M -19,9 L -32,12" class="ink" stroke-width="2" />
+        <path d="M 20,1 L 33,-2 M 20,5 L 34,5 M 19,9 L 32,12" class="ink" stroke-width="2" />
+      </g>
+
+      
+      <text x="75" y="148" text-anchor="middle" font-size="18" class="label-text">阿爾戈（Algo）</text>
+    </g>
+
+    
+    <text x="195" y="388" text-anchor="middle" font-size="18" class="label-text">媽媽</text>
+  </g>
+
+  
+  <g id="right-scene" transform="translate(610, 62)">
+
+    
+    <g transform="translate(0, 0)">
+      <path d="M 22,0 L 328,0 Q 350,0 350,22 L 350,58 Q 350,80 328,80 L 145,80 L 128,112 L 112,80 L 22,80 Q 0,80 0,58 L 0,22 Q 0,0 22,0 Z" fill="#ffffff" class="crayon" />
+      <path d="M 22,0 L 328,0 Q 350,0 350,22 L 350,58 Q 350,80 328,80 L 145,80 L 128,112 L 112,80 L 22,80 Q 0,80 0,58 L 0,22 Q 0,0 22,0 Z" class="ink" stroke-width="3.5" />
+      <text x="175" y="48" text-anchor="middle" font-size="23" class="label-text">做瑜珈是娜塔莉的點子！</text>
+    </g>
+
+    
+    <g id="jenni" transform="translate(75, 108)">
+      
+      <path d="M 24,142 L 20,210 L 38,210 L 42,162 L 48,210 L 66,210 L 62,142 Z" fill="#457b9d" class="crayon" />
+      <path d="M 24,142 L 20,210 L 38,210 L 42,162 L 48,210 L 66,210 L 62,142 Z" class="ink" stroke-width="3.5" />
+
+      
+      <path d="M 16,210 L 40,210 L 42,222 L 12,222 Q 10,214 16,210 Z" fill="#ffffff" class="ink-fill" />
+      <path d="M 46,210 L 70,210 L 74,222 L 44,222 Q 44,214 46,210 Z" fill="#ffffff" class="ink-fill" />
+
+      
+      <path d="M 22,92 L 4,132 L 14,142" stroke="#d49b72" stroke-width="11" stroke-linecap="round" fill="none" />
+      <path d="M 22,92 L 4,132 L 14,142" class="ink" stroke-width="3.5" />
+
+      
+      <g transform="translate(-14, 125) rotate(-12)">
+        <rect x="0" y="0" width="34" height="48" rx="7" fill="#d8dee2" class="crayon" />
+        <rect x="0" y="0" width="34" height="48" rx="7" class="ink" stroke-width="3" />
+        
+        <rect x="6" y="6" width="22" height="12" rx="2" fill="#98c1d9" class="ink-fill" />
+        
+        <circle cx="24" cy="25" r="3.5" fill="#e63946" stroke="#4a3b2f" stroke-width="1.5" />
+        
+        <path d="M 12,25 L 12,39 M 5,32 L 19,32" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+
+      
+      <path d="M 20,86 L 66,86 L 70,145 L 16,145 Z" fill="#f77f00" class="crayon" />
+      <path d="M 20,86 L 66,86 L 70,145 L 16,145 Z" class="ink" stroke-width="3.5" />
+      
+      <path d="M 20,86 L 8,104 L 20,110" fill="#f77f00" class="ink-fill" />
+      <path d="M 66,86 L 84,96 L 78,110" fill="#f77f00" class="ink-fill" />
+
+      
+      <path d="M 76,98 L 128,96" stroke="#d49b72" stroke-width="11" stroke-linecap="round" fill="none" />
+      <path d="M 76,98 L 128,96" class="ink" stroke-width="3.5" />
+      
+      <path d="M 126,92 L 142,92 Q 145,95 142,98 L 126,100" fill="#d49b72" class="ink-fill" />
+
+      
+      <g transform="translate(43, 44)">
+        
+        <path d="M -36,8 Q -44,-12 -30,-28 Q -18,-44 0,-42 Q 18,-44 30,-28 Q 44,-12 36,8 Q 40,22 26,24 L -26,24 Q -40,22 -36,8 Z" fill="#2b2623" class="crayon" />
+        <path d="M -36,8 Q -44,-12 -30,-28 Q -18,-44 0,-42 Q 18,-44 30,-28 Q 44,-12 36,8 Q 40,22 26,24 L -26,24 Q -40,22 -36,8 Z" class="ink" stroke-width="3.5" />
+
+        
+        <circle cx="0" cy="2" r="28" fill="#d49b72" class="crayon" />
+        <circle cx="0" cy="2" r="28" class="ink" stroke-width="3.5" />
+
+        
+        <path d="M -27,-4 Q -18,-22 0,-16 Q 16,-24 27,-4 Q 14,-10 0,-8 Q -14,-10 -27,-4 Z" fill="#2b2623" class="ink-fill" />
+
+        
+        <path d="M -27,-10 Q 0,-32 27,-10" stroke="#fcbf49" stroke-width="7" fill="none" stroke-linecap="round" />
+        <path d="M -27,-10 Q 0,-32 27,-10" class="ink" stroke-width="3" />
+
+        
+        <circle cx="-7" cy="2" r="3.2" fill="#4a3b2f" />
+        <circle cx="11" cy="2" r="3.2" fill="#4a3b2f" />
+        
+        <path d="M -12,-5 Q -7,-8 -2,-5" class="ink" stroke-width="2.5" />
+        <path d="M 6,-5 Q 11,-8 16,-5" class="ink" stroke-width="2.5" />
+        
+        <path d="M -6,12 Q 3,22 13,12 Z" fill="#e07a5f" class="crayon" />
+        <path d="M -6,12 Q 3,22 13,12 Z" class="ink" stroke-width="2.8" />
+      </g>
+
+      
+      <text x="43" y="246" text-anchor="middle" font-size="18" class="label-text">珍妮（Jenni）</text>
+    </g>
+
+    
+    <g id="nataly" transform="translate(265, 108)">
+      
+      <path d="M 24,142 L 20,210 L 38,210 L 42,162 L 48,210 L 66,210 L 62,142 Z" fill="#3d405b" class="crayon" />
+      <path d="M 24,142 L 20,210 L 38,210 L 42,162 L 48,210 L 66,210 L 62,142 Z" class="ink" stroke-width="3.5" />
+
+      
+      <path d="M 16,210 L 40,210 L 42,222 L 12,222 Q 10,214 16,210 Z" fill="#f4a261" class="ink-fill" />
+      <path d="M 46,210 L 70,210 L 74,222 L 44,222 Q 44,214 46,210 Z" fill="#f4a261" class="ink-fill" />
+
+      
+      <path d="M 20,94 Q 10,122 34,132" stroke="#f6d5be" stroke-width="10" stroke-linecap="round" fill="none" />
+      <path d="M 20,94 Q 10,122 34,132" class="ink" stroke-width="3.5" />
+      <path d="M 66,94 Q 76,122 50,132" stroke="#f6d5be" stroke-width="10" stroke-linecap="round" fill="none" />
+      <path d="M 66,94 Q 76,122 50,132" class="ink" stroke-width="3.5" />
+
+      
+      <path d="M 20,86 L 66,86 L 70,145 L 16,145 Z" fill="#e63946" class="crayon" />
+      <path d="M 20,86 L 66,86 L 70,145 L 16,145 Z" class="ink" stroke-width="3.5" />
+      
+      <path d="M 20,86 L 8,104 L 20,110" fill="#e63946" class="ink-fill" />
+      <path d="M 66,86 L 78,104 L 66,110" fill="#e63946" class="ink-fill" />
+      
+      <ellipse cx="42" cy="133" rx="11" ry="7" fill="#f6d5be" class="ink-fill" />
+
+      
+      <g transform="translate(43, 44)">
+        
+        <g transform="translate(-31, 4) rotate(12)">
+          <ellipse cx="0" cy="6" rx="7" ry="9" fill="#6f4e37" class="ink-fill" />
+          <ellipse cx="0" cy="20" rx="6.5" ry="9" fill="#6f4e37" class="ink-fill" />
+          <ellipse cx="0" cy="34" rx="5.5" ry="8" fill="#6f4e37" class="ink-fill" />
+          
+          <rect x="-6" y="40" width="12" height="5" rx="2" fill="#e63946" class="ink-fill" />
+          <path d="M -4,45 L 0,55 L 4,45 Z" fill="#6f4e37" class="ink-fill" />
+        </g>
+
+        
+        <g transform="translate(31, 4) rotate(-12)">
+          <ellipse cx="0" cy="6" rx="7" ry="9" fill="#6f4e37" class="ink-fill" />
+          <ellipse cx="0" cy="20" rx="6.5" ry="9" fill="#6f4e37" class="ink-fill" />
+          <ellipse cx="0" cy="34" rx="5.5" ry="8" fill="#6f4e37" class="ink-fill" />
+          
+          <rect x="-6" y="40" width="12" height="5" rx="2" fill="#e63946" class="ink-fill" />
+          <path d="M -4,45 L 0,55 L 4,45 Z" fill="#6f4e37" class="ink-fill" />
+        </g>
+
+        
+        <circle cx="0" cy="2" r="28" fill="#f6d5be" class="crayon" />
+        <circle cx="0" cy="2" r="28" class="ink" stroke-width="3.5" />
+
+        
+        <path d="M -28,0 Q -28,-30 0,-30 Q 28,-30 28,0 Q 14,-10 0,-10 Q -14,-10 -28,0 Z" fill="#6f4e37" class="crayon" />
+        <path d="M -28,0 Q -28,-30 0,-30 Q 28,-30 28,0 Q 14,-10 0,-10 Q -14,-10 -28,0 Z" class="ink" stroke-width="3.5" />
+
+        
+        
+        <path d="M -15,-5 Q -10,-8 -5,-4" class="ink" stroke-width="2.3" />
+        <path d="M 5,-4 Q 10,-8 15,-5" class="ink" stroke-width="2.3" />
+        
+        <path d="M -14,3 Q -10,-2 -6,3" class="ink" stroke-width="2.8" />
+        <path d="M 6,3 Q 10,-2 14,3" class="ink" stroke-width="2.8" />
+        
+        <ellipse cx="-16" cy="10" rx="6" ry="3.5" fill="#f28482" opacity="0.75" />
+        <ellipse cx="16" cy="10" rx="6" ry="3.5" fill="#f28482" opacity="0.75" />
+        
+        <path d="M -6,13 Q 0,19 6,13" class="ink" stroke-width="2.8" />
+      </g>
+
+      
+      <text x="43" y="246" text-anchor="middle" font-size="18" class="label-text">娜塔莉（Nataly）</text>
+    </g>
+  </g>
+
+  
+  <g id="credit-card-section" transform="translate(565, 434)">
+    
+    <g transform="translate(0, 0)">
+      
+      <rect x="5" y="5" width="356" height="104" rx="13" fill="#e9d8a6" class="crayon" />
+      
+      <rect x="0" y="0" width="356" height="104" rx="13" fill="#fffdf7" class="crayon" />
+      <rect x="0" y="0" width="356" height="104" rx="13" class="ink" stroke-width="3.2" />
+      
+      
+      <path d="M 3,13 Q 3,3 13,3 L 343,3 Q 353,3 353,13 L 353,34 L 3,34 Z" fill="#f4a261" opacity="0.45" class="crayon" />
+      <line x1="2" y1="34" x2="354" y2="34" class="ink" stroke-width="2.6" />
+
+      
+      <text x="178" y="24" text-anchor="middle" font-size="18" class="label-text">阿爾戈貓咪瑜珈</text>
+      <text x="20" y="62" font-size="17.5" class="label-text">點子：娜塔莉</text>
+      <text x="20" y="90" font-size="17.5" class="label-text">程式：娜塔莉和珍妮</text>
+    </g>
+
+    
+    <g transform="translate(363, 40)">
+      <path d="M 26,12 L 3,12 M 11,4 L 2,12 L 11,20" class="ink" stroke-width="3.2" />
+    </g>
+
+    
+    <g transform="translate(395, 10)">
+      <rect x="0" y="0" width="212" height="84" rx="15" fill="#cdeac0" class="crayon" />
+      <rect x="0" y="0" width="212" height="84" rx="15" class="ink" stroke-width="3.2" />
+      <text x="106" y="34" text-anchor="middle" font-size="18.5" class="label-text">致謝（credit）：</text>
+      <text x="106" y="64" text-anchor="middle" font-size="18.5" class="label-text">說出是誰的功勞</text>
+    </g>
+  </g>
+</svg>

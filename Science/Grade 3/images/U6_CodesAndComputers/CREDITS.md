@@ -1,0 +1,16 @@
+# 照片來源與授權（Photo credits）
+
+| 檔案 | 作者 | 授權 | 來源 |
+|---|---|---|---|
+| cover-robot-toy.jpg | Alex Knight agkdesign | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:Alex Knight 2017-01-30 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Alex_Knight_2017-01-30_(Unsplash).jpg) |
+| forest-walk.jpg | Forest Service - Northern Region | [Public domain](https://commons.wikimedia.org/wiki/File:A_family_with_a_stroller_on_the_Grotto_Falls_trail_-432_Custer_Gallatin_NF_3W6A3487_(53255122171).jpg) | [File:A family with a stroller on the Grotto Falls trail -432 Custer Gallatin NF 3W6A3487 (53255122171).jpg](https://commons.wikimedia.org/wiki/File:A_family_with_a_stroller_on_the_Grotto_Falls_trail_-432_Custer_Gallatin_NF_3W6A3487_(53255122171).jpg) |
+| rotary-phone.jpg | Unknown | [Public domain](https://commons.wikimedia.org/wiki/File:Model500Telephone1951.jpg) | [File:Model500Telephone1951.jpg](https://commons.wikimedia.org/wiki/File:Model500Telephone1951.jpg) |
+| typewriter.jpg | Cbaile19 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:Woodstock typewriter, 1940s, daylight.jpg](https://commons.wikimedia.org/wiki/File:Woodstock_typewriter,_1940s,_daylight.jpg) |
+| film-camera.jpg | Vera Ja verajakuschinski | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:Silver vintage camera (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Silver_vintage_camera_(Unsplash).jpg) |
+| fitness-tracker.jpg | עמית לונן | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:SmartBandX.jpg](https://commons.wikimedia.org/wiki/File:SmartBandX.jpg) |
+| cat-meowing.jpg | Zhmila | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:Cat is meowing.jpg](https://commons.wikimedia.org/wiki/File:Cat_is_meowing.jpg) |
+| tv-remote.jpg | Csendes Vivien | [Public domain](https://commons.wikimedia.org/wiki/File:Sony_Trinitron_TV_with_remote_User_code.jpg) | [File:Sony Trinitron TV with remote User code.jpg](https://commons.wikimedia.org/wiki/File:Sony_Trinitron_TV_with_remote_User_code.jpg) |
+| baking-cookies.jpg | www.Pixel.la Free Stock Photos | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:Cookies-christmas-xmas-baking (24300047376).jpg](https://commons.wikimedia.org/wiki/File:Cookies-christmas-xmas-baking_(24300047376).jpg) |
+| cookie-dough-tray.jpg | www.Pixel.la Free Stock Photos | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:Christmas-cookies-553457 (24326015945).jpg](https://commons.wikimedia.org/wiki/File:Christmas-cookies-553457_(24326015945).jpg) |
+| robot-dog-toy.jpg | No machine-readable author provided. Jorge gripp~commonswiki assumed (based on copyright claims). | [Public domain](https://commons.wikimedia.org/wiki/File:Robocup_Bremen_2006_-_four_legged.JPG) | [File:Robocup Bremen 2006 - four legged.JPG](https://commons.wikimedia.org/wiki/File:Robocup_Bremen_2006_-_four_legged.JPG) |
+| robot-guard.jpg | U.S. Air Force photo by Senior Airman William Pugh | [Public domain](https://commons.wikimedia.org/wiki/File:Robot_dog_at_Barksdale_Air_Force_Base.jpg) | [File:Robot dog at Barksdale Air Force Base.jpg](https://commons.wikimedia.org/wiki/File:Robot_dog_at_Barksdale_Air_Force_Base.jpg) |

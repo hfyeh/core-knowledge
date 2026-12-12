@@ -1,0 +1,443 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-fine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="noiseFine" />
+      <feDisplacementMap in="SourceGraphic" in2="noiseFine" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="19" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.62  0 0 0 0 0.48  0 0 0 0.055 0" in="grain" result="warmGrain" />
+      <feComposite in="warmGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="teal-glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .title-lg {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .title-sub {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      fill: #7a3e1d;
+    }
+    .title-sub-teal {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      fill: #1f6f65;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .app-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .code-text {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #a8f0dc;
+    }
+    .bubble-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .char-name {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 268 440 L 298 440 L 295 612 L 266 612 Z" fill="#cfa068" />
+    <path d="M 902 440 L 932 440 L 934 612 L 905 612 Z" fill="#cfa068" />
+    
+    <path d="M 266 440 L 296 440 L 294 612 L 265 612 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 904 440 L 934 440 L 935 612 L 906 612 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <rect x="296" y="440" width="608" height="16" fill="#c7955c" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="234" y="413" width="734" height="30" rx="10" fill="#e2b47c" />
+    <path d="M 244 418 Q 580 415 956 420 L 952 431 Q 580 428 242 430 Z" fill="#edd0a3" opacity="0.65" />
+    
+    <path d="M 275 426 Q 420 423 540 427" fill="none" stroke="#b98349" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    <path d="M 650 429 Q 790 425 910 428" fill="none" stroke="#b98349" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    
+    <rect x="232" y="412" width="736" height="29" rx="10" fill="none" stroke="#4a3b2f" stroke-width="4.5" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <g>
+      
+      <rect x="268" y="322" width="58" height="90" rx="8" fill="#d9a875" />
+      <rect x="272" y="325" width="48" height="82" rx="6" fill="#e6bc8e" opacity="0.7" />
+      <circle cx="296" cy="346" r="10" fill="#5c676d" />
+      <circle cx="296" cy="382" r="17" fill="#5c676d" />
+      <circle cx="296" cy="382" r="7" fill="#8d99ae" />
+      
+      <rect x="266" y="320" width="58" height="92" rx="8" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="295" cy="346" r="10" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="295" cy="382" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="295" cy="382" r="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <path d="M 255 366 Q 248 378 255 390" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 245 360 Q 235 378 245 396" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 480 375 L 512 375 L 516 406 L 476 406 Z" fill="#cfc7ba" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="448" y="403" width="96" height="10" rx="4" fill="#ded7cb" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <rect x="367" y="207" width="258" height="170" rx="12" fill="#e8e0d4" />
+      <rect x="371" y="210" width="248" height="160" rx="10" fill="#f2ece1" opacity="0.7" />
+      
+      <rect x="383" y="221" width="226" height="136" rx="6" fill="#f4faf8" />
+      
+      <rect x="385" y="223" width="222" height="22" rx="4" fill="#dfeee9" opacity="0.6" />
+
+      
+      <rect x="365" y="205" width="260" height="171" rx="12" fill="none" stroke="#4a3b2f" stroke-width="4.5" />
+      
+      <rect x="382" y="220" width="226" height="136" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="602" cy="366" r="3.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="1.5" />
+
+      
+      <rect x="401" y="233" width="50" height="44" rx="9" fill="#f4a261" />
+      <rect x="399" y="231" width="50" height="44" rx="9" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 414 263 L 431 245 L 436 250 L 419 268 Z" fill="#fff8eb" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 431 245 Q 438 239 441 244 Q 443 249 436 250 Z" fill="#e76f51" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <rect x="471" y="233" width="50" height="44" rx="9" fill="#f28482" />
+      <rect x="469" y="231" width="50" height="44" rx="9" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <circle cx="487" cy="262" r="4.5" fill="#fff8eb" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="503" cy="259" r="4.5" fill="#fff8eb" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 491 262 L 491 244 L 507 241 L 507 259" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <rect x="541" y="233" width="50" height="44" rx="9" fill="#6ab7a8" />
+      <rect x="539" y="231" width="50" height="44" rx="9" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <rect x="550" y="246" width="28" height="16" rx="7" fill="#fff8eb" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 557 251 L 557 257 M 554 254 L 560 254" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      <circle cx="571" cy="252" r="1.8" fill="#e76f51" />
+      <circle cx="574" cy="256" r="1.8" fill="#f4a261" />
+
+      
+      <rect x="397" y="309" width="196" height="36" rx="7" fill="#35464d" />
+      <rect x="395" y="308" width="196" height="36" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 488 197 L 508 197 L 512 206 L 484 206 Z" fill="#6c757d" stroke="#4a3b2f" stroke-width="3" />
+      
+      <rect x="475" y="174" width="46" height="25" rx="12" fill="#8d99ae" />
+      <rect x="474" y="173" width="46" height="25" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="497" cy="185" r="8" fill="#264653" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="497" cy="185" r="4" fill="#2a9d8f" />
+      <circle cx="494.5" cy="182.5" r="1.8" fill="#ffffff" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 384 388 L 566 388 L 576 413 L 374 413 Z" fill="#ebe3d5" />
+      <path d="M 382 387 L 566 387 L 576 412 L 373 412 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <line x1="390" y1="394" x2="558" y2="394" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="11 5" />
+      <line x1="386" y1="400" x2="562" y2="400" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="11 5" />
+      <line x1="383" y1="406" x2="430" y2="406" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="10 5" />
+      
+      <line x1="442" y1="406" x2="508" y2="406" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="518" y1="406" x2="565" y2="406" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="10 5" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 622 390 Q 625 378 638 380 Q 650 382 648 395" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      
+      <path d="M 601 412 C 600 396, 610 389, 622 389 C 634 389, 644 396, 643 412 Z" fill="#ebe3d5" />
+      <path d="M 600 412 C 599 396, 609 389, 622 389 C 635 389, 645 396, 644 412 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <line x1="603" y1="401" x2="641" y2="401" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="622" y1="390" x2="622" y2="401" stroke="#4a3b2f" stroke-width="2.2" />
+      <rect x="620" y="393" width="4" height="6" rx="2" fill="#e76f51" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 786 286 L 866 286 L 870 315 L 782 315 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 776 300 L 876 300 L 882 316 L 770 316 Z" fill="#9aa5b1" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <rect x="747" y="315" width="180" height="76" rx="12" fill="#e8e1d5" />
+      <rect x="752" y="319" width="170" height="36" rx="8" fill="#f5f0e6" opacity="0.75" />
+      
+      <rect x="745" y="314" width="182" height="77" rx="12" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+
+      
+      <circle cx="894" cy="332" r="4.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="909" cy="332" r="4.5" fill="#f4a261" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <rect x="774" y="358" width="124" height="10" rx="4" fill="#4a3b2f" />
+
+      
+      <path d="M 784 364 L 888 364 L 896 410 L 776 410 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <path d="M 796 401 L 818 378 L 836 396 L 850 383 L 872 401 Z" fill="#8ecae6" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 988 456 L 1094 456 L 1098 470 L 984 470 Z" fill="#dfb07a" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 1002 470 L 998 518 M 1080 470 L 1084 518" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    
+    <path d="M 1058 424 L 1076 456" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+
+    
+    <rect x="996" y="370" width="76" height="96" rx="10" fill="#5c676d" />
+    <rect x="994" y="368" width="76" height="96" rx="10" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    
+    <rect x="1002" y="377" width="60" height="76" rx="5" fill="#eef8f6" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <circle cx="1032" cy="414" r="14" fill="none" stroke="#2a9d8f" stroke-width="2.5" />
+    <circle cx="1032" cy="414" r="6" fill="#2a9d8f" opacity="0.45" />
+    
+    <circle cx="1032" cy="458" r="2.5" fill="#eef8f6" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-fine)">
+    
+    <path d="M 176 544 Q 214 532 210 500 Q 207 476 224 468" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    <circle cx="226" cy="466" r="7.5" fill="#2a9d8f" filter="url(#teal-glow)" />
+    <circle cx="226" cy="466" r="7.5" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <circle cx="224" cy="464" r="2.2" fill="#ffffff" />
+
+    
+    <path d="M 175 516 L 183 513 L 186 523 L 178 526 Z" fill="#e76f51" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <ellipse cx="122" cy="576" rx="14" ry="8" fill="#dce3e8" stroke="#4a3b2f" stroke-width="3.2" />
+    <ellipse cx="160" cy="576" rx="14" ry="8" fill="#dce3e8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <ellipse cx="141" cy="538" rx="40" ry="42" fill="#eef2f5" />
+    <path d="M 110 518 Q 141 504 172 522 Q 176 566 141 576 Q 106 566 110 518 Z" fill="#dde5eb" opacity="0.55" />
+    <ellipse cx="141" cy="538" rx="40" ry="42" fill="none" stroke="#4a3b2f" stroke-width="4" />
+
+    
+    <path d="M 103 526 Q 89 538 98 552" fill="#eef2f5" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 179 526 Q 193 538 184 552" fill="#eef2f5" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <rect x="123" y="520" width="36" height="32" rx="6" fill="#264653" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="127" y="524" width="28" height="24" rx="3" fill="#d8f3dc" />
+    
+    <path d="M 134 536 Q 141 543 148 536" fill="none" stroke="#2a9d8f" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="135" cy="531" r="1.8" fill="#264653" />
+    <circle cx="147" cy="531" r="1.8" fill="#264653" />
+
+    
+    
+    <path d="M 96 456 L 91 422 L 122 438 Z" fill="#eef2f5" />
+    <path d="M 94 440 L 91 422 L 107 430 Z" fill="#2a9d8f" />
+    <path d="M 96 456 L 91 422 L 122 438 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+
+    
+    <path d="M 186 456 L 191 422 L 160 438 Z" fill="#eef2f5" />
+    <path d="M 188 440 L 191 422 L 175 430 Z" fill="#2a9d8f" />
+    <path d="M 186 456 L 191 422 L 160 438 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+
+    
+    <ellipse cx="141" cy="468" rx="50" ry="38" fill="#f4f7f9" />
+    <ellipse cx="141" cy="468" rx="50" ry="38" fill="none" stroke="#4a3b2f" stroke-width="4" />
+
+    
+    <circle cx="121" cy="466" r="10.5" fill="#2a9d8f" filter="url(#teal-glow)" />
+    <circle cx="121" cy="466" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <circle cx="118" cy="462.5" r="3.2" fill="#ffffff" />
+
+    <circle cx="161" cy="466" r="10.5" fill="#2a9d8f" filter="url(#teal-glow)" />
+    <circle cx="161" cy="466" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <circle cx="158" cy="462.5" r="3.2" fill="#ffffff" />
+
+    
+    <polygon points="138,477 144,477 141,481" fill="#2a9d8f" />
+    <path d="M 135 484 Q 141 488 141 481 Q 141 488 147 484" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <line x1="82" y1="466" x2="100" y2="469" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="80" y1="473" x2="99" y2="474" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="83" y1="480" x2="100" y2="479" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+    <line x1="200" y1="466" x2="182" y2="469" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="202" y1="473" x2="183" y2="474" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="199" y1="480" x2="182" y2="479" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="36" y="26" width="490" height="114" rx="20" fill="#fff7e6" />
+    <rect x="40" y="30" width="482" height="106" rx="18" fill="#fde9c9" opacity="0.45" />
+    <rect x="34" y="24" width="492" height="116" rx="20" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+
+    
+    <g>
+      
+      <path d="M 56 96 L 136 96 L 142 122 L 50 122 Z" fill="#e8e0d4" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <line x1="60" y1="104" x2="132" y2="104" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="8 4" />
+      <line x1="57" y1="113" x2="135" y2="113" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="8 4" />
+      
+      <path d="M 110 42 C 118 42, 124 48, 124 57 L 124 68 C 128 68, 131 71, 131 75 L 131 82 C 134 82, 136 85, 136 89 L 136 93 C 136 97, 132 100, 127 100 L 106 100 C 102 100, 99 97, 99 93 L 99 75 L 91 81 C 88 83, 84 82, 83 79 C 81 76, 82 72, 85 70 L 101 58 L 101 49 C 101 45, 105 42, 110 42 Z" fill="#f7c59f" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 106 86 L 106 104" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      
+      <path d="M 96 102 Q 106 110 116 102" fill="none" stroke="#e76f51" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="638" y="26" width="528" height="114" rx="20" fill="#e6f4f1" />
+    <rect x="642" y="30" width="520" height="106" rx="18" fill="#cce8e2" opacity="0.5" />
+    <rect x="636" y="24" width="530" height="116" rx="20" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+
+    
+    <path d="M 702 140 Q 655 182 595 232" fill="none" stroke="#2a9d8f" stroke-width="4" stroke-linecap="round" />
+    <polygon points="588,238 603,234 595,223" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+
+    
+    <g>
+      <path d="M 646 216 L 796 216 Q 810 216 810 230 L 810 256 Q 810 270 796 270 L 664 270 L 626 306 L 648 270 Q 646 270 646 256 L 646 230 Q 646 216 646 216 Z" fill="#fff2cc" />
+      <path d="M 646 216 L 796 216 Q 810 216 810 230 L 810 256 Q 810 270 796 270 L 664 270 L 626 306 L 648 270 Q 646 270 646 256 L 646 230 Q 646 216 646 216 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+      
+      <path d="M 812 246 Q 836 256 840 282" fill="none" stroke="#e76f51" stroke-width="3.8" stroke-linecap="round" />
+      <polygon points="841,291 847,277 833,279" fill="#e76f51" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    
+    <rect x="208" y="156" width="222" height="46" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="430" y1="180" x2="472" y2="185" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="472" cy="185" r="4" fill="#4a3b2f" />
+
+    
+    <rect x="86" y="226" width="206" height="46" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="292" y1="250" x2="364" y2="256" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="364" cy="256" r="4" fill="#4a3b2f" />
+
+    
+    <rect x="34" y="314" width="194" height="46" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="228" y1="338" x2="265" y2="346" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="265" cy="346" r="4" fill="#4a3b2f" />
+
+    
+    <rect x="962" y="276" width="208" height="46" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="962" y1="302" x2="928" y2="328" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="928" cy="328" r="4" fill="#4a3b2f" />
+
+    
+    <rect x="334" y="486" width="206" height="46" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="452" y1="486" x2="466" y2="413" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="466" cy="413" r="4" fill="#4a3b2f" />
+
+    
+    <rect x="564" y="486" width="166" height="46" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="636" y1="486" x2="623" y2="413" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="623" cy="413" r="4" fill="#4a3b2f" />
+
+    
+    <rect x="944" y="556" width="228" height="46" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="1044" y1="556" x2="1036" y2="465" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="1036" cy="465" r="4" fill="#4a3b2f" />
+  </g>
+
+  
+  <g>
+    
+    <text x="158" y="72" class="title-lg">硬體（hardware）：</text>
+    <text x="158" y="112" class="title-sub">摸得到的部分（看得到、碰得到的裝置）</text>
+
+    
+    <text x="664" y="72" class="title-lg">軟體（software）：給硬體的指令</text>
+    <text x="664" y="112" class="title-sub-teal">螢幕裡的程式與程式碼，告訴硬體要做什麼</text>
+
+    
+    <text x="424" y="294" text-anchor="middle" class="app-label">畫圖</text>
+    <text x="494" y="294" text-anchor="middle" class="app-label">音樂</text>
+    <text x="564" y="294" text-anchor="middle" class="app-label">遊戲</text>
+    <text x="493" y="331" text-anchor="middle" class="code-text">print("picture.png");</text>
+
+    
+    <text x="728" y="250" text-anchor="middle" class="bubble-text">印出這張圖！</text>
+
+    
+    <text x="319" y="186" text-anchor="middle" class="label-text">攝影機：拍下影像</text>
+    <text x="189" y="256" text-anchor="middle" class="label-text">螢幕：顯示畫面</text>
+    <text x="131" y="344" text-anchor="middle" class="label-text">喇叭：發出聲音</text>
+    <text x="1066" y="306" text-anchor="middle" class="label-text">印表機：印在紙上</text>
+    <text x="437" y="516" text-anchor="middle" class="label-text">鍵盤：打字輸入</text>
+    <text x="647" y="516" text-anchor="middle" class="label-text">滑鼠：點選</text>
+    <text x="1058" y="586" text-anchor="middle" class="label-text">平板電腦：觸控螢幕</text>
+
+    
+    <text x="142" y="612" text-anchor="middle" class="char-name">阿爾戈（Algo）</text>
+  </g>
+</svg>

@@ -1,0 +1,608 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="auto" role="img" aria-label="二進位資料（binary data）：只有兩種值">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="3" seed="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="9" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.18
+        0 0 0 0.045 0" />
+    </filter>
+
+    
+    <radialGradient id="bulb-glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#ffd166" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <g id="mini-bulb-on">
+      <circle cx="0" cy="-4" r="26" fill="url(#bulb-glow)" />
+      <g filter="url(#crayon-fill)">
+        <path d="M -12,-6 C -13,-18 13,-18 12,-6 C 11,1 7,4 6,10 L -6,10 C -7,4 -11,1 -12,-6 Z" fill="#ffd166" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -12,-6 C -13,-18 13,-18 12,-6 C 11,1 7,4 6,10 L -6,10 C -7,4 -11,1 -12,-6 Z" fill="none" stroke-width="3" />
+        <rect x="-5.5" y="10" width="11" height="6" rx="2" fill="#b8b0a4" stroke-width="2.6" />
+        <path d="M -3,16 L 3,16" stroke-width="3" />
+        
+        <path d="M -3.5,9 L -3.5,0 L 0,-3 L 3.5,0 L 3.5,9" fill="none" stroke-width="2" />
+        
+        <line x1="0" y1="-24" x2="0" y2="-19" stroke="#e09f3e" stroke-width="2.6" />
+        <line x1="-18" y1="-17" x2="-14" y2="-13" stroke="#e09f3e" stroke-width="2.6" />
+        <line x1="18" y1="-17" x2="14" y2="-13" stroke="#e09f3e" stroke-width="2.6" />
+        <line x1="-22" y1="-3" x2="-17" y2="-3" stroke="#e09f3e" stroke-width="2.6" />
+        <line x1="22" y1="-3" x2="17" y2="-3" stroke="#e09f3e" stroke-width="2.6" />
+      </g>
+    </g>
+
+    
+    <g id="mini-bulb-off">
+      <g filter="url(#crayon-fill)">
+        <path d="M -12,-6 C -13,-18 13,-18 12,-6 C 11,1 7,4 6,10 L -6,10 C -7,4 -11,1 -12,-6 Z" fill="#d8d1c5" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -12,-6 C -13,-18 13,-18 12,-6 C 11,1 7,4 6,10 L -6,10 C -7,4 -11,1 -12,-6 Z" fill="none" stroke-width="3" />
+        <rect x="-5.5" y="10" width="11" height="6" rx="2" fill="#a8a094" stroke-width="2.6" />
+        <path d="M -3,16 L 3,16" stroke-width="3" />
+        
+        <path d="M -3.5,9 L -3.5,1 L 3.5,1 L 3.5,9" fill="none" stroke="#7a6f64" stroke-width="1.8" />
+      </g>
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="275" y="11" width="650" height="44" rx="18" fill="#f5e6c8" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <rect x="272" y="10" width="656" height="45" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="41" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="25" font-weight="800" fill="#4a3b2f" letter-spacing="0.5">二進位資料（binary data）：只有兩種值</text>
+
+  
+
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="26" y="66" width="364" height="190" rx="20" fill="#f6eedc" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="24" y="65" width="368" height="192" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 4" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="36" y="75" width="148" height="172" rx="16" fill="#fff9eb" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="35" y="74" width="150" height="174" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g transform="translate(65, 134)">
+      
+      <g filter="url(#crayon-fill)">
+        <rect x="-18" y="-26" width="34" height="52" rx="8" fill="#e6decb" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-19" y="-27" width="36" height="54" rx="8" fill="none" stroke-width="3" />
+        
+        <rect x="-9" y="-17" width="18" height="34" rx="4" fill="#d4cbb8" stroke-width="2.4" />
+        <path d="M -8,-1 L 8,-1 L 6,-16 L -6,-16 Z" fill="#2a9d8f" stroke-width="2.4" />
+        <circle cx="0" cy="-21" r="2.2" fill="#2a9d8f" stroke="none" />
+      </g>
+    </g>
+
+    <g transform="translate(134, 138)">
+      
+      <circle cx="0" cy="-6" r="38" fill="url(#bulb-glow)" />
+      <g filter="url(#crayon-fill)">
+        <path d="M -18,-8 C -20,-28 20,-28 18,-8 C 16,3 10,8 9,16 L -9,16 C -10,8 -16,3 -18,-8 Z" fill="#ffd166" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -18,-8 C -20,-28 20,-28 18,-8 C 16,3 10,8 9,16 L -9,16 C -10,8 -16,3 -18,-8 Z" fill="none" stroke-width="3.2" />
+        <rect x="-8" y="16" width="16" height="9" rx="2.5" fill="#b8b0a4" stroke-width="2.8" />
+        <path d="M -5,25 L 5,25" stroke-width="3.2" />
+        
+        <circle cx="-6" cy="-8" r="2" fill="#4a3b2f" stroke="none" />
+        <circle cx="6" cy="-8" r="2" fill="#4a3b2f" stroke="none" />
+        <path d="M -3.5,-3 Q 0,0.5 3.5,-3" fill="none" stroke-width="2.2" />
+        
+        <line x1="0" y1="-34" x2="0" y2="-27" stroke="#e09f3e" stroke-width="3" />
+        <line x1="-24" y1="-25" x2="-19" y2="-20" stroke="#e09f3e" stroke-width="3" />
+        <line x1="24" y1="-25" x2="19" y2="-20" stroke="#e09f3e" stroke-width="3" />
+        <line x1="-30" y1="-6" x2="-23" y2="-6" stroke="#e09f3e" stroke-width="3" />
+        <line x1="30" y1="-6" x2="23" y2="-6" stroke="#e09f3e" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="48" y="206" width="124" height="32" rx="14" fill="#ffe194" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="47" y="205" width="126" height="33" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="110" y="228" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">開（ON）</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="208" cy="161" r="18" fill="#f4a261" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <circle cx="208" cy="161" r="18" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="208" y="168" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">或</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="232" y="75" width="148" height="172" rx="16" fill="#f3eee4" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="231" y="74" width="150" height="174" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g transform="translate(261, 134)">
+      <g filter="url(#crayon-fill)">
+        <rect x="-18" y="-26" width="34" height="52" rx="8" fill="#e6decb" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-19" y="-27" width="36" height="54" rx="8" fill="none" stroke-width="3" />
+        
+        <rect x="-9" y="-17" width="18" height="34" rx="4" fill="#d4cbb8" stroke-width="2.4" />
+        <path d="M -8,1 L 8,1 L 6,16 L -6,16 Z" fill="#9c9488" stroke-width="2.4" />
+      </g>
+    </g>
+
+    <g transform="translate(330, 138)">
+      <g filter="url(#crayon-fill)">
+        <path d="M -18,-8 C -20,-28 20,-28 18,-8 C 16,3 10,8 9,16 L -9,16 C -10,8 -16,3 -18,-8 Z" fill="#d6cfc3" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -18,-8 C -20,-28 20,-28 18,-8 C 16,3 10,8 9,16 L -9,16 C -10,8 -16,3 -18,-8 Z" fill="none" stroke-width="3.2" />
+        <rect x="-8" y="16" width="16" height="9" rx="2.5" fill="#a8a094" stroke-width="2.8" />
+        <path d="M -5,25 L 5,25" stroke-width="3.2" />
+        
+        <path d="M -8,-8 Q -5,-5 -2,-8" fill="none" stroke-width="2.2" />
+        <path d="M 2,-8 Q 5,-5 8,-8" fill="none" stroke-width="2.2" />
+        <path d="M -3,-2 L 3,-2" fill="none" stroke-width="2" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="244" y="206" width="124" height="32" rx="14" fill="#e2dbd0" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="243" y="205" width="126" height="33" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="306" y="228" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">關（OFF）</text>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="418" y="66" width="364" height="190" rx="20" fill="#f6eedc" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="416" y="65" width="368" height="192" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 4" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="428" y="75" width="148" height="172" rx="16" fill="#fff9eb" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="427" y="74" width="150" height="174" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g transform="translate(500, 146)">
+      
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" fill="none">
+        <path d="M 24,22 C 42,18 48,-2 40,-14" stroke-width="3.2" />
+      </g>
+      <circle cx="40" cy="-16" r="10" fill="url(#bulb-glow)" />
+      <g filter="url(#sketch-line)">
+        <circle cx="40" cy="-16" r="5.5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.6" />
+      </g>
+
+      
+      <g filter="url(#sketch-line)">
+        <rect x="21" y="4" width="7" height="10" rx="3" transform="rotate(20 24 9)" fill="#e76f51" stroke="#4a3b2f" stroke-width="2.4" />
+      </g>
+
+      
+      <g filter="url(#crayon-fill)">
+        
+        <ellipse cx="0" cy="24" rx="25" ry="20" fill="#e6eaee" />
+        
+        <ellipse cx="-12" cy="42" rx="7" ry="4.5" fill="#d5dce2" />
+        <ellipse cx="12" cy="42" rx="7" ry="4.5" fill="#d5dce2" />
+        
+        <ellipse cx="0" cy="-12" rx="31" ry="25" fill="#edf1f5" />
+        
+        <path d="M -27,-24 L -32,-48 L -11,-34 Z" fill="#edf1f5" />
+        <path d="M -29,-35 L -32,-48 L -20,-40 Z" fill="#2a9d8f" />
+        
+        <path d="M 27,-24 L 32,-48 L 11,-34 Z" fill="#edf1f5" />
+        <path d="M 29,-35 L 32,-48 L 20,-40 Z" fill="#2a9d8f" />
+      </g>
+
+      
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <ellipse cx="0" cy="24" rx="25" ry="20" fill="none" stroke-width="3.2" />
+        <ellipse cx="-12" cy="42" rx="7" ry="4.5" fill="none" stroke-width="2.8" />
+        <ellipse cx="12" cy="42" rx="7" ry="4.5" fill="none" stroke-width="2.8" />
+        
+        <rect x="-10" y="15" width="20" height="16" rx="3.5" fill="#1d3557" stroke-width="2.6" />
+        
+        <line x1="0" y1="18.5" x2="0" y2="27.5" stroke="#52e3c2" stroke-width="2.8" />
+
+        
+        <path d="M -27,-24 L -32,-48 L -11,-34" fill="none" stroke-width="3.2" />
+        <path d="M 27,-24 L 32,-48 L 11,-34" fill="none" stroke-width="3.2" />
+        <ellipse cx="0" cy="-12" rx="31" ry="25" fill="none" stroke-width="3.2" />
+
+        
+        <circle cx="-12" cy="-13" r="7.5" fill="#2a9d8f" stroke-width="2.6" />
+        <circle cx="12" cy="-13" r="7.5" fill="#2a9d8f" stroke-width="2.6" />
+        <circle cx="-14" cy="-15.5" r="2.3" fill="#ffffff" stroke="none" />
+        <circle cx="10" cy="-15.5" r="2.3" fill="#ffffff" stroke="none" />
+
+        
+        <path d="M -2.5,-5 L 2.5,-5 L 0,-2.5 Z" fill="#4a3b2f" stroke-width="1.5" />
+        <path d="M -4,-0.5 Q 0,2.5 4,-0.5" fill="none" stroke-width="2" />
+
+        
+        <line x1="-24" y1="-11" x2="-36" y2="-14" stroke-width="1.8" />
+        <line x1="-25" y1="-6" x2="-37" y2="-6" stroke-width="1.8" />
+        <line x1="-24" y1="-1" x2="-35" y2="3" stroke-width="1.8" />
+
+        <line x1="24" y1="-11" x2="36" y2="-14" stroke-width="1.8" />
+        <line x1="25" y1="-6" x2="37" y2="-6" stroke-width="1.8" />
+        <line x1="24" y1="-1" x2="35" y2="3" stroke-width="1.8" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="440" y="206" width="124" height="32" rx="14" fill="#b7e4c7" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="439" y="205" width="126" height="33" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="502" y="228" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">醒著（ON）</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="600" cy="161" r="18" fill="#f4a261" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <circle cx="600" cy="161" r="18" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="600" y="168" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">或</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="624" y="75" width="148" height="172" rx="16" fill="#f3eee4" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="623" y="74" width="150" height="174" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g transform="translate(696, 148)">
+      
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" fill="none">
+        <path d="M 24,23 C 38,24 44,32 42,39" stroke-width="3.2" />
+      </g>
+      <g filter="url(#sketch-line)">
+        <circle cx="41" cy="41" r="5" fill="#b8b0a4" stroke="#4a3b2f" stroke-width="2.6" />
+      </g>
+
+      
+      <g filter="url(#sketch-line)">
+        <rect x="21" y="5" width="7" height="10" rx="3" transform="rotate(22 24 10)" fill="#b8b0a4" stroke="#4a3b2f" stroke-width="2.4" />
+      </g>
+
+      
+      <g filter="url(#crayon-fill)">
+        <ellipse cx="0" cy="24" rx="25" ry="19" fill="#dce1e6" />
+        <ellipse cx="-12" cy="41" rx="7" ry="4" fill="#cbd2d9" />
+        <ellipse cx="12" cy="41" rx="7" ry="4" fill="#cbd2d9" />
+        <ellipse cx="0" cy="-10" rx="31" ry="25" fill="#e4e9ee" />
+        
+        <path d="M -27,-22 L -32,-46 L -11,-32 Z" fill="#e4e9ee" />
+        <path d="M -29,-33 L -32,-46 L -20,-38 Z" fill="#2a9d8f" />
+        
+        <path d="M 27,-22 L 32,-46 L 11,-32 Z" fill="#e4e9ee" />
+        <path d="M 29,-33 L 32,-46 L 20,-38 Z" fill="#2a9d8f" />
+      </g>
+
+      
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="0" cy="24" rx="25" ry="19" fill="none" stroke-width="3.2" />
+        <ellipse cx="-12" cy="41" rx="7" ry="4" fill="none" stroke-width="2.8" />
+        <ellipse cx="12" cy="41" rx="7" ry="4" fill="none" stroke-width="2.8" />
+        
+        <rect x="-10" y="15" width="20" height="16" rx="3.5" fill="#3d405b" stroke-width="2.6" />
+        <line x1="-5" y1="23" x2="5" y2="23" stroke="#a8a094" stroke-width="2.6" />
+
+        
+        <path d="M -27,-22 L -32,-46 L -11,-32" fill="none" stroke-width="3.2" />
+        <path d="M 27,-22 L 32,-46 L 11,-32" fill="none" stroke-width="3.2" />
+        <ellipse cx="0" cy="-10" rx="31" ry="25" fill="none" stroke-width="3.2" />
+
+        
+        <path d="M -19,-11 Q -12,-5 -5,-11" fill="none" stroke-width="3" />
+        <path d="M 5,-11 Q 12,-5 19,-11" fill="none" stroke-width="3" />
+
+        
+        <path d="M -2.5,-3 L 2.5,-3 L 0,-0.5 Z" fill="#4a3b2f" stroke-width="1.5" />
+        <path d="M -3,2 Q 0,3.5 3,2" fill="none" stroke-width="2" />
+
+        
+        <line x1="-24" y1="-9" x2="-36" y2="-12" stroke-width="1.8" />
+        <line x1="-25" y1="-4" x2="-37" y2="-4" stroke-width="1.8" />
+        <line x1="-24" y1="1" x2="-35" y2="5" stroke-width="1.8" />
+
+        <line x1="24" y1="-9" x2="36" y2="-12" stroke-width="1.8" />
+        <line x1="25" y1="-4" x2="37" y2="-4" stroke-width="1.8" />
+        <line x1="24" y1="1" x2="35" y2="5" stroke-width="1.8" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="636" y="206" width="124" height="32" rx="14" fill="#e2dbd0" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="635" y="205" width="126" height="33" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="698" y="228" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">睡覺（OFF）</text>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="810" y="66" width="364" height="190" rx="20" fill="#f6eedc" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="808" y="65" width="368" height="192" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 4" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="820" y="75" width="148" height="172" rx="16" fill="#fff9eb" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="819" y="74" width="150" height="174" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g transform="translate(894, 142)">
+      <g filter="url(#crayon-fill)">
+        
+        <rect x="-25" y="-50" width="50" height="94" rx="3" fill="#ffe8a3" />
+        
+        <polygon points="-25,-50 8,-41 8,36 -25,44" fill="#d99b66" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M -29,44 L -29,-53 L 29,-53 L 29,44" fill="none" stroke-width="3.5" />
+        <rect x="-25" y="-50" width="50" height="94" fill="none" stroke-width="2.6" />
+        
+        <polygon points="-25,-50 8,-41 8,36 -25,44" fill="none" stroke-width="3.2" />
+        
+        <polygon points="-19,-39 2,-33 2,-6 -19,-9" fill="none" stroke-width="2" />
+        <polygon points="-19,2 2,1 2,28 -19,33" fill="none" stroke-width="2" />
+        
+        <circle cx="2" cy="-2" r="3.2" fill="#f4a261" stroke-width="2.2" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="844" y="206" width="100" height="32" rx="14" fill="#ffe194" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="843" y="205" width="102" height="33" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="894" y="228" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">開</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="992" cy="161" r="18" fill="#f4a261" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <circle cx="992" cy="161" r="18" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="992" y="168" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">或</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="1016" y="75" width="148" height="172" rx="16" fill="#f3eee4" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="1015" y="74" width="150" height="174" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g transform="translate(1090, 142)">
+      <g filter="url(#crayon-fill)">
+        <rect x="-25" y="-50" width="50" height="94" rx="2" fill="#c68b59" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M -29,44 L -29,-53 L 29,-53 L 29,44" fill="none" stroke-width="3.5" />
+        
+        <rect x="-25" y="-50" width="50" height="94" fill="none" stroke-width="3.2" />
+        
+        <rect x="-16" y="-40" width="32" height="30" rx="2" fill="none" stroke-width="2" />
+        <rect x="-16" y="2" width="32" height="32" rx="2" fill="none" stroke-width="2" />
+        
+        <circle cx="16" cy="-3" r="3.5" fill="#f4a261" stroke-width="2.2" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="1040" y="206" width="100" height="32" rx="14" fill="#e2dbd0" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="1039" y="205" width="102" height="33" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="1090" y="228" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">關</text>
+  </g>
+
+  
+  <g>
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 58,268 L 600,268 L 600,420 L 58,420 Q 42,420 42,404 L 42,284 Q 42,268 58,268 Z" fill="#fdf0c8" />
+      <path d="M 600,268 L 1142,268 Q 1158,268 1158,284 L 1158,404 Q 1158,420 1142,420 L 600,420 Z" fill="#ece6da" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="40" y="267" width="1120" height="154" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      <line x1="600" y1="268" x2="600" y2="420" stroke="#4a3b2f" stroke-width="3.5" stroke-dasharray="10 6" />
+    </g>
+
+    
+    <text x="235" y="357" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="40" font-weight="800" fill="#4a3b2f">ON =</text>
+
+    
+    <g transform="translate(395, 308)">
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        
+        <path d="M -14,-18 L 1,-30 L 1,30" stroke="#e76f51" stroke-width="9" />
+        <path d="M -15,-17 L 1,-30 L 1,30 M -13,30 L 16,30" stroke="#4a3b2f" stroke-width="4.5" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(395, 382)">
+      <circle cx="0" cy="-4" r="32" fill="url(#bulb-glow)" />
+      <g filter="url(#crayon-fill)">
+        <path d="M -15,-6 C -17,-23 17,-23 15,-6 C 14,3 8,7 7,13 L -7,13 C -8,7 -14,3 -15,-6 Z" fill="#ffd166" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -15,-6 C -17,-23 17,-23 15,-6 C 14,3 8,7 7,13 L -7,13 C -8,7 -14,3 -15,-6 Z" fill="none" stroke-width="3" />
+        <rect x="-6.5" y="13" width="13" height="7" rx="2" fill="#b8b0a4" stroke-width="2.6" />
+        <path d="M -4,20 L 4,20" stroke-width="3" />
+        
+        <path d="M -4,12 L -4,1 L 0,-2 L 4,1 L 4,12" fill="none" stroke-width="2" />
+        
+        <line x1="0" y1="-29" x2="0" y2="-23" stroke="#e09f3e" stroke-width="2.8" />
+        <line x1="-21" y1="-21" x2="-16" y2="-16" stroke="#e09f3e" stroke-width="2.8" />
+        <line x1="21" y1="-21" x2="16" y2="-16" stroke="#e09f3e" stroke-width="2.8" />
+        <line x1="-26" y1="-5" x2="-20" y2="-5" stroke="#e09f3e" stroke-width="2.8" />
+        <line x1="26" y1="-5" x2="20" y2="-5" stroke="#e09f3e" stroke-width="2.8" />
+      </g>
+    </g>
+
+    
+    <text x="805" y="357" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="40" font-weight="800" fill="#4a3b2f">OFF =</text>
+
+    
+    <g transform="translate(975, 308)">
+      <g filter="url(#sketch-line)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M 1,-29 C 19,-29 22,-12 21,1 C 20,17 14,30 -1,30 C -17,30 -22,16 -21,-1 C -20,-16 -14,-29 1,-29 Z" stroke="#8d99ae" stroke-width="9" />
+        <path d="M 1,-29 C 19,-29 22,-12 21,1 C 20,17 14,30 -1,30 C -17,30 -22,16 -21,-1 C -20,-16 -14,-29 1,-29 Z" stroke="#4a3b2f" stroke-width="4.5" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(975, 382)">
+      <g filter="url(#crayon-fill)">
+        <path d="M -15,-6 C -17,-23 17,-23 15,-6 C 14,3 8,7 7,13 L -7,13 C -8,7 -14,3 -15,-6 Z" fill="#d6cfc3" />
+      </g>
+      <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -15,-6 C -17,-23 17,-23 15,-6 C 14,3 8,7 7,13 L -7,13 C -8,7 -14,3 -15,-6 Z" fill="none" stroke-width="3" />
+        <rect x="-6.5" y="13" width="13" height="7" rx="2" fill="#a8a094" stroke-width="2.6" />
+        <path d="M -4,20 L 4,20" stroke-width="3" />
+        
+        <path d="M -4,12 L -4,2 L 4,2 L 4,12" fill="none" stroke="#7a6f64" stroke-width="1.8" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g>
+    <g filter="url(#crayon-fill)">
+      <rect x="42" y="433" width="1116" height="114" rx="20" fill="#f6eedc" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="40" y="432" width="1120" height="116" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="58" y="447" width="356" height="86" rx="18" fill="#ffe8a3" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="57" y="446" width="358" height="88" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 423,490 L 442,490 M 435,483 L 443,490 L 435,497" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="236" y="483" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">電腦裡的指令就是</text>
+    <text x="236" y="514" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">一大串 1 和 0</text>
+
+    
+    
+    <use href="#mini-bulb-on" x="492" y="476" />
+    <text x="492" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">1</text>
+
+    
+    <use href="#mini-bulb-off" x="578" y="476" />
+    <text x="578" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">0</text>
+
+    
+    <use href="#mini-bulb-off" x="664" y="476" />
+    <text x="664" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">0</text>
+
+    
+    <use href="#mini-bulb-on" x="750" y="476" />
+    <text x="750" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">1</text>
+
+    
+    <use href="#mini-bulb-on" x="836" y="476" />
+    <text x="836" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">1</text>
+
+    
+    <use href="#mini-bulb-off" x="922" y="476" />
+    <text x="922" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">0</text>
+
+    
+    <use href="#mini-bulb-on" x="1008" y="476" />
+    <text x="1008" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">1</text>
+
+    
+    <use href="#mini-bulb-off" x="1094" y="476" />
+    <text x="1094" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">0</text>
+  </g>
+</svg>

@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.04 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" seed="42" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" seed="12" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-weight: 800; fill: #4a3b2f; }
+    .label-text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-weight: 700; fill: #4a3b2f; }
+    .body-text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-weight: 600; fill: #4a3b2f; }
+    .coord-text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-weight: 700; fill: #7d6b5d; font-size: 15px; }
+    .s-letter { font-family: "Comic Sans MS", "Chalkboard SE", "Noto Sans TC", sans-serif; font-weight: 900; fill: #e76f51; font-size: 32px; }
+    .s-num { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-weight: 800; fill: #d62828; font-size: 13px; }
+    .x-letter { font-family: "Comic Sans MS", "Chalkboard SE", "Noto Sans TC", sans-serif; font-weight: 900; fill: #4a3b2f; font-size: 30px; }
+    .ink-line { stroke: #4a3b2f; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#d4c4a8" opacity="0.25" filter="url(#paper-texture)" />
+
+  
+  <g transform="translate(600, 38)">
+    <rect x="-240" y="-26" width="480" height="44" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="0" y="3" text-anchor="middle" class="title-text" font-size="24">迴圈要做幾次？（Loop Counter）</text>
+  </g>
+
+  
+  
+  <g id="maze-area">
+    
+    <rect x="92" y="92" width="414" height="414" rx="8" fill="#fffdf9" filter="url(#crayon-fill)" />
+
+    
+    <text x="129" y="82" text-anchor="middle" class="coord-text">0</text>
+    <text x="197" y="82" text-anchor="middle" class="coord-text">1</text>
+    <text x="265" y="82" text-anchor="middle" class="coord-text">2</text>
+    <text x="333" y="82" text-anchor="middle" class="coord-text">3</text>
+    <text x="401" y="82" text-anchor="middle" class="coord-text">4</text>
+    <text x="469" y="82" text-anchor="middle" class="coord-text">5</text>
+
+    
+    <text x="76" y="134" text-anchor="middle" class="coord-text">0</text>
+    <text x="76" y="202" text-anchor="middle" class="coord-text">1</text>
+    <text x="76" y="270" text-anchor="middle" class="coord-text">2</text>
+    <text x="76" y="338" text-anchor="middle" class="coord-text">3</text>
+    <text x="76" y="406" text-anchor="middle" class="coord-text">4</text>
+    <text x="76" y="474" text-anchor="middle" class="coord-text">5</text>
+
+    
+    <g filter="url(#crayon-fill)" opacity="0.65">
+      
+      <rect x="98" y="438" width="62" height="62" rx="6" fill="#ffd8b1" />
+      
+      <rect x="98" y="370" width="62" height="62" rx="6" fill="#ffd8b1" />
+      
+      <rect x="98" y="302" width="62" height="62" rx="6" fill="#ffc48c" />
+      
+      <rect x="166" y="302" width="62" height="62" rx="6" fill="#ffd8b1" />
+      
+      <rect x="234" y="302" width="62" height="62" rx="6" fill="#ffd8b1" />
+      
+      <rect x="234" y="234" width="62" height="62" rx="6" fill="#ffc48c" />
+      
+      <rect x="302" y="234" width="62" height="62" rx="6" fill="#ffd8b1" />
+      
+      <rect x="370" y="234" width="62" height="62" rx="6" fill="#ffd8b1" />
+      
+      <rect x="370" y="166" width="62" height="62" rx="6" fill="#ffc48c" />
+      
+      <rect x="370" y="98" width="62" height="62" rx="6" fill="#ffd8b1" />
+      
+      <rect x="438" y="98" width="62" height="62" rx="6" fill="#d8f3dc" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <rect x="95" y="95" width="408" height="408" class="ink-line" stroke-width="4" />
+      
+      <line x1="163" y1="95" x2="163" y2="503" class="ink-line" stroke-width="2.5" />
+      <line x1="231" y1="95" x2="231" y2="503" class="ink-line" stroke-width="2.5" />
+      <line x1="299" y1="95" x2="299" y2="503" class="ink-line" stroke-width="2.5" />
+      <line x1="367" y1="95" x2="367" y2="503" class="ink-line" stroke-width="2.5" />
+      <line x1="435" y1="95" x2="435" y2="503" class="ink-line" stroke-width="2.5" />
+      
+      <line x1="95" y1="163" x2="503" y2="163" class="ink-line" stroke-width="2.5" />
+      <line x1="95" y1="231" x2="503" y2="231" class="ink-line" stroke-width="2.5" />
+      <line x1="95" y1="299" x2="503" y2="299" class="ink-line" stroke-width="2.5" />
+      <line x1="95" y1="367" x2="503" y2="367" class="ink-line" stroke-width="2.5" />
+      <line x1="95" y1="435" x2="503" y2="435" class="ink-line" stroke-width="2.5" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 183 387 L 211 415 M 211 387 L 183 415" class="ink-line" stroke-width="5" />
+      
+      <path d="M 183 251 L 211 279 M 211 251 L 183 279" class="ink-line" stroke-width="5" />
+      
+      <path d="M 319 319 L 347 347 M 347 319 L 319 347" class="ink-line" stroke-width="5" />
+      
+      <path d="M 319 183 L 347 211 M 347 183 L 319 211" class="ink-line" stroke-width="5" />
+      
+      <path d="M 455 251 L 483 279 M 483 251 L 455 279" class="ink-line" stroke-width="5" />
+      
+      <path d="M 251 115 L 279 143 M 279 115 L 251 143" class="ink-line" stroke-width="5" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 129 456 L 129 441 M 122 448 L 129 440 L 136 448" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 129 418 L 129 384 M 120 394 L 129 383 L 138 394" stroke="#e07a5f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 134 352 L 154 352 M 146 346 L 155 352 L 146 358" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 180 333 L 214 333 M 204 324 L 215 333 L 204 342" stroke="#e07a5f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 265 350 L 265 316 M 256 326 L 265 315 L 274 326" stroke="#e07a5f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 270 284 L 290 284 M 282 278 L 291 284 L 282 290" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 316 265 L 350 265 M 340 256 L 351 265 L 340 274" stroke="#e07a5f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 401 282 L 401 248 M 392 258 L 401 247 L 410 258" stroke="#e07a5f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 421 215 L 421 182 M 415 190 L 421 181 L 427 190" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 384 129 L 418 129 M 408 120 L 419 129 L 408 138" stroke="#e07a5f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    
+    <g id="snack-1">
+      <text x="116" y="336" text-anchor="middle" class="s-letter">S</text>
+      
+      <circle cx="105" cy="309" r="8.5" fill="#fffdf8" stroke="#d62828" stroke-width="1.8" />
+      <text x="105" y="313.5" text-anchor="middle" class="s-num">1</text>
+      
+      <g transform="translate(146, 314)" filter="url(#hand-drawn)">
+        <path d="M -6 -2 A 7 7 0 1 1 5 4" stroke="#2a9d8f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        <path d="M 2 4 L 6 5 L 6 1" stroke="#2a9d8f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g id="snack-2">
+      <text x="252" y="268" text-anchor="middle" class="s-letter">S</text>
+      
+      <circle cx="241" cy="241" r="8.5" fill="#fffdf8" stroke="#d62828" stroke-width="1.8" />
+      <text x="241" y="245.5" text-anchor="middle" class="s-num">2</text>
+      
+      <g transform="translate(282, 246)" filter="url(#hand-drawn)">
+        <path d="M -6 -2 A 7 7 0 1 1 5 4" stroke="#2a9d8f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        <path d="M 2 4 L 6 5 L 6 1" stroke="#2a9d8f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g id="snack-3">
+      <text x="388" y="206" text-anchor="middle" class="s-letter">S</text>
+      
+      <circle cx="377" cy="173" r="8.5" fill="#fffdf8" stroke="#d62828" stroke-width="1.8" />
+      <text x="377" y="177.5" text-anchor="middle" class="s-num">3</text>
+      
+      <g transform="translate(388, 219)" filter="url(#hand-drawn)">
+        <path d="M -6 -2 A 7 7 0 1 1 5 4" stroke="#2a9d8f" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        <path d="M 2 4 L 6 5 L 6 1" stroke="#2a9d8f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(129, 480)" filter="url(#hand-drawn)">
+      
+      <path d="M -14 -8 L -17 -21 L -5 -13 Z" fill="#e9ecef" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M 14 -8 L 17 -21 L 5 -13 Z" fill="#e9ecef" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      
+      <path d="M -15 -14 L -17 -21 L -10 -16 Z" fill="#2a9d8f" />
+      <path d="M 15 -14 L 17 -21 L 10 -16 Z" fill="#2a9d8f" />
+      
+      <ellipse cx="0" cy="-2" rx="18" ry="14" fill="#f1f3f5" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <circle cx="-7" cy="-3" r="3.5" fill="#2a9d8f" />
+      <circle cx="7" cy="-3" r="3.5" fill="#2a9d8f" />
+      <circle cx="-8" cy="-4" r="1" fill="#ffffff" />
+      <circle cx="6" cy="-4" r="1" fill="#ffffff" />
+      
+      <path d="M -2 1 L 2 1 L 0 3 Z" fill="#e76f51" />
+      <path d="M -3 4 Q 0 6 3 4" stroke="#4a3b2f" stroke-width="1.5" fill="none" />
+      
+      <line x1="-15" y1="-2" x2="-22" y2="-4" stroke="#4a3b2f" stroke-width="1.3" />
+      <line x1="-15" y1="1" x2="-22" y2="1" stroke="#4a3b2f" stroke-width="1.3" />
+      <line x1="-15" y1="4" x2="-21" y2="6" stroke="#4a3b2f" stroke-width="1.3" />
+      <line x1="15" y1="-2" x2="22" y2="-4" stroke="#4a3b2f" stroke-width="1.3" />
+      <line x1="15" y1="1" x2="22" y2="1" stroke="#4a3b2f" stroke-width="1.3" />
+      <line x1="15" y1="4" x2="21" y2="6" stroke="#4a3b2f" stroke-width="1.3" />
+    </g>
+    <text x="129" y="523" text-anchor="middle" class="label-text" font-size="14">起點（Start）</text>
+
+    
+    <g transform="translate(469, 131)" filter="url(#hand-drawn)">
+      
+      <rect x="-21" y="-16" width="6" height="28" rx="2" fill="#d4a373" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <rect x="15" y="-6" width="6" height="18" rx="2" fill="#d4a373" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <rect x="-15" y="-4" width="30" height="10" rx="2" fill="#a8dadc" stroke="#4a3b2f" stroke-width="2.2" />
+      <rect x="-4" y="-5" width="19" height="11" rx="2" fill="#f4a261" stroke="#4a3b2f" stroke-width="2" />
+      
+      <ellipse cx="-10" cy="-7" rx="5" ry="3.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="1.8" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(95, 540)">
+    <rect x="0" y="0" width="408" height="44" rx="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    
+    <path d="M 24 15 L 36 27 M 36 15 L 24 27" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <text x="44" y="27" class="body-text" font-size="15">：要繞過的東西</text>
+
+    
+    <text x="172" y="29" class="s-letter" font-size="22">S</text>
+    <text x="190" y="27" class="body-text" font-size="15">：點心</text>
+
+    
+    <path d="M 262 21 L 284 21 M 277 16 L 285 21 L 277 26" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <text x="292" y="27" class="body-text" font-size="15">：指令</text>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 442 197 Q 495 197 535 210" stroke="#2a9d8f" stroke-width="3.5" stroke-dasharray="7,6" fill="none" stroke-linecap="round" />
+    <path d="M 526 202 L 537 211 L 524 216" stroke="#2a9d8f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="loop-card-area" transform="translate(550, 95)">
+    
+    <rect x="0" y="0" width="595" height="315" rx="22" fill="#fffdf8" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+
+    
+    <g transform="translate(24, 20)">
+      <rect x="0" y="0" width="235" height="40" rx="14" fill="#d8f3dc" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <g transform="translate(26, 20)" filter="url(#hand-drawn)">
+        <path d="M -8 -3 A 9 9 0 1 1 6 5" stroke="#2a9d8f" stroke-width="3" fill="none" stroke-linecap="round" />
+        <path d="M 2 6 L 8 6 L 7 0" stroke="#2a9d8f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text x="46" y="26" class="title-text" font-size="18">點心迴圈（Loop）</text>
+    </g>
+
+    
+    
+    <g transform="translate(22, 82)">
+      <rect x="0" y="0" width="115" height="145" rx="14" fill="#f8f9fa" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <g transform="translate(57, 65)" filter="url(#hand-drawn)">
+        
+        <path d="M 18 12 Q 28 2 24 -8" stroke="#4a3b2f" stroke-width="2.2" fill="none" />
+        <circle cx="24" cy="-9" r="3" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="1.5" />
+        
+        <ellipse cx="4" cy="12" rx="18" ry="11" fill="#e9ecef" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <circle cx="6" cy="1" r="2.5" fill="#e76f51" />
+        
+        <circle cx="-12" cy="4" r="12" fill="#f1f3f5" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M -19 -5 L -21 -14 L -13 -8 Z" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+        <path d="M -7 -5 L -5 -14 L -12 -8 Z" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+        <circle cx="-16" cy="3" r="2.5" fill="#2a9d8f" />
+        
+        <path d="M 26 -2 L 26 12 M 22 8 L 26 13 L 30 8" stroke="#e76f51" stroke-width="2.2" fill="none" />
+      </g>
+      <text x="57" y="118" text-anchor="middle" class="label-text" font-size="18">蹲下</text>
+      <text x="57" y="136" text-anchor="middle" class="coord-text" font-size="12">（Crouch）</text>
+    </g>
+
+    
+    <path d="M 141 154 L 159 154 M 153 148 L 160 154 L 153 160" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <g transform="translate(165, 82)">
+      <rect x="0" y="0" width="115" height="145" rx="14" fill="#f8f9fa" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <g transform="translate(57, 65)" filter="url(#hand-drawn)">
+        <path d="M 18 10 Q 28 0 24 -10" stroke="#4a3b2f" stroke-width="2.2" fill="none" />
+        <circle cx="24" cy="-11" r="3" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="1.5" />
+        <ellipse cx="4" cy="10" rx="17" ry="12" fill="#e9ecef" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <circle cx="-13" cy="13" r="12" fill="#f1f3f5" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M -20 4 L -23 -4 L -15 2 Z" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+        <circle cx="-18" cy="14" r="2.5" fill="#2a9d8f" />
+        
+        <text x="-34" y="23" class="s-letter" font-size="16">S</text>
+      </g>
+      <text x="57" y="118" text-anchor="middle" class="label-text" font-size="18">低下頭</text>
+      <text x="57" y="136" text-anchor="middle" class="coord-text" font-size="12">（Head Down）</text>
+    </g>
+
+    
+    <path d="M 284 154 L 302 154 M 296 148 L 303 154 L 296 160" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <g transform="translate(308, 82)">
+      <rect x="0" y="0" width="115" height="145" rx="14" fill="#fff3e6" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <g transform="translate(57, 65)" filter="url(#hand-drawn)">
+        <circle cx="0" cy="4" r="15" fill="#f1f3f5" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M -11 -7 L -14 -17 L -4 -10 Z" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+        <path d="M 11 -7 L 14 -17 L 4 -10 Z" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+        
+        <path d="M -8 2 Q -5 -2 -2 2" stroke="#2a9d8f" stroke-width="2.5" fill="none" />
+        <path d="M 2 2 Q 5 -2 8 2" stroke="#2a9d8f" stroke-width="2.5" fill="none" />
+        
+        <path d="M -3 10 Q 0 19 4 10 Z" fill="#ff758f" stroke="#4a3b2f" stroke-width="1.8" />
+      </g>
+      <text x="57" y="118" text-anchor="middle" class="label-text" font-size="18" fill="#e76f51">「舔舔」</text>
+      <text x="57" y="136" text-anchor="middle" class="coord-text" font-size="12">（Lick）</text>
+    </g>
+
+    
+    <path d="M 427 154 L 445 154 M 439 148 L 446 154 L 439 160" stroke="#e07a5f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <g transform="translate(451, 82)">
+      <rect x="0" y="0" width="120" height="145" rx="14" fill="#f8f9fa" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <g transform="translate(60, 65)" filter="url(#hand-drawn)">
+        <path d="M 16 4 Q 25 -8 21 -18" stroke="#4a3b2f" stroke-width="2.2" fill="none" />
+        <circle cx="21" cy="-19" r="3" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="1.5" />
+        
+        <rect x="-10" y="-2" width="24" height="16" rx="7" fill="#e9ecef" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <rect x="-15" y="2" width="6" height="6" rx="1" fill="#a8dadc" stroke="#4a3b2f" stroke-width="1.5" />
+        <line x1="-6" y1="14" x2="-6" y2="23" stroke="#4a3b2f" stroke-width="2.8" />
+        <line x1="10" y1="14" x2="10" y2="23" stroke="#4a3b2f" stroke-width="2.8" />
+        
+        <circle cx="-11" cy="-8" r="11" fill="#f1f3f5" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M -17 -17 L -19 -25 L -12 -19 Z" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+        <path d="M -6 -17 L -4 -25 L -11 -19 Z" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+        <circle cx="-15" cy="-9" r="2.5" fill="#2a9d8f" />
+        
+        <path d="M 26 10 L 26 -4 M 22 0 L 26 -5 L 30 0" stroke="#2a9d8f" stroke-width="2.2" fill="none" />
+      </g>
+      <text x="60" y="118" text-anchor="middle" class="label-text" font-size="18">站起來</text>
+      <text x="60" y="136" text-anchor="middle" class="coord-text" font-size="12">（Stand Up）</text>
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 510 232 L 510 245 Q 510 252 500 252 L 88 252 Q 78 252 78 245 L 78 234" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="6,5" fill="none" stroke-linecap="round" />
+      <path d="M 72 240 L 78 232 L 84 240" stroke="#2a9d8f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <rect x="85" y="262" width="425" height="38" rx="12" fill="#ffe8d6" stroke="#e76f51" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <text x="297" y="287" text-anchor="middle" class="title-text" font-size="18" fill="#4a3b2f">每遇到一個 <tspan fill="#e76f51" font-size="21">S</tspan> 就做一次</text>
+  </g>
+
+  
+  <g transform="translate(550, 435)">
+    
+    <rect x="0" y="15" width="430" height="82" rx="20" fill="#fffdf8" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+    
+    <rect x="14" y="27" width="402" height="58" rx="14" fill="#ffd8b1" opacity="0.55" filter="url(#crayon-fill)" />
+    <text x="215" y="65" text-anchor="middle" class="title-text" font-size="27">
+      <tspan fill="#e76f51" font-size="32">3</tspan> 個 <tspan fill="#e76f51" font-size="32">S</tspan> ＝ 迴圈做 <tspan fill="#2a9d8f" font-size="32">3</tspan> 次
+    </text>
+
+    
+    <g transform="translate(515, 65)" filter="url(#hand-drawn)">
+      
+      <circle cx="-18" cy="-35" r="11" fill="#2b2d42" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="18" cy="-35" r="11" fill="#2b2d42" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="-22" cy="-22" r="10" fill="#2b2d42" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="22" cy="-22" r="10" fill="#2b2d42" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <path d="M -20 0 L 20 0 L 24 42 L -24 42 Z" fill="#f77f00" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <rect x="-20" y="42" width="40" height="22" fill="#457b9d" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <circle cx="0" cy="-28" r="22" fill="#e0ac69" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M -21 -34 Q -10 -48 0 -36 Q 10 -48 21 -34 Q 16 -46 0 -46 Q -16 -46 -21 -34 Z" fill="#2b2d42" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <path d="M -20 -36 Q 0 -52 20 -36" stroke="#fcbf49" stroke-width="5.5" fill="none" stroke-linecap="round" />
+      <path d="M -20 -36 Q 0 -52 20 -36" stroke="#4a3b2f" stroke-width="1.8" fill="none" stroke-linecap="round" />
+
+      
+      <circle cx="-8" cy="-26" r="2.8" fill="#4a3b2f" />
+      <circle cx="8" cy="-26" r="2.8" fill="#4a3b2f" />
+      <path d="M -5 -17 Q 0 -12 5 -17" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+      
+      <path d="M -20 10 L -34 24" stroke="#e0ac69" stroke-width="7" stroke-linecap="round" />
+      <path d="M 20 10 L 6 24" stroke="#e0ac69" stroke-width="7" stroke-linecap="round" />
+      
+      <rect x="-46" y="14" width="32" height="44" rx="6" fill="#dee2e6" stroke="#4a3b2f" stroke-width="2.5" transform="rotate(-12 -30 36)" />
+      
+      <rect x="-41" y="19" width="22" height="11" rx="2" fill="#a8dadc" stroke="#4a3b2f" stroke-width="1.5" transform="rotate(-12 -30 36)" />
+      
+      <circle cx="-38" cy="37" r="3" fill="#e63946" transform="rotate(-12 -30 36)" />
+      
+      <path d="M -26 37 L -26 47 M -31 42 L -21 42" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" transform="rotate(-12 -30 36)" />
+    </g>
+  </g>
+</svg>

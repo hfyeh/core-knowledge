@@ -1,0 +1,581 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="3" result="paper" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.96
+        0 0 0 0 0.92
+        0 0 0 0 0.84
+        0 0 0 0.08 0" in="paper" result="tinted" />
+      <feComposite in="tinted" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    <style>
+      .title-text {
+        font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .label-text {
+        font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .sub-text {
+        font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        font-weight: 600;
+        fill: #5c4b3c;
+      }
+      .ink {
+        stroke: #4a3b2f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* 動畫總時長 11 秒（4 次迴圈 + 最後休息 1.5 秒）
+         0.0s - 2.0s  (0.0% - 18.2%) : 第 1 次（姿勢 1→2→3→4）
+         2.0s - 4.0s  (18.2% - 36.4%): 第 2 次（姿勢 1→2→3→4）
+         4.0s - 6.0s  (36.4% - 54.5%): 第 3 次（姿勢 1→2→3→4）
+         6.0s - 8.5s  (54.5% - 77.3%): 第 4 次（姿勢 1→2→3→4，含最後停頓）
+         8.5s - 10.5s (77.3% - 95.5%): 一起躺下休息（約 2 秒含過渡與停 1.5 秒）
+         10.5s - 11.0s(95.5% - 100%) : 回到第 1 姿勢準備重來
+      */
+
+      /* 卡片亮起框線動畫 */
+      @keyframes card1-glow {
+        0%, 4.5%, 18.2%, 22.7%, 36.4%, 40.9%, 54.5%, 59.1%, 96%, 100% { opacity: 1; }
+        4.6%, 18.1%, 22.8%, 36.3%, 41.0%, 54.4%, 59.2%, 95.9% { opacity: 0; }
+      }
+      @keyframes card2-glow {
+        4.6%, 9.0%, 22.8%, 27.2%, 41.0%, 45.4%, 59.2%, 63.6% { opacity: 1; }
+        0%, 4.5%, 9.1%, 22.7%, 27.3%, 40.9%, 45.5%, 59.1%, 63.7%, 100% { opacity: 0; }
+      }
+      @keyframes card3-glow {
+        9.1%, 13.6%, 27.3%, 31.8%, 45.5%, 50.0%, 63.7%, 68.2% { opacity: 1; }
+        0%, 9.0%, 13.7%, 27.2%, 31.9%, 45.4%, 50.1%, 63.6%, 68.3%, 100% { opacity: 0; }
+      }
+      @keyframes card4-glow {
+        13.7%, 18.1%, 31.9%, 36.3%, 50.1%, 54.4%, 68.3%, 77.2% { opacity: 1; }
+        0%, 13.6%, 18.2%, 31.8%, 36.4%, 50.0%, 54.5%, 68.2%, 77.3%, 100% { opacity: 0; }
+      }
+
+      /* 姿勢群組切換（預設靜止時顯示姿勢 1） */
+      @keyframes pose1-show {
+        0%, 4.5%, 18.2%, 22.7%, 36.4%, 40.9%, 54.5%, 59.1%, 96%, 100% { opacity: 1; }
+        4.6%, 18.1%, 22.8%, 36.3%, 41.0%, 54.4%, 59.2%, 95.9% { opacity: 0; }
+      }
+      @keyframes pose2-show {
+        4.6%, 9.0%, 22.8%, 27.2%, 41.0%, 45.4%, 59.2%, 63.6% { opacity: 1; }
+        0%, 4.5%, 9.1%, 22.7%, 27.3%, 40.9%, 45.5%, 59.1%, 63.7%, 100% { opacity: 0; }
+      }
+      @keyframes pose3-show {
+        9.1%, 13.6%, 27.3%, 31.8%, 45.5%, 50.0%, 63.7%, 68.2% { opacity: 1; }
+        0%, 9.0%, 13.7%, 27.2%, 31.9%, 45.4%, 50.1%, 63.6%, 68.3%, 100% { opacity: 0; }
+      }
+      @keyframes pose4-show {
+        13.7%, 18.1%, 31.9%, 36.3%, 50.1%, 54.4%, 68.3%, 77.2% { opacity: 1; }
+        0%, 13.6%, 18.2%, 31.8%, 36.4%, 50.0%, 54.5%, 68.2%, 77.3%, 100% { opacity: 0; }
+      }
+      @keyframes pose-rest-show {
+        77.3%, 95.9% { opacity: 1; }
+        0%, 77.2%, 96%, 100% { opacity: 0; }
+      }
+
+      /* 計數器文字切換（預設靜止時顯示第 1 次） */
+      @keyframes count1-show {
+        0%, 18.1%, 96%, 100% { opacity: 1; }
+        18.2%, 95.9% { opacity: 0; }
+      }
+      @keyframes count2-show {
+        18.2%, 36.3% { opacity: 1; }
+        0%, 18.1%, 36.4%, 100% { opacity: 0; }
+      }
+      @keyframes count3-show {
+        36.4%, 54.4% { opacity: 1; }
+        0%, 36.3%, 54.5%, 100% { opacity: 0; }
+      }
+      @keyframes count4-show {
+        54.5%, 95.9% { opacity: 1; }
+        0%, 54.4%, 96%, 100% { opacity: 0; }
+      }
+
+      /* 休息完成提示框 */
+      @keyframes rest-badge-show {
+        77.3%, 95.9% { opacity: 1; }
+        0%, 77.2%, 96%, 100% { opacity: 0; }
+      }
+
+      .glow-1 { opacity: 1; animation: card1-glow 11s infinite; }
+      .glow-2 { opacity: 0; animation: card2-glow 11s infinite; }
+      .glow-3 { opacity: 0; animation: card3-glow 11s infinite; }
+      .glow-4 { opacity: 0; animation: card4-glow 11s infinite; }
+
+      .pose-1 { opacity: 1; animation: pose1-show 11s infinite; }
+      .pose-2 { opacity: 0; animation: pose2-show 11s infinite; }
+      .pose-3 { opacity: 0; animation: pose3-show 11s infinite; }
+      .pose-4 { opacity: 0; animation: pose4-show 11s infinite; }
+      .pose-rest { opacity: 0; animation: pose-rest-show 11s infinite; }
+
+      .count-1 { opacity: 1; animation: count1-show 11s infinite; }
+      .count-2 { opacity: 0; animation: count2-show 11s infinite; }
+      .count-3 { opacity: 0; animation: count3-show 11s infinite; }
+      .count-4 { opacity: 0; animation: count4-show 11s infinite; }
+      .rest-badge { opacity: 0; animation: rest-badge-show 11s infinite; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#sketch-line)">
+    <rect x="34" y="20" width="236" height="44" rx="16" fill="#f4d58d" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="152" y="49" text-anchor="middle" font-size="22" class="title-text">瑜珈程式（Routine）</text>
+
+  
+  <g filter="url(#sketch-line)">
+    <rect x="920" y="20" width="246" height="48" rx="18" fill="#e9edc9" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="1043" y="51" text-anchor="middle" font-size="22" class="title-text count-1">第 1 次／共 4 次</text>
+  <text x="1043" y="51" text-anchor="middle" font-size="22" class="title-text count-2">第 2 次／共 4 次</text>
+  <text x="1043" y="51" text-anchor="middle" font-size="22" class="title-text count-3">第 3 次／共 4 次</text>
+  <text x="1043" y="51" text-anchor="middle" font-size="22" class="title-text count-4">第 4 次／共 4 次</text>
+
+  
+  
+  <g id="card-1">
+    
+    <rect class="glow-1" x="88" y="80" width="196" height="122" rx="22" fill="#ffe169" stroke="#e07a5f" stroke-width="5" filter="url(#sketch-line)" />
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="96" y="88" width="180" height="106" rx="18" fill="#fffdf7" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="96" y="88" width="180" height="106" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="122" cy="112" r="15" fill="#f4a261" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M150 156 L176 156 Q190 144 210 130 Q222 126 226 142 L226 156" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="164" cy="146" r="10" fill="#e5ece9" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="157,138 159,130 164,136" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <polygon points="166,136 171,130 173,138" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    <text x="122" y="118" text-anchor="middle" font-size="18" class="title-text">1</text>
+    <text x="186" y="182" text-anchor="middle" font-size="19" class="label-text">① 伸懶腰</text>
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    <path d="M286 141 L336 141" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    <path d="M326 132 L338 141 L326 150" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="card-2">
+    <rect class="glow-2" x="342" y="80" width="196" height="122" rx="22" fill="#ffe169" stroke="#e07a5f" stroke-width="5" filter="url(#sketch-line)" />
+    <g filter="url(#crayon-fill)">
+      <rect x="350" y="88" width="180" height="106" rx="18" fill="#fffdf7" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="350" y="88" width="180" height="106" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="376" cy="112" r="15" fill="#f4a261" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M416 156 L416 142 Q440 112 464 142 L464 156" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="412" cy="144" r="10" fill="#e5ece9" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="405,136 407,128 412,134" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <polygon points="414,134 419,128 421,136" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    <text x="376" y="118" text-anchor="middle" font-size="18" class="title-text">2</text>
+    <text x="440" y="182" text-anchor="middle" font-size="19" class="label-text">② 弓背</text>
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    <path d="M540 141 L590 141" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    <path d="M580 132 L592 141 L580 150" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="card-3">
+    <rect class="glow-3" x="596" y="80" width="196" height="122" rx="22" fill="#ffe169" stroke="#e07a5f" stroke-width="5" filter="url(#sketch-line)" />
+    <g filter="url(#crayon-fill)">
+      <rect x="604" y="88" width="180" height="106" rx="18" fill="#fffdf7" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="604" y="88" width="180" height="106" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="630" cy="112" r="15" fill="#f4a261" stroke="#4a3b2f" stroke-width="3" />
+      
+      <ellipse cx="696" cy="144" rx="12" ry="15" fill="#e5ece9" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="696" cy="124" r="10" fill="#e5ece9" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="689,116 691,108 696,114" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <polygon points="698,114 703,108 705,116" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    <text x="630" y="118" text-anchor="middle" font-size="18" class="title-text">3</text>
+    <text x="694" y="182" text-anchor="middle" font-size="19" class="label-text">③ 坐好</text>
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    <path d="M794 141 L844 141" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    <path d="M834 132 L846 141 L834 150" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="card-4">
+    <rect class="glow-4" x="850" y="80" width="196" height="122" rx="22" fill="#ffe169" stroke="#e07a5f" stroke-width="5" filter="url(#sketch-line)" />
+    <g filter="url(#crayon-fill)">
+      <rect x="858" y="88" width="180" height="106" rx="18" fill="#fffdf7" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="858" y="88" width="180" height="106" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="884" cy="112" r="15" fill="#f4a261" stroke="#4a3b2f" stroke-width="3" />
+      
+      <ellipse cx="956" cy="148" rx="18" ry="10" fill="#e5ece9" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="932" cy="147" r="9" fill="#e5ece9" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M948 138 L948 130 M964 138 L964 130" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <text x="884" y="118" text-anchor="middle" font-size="18" class="title-text">4</text>
+    <text x="948" y="182" text-anchor="middle" font-size="19" class="label-text">④ 躺下翻肚</text>
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    <path d="M1044 141 Q1090 141 1090 185 Q1090 232 950 232 L240 232 Q186 232 186 206" fill="none" stroke="#2a9d8f" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M177 216 L186 203 L195 216" fill="none" stroke="#2a9d8f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <rect x="442" y="212" width="256" height="38" rx="15" fill="#d8f3dc" stroke="#2a9d8f" stroke-width="3" />
+  </g>
+  <text x="570" y="237" text-anchor="middle" font-size="19" class="title-text">重複 4 次（迴圈 Loop）</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M170 462 L235 426 L985 426 L1045 462 L1045 480 L170 480 Z" fill="#8ecae6" />
+    <rect x="170" y="462" width="875" height="18" rx="8" fill="#6fb3d2" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <path d="M170 462 L235 426 L985 426 L1045 462 L1045 480 L170 480 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="170" y1="462" x2="1045" y2="462" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    <rect x="275" y="494" width="210" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="685" y="494" width="170" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="380" y="519" text-anchor="middle" font-size="19" class="label-text">阿爾戈（Algo）</text>
+  <text x="770" y="519" text-anchor="middle" font-size="19" class="label-text">媽媽（Mom）</text>
+
+  
+  <g class="pose-1">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M332 435 Q360 432 396 402 Q424 384 436 410 Q442 426 432 454 L418 454 L414 428 Q382 444 352 448 L314 454 L312 444 Z" fill="#e6ecea" />
+      
+      <circle cx="332" cy="432" r="24" fill="#edf2f0" />
+      
+      <polygon points="315,414 316,396 329,410" fill="#2a9d8f" />
+      <polygon points="334,409 346,395 348,413" fill="#2a9d8f" />
+    </g>
+    <g filter="url(#sketch-line)">
+      
+      <path d="M350 444 Q380 438 402 404 Q422 384 436 408 Q442 424 432 454 L416 454 L412 430" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M342 446 L306 454 Q298 454 300 446 L326 440" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <rect x="392" y="399" width="12" height="6" rx="3" transform="rotate(-32 392 399)" fill="#e76f51" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <path d="M435 404 Q458 378 448 358" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="448" cy="354" r="6" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <polygon points="315,414 316,396 329,410" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="334,409 346,395 348,413" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="332" cy="432" r="24" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="322" cy="430" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="339" cy="430" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="321" cy="428" r="1.5" fill="#ffffff" />
+      <circle cx="338" cy="428" r="1.5" fill="#ffffff" />
+      
+      <path d="M327 438 Q330 442 334 438" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M312 432 L301 430 M312 436 L300 436 M313 440 L302 442" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M351 432 L362 430 M351 436 L363 436 M350 440 L361 442" stroke="#4a3b2f" stroke-width="2" />
+      
+      <rect x="352" y="424" width="18" height="14" rx="3" fill="#d8f3dc" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M356 431 L360 434 L366 427" fill="none" stroke="#2a9d8f" stroke-width="2.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M824 388 L852 454 L832 454 L812 406 Z" fill="#3d405b" />
+      
+      <path d="M726 420 Q772 396 822 384 Q834 398 818 416 Q774 426 736 436 Z" fill="#52b788" />
+      
+      <path d="M732 426 L686 454 L672 454 L722 418 Z" fill="#f4cbb2" />
+      
+      <circle cx="712" cy="408" r="24" fill="#f4cbb2" />
+      <circle cx="732" cy="386" r="13" fill="#4a3123" />
+    </g>
+    <g filter="url(#sketch-line)">
+      
+      <path d="M824 388 L852 454 L832 454 L812 406" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M726 420 Q772 396 822 384 Q834 398 818 416 Q774 426 736 436 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M730 426 L686 454 L670 454 L722 418" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="732" cy="386" r="13" fill="#4a3123" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="712" cy="408" r="24" fill="#f4cbb2" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M694 394 Q712 382 732 394 Q736 406 730 416 Q724 402 702 404 Z" fill="#4a3123" stroke="#4a3b2f" stroke-width="3" />
+      
+      <circle cx="702" cy="410" r="3" fill="#4a3b2f" />
+      <circle cx="715" cy="412" r="3" fill="#4a3b2f" />
+      <path d="M704 420 Q709 424 714 420" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g class="pose-2">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M346 454 L346 418 Q386 362 426 418 L426 454 L412 454 L412 424 Q386 394 360 424 L360 454 Z" fill="#e6ecea" />
+      <circle cx="338" cy="414" r="24" fill="#edf2f0" />
+      <polygon points="321,396 322,378 335,392" fill="#2a9d8f" />
+      <polygon points="340,391 352,377 354,405" fill="#2a9d8f" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <path d="M346 454 L346 418 Q386 362 426 418 L426 454 L412 454 L412 424 Q386 394 360 424 L360 454 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <rect x="380" y="381" width="12" height="6" rx="3" fill="#e76f51" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <path d="M426 410 Q452 384 446 362" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="446" cy="358" r="6" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <polygon points="321,396 322,378 335,392" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="340,391 352,377 354,395" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="338" cy="414" r="24" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="328" cy="412" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="345" cy="412" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M333 421 Q337 418 341 421" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M318 414 L307 412 M318 418 L306 418 M319 422 L308 424" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M357 414 L368 412 M357 418 L369 418 M356 422 L367 424" stroke="#4a3b2f" stroke-width="2" />
+      
+      <rect x="358" y="406" width="18" height="14" rx="3" fill="#d8f3dc" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M362 415 Q367 408 372 415" fill="none" stroke="#2a9d8f" stroke-width="2.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M812 406 L822 454 L856 454 L856 442 L834 442 L828 404 Z" fill="#3d405b" />
+      
+      <path d="M726 408 Q776 356 826 406 L814 422 Q776 384 736 422 Z" fill="#52b788" />
+      
+      <path d="M728 412 L722 454 L736 454 L740 416 Z" fill="#f4cbb2" />
+      
+      <circle cx="708" cy="414" r="24" fill="#f4cbb2" />
+      <circle cx="716" cy="386" r="13" fill="#4a3123" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <path d="M812 406 L822 454 L856 454 L856 442 L834 442 L828 404" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M726 408 Q776 356 826 406 L814 422 Q776 384 736 422 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M728 412 L722 454 L736 454 L740 416" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="716" cy="386" r="13" fill="#4a3123" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="708" cy="414" r="24" fill="#f4cbb2" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M690 400 Q708 388 728 400 Q732 412 726 422 Q720 408 698 410 Z" fill="#4a3123" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="699" cy="417" r="3" fill="#4a3b2f" />
+      <circle cx="712" cy="419" r="3" fill="#4a3b2f" />
+      <path d="M702 426 Q706 429 711 426" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g class="pose-3">
+    
+    <g filter="url(#crayon-fill)">
+      <ellipse cx="380" cy="422" rx="28" ry="34" fill="#e6ecea" />
+      <circle cx="380" cy="374" r="26" fill="#edf2f0" />
+      <polygon points="360,356 361,336 375,351" fill="#2a9d8f" />
+      <polygon points="385,351 399,336 400,356" fill="#2a9d8f" />
+    </g>
+    <g filter="url(#sketch-line)">
+      
+      <path d="M406 442 Q436 436 436 406" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="436" cy="401" r="6" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <ellipse cx="380" cy="422" rx="28" ry="34" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M370 426 L370 454 M390 426 L390 454" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <polygon points="360,356 361,336 375,351" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="385,351 399,336 400,356" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="380" cy="374" r="26" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="370" cy="372" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="390" cy="372" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="369" cy="370" r="1.5" fill="#ffffff" />
+      <circle cx="389" cy="370" r="1.5" fill="#ffffff" />
+      <path d="M375 381 Q380 385 385 381" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M358 374 L346 372 M358 378 L345 378 M359 382 L347 384" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M402 374 L414 372 M402 378 L415 378 M401 382 L413 384" stroke="#4a3b2f" stroke-width="2" />
+      
+      <rect x="370" y="406" width="20" height="16" rx="3" fill="#d8f3dc" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="376" cy="412" r="1.5" fill="#2a9d8f" />
+      <circle cx="384" cy="412" r="1.5" fill="#2a9d8f" />
+      <path d="M376 416 Q380 419 384 416" fill="none" stroke="#2a9d8f" stroke-width="2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M730 442 Q770 426 810 442 Q816 454 798 456 L742 456 Q724 454 730 442 Z" fill="#3d405b" />
+      
+      <path d="M744 378 L796 378 L802 436 L738 436 Z" fill="#52b788" />
+      
+      <path d="M744 384 L728 424 L742 444 L750 438 L740 422 L750 392 Z" fill="#f4cbb2" />
+      <path d="M796 384 L812 424 L798 444 L790 438 L800 422 L790 392 Z" fill="#f4cbb2" />
+      
+      <circle cx="770" cy="316" r="14" fill="#4a3123" />
+      <circle cx="770" cy="348" r="26" fill="#f4cbb2" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <path d="M730 442 Q770 426 810 442 Q816 454 798 456 L742 456 Q724 454 730 442 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M744 378 L796 378 L802 436 L738 436 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <line x1="770" y1="378" x2="770" y2="436" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M744 384 L728 424 L742 444 L750 438 L740 422 L750 392" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M796 384 L812 424 L798 444 L790 438 L800 422 L790 392" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="770" cy="316" r="14" fill="#4a3123" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="770" cy="348" r="26" fill="#f4cbb2" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M746 342 Q770 326 794 342 Q792 330 770 324 Q748 330 746 342 Z" fill="#4a3123" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="761" cy="348" r="3" fill="#4a3b2f" />
+      <circle cx="779" cy="348" r="3" fill="#4a3b2f" />
+      <path d="M764 358 Q770 363 776 358" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g class="pose-4">
+    
+    <g filter="url(#crayon-fill)">
+      <ellipse cx="392" cy="436" rx="38" ry="20" fill="#e6ecea" />
+      <circle cx="342" cy="434" r="23" fill="#edf2f0" />
+      <polygon points="325,418 322,400 336,412" fill="#2a9d8f" />
+      <polygon points="344,411 356,398 358,416" fill="#2a9d8f" />
+    </g>
+    <g filter="url(#sketch-line)">
+      
+      <path d="M372 418 L372 396 Q372 390 378 392 L380 416" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M412 418 L412 396 Q412 390 418 392 L420 416" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M430 438 Q456 436 458 416" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="458" cy="411" r="6" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <ellipse cx="392" cy="436" rx="38" ry="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <rect x="383" y="426" width="18" height="14" rx="3" fill="#d8f3dc" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="392" cy="433" r="3.5" fill="#2a9d8f" />
+      
+      <polygon points="325,418 322,400 336,412" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="344,411 356,398 358,416" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="342" cy="434" r="23" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M329 432 Q334 426 339 432" fill="none" stroke="#2a9d8f" stroke-width="3" />
+      <path d="M345 432 Q350 426 355 432" fill="none" stroke="#2a9d8f" stroke-width="3" />
+      <path d="M338 441 Q342 446 346 441" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M322 434 L311 432 M322 438 L310 438 M323 442 L312 444" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M786 434 L824 402 L836 414 L796 448 Z" fill="#3d405b" />
+      <path d="M798 442 L846 438 L848 452 L796 454 Z" fill="#3d405b" />
+      
+      <rect x="728" y="426" width="66" height="28" rx="12" fill="#52b788" />
+      
+      <path d="M744 428 L738 392 L750 392 L756 428 Z" fill="#f4cbb2" />
+      
+      <circle cx="678" cy="442" r="13" fill="#4a3123" />
+      <circle cx="706" cy="436" r="23" fill="#f4cbb2" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <path d="M786 434 L824 402 L836 414 L796 448 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M798 442 L846 438 L848 452 L796 454 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="728" y="426" width="66" height="28" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M744 428 L738 392 L750 392 L756 428" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="678" cy="442" r="13" fill="#4a3123" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="706" cy="436" r="23" fill="#f4cbb2" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M686 432 Q702 414 722 424 Q710 412 692 418 Z" fill="#4a3123" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M700 434 Q705 429 710 434" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M713 436 Q718 431 723 436" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M706 444 Q712 449 718 444" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g class="pose-rest">
+    
+    <g filter="url(#sketch-line)">
+      <rect x="445" y="294" width="310" height="46" rx="18" fill="#ffe169" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="600" y="324" text-anchor="middle" font-size="21" class="title-text">做完 4 次啦！一起躺下休息</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <ellipse cx="392" cy="442" rx="38" ry="16" fill="#e6ecea" />
+      <circle cx="342" cy="438" r="22" fill="#edf2f0" />
+      <polygon points="325,422 323,405 336,416" fill="#2a9d8f" />
+      <polygon points="344,415 355,403 357,420" fill="#2a9d8f" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <path d="M430 444 Q456 446 462 434" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="465" cy="431" r="5" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="2.5" />
+      <ellipse cx="392" cy="442" rx="38" ry="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="383" y="434" width="18" height="12" rx="3" fill="#d8f3dc" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="387" y1="440" x2="397" y2="440" stroke="#2a9d8f" stroke-width="2.5" />
+      <polygon points="325,422 323,405 336,416" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="344,415 355,403 357,420" fill="#2a9d8f" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="342" cy="438" r="22" fill="#edf2f0" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M329 437 Q334 441 339 437" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M345 437 Q350 441 355 437" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M339 445 Q342 448 345 445" fill="none" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="794" y="438" width="66" height="16" rx="8" fill="#3d405b" />
+      <rect x="728" y="432" width="68" height="22" rx="10" fill="#52b788" />
+      <circle cx="678" cy="444" r="13" fill="#4a3123" />
+      <circle cx="706" cy="440" r="22" fill="#f4cbb2" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <rect x="794" y="438" width="66" height="16" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="728" y="432" width="68" height="22" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M742 448 L784 452" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="678" cy="444" r="13" fill="#4a3123" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="706" cy="440" r="22" fill="#f4cbb2" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M686 436 Q702 418 722 428 Q710 416 692 422 Z" fill="#4a3123" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M700 439 Q705 443 710 439" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M713 440 Q718 444 723 440" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M707 448 Q712 451 717 448" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+</svg>
