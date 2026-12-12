@@ -1,0 +1,508 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="100%" height="100%">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="noise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="21" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="B" result="roughShape" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="9" result="speck" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.14 0.86" in="speck" result="alphaMask" />
+      <feComposite in="roughShape" in2="alphaMask" operator="in" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g transform="rotate(-3 145 68)">
+    <g filter="url(#crayon-fill)">
+      <rect x="44" y="42" width="206" height="54" rx="22" ry="22" fill="#f5df96" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="40" y="39" width="208" height="54" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="144" y="73" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">不用花、不用種子！</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#crayon-fill)">
+      <rect x="372" y="346" width="260" height="86" rx="28" ry="28" fill="#efe4cb" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="368" y="342" width="264" height="88" rx="28" ry="28" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+      <rect x="375" y="349" width="250" height="74" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-dasharray="6 5" />
+    </g>
+    <text x="500" y="385" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="28" font-weight="800" fill="#4a3b2f">蕨類的生命週期</text>
+    <text x="500" y="413" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="15" font-weight="600" fill="#6b5645">靠孢子繁殖的循環</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-1">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 398 166 C 394 138, 428 128, 450 142 C 464 150, 466 166, 452 170 Z" fill="#b4ada0" />
+      <path d="M 440 169 C 438 152, 462 146, 478 156 C 486 162, 484 170, 470 171 Z" fill="#9c9588" />
+      
+      <path d="M 402 144 C 412 131, 438 131, 448 142 C 436 146, 414 147, 402 144 Z" fill="#84b05c" />
+      <path d="M 442 156 C 450 148, 468 148, 474 156 C 464 159, 450 159, 442 156 Z" fill="#76a34f" />
+
+      
+      <ellipse cx="514" cy="168" rx="34" ry="8" fill="#ab8866" />
+
+      
+      <path d="M 504 154 C 490 146, 476 145, 472 150 C 476 154, 490 154, 504 154 Z" fill="#65a356" />
+      <path d="M 498 140 C 478 130, 456 130, 450 136 C 456 141, 478 141, 498 140 Z" fill="#65a356" />
+      <path d="M 490 125 C 466 113, 438 114, 430 121 C 438 127, 466 126, 490 125 Z" fill="#65a356" />
+      <path d="M 480 110 C 452 98, 420 101, 412 109 C 421 115, 452 112, 480 110 Z" fill="#65a356" />
+      <path d="M 468 96 C 438 86, 406 91, 398 100 C 408 105, 438 100, 468 96 Z" fill="#65a356" />
+      <path d="M 454 84 C 426 78, 398 85, 391 95 C 400 98, 426 90, 454 84 Z" fill="#65a356" />
+      <path d="M 439 76 C 416 74, 395 83, 390 93 C 398 94, 417 84, 439 76 Z" fill="#65a356" />
+      <path d="M 424 73 C 406 75, 393 85, 390 94 C 396 93, 408 82, 424 73 Z" fill="#65a356" />
+      
+      <path d="M 502 146 C 492 128, 482 114, 476 111 C 480 120, 490 134, 502 146 Z" fill="#58944a" />
+      <path d="M 495 131 C 482 110, 468 92, 460 88 C 465 99, 479 116, 495 131 Z" fill="#58944a" />
+      <path d="M 486 116 C 470 92, 452 74, 443 70 C 449 82, 467 100, 486 116 Z" fill="#58944a" />
+      <path d="M 474 102 C 455 78, 435 62, 425 60 C 432 71, 452 88, 474 102 Z" fill="#58944a" />
+      <path d="M 460 90 C 440 69, 419 57, 409 58 C 417 67, 438 80, 460 90 Z" fill="#58944a" />
+      <path d="M 445 81 C 426 65, 407 58, 398 62 C 406 68, 425 76, 445 81 Z" fill="#58944a" />
+      <path d="M 430 76 C 414 66, 399 65, 393 71 C 400 74, 414 75, 430 76 Z" fill="#58944a" />
+
+      
+      
+      <path d="M 508 148 C 492 144, 478 144, 473 148 C 478 151, 492 150, 508 148 Z" fill="#72b362" />
+      <path d="M 507 134 C 486 128, 466 128, 460 133 C 466 137, 486 136, 507 134 Z" fill="#72b362" />
+      <path d="M 507 119 C 480 111, 454 111, 447 117 C 455 122, 480 121, 507 119 Z" fill="#72b362" />
+      <path d="M 508 103 C 478 93, 448 93, 440 100 C 449 105, 478 105, 508 103 Z" fill="#72b362" />
+      <path d="M 510 87 C 480 76, 450 76, 442 83 C 451 89, 480 89, 510 87 Z" fill="#72b362" />
+      <path d="M 514 71 C 486 59, 458 60, 451 67 C 459 73, 486 73, 514 71 Z" fill="#72b362" />
+      <path d="M 521 56 C 496 45, 472 47, 466 54 C 473 59, 496 58, 521 56 Z" fill="#72b362" />
+      <path d="M 530 44 C 510 35, 490 38, 485 45 C 491 48, 510 46, 530 44 Z" fill="#72b362" />
+      
+      <path d="M 510 148 C 526 144, 540 144, 545 148 C 540 151, 526 150, 510 148 Z" fill="#63a154" />
+      <path d="M 510 134 C 531 128, 551 129, 557 134 C 551 138, 531 137, 510 134 Z" fill="#63a154" />
+      <path d="M 510 119 C 537 112, 563 114, 570 120 C 562 124, 537 122, 510 119 Z" fill="#63a154" />
+      <path d="M 511 103 C 541 96, 570 99, 577 106 C 568 110, 541 106, 511 103 Z" fill="#63a154" />
+      <path d="M 513 87 C 543 81, 572 86, 578 93 C 569 96, 543 91, 513 87 Z" fill="#63a154" />
+      <path d="M 517 71 C 545 67, 571 74, 576 81 C 568 83, 545 76, 517 71 Z" fill="#63a154" />
+      <path d="M 523 56 C 548 54, 569 62, 573 69 C 566 70, 548 61, 523 56 Z" fill="#63a154" />
+      <path d="M 532 44 C 551 45, 566 53, 569 60 C 563 60, 550 50, 532 44 Z" fill="#63a154" />
+
+      
+      <path d="M 520 150 C 532 134, 544 121, 551 118 C 546 127, 534 139, 520 150 Z" fill="#5f9c50" />
+      <path d="M 529 136 C 545 117, 562 101, 571 98 C 565 108, 548 123, 529 136 Z" fill="#5f9c50" />
+      <path d="M 540 122 C 560 101, 581 85, 591 83 C 583 94, 562 109, 540 122 Z" fill="#5f9c50" />
+      <path d="M 553 109 C 576 88, 600 74, 611 74 C 601 84, 577 97, 553 109 Z" fill="#5f9c50" />
+      <path d="M 568 98 C 592 80, 616 70, 626 73 C 616 81, 592 89, 568 98 Z" fill="#5f9c50" />
+      <path d="M 584 90 C 606 77, 627 72, 635 78 C 625 83, 605 86, 584 90 Z" fill="#5f9c50" />
+      <path d="M 599 86 C 617 79, 634 79, 640 86 C 632 88, 616 87, 599 86 Z" fill="#5f9c50" />
+      
+      <path d="M 518 156 C 534 150, 550 150, 555 155 C 550 159, 534 158, 518 156 Z" fill="#528c45" />
+      <path d="M 527 143 C 549 135, 573 136, 580 142 C 573 147, 549 145, 527 143 Z" fill="#528c45" />
+      <path d="M 538 129 C 565 120, 594 123, 602 130 C 593 135, 565 131, 538 129 Z" fill="#528c45" />
+      <path d="M 551 116 C 580 107, 611 112, 619 120 C 609 124, 580 119, 551 116 Z" fill="#528c45" />
+      <path d="M 566 105 C 594 98, 622 105, 629 114 C 619 116, 593 108, 566 105 Z" fill="#528c45" />
+      <path d="M 582 97 C 607 94, 630 102, 635 111 C 627 112, 606 101, 582 97 Z" fill="#528c45" />
+      <path d="M 598 93 C 617 94, 634 103, 637 111 C 630 110, 616 99, 598 93 Z" fill="#528c45" />
+
+      
+      <path d="M 528 164 C 540 148, 562 128, 580 132 C 594 135, 598 150, 588 158 C 580 164, 570 158, 574 150 C 564 148, 546 156, 534 166 Z" fill="#7ec26b" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 396 165 C 392 136, 427 125, 449 140 C 463 149, 465 165, 450 169 Z" stroke-width="3.5" />
+      <path d="M 439 168 C 437 151, 461 145, 477 155 C 485 161, 483 169, 469 170 Z" stroke-width="3.2" />
+      <path d="M 403 142 C 414 146, 435 146, 446 141" stroke-width="2.6" />
+      <path d="M 443 155 C 452 158, 465 158, 473 155" stroke-width="2.4" />
+      
+      <path d="M 406 122 Q 412 116 418 122" stroke="#6d8f96" stroke-width="2.4" />
+      <path d="M 420 116 Q 426 110 432 116" stroke="#6d8f96" stroke-width="2.4" />
+      
+      <path d="M 480 168 C 495 161, 534 161, 548 168" stroke-width="3" />
+
+      
+      <path d="M 508 166 C 492 114, 444 62, 388 86" stroke-width="3.6" />
+      <path d="M 503 153 C 489 145, 475 144, 471 149 C 475 153, 489 153, 503 153 Z" stroke-width="2.3" />
+      <path d="M 497 139 C 477 129, 455 129, 449 135 C 455 140, 477 140, 497 139 Z" stroke-width="2.3" />
+      <path d="M 489 124 C 465 112, 437 113, 429 120 C 437 126, 465 125, 489 124 Z" stroke-width="2.3" />
+      <path d="M 479 109 C 451 97, 419 100, 411 108 C 420 114, 451 111, 479 109 Z" stroke-width="2.3" />
+      <path d="M 467 95 C 437 85, 405 90, 397 99 C 407 104, 437 99, 467 95 Z" stroke-width="2.3" />
+      <path d="M 453 83 C 425 77, 397 84, 390 94 C 399 97, 425 89, 453 83 Z" stroke-width="2.2" />
+      <path d="M 438 75 C 415 73, 394 82, 389 92 C 397 93, 416 83, 438 75 Z" stroke-width="2.2" />
+      <path d="M 423 72 C 405 74, 392 84, 389 93 C 395 92, 407 81, 423 72 Z" stroke-width="2" />
+      <path d="M 501 145 C 491 127, 481 113, 475 110 C 479 119, 489 133, 501 145 Z" stroke-width="2.3" />
+      <path d="M 494 130 C 481 109, 467 91, 459 87 C 464 98, 478 115, 494 130 Z" stroke-width="2.3" />
+      <path d="M 485 115 C 469 91, 451 73, 442 69 C 448 81, 466 99, 485 115 Z" stroke-width="2.3" />
+      <path d="M 473 101 C 454 77, 434 61, 424 59 C 431 70, 451 87, 473 101 Z" stroke-width="2.3" />
+      <path d="M 459 89 C 439 68, 418 56, 408 57 C 416 66, 437 79, 459 89 Z" stroke-width="2.3" />
+      <path d="M 444 80 C 425 64, 406 57, 397 61 C 405 67, 424 75, 444 80 Z" stroke-width="2.2" />
+      <path d="M 429 75 C 413 65, 398 64, 392 70 C 399 73, 413 74, 429 75 Z" stroke-width="2" />
+
+      
+      <path d="M 510 166 C 504 106, 508 52, 544 38" stroke-width="3.8" />
+      <path d="M 507 147 C 491 143, 477 143, 472 147 C 477 150, 491 149, 507 147 Z" stroke-width="2.3" />
+      <path d="M 506 133 C 485 127, 465 127, 459 132 C 465 136, 485 135, 506 133 Z" stroke-width="2.3" />
+      <path d="M 506 118 C 479 110, 453 110, 446 116 C 454 121, 479 120, 506 118 Z" stroke-width="2.3" />
+      <path d="M 507 102 C 477 92, 447 92, 439 99 C 448 104, 477 104, 507 102 Z" stroke-width="2.3" />
+      <path d="M 509 86 C 479 75, 449 75, 441 82 C 450 88, 479 88, 509 86 Z" stroke-width="2.3" />
+      <path d="M 513 70 C 485 58, 457 59, 450 66 C 458 72, 485 72, 513 70 Z" stroke-width="2.3" />
+      <path d="M 520 55 C 495 44, 471 46, 465 53 C 472 58, 495 57, 520 55 Z" stroke-width="2.2" />
+      <path d="M 529 43 C 509 34, 489 37, 484 44 C 490 47, 509 45, 529 43 Z" stroke-width="2" />
+      <path d="M 509 147 C 525 143, 539 143, 544 147 C 539 150, 525 149, 509 147 Z" stroke-width="2.3" />
+      <path d="M 509 133 C 530 127, 550 128, 556 133 C 550 137, 530 136, 509 133 Z" stroke-width="2.3" />
+      <path d="M 509 118 C 536 111, 562 113, 569 119 C 561 123, 536 121, 509 118 Z" stroke-width="2.3" />
+      <path d="M 510 102 C 540 95, 569 98, 576 105 C 567 109, 540 105, 510 102 Z" stroke-width="2.3" />
+      <path d="M 512 86 C 542 80, 571 85, 577 92 C 568 95, 542 90, 512 86 Z" stroke-width="2.3" />
+      <path d="M 516 70 C 544 66, 570 73, 575 80 C 567 82, 544 75, 516 70 Z" stroke-width="2.3" />
+      <path d="M 522 55 C 547 53, 568 61, 572 68 C 565 69, 547 60, 522 55 Z" stroke-width="2.2" />
+      <path d="M 531 43 C 550 44, 565 52, 568 59 C 562 59, 549 49, 531 43 Z" stroke-width="2" />
+
+      
+      <path d="M 514 166 C 536 118, 588 74, 639 98" stroke-width="3.6" />
+      <path d="M 519 149 C 531 133, 543 120, 550 117 C 545 126, 533 138, 519 149 Z" stroke-width="2.3" />
+      <path d="M 528 135 C 544 116, 561 100, 570 97 C 564 107, 547 122, 528 135 Z" stroke-width="2.3" />
+      <path d="M 539 121 C 559 100, 580 84, 590 82 C 582 93, 561 108, 539 121 Z" stroke-width="2.3" />
+      <path d="M 552 108 C 575 87, 599 73, 610 73 C 600 83, 576 96, 552 108 Z" stroke-width="2.3" />
+      <path d="M 567 97 C 591 79, 615 69, 625 72 C 615 80, 591 88, 567 97 Z" stroke-width="2.3" />
+      <path d="M 583 89 C 605 76, 626 71, 634 77 C 624 82, 604 85, 583 89 Z" stroke-width="2.2" />
+      <path d="M 598 85 C 616 78, 633 78, 639 85 C 631 87, 615 86, 598 85 Z" stroke-width="2" />
+      <path d="M 517 155 C 533 149, 549 149, 554 154 C 549 158, 533 157, 517 155 Z" stroke-width="2.3" />
+      <path d="M 526 142 C 548 134, 572 135, 579 141 C 572 146, 548 144, 526 142 Z" stroke-width="2.3" />
+      <path d="M 537 128 C 564 119, 593 122, 601 129 C 592 134, 564 130, 537 128 Z" stroke-width="2.3" />
+      <path d="M 550 115 C 579 106, 610 111, 618 119 C 608 123, 579 118, 550 115 Z" stroke-width="2.3" />
+      <path d="M 565 104 C 593 97, 621 104, 628 113 C 618 115, 592 107, 565 104 Z" stroke-width="2.3" />
+      <path d="M 581 96 C 606 93, 629 101, 634 110 C 626 111, 605 100, 581 96 Z" stroke-width="2.2" />
+      <path d="M 597 92 C 616 93, 633 102, 636 110 C 629 109, 615 98, 597 92 Z" stroke-width="2" />
+
+      
+      <path d="M 526 165 C 538 147, 561 126, 580 131 C 594 134, 597 149, 587 157 C 579 163, 569 157, 573 149 C 576 144, 582 145, 582 150" stroke-width="3.6" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="416" y="182" width="172" height="42" rx="18" ry="18" fill="#efe4cc" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="413" y="180" width="174" height="42" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="500" y="208" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">1. 成熟的蕨類</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-2">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 730 330 C 712 311, 697 293, 696 284 C 704 285, 720 302, 738 322 Z" fill="#b7d487" />
+      <path d="M 754 306 C 734 285, 718 265, 717 256 C 726 257, 743 276, 762 298 Z" fill="#b7d487" />
+      <path d="M 778 282 C 758 261, 743 243, 742 234 C 751 235, 767 252, 785 274 Z" fill="#b7d487" />
+
+      
+      <path d="M 739 338 C 760 353, 781 364, 790 363 C 787 355, 767 341, 746 330 Z" fill="#abc97b" />
+      <path d="M 763 314 C 786 330, 809 342, 818 341 C 815 332, 793 317, 770 306 Z" fill="#abc97b" />
+      <path d="M 786 290 C 808 305, 830 315, 839 314 C 836 306, 815 292, 793 282 Z" fill="#abc97b" />
+
+      
+      <circle cx="888" cy="276" r="42" fill="#f7f4eb" />
+      <rect x="914" y="308" width="13" height="34" rx="6" transform="rotate(-42 914 308)" fill="#b87e4b" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 716 352 Q 760 308 806 262" fill="none" stroke-width="3.6" />
+
+      
+      <path d="M 729 329 C 711 310, 696 292, 695 283 C 703 284, 719 301, 737 321 Z" fill="none" stroke-width="2.8" />
+      <path d="M 753 305 C 733 284, 717 264, 716 255 C 725 256, 742 275, 761 297 Z" fill="none" stroke-width="2.8" />
+      <path d="M 777 281 C 757 260, 742 242, 741 233 C 750 234, 766 251, 784 273 Z" fill="none" stroke-width="2.8" />
+
+      
+      <path d="M 738 337 C 759 352, 780 363, 789 362 C 786 354, 766 340, 745 329 Z" fill="none" stroke-width="2.8" />
+      <path d="M 762 313 C 785 329, 808 341, 817 340 C 814 331, 792 316, 769 305 Z" fill="none" stroke-width="2.8" />
+      <path d="M 785 289 C 807 304, 829 314, 838 313 C 835 305, 814 291, 792 281 Z" fill="none" stroke-width="2.8" />
+
+      
+      
+      <circle cx="722" cy="316" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="713" cy="306" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="705" cy="296" r="2.5" fill="#8c4722" stroke="none" />
+      <circle cx="728" cy="311" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="719" cy="301" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="710" cy="292" r="2.5" fill="#8c4722" stroke="none" />
+
+      
+      <circle cx="746" cy="292" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="737" cy="282" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="728" cy="272" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="721" cy="264" r="2.4" fill="#8c4722" stroke="none" />
+      <circle cx="752" cy="287" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="743" cy="277" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="734" cy="267" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="726" cy="260" r="2.4" fill="#8c4722" stroke="none" />
+
+      
+      <circle cx="770" cy="268" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="761" cy="258" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="752" cy="248" r="2.6" fill="#8c4722" stroke="none" />
+      <circle cx="776" cy="263" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="767" cy="253" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="758" cy="244" r="2.6" fill="#8c4722" stroke="none" />
+
+      
+      <circle cx="751" cy="342" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="762" cy="349" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="773" cy="355" r="2.5" fill="#8c4722" stroke="none" />
+      <circle cx="756" cy="336" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="767" cy="343" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="778" cy="350" r="2.5" fill="#8c4722" stroke="none" />
+
+      
+      <circle cx="775" cy="318" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="786" cy="325" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="797" cy="331" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="807" cy="336" r="2.4" fill="#8c4722" stroke="none" />
+      <circle cx="780" cy="312" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="791" cy="319" r="2.8" fill="#8c4722" stroke="none" />
+      <circle cx="802" cy="326" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="811" cy="332" r="2.4" fill="#8c4722" stroke="none" />
+
+      
+      <circle cx="798" cy="294" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="809" cy="300" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="820" cy="306" r="2.6" fill="#8c4722" stroke="none" />
+      <circle cx="803" cy="288" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="814" cy="294" r="2.7" fill="#8c4722" stroke="none" />
+      <circle cx="825" cy="300" r="2.6" fill="#8c4722" stroke="none" />
+
+      
+      <line x1="814" y1="292" x2="848" y2="258" stroke-width="2.2" stroke-dasharray="5 5" />
+      <line x1="817" y1="300" x2="852" y2="298" stroke-width="2.2" stroke-dasharray="5 5" />
+
+      
+      <circle cx="887" cy="275" r="42" fill="none" stroke-width="4" />
+      <rect x="913" y="307" width="13" height="34" rx="6" transform="rotate(-42 913 307)" fill="none" stroke-width="3.5" />
+
+      
+      <circle cx="872" cy="262" r="3" fill="#7a3b18" stroke="none" />
+      <circle cx="886" cy="254" r="2.8" fill="#7a3b18" stroke="none" />
+      <circle cx="902" cy="260" r="3" fill="#7a3b18" stroke="none" />
+      <circle cx="866" cy="276" r="2.8" fill="#7a3b18" stroke="none" />
+      <circle cx="880" cy="271" r="3.2" fill="#7a3b18" stroke="none" />
+      <circle cx="895" cy="274" r="2.8" fill="#7a3b18" stroke="none" />
+      <circle cx="909" cy="275" r="3" fill="#7a3b18" stroke="none" />
+      <circle cx="874" cy="289" r="2.8" fill="#7a3b18" stroke="none" />
+      <circle cx="889" cy="288" r="3.2" fill="#7a3b18" stroke="none" />
+      <circle cx="903" cy="291" r="2.8" fill="#7a3b18" stroke="none" />
+      <circle cx="885" cy="301" r="2.6" fill="#7a3b18" stroke="none" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="716" y="378" width="218" height="42" rx="18" ry="18" fill="#efe4cc" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="713" y="376" width="220" height="42" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="823" y="404" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">2. 葉子背面的孢子</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-3">
+    
+    <g filter="url(#hand-ink)" fill="none" stroke-linecap="round">
+      
+      <path d="M 818 522 C 786 508, 744 532, 704 522 C 686 518, 676 506, 686 498 C 694 492, 704 500, 698 508" stroke="#7da3a8" stroke-width="3.5" />
+      <path d="M 832 554 C 792 544, 742 568, 692 556 C 670 550, 654 558, 646 568" stroke="#8bb0b5" stroke-width="3.5" />
+      <path d="M 804 588 C 768 578, 728 602, 682 594 C 668 591, 662 602, 672 608 C 680 612, 686 604, 680 599" stroke="#7da3a8" stroke-width="3.2" />
+
+      
+      <circle cx="792" cy="534" r="4.5" fill="#8c4722" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 802 532 Q 808 530 813 533" stroke="#8c4722" stroke-width="2" />
+
+      <circle cx="748" cy="528" r="4" fill="#8c4722" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="766" cy="566" r="4.8" fill="#8c4722" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 777 564 Q 784 562 790 565" stroke="#8c4722" stroke-width="2" />
+
+      <circle cx="722" cy="574" r="4.2" fill="#8c4722" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="696" cy="542" r="3.8" fill="#8c4722" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="736" cy="604" r="4.5" fill="#8c4722" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 747 602 Q 754 600 760 603" stroke="#8c4722" stroke-width="2" />
+      <circle cx="672" cy="580" r="4" fill="#8c4722" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="632" y="644" width="208" height="42" rx="18" ry="18" fill="#efe4cc" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="629" y="642" width="210" height="42" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="734" y="670" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">3. 孢子隨風飄走</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-4">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <ellipse cx="212" cy="596" rx="38" ry="11" fill="#ab8866" />
+      
+      <path d="M 212 588 C 202 584, 195 574, 202 567 C 206 563, 211 566, 212 570 C 213 566, 218 563, 222 567 C 229 574, 222 584, 212 588 Z" fill="#73b562" />
+
+      
+      <circle cx="316" cy="564" r="44" fill="#f7f4eb" />
+      <rect x="344" y="596" width="13" height="34" rx="6" transform="rotate(-40 344 596)" fill="#b87e4b" />
+      
+      <path d="M 316 582 C 296 574, 284 552, 297 539 C 304 532, 313 537, 316 544 C 319 537, 328 532, 335 539 C 348 552, 336 574, 316 582 Z" fill="#7ec26b" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 176 595 C 186 586, 236 586, 248 595" fill="none" stroke-width="3" />
+      
+      <path d="M 211 587 C 201 583, 194 573, 201 566 C 205 562, 210 565, 211 569 C 212 565, 217 562, 221 566 C 228 573, 221 583, 211 587 Z" fill="none" stroke-width="3" />
+      <path d="M 207 586 Q 204 595 202 601" fill="none" stroke-width="2" />
+      <path d="M 211 587 Q 211 596 210 603" fill="none" stroke-width="2" />
+      <path d="M 215 586 Q 218 595 220 601" fill="none" stroke-width="2" />
+
+      
+      <line x1="226" y1="566" x2="274" y2="546" stroke-width="2.2" stroke-dasharray="5 5" />
+      <line x1="222" y1="588" x2="276" y2="584" stroke-width="2.2" stroke-dasharray="5 5" />
+
+      
+      <circle cx="315" cy="563" r="44" fill="none" stroke-width="4" />
+      <rect x="343" y="595" width="13" height="34" rx="6" transform="rotate(-40 343 595)" fill="none" stroke-width="3.5" />
+
+      
+      <path d="M 315 581 C 295 573, 283 551, 296 538 C 303 531, 312 536, 315 543 C 318 536, 327 531, 334 538 C 347 551, 335 573, 315 581 Z" fill="none" stroke-width="3.2" />
+      
+      <circle cx="308" cy="555" r="2.2" fill="#4a3b2f" stroke="none" />
+      <circle cx="322" cy="555" r="2.2" fill="#4a3b2f" stroke="none" />
+      <path d="M 312 561 Q 315 565 318 561" fill="none" stroke-width="2.2" />
+      
+      <path d="M 307 578 Q 303 589 300 597" fill="none" stroke-width="2.2" />
+      <path d="M 312 580 Q 310 591 309 600" fill="none" stroke-width="2.2" />
+      <path d="M 318 580 Q 319 591 320 600" fill="none" stroke-width="2.2" />
+      <path d="M 323 578 Q 327 589 330 597" fill="none" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="176" y="644" width="180" height="42" rx="18" ry="18" fill="#efe4cc" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="173" y="642" width="182" height="42" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="264" y="670" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">4. 心形小植物</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-5">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <ellipse cx="182" cy="336" rx="44" ry="12" fill="#ab8866" />
+      
+      <path d="M 182 328 C 158 318, 146 294, 160 280 C 168 272, 178 278, 182 286 C 186 278, 196 272, 204 280 C 218 294, 206 318, 182 328 Z" fill="#73b562" />
+      
+      <path d="M 178 292 C 176 264, 180 232, 196 226 C 210 221, 218 234, 210 245 C 204 252, 194 248, 196 240 C 190 246, 186 266, 187 292 Z" fill="#63a854" />
+      <ellipse cx="174" cy="264" rx="10" ry="4.5" transform="rotate(-24 174 264)" fill="#78bd68" />
+      
+      <path d="M 134 258 C 134 258, 124 272, 124 279 C 124 285, 129 289, 134 289 C 139 289, 144 285, 144 279 C 144 272, 134 258, 134 258 Z" fill="#6ab5db" />
+      <path d="M 232 266 C 232 266, 223 279, 223 285 C 223 290, 227 294, 232 294 C 237 294, 241 290, 241 285 C 241 279, 232 266, 232 266 Z" fill="#6ab5db" />
+      <path d="M 158 302 C 158 302, 152 310, 152 314 C 152 318, 155 320, 158 320 C 161 320, 164 318, 164 314 C 164 310, 158 302, 158 302 Z" fill="#6ab5db" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 138 335 C 152 325, 212 325, 226 335" fill="none" stroke-width="3" />
+      <path d="M 172 325 Q 169 334 167 341" fill="none" stroke-width="2.2" />
+      <path d="M 181 327 Q 181 336 180 343" fill="none" stroke-width="2.2" />
+      <path d="M 190 325 Q 193 334 195 341" fill="none" stroke-width="2.2" />
+
+      
+      <path d="M 181 327 C 157 317, 145 293, 159 279 C 167 271, 177 277, 181 285 C 185 277, 195 271, 203 279 C 217 293, 205 317, 181 327 Z" fill="none" stroke-width="3.4" />
+
+      
+      <path d="M 181 288 C 178 260, 181 230, 196 225 C 209 221, 216 233, 209 243 C 204 250, 195 247, 196 240 C 197 235, 202 235, 203 239" fill="none" stroke-width="3.6" />
+      <ellipse cx="173" cy="263" rx="10" ry="4.5" transform="rotate(-24 173 263)" fill="none" stroke-width="2.8" />
+
+      
+      <path d="M 133 257 C 133 257, 123 271, 123 278 C 123 284, 128 288, 133 288 C 138 288, 143 284, 143 278 C 143 271, 133 257, 133 257 Z" fill="none" stroke-width="3" />
+      <path d="M 231 265 C 231 265, 222 278, 222 284 C 222 289, 226 293, 231 293 C 236 293, 240 289, 240 284 C 240 278, 231 265, 231 265 Z" fill="none" stroke-width="3" />
+      <path d="M 157 301 C 157 301, 151 309, 151 313 C 151 317, 154 319, 157 319 C 160 319, 163 317, 163 313 C 163 309, 157 301, 157 301 Z" fill="none" stroke-width="2.6" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="66" y="366" width="232" height="42" rx="18" ry="18" fill="#efe4cc" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="63" y="364" width="234" height="42" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="180" y="392" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">5. 有水時長出新蕨類</text>
+  </g>
+
+  
+  
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 614 134 Q 708 154 758 214" />
+    <path d="M 741 209 L 760 216 L 757 196" fill="#c97a40" />
+
+    
+    <path d="M 836 422 Q 834 474 802 512" />
+    <path d="M 803 494 L 800 514 L 819 508" fill="#c97a40" />
+
+    
+    <path d="M 612 634 Q 500 668 388 634" />
+    <path d="M 405 628 L 386 633 L 399 647" fill="#c97a40" />
+
+    
+    <path d="M 196 512 Q 164 474 164 422" />
+    <path d="M 154 438 L 164 420 L 174 438" fill="#c97a40" />
+
+    
+    <path d="M 240 214 Q 290 154 386 134" />
+    <path d="M 371 147 L 388 133 L 367 127" fill="#c97a40" />
+  </g>
+</svg>

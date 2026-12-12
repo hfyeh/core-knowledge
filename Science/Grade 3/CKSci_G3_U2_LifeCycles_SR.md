@@ -1,6 +1,6 @@
 # 生命週期、特徵與變異 (Life Cycles, Traits, and Variations)
 
-<!-- figure: cover -->
+![河馬媽媽和牠的寶寶](images/U2_LifeCycles/cover-hippo-mother-baby.jpg)
 
 ---
 
@@ -35,7 +35,9 @@
 
 就像所有的生物一樣，北極熊一生中也會不斷生長和改變。
 
-<!-- figure -->
+![北極熊媽媽和兩隻小熊](images/U2_LifeCycles/polar-bear-cubs.jpg)
+
+*圖 1.1：北極熊媽媽和小熊：小熊會長大，變得和媽媽一樣。*
 
 <!-- pdf page 8 -->
 ### 老鼠的生命週期（Life Cycle of a Mouse）
@@ -48,7 +50,9 @@
 
 **生長——成年期：**當老鼠成熟時，牠們就成為成年鼠。牠們會尋找配偶進行繁殖，並建立自己的家庭。
 
-<!-- figure -->
+![一隻家鼠](images/U2_LifeCycles/house-mouse.jpg)
+
+*圖 1.2：家鼠長大得很快，幾個星期就能生下自己的寶寶。*
 
 <!-- pdf page 9 -->
 **繁殖：**成年老鼠交配以生出新的小老鼠。產生新幼體的過程稱為**繁殖（reproduction）**。老鼠必須完全發育成熟為成年個體後才能繁殖。不過，成年雌鼠並不會一直繁殖下去。隨著年齡增長，牠們會失去繁殖能力。
@@ -59,7 +63,9 @@
 
 當科學家製作生命週期的模型時，他們通常會將它畫成圓形，以展示動物在生命週期中是如何變化的。這個模型展示了生命週期如何在一個物種中循環往復。
 
-<!-- figure -->
+![老鼠的生命週期：出生、青少年期、成年期、繁殖](images/U2_LifeCycles/mouse-life-cycle.svg)
+
+*圖 1.3：老鼠的生命週期：出生、長大、繁殖，一再重複。*
 
 <!-- pdf page 10 -->
 ### 雞的生命週期（Life Cycle of a Chicken）
@@ -74,7 +80,9 @@
 
 成年的公雞和母雞配對可以繁育後代。母雞產卵。親代會保護雞蛋並保持蛋的溫暖，直到牠們準備好孵化。
 
-<!-- figure -->
+![雞的生命週期：蛋、破殼而出、幼雛、成年雞、母雞產卵](images/U2_LifeCycles/chicken-life-cycle.svg)
+
+*圖 1.4：雞的生命週期從一顆蛋開始。*
 
 <!-- pdf page 11 -->
 ### 蝴蝶的生命週期：變態（Life Cycle of a Butterfly: Metamorphosis）
@@ -91,7 +99,9 @@
 
 **第 4 階段：**蝴蝶從蝶蛹中破蛹而出。牠是一隻成蟲。成年蝴蝶交配並產卵。
 
-<!-- figure -->
+![帝王斑蝶的變態：卵、幼蟲、蛹、成蟲](images/U2_LifeCycles/butterfly-metamorphosis.svg)
+
+*圖 1.5：蝴蝶的變態：卵、幼蟲（毛毛蟲）、蛹、成蟲。*
 
 <!-- pdf page 12 -->
 ### 青蛙的生命週期：變態（Life Cycle of a Frog: Metamorphosis）
@@ -106,7 +116,9 @@
 
 **第 4 階段：**一旦完全長大成為成體，青蛙就可以尋找配偶並繁殖。雌蛙產卵。在生命週期的終點，青蛙會死亡，但牠們的後代會延續這個週期。
 
-<!-- figure -->
+![青蛙的生命週期：卵、蝌蚪、長出後腿、長出前腿、青蛙](images/U2_LifeCycles/frog-life-cycle.svg)
+
+*圖 1.6：青蛙的變態：從水裡的卵和蝌蚪，變成能上岸的青蛙。*
 
 ---
 
@@ -126,7 +138,11 @@
 
 植物就像動物一樣也擁有生命週期。照片中的兩株植物處於不同的生命週期階段。
 
-<!-- figure -->
+![結了果實的草莓植株](images/U2_LifeCycles/strawberry-plant.jpg)
+
+![草莓的花](images/U2_LifeCycles/strawberry-flower.jpg)
+
+*圖 2.1：草莓植株：開花（右）之後結出果實（左）。*
 
 <!-- pdf page 14 -->
 ### 開花植物的生命週期（Life Cycle of a Flowering Plant）
@@ -137,7 +153,9 @@
 
 所有果實都含有**種子（seed）**。果實通常嚐起來和聞起來都很棒。動物會吃下某些種類的果實並傳播種子。其他種類的果實則會從植物上掉落到地面。無論哪種方式，種子最終都會落入土壤中。
 
-<!-- figure -->
+![切開的火龍果，裡面有許多黑色小種子](images/U2_LifeCycles/dragonfruit-seeds.jpg)
+
+*圖 2.2：切開的果實裡有許多種子。*
 
 <!-- pdf page 15 -->
 > **詞彙（Vocabulary）：**
@@ -151,7 +169,9 @@
 
 當花朵授粉後，種子就開始生長。這時花朵已經完成了它的任務！花瓣開始脫落。圍繞在種子周圍的植物部位開始生長並成熟，這就是果實。果實能保護種子。
 
-<!-- figure -->
+![開花植物的生命週期：種子、萌芽、長大、開花、授粉、結果實](images/U2_LifeCycles/flowering-plant-life-cycle.svg)
+
+*圖 2.3：開花植物的生命週期：種子長成植物，開花、授粉後結出有種子的果實。*
 
 <!-- pdf page 16 -->
 ### 蕨類的生命週期（Life Cycle of a Fern）
@@ -164,7 +184,9 @@
 
 當植株長成成熟的蕨類時，葉片下方就會形成孢子。
 
-<!-- figure -->
+![蕨類葉片背面一排排褐色的孢子堆](images/U2_LifeCycles/fern-spores.jpg)
+
+*圖 2.4：蕨類葉片背面的褐色小點，裡面裝滿了孢子。*
 
 <!-- pdf page 17 -->
 > **詞彙（Vocabulary）：** **孢子**（spore，名詞）：某些無花植物上能夠長成新植物的微小構造。
@@ -175,7 +197,9 @@
 
 當有水存在時，繁殖細胞會結合在一起形成一株新的蕨類植物。這株植物將長成成熟的蕨類。
 
-<!-- figure -->
+![蕨類的生命週期：成熟的蕨類、孢子、隨風飄走、心形小植物、新蕨類](images/U2_LifeCycles/fern-life-cycle.svg)
+
+*圖 2.5：蕨類不開花、不結種子，靠孢子繁殖。*
 
 <!-- pdf page 18 -->
 ### 古代與現代植物（Ancient and Modern Plants）
@@ -188,7 +212,11 @@
 
 蘭花可能可以追溯到 1 億年前開花植物的大爆發時期。
 
-<!-- figure -->
+![古代蕨類的化石](images/U2_LifeCycles/fern-fossil.jpg)
+
+![一種野生蘭花](images/U2_LifeCycles/orchid.jpg)
+
+*圖 2.6：古代蕨類的化石（上）和今天的蘭花（下）。*
 
 ---
 
@@ -204,7 +232,9 @@
 
 相同種類的樹木並非完全相同。
 
-<!-- figure -->
+![果園裡的蘋果樹](images/U2_LifeCycles/apple-orchard.jpg)
+
+*圖 3.1：同一個果園裡的蘋果樹，高矮和形狀都不太一樣。*
 
 <!-- pdf page 20 -->
 ### 個體擁有特徵（Individuals Have Traits）
@@ -219,7 +249,9 @@
 
 這些雞擁有相似的特徵，但牠們也各不相同。
 
-<!-- figure -->
+![母雞和小雞](images/U2_LifeCycles/hens-and-chicks.jpg)
+
+*圖 3.2：母雞和小雞：相似，但不完全一樣。*
 
 <!-- pdf page 21 -->
 ### 動物子代從親代遺傳特徵（Animal Offspring Inherit Traits from Their Parents）
@@ -236,7 +268,11 @@
 
 黑冠鶴的後代從親代遺傳了長腿。後代幼鳥與親代成鳥擁有相似的特徵，但幼鳥看起來並不完全像任何一方親代。
 
-<!-- figure -->
+![河馬媽媽和寶寶](images/U2_LifeCycles/cover-hippo-mother-baby.jpg)
+
+![冠鶴](images/U2_LifeCycles/grey-crowned-crane.jpg)
+
+*圖 3.3：河馬寶寶像媽媽（上）；冠鶴的長腿也會傳給後代（下）。*
 
 <!-- pdf page 22 -->
 ### 植物從親代遺傳特徵（Plants Inherit Traits from Their Parents）
@@ -249,7 +285,9 @@
 
 每顆豌豆都是豌豆植株的種子。每顆種子都能長成一株後代植株。
 
-<!-- figure -->
+![孟德爾的豌豆：白花和紫花雜交，後代全開紫花，再下一代又出現白花](images/U2_LifeCycles/mendel-peas.svg)
+
+*圖 3.4：孟德爾的豌豆：白花在第二代消失，到第三代又出現了。*
 
 <!-- pdf page 23 -->
 其他植物也展現出與孟德爾在豌豆中所發現的相似遺傳模式。後代與親代相似，但並不完全相同。例如，這些照片展示了稱為紫茉莉（four o’clocks）的開花植物。牠們之所以得名，是因為牠們通常在大約下午四點左右開花。不同紫茉莉植株的花朵可能具有不同的深淺色調和顏色。
@@ -258,7 +296,9 @@
 
 如果一株開粉紅色花的植物與另一株開白色花的植物繁殖，後代可能是紅色、白色或粉紅色的！有時後代看起來與親代大不相同。後代的花朵甚至可以有條紋或是多彩的。特徵是以不同的模式從親代遺傳而來的。
 
-<!-- figure -->
+![開出不同顏色花朵的紫茉莉](images/U2_LifeCycles/four-oclock-colors.jpg)
+
+*圖 3.5：紫茉莉：同一種植物可以開出不同顏色的花。*
 
 <!-- pdf page 24 -->
 ### 兄弟姊妹遺傳相似的特徵（Siblings Inherit Similar Traits）
@@ -277,7 +317,9 @@
 
 這些小狗是手足。牠們看起來很像，但毛色略有不同，臉型也不一樣。
 
-<!-- figure -->
+![一窩小狗手足](images/U2_LifeCycles/puppy-siblings.jpg)
+
+*圖 3.6：小狗手足看起來很像，但毛色和臉不完全一樣。*
 
 <!-- pdf page 25 -->
 ### 手足很少是一模一樣的（Siblings Are Rarely Identical）
@@ -294,7 +336,9 @@
 
 同時出生的手足也可能遺傳不同的特徵。有時雙胞胎或三胞胎看起來差異非常大，以至於你根本看不出牠們是有親緣關係的！
 
-<!-- figure -->
+![九帶犰狳](images/U2_LifeCycles/armadillo.jpg)
+
+*圖 3.7：九帶犰狳通常一次生下四隻長得一模一樣的寶寶。*
 
 <!-- pdf page 26 -->
 ### 特徵在家族與物種內各有所異（Traits Vary Within Families and Within Species）
@@ -312,7 +356,11 @@
 
 一隻林鴛鴦（左）和一隻家鳳頭鴨（右）。牠們都是鴨子，因此擁有相似的特徵。但牠們是不同的物種，所以牠們的某些特徵非常不同。
 
-<!-- figure -->
+![林鴛鴦](images/U2_LifeCycles/wood-duck.jpg)
+
+![家鳳頭鴨](images/U2_LifeCycles/crested-duck.jpg)
+
+*圖 3.8：林鴛鴦（上）和家鳳頭鴨（下）：都是鴨子，但是不同的物種。*
 
 ---
 
@@ -332,7 +380,9 @@
 
 許多家庭構成了皇帝企鵝的族群。
 
-<!-- figure -->
+![皇帝企鵝的族群](images/U2_LifeCycles/emperor-penguins.jpg)
+
+*圖 4.1：皇帝企鵝的族群。*
 
 <!-- pdf page 28 -->
 皮特所在族群中的企鵝與同一地區的其他族群生活在一起。牠們與浮游生物、魚類、魷魚、海豹、藻類和虎鯨的族群共同生活。這個地方的所有族群都相互作用。「相互作用」意味著彼此相互影響。
@@ -343,7 +393,9 @@
 
 企鵝族群和海豹族群在南極洲共享同一個生態系統。
 
-<!-- figure -->
+![威德爾海豹](images/U2_LifeCycles/weddell-seal.jpg)
+
+*圖 4.2：威德爾海豹和皇帝企鵝都生活在南極洲。*
 
 <!-- pdf page 29 -->
 ### 特徵在族群內存在變異（Traits Vary Within Populations）
@@ -354,7 +406,9 @@
 
 粉紅色的螽斯停留在綠葉上時更容易被吃掉，因此牠們繁殖的機會比綠色螽斯小。
 
-<!-- figure -->
+![綠色螽斯和粉紅色螽斯在綠葉和粉紅花上](images/U2_LifeCycles/katydid-colors.svg)
+
+*圖 4.3：顏色和周圍一樣的螽斯，比較不容易被找到。*
 
 <!-- pdf page 30 -->
 ### 特徵在族群內與跨物種間的變異（Traits Vary Within Populations and Across Species）
@@ -365,7 +419,9 @@
 
 對於需要用腳抓取獵物的鷹來說，擁有與紅鶴形狀相同的腳會是一種優勢嗎？
 
-<!-- figure -->
+![紅鶴長長的腳](images/U2_LifeCycles/flamingo-legs.jpg)
+
+*圖 4.4：紅鶴有長長的腳和有蹼的腳掌。*
 
 <!-- pdf page 31 -->
 ### 族群內與跨物種間更多的特徵變異（More Trait Variation in Populations and Across Species）
@@ -378,7 +434,9 @@
 
 高度是巨人柱仙人掌中存在變異的一種特徵。巨人柱仙人掌生長非常緩慢。經過許多年，牠們可以長到 60 英呎高！即使年齡相同，有些巨人柱也能長得比其他巨人柱更高。高大的巨人柱比矮小的巨人柱擁有更長的根。下雨時，根較長的巨人柱比根較短的巨人柱能收集更多的水。收集更多水分的巨人柱在沙漠中存活的機會更大。
 
-<!-- figure -->
+![高的巨人柱根比較長，下雨時喝到比較多水](images/U2_LifeCycles/saguaro-roots.svg)
+
+*圖 4.5：巨人柱的根很淺但伸得很遠；高的那株根比較長。*
 
 <!-- pdf page 32 -->
 ### 特徵在物種內存在變異（Traits Vary Within Species）
@@ -391,7 +449,11 @@
 
 同一物種的三隻青蛙具有各不相同的特徵。
 
-<!-- figure -->
+![林蛙](images/U2_LifeCycles/wood-frog-1.jpg)
+
+![另一隻林蛙](images/U2_LifeCycles/wood-frog-2.jpg)
+
+*圖 4.6：同一種林蛙，花紋和顏色略有不同。*
 
 ---
 
@@ -411,7 +473,9 @@
 
 某些環境中的蝦子比其他環境多。生活在這些區域的紅鶴，羽毛顏色會比其他紅鶴更深。這就是環境如何影響紅鶴羽毛顏色的方式。某些特徵會因為個體生活的地方不同而發生變異。紅鶴的顏色特徵並不完全是由遺傳決定的。
 
-<!-- figure -->
+![羽毛顏色很深的紅鶴](images/U2_LifeCycles/flamingo-pink.jpg)
+
+*圖 5.1：紅鶴吃的蝦愈多，羽毛的顏色就愈深。*
 
 <!-- pdf page 34 -->
 ### 生物的體重會受到環境影響（A Living Thing’s Weight Can Be Affected by the Environment）
@@ -424,7 +488,9 @@
 
 由於這隻貓生活在室內，牠不會自己捕食。牠也不像在戶外那樣經常跳躍、攀爬或奔跑。貓的主人提供的食物超過了貓的需要。結果，這隻貓的體重很重。這隻貓的體重就是一種因環境而變化的特徵。
 
-<!-- figure -->
+![一隻胖胖的貓](images/U2_LifeCycles/fat-cat.jpg)
+
+*圖 5.2：這隻貓變胖，是因為環境：吃得多、動得少。*
 
 <!-- pdf page 35 -->
 獼猴（macaque）是一種猴子。牠的自然環境是亞洲的叢林。然而，許多獼猴族群已經進入了人類的城市。
@@ -433,7 +499,9 @@
 
 叢林中的猴子在樹木之間穿梭跳躍，非常活躍。但城市對猴子來說是一個全新的環境。現在，牠們能找到並吃人類吃的食物。這些食物對牠們來說並不健康。生活在城市的猴子往往比生活在野外的猴子更重。
 
-<!-- figure -->
+![獼猴](images/U2_LifeCycles/macaque.jpg)
+
+*圖 5.3：獼猴。*
 
 <!-- pdf page 36 -->
 ### 生物的行為會受到環境影響（A Living Thing’s Behavior Can Be Affected by the Environment）
@@ -448,7 +516,9 @@
 
 狐獴在地下挖洞。牠們的地洞能幫助牠們免受掠食者的傷害，並在炎熱的環境中保持涼爽。
 
-<!-- figure -->
+![站在地洞口的狐獴](images/U2_LifeCycles/meerkat.jpg)
+
+*圖 5.4：狐獴站在地洞口站崗。*
 
 <!-- pdf page 37 -->
 土撥鼠（草原犬鼠）是另一種會根據環境條件而改變行為特徵的動物。土撥鼠是在地下打洞的小型齧齒動物。就像狐獴一樣，土撥鼠透過生活在大群體中來學習。土撥鼠首先學習，然後互相傳授該吃什麼以及在哪裡尋找食物。
@@ -459,7 +529,9 @@
 
 土撥鼠利用地道系統來尋求庇護和生存。
 
-<!-- figure -->
+![土撥鼠的地道：相連的通道和房間](images/U2_LifeCycles/prairie-dog-burrow.svg)
+
+*圖 5.5：土撥鼠一起住在相連的地道裡。*
 
 <!-- pdf page 38 -->
 ### 環境會影響植物的特徵（Environment Can Affect a Plant’s Traits）
@@ -472,7 +544,9 @@
 
 當某些區域積水過多時，植物的根部可能無法獲得足夠的氧氣。
 
-<!-- figure -->
+![同一種植物在水太少、剛剛好、水太多時的樣子](images/U2_LifeCycles/plant-water.svg)
+
+*圖 5.6：水太少、剛剛好、水太多：同一種植物長得不一樣。*
 
 ---
 
@@ -494,7 +568,9 @@
 
 融入環境的狐狸更容易捕獲獵物並生存下來。
 
-<!-- figure -->
+![雪地裡全身雪白的北極狐](images/U2_LifeCycles/arctic-fox.jpg)
+
+*圖 6.1：北極狐雪白的毛和雪地融為一體。*
 
 <!-- pdf page 40 -->
 ### 有助生存的特徵（Helpful Traits）
@@ -507,7 +583,7 @@
 
 大地雀擁有厚實強健的喙，有助於牠咬碎堅硬的種子。
 
-<!-- figure -->
+<ck-lab src="images/U2_LifeCycles/labs/L1_beaks.js" poster="images/U2_LifeCycles/labs/L1_beaks_preview.webp" title="動手做：哪一種喙最好用？"></ck-lab>
 
 <!-- pdf page 41 -->
 ### 有益還是有害？取決於環境！（Helpful or Not? It Depends on the Environment!）
@@ -516,7 +592,9 @@
 
 天生長腿的土撥鼠在地面上可能比牠的手足跑得更快。這有助於逃離掠食者。但土撥鼠是躲在狹小的地洞中躲避掠食者的。如果牠的腿更長，在狹窄的地洞空間內可能就不太好移動。長腿土撥鼠的地洞需要有更大的開口，掠食者就能更容易進入那個洞穴。因此，長腿的土撥鼠可能更容易被掠食者抓到。
 
-<!-- figure -->
+![短腿和長腿土撥鼠在地面上跑和躲進地洞的比較](images/U2_LifeCycles/prairie-dog-legs.svg)
+
+*圖 6.2：長腿跑得快，但洞口要比較大——同一個特徵，好不好要看環境。*
 
 <!-- pdf page 42 -->
 ### 某些特徵有助於繁殖（Some Traits Help Reproduction）
@@ -529,7 +607,9 @@
 
 印加燕鷗的白色鬍子有助於吸引配偶。
 
-<!-- figure -->
+![印加燕鷗](images/U2_LifeCycles/inca-tern.jpg)
+
+*圖 6.3：印加燕鷗的白色「鬍子」。*
 
 <!-- pdf page 43 -->
 ### 植物中有助生存的特徵（Helpful Traits in Plants）
@@ -544,7 +624,9 @@
 
 像圓柱仙人掌這樣的沙漠植物利用鋒利的刺來保護自己免受口渴動物的傷害。
 
-<!-- figure -->
+![長滿刺的圓柱仙人掌](images/U2_LifeCycles/cholla.jpg)
+
+*圖 6.4：圓柱仙人掌用尖刺保護自己。*
 
 <!-- pdf page 44 -->
 ### 特徵也可能成為劣勢（A Trait Can Be a Disadvantage）
@@ -555,7 +637,9 @@
 
 像這隻短吻鱷這樣的白化動物很難在牠們的環境中隱藏自己。
 
-<!-- figure -->
+![白化短吻鱷](images/U2_LifeCycles/albino-alligator.jpg)
+
+*圖 6.5：白化短吻鱷很難把自己藏起來。*
 
 ---
 
@@ -571,7 +655,9 @@
 
 長頸鹿的長腿和長脖子在開闊的草原上是有益的特徵。在茂密的森林中，這些相同的特徵可能會威脅到生存。
 
-<!-- figure -->
+![草原上的長頸鹿](images/U2_LifeCycles/giraffe.jpg)
+
+*圖 7.1：長頸鹿的長腿和長脖子適合開闊的草原。*
 
 <!-- pdf page 46 -->
 ### 環境改變會影響生存（Environmental Changes Affect Survival）
@@ -586,7 +672,9 @@
 
 > **詞彙（Vocabulary）：** **偽裝**（camouflage，名詞）：幫助生物融入周圍環境的顏色或圖案。
 
-<!-- figure -->
+![淺色樹皮上的一隻黑色樺尺蛾和一隻幾乎看不見的淺色樺尺蛾](images/U2_LifeCycles/peppered-moths.svg)
+
+*圖 7.2：你找到幾隻蛾？淺色蛾停在淺色樹皮上幾乎看不見。*
 
 <!-- pdf page 47 -->
 科學家長期以來一直在爭論這種蛾。有些（但不是所有）科學家提出了關於牠們的一種可能性。
@@ -603,7 +691,7 @@
 
 燃煤工廠造成的污染改變了樺尺蛾的棲息地。淺色蛾不再能夠隱藏在覆蓋著煤灰的樹上。
 
-<!-- figure -->
+<ck-lab src="images/U2_LifeCycles/labs/L2_moth.js" poster="images/U2_LifeCycles/labs/L2_moth_preview.webp" title="動手做：樺尺蛾和樹的顏色"></ck-lab>
 
 <!-- pdf page 48 -->
 ### 氣候與大象（Climate and Elephants）
@@ -616,7 +704,9 @@
 
 過去，長毛象憑藉長毛、多餘的脂肪和較小的耳朵，在惡劣的氣候中生存下來。
 
-<!-- figure -->
+![非洲象和長毛象的耳朵、毛和脂肪比較](images/U2_LifeCycles/elephant-mammoth.svg)
+
+*圖 7.3：大耳朵散熱，長毛和脂肪保暖。*
 
 <!-- pdf page 49 -->
 ### 人類探險家與渡渡鳥（Human Explorers and Dodo Birds）
@@ -629,7 +719,9 @@
 
 有時，當新物種到來時，某個物種無法適應環境的改變。
 
-<!-- figure -->
+![畫家薩弗里畫的渡渡鳥](images/U2_LifeCycles/dodo-savery.jpg)
+
+*圖 7.4：畫家薩弗里在 1626 年左右畫的渡渡鳥。*
 
 <!-- pdf page 50 -->
 ### 融冰與北極熊（Melting Ice and Polar Bears）
@@ -642,7 +734,9 @@
 
 北極熊的特徵並不適應在冰面大幅減少的情況下生活。
 
-<!-- figure -->
+![海冰上的北極熊](images/U2_LifeCycles/polar-bears-sea-ice.jpg)
+
+*圖 7.5：北極熊需要海冰才能捕獵。*
 
 ---
 

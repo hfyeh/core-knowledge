@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760">
+  <defs>
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="14" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="noise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="hand-drawn" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-wash" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="21" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    <circle cx="535" cy="375" r="240" fill="none" stroke="#dccbb2" stroke-width="4.5" stroke-dasharray="12 9" />
+    
+    <ellipse cx="537" cy="377" rx="134" ry="56" fill="#f5ead4" filter="url(#crayon-wash)" />
+    <ellipse cx="535" cy="375" rx="134" ry="56" fill="none" stroke="#8f7860" stroke-width="3" />
+  </g>
+
+  
+  <text x="535" y="384" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="700" fill="#4a3b2f" letter-spacing="1">老鼠的生命週期</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <g>
+      <path d="M 658 153 Q 732 184 776 244 L 787 235 L 786 266 L 757 259 L 767 251 Q 724 195 653 165 Z" fill="#e5975c" filter="url(#crayon-wash)" />
+      <path d="M 656 151 Q 730 182 774 242 L 785 233 L 784 264 L 755 257 L 765 249 Q 722 193 651 163 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g>
+      <path d="M 792 464 Q 754 536 684 584 L 692 595 L 661 593 L 672 565 L 679 575 Q 744 529 780 459 Z" fill="#e5975c" filter="url(#crayon-wash)" />
+      <path d="M 790 462 Q 752 534 682 582 L 690 593 L 659 591 L 670 563 L 677 573 Q 742 527 778 457 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g>
+      <path d="M 404 592 Q 332 554 286 482 L 274 490 L 277 459 L 305 470 L 295 476 Q 339 544 409 580 Z" fill="#e5975c" filter="url(#crayon-wash)" />
+      <path d="M 402 590 Q 330 552 284 480 L 272 488 L 275 457 L 303 468 L 293 474 Q 337 542 407 578 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g>
+      <path d="M 284 264 Q 324 192 396 156 L 389 144 L 419 150 L 405 177 L 400 166 Q 333 201 295 270 Z" fill="#e5975c" filter="url(#crayon-wash)" />
+      <path d="M 282 262 Q 322 190 394 154 L 387 142 L 417 148 L 403 175 L 398 164 Q 331 199 293 268 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 465 98 Q 537 78 609 98 Q 590 116 537 116 Q 484 116 465 98 Z" fill="#cfa256" filter="url(#crayon-wash)" />
+
+    
+    <ellipse cx="497" cy="98" rx="18" ry="11" transform="rotate(-12 497 98)" fill="#f5a6a6" filter="url(#crayon-wash)" />
+    <ellipse cx="495" cy="97" rx="18" ry="11" transform="rotate(-12 495 97)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 477 101 Q 467 103 465 97" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 501 93 Q 505 96 509 93" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="512" cy="95" r="1.8" fill="#4a3b2f" />
+
+    
+    <ellipse cx="527" cy="87" rx="17" ry="10.5" transform="rotate(8 527 87)" fill="#f7b2b2" filter="url(#crayon-wash)" />
+    <ellipse cx="525" cy="86" rx="17" ry="10.5" transform="rotate(8 525 86)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 530 83 Q 534 86 538 83" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="541" cy="86" r="1.8" fill="#4a3b2f" />
+
+    
+    <ellipse cx="556" cy="92" rx="18" ry="11" transform="rotate(-8 556 92)" fill="#f5a6a6" filter="url(#crayon-wash)" />
+    <ellipse cx="554" cy="91" rx="18" ry="11" transform="rotate(-8 554 91)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 543 88 Q 547 91 551 88" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="538" cy="91" r="1.8" fill="#4a3b2f" />
+
+    
+    <ellipse cx="580" cy="100" rx="17" ry="10.5" transform="rotate(14 580 100)" fill="#f7b2b2" filter="url(#crayon-wash)" />
+    <ellipse cx="578" cy="99" rx="17" ry="10.5" transform="rotate(14 578 99)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 595 103 Q 604 105 606 99" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 567 96 Q 571 99 575 96" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="563" cy="98" r="1.8" fill="#4a3b2f" />
+
+    
+    <path d="M 455 98 Q 463 138 537 138 Q 611 138 619 98 Q 586 112 537 112 Q 488 112 455 98 Z" fill="#e7c37d" filter="url(#crayon-wash)" />
+    <path d="M 453 96 Q 461 136 535 136 Q 609 136 617 96 Q 584 110 535 110 Q 486 110 453 96 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+    
+    <path d="M 472 115 Q 535 126 598 114" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 484 125 Q 535 132 586 124" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 464 104 L 450 110 M 607 104 L 621 111" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <rect x="422" y="146" width="226" height="58" rx="18" fill="#fffaf0" filter="url(#crayon-wash)" />
+    <rect x="420" y="144" width="226" height="58" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <text x="533" y="169" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">出生</text>
+  <text x="533" y="192" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e4b3b">幼鼠無毛、閉眼，靠母乳長大</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 730 338 Q 736 368 776 368 Q 814 368 820 338 Q 796 347 776 347 Q 754 347 730 338 Z" fill="#e7c37d" filter="url(#crayon-wash)" />
+    <path d="M 728 336 Q 734 366 774 366 Q 812 366 818 336 Q 794 345 774 345 Q 752 345 728 336 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M 740 353 Q 774 360 806 352" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <path d="M 800 342 Q 772 316 756 328 Q 748 334 754 340" fill="none" stroke="#4a3b2f" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M 800 342 Q 772 316 756 328 Q 748 334 754 340" fill="none" stroke="#e8a2a2" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    
+    <circle cx="852" cy="306" r="11" fill="#a8947d" filter="url(#crayon-wash)" />
+    <circle cx="850" cy="305" r="11" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <circle cx="850" cy="306" r="5.5" fill="#ebb0b0" />
+
+    
+    <path d="M 796 344 C 798 318, 836 314, 854 322 C 868 320, 882 326, 890 336 C 882 345, 868 349, 855 349 C 836 354, 804 356, 796 344 Z" fill="#a8947d" filter="url(#crayon-wash)" />
+    <path d="M 794 343 C 796 317, 834 313, 852 321 C 866 319, 880 325, 888 335 C 880 344, 866 348, 853 348 C 834 353, 802 355, 794 343 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+
+    
+    <path d="M 816 318 L 821 312 L 825 317 M 830 316 L 835 311 L 839 316" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <circle cx="863" cy="311" r="11.5" fill="#a8947d" filter="url(#crayon-wash)" />
+    <circle cx="861" cy="310" r="11.5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="861" cy="311" r="6" fill="#ebb0b0" />
+
+    
+    <circle cx="872" cy="329" r="3.6" fill="#3a2d23" />
+    <circle cx="873.2" cy="327.8" r="1.2" fill="#ffffff" />
+    <circle cx="888" cy="335" r="3" fill="#e59696" stroke="#4a3b2f" stroke-width="2" />
+    <path d="M 883 337 L 897 334 M 883 340 L 896 341" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+
+    
+    <path d="M 806 351 L 798 361 L 807 362" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 858 348 L 866 361 L 875 361" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="712" y="382" width="226" height="58" rx="18" fill="#fffaf0" filter="url(#crayon-wash)" />
+    <rect x="710" y="380" width="226" height="58" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <text x="823" y="405" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">青少年期</text>
+  <text x="823" y="428" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e4b3b">約五週長齊毛髮、離開巢穴</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 572 586 C 605 588, 636 574, 642 552 C 646 538, 634 530, 624 538" fill="none" stroke="#4a3b2f" stroke-width="7" stroke-linecap="round" />
+    <path d="M 572 586 C 605 588, 636 574, 642 552 C 646 538, 634 530, 624 538" fill="none" stroke="#e59e9e" stroke-width="3.6" stroke-linecap="round" />
+
+    
+    <circle cx="496" cy="542" r="14" fill="#8c7863" filter="url(#crayon-wash)" />
+    <circle cx="494" cy="541" r="14" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+    <circle cx="494" cy="542" r="7.5" fill="#e59e9e" />
+
+    
+    <path d="M 442 580 C 452 566, 468 558, 484 558 C 506 538, 560 540, 576 572 C 584 590, 568 604, 526 604 C 492 604, 474 596, 464 590 C 454 589, 446 585, 442 580 Z" fill="#8c7863" filter="url(#crayon-wash)" />
+    
+    <path d="M 484 594 C 505 602, 545 602, 562 592 C 546 586, 504 586, 484 594 Z" fill="#b7a590" />
+    
+    <path d="M 440 579 C 450 565, 466 557, 482 557 C 504 537, 558 539, 574 571 C 582 589, 566 603, 524 603 C 490 603, 472 595, 462 589 C 452 588, 444 584, 440 579 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <path d="M 512 544 L 518 538 L 523 543 M 532 544 L 538 538 L 543 544 M 550 549 L 557 544 L 560 551" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <circle cx="481" cy="547" r="14.5" fill="#8c7863" filter="url(#crayon-wash)" />
+    <circle cx="479" cy="546" r="14.5" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+    <circle cx="479" cy="547" r="8" fill="#e59e9e" />
+
+    
+    <circle cx="464" cy="571" r="4.2" fill="#3a2d23" />
+    <circle cx="462.6" cy="569.6" r="1.4" fill="#ffffff" />
+    <circle cx="441" cy="579" r="3.5" fill="#e29090" stroke="#4a3b2f" stroke-width="2.2" />
+    <path d="M 448 581 L 428 577 M 448 584 L 427 585 M 449 587 L 431 592" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+    
+    <path d="M 488 599 L 480 611 L 471 611" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 548 601 L 542 612 L 533 612" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="422" y="624" width="226" height="58" rx="18" fill="#fffaf0" filter="url(#crayon-wash)" />
+    <rect x="420" y="622" width="226" height="58" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <text x="533" y="647" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">成年期</text>
+  <text x="533" y="670" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e4b3b">灰褐色毛長齊、尋找配偶</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 164 348 C 138 346, 126 326, 136 310 C 142 301, 152 304, 150 314" fill="none" stroke="#4a3b2f" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M 164 348 C 138 346, 126 326, 136 310 C 142 301, 152 304, 150 314" fill="none" stroke="#e59e9e" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <circle cx="222" cy="285" r="12.5" fill="#8c7863" filter="url(#crayon-wash)" />
+    <circle cx="220" cy="284" r="12.5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="220" cy="285" r="6.5" fill="#e59e9e" />
+
+    
+    <path d="M 162 346 C 160 314, 194 300, 222 304 C 238 302, 254 310, 262 322 C 254 332, 240 335, 228 335 C 226 352, 206 364, 178 362 C 166 361, 162 355, 162 346 Z" fill="#8c7863" filter="url(#crayon-wash)" />
+    <path d="M 160 345 C 158 313, 192 299, 220 303 C 236 301, 252 309, 260 321 C 252 331, 238 334, 226 334 C 224 351, 204 363, 176 361 C 164 360, 160 354, 160 345 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+
+    
+    <path d="M 178 310 L 183 304 L 188 309 M 194 306 L 199 300 L 204 305" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <circle cx="234" cy="291" r="13" fill="#8c7863" filter="url(#crayon-wash)" />
+    <circle cx="232" cy="290" r="13" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+    <circle cx="232" cy="291" r="7" fill="#e59e9e" />
+
+    
+    <path d="M 240 315 Q 244 311 248 315" fill="none" stroke="#3a2d23" stroke-width="3" stroke-linecap="round" />
+    <circle cx="260" cy="321" r="3.2" fill="#e29090" stroke="#4a3b2f" stroke-width="2" />
+    <path d="M 254 324 L 270 321 M 254 327 L 269 328" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+
+    
+    <path d="M 224 344 L 236 348 L 239 343" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 246 340 Q 294 326 342 340 Q 328 354 294 354 Q 260 354 246 340 Z" fill="#cfa256" filter="url(#crayon-wash)" />
+    
+    <ellipse cx="272" cy="339" rx="14" ry="8.5" transform="rotate(-10 272 339)" fill="#f5a6a6" filter="url(#crayon-wash)" />
+    <ellipse cx="270" cy="338" rx="14" ry="8.5" transform="rotate(-10 270 338)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 274 335 Q 277 338 280 335" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    
+    <ellipse cx="297" cy="334" rx="14" ry="8.5" transform="rotate(8 297 334)" fill="#f7b2b2" filter="url(#crayon-wash)" />
+    <ellipse cx="295" cy="333" rx="14" ry="8.5" transform="rotate(8 295 333)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 298 331 Q 301 334 304 331" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    
+    <ellipse cx="320" cy="340" rx="13.5" ry="8.5" transform="rotate(14 320 340)" fill="#f5a6a6" filter="url(#crayon-wash)" />
+    <ellipse cx="318" cy="339" rx="13.5" ry="8.5" transform="rotate(14 318 339)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 310 336 Q 313 339 316 336" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+    
+    <path d="M 240 340 Q 246 368 294 368 Q 342 368 348 340 Q 324 350 294 350 Q 264 350 240 340 Z" fill="#e7c37d" filter="url(#crayon-wash)" />
+    <path d="M 238 338 Q 244 366 292 366 Q 340 366 346 338 Q 322 348 292 348 Q 262 348 238 338 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M 254 354 Q 292 361 330 353" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+
+    
+    <rect x="132" y="382" width="226" height="58" rx="18" fill="#fffaf0" filter="url(#crayon-wash)" />
+    <rect x="130" y="380" width="226" height="58" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <text x="243" y="405" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">繁殖</text>
+  <text x="243" y="428" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="500" fill="#5e4b3b">母鼠生出新的小老鼠</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="26" y="566" width="320" height="168" rx="18" fill="#f4ebd8" opacity="0.92" filter="url(#crayon-wash)" />
+    <rect x="24" y="564" width="320" height="168" rx="18" fill="none" stroke="#8c7967" stroke-width="2.6" stroke-dasharray="8 5" />
+
+    
+    <g opacity="0.9">
+      
+      <path d="M 54 676 Q 38 682 40 694 Q 42 702 58 700" fill="none" stroke="#635344" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 54 676 Q 38 682 40 694 Q 42 702 58 700" fill="none" stroke="#d9a5a5" stroke-width="2.2" stroke-linecap="round" />
+
+      
+      <circle cx="101" cy="634" r="9.5" fill="#b3aba2" filter="url(#crayon-wash)" />
+      <circle cx="100" cy="633" r="9.5" fill="none" stroke="#635344" stroke-width="2.6" />
+
+      
+      <path d="M 52 674 C 52 646, 82 638, 102 646 C 114 646, 124 652, 130 661 C 123 668, 112 670, 102 670 C 98 682, 82 688, 62 686 C 54 685, 52 680, 52 674 Z" fill="#b3aba2" filter="url(#crayon-wash)" />
+      <path d="M 50 673 C 50 645, 80 637, 100 645 C 112 645, 122 651, 128 660 C 121 667, 110 669, 100 669 C 96 681, 80 687, 60 685 C 52 684, 50 679, 50 673 Z" fill="none" stroke="#635344" stroke-width="3" stroke-linejoin="round" />
+
+      
+      <circle cx="109" cy="638" r="10" fill="#b3aba2" filter="url(#crayon-wash)" />
+      <circle cx="108" cy="637" r="10" fill="none" stroke="#635344" stroke-width="2.8" />
+      <circle cx="108" cy="638" r="5" fill="#d9a5a5" />
+
+      
+      <path d="M 112 655 Q 116 658 120 655" fill="none" stroke="#635344" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="128" cy="660" r="2.4" fill="#d48c8c" />
+      <path d="M 123 663 L 134 667 M 122 666 L 132 671" fill="none" stroke="#635344" stroke-width="1.8" stroke-linecap="round" />
+
+      
+      <path d="M 68 686 L 63 693 L 57 693 M 94 683 L 90 691 L 84 691" fill="none" stroke="#635344" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <text x="142" y="604" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17.5" font-weight="700" fill="#5c4b3c">死亡：</text>
+  <text x="142" y="632" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="500" fill="#5c4b3c">老鼠老了會停止繁殖、</text>
+  <text x="142" y="657" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="500" fill="#5c4b3c">最後死去，但牠的孩子</text>
+  <text x="142" y="682" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="500" fill="#5c4b3c">讓生命週期繼續。</text>
+</svg>

@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="100%" height="100%">
+  <defs>
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="9" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="17" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  
+  
+  <g id="crayon-color-layer" filter="url(#crayon-fill)" transform="translate(1.5, 1)">
+
+    
+    <g id="fill-stage1-egg">
+      
+      <ellipse cx="500" cy="136" rx="82" ry="23" fill="#dfa746" />
+      
+      <ellipse cx="458" cy="113" rx="19" ry="26" transform="rotate(-18 458 113)" fill="#f7e2b8" />
+      
+      <ellipse cx="542" cy="113" rx="19" ry="26" transform="rotate(18 542 113)" fill="#f2d29b" />
+      
+      <ellipse cx="500" cy="105" rx="28" ry="37" fill="#faebd0" />
+      
+      <ellipse cx="500" cy="107" rx="21" ry="29" fill="#fad089" />
+      
+      <path d="M 503 93 C 490 93, 485 106, 491 118 C 495 125, 505 126, 510 120 C 512 117, 508 114, 503 115 C 498 116, 496 110, 499 105 Z" fill="#f39c4f" />
+      <circle cx="504" cy="96" r="9.5" fill="#f6aa5e" />
+      <polygon points="512,97 518,99.5 512,102" fill="#e06724" />
+      
+      <path d="M 418 133 Q 460 153 500 152 Q 540 153 582 133 Q 545 143 500 143 Q 455 143 418 133 Z" fill="#ecc067" />
+    </g>
+
+    
+    <g id="fill-stage2-hatching">
+      
+      <path d="M 833 233 C 836 210, 868 210, 872 234 L 864 228 L 856 236 L 848 228 L 840 236 Z" fill="#f8e6c1" />
+      
+      <path d="M 796 296 C 794 282, 799 273, 804 270 C 797 264, 797 252, 803 246 L 799 233 L 810 242 L 815 229 L 821 242 L 830 233 L 826 246 C 833 252, 833 264, 826 270 C 831 273, 836 282, 834 296 Z" fill="#f7d354" />
+      
+      <path d="M 805 245 L 802 236 L 809 244 M 815 243 L 815 232 L 819 243 M 824 245 L 828 236 L 821 245" stroke="#d49b2a" stroke-width="3" fill="none" />
+      <path d="M 797 282 Q 789 286 794 294 Q 800 293 802 286 Z" fill="#e5b43b" />
+      
+      <path d="M 784 244 Q 779 252 784 255 Q 789 252 784 244 Z" fill="#8ecae6" />
+      <path d="M 845 262 Q 841 269 845 272 Q 849 269 845 262 Z" fill="#8ecae6" />
+      
+      <polygon points="811,271 819,271 815,278" fill="#ea732d" />
+      
+      <path d="M 785 292 L 794 301 L 804 291 L 815 302 L 826 291 L 836 301 L 845 292 C 845 322, 832 334, 815 334 C 798 334, 785 322, 785 292 Z" fill="#f6e1b8" />
+    </g>
+
+    
+    <g id="fill-stage3-chick">
+      
+      <path d="M 696 531 C 702 526, 712 527, 718 532 C 724 536, 728 544, 726 553 C 735 557, 745 566, 749 577 L 755 574 L 752 584 L 757 588 L 750 593 C 748 606, 736 616, 720 616 C 704 616, 691 606, 690 591 C 689 580, 693 571, 697 566 C 688 562, 683 553, 685 544 C 687 537, 691 533, 696 531 Z" fill="#fbd449" />
+      
+      <path d="M 694 593 C 700 609, 736 612, 746 594 C 736 604, 704 604, 694 593 Z" fill="#f0b626" />
+      
+      <path d="M 713 577 C 724 574, 735 578, 737 587 L 732 590 L 734 595 L 726 595 L 723 599 L 716 594 C 711 590, 710 582, 713 577 Z" fill="#f3be33" />
+      
+      <circle cx="699" cy="556" r="5.5" fill="#f28b82" opacity="0.55" />
+      
+      <polygon points="685,549 674,554 685,558" fill="#e86e28" />
+    </g>
+
+    
+    <g id="fill-stage4-adults">
+      
+      <path d="M 216 575 C 198 552, 182 532, 166 555 C 178 550, 192 562, 206 582 Z" fill="#2e574d" />
+      <path d="M 213 579 C 190 558, 170 546, 158 574 C 172 566, 188 572, 205 588 Z" fill="#3c6b5f" />
+      <path d="M 211 584 C 188 570, 168 568, 162 592 C 175 583, 190 585, 206 594 Z" fill="#5e3a24" />
+      
+      <path d="M 212 576 C 218 566, 232 564, 242 560 C 245 548, 245 535, 254 531 C 264 528, 272 536, 270 547 C 268 555, 265 562, 268 572 C 272 586, 264 606, 244 610 C 224 613, 210 600, 212 576 Z" fill="#c7572e" />
+      
+      <path d="M 244 544 C 243 556, 238 566, 234 574 L 241 571 L 246 577 L 252 571 L 258 576 L 264 569 C 262 560, 263 551, 264 545 Z" fill="#eb9638" />
+      
+      <path d="M 225 578 C 238 574, 253 578, 256 590 C 252 599, 234 602, 223 594 Z" fill="#3a6358" />
+      
+      <path d="M 243 533 C 239 522, 244 514, 250 521 C 252 511, 260 511, 261 521 C 265 513, 273 516, 270 526 C 275 524, 277 532, 269 535 Z" fill="#d94538" />
+      <path d="M 264 548 C 262 558, 267 565, 271 561 C 274 557, 271 549, 268 547 Z" fill="#d94538" />
+      
+      <polygon points="270,539 281,543 270,547" fill="#eca038" />
+
+      
+      <path d="M 304 556 C 304 545, 314 541, 322 546 C 328 550, 329 560, 333 567 C 344 568, 355 572, 362 565 L 368 573 L 365 581 L 370 587 L 362 592 C 358 606, 344 614, 328 614 C 311 614, 300 603, 301 588 C 302 577, 306 570, 304 556 Z" fill="#d69658" />
+      
+      <path d="M 318 580 C 330 577, 344 580, 347 591 C 343 600, 326 602, 316 594 Z" fill="#bc783e" />
+      
+      <path d="M 309 544 C 308 538, 313 536, 315 540 C 317 536, 322 537, 321 543 Z" fill="#d94538" />
+      <path d="M 305 562 C 304 567, 308 570, 310 567 Z" fill="#d94538" />
+      
+      <polygon points="304,554 294,558 304,561" fill="#eca038" />
+    </g>
+
+    
+    <g id="fill-stage5-laying">
+      
+      <ellipse cx="180" cy="316" rx="84" ry="22" fill="#dfa746" />
+      
+      <path d="M 136 286 L 128 276 L 138 274 L 134 265 L 146 270 C 158 265, 178 266, 192 268 C 194 256, 196 242, 207 240 C 217 238, 223 246, 221 256 C 219 264, 217 271, 221 280 C 225 292, 216 306, 198 308 L 146 308 C 136 305, 133 296, 136 286 Z" fill="#d49355" />
+      
+      <path d="M 154 282 C 170 276, 192 278, 200 291 C 192 299, 166 300, 152 293 Z" fill="#bd783e" />
+      
+      <path d="M 202 240 C 201 233, 206 231, 209 236 C 212 231, 217 233, 215 239 Z" fill="#d94538" />
+      <polygon points="221,248 231,252 221,256" fill="#eca038" />
+      
+      <ellipse cx="155" cy="306" rx="13" ry="17" transform="rotate(-14 155 306)" fill="#faebd0" />
+      <ellipse cx="179" cy="308" rx="13" ry="17" fill="#f5dca8" />
+      <ellipse cx="203" cy="306" rx="13" ry="17" transform="rotate(14 203 306)" fill="#faebd0" />
+      
+      <path d="M 96 314 Q 138 333 180 332 Q 222 333 264 314 Q 226 323 180 323 Q 134 323 96 314 Z" fill="#ecc067" />
+    </g>
+
+    
+    <g id="fill-arrows" fill="#ea9d3e">
+      
+      <path d="M 604 107 Q 684 126 749 175 L 757 164 L 771 198 L 735 193 L 742 183 Q 679 138 601 119 Z" />
+      
+      <path d="M 822 402 Q 815 462 795 512 L 807 517 L 781 538 L 776 504 L 786 508 Q 803 459 810 400 Z" />
+      
+      <path d="M 632 612 Q 520 628 412 612 L 410 624 L 385 604 L 416 592 L 414 601 Q 520 616 634 601 Z" />
+      
+      <path d="M 205 516 Q 186 462 185 408 L 173 409 L 188 380 L 207 407 L 196 408 Q 197 460 216 512 Z" />
+      
+      <path d="M 238 192 Q 305 138 386 119 L 383 108 L 415 113 L 390 138 L 388 129 Q 311 148 246 201 Z" />
+    </g>
+
+    
+    <g id="fill-label-boxes">
+      <rect x="456" y="162" width="88" height="36" rx="18" fill="#fffaf0" />
+      <rect x="752" y="346" width="136" height="36" rx="18" fill="#fffaf0" />
+      <rect x="663" y="654" width="104" height="36" rx="18" fill="#fffaf0" />
+      <rect x="223" y="654" width="124" height="36" rx="18" fill="#fffaf0" />
+      <rect x="112" y="346" width="136" height="36" rx="18" fill="#fffaf0" />
+      
+      <rect x="374" y="370" width="252" height="72" rx="34" fill="#f7e5c0" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="ink-line-layer" filter="url(#hand-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+
+    
+    <g id="ink-stage1-egg">
+      
+      <path d="M 424 128 Q 440 116 462 117 M 538 117 Q 560 116 576 128" stroke-width="3.5" />
+      
+      <ellipse cx="458" cy="113" rx="19" ry="26" transform="rotate(-18 458 113)" stroke-width="3.5" />
+      <ellipse cx="542" cy="113" rx="19" ry="26" transform="rotate(18 542 113)" stroke-width="3.5" />
+      
+      <ellipse cx="500" cy="105" rx="28" ry="37" stroke-width="4" />
+      
+      <ellipse cx="500" cy="107" rx="21" ry="29" stroke-width="2.5" stroke-dasharray="5 3" />
+      
+      <path d="M 503 93 C 490 93, 485 106, 491 118 C 495 125, 505 126, 510 120 C 512 117, 508 114, 503 115 C 498 116, 496 110, 499 105" stroke-width="3" />
+      <circle cx="504" cy="96" r="9.5" stroke-width="3" />
+      
+      <path d="M 504 94 Q 507 97 510 94" stroke-width="2.2" />
+      <polygon points="512,97 518,99.5 512,102" stroke-width="2.2" fill="#e06724" />
+      
+      <path d="M 418 133 Q 460 153 500 152 Q 540 153 582 133" stroke-width="4" />
+      <path d="M 424 129 Q 462 144 500 144 Q 538 144 576 129" stroke-width="3.5" />
+      <path d="M 434 143 L 456 138 M 468 148 L 494 142 M 506 142 L 532 148 M 544 138 L 566 143" stroke-width="2.8" />
+    </g>
+
+    
+    <g id="ink-stage2-hatching">
+      
+      <path d="M 833 233 C 836 210, 868 210, 872 234 L 864 228 L 856 236 L 848 228 L 840 236 Z" stroke-width="3.5" />
+      
+      <path d="M 796 294 C 794 282, 799 273, 804 270 C 797 264, 797 252, 803 246 L 799 233 L 810 242 L 815 229 L 821 242 L 830 233 L 826 246 C 833 252, 833 264, 826 270 C 831 273, 836 282, 834 294" stroke-width="3.8" />
+      
+      <path d="M 797 282 Q 789 286 794 294" stroke-width="3" />
+      
+      <path d="M 784 244 Q 779 252 784 255 Q 789 252 784 244 Z" stroke-width="2.5" />
+      <path d="M 845 262 Q 841 269 845 272 Q 849 269 845 262 Z" stroke-width="2.5" />
+      
+      <circle cx="808" cy="264" r="2.6" fill="#4a3b2f" stroke="none" />
+      <circle cx="822" cy="264" r="2.6" fill="#4a3b2f" stroke="none" />
+      <polygon points="811,271 819,271 815,278" stroke-width="2.8" fill="#ea732d" />
+      
+      <path d="M 785 292 L 794 301 L 804 291 L 815 302 L 826 291 L 836 301 L 845 292 C 845 322, 832 334, 815 334 C 798 334, 785 322, 785 292 Z" stroke-width="4" />
+    </g>
+
+    
+    <g id="ink-stage3-chick">
+      
+      <path d="M 696 531 C 702 526, 712 527, 718 532 C 724 536, 728 544, 726 553 C 735 557, 745 566, 749 577 L 755 574 L 752 584 L 757 588 L 750 593 C 748 606, 736 616, 720 616 C 704 616, 691 606, 690 591 C 689 580, 693 571, 697 566 C 688 562, 683 553, 685 544 C 687 537, 691 533, 696 531 Z" stroke-width="3.8" />
+      
+      <path d="M 713 577 C 724 574, 735 578, 737 587 L 732 590 L 734 595 L 726 595 L 723 599 L 716 594" stroke-width="3" />
+      
+      <circle cx="695" cy="548" r="2.8" fill="#4a3b2f" stroke="none" />
+      <polygon points="685,549 674,554 685,558" stroke-width="3" fill="#e86e28" />
+      
+      <path d="M 712 616 L 710 635 M 703 636 L 710 635 L 716 637" stroke-width="3.2" />
+      <path d="M 727 616 L 728 635 M 721 637 L 728 635 L 735 636" stroke-width="3.2" />
+    </g>
+
+    
+    <g id="ink-stage4-adults">
+      
+      <path d="M 216 575 C 198 552, 182 532, 166 555 C 178 550, 192 562, 206 582" stroke-width="3.5" />
+      <path d="M 213 579 C 190 558, 170 546, 158 574 C 172 566, 188 572, 205 588" stroke-width="3.5" />
+      <path d="M 211 584 C 188 570, 168 568, 162 592 C 175 583, 190 585, 206 594" stroke-width="3.2" />
+      
+      <path d="M 212 576 C 218 566, 232 564, 242 560 C 245 548, 245 535, 254 531 C 264 528, 272 536, 270 547 C 268 555, 265 562, 268 572 C 272 586, 264 606, 244 610 C 224 613, 210 600, 212 576 Z" stroke-width="3.8" />
+      
+      <path d="M 236 572 L 241 569 L 246 575 L 252 569 L 258 574 L 264 568" stroke-width="2.8" />
+      
+      <path d="M 225 578 C 238 574, 253 578, 256 590 C 252 599, 234 602, 223 594" stroke-width="3.2" />
+      
+      <path d="M 243 533 C 239 522, 244 514, 250 521 C 252 511, 260 511, 261 521 C 265 513, 273 516, 270 526 C 275 524, 277 532, 269 535" stroke-width="3.5" />
+      <path d="M 264 548 C 262 558, 267 565, 271 561 C 274 557, 271 549, 268 547" stroke-width="3" />
+      
+      <circle cx="261" cy="539" r="2.6" fill="#4a3b2f" stroke="none" />
+      <polygon points="270,539 281,543 270,547" stroke-width="3" fill="#eca038" />
+      
+      <path d="M 233 610 L 231 635 M 224 636 L 231 635 L 238 636" stroke-width="3.4" />
+      <path d="M 248 610 L 250 635 M 243 636 L 250 635 L 257 636" stroke-width="3.4" />
+
+      
+      <path d="M 304 556 C 304 545, 314 541, 322 546 C 328 550, 329 560, 333 567 C 344 568, 355 572, 362 565 L 368 573 L 365 581 L 370 587 L 362 592 C 358 606, 344 614, 328 614 C 311 614, 300 603, 301 588 C 302 577, 306 570, 304 556 Z" stroke-width="3.8" />
+      
+      <path d="M 318 580 C 330 577, 344 580, 347 591 C 343 600, 326 602, 316 594" stroke-width="3.2" />
+      
+      <path d="M 309 544 C 308 538, 313 536, 315 540 C 317 536, 322 537, 321 543" stroke-width="3.2" />
+      <path d="M 305 562 C 304 567, 308 570, 310 567" stroke-width="2.8" />
+      
+      <circle cx="312" cy="553" r="2.6" fill="#4a3b2f" stroke="none" />
+      <polygon points="304,554 294,558 304,561" stroke-width="3" fill="#eca038" />
+      
+      <path d="M 326 614 L 325 635 M 318 636 L 325 635 L 331 636" stroke-width="3.2" />
+      <path d="M 341 614 L 343 635 M 336 636 L 343 635 L 349 636" stroke-width="3.2" />
+    </g>
+
+    
+    <g id="ink-stage5-laying">
+      
+      <path d="M 102 310 Q 118 300 138 301 M 222 301 Q 242 300 258 310" stroke-width="3.5" />
+      
+      <path d="M 136 286 L 128 276 L 138 274 L 134 265 L 146 270 C 158 265, 178 266, 192 268 C 194 256, 196 242, 207 240 C 217 238, 223 246, 221 256 C 219 264, 217 271, 221 280 C 224 288, 221 296, 215 301" stroke-width="3.8" />
+      
+      <path d="M 154 282 C 170 276, 192 278, 200 291 C 192 299, 166 300, 152 293" stroke-width="3.2" />
+      
+      <path d="M 202 240 C 201 233, 206 231, 209 236 C 212 231, 217 233, 215 239" stroke-width="3.2" />
+      <path d="M 207 247 Q 211 243 215 247" stroke-width="2.6" />
+      <polygon points="221,248 231,252 221,256" stroke-width="3" fill="#eca038" />
+      
+      <ellipse cx="155" cy="306" rx="13" ry="17" transform="rotate(-14 155 306)" stroke-width="3.4" />
+      <ellipse cx="179" cy="308" rx="13" ry="17" stroke-width="3.4" />
+      <ellipse cx="203" cy="306" rx="13" ry="17" transform="rotate(14 203 306)" stroke-width="3.4" />
+      
+      <path d="M 96 314 Q 138 333 180 332 Q 222 333 264 314" stroke-width="4" />
+      <path d="M 103 310 Q 141 324 180 324 Q 219 324 257 310" stroke-width="3.5" />
+      <path d="M 114 323 L 136 318 M 148 328 L 174 322 M 186 322 L 212 328 M 224 318 L 246 323" stroke-width="2.8" />
+    </g>
+
+    
+    <g id="ink-arrows" stroke-width="3.6">
+      
+      <path d="M 604 107 Q 684 126 749 175 L 757 164 L 771 198 L 735 193 L 742 183 Q 679 138 601 119 Z" />
+      
+      <path d="M 822 402 Q 815 462 795 512 L 807 517 L 781 538 L 776 504 L 786 508 Q 803 459 810 400 Z" />
+      
+      <path d="M 632 612 Q 520 628 412 612 L 410 624 L 385 604 L 416 592 L 414 601 Q 520 616 634 601 Z" />
+      
+      <path d="M 205 516 Q 186 462 185 408 L 173 409 L 188 380 L 207 407 L 196 408 Q 197 460 216 512 Z" />
+      
+      <path d="M 238 192 Q 305 138 386 119 L 383 108 L 415 113 L 390 138 L 388 129 Q 311 148 246 201 Z" />
+    </g>
+
+    
+    <g id="ink-label-boxes" stroke-width="3.6">
+      <rect x="456" y="162" width="88" height="36" rx="18" />
+      <rect x="752" y="346" width="136" height="36" rx="18" />
+      <rect x="663" y="654" width="104" height="36" rx="18" />
+      <rect x="223" y="654" width="124" height="36" rx="18" />
+      <rect x="112" y="346" width="136" height="36" rx="18" />
+      
+      <rect x="374" y="370" width="252" height="72" rx="34" stroke-width="4.2" />
+      <rect x="381" y="376" width="238" height="60" rx="28" stroke-width="2.2" stroke-dasharray="10 5" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="labels-text" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-weight="800" text-anchor="middle">
+    
+    <text x="500" y="188" font-size="22" letter-spacing="2">蛋</text>
+    <text x="820" y="372" font-size="22" letter-spacing="1.5">破殼而出</text>
+    <text x="715" y="680" font-size="22" letter-spacing="2">幼雛</text>
+    <text x="285" y="680" font-size="22" letter-spacing="2">成年雞</text>
+    <text x="180" y="372" font-size="22" letter-spacing="1.5">母雞產卵</text>
+
+    
+    <text x="500" y="417" font-size="31" letter-spacing="3">雞的生命週期</text>
+  </g>
+</svg>

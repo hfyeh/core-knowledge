@@ -1,0 +1,599 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="100%" height="100%" role="img" aria-label="蝴蝶的變態循環圖：卵、幼蟲（毛毛蟲）、蛹、成蟲（蝴蝶）">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.14 0" in="noise" result="coloredNoise" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="11" result="turbFill" />
+      <feDisplacementMap in="SourceGraphic" in2="turbFill" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="glow-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <clipPath id="lens-clip">
+      <circle cx="198" cy="142" r="42" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 700;
+      fill: #4a3b2f;
+      user-select: none;
+    }
+
+    /* 靜止預設狀態：四個階段皆清楚、全亮、蝴蝶翅膀張開 */
+    .stage-1, .stage-2, .stage-3, .stage-4 {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .stage-1 { transform-origin: 245px 195px; animation: focusStage1 10s ease-in-out infinite; }
+    .stage-2 { transform-origin: 750px 195px; animation: focusStage2 10s ease-in-out infinite; }
+    .stage-3 { transform-origin: 750px 555px; animation: focusStage3 10s ease-in-out infinite; }
+    .stage-4 { transform-origin: 245px 545px; animation: focusStage4 10s ease-in-out infinite; }
+
+    .glow-ring {
+      opacity: 0;
+      transform: translate(245px, 195px);
+      animation: moveGlowRing 10s ease-in-out infinite;
+    }
+
+    .magnifier-zoom {
+      transform-origin: 198px 142px;
+      transform: scale(1);
+      animation: zoomEgg 10s ease-in-out infinite;
+    }
+
+    .caterpillar-crawl {
+      transform-origin: 730px 176px;
+      transform: translateX(0px) rotate(0deg);
+      animation: crawlAndMunch 10s ease-in-out infinite;
+    }
+
+    .chrysalis-sway {
+      transform-origin: 755px 488px;
+      transform: rotate(0deg);
+      animation: swayPupa 10s ease-in-out infinite;
+    }
+
+    .wing-left {
+      transform-origin: 242px 512px;
+      transform: scaleX(1);
+      animation: flapLeftWing 10s ease-in-out infinite;
+    }
+
+    .wing-right {
+      transform-origin: 248px 512px;
+      transform: scaleX(1);
+      animation: flapRightWing 10s ease-in-out infinite;
+    }
+
+    /* 10 秒循環：每階段 2.5 秒（含動作後 0.5 秒停頓） */
+    /* 光圈依序移至 ①(0-25%) → ②(25-50%) → ③(50-75%) → ④(75-100%) */
+    @keyframes moveGlowRing {
+      0%   { opacity: 0; transform: translate(245px, 195px); }
+      2%   { opacity: 0.95; transform: translate(245px, 195px); }
+      24%  { opacity: 0.95; transform: translate(245px, 195px); }
+      28%  { opacity: 0.95; transform: translate(750px, 195px); }
+      49%  { opacity: 0.95; transform: translate(750px, 195px); }
+      53%  { opacity: 0.95; transform: translate(750px, 555px); }
+      74%  { opacity: 0.95; transform: translate(750px, 555px); }
+      78%  { opacity: 0.95; transform: translate(245px, 545px); }
+      97%  { opacity: 0.95; transform: translate(245px, 545px); }
+      100% { opacity: 0; transform: translate(245px, 195px); }
+    }
+
+    /* 目前階段放大一點，其他稍微變淡 */
+    @keyframes focusStage1 {
+      0%   { opacity: 1; transform: scale(1); }
+      2%   { opacity: 1; transform: scale(1.06); }
+      24%  { opacity: 1; transform: scale(1.06); }
+      28%  { opacity: 0.45; transform: scale(0.98); }
+      96%  { opacity: 0.45; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes focusStage2 {
+      0%   { opacity: 1; transform: scale(1); }
+      2%   { opacity: 0.45; transform: scale(0.98); }
+      24%  { opacity: 0.45; transform: scale(0.98); }
+      28%  { opacity: 1; transform: scale(1.06); }
+      49%  { opacity: 1; transform: scale(1.06); }
+      53%  { opacity: 0.45; transform: scale(0.98); }
+      96%  { opacity: 0.45; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes focusStage3 {
+      0%   { opacity: 1; transform: scale(1); }
+      2%   { opacity: 0.45; transform: scale(0.98); }
+      49%  { opacity: 0.45; transform: scale(0.98); }
+      53%  { opacity: 1; transform: scale(1.06); }
+      74%  { opacity: 1; transform: scale(1.06); }
+      78%  { opacity: 0.45; transform: scale(0.98); }
+      96%  { opacity: 0.45; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes focusStage4 {
+      0%   { opacity: 1; transform: scale(1); }
+      2%   { opacity: 0.45; transform: scale(0.98); }
+      74%  { opacity: 0.45; transform: scale(0.98); }
+      78%  { opacity: 1; transform: scale(1.06); }
+      97%  { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ① 放大鏡輕微聚焦（0.2s–2.0s 動作，2.0s–2.5s 停 0.5s） */
+    @keyframes zoomEgg {
+      0%, 2%    { transform: scale(1); }
+      11%       { transform: scale(1.1); }
+      20%, 100% { transform: scale(1); }
+    }
+
+    /* ② 毛毛蟲在葉子上慢慢爬並啃葉子（2.8s–4.5s 動作，4.5s–5.0s 停 0.5s） */
+    @keyframes crawlAndMunch {
+      0%, 28%   { transform: translateX(0px) rotate(0deg); }
+      33%       { transform: translateX(5px) rotate(-2.5deg); }
+      38%       { transform: translateX(10px) rotate(2deg); }
+      42%       { transform: translateX(10px) rotate(-2deg); }
+      45%, 100% { transform: translateX(0px) rotate(0deg); }
+    }
+
+    /* ③ 蛹輕輕搖晃（5.3s–7.0s 動作，7.0s–7.5s 停 0.5s） */
+    @keyframes swayPupa {
+      0%, 53%   { transform: rotate(0deg); }
+      58%       { transform: rotate(6.5deg); }
+      63%       { transform: rotate(-6deg); }
+      67%       { transform: rotate(3.5deg); }
+      70%, 100% { transform: rotate(0deg); }
+    }
+
+    /* ④ 蝴蝶翅膀慢慢開合（7.8s–9.5s 動作，9.5s–10.0s 停 0.5s 保持張開） */
+    @keyframes flapLeftWing {
+      0%, 78%   { transform: scaleX(1); }
+      83%       { transform: scaleX(0.32); }
+      88%       { transform: scaleX(0.96); }
+      92%       { transform: scaleX(0.38); }
+      95%, 100% { transform: scaleX(1); }
+    }
+
+    @keyframes flapRightWing {
+      0%, 78%   { transform: scaleX(1); }
+      83%       { transform: scaleX(0.32); }
+      88%       { transform: scaleX(0.96); }
+      92%       { transform: scaleX(0.38); }
+      95%, 100% { transform: scaleX(1); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="760" filter="url(#paper-grain)" />
+
+  
+  <g id="milkweed-plant">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 494 612 C 490 500, 506 420, 502 315 C 498 235, 493 175, 498 135 L 506 135 C 502 175, 507 235, 510 315 C 514 420, 499 500, 503 612 Z" fill="#6f9c54" />
+      
+      <path d="M 496 575 C 462 556, 424 562, 404 584 C 430 598, 466 594, 496 575 Z" fill="#78ab59" />
+      
+      <path d="M 502 562 C 536 544, 574 550, 594 572 C 568 586, 532 582, 502 562 Z" fill="#6fa150" />
+      
+      <path d="M 501 140 C 482 118, 488 94, 502 82 C 515 94, 520 118, 501 140 Z" fill="#84b863" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 495 612 C 491 500, 507 420, 503 315 C 499 235, 494 175, 499 135" stroke-width="4.5" />
+      <path d="M 503 612 C 499 500, 514 420, 510 315 C 506 235, 502 175, 506 135" stroke-width="4" />
+      
+      <path d="M 496 575 C 462 556, 424 562, 404 584 C 430 598, 466 594, 496 575 Z" stroke-width="3.5" />
+      <path d="M 494 576 Q 450 574 410 583" stroke-width="2" />
+      <path d="M 502 562 C 536 544, 574 550, 594 572 C 568 586, 532 582, 502 562 Z" stroke-width="3.5" />
+      <path d="M 504 563 Q 548 561 588 571" stroke-width="2" />
+      
+      <path d="M 501 140 C 482 118, 488 94, 502 82 C 515 94, 520 118, 501 140 Z" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g id="cycle-arrows" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 358 118 Q 500 72 622 118" />
+    <path d="M 604 103 L 625 119 L 600 126" />
+
+    
+    <path d="M 875 292 Q 922 378 875 456" />
+    <path d="M 891 440 L 874 459 L 867 434" />
+
+    
+    <path d="M 652 652 Q 500 698 386 652" />
+    <path d="M 404 667 L 383 651 L 408 644" />
+
+    
+    <path d="M 128 456 Q 82 378 128 292" />
+    <path d="M 112 308 L 129 289 L 136 314" />
+  </g>
+
+  
+  <g class="glow-ring" pointer-events="none">
+    <ellipse cx="0" cy="0" rx="142" ry="118" fill="none" stroke="#f7b731" stroke-width="18" opacity="0.55" filter="url(#glow-blur)" />
+    <ellipse cx="0" cy="0" rx="142" ry="118" fill="none" stroke="#ffd25a" stroke-width="5" stroke-dasharray="16 10" />
+  </g>
+
+  
+  <g class="stage-1">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 498 232 Q 422 212 356 196" fill="none" stroke="#6f9c54" stroke-width="8" stroke-linecap="round" />
+      <path d="M 362 196 C 314 162, 232 164, 174 206 C 228 236, 310 232, 362 196 Z" fill="#74a854" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 498 232 Q 422 212 356 196" stroke-width="4" />
+      <path d="M 362 196 C 314 162, 232 164, 174 206 C 228 236, 310 232, 362 196 Z" stroke-width="4" />
+      
+      <path d="M 358 196 Q 268 196 180 205" stroke-width="2.5" />
+      <path d="M 312 195 Q 292 178 274 173" stroke-width="1.8" />
+      <path d="M 265 196 Q 246 180 228 178" stroke-width="1.8" />
+      <path d="M 304 198 Q 286 215 268 220" stroke-width="1.8" />
+      <path d="M 256 199 Q 238 216 220 220" stroke-width="1.8" />
+    </g>
+
+    
+    <ellipse cx="296" cy="190" rx="4" ry="5" fill="#fff7d6" stroke="#4a3b2f" stroke-width="2" />
+
+    
+    <g stroke="#6e5a49" stroke-width="2" stroke-dasharray="5 5" opacity="0.85">
+      <line x1="292" y1="187" x2="235" y2="118" />
+      <line x1="293" y1="194" x2="235" y2="168" />
+    </g>
+
+    
+    <g class="magnifier-zoom">
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M 166 174 L 130 210" stroke="#a66e44" stroke-width="12" stroke-linecap="round" />
+      </g>
+      <g filter="url(#hand-ink)">
+        <path d="M 166 174 L 130 210" stroke="#4a3b2f" stroke-width="12" stroke-linecap="round" />
+        <path d="M 166 174 L 130 210" stroke="#b57b4e" stroke-width="5.5" stroke-linecap="round" />
+      </g>
+
+      
+      <circle cx="198" cy="142" r="42" fill="#fffdf6" />
+
+      
+      <g clip-path="url(#lens-clip)">
+        <path d="M 198 117 C 211 117, 218 134, 216 152 C 214 162, 206 167, 198 167 C 190 167, 182 162, 180 152 C 178 134, 185 117, 198 117 Z" fill="#f7e49c" stroke="#4a3b2f" stroke-width="3" />
+        
+        <path d="M 198 117 L 198 167" stroke="#8c7a5b" stroke-width="1.6" />
+        <path d="M 190 120 Q 186 142 189 164" fill="none" stroke="#8c7a5b" stroke-width="1.5" />
+        <path d="M 206 120 Q 210 142 207 164" fill="none" stroke="#8c7a5b" stroke-width="1.5" />
+        <path d="M 183 134 Q 198 137 213 134" fill="none" stroke="#8c7a5b" stroke-width="1.2" />
+        <path d="M 181 146 Q 198 149 215 146" fill="none" stroke="#8c7a5b" stroke-width="1.2" />
+        <path d="M 183 157 Q 198 160 213 157" fill="none" stroke="#8c7a5b" stroke-width="1.2" />
+      </g>
+
+      
+      <circle cx="198" cy="142" r="42" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g transform="translate(175, 252)">
+      <rect x="0" y="0" width="140" height="50" rx="22" fill="#fffaf0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="140" height="50" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <text x="70" y="34" text-anchor="middle" font-size="25" class="label-text">① 卵</text>
+    </g>
+  </g>
+
+  
+  <g class="stage-2">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 505 224 Q 576 208 642 196" fill="none" stroke="#6f9c54" stroke-width="8" stroke-linecap="round" />
+      <path d="M 638 196 C 686 156, 756 154, 814 170 L 805 177 L 815 183 L 806 189 L 824 196 C 774 232, 694 230, 638 196 Z" fill="#74a854" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 505 224 Q 576 208 642 196" stroke-width="4" />
+      <path d="M 638 196 C 686 156, 756 154, 814 170 L 805 177 L 815 183 L 806 189 L 824 196 C 774 232, 694 230, 638 196 Z" stroke-width="4" />
+      
+      <path d="M 642 196 Q 726 192 805 186" stroke-width="2.5" />
+      <path d="M 688 194 Q 706 176 724 170" stroke-width="1.8" />
+      <path d="M 736 192 Q 754 174 772 169" stroke-width="1.8" />
+      <path d="M 696 196 Q 714 214 732 220" stroke-width="1.8" />
+      <path d="M 744 194 Q 762 212 780 216" stroke-width="1.8" />
+    </g>
+
+    
+    <g class="caterpillar-crawl">
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#362c25" stroke-width="3.5" stroke-linecap="round">
+        <path d="M 668 172 Q 654 156 646 150" />
+        <path d="M 665 177 Q 650 165 642 162" />
+      </g>
+
+      
+      <g filter="url(#crayon-fill)">
+        
+        <ellipse cx="684" cy="186" rx="5" ry="4" fill="#f5c542" />
+        <ellipse cx="706" cy="185" rx="5" ry="4" fill="#f5c542" />
+        <ellipse cx="728" cy="184" rx="5" ry="4" fill="#f5c542" />
+        <ellipse cx="750" cy="183" rx="5" ry="4" fill="#f5c542" />
+        <ellipse cx="772" cy="183" rx="4.5" ry="4" fill="#362c25" />
+
+        
+        <rect x="664" y="160" width="128" height="24" rx="12" fill="#f5c542" />
+        
+        <rect x="676" y="160" width="7" height="24" rx="3" fill="#fcfaf2" />
+        <rect x="685" y="160" width="6" height="24" rx="3" fill="#362c25" />
+        <rect x="700" y="160" width="7" height="24" rx="3" fill="#fcfaf2" />
+        <rect x="709" y="160" width="6" height="24" rx="3" fill="#362c25" />
+        <rect x="724" y="160" width="7" height="24" rx="3" fill="#fcfaf2" />
+        <rect x="733" y="160" width="6" height="24" rx="3" fill="#362c25" />
+        <rect x="748" y="160" width="7" height="24" rx="3" fill="#fcfaf2" />
+        <rect x="757" y="160" width="6" height="24" rx="3" fill="#362c25" />
+        <rect x="772" y="160" width="7" height="24" rx="3" fill="#fcfaf2" />
+        
+        <circle cx="788" cy="173" r="11" fill="#f5c542" />
+        <path d="M 784 163 Q 788 173 784 183" fill="none" stroke="#362c25" stroke-width="4" />
+      </g>
+
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 674 184 C 664 184, 662 162, 676 160 C 708 156, 756 156, 786 161 C 800 163, 801 183, 786 184 C 756 185, 708 185, 674 184 Z" stroke-width="3.8" />
+        
+        <path d="M 785 162 Q 796 140 808 134" stroke="#362c25" stroke-width="3.8" />
+        <path d="M 791 164 Q 804 145 816 141" stroke="#362c25" stroke-width="3.5" />
+      </g>
+      
+      <circle cx="793" cy="171" r="2.2" fill="#362c25" />
+    </g>
+
+    
+    <g transform="translate(626, 252)">
+      <rect x="0" y="0" width="248" height="50" rx="22" fill="#fffaf0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="248" height="50" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <text x="124" y="34" text-anchor="middle" font-size="24" class="label-text">② 幼蟲（毛毛蟲）</text>
+    </g>
+  </g>
+
+  
+  <g class="stage-3">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 505 478 Q 582 468 654 464" fill="none" stroke="#6f9c54" stroke-width="8" stroke-linecap="round" />
+      <path d="M 650 464 C 704 432, 792 434, 852 470 C 792 504, 704 500, 650 464 Z" fill="#74a854" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 505 478 Q 582 468 654 464" stroke-width="4" />
+      <path d="M 650 464 C 704 432, 792 434, 852 470 C 792 504, 704 500, 650 464 Z" stroke-width="4" />
+      
+      <path d="M 654 464 Q 752 465 846 470" stroke-width="2.5" />
+      <path d="M 702 464 Q 722 448 740 444" stroke-width="1.8" />
+      <path d="M 756 465 Q 776 449 794 447" stroke-width="1.8" />
+      <path d="M 708 466 Q 726 482 744 487" stroke-width="1.8" />
+      <path d="M 762 467 Q 780 483 798 486" stroke-width="1.8" />
+    </g>
+
+    
+    <g class="chrysalis-sway">
+      
+      <ellipse cx="755" cy="492" rx="6" ry="3.5" fill="#4a3b2f" />
+      <line x1="755" y1="492" x2="755" y2="506" stroke="#362c25" stroke-width="4" stroke-linecap="round" />
+
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M 755 505 C 769 505, 777 516, 777 528 C 777 552, 770 586, 755 592 C 740 586, 733 552, 733 528 C 733 516, 741 505, 755 505 Z" fill="#4ec27d" />
+        
+        <path d="M 748 511 C 741 514, 738 522, 738 532 C 738 550, 743 574, 750 583 C 747 568, 745 546, 746 530 C 746 520, 748 514, 748 511 Z" fill="#82e0a6" />
+      </g>
+
+      
+      <path d="M 755 505 C 769 505, 777 516, 777 528 C 777 552, 770 586, 755 592 C 740 586, 733 552, 733 528 C 733 516, 741 505, 755 505 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+
+      
+      <path d="M 735 526 Q 755 531 775 526" fill="none" stroke="#362c25" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 736 528 Q 755 533 774 528" fill="none" stroke="#f7cb38" stroke-width="2.8" stroke-dasharray="4 3" stroke-linecap="round" />
+      <circle cx="745" cy="515" r="2.8" fill="#f7cb38" stroke="#4a3b2f" stroke-width="1" />
+      <circle cx="755" cy="513" r="3" fill="#f7cb38" stroke="#4a3b2f" stroke-width="1" />
+      <circle cx="765" cy="515" r="2.8" fill="#f7cb38" stroke="#4a3b2f" stroke-width="1" />
+      <circle cx="748" cy="542" r="2.2" fill="#f7cb38" />
+      <circle cx="762" cy="542" r="2.2" fill="#f7cb38" />
+    </g>
+
+    
+    <g transform="translate(680, 624)">
+      <rect x="0" y="0" width="140" height="50" rx="22" fill="#fffaf0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="140" height="50" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <text x="70" y="34" text-anchor="middle" font-size="25" class="label-text">③ 蛹</text>
+    </g>
+  </g>
+
+  
+  <g class="stage-4">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 494 520 Q 418 538 352 558" fill="none" stroke="#6f9c54" stroke-width="8" stroke-linecap="round" />
+      <path d="M 358 556 C 314 588, 238 604, 178 584 C 228 554, 304 544, 358 556 Z" fill="#74a854" />
+      
+      <circle cx="348" cy="534" r="10" fill="#eba088" />
+      <circle cx="362" cy="528" r="9" fill="#f2b59b" />
+      <circle cx="366" cy="542" r="9" fill="#e69178" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 494 520 Q 418 538 352 558" stroke-width="4" />
+      <path d="M 358 556 C 314 588, 238 604, 178 584 C 228 554, 304 544, 358 556 Z" stroke-width="3.8" />
+      <path d="M 354 556 Q 270 572 184 584" stroke-width="2.2" />
+      
+      <path d="M 378 550 L 358 536" stroke-width="3" />
+      <circle cx="348" cy="534" r="9" stroke-width="2.5" />
+      <circle cx="362" cy="528" r="8" stroke-width="2.5" />
+      <circle cx="366" cy="542" r="8" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="monarch-butterfly">
+      
+      <g class="wing-left">
+        <g filter="url(#crayon-fill)">
+          
+          <path d="M 242 504 C 216 474, 168 446, 138 456 C 128 474, 144 504, 166 516 C 194 522, 224 518, 242 512 Z" fill="#f27d24" />
+          
+          <path d="M 242 514 C 214 516, 174 518, 158 530 C 154 552, 176 578, 204 578 C 224 574, 238 556, 242 538 Z" fill="#f58d33" />
+        </g>
+
+        
+        <g filter="url(#hand-ink)">
+          
+          <path d="M 242 504 C 216 474, 168 446, 138 456 C 128 474, 144 504, 166 516 C 194 522, 224 518, 242 512 Z" fill="none" stroke="#362c25" stroke-width="6.5" stroke-linejoin="round" />
+          
+          <path d="M 238 507 L 154 468" stroke="#362c25" stroke-width="2.8" />
+          <path d="M 238 509 L 148 486" stroke="#362c25" stroke-width="2.8" />
+          <path d="M 238 511 L 164 506" stroke="#362c25" stroke-width="2.8" />
+          <path d="M 196 487 L 182 462" stroke="#362c25" stroke-width="2.5" />
+
+          
+          <path d="M 242 514 C 214 516, 174 518, 158 530 C 154 552, 176 578, 204 578 C 224 574, 238 556, 242 538 Z" fill="none" stroke="#362c25" stroke-width="6.5" stroke-linejoin="round" />
+          
+          <path d="M 238 522 L 166 538" stroke="#362c25" stroke-width="2.6" />
+          <path d="M 238 527 L 178 560" stroke="#362c25" stroke-width="2.6" />
+          <path d="M 238 532 L 202 572" stroke="#362c25" stroke-width="2.6" />
+        </g>
+
+        
+        <g fill="#fffdf7">
+          <circle cx="145" cy="462" r="2.6" />
+          <circle cx="140" cy="474" r="2.6" />
+          <circle cx="145" cy="487" r="2.6" />
+          <circle cx="154" cy="499" r="2.6" />
+          <circle cx="163" cy="536" r="2.4" />
+          <circle cx="168" cy="550" r="2.4" />
+          <circle cx="179" cy="563" r="2.4" />
+          <circle cx="194" cy="571" r="2.4" />
+        </g>
+      </g>
+
+      
+      <g class="wing-right">
+        <g filter="url(#crayon-fill)">
+          
+          <path d="M 248 504 C 274 474, 322 446, 352 456 C 362 474, 346 504, 324 516 C 296 522, 266 518, 248 512 Z" fill="#f27d24" />
+          
+          <path d="M 248 514 C 276 516, 316 518, 332 530 C 336 552, 314 578, 286 578 C 266 574, 252 556, 248 538 Z" fill="#f58d33" />
+        </g>
+
+        
+        <g filter="url(#hand-ink)">
+          
+          <path d="M 248 504 C 274 474, 322 446, 352 456 C 362 474, 346 504, 324 516 C 296 522, 266 518, 248 512 Z" fill="none" stroke="#362c25" stroke-width="6.5" stroke-linejoin="round" />
+          
+          <path d="M 252 507 L 336 468" stroke="#362c25" stroke-width="2.8" />
+          <path d="M 252 509 L 342 486" stroke="#362c25" stroke-width="2.8" />
+          <path d="M 252 511 L 326 506" stroke="#362c25" stroke-width="2.8" />
+          <path d="M 294 487 L 308 462" stroke="#362c25" stroke-width="2.5" />
+
+          
+          <path d="M 248 514 C 276 516, 316 518, 332 530 C 336 552, 314 578, 286 578 C 266 574, 252 556, 248 538 Z" fill="none" stroke="#362c25" stroke-width="6.5" stroke-linejoin="round" />
+          
+          <path d="M 252 522 L 324 538" stroke="#362c25" stroke-width="2.6" />
+          <path d="M 252 527 L 312 560" stroke="#362c25" stroke-width="2.6" />
+          <path d="M 252 532 L 288 572" stroke="#362c25" stroke-width="2.6" />
+        </g>
+
+        
+        <g fill="#fffdf7">
+          <circle cx="345" cy="462" r="2.6" />
+          <circle cx="350" cy="474" r="2.6" />
+          <circle cx="345" cy="487" r="2.6" />
+          <circle cx="336" cy="499" r="2.6" />
+          <circle cx="327" cy="536" r="2.4" />
+          <circle cx="322" cy="550" r="2.4" />
+          <circle cx="311" cy="563" r="2.4" />
+          <circle cx="296" cy="571" r="2.4" />
+        </g>
+      </g>
+
+      
+      <g fill="none" stroke="#362c25" stroke-width="3.2" stroke-linecap="round">
+        <path d="M 242 484 Q 230 462 216 450" />
+        <path d="M 248 484 Q 260 462 274 450" />
+      </g>
+      <circle cx="216" cy="450" r="3" fill="#362c25" />
+      <circle cx="274" cy="450" r="3" fill="#362c25" />
+
+      
+      <g fill="none" stroke="#fbf5e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+        
+        <path d="M 241 497 L 216 485 L 200 472" />
+        <path d="M 241 508 L 210 510 L 194 522" />
+        <path d="M 242 520 L 216 538 L 204 558" />
+        
+        <path d="M 249 497 L 274 485 L 290 472" />
+        <path d="M 249 508 L 280 510 L 296 522" />
+        <path d="M 248 520 L 274 538 L 286 558" />
+      </g>
+      <g fill="none" stroke="#362c25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 241 497 L 216 485 L 200 472" />
+        <path d="M 241 508 L 210 510 L 194 522" />
+        <path d="M 242 520 L 216 538 L 204 558" />
+        
+        <path d="M 249 497 L 274 485 L 290 472" />
+        <path d="M 249 508 L 280 510 L 296 522" />
+        <path d="M 248 520 L 274 538 L 286 558" />
+      </g>
+
+      
+      <g fill="#362c25" stroke="#4a3b2f" stroke-width="2">
+        <circle cx="245" cy="486" r="6.5" />
+        <ellipse cx="245" cy="507" rx="6.5" ry="13" />
+        <ellipse cx="245" cy="538" rx="5.5" ry="19" />
+      </g>
+      
+      <g fill="#fffdf7">
+        <circle cx="242" cy="484" r="1.4" />
+        <circle cx="248" cy="484" r="1.4" />
+        <circle cx="242" cy="502" r="1.5" />
+        <circle cx="248" cy="502" r="1.5" />
+        <circle cx="242" cy="511" r="1.5" />
+        <circle cx="248" cy="511" r="1.5" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(122, 624)">
+      <rect x="0" y="0" width="246" height="50" rx="22" fill="#fffaf0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="246" height="50" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <text x="123" y="34" text-anchor="middle" font-size="24" class="label-text">④ 成蟲（蝴蝶）</text>
+    </g>
+  </g>
+
+  
+  <g id="center-concept" transform="translate(418, 332)">
+    <rect x="0" y="0" width="164" height="72" rx="34" fill="#fff8e7" filter="url(#crayon-fill)" />
+    <rect x="0" y="0" width="164" height="72" rx="34" fill="none" stroke="#4a3b2f" stroke-width="4.2" filter="url(#hand-ink)" />
+    <text x="82" y="49" text-anchor="middle" font-size="38" class="label-text">變態</text>
+  </g>
+</svg>

@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <defs>
+    
+    <filter id="hand-drawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="42" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.85   0 0 0 0 0.78   0 0 0 0 0.65   0 0 0 0.08 0" in="grain" result="coloredGrain" />
+      <feComposite operator="in" in="coloredGrain" in2="SourceGraphic" result="textured" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="textured" />
+    </filter>
+
+    
+    <radialGradient id="white-flower-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#ffeaa0" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ffeaa0" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="purple-petal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e6bc7" />
+      <stop offset="100%" stop-color="#7c4ba6" />
+    </linearGradient>
+
+    
+    <linearGradient id="white-petal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#efe8d8" />
+    </linearGradient>
+
+    
+    <linearGradient id="leaf-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ec46c" />
+      <stop offset="100%" stop-color="#6fa64e" />
+    </linearGradient>
+
+    
+    <linearGradient id="pod-green" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9bd175" />
+      <stop offset="100%" stop-color="#74ad4f" />
+    </linearGradient>
+
+    
+    <g id="pea-plant-purple">
+      
+      <path d="M-2,65 Q-18,35 -34,28 Q-24,42 -4,45 Z" fill="#9bd175" opacity="0.6" transform="translate(3,2)" />
+      <path d="M2,52 Q20,25 36,20 Q25,35 4,36 Z" fill="#9bd175" opacity="0.6" transform="translate(3,2)" />
+      
+      <path d="M0,78 Q-3,40 0,5" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M0,10 C-10,-2 -22,4 -16,13 C-12,18 -6,12 -10,8" fill="none" stroke="#5b8c3e" stroke-width="3" stroke-linecap="round" />
+      <path d="M0,16 C12,6 24,12 18,21 C14,26 8,20 12,16" fill="none" stroke="#5b8c3e" stroke-width="3" stroke-linecap="round" />
+      
+      <path d="M-1,62 C-16,64 -28,53 -24,44 C-19,36 -6,48 -1,62 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M1,60 C16,62 28,51 24,42 C19,34 6,46 1,60 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <path d="M-1,38 C-14,40 -24,30 -20,22 C-16,15 -5,26 -1,38 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M1,36 C14,38 24,28 20,20 C16,13 5,24 1,36 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <g transform="translate(0, -14)">
+        
+        <ellipse cx="2" cy="-2" rx="22" ry="17" fill="#a774d1" opacity="0.55" />
+        
+        <path d="M-20,-4 C-24,-22 24,-22 20,-4 C17,6 -17,6 -20,-4 Z" fill="url(#purple-petal)" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        
+        <path d="M-3,-2 C-18,-6 -24,10 -10,14 C-3,15 -1,6 -3,-2 Z" fill="#8957b5" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        
+        <path d="M3,-2 C18,-6 24,10 10,14 C3,15 1,6 3,-2 Z" fill="#8957b5" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        
+        <path d="M-6,4 C-6,16 6,16 6,4 C4,-1 -4,-1 -6,4 Z" fill="#b78ae0" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g id="pea-plant-white">
+      
+      <path d="M-2,65 Q-18,35 -34,28 Q-24,42 -4,45 Z" fill="#9bd175" opacity="0.6" transform="translate(3,2)" />
+      <path d="M2,52 Q20,25 36,20 Q25,35 4,36 Z" fill="#9bd175" opacity="0.6" transform="translate(3,2)" />
+      
+      <path d="M0,78 Q3,40 0,5" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M0,10 C-10,-2 -22,4 -16,13 C-12,18 -6,12 -10,8" fill="none" stroke="#5b8c3e" stroke-width="3" stroke-linecap="round" />
+      <path d="M0,16 C12,6 24,12 18,21 C14,26 8,20 12,16" fill="none" stroke="#5b8c3e" stroke-width="3" stroke-linecap="round" />
+      
+      <path d="M-1,62 C-16,64 -28,53 -24,44 C-19,36 -6,48 -1,62 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M1,60 C16,62 28,51 24,42 C19,34 6,46 1,60 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <path d="M-1,38 C-14,40 -24,30 -20,22 C-16,15 -5,26 -1,38 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M1,36 C14,38 24,28 20,20 C16,13 5,24 1,36 Z" fill="url(#leaf-green)" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <g transform="translate(0, -14)">
+        
+        <ellipse cx="-2" cy="-1" rx="22" ry="17" fill="#ffffff" opacity="0.8" />
+        
+        <path d="M-20,-4 C-24,-22 24,-22 20,-4 C17,6 -17,6 -20,-4 Z" fill="url(#white-petal)" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        
+        <path d="M-3,-2 C-18,-6 -24,10 -10,14 C-3,15 -1,6 -3,-2 Z" fill="#f7f3e8" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        
+        <path d="M3,-2 C18,-6 24,10 10,14 C3,15 1,6 3,-2 Z" fill="#f7f3e8" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        
+        <path d="M-6,4 C-6,16 6,16 6,4 C4,-1 -4,-1 -6,4 Z" fill="#efe6cf" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      </g>
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="800" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="800" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="20" y="18" width="960" height="764" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" opacity="0.45" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="338" y="34" width="328" height="58" rx="28" fill="#f3e1b6" opacity="0.85" />
+    <rect x="334" y="30" width="332" height="60" rx="28" fill="none" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+  <text x="500" y="71" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="34" font-weight="800" fill="#4a3b2f" text-anchor="middle" letter-spacing="3">孟德爾的豌豆</text>
+
+  
+  <g transform="translate(765, 36)">
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M18,62 Q75,20 155,34 Q112,72 18,62 Z" fill="#a8d982" opacity="0.65" />
+      
+      <path d="M12,60 C48,18 112,12 158,32 C122,42 62,48 12,60 Z" fill="url(#pod-green)" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M12,60 C55,82 118,76 158,32 C125,58 65,68 12,60 Z" fill="#7cb556" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M12,60 C2,56 -4,44 6,40 C12,38 14,46 8,48" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      
+      <circle cx="46" cy="54" r="10.5" fill="#9ce06c" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="72" cy="52" r="11" fill="#9ce06c" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="99" cy="48" r="10.5" fill="#9ce06c" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="124" cy="42" r="9.5" fill="#9ce06c" stroke="#4a3b2f" stroke-width="3" />
+      
+      <circle cx="43" cy="51" r="2.2" fill="#ffffff" opacity="0.85" />
+      <circle cx="69" cy="49" r="2.2" fill="#ffffff" opacity="0.85" />
+      <circle cx="96" cy="45" r="2.2" fill="#ffffff" opacity="0.85" />
+      <circle cx="121" cy="39" r="2" fill="#ffffff" opacity="0.85" />
+      
+      <rect x="6" y="80" width="174" height="36" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="93" y="104" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">每顆豌豆是一顆種子</text>
+  </g>
+
+  
+  
+  <g transform="translate(52, 130)">
+    <g filter="url(#hand-drawn)">
+      <rect x="2" y="2" width="54" height="122" rx="22" fill="#ead8b1" opacity="0.7" />
+      <rect x="0" y="0" width="54" height="122" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="27" y="34" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">第</text>
+    <text x="27" y="68" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">一</text>
+    <text x="27" y="102" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">代</text>
+  </g>
+
+  
+  <g transform="translate(52, 345)">
+    <g filter="url(#hand-drawn)">
+      <rect x="2" y="2" width="54" height="122" rx="22" fill="#e5d5f2" opacity="0.75" />
+      <rect x="0" y="0" width="54" height="122" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="27" y="34" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">第</text>
+    <text x="27" y="68" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">二</text>
+    <text x="27" y="102" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">代</text>
+  </g>
+
+  
+  <g transform="translate(52, 575)">
+    <g filter="url(#hand-drawn)">
+      <rect x="2" y="2" width="54" height="122" rx="22" fill="#d9ebd0" opacity="0.75" />
+      <rect x="0" y="0" width="54" height="122" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="27" y="34" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">第</text>
+    <text x="27" y="68" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">三</text>
+    <text x="27" y="102" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">代</text>
+  </g>
+
+  
+  
+  <g transform="translate(135, 165)">
+    <g filter="url(#hand-drawn)">
+      <rect x="0" y="0" width="76" height="40" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="38" y="27" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">親代</text>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <use href="#pea-plant-white" transform="translate(360, 152) scale(1.12)" />
+  </g>
+  <text x="360" y="262" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">白花</text>
+
+  
+  <g filter="url(#hand-drawn)" transform="translate(500, 185)">
+    <line x1="-16" y1="0" x2="16" y2="0" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" />
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <use href="#pea-plant-purple" transform="translate(640, 152) scale(1.12)" />
+  </g>
+  <text x="640" y="262" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">紫花</text>
+
+  
+  <g filter="url(#hand-drawn)" transform="translate(500, 232)">
+    <path d="M0,0 Q-2,32 0,62" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M-13,48 L0,64 L13,48" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  <g transform="translate(135, 382)">
+    <g filter="url(#hand-drawn)">
+      <rect x="0" y="0" width="76" height="40" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="38" y="27" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">後代</text>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <use href="#pea-plant-purple" transform="translate(275, 368) scale(1.06)" />
+    <use href="#pea-plant-purple" transform="translate(420, 368) scale(1.06)" />
+    <use href="#pea-plant-purple" transform="translate(580, 368) scale(1.06)" />
+    <use href="#pea-plant-purple" transform="translate(725, 368) scale(1.06)" />
+  </g>
+
+  
+  <g transform="translate(788, 376)">
+    <g filter="url(#hand-drawn)">
+      <rect x="3" y="3" width="152" height="46" rx="22" fill="#e5d5f2" opacity="0.85" />
+      <rect x="0" y="0" width="152" height="46" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M0,24 L-14,20 L-2,12" fill="#e5d5f2" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    </g>
+    <text x="76" y="30" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">全部是紫花！</text>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" transform="translate(500, 405)">
+    
+    <line x1="-13" y1="0" x2="13" y2="0" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="0" y1="-13" x2="0" y2="13" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    
+    <path d="M0,38 Q2,72 0,104" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M-13,90 L0,106 L13,90" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  <g transform="translate(115, 610)">
+    <g filter="url(#hand-drawn)">
+      <rect x="0" y="0" width="116" height="44" rx="20" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="58" y="29" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f" text-anchor="middle">後代的後代</text>
+  </g>
+
+  
+  <circle cx="725" cy="616" r="78" fill="url(#white-flower-glow)" />
+  <g filter="url(#hand-drawn)">
+    <circle cx="725" cy="616" r="64" fill="none" stroke="#e0b84c" stroke-width="3" stroke-dasharray="8 7" opacity="0.85" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <use href="#pea-plant-purple" transform="translate(275, 594) scale(1.06)" />
+    <use href="#pea-plant-purple" transform="translate(420, 594) scale(1.06)" />
+    <use href="#pea-plant-purple" transform="translate(580, 594) scale(1.06)" />
+    <use href="#pea-plant-white" transform="translate(725, 594) scale(1.06)" />
+  </g>
+
+  
+  <g transform="translate(796, 598)">
+    <g filter="url(#hand-drawn)">
+      <rect x="3" y="3" width="166" height="46" rx="22" fill="#fff2c2" opacity="0.9" />
+      <rect x="0" y="0" width="166" height="46" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M0,24 L-15,20 L-2,12" fill="#fff2c2" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    </g>
+    <text x="83" y="30" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">白花又出現了！</text>
+  </g>
+
+  
+  <g transform="translate(245, 722)">
+    <g filter="url(#hand-drawn)">
+      <rect x="2" y="2" width="510" height="42" rx="20" fill="#f3e6c8" opacity="0.8" />
+      <rect x="0" y="0" width="510" height="42" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="255" y="28" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f" text-anchor="middle">花色的特徵會照著規律一代一代傳下去</text>
+  </g>
+</svg>

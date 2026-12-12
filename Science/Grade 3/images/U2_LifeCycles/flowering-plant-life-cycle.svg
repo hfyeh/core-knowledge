@@ -1,0 +1,444 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760">
+  <defs>
+    
+    <radialGradient id="paper-warmth" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#fdf9f0" />
+      <stop offset="70%" stop-color="#fbf5e8" />
+      <stop offset="100%" stop-color="#f4ebd7" />
+    </radialGradient>
+
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.55
+        0 0 0 0 0.45
+        0 0 0 0 0.32
+        0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="sketch-line" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="sketch-fine" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="19" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="24" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="5" result="texture" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.14 0.86" in="texture" result="alphaMask" />
+      <feComposite in="displaced" in2="alphaMask" operator="in" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="760" fill="url(#paper-warmth)" />
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" filter="url(#paper-grain)" opacity="0.85" />
+
+  
+  
+  
+  <g id="center-title">
+    <rect x="358" y="334" width="290" height="106" rx="28" fill="#eadec7" transform="translate(3, 4)" filter="url(#crayon-fill)" />
+    <rect x="355" y="330" width="290" height="106" rx="28" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="355" y="330" width="290" height="106" rx="28" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-line)" />
+    <text x="500" y="373" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="31" font-weight="700" fill="#4a3b2f" letter-spacing="2">開花植物的</text>
+    <text x="500" y="414" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="31" font-weight="700" fill="#4a3b2f" letter-spacing="2">生命週期</text>
+  </g>
+
+  
+  
+  
+  <g id="cycle-arrows" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)">
+    
+    <path d="M 288 158 Q 348 128 408 136" />
+    <path d="M 394 126 L 410 136 L 392 145" />
+
+    
+    <path d="M 592 136 Q 652 128 712 158" />
+    <path d="M 702 144 L 714 159 L 694 162" />
+
+    
+    <path d="M 822 284 Q 852 356 822 428" />
+    <path d="M 836 418 L 821 430 L 818 411" />
+
+    
+    <path d="M 718 594 Q 674 622 632 622" />
+    <path d="M 646 613 L 630 622 L 646 631" />
+
+    
+    <path d="M 368 622 Q 326 622 286 594" />
+    <path d="M 303 593 L 284 593 L 293 609" />
+
+    
+    <path d="M 176 430 Q 144 355 176 278" />
+    <path d="M 161 288 L 177 276 L 179 295" />
+  </g>
+
+  
+  <g id="return-label">
+    <rect x="24" y="328" width="116" height="56" rx="18" fill="#fff8ea" filter="url(#crayon-fill)" />
+    <rect x="24" y="328" width="116" height="56" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="7 5" filter="url(#sketch-line)" />
+    <text x="82" y="352" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">種子落到</text>
+    <text x="82" y="375" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">土裡</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-1-seed">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 124 202 Q 134 138 202 138 Q 270 138 278 202 Q 202 214 124 202 Z" fill="#a87c5a" />
+      
+      <ellipse cx="201" cy="179" rx="34" ry="20" fill="#c89e78" />
+      
+      <path d="M 201 167 C 211 174 212 188 201 190 C 190 188 191 174 201 167 Z" fill="#f5d382" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 122 200 Q 132 136 200 136 Q 268 136 276 200 Q 200 212 122 200 Z" stroke-width="4" filter="url(#sketch-line)" />
+      
+      <ellipse cx="200" cy="178" rx="33" ry="19" stroke-width="2.5" stroke-dasharray="5 4" filter="url(#sketch-fine)" />
+      
+      <path d="M 200 166 C 210 173 211 187 200 189 C 189 187 190 173 200 166 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 200 172 Q 202 179 200 184" stroke-width="2" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <rect x="138" y="218" width="124" height="38" rx="19" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="138" y="218" width="124" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="200" y="244" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">1. 種子</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-2-germination">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 426 170 Q 436 122 502 122 Q 568 122 576 170 Q 502 180 426 170 Z" fill="#a87c5a" />
+      
+      <ellipse cx="501" cy="150" rx="35" ry="19" fill="#c89e78" />
+      
+      <path d="M 498 134 C 487 135 485 147 495 151 Z" fill="#f2cc74" />
+      <path d="M 505 134 C 516 135 518 147 508 151 Z" fill="#f2cc74" />
+      
+      <path d="M 500 100 Q 480 86 474 98 Q 484 110 500 102 Z" fill="#92c96e" />
+      <path d="M 502 96 Q 522 82 528 94 Q 518 106 502 98 Z" fill="#82bc5e" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 424 168 Q 434 120 500 120 Q 566 120 574 168 Q 500 178 424 168 Z" stroke-width="4" filter="url(#sketch-line)" />
+      
+      <ellipse cx="500" cy="149" rx="34" ry="18" stroke-width="2.5" stroke-dasharray="5 4" filter="url(#sketch-fine)" />
+      
+      <path d="M 497 133 C 486 134 484 146 494 150 Z" stroke-width="3" filter="url(#sketch-fine)" />
+      <path d="M 504 133 C 515 134 517 146 507 150 Z" stroke-width="3" filter="url(#sketch-fine)" />
+      
+      <path d="M 500 148 Q 497 158 501 168" stroke="#f7eed9" stroke-width="5" filter="url(#sketch-fine)" />
+      <path d="M 500 148 Q 497 158 501 168" stroke-width="2.8" filter="url(#sketch-fine)" />
+      <path d="M 499 156 L 491 163" stroke-width="2.4" filter="url(#sketch-fine)" />
+      <path d="M 500 159 L 508 165" stroke-width="2.4" filter="url(#sketch-fine)" />
+      
+      <path d="M 500 136 Q 499 114 500 96" stroke-width="3.6" filter="url(#sketch-fine)" />
+      <path d="M 500 100 Q 479 85 473 97 Q 483 109 500 101 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 501 95 Q 521 81 527 93 Q 517 105 501 97 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <rect x="438" y="186" width="124" height="38" rx="19" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="438" y="186" width="124" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="500" y="212" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">2. 萌芽</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-3-growing">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <circle cx="870" cy="112" r="27" fill="#ffd454" />
+      
+      <circle cx="859" cy="116" r="4.5" fill="#f4977a" />
+      <circle cx="881" cy="116" r="4.5" fill="#f4977a" />
+      
+      <path d="M 726 218 Q 736 192 778 192 Q 820 192 828 218 Z" fill="#a87c5a" />
+      
+      <path d="M 776 172 Q 748 158 738 172 Q 750 186 776 176 Z" fill="#88c265" />
+      <path d="M 778 164 Q 806 150 816 164 Q 804 178 778 168 Z" fill="#77b354" />
+      <path d="M 776 144 Q 744 128 734 142 Q 748 158 776 148 Z" fill="#77b354" />
+      <path d="M 778 136 Q 808 122 818 136 Q 804 150 778 140 Z" fill="#88c265" />
+      <path d="M 777 118 Q 765 96 778 90 Q 791 96 779 118 Z" fill="#96cf72" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <circle cx="869" cy="111" r="27" stroke-width="3.6" filter="url(#sketch-line)" />
+      <line x1="869" y1="72" x2="869" y2="62" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <line x1="898" y1="83" x2="906" y2="75" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <line x1="908" y1="111" x2="918" y2="111" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <line x1="898" y1="139" x2="906" y2="147" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <line x1="840" y1="83" x2="832" y2="75" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <line x1="831" y1="114" x2="820" y2="117" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <line x1="842" y1="138" x2="833" y2="146" stroke-width="3.2" filter="url(#sketch-fine)" />
+      
+      <circle cx="861" cy="108" r="2.2" fill="#4a3b2f" stroke="none" />
+      <circle cx="877" cy="108" r="2.2" fill="#4a3b2f" stroke="none" />
+      <path d="M 863 116 Q 869 122 875 116" stroke-width="2.5" filter="url(#sketch-fine)" />
+
+      
+      <path d="M 724 216 Q 734 190 776 190 Q 818 190 826 216 Z" stroke-width="3.8" filter="url(#sketch-line)" />
+      
+      <path d="M 776 194 Q 775 152 777 114" stroke-width="4" filter="url(#sketch-line)" />
+      
+      <path d="M 775 171 Q 747 157 737 171 Q 749 185 775 175 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 772 172 L 748 171" stroke-width="1.8" filter="url(#sketch-fine)" />
+
+      <path d="M 777 163 Q 805 149 815 163 Q 803 177 777 167 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 780 164 L 804 163" stroke-width="1.8" filter="url(#sketch-fine)" />
+
+      <path d="M 775 143 Q 743 127 733 141 Q 747 157 775 147 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 772 143 L 745 141" stroke-width="1.8" filter="url(#sketch-fine)" />
+
+      <path d="M 777 135 Q 807 121 817 135 Q 803 149 777 139 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 780 135 L 805 134" stroke-width="1.8" filter="url(#sketch-fine)" />
+
+      <path d="M 776 117 Q 764 95 777 89 Q 790 95 778 117 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <rect x="733" y="228" width="124" height="38" rx="19" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="733" y="228" width="124" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="795" y="254" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">3. 長大</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-4-flowering">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 792 542 Q 758 530 748 546 Q 762 560 792 548 Z" fill="#77b354" />
+      <path d="M 796 528 Q 830 516 840 532 Q 826 546 796 534 Z" fill="#88c265" />
+      
+      <g transform="translate(762, 474)">
+        <polygon points="0,-24 6,-7 23,-7 9,3 14,20 0,10 -14,20 -9,3 -23,-7 -6,-7" fill="#ffd84d" />
+        <circle cx="0" cy="0" r="6" fill="#f39c24" />
+      </g>
+      
+      <g transform="translate(828, 484)">
+        <polygon points="0,-23 6,-7 22,-7 9,3 14,19 0,9 -14,19 -9,3 -22,-7 -6,-7" fill="#ffd84d" />
+        <circle cx="0" cy="0" r="6" fill="#f39c24" />
+      </g>
+      
+      <g transform="translate(794, 514)">
+        <polygon points="0,-21 5,-6 20,-6 8,3 12,17 0,8 -12,17 -8,3 -20,-6 -5,-6" fill="#ffd84d" />
+        <circle cx="0" cy="0" r="5.5" fill="#f39c24" />
+      </g>
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 793 566 Q 792 520 793 488" stroke-width="4" filter="url(#sketch-line)" />
+      <path d="M 793 502 Q 775 492 762 478" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 793 508 Q 812 498 826 488" stroke-width="3.2" filter="url(#sketch-fine)" />
+      
+      <path d="M 791 541 Q 757 529 747 545 Q 761 559 791 547 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 795 527 Q 829 515 839 531 Q 825 545 795 533 Z" stroke-width="3.2" filter="url(#sketch-fine)" />
+
+      
+      <g transform="translate(761, 473)" filter="url(#sketch-fine)">
+        <polygon points="0,-24 6,-7 23,-7 9,3 14,20 0,10 -14,20 -9,3 -23,-7 -6,-7" stroke-width="3" />
+        <circle cx="0" cy="0" r="5.5" stroke-width="2.5" />
+      </g>
+      
+      <g transform="translate(827, 483)" filter="url(#sketch-fine)">
+        <polygon points="0,-23 6,-7 22,-7 9,3 14,19 0,9 -14,19 -9,3 -22,-7 -6,-7" stroke-width="3" />
+        <circle cx="0" cy="0" r="5.5" stroke-width="2.5" />
+      </g>
+      
+      <g transform="translate(793, 513)" filter="url(#sketch-fine)">
+        <polygon points="0,-21 5,-6 20,-6 8,3 12,17 0,8 -12,17 -8,3 -20,-6 -5,-6" stroke-width="3" />
+        <circle cx="0" cy="0" r="5" stroke-width="2.5" />
+      </g>
+    </g>
+
+    
+    <rect x="733" y="582" width="124" height="38" rx="19" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="733" y="582" width="124" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="795" y="608" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">4. 開花</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-5-pollination">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <g transform="translate(425, 622)">
+        <polygon points="0,-26 7,-8 25,-8 10,4 15,22 0,11 -15,22 -10,4 -25,-8 -7,-8" fill="#ffd84d" />
+        <circle cx="0" cy="0" r="7" fill="#f39c24" />
+      </g>
+      
+      <g transform="translate(586, 622)">
+        <polygon points="0,-26 7,-8 25,-8 10,4 15,22 0,11 -15,22 -10,4 -25,-8 -7,-8" fill="#ffd84d" />
+        <circle cx="0" cy="0" r="7" fill="#f39c24" />
+      </g>
+      
+      <ellipse cx="429" cy="566" rx="9" ry="12" transform="rotate(-18 429 566)" fill="#e4f3f7" />
+      <ellipse cx="441" cy="568" rx="8" ry="11" transform="rotate(15 441 568)" fill="#e4f3f7" />
+      <ellipse cx="436" cy="584" rx="18" ry="13" fill="#ffd54f" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 424 634 Q 422 652 424 664" stroke-width="3.5" filter="url(#sketch-fine)" />
+      <path d="M 585 634 Q 587 652 585 664" stroke-width="3.5" filter="url(#sketch-fine)" />
+
+      
+      <g transform="translate(424, 621)" filter="url(#sketch-fine)">
+        <polygon points="0,-26 7,-8 25,-8 10,4 15,22 0,11 -15,22 -10,4 -25,-8 -7,-8" stroke-width="3.2" />
+        <circle cx="0" cy="0" r="6.5" stroke-width="2.5" />
+      </g>
+      
+      <g transform="translate(585, 621)" filter="url(#sketch-fine)">
+        <polygon points="0,-26 7,-8 25,-8 10,4 15,22 0,11 -15,22 -10,4 -25,-8 -7,-8" stroke-width="3.2" />
+        <circle cx="0" cy="0" r="6.5" stroke-width="2.5" />
+      </g>
+
+      
+      <ellipse cx="428" cy="565" rx="9" ry="12" transform="rotate(-18 428 565)" stroke-width="2.6" filter="url(#sketch-fine)" />
+      <ellipse cx="440" cy="567" rx="8" ry="11" transform="rotate(15 440 567)" stroke-width="2.6" filter="url(#sketch-fine)" />
+      <ellipse cx="435" cy="583" rx="18" ry="13" stroke-width="3.2" filter="url(#sketch-fine)" />
+      
+      <path d="M 427 572 Q 425 583 427 594" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 435 570 Q 433 583 435 596" stroke-width="3.2" filter="url(#sketch-fine)" />
+      
+      <circle cx="446" cy="580" r="2" fill="#4a3b2f" stroke="none" />
+      <path d="M 445 586 Q 448 589 451 586" stroke-width="2" filter="url(#sketch-fine)" />
+      <path d="M 448 573 Q 453 565 457 566" stroke-width="2.2" filter="url(#sketch-fine)" />
+      <path d="M 451 575 Q 457 569 460 571" stroke-width="2.2" filter="url(#sketch-fine)" />
+      
+      <path d="M 430 595 L 426 604" stroke-width="2.4" filter="url(#sketch-fine)" />
+      <path d="M 438 595 L 436 604" stroke-width="2.4" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g fill="#f5a600" stroke="#4a3b2f" stroke-width="1.2">
+      <circle cx="423" cy="586" r="2.8" />
+      <circle cx="431" cy="589" r="3" />
+      <circle cx="439" cy="591" r="2.8" />
+      <circle cx="426" cy="603" r="2.6" />
+      <circle cx="436" cy="603" r="2.6" />
+    </g>
+
+    
+    <g fill="#f7b519" stroke="#b87a00" stroke-width="1.3">
+      <circle cx="462" cy="596" r="3.4" />
+      <circle cx="477" cy="584" r="3.8" />
+      <circle cx="495" cy="575" r="4" />
+      <circle cx="515" cy="572" r="4.2" />
+      <circle cx="535" cy="576" r="4" />
+      <circle cx="553" cy="586" r="3.8" />
+      <circle cx="569" cy="599" r="3.5" />
+      <circle cx="581" cy="613" r="3.4" />
+    </g>
+
+    
+    <rect x="438" y="675" width="124" height="38" rx="19" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="438" y="675" width="124" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="500" y="701" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">5. 授粉</text>
+  </g>
+
+  
+  
+  
+  <g id="stage-6-fruiting">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 192 458 Q 178 436 194 428 Q 208 436 196 458 Z" fill="#77b354" />
+      
+      <path d="M 134 500 Q 124 508 131 518 Q 141 512 134 500 Z" fill="#ffd84d" />
+      <path d="M 142 536 Q 131 542 137 553 Q 148 549 142 536 Z" fill="#ffd84d" />
+
+      
+      <ellipse cx="173" cy="515" rx="31" ry="28" fill="#ea6953" />
+      
+      <polygon points="173,480 177,487 187,486 179,492 183,500 173,494 163,500 167,492 159,486 169,487" fill="#6fa852" />
+
+      
+      <ellipse cx="243" cy="532" rx="33" ry="30" fill="#ea6953" />
+      <ellipse cx="243" cy="532" rx="26" ry="23" fill="#f7a88e" />
+      
+      <path d="M 239 514 C 225 516 222 546 239 549 Z" fill="#f8cb86" />
+      <path d="M 247 514 C 261 516 264 546 247 549 Z" fill="#f8cb86" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 142 460 Q 202 454 260 464" stroke-width="4" filter="url(#sketch-line)" />
+      <path d="M 172 458 L 172 484" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 242 462 L 242 501" stroke-width="3.2" filter="url(#sketch-fine)" />
+      <path d="M 191 457 Q 177 435 193 427 Q 207 435 195 457 Z" stroke-width="3" filter="url(#sketch-fine)" />
+
+      
+      <path d="M 133 499 Q 123 507 130 517 Q 140 511 133 499 Z" stroke-width="2.6" filter="url(#sketch-fine)" />
+      <path d="M 141 535 Q 130 541 136 552 Q 147 548 141 535 Z" stroke-width="2.6" filter="url(#sketch-fine)" />
+      <path d="M 139 484 Q 135 490 136 495" stroke-width="2" filter="url(#sketch-fine)" />
+      <path d="M 135 522 Q 138 527 139 531" stroke-width="2" filter="url(#sketch-fine)" />
+
+      
+      <ellipse cx="172" cy="514" rx="31" ry="28" stroke-width="3.6" filter="url(#sketch-line)" />
+      <path d="M 153 504 Q 150 513 154 521" stroke="#fff4eb" stroke-width="3" filter="url(#sketch-fine)" />
+      <polygon points="172,479 176,486 186,485 178,491 182,499 172,493 162,499 166,491 158,485 168,486" stroke-width="2.6" filter="url(#sketch-fine)" />
+
+      
+      <ellipse cx="242" cy="531" rx="33" ry="30" stroke-width="3.6" filter="url(#sketch-line)" />
+      <ellipse cx="242" cy="531" rx="26" ry="23" stroke-width="2.4" filter="url(#sketch-fine)" />
+      <path d="M 238 513 C 224 515 221 545 238 548 Z" stroke-width="2.2" filter="url(#sketch-fine)" />
+      <path d="M 246 513 C 260 515 263 545 246 548 Z" stroke-width="2.2" filter="url(#sketch-fine)" />
+    </g>
+
+    
+    <g fill="#fff5cc" stroke="#4a3b2f" stroke-width="1.8">
+      <ellipse cx="232" cy="523" rx="3.2" ry="4.5" transform="rotate(-15 232 523)" />
+      <ellipse cx="231" cy="533" rx="3.2" ry="4.5" />
+      <ellipse cx="233" cy="542" rx="3.2" ry="4.5" transform="rotate(15 233 542)" />
+      <ellipse cx="252" cy="523" rx="3.2" ry="4.5" transform="rotate(15 252 523)" />
+      <ellipse cx="253" cy="533" rx="3.2" ry="4.5" />
+      <ellipse cx="251" cy="542" rx="3.2" ry="4.5" transform="rotate(-15 251 542)" />
+    </g>
+
+    
+    <rect x="135" y="582" width="140" height="38" rx="19" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="135" y="582" width="140" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    <text x="205" y="608" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">6. 結果實</text>
+  </g>
+</svg>
