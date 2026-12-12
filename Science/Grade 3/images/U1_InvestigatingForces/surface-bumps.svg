@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="12" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fbf5e8" surfaceScale="1.2" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="3" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="9" result="crayonTurb" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonTurb" scale="3.4" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <clipPath id="clip-mag-left">
+      <circle cx="305" cy="346" r="70" />
+    </clipPath>
+
+    
+    <clipPath id="clip-mag-right">
+      <circle cx="895" cy="346" r="70" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" opacity="0.45" />
+
+  
+  <text x="600" y="45" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">表面愈粗糙，摩擦力愈大</text>
+  <path d="M 412 56 Q 600 62 788 55" fill="none" stroke="#e0603a" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+
+  
+  <line x1="600" y1="78" x2="600" y2="496" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.45" filter="url(#hand-ink)" />
+
+  
+  <g id="panel-left">
+    
+    <rect x="195" y="74" width="220" height="44" rx="22" fill="#f3e2c3" filter="url(#crayon-fill)" />
+    <rect x="195" y="74" width="220" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="305" y="103" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">平滑的地板</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 62 223 L 548 223 L 542 252 L 68 252 Z" fill="#e5b87b" />
+      
+      <path d="M 110 227 L 495 227 L 485 234 L 120 234 Z" fill="#f8e3be" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 60 223 L 550 223 L 543 252 L 67 252 Z" stroke-width="3.5" />
+      
+      <line x1="205" y1="224" x2="198" y2="251" stroke-width="2.5" opacity="0.55" />
+      <line x1="395" y1="224" x2="388" y2="251" stroke-width="2.5" opacity="0.55" />
+      <line x1="145" y1="231" x2="245" y2="231" stroke-width="2.5" opacity="0.6" />
+      <line x1="415" y1="231" x2="485" y2="231" stroke-width="2.5" opacity="0.6" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 192 148 Q 224 146 254 148" stroke-width="3" opacity="0.7" />
+      <path d="M 180 159 Q 218 157 256 159" stroke-width="3.5" opacity="0.85" />
+      <path d="M 196 170 Q 228 169 258 170" stroke-width="3" opacity="0.7" />
+    </g>
+
+    
+    <g transform="rotate(-11 315 220)">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 278 134 L 323 134 L 326 184 Q 332 194 352 195 L 392 196 Q 412 198 412 212 Q 412 223 390 223 L 292 223 Q 274 223 275 204 Z" fill="#82b8cc" />
+        
+        <rect x="277" y="134" width="46" height="17" rx="4" fill="#f1c776" />
+        
+        <path d="M 275 198 Q 294 198 296 222 L 284 222 Q 274 220 275 198 Z" fill="#f1c776" />
+        <path d="M 386 196 Q 412 197 412 211 Q 412 223 388 223 Q 382 210 386 196 Z" fill="#f1c776" />
+      </g>
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 278 134 L 323 134 L 326 184 Q 332 194 352 195 L 392 196 Q 412 198 412 212 Q 412 223 390 223 L 292 223 Q 274 223 275 204 Z" stroke-width="4" />
+        <line x1="278" y1="151" x2="323" y2="151" stroke-width="3" />
+        <line x1="292" y1="136" x2="292" y2="149" stroke-width="2.5" />
+        <line x1="308" y1="136" x2="308" y2="149" stroke-width="2.5" />
+        <path d="M 276 199 Q 294 200 296 222" stroke-width="3" />
+        <path d="M 386 197 Q 382 210 388 222" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <text x="228" y="194" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#e0603a">摩擦力</text>
+    <g filter="url(#hand-ink)">
+      <line x1="272" y1="210" x2="210" y2="210" stroke="#e0603a" stroke-width="5.5" stroke-linecap="round" />
+      <polygon points="194,210 215,201 215,219" fill="#e0603a" stroke="#e0603a" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round">
+      <line x1="312" y1="225" x2="256" y2="288" />
+      <line x1="330" y1="225" x2="362" y2="294" />
+    </g>
+
+    
+    <g>
+      
+      <line x1="252" y1="399" x2="225" y2="426" stroke="#4a3b2f" stroke-width="9" stroke-linecap="round" filter="url(#hand-ink)" />
+      <line x1="252" y1="399" x2="225" y2="426" stroke="#c8965c" stroke-width="4" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <circle cx="305" cy="346" r="72" fill="#fffdf8" />
+
+      
+      <g clip-path="url(#clip-mag-left)">
+        
+        <path d="M 225 270 L 385 270 L 385 335 Q 373 339 361 335 Q 349 331 337 335 Q 325 339 313 335 Q 301 331 289 335 Q 277 339 265 335 Q 253 331 241 335 Q 232 338 225 335 Z" fill="#82b8cc" filter="url(#crayon-fill)" />
+        
+        <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+          <path d="M 225 335 Q 237 339 249 335 Q 261 331 273 335 Q 285 339 297 335 Q 309 331 321 335 Q 333 339 345 335 Q 357 331 369 335 Q 378 338 385 335" stroke-width="3.5" />
+          <path d="M 262 337 Q 260 343 265 343" stroke-width="2" />
+          <path d="M 312 337 Q 315 343 310 343" stroke-width="2" />
+          <path d="M 358 336 Q 361 342 356 342" stroke-width="2" />
+        </g>
+
+        
+        <path d="M 225 352 Q 245 350 265 352 Q 285 354 305 351 Q 325 349 345 352 Q 365 354 385 351 L 385 422 L 225 422 Z" fill="#e5b87b" filter="url(#crayon-fill)" />
+        
+        <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+          <path d="M 225 352 Q 245 350 265 352 Q 285 354 305 351 Q 325 349 345 352 Q 365 354 385 351" stroke-width="3.5" />
+          <line x1="250" y1="372" x2="310" y2="372" stroke-width="2" opacity="0.35" />
+          <line x1="295" y1="392" x2="355" y2="392" stroke-width="2" opacity="0.35" />
+        </g>
+      </g>
+
+      
+      <circle cx="305" cy="346" r="72" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <rect x="105" y="438" width="400" height="48" rx="24" fill="#f7ead2" filter="url(#crayon-fill)" />
+    <rect x="105" y="438" width="400" height="48" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="305" y="469" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">凹凸很小 → 摩擦力小 → 容易滑</text>
+  </g>
+
+  
+  <g id="panel-right">
+    
+    <rect x="785" y="74" width="220" height="44" rx="22" fill="#f3e2c3" filter="url(#crayon-fill)" />
+    <rect x="785" y="74" width="220" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="895" y="103" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">粗糙的地毯</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 652 221 Q 660 211 668 221 Q 676 211 684 221 Q 692 211 700 221 Q 708 211 716 221 Q 724 211 732 221 Q 740 211 748 221 Q 756 211 764 221 Q 772 211 780 221 Q 788 211 796 221 Q 804 211 812 221 Q 820 211 828 221 Q 836 211 844 221 Q 852 211 860 221 Q 868 211 876 221 Q 884 211 892 221 Q 900 211 908 221 Q 916 211 924 221 Q 932 211 940 221 Q 948 211 956 221 Q 964 211 972 221 Q 980 211 988 221 Q 996 211 1004 221 Q 1012 211 1020 221 Q 1028 211 1036 221 Q 1044 211 1052 221 Q 1060 211 1068 221 Q 1076 211 1084 221 Q 1092 211 1100 221 Q 1108 211 1116 221 Q 1124 211 1132 221 Q 1138 213 1143 221 L 1138 253 L 657 253 Z" fill="#97b483" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 652 221 Q 660 211 668 221 Q 676 211 684 221 Q 692 211 700 221 Q 708 211 716 221 Q 724 211 732 221 Q 740 211 748 221 Q 756 211 764 221 Q 772 211 780 221 Q 788 211 796 221 Q 804 211 812 221 Q 820 211 828 221 Q 836 211 844 221 Q 852 211 860 221 Q 868 211 876 221 Q 884 211 892 221 Q 900 211 908 221 Q 916 211 924 221 Q 932 211 940 221 Q 948 211 956 221 Q 964 211 972 221 Q 980 211 988 221 Q 996 211 1004 221 Q 1012 211 1020 221 Q 1028 211 1036 221 Q 1044 211 1052 221 Q 1060 211 1068 221 Q 1076 211 1084 221 Q 1092 211 1100 221 Q 1108 211 1116 221 Q 1124 211 1132 221 Q 1138 213 1143 221 L 1138 253 L 657 253 Z" stroke-width="3.5" />
+      
+      <path d="M 685 233 L 693 229 M 725 241 L 734 237 M 770 232 L 779 228 M 1025 233 L 1034 229 M 1068 242 L 1077 238 M 1105 232 L 1114 228" stroke-width="2.5" opacity="0.6" />
+    </g>
+
+    
+    <g>
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M 858 131 L 903 131 L 906 181 Q 912 191 932 192 L 972 193 Q 992 195 992 209 Q 992 220 970 220 L 872 220 Q 854 220 855 201 Z" fill="#82b8cc" />
+        <rect x="857" y="131" width="46" height="17" rx="4" fill="#f1c776" />
+        <path d="M 855 195 Q 874 195 876 219 L 864 219 Q 854 217 855 195 Z" fill="#f1c776" />
+        <path d="M 966 193 Q 992 194 992 208 Q 992 220 968 220 Q 962 207 966 193 Z" fill="#f1c776" />
+      </g>
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 858 131 L 903 131 L 906 181 Q 912 191 932 192 L 972 193 Q 992 195 992 209 Q 992 220 970 220 L 872 220 Q 854 220 855 201 Z" stroke-width="4" />
+        <line x1="858" y1="148" x2="903" y2="148" stroke-width="3" />
+        <line x1="872" y1="133" x2="872" y2="146" stroke-width="2.5" />
+        <line x1="888" y1="133" x2="888" y2="146" stroke-width="2.5" />
+        <path d="M 856 196 Q 874 197 876 219" stroke-width="3" />
+        <path d="M 966 194 Q 962 207 968 219" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <text x="765" y="178" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#e0603a">摩擦力</text>
+    <g filter="url(#hand-ink)">
+      <line x1="852" y1="195" x2="696" y2="195" stroke="#e0603a" stroke-width="6" stroke-linecap="round" />
+      <polygon points="678,195 701,185 701,205" fill="#e0603a" stroke="#e0603a" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round">
+      <line x1="918" y1="222" x2="844" y2="292" />
+      <line x1="944" y1="222" x2="954" y2="296" />
+    </g>
+
+    
+    <g>
+      
+      <line x1="948" y1="399" x2="975" y2="426" stroke="#4a3b2f" stroke-width="9" stroke-linecap="round" filter="url(#hand-ink)" />
+      <line x1="948" y1="399" x2="975" y2="426" stroke="#c8965c" stroke-width="4" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <circle cx="895" cy="346" r="72" fill="#fffdf8" />
+
+      
+      <g clip-path="url(#clip-mag-right)">
+        
+        <path d="M 815 270 L 975 270 L 975 332 Q 964 332 958 353 Q 952 362 946 353 Q 940 332 932 332 Q 924 332 918 354 Q 912 363 906 354 Q 900 332 892 332 Q 884 332 878 354 Q 872 363 866 354 Q 860 332 852 332 Q 844 332 838 353 Q 832 362 826 353 Q 820 332 815 332 Z" fill="#82b8cc" filter="url(#crayon-fill)" />
+
+        
+        <path d="M 815 360 Q 822 360 828 338 Q 834 328 840 338 Q 846 360 854 360 Q 862 360 868 337 Q 874 327 880 337 Q 886 360 894 360 Q 902 360 908 337 Q 914 327 920 337 Q 926 360 934 360 Q 942 360 948 338 Q 954 328 960 338 Q 966 360 975 360 L 975 422 L 815 422 Z" fill="#97b483" filter="url(#crayon-fill)" />
+
+        
+        <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+          
+          <path d="M 815 332 Q 820 332 826 353 Q 832 362 838 353 Q 844 332 852 332 Q 860 332 866 354 Q 872 363 878 354 Q 884 332 892 332 Q 900 332 906 354 Q 912 363 918 354 Q 924 332 932 332 Q 940 332 946 353 Q 952 362 958 353 Q 964 332 975 332" stroke-width="3.5" />
+          
+          <path d="M 815 360 Q 822 360 828 338 Q 834 328 840 338 Q 846 360 854 360 Q 862 360 868 337 Q 874 327 880 337 Q 886 360 894 360 Q 902 360 908 337 Q 914 327 920 337 Q 926 360 934 360 Q 942 360 948 338 Q 954 328 960 338 Q 966 360 975 360" stroke-width="3.5" />
+          
+          <path d="M 841 345 Q 852 342 863 347" stroke-width="2.2" />
+          <path d="M 881 346 Q 893 341 904 347" stroke-width="2.2" />
+          <path d="M 921 346 Q 933 342 944 347" stroke-width="2.2" />
+        </g>
+      </g>
+
+      
+      <circle cx="895" cy="346" r="72" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <rect x="695" y="438" width="400" height="48" rx="24" fill="#f7ead2" filter="url(#crayon-fill)" />
+    <rect x="695" y="438" width="400" height="48" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="895" y="469" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">凹凸卡住 → 摩擦力大 → 不容易滑</text>
+  </g>
+</svg>

@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="盪秋千的規律：秋千在左右兩端最高點短暫靜止，經過最低點最快，重力始終朝下將秋千拉回，形成不斷重複的擺動規律。">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.78
+        0 0 0 0 0.71
+        0 0 0 0 0.58
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+    </filter>
+
+    
+    <filter id="ink-wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="4" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="2" seed="9" result="turbFill" />
+      <feDisplacementMap in="SourceGraphic" in2="turbFill" scale="3.4" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 2px;
+    }
+
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .gravity-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      fill: #b83737;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .cycle-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      text-anchor: middle;
+      dominant-baseline: central;
+      letter-spacing: 0.5px;
+    }
+
+    /* 8 秒完整來回循環：左(停0.5s) -&gt; 中(最快) -&gt; 右(停0.5s) -&gt; 中(最快) -&gt; 左 */
+    @keyframes swingPendulum {
+      0% {
+        transform: rotate(35deg);
+      }
+      6.25% {
+        transform: rotate(35deg);
+      }
+      50% {
+        transform: rotate(-35deg);
+      }
+      56.25% {
+        transform: rotate(-35deg);
+      }
+      100% {
+        transform: rotate(35deg);
+      }
+    }
+
+    /* 反向等角旋轉：抵消秋千擺動角度，確保重力箭頭與標籤永遠垂直朝下 */
+    @keyframes keepGravityVertical {
+      0% {
+        transform: rotate(-35deg);
+      }
+      6.25% {
+        transform: rotate(-35deg);
+      }
+      50% {
+        transform: rotate(35deg);
+      }
+      56.25% {
+        transform: rotate(35deg);
+      }
+      100% {
+        transform: rotate(-35deg);
+      }
+    }
+
+    /* 靜止起始位置停在左側最高點（+35°），移除動畫時即為完整說明圖 */
+    .swing-assembly {
+      transform-box: view-box;
+      transform-origin: 450px 145px;
+      transform: rotate(35deg);
+      animation: swingPendulum 8s ease-in-out infinite;
+    }
+
+    .gravity-assembly {
+      transform-box: view-box;
+      transform-origin: 450px 395px;
+      transform: rotate(-35deg);
+      animation: keepGravityVertical 8s ease-in-out infinite;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="900" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="900" height="600" filter="url(#paper-grain)" />
+
+  
+  <g>
+    <path d="M 42 66 Q 145 72 252 64" fill="none" stroke="#f0c784" stroke-width="12" stroke-linecap="round" filter="url(#crayon-fill)" opacity="0.85" />
+    <text x="46" y="56" class="title-text">盪秋千的規律</text>
+  </g>
+
+  
+  <g id="swing-frame">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 448 142 L 492 126 L 496 138 L 452 154 Z" fill="#cfa068" />
+      <path d="M 488 134 L 274 486 L 288 492 L 498 138 Z" fill="#e5b880" />
+      <path d="M 494 134 L 708 486 L 694 492 L 484 138 Z" fill="#e5b880" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#6b5645" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 454 140 L 491 127" />
+      <path d="M 488 135 L 275 487 L 288 491 L 495 142" />
+      <path d="M 494 135 L 707 487 L 694 491 L 490 144" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 443 145 L 218 504 L 236 508 L 456 151 Z" fill="#dfa25c" />
+      
+      <path d="M 457 145 L 682 504 L 664 508 L 444 151 Z" fill="#dfa25c" />
+      
+      <path d="M 380 250 L 520 250 L 525 263 L 375 263 Z" fill="#d18f47" />
+      
+      <circle cx="450" cy="145" r="14" fill="#c7823a" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 443 146 L 219 504 L 236 507 L 453 155" fill="none" />
+      <path d="M 457 146 L 681 504 L 664 507 L 447 155" fill="none" />
+      <path d="M 383 250 L 517 250 L 523 262 L 377 262 Z" fill="none" />
+      
+      <circle cx="450" cy="145" r="13" fill="#e6b36a" />
+      <circle cx="450" cy="145" r="5" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g id="trajectory-guides">
+    
+    <path d="M 306.6 349.8 A 250 250 0 0 0 593.4 349.8" fill="none" stroke="#9e8772" stroke-width="3.2" stroke-dasharray="9 8" stroke-linecap="round" />
+
+    
+    <g>
+      <circle cx="306.6" cy="349.8" r="7.5" fill="#e87a3d" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+      <path d="M 264 346 L 295 349" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+      <rect x="74" y="325" width="188" height="42" rx="18" fill="#fff9ee" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      <text x="168" y="346" class="label-text">最高點：停一下</text>
+    </g>
+
+    
+    <g>
+      <circle cx="593.4" cy="349.8" r="7.5" fill="#e87a3d" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+      <path d="M 636 346 L 605 349" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+      <rect x="638" y="325" width="188" height="42" rx="18" fill="#fff9ee" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      <text x="732" y="346" class="label-text">最高點：停一下</text>
+    </g>
+
+    
+    <g>
+      <circle cx="450" cy="395" r="7.5" fill="#479c84" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+      <path d="M 450 503 L 450 407" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" filter="url(#ink-wobble)" />
+      <rect x="406" y="504" width="88" height="40" rx="18" fill="#eef8f4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      <text x="450" y="524" class="label-text">最快</text>
+    </g>
+  </g>
+
+  
+  <g class="swing-assembly">
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+      <line x1="447" y1="154" x2="443" y2="391" />
+      <line x1="453" y1="154" x2="457" y2="391" />
+    </g>
+
+    
+    <g>
+      <rect x="425" y="390" width="50" height="11" rx="5" fill="#c77e3e" filter="url(#crayon-fill)" />
+      <rect x="426" y="390" width="48" height="10" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g id="girl">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 426 306 Q 402 302 396 322 Q 410 326 426 318 Z" fill="#573d2b" />
+        
+        <circle cx="445" cy="313" r="24" fill="#573d2b" />
+        
+        <path d="M 443 296 C 460 295 469 306 468 320 C 467 332 456 338 444 337 C 436 336 433 326 435 314 Z" fill="#f7ccb0" />
+        
+        <circle cx="425" cy="309" r="5" fill="#de6852" />
+        
+        <path d="M 434 337 L 456 337 L 461 368 L 431 368 Z" fill="#ea8c65" />
+        
+        <path d="M 431 366 L 463 366 L 474 384 L 429 388 Z" fill="#6b92b5" />
+        
+        <path d="M 466 378 L 486 383 L 482 404 L 470 403 L 466 386 Z" fill="#f7ccb0" />
+        
+        <path d="M 469 401 L 491 401 C 495 401 496 410 489 411 L 469 411 Z" fill="#e6b44c" />
+        
+        <path d="M 442 343 L 455 352 L 451 359 L 437 351 Z" fill="#ea8c65" />
+        <circle cx="454" cy="354" r="5.5" fill="#f7ccb0" />
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 424 307 Q 403 303 397 321 Q 411 325 425 317" />
+        <circle cx="425" cy="309" r="4.5" fill="#de6852" />
+        
+        <path d="M 442 290 C 426 291 419 306 423 321 C 426 331 435 337 446 337 C 460 337 468 328 468 315 C 468 300 457 290 442 290 Z" />
+        <path d="M 435 304 Q 448 308 464 303" />
+        
+        <path d="M 453 313 Q 457 310 461 313" stroke-width="2.6" />
+        <path d="M 453 324 Q 458 328 462 323" stroke-width="2.5" />
+        
+        <path d="M 435 337 L 431 367 L 461 367 L 456 337" />
+        <path d="M 431 367 L 429 388 L 468 386" />
+        
+        <path d="M 465 377 L 484 382 L 482 401" />
+        <path d="M 468 386 L 471 401" />
+        <path d="M 469 401 L 490 401 C 495 401 495 410 489 410 L 469 410 Z" />
+        
+        <path d="M 441 344 L 452 352" />
+        <circle cx="454" cy="354" r="5" fill="#f7ccb0" />
+      </g>
+      
+      <circle cx="451" cy="320" r="4" fill="#eb8f80" opacity="0.65" />
+    </g>
+
+    
+    <g class="gravity-assembly">
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M 446 410 L 454 410 L 454 463 L 464 463 L 450 483 L 436 463 L 446 463 Z" fill="#dc5050" />
+      </g>
+      
+      <g filter="url(#ink-wobble)">
+        <path d="M 446 410 L 454 410 L 454 463 L 463 463 L 450 482 L 437 463 L 446 463 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+        
+        <rect x="466" y="427" width="56" height="32" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+      </g>
+      <text x="494" y="443" class="gravity-text">重力</text>
+    </g>
+  </g>
+
+  
+  <g>
+    <rect x="536" y="534" width="332" height="40" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+    <text x="702" y="554" class="cycle-text">左 → 中 → 右 → 中 → 左……一直重複</text>
+  </g>
+</svg>

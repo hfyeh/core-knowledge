@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" width="1100" height="460" role="img" aria-label="力有方向：兩隻一樣大的小狗拔河圖解">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="4" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fffdf8" surfaceScale="1.1" result="light">
+        <feDistantLight azimuth="45" elevation="62" />
+      </feDiffuseLighting>
+    </filter>
+
+    
+    <filter id="ink-wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="9" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="17" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+      font-weight: 700;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="460" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="460" fill="#fbf5e8" filter="url(#paper-grain)" opacity="0.2" />
+
+  
+  <g id="title-group">
+    <rect x="448" y="16" width="204" height="50" rx="18" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="446" y="15" width="208" height="52" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+    <text x="550" y="50" text-anchor="middle" font-size="28" letter-spacing="2" class="label-text">力有方向</text>
+  </g>
+
+  
+  <g id="center-line-group">
+    <line x1="550" y1="282" x2="550" y2="346" stroke="#4a3b2f" stroke-width="3.6" stroke-dasharray="7 6" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <rect x="502" y="352" width="96" height="32" rx="14" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="501" y="351" width="98" height="34" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+    <text x="550" y="374" text-anchor="middle" font-size="18" letter-spacing="1" class="label-text">中間線</text>
+  </g>
+
+  
+  <g id="left-dog">
+    
+    <ellipse cx="276" cy="345" rx="90" ry="6.5" fill="#e5d6bc" opacity="0.65" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 206,315 C 186,307 172,293 177,283 C 182,276 196,289 209,305 Z" fill="#f3e5cb" />
+    </g>
+    <path d="M 205,314 C 185,306 171,292 176,282 C 182,275 196,288 208,304" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 234,322 L 269,329 C 276,331 278,341 269,342 L 234,341 Z" fill="#e2d1b2" />
+      <path d="M 310,275 L 357,330 C 363,335 360,342 351,342 L 339,341 L 301,288 Z" fill="#e2d1b2" />
+    </g>
+    <path d="M 244,324 L 269,329 C 276,331 278,341 269,342 L 246,342" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    <path d="M 312,277 L 357,330 C 363,335 360,342 351,342 L 341,341" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 297,245 C 266,260 229,283 206,310 C 197,321 200,339 216,342 L 258,342 C 282,337 302,316 318,283 L 315,253 Z" fill="#f5e8cf" />
+      <path d="M 212,324 C 232,332 264,328 294,303 C 286,324 265,339 240,341 L 214,341 Z" fill="#ead8b8" opacity="0.75" />
+    </g>
+    <path d="M 297,246 C 266,260 229,283 206,310 C 197,321 200,339 216,342 L 256,342" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    <path d="M 262,336 C 285,326 303,307 316,282" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 235,303 C 216,312 208,329 218,341 L 257,342 C 264,342 264,332 255,331 L 236,330 C 242,321 245,311 235,303 Z" fill="#f5e8cf" />
+    </g>
+    <path d="M 234,304 C 216,313 209,329 218,341 L 257,342 C 264,342 264,332 255,331 L 237,330" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 294,269 L 331,330 L 343,331 C 350,332 350,342 341,342 L 323,342 C 318,342 315,337 312,331 L 282,282 Z" fill="#f5e8cf" />
+    </g>
+    <path d="M 295,270 L 331,330 L 343,331 C 350,332 350,342 341,342 L 323,342 C 318,342 315,337 312,331 L 284,284" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 294,244 L 319,276 L 312,283 L 288,251 Z" fill="#d96b52" />
+    </g>
+    <path d="M 294,244 L 319,276 L 312,283 L 288,251 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 314,274 L 362,265 C 367,264 367,257 361,256 L 334,254 Z" fill="#ead7b5" />
+    </g>
+    <path d="M 315,274 L 362,265 C 367,264 367,257 361,256 L 336,254" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  <g id="right-dog">
+    
+    <ellipse cx="824" cy="345" rx="90" ry="6.5" fill="#e5d6bc" opacity="0.65" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 894,315 C 914,307 928,293 923,283 C 918,276 904,289 891,305 Z" fill="#c99363" />
+    </g>
+    <path d="M 895,314 C 915,306 929,292 924,282 C 918,275 904,288 892,304" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 866,322 L 831,329 C 824,331 822,341 831,342 L 866,341 Z" fill="#b37d4e" />
+      <path d="M 790,275 L 743,330 C 737,335 740,342 749,342 L 761,341 L 799,288 Z" fill="#b37d4e" />
+    </g>
+    <path d="M 856,324 L 831,329 C 824,331 822,341 831,342 L 854,342" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    <path d="M 788,277 L 743,330 C 737,335 740,342 749,342 L 759,341" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 803,245 C 834,260 871,283 894,310 C 903,321 900,339 884,342 L 842,342 C 818,337 798,316 782,283 L 785,253 Z" fill="#ca9464" />
+      <path d="M 888,324 C 868,332 836,328 806,303 C 814,324 835,339 860,341 L 886,341 Z" fill="#b88152" opacity="0.72" />
+    </g>
+    <path d="M 803,246 C 834,260 871,283 894,310 C 903,321 900,339 884,342 L 844,342" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    <path d="M 838,336 C 815,326 797,307 784,282" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 865,303 C 884,312 892,329 882,341 L 843,342 C 836,342 836,332 845,331 L 864,330 C 858,321 855,311 865,303 Z" fill="#ca9464" />
+    </g>
+    <path d="M 866,304 C 884,313 891,329 882,341 L 843,342 C 836,342 836,332 845,331 L 863,330" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 806,269 L 769,330 L 757,331 C 750,332 750,342 759,342 L 777,342 C 782,342 785,337 788,331 L 818,282 Z" fill="#ca9464" />
+    </g>
+    <path d="M 805,270 L 769,330 L 757,331 C 750,332 750,342 759,342 L 777,342 C 782,342 785,337 788,331 L 816,284" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 806,244 L 781,276 L 788,283 L 812,251 Z" fill="#5b8c7a" />
+    </g>
+    <path d="M 806,244 L 781,276 L 788,283 L 812,251 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 786,274 L 738,265 C 733,264 733,257 739,256 L 766,254 Z" fill="#b98354" />
+    </g>
+    <path d="M 785,274 L 738,265 C 733,264 733,257 739,256 L 764,254" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  <g id="rope-toy">
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="348" y="249" width="404" height="12" rx="5" fill="#e6cfa4" />
+    </g>
+    
+    <line x1="348" y1="249" x2="532" y2="249" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <line x1="348" y1="261" x2="532" y2="261" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <line x1="568" y1="249" x2="752" y2="249" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <line x1="568" y1="261" x2="752" y2="261" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" filter="url(#ink-wobble)">
+      <line x1="382" y1="250" x2="391" y2="260" />
+      <line x1="406" y1="250" x2="415" y2="260" />
+      <line x1="430" y1="250" x2="439" y2="260" />
+      <line x1="454" y1="250" x2="463" y2="260" />
+      <line x1="478" y1="250" x2="487" y2="260" />
+      <line x1="502" y1="250" x2="511" y2="260" />
+      <line x1="589" y1="250" x2="598" y2="260" />
+      <line x1="613" y1="250" x2="622" y2="260" />
+      <line x1="637" y1="250" x2="646" y2="260" />
+      <line x1="661" y1="250" x2="670" y2="260" />
+      <line x1="685" y1="250" x2="694" y2="260" />
+      <line x1="709" y1="250" x2="718" y2="260" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <ellipse cx="539" cy="255" rx="12" ry="15" fill="#dec08e" />
+      <ellipse cx="561" cy="255" rx="12" ry="15" fill="#dec08e" />
+      <ellipse cx="550" cy="255" rx="11" ry="18" fill="#ebd6ae" />
+    </g>
+    <ellipse cx="539" cy="255" rx="12" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <ellipse cx="561" cy="255" rx="12" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <ellipse cx="550" cy="255" rx="11" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  
+  <g id="left-dog-head">
+    <g filter="url(#crayon-fill)">
+      <path d="M 289,248 C 276,232 276,204 294,191 C 309,181 329,186 339,202 L 366,227 C 373,234 373,247 365,251 L 336,253 C 329,262 315,264 303,258 Z" fill="#f6ead3" />
+      
+      <ellipse cx="330" cy="233" rx="9" ry="5.5" fill="#e9a998" opacity="0.5" />
+    </g>
+    
+    <path d="M 289,248 C 276,232 276,204 294,191 C 309,181 329,186 339,202 L 366,227 C 373,234 373,247 365,251 L 335,253" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    
+    <path d="M 303,186 C 300,176 306,172 311,183" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 296,200 C 276,202 257,219 260,235 C 263,245 278,243 288,230 C 294,221 298,210 296,200 Z" fill="#d9bf98" />
+    </g>
+    <path d="M 296,200 C 276,202 257,219 260,235 C 263,245 278,243 288,230 C 294,221 298,210 296,200 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    
+    <ellipse cx="367" cy="232" rx="6" ry="4.5" fill="#4a3b2f" filter="url(#ink-wobble)" />
+    <path d="M 326,202 L 339,207" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <circle cx="333" cy="214" r="4.2" fill="#4a3b2f" />
+    <circle cx="334.5" cy="212.5" r="1.4" fill="#fffaf0" />
+  </g>
+
+  
+  <g id="right-dog-head">
+    <g filter="url(#crayon-fill)">
+      <path d="M 811,248 C 824,232 824,204 806,191 C 791,181 771,186 761,202 L 734,227 C 727,234 727,247 735,251 L 764,253 C 771,262 785,264 797,258 Z" fill="#cc9768" />
+      
+      <path d="M 761,205 L 734,227 C 728,234 728,247 736,251 L 764,252 C 769,240 767,220 761,205 Z" fill="#e8c8a2" />
+      
+      <ellipse cx="770" cy="233" rx="9" ry="5.5" fill="#e39482" opacity="0.5" />
+    </g>
+    
+    <path d="M 811,248 C 824,232 824,204 806,191 C 791,181 771,186 761,202 L 734,227 C 727,234 727,247 735,251 L 765,253" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    
+    <path d="M 797,186 C 800,176 794,172 789,183" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 804,200 C 824,202 843,219 840,235 C 837,245 822,243 812,230 C 806,221 802,210 804,200 Z" fill="#9c683d" />
+    </g>
+    <path d="M 804,200 C 824,202 843,219 840,235 C 837,245 822,243 812,230 C 806,221 802,210 804,200 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    
+    <ellipse cx="733" cy="232" rx="6" ry="4.5" fill="#4a3b2f" filter="url(#ink-wobble)" />
+    <path d="M 774,202 L 761,207" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <circle cx="767" cy="214" r="4.2" fill="#4a3b2f" />
+    <circle cx="765.5" cy="212.5" r="1.4" fill="#fffaf0" />
+  </g>
+
+  
+  <g id="force-arrows">
+    
+    <line x1="550" y1="224" x2="550" y2="236" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="3 3" stroke-linecap="round" />
+
+    
+    <path d="M 550,219 L 408,219 L 408,210 L 380,224 L 408,238 L 408,229 L 550,229 Z" fill="#2f7fc1" stroke="#2f7fc1" stroke-width="2" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <path d="M 550,219 L 692,219 L 692,210 L 720,224 L 692,238 L 692,229 L 550,229 Z" fill="#2f7fc1" stroke="#2f7fc1" stroke-width="2" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <circle cx="550" cy="224" r="5" fill="#2f7fc1" />
+
+    
+    <rect x="415" y="155" width="102" height="38" rx="16" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="414" y="154" width="104" height="40" rx="17" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+    <text x="466" y="181" text-anchor="middle" font-size="21" letter-spacing="1" class="label-text">往左拉</text>
+
+    
+    <rect x="583" y="155" width="102" height="38" rx="16" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="582" y="154" width="104" height="40" rx="17" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+    <text x="634" y="181" text-anchor="middle" font-size="21" letter-spacing="1" class="label-text">往右拉</text>
+  </g>
+
+  
+  <g id="summary-caption">
+    <rect x="306" y="399" width="488" height="44" rx="18" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="305" y="398" width="490" height="46" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#ink-wobble)" />
+    <text x="550" y="429" text-anchor="middle" font-size="23" letter-spacing="1" class="label-text">一樣大、方向相反 → 平衡，玩具不動</text>
+  </g>
+</svg>

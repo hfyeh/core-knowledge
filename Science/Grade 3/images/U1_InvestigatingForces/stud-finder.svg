@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" height="100%" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">牆柱探測器怎麼找到牆柱？</title>
+  <desc id="svg-desc">給三年級學生的科學說明動圖：牆柱探測器沿著橘色牆面從左往右滑動，經過沒有牆柱的空心處時內部磁鐵不動；經過剖開牆面後方木牆柱上的金屬釘子時，磁鐵隔著牆被金屬釘吸向牆面，探測器頂端小黃燈亮起並顯示「找到釘子了！」。</desc>
+
+  <defs>
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="11" result="paperNoise" />
+      <feDiffuseLighting in="paperNoise" lighting-color="#fbf5e8" surfaceScale="1.1" result="paperLight">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+    </filter>
+
+    
+    <filter id="ink-wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="5" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-wash" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="8" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <radialGradient id="bulb-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9db" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#ffd43b" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ffd43b" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="cavity-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbbba5" />
+      <stop offset="14%" stop-color="#e3d5c1" />
+      <stop offset="100%" stop-color="#ece0ce" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .subtitle-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #6c5644;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .alert-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .legend-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .pole-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      fill: #ffffff;
+    }
+
+    /* 靜止基準狀態：探測器正停在第一根牆柱的釘子上（x=400, y=260）、磁鐵被吸住（-36deg）、燈亮（opacity=1） */
+    .detector-mover {
+      transform: translate(400px, 260px);
+      opacity: 1;
+      animation: slideDetector 10s infinite ease-in-out;
+    }
+
+    .magnet-pivot {
+      transform: rotate(-36deg);
+      animation: swingMagnet 10s infinite ease-in-out;
+    }
+
+    .alert-active {
+      opacity: 1;
+      animation: toggleAlert 10s infinite ease-in-out;
+    }
+
+    /* 10秒循環：每段停頓充足（&gt;=1.5秒），讓三年級學生看清楚 */
+    @keyframes slideDetector {
+      0% {
+        transform: translate(400px, 260px);
+        opacity: 1;
+      }
+      16% {
+        transform: translate(400px, 260px);
+        opacity: 1;
+      }
+      38% {
+        transform: translate(605px, 260px);
+        opacity: 1;
+      }
+      55% {
+        transform: translate(605px, 260px);
+        opacity: 1;
+      }
+      68% {
+        transform: translate(735px, 260px);
+        opacity: 1;
+      }
+      72% {
+        transform: translate(765px, 260px);
+        opacity: 0;
+      }
+      73% {
+        transform: translate(185px, 260px);
+        opacity: 0;
+      }
+      77% {
+        transform: translate(215px, 260px);
+        opacity: 1;
+      }
+      95% {
+        transform: translate(400px, 260px);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(400px, 260px);
+        opacity: 1;
+      }
+    }
+
+    /* 磁鐵只在正對第一根（400）或第二根（605）牆柱釘子時吸過去 */
+    @keyframes swingMagnet {
+      0% {
+        transform: rotate(-36deg);
+      }
+      16% {
+        transform: rotate(-36deg);
+      }
+      18.5% {
+        transform: rotate(0deg);
+      }
+      36% {
+        transform: rotate(0deg);
+      }
+      38.5% {
+        transform: rotate(-36deg);
+      }
+      55% {
+        transform: rotate(-36deg);
+      }
+      57.5% {
+        transform: rotate(0deg);
+      }
+      93.5% {
+        transform: rotate(0deg);
+      }
+      95.5% {
+        transform: rotate(-36deg);
+      }
+      100% {
+        transform: rotate(-36deg);
+      }
+    }
+
+    /* 小黃燈與「找到釘子了！」只在正對釘子時亮起 */
+    @keyframes toggleAlert {
+      0% {
+        opacity: 1;
+      }
+      16% {
+        opacity: 1;
+      }
+      18% {
+        opacity: 0;
+      }
+      36.5% {
+        opacity: 0;
+      }
+      38.5% {
+        opacity: 1;
+      }
+      55% {
+        opacity: 1;
+      }
+      57% {
+        opacity: 0;
+      }
+      94% {
+        opacity: 0;
+      }
+      95.5% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" filter="url(#paper-texture)" opacity="0.32" />
+
+  
+  <g filter="url(#ink-wobble)">
+    <rect x="18" y="14" width="1064" height="572" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3" opacity="0.55" />
+  </g>
+
+  
+  <text x="550" y="48" text-anchor="middle" class="title-text">牆柱探測器怎麼找到牆柱？</text>
+  <text x="550" y="76" text-anchor="middle" class="subtitle-text">磁鐵隔著牆被牆柱裡的金屬釘吸引，找到釘子就找到牆柱！</text>
+
+  
+  <g filter="url(#ink-wobble)">
+    
+    <polygon points="105,155 128,136 985,136 965,155" fill="#f7be86" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <polygon points="105,155 128,136 128,494 105,512" fill="#e2964f" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <rect x="108" y="158" width="858" height="354" rx="6" fill="#f6a960" filter="url(#crayon-wash)" />
+    
+    <rect x="105" y="155" width="860" height="357" rx="4" fill="#f29544" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <path d="M 140 215 Q 195 212 245 216" fill="none" stroke="#e07e2d" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+    <path d="M 135 395 Q 200 398 255 393" fill="none" stroke="#e07e2d" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+    <path d="M 885 210 Q 920 208 945 212" fill="none" stroke="#e07e2d" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+    <path d="M 885 450 Q 918 453 948 448" fill="none" stroke="#e07e2d" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+
+    
+    <path d="M 305 195
+             L 365 190 L 435 196 L 515 189 L 605 195 L 695 189 L 785 196 L 860 192
+             L 868 255 L 860 325 L 869 398 L 861 474
+             L 785 478 L 690 472 L 605 479 L 510 473 L 415 479 L 305 474
+             L 298 400 L 306 325 L 299 255 Z" fill="url(#cavity-shadow)" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <g>
+      <rect x="374" y="194" width="56" height="282" fill="#d79b5e" filter="url(#crayon-wash)" />
+      <rect x="372" y="192" width="56" height="284" fill="#c98749" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <path d="M 386 205 Q 383 280 388 355 Q 384 420 387 465" fill="none" stroke="#965c29" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 412 210 Q 416 290 411 370 Q 415 425 412 468" fill="none" stroke="#965c29" stroke-width="2.2" stroke-linecap="round" />
+      <ellipse cx="400" cy="302" rx="5" ry="12" fill="none" stroke="#965c29" stroke-width="2" />
+    </g>
+
+    
+    <g>
+      <rect x="579" y="194" width="56" height="282" fill="#d79b5e" filter="url(#crayon-wash)" />
+      <rect x="577" y="192" width="56" height="284" fill="#c98749" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <path d="M 592 204 Q 596 285 590 365 Q 595 425 591 466" fill="none" stroke="#965c29" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 618 208 Q 614 295 619 375 Q 615 430 618 468" fill="none" stroke="#965c29" stroke-width="2.2" stroke-linecap="round" />
+      <ellipse cx="605" cy="392" rx="4.5" ry="11" fill="none" stroke="#965c29" stroke-width="2" />
+    </g>
+
+    
+    <g>
+      <rect x="784" y="194" width="56" height="282" fill="#d79b5e" filter="url(#crayon-wash)" />
+      <rect x="782" y="192" width="56" height="284" fill="#c98749" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <path d="M 796 206 Q 793 285 798 360 Q 794 420 797 466" fill="none" stroke="#965c29" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 822 204 Q 826 290 821 372 Q 825 428 822 468" fill="none" stroke="#965c29" stroke-width="2.2" stroke-linecap="round" />
+      <ellipse cx="810" cy="348" rx="5" ry="12" fill="none" stroke="#965c29" stroke-width="2" />
+    </g>
+
+    
+    <path d="M 305 195 L 365 190 L 435 196 L 515 189 L 605 195 L 695 189 L 785 196 L 860 192
+             L 868 255 L 860 325 L 869 398 L 861 474
+             L 785 478 L 690 472 L 605 479 L 510 473 L 415 479 L 305 474
+             L 298 400 L 306 325 L 299 255 Z" fill="none" stroke="#f7ebd4" stroke-width="9" stroke-linejoin="round" />
+    <path d="M 305 195 L 365 190 L 435 196 L 515 189 L 605 195 L 695 189 L 785 196 L 860 192
+             L 868 255 L 860 325 L 869 398 L 861 474
+             L 785 478 L 690 472 L 605 479 L 510 473 L 415 479 L 305 474
+             L 298 400 L 306 325 L 299 255 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+
+    
+    
+    <g>
+      <circle cx="400" cy="260" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 396 256 A 5 5 0 0 1 404 256" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+
+      <circle cx="400" cy="348" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 396 344 A 5 5 0 0 1 404 344" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+
+      <circle cx="400" cy="436" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 396 432 A 5 5 0 0 1 404 432" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      <circle cx="605" cy="260" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 601 256 A 5 5 0 0 1 609 256" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+
+      <circle cx="605" cy="348" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 601 344 A 5 5 0 0 1 609 344" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+
+      <circle cx="605" cy="436" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 601 432 A 5 5 0 0 1 609 432" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      <circle cx="810" cy="260" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 806 256 A 5 5 0 0 1 814 256" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+
+      <circle cx="810" cy="348" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 806 344 A 5 5 0 0 1 814 344" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+
+      <circle cx="810" cy="436" r="9.5" fill="#8b959e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 806 432 A 5 5 0 0 1 814 432" fill="none" stroke="#e2e8ee" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <line x1="175" y1="260" x2="775" y2="260" stroke="#4a3b2f" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.4" />
+  </g>
+
+  
+  
+  <g filter="url(#ink-wobble)">
+    
+    <rect x="886" y="274" width="164" height="44" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 886 296 L 845 296" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 854 289 L 843 296 L 854 303" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="886" y="414" width="164" height="44" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 886 436 L 826 436" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 835 429 L 824 436 L 835 443" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <text x="968" y="302" text-anchor="middle" class="label-text">牆柱（木頭）</text>
+  <text x="968" y="442" text-anchor="middle" class="label-text">釘子（金屬）</text>
+
+  
+  <g class="detector-mover">
+    
+    <g filter="url(#ink-wobble)">
+      
+      <rect x="-138" y="-154" width="234" height="42" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M -21 -112 L -21 -92" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+      
+      <rect x="11" y="-56" width="11" height="104" rx="5" fill="#7d8994" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <rect x="-64" y="-60" width="76" height="112" rx="16" fill="#dff3fc" fill-opacity="0.56" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <line x1="-51" y1="-44" x2="-39" y2="-28" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+      <line x1="-51" y1="-31" x2="-44" y2="-21" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+
+      
+      <rect x="-33" y="-70" width="22" height="11" rx="4" fill="#8c96a0" stroke="#4a3b2f" stroke-width="3.2" />
+
+      
+      <path d="M -31 -70 C -34 -85 -10 -85 -13 -70 Z" fill="#f3ebd3" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+
+      
+      <g class="alert-active">
+        <circle cx="-22" cy="-78" r="28" fill="url(#bulb-glow)" />
+        <path d="M -31 -70 C -34 -85 -10 -85 -13 -70 Z" fill="#ffd43b" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        
+        <line x1="-22" y1="-90" x2="-22" y2="-99" stroke="#e69d00" stroke-width="3" stroke-linecap="round" />
+        <line x1="-36" y1="-85" x2="-43" y2="-91" stroke="#e69d00" stroke-width="3" stroke-linecap="round" />
+        <line x1="-8" y1="-85" x2="-1" y2="-91" stroke="#e69d00" stroke-width="3" stroke-linecap="round" />
+      </g>
+
+      
+      <circle cx="-26" cy="-46" r="3.5" fill="#4a3b2f" />
+
+      
+      <g transform="translate(-26, -46)">
+        <g class="magnet-pivot">
+          
+          <line x1="0" y1="0" x2="0" y2="26" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+          
+          <path d="M -10 30 Q -10 25 -5 25 L 5 25 Q 10 25 10 30 L 10 49 L -10 49 Z" fill="#e05a47" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+          
+          <path d="M -10 49 L 10 49 L 10 68 Q 10 73 5 73 L -5 73 Q -10 73 -10 68 Z" fill="#4a89dc" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+          
+          <circle cx="-4" cy="49" r="1.8" fill="#4a3b2f" />
+          <circle cx="4" cy="49" r="1.8" fill="#4a3b2f" />
+          <path d="M -3 53 Q 0 56 3 53" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+      </g>
+
+      
+      <g class="alert-active">
+        
+        <path d="M 5 -10 Q 10 0 5 10" fill="none" stroke="#e05a47" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M 10 -7 Q 14 0 10 7" fill="none" stroke="#e05a47" stroke-width="2.4" stroke-linecap="round" />
+
+        
+        <rect x="-214" y="-22" width="134" height="44" rx="16" fill="#ffe066" stroke="#4a3b2f" stroke-width="3.5" />
+        <polygon points="-80,-7 -68,0 -80,7" fill="#ffe066" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <text x="-21" y="-127" text-anchor="middle" class="label-text">牆柱探測器（裡面有磁鐵）</text>
+    <g class="alert-active">
+      <text x="-147" y="6" text-anchor="middle" class="alert-text">找到釘子了！</text>
+    </g>
+  </g>
+
+  
+  <g filter="url(#ink-wobble)">
+    <rect x="115" y="532" width="410" height="38" rx="14" fill="#f5ead4" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="565" y="532" width="420" height="38" rx="14" fill="#fff0b3" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="320" y="556" text-anchor="middle" class="legend-text">經過沒有牆柱的地方：磁鐵垂直不動、燈不亮</text>
+  <text x="775" y="556" text-anchor="middle" class="legend-text">經過牆柱上的釘子：磁鐵吸向牆面、黃燈亮起！</text>
+</svg>

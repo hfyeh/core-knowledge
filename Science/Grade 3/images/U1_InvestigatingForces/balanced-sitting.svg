@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%" height="100%">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.08 0" in="noise" result="coloredNoise" />
+    </filter>
+
+    
+    <filter id="sketch-line" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="3" seed="4" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="8" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="520" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+    <rect x="392" y="14" width="320" height="48" rx="22" fill="#f5e6c8" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <rect x="390" y="12" width="320" height="48" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+    <rect x="30" y="76" width="505" height="426" rx="22" fill="#fffdf8" opacity="0.65" />
+    <rect x="148" y="90" width="270" height="40" rx="16" fill="#f3e2c3" />
+    <rect x="162" y="444" width="242" height="42" rx="16" fill="#e6efe9" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <rect x="28" y="74" width="505" height="426" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="146" y="88" width="270" height="40" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <rect x="160" y="442" width="242" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+    <rect x="567" y="76" width="505" height="426" rx="22" fill="#fffdf8" opacity="0.65" />
+    <rect x="674" y="90" width="288" height="40" rx="16" fill="#f3e2c3" />
+    <rect x="684" y="444" width="268" height="42" rx="16" fill="#fae6dc" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <rect x="565" y="74" width="505" height="426" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="672" y="88" width="288" height="40" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <rect x="682" y="442" width="268" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(0, 4)">
+    <path d="M 66 362 Q 280 360 496 362" fill="none" stroke="#e4d2b2" stroke-width="9" stroke-linecap="round" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <path d="M 64 362 Q 280 360 498 362" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(2.5, 2)">
+    
+    <path d="M 294 342 C 308 342 320 350 320 360 L 288 360 Z" fill="#d96b43" />
+    
+    <path d="M 278 332 L 298 334 L 296 356 L 278 354 Z" fill="#f7cba8" />
+    
+    <path d="M 218 312 L 266 312 C 278 312 284 322 284 336 L 282 346 L 254 346 L 252 358 L 216 358 C 208 358 206 344 212 322 Z" fill="#6b8e78" />
+    
+    <path d="M 214 226 C 214 218 254 218 256 226 L 262 314 L 210 314 Z" fill="#f2a65a" />
+    
+    <path d="M 244 238 C 258 258 266 284 268 308 C 268 316 256 318 252 310 C 246 292 240 268 234 248 Z" fill="#f2a65a" />
+    <circle cx="262" cy="314" r="8" fill="#f7cba8" />
+    
+    <circle cx="236" cy="190" r="28" fill="#f7cba8" />
+    
+    <path d="M 208 188 C 206 164 226 154 248 158 C 262 161 268 174 264 186 C 258 176 248 172 234 174 C 222 176 214 182 208 188 Z" fill="#5a4232" />
+    
+    <circle cx="252" cy="196" r="5" fill="#e88d72" opacity="0.65" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    
+    <path d="M 294 342 C 308 342 320 350 320 360 L 288 360 L 288 346 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 282 336 L 298 336 L 296 346" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    
+    <path d="M 216 312 L 266 312 C 278 312 284 322 284 336 L 282 346 L 254 346 L 252 359 L 216 359 C 208 359 206 344 212 316 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    
+    <path d="M 214 224 C 214 218 254 218 256 224 L 262 312 L 210 312 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    
+    <path d="M 244 238 C 258 258 266 284 268 308" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 234 252 C 242 272 248 292 252 310" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="261" cy="315" r="7.5" fill="#f7cba8" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <circle cx="236" cy="190" r="28" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <path d="M 208 188 C 206 164 226 154 248 158 C 262 161 268 174 264 186 C 258 176 248 172 234 174 C 222 176 214 182 208 188 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <circle cx="247" cy="187" r="2.6" fill="#4a3b2f" />
+    <path d="M 242 199 Q 248 204 254 198" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <polygon points="196,272 212,272 212,336 222,336 204,362 186,336 196,336" fill="#c2407a" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <polygon points="196,272 212,272 212,336 222,336 204,362 186,336 196,336" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <polygon points="264,362 280,362 280,298 290,298 272,272 254,298 264,298" fill="#2f7fc1" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <polygon points="264,362 280,362 280,298 290,298 272,272 254,298 264,298" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+    <rect x="52" y="295" width="122" height="38" rx="12" fill="#fffdf8" />
+    <rect x="304" y="295" width="150" height="38" rx="12" fill="#fffdf8" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <rect x="50" y="293" width="122" height="38" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="172" y1="312" x2="188" y2="312" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <rect x="302" y="293" width="150" height="38" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="286" y1="312" x2="302" y2="312" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(0, 4)">
+    <path d="M 602 362 Q 818 360 1032 362" fill="none" stroke="#e4d2b2" stroke-width="9" stroke-linecap="round" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <path d="M 600 362 Q 818 360 1034 362" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    
+    <line x1="766" y1="322" x2="766" y2="348" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="788" y1="326" x2="788" y2="352" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="808" y1="318" x2="808" y2="344" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    
+    <line x1="704" y1="226" x2="704" y2="178" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <polyline points="694,190 704,176 714,190" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="690" y1="234" x2="690" y2="206" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(2.5, 2)">
+    
+    <path d="M 766 196 C 752 178 744 158 742 140 C 742 134 752 132 756 138 C 760 154 766 170 774 186 Z" fill="#f2a65a" />
+    <circle cx="747" cy="134" r="7.5" fill="#f7cba8" />
+    <path d="M 804 196 C 818 178 826 158 828 140 C 828 134 818 132 814 138 C 810 154 804 170 796 186 Z" fill="#f2a65a" />
+    <circle cx="823" cy="134" r="7.5" fill="#f7cba8" />
+    
+    <path d="M 766 254 L 754 276 L 764 294 L 776 288 L 770 274 L 782 256 Z" fill="#f7cba8" />
+    <path d="M 790 254 L 804 274 L 796 292 L 784 286 L 790 272 L 782 256 Z" fill="#f7cba8" />
+    
+    <path d="M 762 246 L 806 246 L 810 268 L 788 268 L 784 260 L 780 268 L 758 268 Z" fill="#6b8e78" />
+    
+    <ellipse cx="764" cy="298" rx="13" ry="8" fill="#d96b43" />
+    <ellipse cx="798" cy="296" rx="13" ry="8" fill="#d96b43" />
+    
+    <path d="M 764 188 C 764 182 804 182 806 188 L 808 248 L 762 248 Z" fill="#f2a65a" />
+    
+    <circle cx="785" cy="156" r="27" fill="#f7cba8" />
+    
+    <path d="M 758 154 C 756 130 776 120 796 124 C 810 127 816 140 812 152 C 806 142 796 138 784 140 C 772 142 764 148 758 154 Z" fill="#5a4232" />
+    
+    <circle cx="771" cy="162" r="4.5" fill="#e88d72" opacity="0.65" />
+    <circle cx="799" cy="162" r="4.5" fill="#e88d72" opacity="0.65" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    
+    <path d="M 764 196 C 752 178 744 158 742 140" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 772 186 C 764 170 758 154 755 139" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="747" cy="134" r="7" fill="#f7cba8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    <path d="M 806 196 C 818 178 826 158 828 140" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 798 186 C 806 170 812 154 815 139" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="823" cy="134" r="7" fill="#f7cba8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <path d="M 762 268 L 754 278 L 762 292" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 776 268 L 770 278 L 774 290" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="764" cy="298" rx="13" ry="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+    <path d="M 792 268 L 790 278 L 788 290" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 806 268 L 810 278 L 802 292" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="798" cy="296" rx="13" ry="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <path d="M 762 246 L 806 246 L 810 268 L 788 268 L 784 260 L 780 268 L 758 268 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    
+    <path d="M 764 188 C 764 182 804 182 806 188 L 808 246 L 762 246 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    
+    <circle cx="785" cy="156" r="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <path d="M 758 154 C 756 130 776 120 796 124 C 810 127 816 140 812 152 C 806 142 796 138 784 140 C 772 142 764 148 758 154 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <circle cx="776" cy="154" r="2.5" fill="#4a3b2f" />
+    <circle cx="794" cy="154" r="2.5" fill="#4a3b2f" />
+    <path d="M 779 164 Q 785 171 791 164 Z" fill="#4a3b2f" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <polygon points="743,218 759,218 759,282 769,282 751,308 733,282 743,282" fill="#c2407a" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <polygon points="743,218 759,218 759,282 769,282 751,308 733,282 743,282" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <polygon points="823,308 839,308 839,178 849,178 831,152 813,178 823,178" fill="#2f7fc1" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <polygon points="823,308 839,308 839,178 849,178 831,152 813,178 823,178" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+    <rect x="594" y="246" width="122" height="38" rx="12" fill="#fffdf8" />
+    <rect x="866" y="198" width="132" height="38" rx="12" fill="#fffdf8" />
+  </g>
+  <g filter="url(#sketch-line)">
+    <rect x="592" y="244" width="122" height="38" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="714" y1="263" x2="734" y2="263" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <rect x="864" y="196" width="132" height="38" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="846" y1="215" x2="864" y2="215" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" fill="#4a3b2f" text-anchor="middle">
+    
+    <text x="550" y="47" font-size="31" font-weight="800" letter-spacing="2">坐著時的力</text>
+
+    
+    <text x="281" y="116" font-size="22" font-weight="700">坐著不動：力平衡</text>
+    
+    <text x="111" y="319" font-size="19" font-weight="700">重力（拉）</text>
+    <text x="377" y="319" font-size="19" font-weight="700">地面向上推</text>
+    
+    <text x="281" y="471" font-size="22" font-weight="700">平衡：不會動</text>
+
+    
+    <text x="816" y="116" font-size="22" font-weight="700">跳起來：力不平衡</text>
+    
+    <text x="653" y="270" font-size="19" font-weight="700">重力（拉）</text>
+    <text x="930" y="222" font-size="19" font-weight="700">腿用力推</text>
+    
+    <text x="816" y="471" font-size="22" font-weight="700">不平衡：往上動</text>
+  </g>
+</svg>
