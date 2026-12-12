@@ -101,7 +101,14 @@ def cmd_fetch(a):
         req = urllib.request.Request(ii.get('thumburl') or ii['url'], headers={'User-Agent': UA})
         with urllib.request.urlopen(req, timeout=60) as r:
             img = Image.open(io.BytesIO(r.read()))
-        img = ImageOps.exif_transpose(img).convert('RGB')
+        img = ImageOps.exif_transpose(img)
+        if img.mode in ('RGBA', 'LA', 'P'):
+            # Flatten transparency onto white; a plain convert('RGB') turns it black.
+            img = img.convert('RGBA')
+            bg = Image.new('RGB', img.size, 'white')
+            bg.paste(img, mask=img.getchannel('A'))
+            img = bg
+        img = img.convert('RGB')
         if img.width > 1280:
             img = img.resize((1280, round(img.height * 1280 / img.width)), Image.Resampling.LANCZOS)
         img.save(out / f'{key}.jpg', 'JPEG', quality=88, optimize=True)

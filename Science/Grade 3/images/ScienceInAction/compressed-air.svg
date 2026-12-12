@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter id="hand-drawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.55
+        0 0 0 0 0.45
+        0 0 0 0 0.32
+        0 0 0 0.045 0" in="grain" result="coloredGrain" />
+    </filter>
+
+    
+    <clipPath id="air-container-clip">
+      <rect x="265" y="215" width="240" height="200" rx="46" />
+      <rect x="502" y="309" width="240" height="22" />
+      <rect x="739" y="251" width="215" height="138" rx="5" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* 10 秒一循環動畫（拿掉此 style 區塊時，畫面停在「閥門把手水平打開、空氣流進汽缸、活塞推出一半、箭頭顯示」的完整說明圖） */
+
+    /* 1. 打氣筒把手與推桿：0s~3.0s 上下打氣 3 下 */
+    #pump-plunger {
+      animation: pumpAction 10s ease-in-out infinite;
+    }
+    @keyframes pumpAction {
+      0%, 100%   { transform: translate(0px, 0px); }
+      4.5%       { transform: translate(0px, 68px); }
+      9.5%       { transform: translate(0px, 0px); }
+      14.5%      { transform: translate(0px, 68px); }
+      19.5%      { transform: translate(0px, 0px); }
+      24.5%      { transform: translate(0px, 68px); }
+      29.5%, 95% { transform: translate(0px, 0px); }
+    }
+
+    /* 打氣向下箭頭：僅在打氣下壓時顯示 */
+    #pump-arrow {
+      animation: pumpArrowAnim 10s ease-in-out infinite;
+    }
+    @keyframes pumpArrowAnim {
+      0%, 100%  { opacity: 0; transform: translate(0px, 0px); }
+      1.5%      { opacity: 1; transform: translate(0px, 0px); }
+      5.5%      { opacity: 1; transform: translate(0px, 26px); }
+      8%        { opacity: 0; transform: translate(0px, 26px); }
+      11.5%     { opacity: 1; transform: translate(0px, 0px); }
+      15.5%     { opacity: 1; transform: translate(0px, 26px); }
+      18%       { opacity: 0; transform: translate(0px, 26px); }
+      21.5%     { opacity: 1; transform: translate(0px, 0px); }
+      25.5%     { opacity: 1; transform: translate(0px, 26px); }
+      28%, 99%  { opacity: 0; transform: translate(0px, 26px); }
+    }
+
+    /* 2. 閥門把手（位於閥桿頂端 625, 260）：0s~3.5s 關閉(垂直 90deg)，3.5s~4.1s 轉開(水平 0deg)，8.5s~9.2s 關上(垂直 90deg) */
+    #valve-handle {
+      transform-origin: 625px 260px;
+      animation: valveHandleTurn 10s ease-in-out infinite;
+    }
+    @keyframes valveHandleTurn {
+      0%, 35%    { transform: rotate(90deg); }
+      41%, 85%   { transform: rotate(0deg); }
+      92%, 100%  { transform: rotate(90deg); }
+    }
+
+    /* 管內閥門閘板（位於 625, 320）：關閉時垂直擋住管路，打開時水平讓空氣通過 */
+    #valve-gate {
+      transform-origin: 625px 320px;
+      animation: valveGateTurn 10s ease-in-out infinite;
+    }
+    @keyframes valveGateTurn {
+      0%, 35%    { transform: rotate(90deg); }
+      41%, 85%   { transform: rotate(0deg); }
+      92%, 100%  { transform: rotate(90deg); }
+    }
+
+    /* 3. 汽缸活塞、活塞桿與小方塊：4.6s~7.5s 往右推出 125px，停 1 秒，8.5s~9.3s 退回 */
+    #piston-assembly {
+      animation: pistonPush 10s ease-in-out infinite;
+    }
+    @keyframes pistonPush {
+      0%, 46%    { transform: translate(0px, 0px); }
+      75%, 85%   { transform: translate(125px, 0px); }
+      93%, 100%  { transform: translate(0px, 0px); }
+    }
+
+    /* 氣流與推動箭頭：閥門打開後（4.1s~8.5s）顯示 */
+    #flow-arrows {
+      animation: flowArrowsShow 10s ease-in-out infinite;
+    }
+    @keyframes flowArrowsShow {
+      0%, 40%    { opacity: 0; }
+      43%, 84%   { opacity: 1; }
+      88%, 100%  { opacity: 0; }
+    }
+
+    #push-arrow {
+      animation: pushArrowMove 10s ease-in-out infinite;
+    }
+    @keyframes pushArrowMove {
+      0%, 45%    { opacity: 0; transform: translate(0px, 0px); }
+      48%        { opacity: 1; transform: translate(0px, 0px); }
+      75%, 84%   { opacity: 1; transform: translate(65px, 0px); }
+      88%, 100%  { opacity: 0; transform: translate(65px, 0px); }
+    }
+
+    /* 4. 打氣進入鋼瓶、再全數流進汽缸活塞左側的 8 顆空氣點（數量嚴格守恆：鋼瓶 16→8，汽缸 0→8） */
+    /* 第 1 下打氣（0%~10%）：air-1, air-2, air-3 進入鋼瓶 */
+    .air-1 { animation: airAnim1 10s linear infinite; }
+    @keyframes airAnim1 {
+      0%, 4%     { opacity: 0; transform: translate(-215px, 36px); }
+      9%, 44%    { opacity: 1; transform: translate(-38px, -62px); }
+      48%        { opacity: 1; transform: translate(12px, 16px); }
+      56%        { opacity: 1; transform: translate(272px, 16px); }
+      75%, 85%   { opacity: 1; transform: translate(397px, -36px); }
+      92%, 100%  { opacity: 0; transform: translate(397px, -36px); }
+    }
+
+    .air-2 { animation: airAnim2 10s linear infinite; }
+    @keyframes airAnim2 {
+      0%, 4%     { opacity: 0; transform: translate(-215px, 4px); }
+      9%, 46%    { opacity: 1; transform: translate(-33px, 56px); }
+      50%        { opacity: 1; transform: translate(12px, -16px); }
+      58%        { opacity: 1; transform: translate(272px, -16px); }
+      75%, 85%   { opacity: 1; transform: translate(397px, 36px); }
+      92%, 100%  { opacity: 0; transform: translate(397px, 36px); }
+    }
+
+    .air-3 { animation: airAnim3 10s linear infinite; }
+    @keyframes airAnim3 {
+      0%, 4%     { opacity: 0; transform: translate(-307px, 20px); }
+      9%, 48%    { opacity: 1; transform: translate(-120px, -25px); }
+      52%        { opacity: 1; transform: translate(-80px, 0px); }
+      60%        { opacity: 1; transform: translate(180px, 0px); }
+      75%, 85%   { opacity: 1; transform: translate(300px, -16px); }
+      92%, 100%  { opacity: 0; transform: translate(300px, -16px); }
+    }
+
+    /* 第 2 下打氣（10%~20%）：air-4, air-5, air-6 進入鋼瓶 */
+    .air-4 { animation: airAnim4 10s linear infinite; }
+    @keyframes airAnim4 {
+      0%, 14%    { opacity: 0; transform: translate(-432px, 20px); }
+      19%, 50%   { opacity: 1; transform: translate(-245px, 28px); }
+      54%        { opacity: 1; transform: translate(-205px, 0px); }
+      62%        { opacity: 1; transform: translate(55px, 0px); }
+      75%, 85%   { opacity: 1; transform: translate(175px, 18px); }
+      92%, 100%  { opacity: 0; transform: translate(175px, 18px); }
+    }
+
+    .air-5 { animation: airAnim5 10s linear infinite; }
+    @keyframes airAnim5 {
+      0%, 14%    { opacity: 0; transform: translate(-505px, 55px); }
+      19%, 52%   { opacity: 1; transform: translate(-368px, -15px); }
+      56%        { opacity: 1; transform: translate(-278px, 35px); }
+      64%        { opacity: 1; transform: translate(-18px, 35px); }
+      75%, 85%   { opacity: 1; transform: translate(57px, -13px); }
+      92%, 100%  { opacity: 0; transform: translate(57px, -13px); }
+    }
+
+    .air-6 { animation: airAnim6 10s linear infinite; }
+    @keyframes airAnim6 {
+      0%, 14%    { opacity: 0; transform: translate(-505px, -15px); }
+      19%, 54%   { opacity: 1; transform: translate(-368px, 15px); }
+      58%        { opacity: 1; transform: translate(-278px, -35px); }
+      66%        { opacity: 1; transform: translate(-18px, -35px); }
+      75%, 85%   { opacity: 1; transform: translate(57px, 13px); }
+      92%, 100%  { opacity: 0; transform: translate(57px, 13px); }
+    }
+
+    /* 第 3 下打氣（20%~30%）：air-7, air-8 進入鋼瓶 */
+    .air-7 { animation: airAnim7 10s linear infinite; }
+    @keyframes airAnim7 {
+      0%, 24%    { opacity: 0; transform: translate(-551px, 44px); }
+      29%, 56%   { opacity: 1; transform: translate(-429px, -2px); }
+      60%        { opacity: 1; transform: translate(-324px, 24px); }
+      68%        { opacity: 1; transform: translate(-64px, 24px); }
+      75%, 85%   { opacity: 1; transform: translate(-34px, 4px); }
+      92%, 100%  { opacity: 0; transform: translate(-34px, 4px); }
+    }
+
+    .air-8 { animation: airAnim8 10s linear infinite; }
+    @keyframes airAnim8 {
+      0%, 24%    { opacity: 0; transform: translate(-551px, -4px); }
+      29%, 58%   { opacity: 1; transform: translate(-429px, 0px); }
+      62%        { opacity: 1; transform: translate(-324px, -24px); }
+      70%        { opacity: 1; transform: translate(-64px, -24px); }
+      75%, 85%   { opacity: 1; transform: translate(-34px, -4px); }
+      92%, 100%  { opacity: 0; transform: translate(-34px, -4px); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="54" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="34" font-weight="800" fill="#4a3b2f" letter-spacing="2">壓縮空氣的力量</text>
+  <path d="M 455 67 Q 600 73 745 67" fill="none" stroke="#e57a5c" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 148 418 C 185 418, 195 340, 245 340" fill="none" stroke="#4a3b2f" stroke-width="11" stroke-linecap="round" />
+    <path d="M 148 418 C 185 418, 195 340, 245 340" fill="none" stroke="#b5a692" stroke-width="5" stroke-linecap="round" />
+
+    
+    <g id="pump-plunger" transform="translate(0, 20)">
+      <rect x="129" y="182" width="8" height="80" fill="#c4ccd1" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="92" y="166" width="82" height="17" rx="8" fill="#6b5341" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <rect x="115" y="252" width="36" height="182" rx="6" fill="#e57a5c" stroke="#4a3b2f" stroke-width="4" />
+    <line x1="124" y1="264" x2="124" y2="420" stroke="#f5b39f" stroke-width="4" stroke-linecap="round" />
+    <rect x="111" y="245" width="44" height="11" rx="4" fill="#9ea8ae" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="82" y="432" width="102" height="14" rx="6" fill="#7a6858" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="245" y="195" width="280" height="240" rx="62" fill="#8aa8bd" stroke="#4a3b2f" stroke-width="4.5" />
+    
+    <rect x="263" y="213" width="244" height="204" rx="48" fill="#e9f4fa" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <polygon points="246,331 264,340 246,349" fill="#2f7fc1" stroke="#4a3b2f" stroke-width="2.5" />
+  </g>
+
+  
+  <g id="pump-arrow" opacity="0" filter="url(#hand-drawn)">
+    <line x1="194" y1="184" x2="194" y2="232" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round" />
+    <polyline points="183,221 194,235 205,221" fill="none" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <text x="133" y="472" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">打氣筒</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="506" y="302" width="232" height="36" fill="#c8b79e" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <rect x="503" y="308" width="238" height="24" fill="#eef7fc" />
+    <line x1="506" y1="308" x2="738" y2="308" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="506" y1="332" x2="738" y2="332" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <rect x="605" y="295" width="40" height="13" rx="4" fill="#d9825b" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="605" y="332" width="40" height="13" rx="4" fill="#d9825b" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="620" y="262" width="10" height="34" rx="3" fill="#8e9aa0" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <g id="valve-gate">
+      <rect x="613" y="309" width="24" height="4" rx="2" fill="#4a3b2f" />
+      <rect x="613" y="327" width="24" height="4" rx="2" fill="#4a3b2f" />
+    </g>
+
+    
+    <g id="valve-handle">
+      <rect x="588" y="252" width="74" height="16" rx="8" fill="#e05a47" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="625" cy="260" r="7" fill="#f2be5c" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="730" y="240" width="235" height="160" rx="14" fill="#d9edf7" fill-opacity="0.58" stroke="#4a3b2f" stroke-width="4.2" />
+    
+    <rect x="738" y="250" width="217" height="140" rx="6" fill="#eef7fc" fill-opacity="0.65" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <rect x="728" y="308" width="12" height="24" fill="#eef7fc" />
+    
+    <rect x="953" y="308" width="14" height="24" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <g id="piston-assembly" transform="translate(65, 0)">
+      
+      <rect x="794" y="313" width="201" height="14" rx="3" fill="#b5bec4" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <rect x="762" y="252" width="32" height="136" rx="6" fill="#f2be5c" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <rect x="767" y="252" width="7" height="136" fill="#4a3b2f" />
+      <rect x="782" y="252" width="7" height="136" fill="#4a3b2f" />
+      
+      <rect x="995" y="284" width="60" height="72" rx="9" fill="#d99b66" stroke="#4a3b2f" stroke-width="4" />
+      
+      <circle cx="1025" cy="320" r="14" fill="#f4d5b5" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="1025" cy="320" r="5" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g clip-path="url(#air-container-clip)">
+    
+    <circle cx="290" cy="245" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle cx="340" cy="238" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle cx="390" cy="248" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle cx="286" cy="295" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle cx="338" cy="290" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle cx="288" cy="345" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle cx="342" cy="342" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle cx="315" cy="392" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+
+    
+    <circle class="air-1" cx="468" cy="304" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle class="air-2" cx="468" cy="336" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle class="air-3" cx="560" cy="320" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle class="air-4" cx="685" cy="320" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle class="air-5" cx="758" cy="285" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle class="air-6" cx="758" cy="355" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle class="air-7" cx="804" cy="296" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+    <circle class="air-8" cx="804" cy="344" r="6.5" fill="#6ec1ed" stroke="#2f7fc1" stroke-width="2" />
+  </g>
+
+  
+  
+  <g id="flow-arrows" opacity="1" filter="url(#hand-drawn)">
+    <line x1="534" y1="286" x2="582" y2="286" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round" />
+    <polyline points="570,276 584,286 570,296" fill="none" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="668" y1="286" x2="716" y2="286" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round" />
+    <polyline points="704,276 718,286 704,296" fill="none" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="push-arrow" opacity="1" filter="url(#hand-drawn)">
+    <line x1="1015" y1="255" x2="1082" y2="255" stroke="#2f7fc1" stroke-width="5.5" stroke-linecap="round" />
+    <polyline points="1069,244 1085,255 1069,266" fill="none" stroke="#2f7fc1" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  <g>
+    <rect x="155" y="102" width="320" height="46" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <circle cx="182" cy="125" r="14" fill="#2f7fc1" />
+    <text x="182" y="132" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">1</text>
+    <text x="206" y="132" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">把空氣擠進密封的罐子</text>
+  </g>
+
+  
+  <g>
+    <rect x="536" y="156" width="178" height="46" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <line x1="625" y1="202" x2="625" y2="220" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4 4" filter="url(#hand-drawn)" />
+    <circle cx="563" cy="179" r="14" fill="#2f7fc1" />
+    <text x="563" y="186" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">2</text>
+    <text x="587" y="186" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">打開閥門</text>
+  </g>
+
+  
+  <g>
+    <rect x="752" y="102" width="340" height="46" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <circle cx="779" cy="125" r="14" fill="#2f7fc1" />
+    <text x="779" y="132" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">3</text>
+    <text x="803" y="132" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">空氣衝出來，推動活塞</text>
+  </g>
+</svg>

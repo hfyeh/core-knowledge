@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.06 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="sketch-line" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="5" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="9" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <pattern id="notebook-grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 25 100 M 50 0 L 50 100 M 75 0 L 75 100 M 0 25 L 100 25 M 0 50 L 100 50 M 0 75 L 100 75" stroke="#d8d0c1" stroke-width="0.9" fill="none" opacity="0.65" />
+      <path d="M 100 0 L 0 0 0 100" stroke="#c7bdae" stroke-width="1.3" fill="none" opacity="0.75" />
+    </pattern>
+
+    
+    <marker id="sketch-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 2 2 L 10 6 L 2 10" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  
+  <g id="notebook-background">
+    <rect x="0" y="0" width="1100" height="700" fill="#fbf5e8" />
+    <rect x="0" y="0" width="1100" height="700" fill="url(#notebook-grid)" />
+    <rect x="0" y="0" width="1100" height="700" fill="#fbf5e8" opacity="0.18" filter="url(#paper-grain)" />
+    
+    <line x1="52" y1="0" x2="52" y2="700" stroke="#d88c7e" stroke-width="1.4" opacity="0.55" />
+    <line x1="57" y1="0" x2="57" y2="700" stroke="#d88c7e" stroke-width="1.4" opacity="0.55" />
+    
+    <circle cx="26" cy="145" r="10" fill="#ebe2d0" stroke="#cfc4b0" stroke-width="1.5" />
+    <circle cx="26" cy="350" r="10" fill="#ebe2d0" stroke="#cfc4b0" stroke-width="1.5" />
+    <circle cx="26" cy="555" r="10" fill="#ebe2d0" stroke="#cfc4b0" stroke-width="1.5" />
+  </g>
+
+  
+  <g id="title-banner">
+    <g filter="url(#crayon-fill)">
+      <rect x="86" y="42" width="388" height="22" rx="8" fill="#f5da84" opacity="0.65" />
+    </g>
+    <g filter="url(#sketch-line)">
+      <path d="M 80 68 Q 280 73 482 67" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 84 74 Q 275 78 476 73" fill="none" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+    </g>
+    <text x="84" y="60" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="31" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">我的義大利麵小車設計圖</text>
+  </g>
+
+  
+  <g id="view-badges">
+    
+    <g filter="url(#sketch-line)">
+      <rect x="80" y="102" width="84" height="32" rx="12" fill="#f3e6cc" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+    <text x="122" y="124" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">側面圖</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <line x1="80" y1="378" x2="755" y2="378" stroke="#9e8e7b" stroke-width="2" stroke-dasharray="9 8" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <rect x="80" y="396" width="84" height="32" rx="12" fill="#f3e6cc" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+    <text x="122" y="418" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">俯視圖</text>
+  </g>
+
+  
+  
+  
+  
+  <g id="side-view-car">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="218" y="168" width="368" height="11" rx="5" fill="#f3cb6c" />
+      <rect x="218" y="208" width="368" height="11" rx="5" fill="#f3cb6c" />
+      
+      <rect x="242" y="172" width="10" height="42" rx="4" fill="#eec058" />
+      <rect x="342" y="172" width="10" height="42" rx="4" fill="#eec058" />
+      <rect x="452" y="172" width="10" height="42" rx="4" fill="#eec058" />
+      <rect x="552" y="172" width="10" height="42" rx="4" fill="#eec058" />
+      
+      <circle cx="288" cy="236" r="17" fill="#e5a64e" />
+      <circle cx="516" cy="236" r="17" fill="#e5a64e" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      
+      <rect x="242" y="172" width="10" height="42" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="342" y="172" width="10" height="42" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="452" y="172" width="10" height="42" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="552" y="172" width="10" height="42" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <rect x="218" y="168" width="368" height="11" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <rect x="218" y="208" width="368" height="11" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+      
+      <ellipse cx="247" cy="173" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="347" cy="173" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="457" cy="173" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="557" cy="173" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="247" cy="213" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="347" cy="213" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="457" cy="213" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="557" cy="213" rx="8" ry="6" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <path d="M 272 219 Q 288 225 304 219 Q 298 228 288 227 Q 278 228 272 219 Z" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 500 219 Q 516 225 532 219 Q 526 228 516 227 Q 506 228 500 219 Z" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2.2" />
+
+      
+      <circle cx="288" cy="236" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="288" cy="236" r="10.5" fill="#8e6536" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="516" cy="236" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="516" cy="236" r="10.5" fill="#8e6536" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    
+    <g id="side-wheel-rear">
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 288 182 A 54 54 0 1 0 288 290 A 54 54 0 1 0 288 182 Z
+                 M 288 193 A 43 43 0 1 1 288 279 A 43 43 0 1 1 288 193 Z" fill="#ecb85a" fill-rule="evenodd" />
+        
+        <line x1="288" y1="192" x2="288" y2="280" stroke="#ecb85a" stroke-width="7" />
+        <line x1="250" y1="214" x2="326" y2="258" stroke="#ecb85a" stroke-width="7" />
+        <line x1="250" y1="258" x2="326" y2="214" stroke="#ecb85a" stroke-width="7" />
+        
+        <circle cx="288" cy="236" r="13" fill="#ecb85a" />
+      </g>
+      <g filter="url(#sketch-line)">
+        
+        <line x1="288" y1="193" x2="288" y2="223" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="288" y1="249" x2="288" y2="279" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="251" y1="215" x2="277" y2="230" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="299" y1="242" x2="325" y2="257" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="251" y1="257" x2="277" y2="242" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="299" y1="230" x2="325" y2="215" stroke="#4a3b2f" stroke-width="3" />
+        
+        <circle cx="288" cy="236" r="54" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <circle cx="288" cy="236" r="43" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+        <circle cx="288" cy="236" r="13" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        
+        <circle cx="288" cy="236" r="6" fill="#f5cf72" stroke="#4a3b2f" stroke-width="2.4" />
+        <circle cx="291" cy="233" r="3" fill="#cde4ec" opacity="0.9" />
+      </g>
+    </g>
+
+    
+    <g id="side-wheel-front">
+      <g filter="url(#crayon-fill)">
+        <path d="M 516 182 A 54 54 0 1 0 516 290 A 54 54 0 1 0 516 182 Z
+                 M 516 193 A 43 43 0 1 1 516 279 A 43 43 0 1 1 516 193 Z" fill="#ecb85a" fill-rule="evenodd" />
+        <line x1="516" y1="192" x2="516" y2="280" stroke="#ecb85a" stroke-width="7" />
+        <line x1="478" y1="214" x2="554" y2="258" stroke="#ecb85a" stroke-width="7" />
+        <line x1="478" y1="258" x2="554" y2="214" stroke="#ecb85a" stroke-width="7" />
+        <circle cx="516" cy="236" r="13" fill="#ecb85a" />
+      </g>
+      <g filter="url(#sketch-line)">
+        <line x1="516" y1="193" x2="516" y2="223" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="516" y1="249" x2="516" y2="279" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="479" y1="215" x2="505" y2="230" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="527" y1="242" x2="553" y2="257" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="479" y1="257" x2="505" y2="242" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="527" y1="230" x2="553" y2="215" stroke="#4a3b2f" stroke-width="3" />
+        <circle cx="516" cy="236" r="54" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <circle cx="516" cy="236" r="43" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+        <circle cx="516" cy="236" r="13" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        <circle cx="516" cy="236" r="6" fill="#f5cf72" stroke="#4a3b2f" stroke-width="2.4" />
+        <circle cx="519" cy="233" r="3" fill="#cde4ec" opacity="0.9" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 580 218 A 66 66 0 0 1 582 256" fill="none" stroke="#6c5847" stroke-width="2.4" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+      <path d="M 224 218 A 66 66 0 0 1 226 256" fill="none" stroke="#6c5847" stroke-width="2.4" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+    </g>
+  </g>
+
+  
+  
+  
+  
+  <g id="top-view-car">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="283" y="424" width="10" height="202" rx="4" fill="#f5cf72" />
+      <rect x="511" y="424" width="10" height="202" rx="4" fill="#f5cf72" />
+
+      
+      <rect x="275" y="466" width="26" height="118" rx="4" fill="#e5a64e" />
+      <rect x="503" y="466" width="26" height="118" rx="4" fill="#e5a64e" />
+
+      
+      <rect x="215" y="474" width="374" height="11" rx="5" fill="#f3cb6c" />
+      <rect x="215" y="565" width="374" height="11" rx="5" fill="#f3cb6c" />
+      <rect x="232" y="478" width="9" height="94" rx="4" fill="#eec058" />
+      <rect x="318" y="478" width="9" height="94" rx="4" fill="#eec058" />
+      <rect x="400" y="478" width="9" height="94" rx="4" fill="#eec058" />
+      <rect x="480" y="478" width="9" height="94" rx="4" fill="#eec058" />
+      <rect x="564" y="478" width="9" height="94" rx="4" fill="#eec058" />
+
+      
+      <rect x="255" y="416" width="66" height="18" rx="6" fill="#ecb85a" />
+      <rect x="255" y="616" width="66" height="18" rx="6" fill="#ecb85a" />
+      <rect x="483" y="416" width="66" height="18" rx="6" fill="#ecb85a" />
+      <rect x="483" y="616" width="66" height="18" rx="6" fill="#ecb85a" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      
+      <rect x="283" y="434" width="10" height="32" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="283" y="584" width="10" height="32" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="511" y="434" width="10" height="32" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="511" y="584" width="10" height="32" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <rect x="275" y="466" width="26" height="118" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="276" y1="494" x2="300" y2="504" stroke="#9e6d32" stroke-width="1.8" />
+      <line x1="276" y1="516" x2="300" y2="526" stroke="#9e6d32" stroke-width="1.8" />
+      <line x1="276" y1="538" x2="300" y2="548" stroke="#9e6d32" stroke-width="1.8" />
+
+      <rect x="503" y="466" width="26" height="118" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="504" y1="494" x2="528" y2="504" stroke="#9e6d32" stroke-width="1.8" />
+      <line x1="504" y1="516" x2="528" y2="526" stroke="#9e6d32" stroke-width="1.8" />
+      <line x1="504" y1="538" x2="528" y2="548" stroke="#9e6d32" stroke-width="1.8" />
+
+      
+      <line x1="285" y1="468" x2="285" y2="582" stroke="#4a3b2f" stroke-width="1.8" stroke-dasharray="5 4" />
+      <line x1="291" y1="468" x2="291" y2="582" stroke="#4a3b2f" stroke-width="1.8" stroke-dasharray="5 4" />
+      <line x1="513" y1="468" x2="513" y2="582" stroke="#4a3b2f" stroke-width="1.8" stroke-dasharray="5 4" />
+      <line x1="519" y1="468" x2="519" y2="582" stroke="#4a3b2f" stroke-width="1.8" stroke-dasharray="5 4" />
+
+      
+      <rect x="232" y="478" width="9" height="94" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="318" y="478" width="9" height="94" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="400" y="478" width="9" height="94" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="480" y="478" width="9" height="94" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="564" y="478" width="9" height="94" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+
+      
+      <rect x="215" y="474" width="374" height="11" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <rect x="215" y="565" width="374" height="11" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+      
+      <ellipse cx="236" cy="479" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="322" cy="479" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="404" cy="479" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="484" cy="479" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="568" cy="479" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+
+      <ellipse cx="236" cy="570" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="322" cy="570" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="404" cy="570" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="484" cy="570" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+      <ellipse cx="568" cy="570" rx="7" ry="5.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="1.8" />
+
+      
+      <ellipse cx="288" cy="479" rx="11" ry="6.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="288" cy="570" rx="11" ry="6.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="516" cy="479" rx="11" ry="6.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="516" cy="570" rx="11" ry="6.5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <rect x="255" y="416" width="66" height="18" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="270" y1="417" x2="270" y2="433" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="288" y1="417" x2="288" y2="433" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="306" y1="417" x2="306" y2="433" stroke="#4a3b2f" stroke-width="2" />
+
+      <rect x="255" y="616" width="66" height="18" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="270" y1="617" x2="270" y2="633" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="288" y1="617" x2="288" y2="633" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="306" y1="617" x2="306" y2="633" stroke="#4a3b2f" stroke-width="2" />
+
+      <rect x="483" y="416" width="66" height="18" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="498" y1="417" x2="498" y2="433" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="516" y1="417" x2="516" y2="433" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="534" y1="417" x2="534" y2="433" stroke="#4a3b2f" stroke-width="2" />
+
+      <rect x="483" y="616" width="66" height="18" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="498" y1="617" x2="498" y2="633" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="516" y1="617" x2="516" y2="633" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="534" y1="617" x2="534" y2="633" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <ellipse cx="288" cy="435" rx="8" ry="5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="288" cy="615" rx="8" ry="5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="516" cy="435" rx="8" ry="5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="516" cy="615" rx="8" ry="5" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <path d="M 503 447 C 503 455 529 455 529 447" fill="none" stroke="#6c5847" stroke-width="2" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="callout-labels">
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 310 144 Q 322 156 332 165" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+      <rect x="186" y="100" width="236" height="42" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="304" y="127" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">車身：義大利麵＋膠水</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 505 144 Q 485 156 465 168" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+      <rect x="466" y="100" width="112" height="42" rx="14" fill="#e6f3f7" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="522" y="127" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">膠水點</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 605 314 Q 565 282 532 250" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+      <path d="M 615 356 Q 572 412 532 465" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+      <rect x="546" y="314" width="204" height="42" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="648" y="341" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">套管：讓車軸能轉</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 225 356 Q 252 405 280 448" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+      <rect x="172" y="314" width="96" height="42" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="220" y="341" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">車軸</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 218 625 Q 236 625 250 625" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+      <rect x="78" y="604" width="142" height="42" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="149" y="631" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">車輪：車輪麵</text>
+  </g>
+
+  
+  
+  
+  <g id="goal-and-materials-box">
+    <g filter="url(#crayon-fill)">
+      <rect x="786" y="114" width="276" height="476" rx="20" fill="#fff9eb" />
+      
+      <rect x="802" y="132" width="174" height="28" rx="8" fill="#f5da84" opacity="0.65" />
+      <rect x="802" y="388" width="76" height="26" rx="8" fill="#cde4ec" opacity="0.75" />
+    </g>
+
+    <g filter="url(#sketch-line)">
+      
+      <rect x="786" y="114" width="276" height="476" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+      
+      <circle cx="848" cy="222" r="16" fill="#ecb85a" stroke="#4a3b2f" stroke-width="2.4" />
+      <circle cx="848" cy="222" r="4" fill="#4a3b2f" />
+      <line x1="874" y1="222" x2="916" y2="222" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" marker-end="url(#sketch-arrow)" />
+
+      
+      <rect x="832" y="316" width="54" height="8" rx="4" fill="#f3cb6c" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="855" y="296" width="8" height="46" rx="4" fill="#f3cb6c" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="859" cy="320" r="8" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <line x1="806" y1="366" x2="1042" y2="366" stroke="#8d7b68" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round" />
+
+      
+      
+      <rect x="812" y="478" width="66" height="8" rx="4" fill="#f3cb6c" stroke="#4a3b2f" stroke-width="2" />
+      
+      <rect x="894" y="472" width="34" height="18" rx="4" fill="#e5a64e" stroke="#4a3b2f" stroke-width="2" />
+      
+      <circle cx="956" cy="481" r="15" fill="#ecb85a" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="956" cy="481" r="8" fill="#fff9eb" stroke="#4a3b2f" stroke-width="1.6" />
+      <line x1="956" y1="466" x2="956" y2="496" stroke="#4a3b2f" stroke-width="1.8" />
+      <line x1="941" y1="481" x2="971" y2="481" stroke="#4a3b2f" stroke-width="1.8" />
+      
+      <path d="M 1006 465 C 1006 465 994 480 994 488 A 12 12 0 1 0 1018 488 C 1018 480 1006 465 1006 465 Z" fill="#cde4ec" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    <text x="806" y="154" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="800" fill="#4a3b2f">這輛車要做到：</text>
+    <text x="812" y="192" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">① 能往前滾</text>
+    <text x="812" y="278" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">② 不會散掉</text>
+
+    <text x="806" y="408" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">材料：</text>
+    <text x="806" y="442" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">只有義大利麵和膠水</text>
+  </g>
+</svg>

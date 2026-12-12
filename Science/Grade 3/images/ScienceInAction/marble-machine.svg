@@ -1,0 +1,754 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="100%" height="100%" role="img" aria-label="一個推動下一個：斯凱拉的機械">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0.04 0" in="grain" result="tinted" />
+      <feComposite in="tinted" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="19" result="cnoise" />
+      <feDisplacementMap in="SourceGraphic" in2="cnoise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <marker id="arrow-guide" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#9a6840" />
+    </marker>
+
+    <style>
+      .ink {
+        stroke: #4a3b2f;
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        filter: url(#hand-ink);
+      }
+      .ink-thin {
+        stroke: #4a3b2f;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        filter: url(#hand-ink);
+      }
+      .crayon {
+        filter: url(#crayon-fill);
+      }
+      .label-box-fill {
+        fill: #fffaf0;
+        filter: url(#crayon-fill);
+      }
+      .label-box-border {
+        fill: none;
+        stroke: #4a3b2f;
+        stroke-width: 3;
+        stroke-linejoin: round;
+        filter: url(#hand-ink);
+      }
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .inset-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .badge-circle {
+        fill: #fff6e3;
+        stroke: #4a3b2f;
+        stroke-width: 3;
+        filter: url(#hand-ink);
+      }
+      .badge-num {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .guide-arrow {
+        stroke: #9a6840;
+        stroke-width: 2.4;
+        stroke-dasharray: 6 5;
+        fill: none;
+        opacity: 0.72;
+        marker-end: url(#arrow-guide);
+      }
+
+      /* ========== 12 秒循環動畫（每段結束後停 0.5 秒，結尾停 1 秒） ========== */
+
+      /* 編號 1：0.00s - 1.60s (0% - 13.33%) */
+      #badge-1-bg { animation: badge1Glow 12s linear infinite; }
+      #badge-1-txt { animation: badge1Txt 12s linear infinite; }
+      @keyframes badge1Glow {
+        0%, 13.33% { fill: #2f7fc1; }
+        13.5%, 100% { fill: #fff6e3; }
+      }
+      @keyframes badge1Txt {
+        0%, 13.33% { fill: #ffffff; }
+        13.5%, 100% { fill: #4a3b2f; }
+      }
+
+      /* 彈珠 1：沿紙筒加速滾下 (0.00s - 1.25s) -&gt; 滾過桌面撞第一張骨牌 (1.25s - 1.60s) */
+      #marble-1 {
+        animation: marble1Roll 12s linear infinite;
+      }
+      @keyframes marble1Roll {
+        0% {
+          transform: translate(120px, 392px);
+          animation-timing-function: cubic-bezier(0.52, 0.02, 0.85, 0.45);
+        }
+        10.42% {
+          transform: translate(320px, 524px);
+          animation-timing-function: linear;
+        }
+        13.33%, 97.92% {
+          transform: translate(365px, 525px);
+        }
+        100% {
+          transform: translate(120px, 392px);
+        }
+      }
+      #marble-1-spin {
+        transform-origin: 0px 0px;
+        animation: marble1Spin 12s linear infinite;
+      }
+      @keyframes marble1Spin {
+        0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.52, 0.02, 0.85, 0.45); }
+        10.42% { transform: rotate(915deg); }
+        13.33%, 97.92% { transform: rotate(1085deg); }
+        100% { transform: rotate(0deg); }
+      }
+
+      /* 編號 2：2.10s - 3.60s (17.50% - 30.00%) */
+      #badge-2-bg { animation: badge2Glow 12s linear infinite; }
+      #badge-2-txt { animation: badge2Txt 12s linear infinite; }
+      @keyframes badge2Glow {
+        0%, 17.3% { fill: #fff6e3; }
+        17.50%, 30.00% { fill: #2f7fc1; }
+        30.2%, 100% { fill: #fff6e3; }
+      }
+      @keyframes badge2Txt {
+        0%, 17.3% { fill: #4a3b2f; }
+        17.50%, 30.00% { fill: #ffffff; }
+        30.2%, 100% { fill: #4a3b2f; }
+      }
+
+      /* 骨牌 1–6 依序向右倒下（與彈珠前進方向一致） */
+      #domino-1 { transform-origin: 392px 540px; animation: dom1Fall 12s linear infinite; }
+      #domino-2 { transform-origin: 418px 540px; animation: dom2Fall 12s linear infinite; }
+      #domino-3 { transform-origin: 444px 540px; animation: dom3Fall 12s linear infinite; }
+      #domino-4 { transform-origin: 470px 540px; animation: dom4Fall 12s linear infinite; }
+      #domino-5 { transform-origin: 496px 540px; animation: dom5Fall 12s linear infinite; }
+      #domino-6 { transform-origin: 522px 540px; animation: dom6Fall 12s linear infinite; }
+
+      @keyframes dom1Fall {
+        0%, 17.50% { transform: rotate(0deg); animation-timing-function: ease-in; }
+        22.08%, 97.92% { transform: rotate(72deg); }
+        100% { transform: rotate(0deg); }
+      }
+      @keyframes dom2Fall {
+        0%, 19.00% { transform: rotate(0deg); animation-timing-function: ease-in; }
+        23.58%, 97.92% { transform: rotate(74deg); }
+        100% { transform: rotate(0deg); }
+      }
+      @keyframes dom3Fall {
+        0%, 20.50% { transform: rotate(0deg); animation-timing-function: ease-in; }
+        25.08%, 97.92% { transform: rotate(76deg); }
+        100% { transform: rotate(0deg); }
+      }
+      @keyframes dom4Fall {
+        0%, 22.00% { transform: rotate(0deg); animation-timing-function: ease-in; }
+        26.58%, 97.92% { transform: rotate(78deg); }
+        100% { transform: rotate(0deg); }
+      }
+      @keyframes dom5Fall {
+        0%, 23.50% { transform: rotate(0deg); animation-timing-function: ease-in; }
+        28.08%, 97.92% { transform: rotate(80deg); }
+        100% { transform: rotate(0deg); }
+      }
+      @keyframes dom6Fall {
+        0%, 25.00% { transform: rotate(0deg); animation-timing-function: ease-in; }
+        30.00%, 97.92% { transform: rotate(84deg); }
+        100% { transform: rotate(0deg); }
+      }
+
+      /* 編號 3：4.10s - 5.20s (34.17% - 43.33%) */
+      #badge-3-bg { animation: badge3Glow 12s linear infinite; }
+      #badge-3-txt { animation: badge3Txt 12s linear infinite; }
+      @keyframes badge3Glow {
+        0%, 34.0% { fill: #fff6e3; }
+        34.17%, 43.33% { fill: #2f7fc1; }
+        43.5%, 100% { fill: #fff6e3; }
+      }
+      @keyframes badge3Txt {
+        0%, 34.0% { fill: #4a3b2f; }
+        34.17%, 43.33% { fill: #ffffff; }
+        43.5%, 100% { fill: #4a3b2f; }
+      }
+
+      /* 彈珠 2：被最後一張骨牌撞擊後滾進籃子 (4.10s - 5.20s)，再隨籃子下沉 (5.70s - 7.10s) */
+      #marble-2 {
+        animation: marble2Path 12s linear infinite;
+      }
+      @keyframes marble2Path {
+        0%, 34.17% {
+          transform: translate(590px, 525px);
+          animation-timing-function: ease-out;
+        }
+        40.42% {
+          transform: translate(652px, 525px);
+          animation-timing-function: ease-in;
+        }
+        43.33%, 47.50% {
+          transform: translate(695px, 527px);
+          animation-timing-function: ease-in-out;
+        }
+        59.17%, 97.92% {
+          transform: translate(695px, 582px);
+        }
+        100% {
+          transform: translate(590px, 525px);
+        }
+      }
+
+      /* 編號 4：5.70s - 7.10s (47.50% - 59.17%) */
+      #badge-4-bg { animation: badge4Glow 12s linear infinite; }
+      #badge-4-txt { animation: badge4Txt 12s linear infinite; }
+      @keyframes badge4Glow {
+        0%, 47.3% { fill: #fff6e3; }
+        47.50%, 59.17% { fill: #2f7fc1; }
+        59.4%, 100% { fill: #fff6e3; }
+      }
+      @keyframes badge4Txt {
+        0%, 47.3% { fill: #4a3b2f; }
+        47.50%, 59.17% { fill: #ffffff; }
+        59.4%, 100% { fill: #4a3b2f; }
+      }
+
+      /* 滑輪系統：籃子下沉 55px，擋板同步上升 55px，繩索維持繃緊 */
+      #basket-group {
+        animation: basketSink 12s linear infinite;
+      }
+      @keyframes basketSink {
+        0%, 47.50% {
+          transform: translate(0px, 0px);
+          animation-timing-function: ease-in-out;
+        }
+        59.17%, 97.92% {
+          transform: translate(0px, 55px);
+        }
+        100% {
+          transform: translate(0px, 0px);
+        }
+      }
+
+      #rope-left {
+        transform-origin: 695px 225px;
+        animation: ropeLeftExtend 12s linear infinite;
+      }
+      @keyframes ropeLeftExtend {
+        0%, 47.50% {
+          transform: scaleY(1);
+          animation-timing-function: ease-in-out;
+        }
+        59.17%, 97.92% {
+          transform: scaleY(1.2245);
+        }
+        100% {
+          transform: scaleY(1);
+        }
+      }
+
+      #rope-right {
+        transform-origin: 799px 225px;
+        animation: ropeRightShorten 12s linear infinite;
+      }
+      @keyframes ropeRightShorten {
+        0%, 47.50% {
+          transform: scaleY(1);
+          animation-timing-function: ease-in-out;
+        }
+        59.17%, 97.92% {
+          transform: scaleY(0.45);
+        }
+        100% {
+          transform: scaleY(1);
+        }
+      }
+
+      #pulley-wheel {
+        transform-origin: 747px 225px;
+        animation: pulleyTurn 12s linear infinite;
+      }
+      @keyframes pulleyTurn {
+        0%, 47.50% {
+          transform: rotate(0deg);
+          animation-timing-function: ease-in-out;
+        }
+        59.17%, 97.92% {
+          transform: rotate(60.6deg);
+        }
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      #stopper-pin {
+        animation: stopperLift 12s linear infinite;
+      }
+      @keyframes stopperLift {
+        0%, 47.50% {
+          transform: translate(0px, 0px);
+          animation-timing-function: ease-in-out;
+        }
+        59.17%, 97.92% {
+          transform: translate(0px, -55px);
+        }
+        100% {
+          transform: translate(0px, 0px);
+        }
+      }
+
+      /* 編號 5：7.60s - 9.10s (63.33% - 75.83%) */
+      #badge-5-bg { animation: badge5Glow 12s linear infinite; }
+      #badge-5-txt { animation: badge5Txt 12s linear infinite; }
+      @keyframes badge5Glow {
+        0%, 63.1% { fill: #fff6e3; }
+        63.33%, 75.83% { fill: #2f7fc1; }
+        76.0%, 100% { fill: #fff6e3; }
+      }
+      @keyframes badge5Txt {
+        0%, 63.1% { fill: #4a3b2f; }
+        63.33%, 75.83% { fill: #ffffff; }
+        76.0%, 100% { fill: #4a3b2f; }
+      }
+
+      /* 玩具車：擋板升起後順著加高斜坡加速向下滾動並撞擊彈珠 3 (7.60s - 9.10s) */
+      #toy-car {
+        animation: carDownRamp 12s linear infinite;
+      }
+      @keyframes carDownRamp {
+        0%, 63.33% {
+          transform: translate(752px, 385px) rotate(22.03deg);
+          animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.45);
+        }
+        73.75% {
+          transform: translate(1110px, 530px) rotate(22.03deg);
+          animation-timing-function: ease-out;
+        }
+        74.50% {
+          transform: translate(1142px, 540px) rotate(0deg);
+          animation-timing-function: linear;
+        }
+        75.83%, 97.92% {
+          transform: translate(1175px, 540px) rotate(0deg);
+        }
+        100% {
+          transform: translate(752px, 385px) rotate(22.03deg);
+        }
+      }
+
+      /* 編號 6：9.60s - 10.70s (80.00% - 89.17%) */
+      #badge-6-bg { animation: badge6Glow 12s linear infinite; }
+      #badge-6-txt { animation: badge6Txt 12s linear infinite; }
+      @keyframes badge6Glow {
+        0%, 79.8% { fill: #fff6e3; }
+        80.00%, 89.17% { fill: #2f7fc1; }
+        89.4%, 100% { fill: #fff6e3; }
+      }
+      @keyframes badge6Txt {
+        0%, 79.8% { fill: #4a3b2f; }
+        80.00%, 89.17% { fill: #ffffff; }
+        89.4%, 100% { fill: #4a3b2f; }
+      }
+
+      /* 彈珠 3：被車子撞擊後滾進側放的杯子裡 (9.60s - 10.70s)，最後停留 1 秒 (10.70s - 11.75s) */
+      #marble-3 {
+        animation: marble3Cup 12s linear infinite;
+      }
+      @keyframes marble3Cup {
+        0%, 80.00% {
+          transform: translate(1218px, 525px);
+          animation-timing-function: ease-out;
+        }
+        87.50% {
+          transform: translate(1324px, 523px);
+          animation-timing-function: ease-in-out;
+        }
+        89.17%, 97.92% {
+          transform: translate(1319px, 523px);
+        }
+        100% {
+          transform: translate(1218px, 525px);
+        }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1400" height="700" fill="#fbf5e8" filter="url(#paper-grain)" />
+  <rect x="18" y="16" width="1364" height="668" rx="18" class="ink-thin" opacity="0.55" />
+
+  
+  <g transform="translate(700, 48)">
+    <rect x="-255" y="-26" width="510" height="46" rx="16" fill="#f4e6cc" class="crayon" />
+    <rect x="-257" y="-28" width="510" height="46" rx="16" class="label-box-border" />
+    <text x="0" y="3" text-anchor="middle" class="title-text">一個推動下一個：斯凱拉的機械</text>
+  </g>
+
+  
+  <g id="long-table">
+    
+    <rect x="40" y="542" width="606" height="26" rx="4" fill="#dfb784" class="crayon" />
+    <rect x="38" y="540" width="608" height="26" rx="4" class="ink" />
+
+    
+    <rect x="750" y="542" width="612" height="26" rx="4" fill="#dfb784" class="crayon" />
+    <rect x="748" y="540" width="614" height="26" rx="4" class="ink" />
+
+    
+    <rect x="74" y="638" width="1252" height="18" rx="3" fill="#c99b63" class="crayon" />
+    <rect x="72" y="636" width="1256" height="18" rx="3" class="ink" />
+
+    <rect x="76" y="568" width="24" height="106" fill="#c99b63" class="crayon" />
+    <rect x="74" y="566" width="24" height="108" class="ink" />
+
+    <rect x="614" y="568" width="22" height="106" fill="#c99b63" class="crayon" />
+    <rect x="612" y="566" width="22" height="108" class="ink" />
+
+    <rect x="758" y="568" width="22" height="106" fill="#c99b63" class="crayon" />
+    <rect x="756" y="566" width="22" height="108" class="ink" />
+
+    <rect x="1302" y="568" width="24" height="106" fill="#c99b63" class="crayon" />
+    <rect x="1300" y="566" width="24" height="108" class="ink" />
+  </g>
+
+  
+  <g id="stage1-books-and-tube">
+    
+    
+    <rect x="64" y="510" width="142" height="30" rx="5" fill="#d97a66" class="crayon" />
+    <rect x="62" y="508" width="142" height="30" rx="5" class="ink" />
+    <line x1="76" y1="517" x2="192" y2="517" class="ink-thin" />
+    <line x1="76" y1="528" x2="192" y2="528" class="ink-thin" />
+
+    
+    <rect x="68" y="478" width="136" height="30" rx="5" fill="#8bb385" class="crayon" />
+    <rect x="66" y="476" width="136" height="30" rx="5" class="ink" />
+    <line x1="80" y1="486" x2="188" y2="486" class="ink-thin" />
+
+    
+    <rect x="62" y="445" width="144" height="31" rx="5" fill="#e5b95c" class="crayon" />
+    <rect x="60" y="443" width="144" height="31" rx="5" class="ink" />
+    <line x1="75" y1="454" x2="190" y2="454" class="ink-thin" />
+    <line x1="75" y1="464" x2="190" y2="464" class="ink-thin" />
+
+    
+    <rect x="70" y="412" width="132" height="31" rx="5" fill="#73a2c6" class="crayon" />
+    <rect x="68" y="410" width="132" height="31" rx="5" class="ink" />
+    <line x1="82" y1="422" x2="186" y2="422" class="ink-thin" />
+
+    
+    <polygon points="108,374 308,506 332,540 132,410" fill="#c79c63" class="crayon" />
+    <line x1="122" y1="383" x2="318" y2="512" stroke="#a67c46" stroke-width="2" stroke-dasharray="14 10" />
+  </g>
+
+  
+  <g id="marble-1" transform="translate(120, 392)">
+    <g id="marble-1-spin">
+      <circle cx="0" cy="0" r="15" fill="#52a3b0" />
+      <circle cx="0" cy="0" r="15" stroke="#4a3b2f" stroke-width="3.2" fill="none" />
+      <path d="M -6 -6 A 8 8 0 0 1 5 -7" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+      <circle cx="5" cy="5" r="2.2" fill="#2f6c75" />
+    </g>
+  </g>
+
+  
+  <g id="tube-front-outline">
+    <line x1="108" y1="374" x2="308" y2="506" class="ink" />
+    <line x1="132" y1="410" x2="332" y2="540" class="ink" />
+    <ellipse cx="120" cy="392" rx="11" ry="21" transform="rotate(-33.4 120 392)" class="ink-thin" />
+    <ellipse cx="320" cy="523" rx="11" ry="21" transform="rotate(-33.4 320 523)" class="ink-thin" />
+  </g>
+
+  
+  
+  <g id="top-view-inset" transform="translate(338, 108)">
+    <rect x="2" y="2" width="184" height="122" rx="14" fill="#f7edd8" class="crayon" />
+    <rect x="0" y="0" width="184" height="122" rx="14" class="label-box-border" />
+    <text x="92" y="23" text-anchor="middle" class="inset-text">俯視：S 形骨牌</text>
+    
+    <path d="M 24 88 C 46 38, 86 38, 92 68 C 98 98, 138 98, 160 48" stroke="#9a6840" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+    
+    <rect x="23" y="75" width="7" height="18" rx="1.5" transform="rotate(24 26 84)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="37" y="54" width="7" height="18" rx="1.5" transform="rotate(42 40 63)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="57" y="42" width="7" height="18" rx="1.5" transform="rotate(75 60 51)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="79" y="45" width="7" height="18" rx="1.5" transform="rotate(115 82 54)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="92" y="62" width="7" height="18" rx="1.5" transform="rotate(132 95 71)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="108" y="78" width="7" height="18" rx="1.5" transform="rotate(102 111 87)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="131" y="76" width="7" height="18" rx="1.5" transform="rotate(64 134 85)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="150" y="57" width="7" height="18" rx="1.5" transform="rotate(34 153 66)" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2" />
+  </g>
+
+  
+  <g id="dominoes-side">
+    <g id="domino-1">
+      <rect x="380" y="484" width="12" height="56" rx="3" fill="#fffaf0" class="crayon" />
+      <rect x="380" y="484" width="12" height="56" rx="3" class="ink" />
+      <line x1="382" y1="512" x2="390" y2="512" class="ink-thin" />
+    </g>
+    <g id="domino-2">
+      <rect x="406" y="484" width="12" height="56" rx="3" fill="#fffaf0" class="crayon" />
+      <rect x="406" y="484" width="12" height="56" rx="3" class="ink" />
+      <line x1="408" y1="512" x2="416" y2="512" class="ink-thin" />
+    </g>
+    <g id="domino-3">
+      <rect x="432" y="484" width="12" height="56" rx="3" fill="#fffaf0" class="crayon" />
+      <rect x="432" y="484" width="12" height="56" rx="3" class="ink" />
+      <line x1="434" y1="512" x2="442" y2="512" class="ink-thin" />
+    </g>
+    <g id="domino-4">
+      <rect x="458" y="484" width="12" height="56" rx="3" fill="#fffaf0" class="crayon" />
+      <rect x="458" y="484" width="12" height="56" rx="3" class="ink" />
+      <line x1="460" y1="512" x2="468" y2="512" class="ink-thin" />
+    </g>
+    <g id="domino-5">
+      <rect x="484" y="484" width="12" height="56" rx="3" fill="#fffaf0" class="crayon" />
+      <rect x="484" y="484" width="12" height="56" rx="3" class="ink" />
+      <line x1="486" y1="512" x2="494" y2="512" class="ink-thin" />
+    </g>
+    <g id="domino-6">
+      <rect x="510" y="484" width="12" height="56" rx="3" fill="#fffaf0" class="crayon" />
+      <rect x="510" y="484" width="12" height="56" rx="3" class="ink" />
+      <line x1="512" y1="512" x2="520" y2="512" class="ink-thin" />
+    </g>
+  </g>
+
+  
+  
+  <g id="pulley-stand">
+    
+    <rect x="758" y="526" width="56" height="14" rx="3" fill="#c99b63" class="crayon" />
+    <rect x="756" y="526" width="58" height="14" rx="3" class="ink" />
+    
+    <rect x="777" y="198" width="18" height="328" rx="3" fill="#d4a76a" class="crayon" />
+    <rect x="775" y="196" width="18" height="330" rx="3" class="ink" style="fill:#none" />
+    
+    <rect x="734" y="194" width="76" height="16" rx="4" fill="#d4a76a" class="crayon" />
+    <rect x="732" y="192" width="78" height="16" rx="4" class="ink" />
+    
+    <polygon points="775,260 744,210 755,210 775,244" class="ink-thin" style="fill:#c99b63" />
+    
+    <line x1="747" y1="204" x2="747" y2="225" class="ink" />
+  </g>
+
+  
+  <g id="pulley-wheel">
+    <circle cx="747" cy="225" r="52" fill="#8c9ba8" class="crayon" />
+    <circle cx="747" cy="225" r="52" class="ink" />
+    <circle cx="747" cy="225" r="39" class="ink-thin" />
+    
+    <line x1="747" y1="186" x2="747" y2="264" class="ink-thin" />
+    <line x1="708" y1="225" x2="786" y2="225" class="ink-thin" />
+    <line x1="720" y1="198" x2="774" y2="252" class="ink-thin" />
+    <line x1="774" y1="198" x2="720" y2="252" class="ink-thin" />
+    <circle cx="747" cy="225" r="9" class="ink-thin" style="fill:#f5e6c8" />
+  </g>
+
+  
+  <g id="pulley-rope">
+    
+    <path d="M 695 225 A 52 52 0 0 1 799 225" stroke="#5c4632" stroke-width="4" fill="none" stroke-linecap="round" />
+    
+    <rect id="rope-left" x="693.2" y="225" width="3.6" height="245" rx="1.8" fill="#5c4632" />
+    
+    <rect id="rope-right" x="797.2" y="225" width="3.6" height="100" rx="1.8" fill="#5c4632" />
+  </g>
+
+  
+  <g id="basket-group">
+    
+    <circle cx="695" cy="470" r="5.5" class="ink-thin" style="fill:#fff6e3" />
+    <line x1="695" y1="475" x2="660" y2="512" class="ink-thin" />
+    <line x1="695" y1="475" x2="730" y2="512" class="ink-thin" />
+    
+    <polygon points="656,512 734,512 724,544 666,544" fill="#d4a05e" class="crayon" />
+    <polygon points="656,512 734,512 724,544 666,544" class="ink" />
+    
+    <line x1="661" y1="523" x2="729" y2="523" class="ink-thin" />
+    <line x1="664" y1="534" x2="726" y2="534" class="ink-thin" />
+    <line x1="680" y1="512" x2="683" y2="544" class="ink-thin" />
+    <line x1="710" y1="512" x2="707" y2="544" class="ink-thin" />
+  </g>
+
+  
+  <g id="marble-2" transform="translate(590, 525)">
+    <circle cx="0" cy="0" r="15" fill="#e06b58" />
+    <circle cx="0" cy="0" r="15" stroke="#4a3b2f" stroke-width="3.2" fill="none" />
+    <path d="M -6 -6 A 8 8 0 0 1 5 -7" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+  </g>
+
+  
+  <g id="stopper-pin">
+    <circle cx="799" cy="325" r="5.5" class="ink-thin" style="fill:#fff6e3" />
+    <rect x="794" y="330" width="10" height="74" rx="4" fill="#e2b454" class="crayon" />
+    <rect x="794" y="330" width="10" height="74" rx="4" class="ink" />
+  </g>
+
+  
+  <g id="stage5-ramp">
+    
+    <rect x="754" y="510" width="122" height="30" rx="4" fill="#73a2c6" class="crayon" />
+    <rect x="752" y="508" width="122" height="30" rx="4" class="ink" />
+
+    <rect x="756" y="479" width="118" height="29" rx="4" fill="#e5b95c" class="crayon" />
+    <rect x="754" y="477" width="118" height="29" rx="4" class="ink" />
+
+    <rect x="754" y="448" width="120" height="29" rx="4" fill="#9f7fa8" class="crayon" />
+    <rect x="752" y="446" width="120" height="29" rx="4" class="ink" />
+
+    <rect x="758" y="417" width="114" height="29" rx="4" fill="#8bb385" class="crayon" />
+    <rect x="756" y="415" width="114" height="29" rx="4" class="ink" />
+
+    <rect x="754" y="387" width="116" height="28" rx="4" fill="#d97a66" class="crayon" />
+    <rect x="752" y="385" width="116" height="28" rx="4" class="ink" />
+
+    
+    <polygon points="752,385 1138,540 1102,540 752,400" fill="#e2be8d" class="crayon" />
+    <polygon points="752,385 1138,540 1102,540 752,400" class="ink" />
+
+    
+    <rect x="791" y="394" width="16" height="8" rx="2" class="ink-thin" style="fill:#cfa063" />
+  </g>
+
+  
+  <g id="toy-car" transform="translate(752, 385) rotate(22.03)">
+    
+    <path d="M 4 -12 L 56 -12 L 56 -24 L 40 -24 L 33 -36 L 13 -36 L 7 -24 L 4 -24 Z" fill="#e0634c" class="crayon" />
+    <path d="M 4 -12 L 56 -12 L 56 -24 L 40 -24 L 33 -36 L 13 -36 L 7 -24 L 4 -24 Z" class="ink" />
+    
+    <polygon points="15,-33 31,-33 36,-24 11,-24" class="ink-thin" style="fill:#f4d06f" />
+    
+    <rect x="54" y="-21" width="5" height="9" rx="2" class="ink-thin" style="fill:#8c9ba8" />
+    
+    <circle cx="15" cy="-11" r="11" fill="#4a3b2f" />
+    <circle cx="15" cy="-11" r="5" fill="#f5e6c8" />
+    <circle cx="44" cy="-11" r="11" fill="#4a3b2f" />
+    <circle cx="44" cy="-11" r="5" fill="#f5e6c8" />
+  </g>
+
+  
+  
+  <g id="marble-3" transform="translate(1218, 525)">
+    <circle cx="0" cy="0" r="15" fill="#e5a93b" />
+    <circle cx="0" cy="0" r="15" stroke="#4a3b2f" stroke-width="3.2" fill="none" />
+    <path d="M -6 -6 A 8 8 0 0 1 5 -7" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+  </g>
+
+  
+  <g id="sideways-cup">
+    
+    <path d="M 1344 496 C 1364 496, 1364 528, 1344 528" stroke="#4a3b2f" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 1344 496 C 1364 496, 1364 528, 1344 528" stroke="#7bb2d9" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    
+    <path d="M 1255 484 L 1338 486 Q 1345 486 1345 494 L 1345 530 Q 1345 538 1338 538 L 1255 540 Z" fill="#7bb2d9" fill-opacity="0.48" class="crayon" />
+    <path d="M 1255 484 L 1338 486 Q 1345 486 1345 494 L 1345 530 Q 1345 538 1338 538 L 1255 540" class="ink" />
+    
+    <ellipse cx="1255" cy="512" rx="8" ry="28" fill-opacity="0.32" class="ink" style="fill:#5e96bd" />
+  </g>
+
+  
+  <g id="static-motion-arrows">
+    
+    <line x1="170" y1="382" x2="292" y2="462" class="guide-arrow" />
+    
+    <line x1="386" y1="466" x2="516" y2="466" class="guide-arrow" />
+    
+    <path d="M 592 500 Q 645 492 682 514" class="guide-arrow" />
+    
+    <line x1="638" y1="520" x2="638" y2="578" class="guide-arrow" />
+    <line x1="822" y1="396" x2="822" y2="338" class="guide-arrow" />
+    
+    <line x1="876" y1="414" x2="1076" y2="494" class="guide-arrow" />
+    
+    <line x1="1216" y1="498" x2="1282" y2="498" class="guide-arrow" />
+  </g>
+
+  
+  
+  <g transform="translate(42, 162)">
+    <rect x="2" y="2" width="246" height="48" rx="18" class="label-box-fill" />
+    <rect x="0" y="0" width="246" height="48" rx="18" class="label-box-border" />
+    <circle id="badge-1-bg" cx="25" cy="24" r="16" class="badge-circle" />
+    <text id="badge-1-txt" x="25" y="24" class="badge-num">1</text>
+    <text x="50" y="30" class="label-text">重力拉彈珠滾下紙筒</text>
+  </g>
+
+  
+  <g transform="translate(332, 262)">
+    <rect x="2" y="2" width="198" height="48" rx="18" class="label-box-fill" />
+    <rect x="0" y="0" width="198" height="48" rx="18" class="label-box-border" />
+    <circle id="badge-2-bg" cx="25" cy="24" r="16" class="badge-circle" />
+    <text id="badge-2-txt" x="25" y="24" class="badge-num">2</text>
+    <text x="50" y="30" class="label-text">骨牌一個推一個</text>
+  </g>
+
+  
+  <g transform="translate(495, 372)">
+    <rect x="2" y="2" width="160" height="48" rx="18" class="label-box-fill" />
+    <rect x="0" y="0" width="160" height="48" rx="18" class="label-box-border" />
+    <circle id="badge-3-bg" cx="25" cy="24" r="16" class="badge-circle" />
+    <text id="badge-3-txt" x="25" y="24" class="badge-num">3</text>
+    <text x="50" y="30" class="label-text">骨牌撞彈珠</text>
+  </g>
+
+  
+  <g transform="translate(606, 94)">
+    <rect x="2" y="2" width="282" height="48" rx="18" class="label-box-fill" />
+    <rect x="0" y="0" width="282" height="48" rx="18" class="label-box-border" />
+    <circle id="badge-4-bg" cx="25" cy="24" r="16" class="badge-circle" />
+    <text id="badge-4-txt" x="25" y="24" class="badge-num">4</text>
+    <text x="50" y="30" class="label-text">籃子下沉，滑輪拉起擋板</text>
+  </g>
+
+  
+  <g transform="translate(924, 252)">
+    <rect x="2" y="2" width="182" height="48" rx="18" class="label-box-fill" />
+    <rect x="0" y="0" width="182" height="48" rx="18" class="label-box-border" />
+    <circle id="badge-5-bg" cx="25" cy="24" r="16" class="badge-circle" />
+    <text id="badge-5-txt" x="25" y="24" class="badge-num">5</text>
+    <text x="50" y="30" class="label-text">車子滾下斜坡</text>
+  </g>
+
+  
+  <g transform="translate(1168, 368)">
+    <rect x="2" y="2" width="184" height="48" rx="18" class="label-box-fill" />
+    <rect x="0" y="0" width="184" height="48" rx="18" class="label-box-border" />
+    <circle id="badge-6-bg" cx="25" cy="24" r="16" class="badge-circle" />
+    <text id="badge-6-txt" x="25" y="24" class="badge-num">6</text>
+    <text x="50" y="30" class="label-text">彈珠進杯子！</text>
+  </g>
+</svg>

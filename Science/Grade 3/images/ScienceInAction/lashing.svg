@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%" role="img" aria-label="綑紮（Lashing）：用繩子把樹枝綁在一起的三步驟圖解">
+  <defs>
+    
+    <filter id="hand-drawn" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="5" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.45
+        0 0 0 0 0.36
+        0 0 0 0 0.25
+        0 0 0 0.045 0" in="paperNoise" result="tintedPaper" />
+      <feComposite in="tintedPaper" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <g id="stick-back">
+      <g transform="rotate(-12)">
+        
+        <g filter="url(#crayon-fill)">
+          <path d="M -134,-12 C -65,-16 65,-15 134,-11 C 139,-4 139,6 134,13 C 65,17 -65,16 -134,12 C -139,5 -139,-5 -134,-12 Z" fill="#cb9762" />
+          
+          <path d="M -126,-7 C -50,-10 50,-9 124,-6 L 122,1 C 50,-1 -50,-2 -126,0 Z" fill="#deb07c" opacity="0.75" />
+          
+          <path d="M -82,-13 L -93,-25 L -83,-27 L -70,-14 Z" fill="#b8814d" />
+          
+          <ellipse cx="133" cy="1" rx="6" ry="11" fill="#e8c89b" />
+        </g>
+
+        
+        <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+          
+          <path d="M -135,-13 C -110,-15 -98,-14 -93,-14 L -95,-26 L -83,-28 L -71,-14 C -20,-15 65,-15 133,-12 C 140,-5 140,6 133,13 C 65,16 -65,16 -135,12 C -141,5 -141,-6 -135,-13 Z" stroke-width="4" />
+          
+          <ellipse cx="133" cy="1" rx="5.5" ry="11.5" stroke-width="3" />
+          
+          <path d="M -112,-3 C -92,-5 -76,-3 -62,-4" stroke-width="2.6" />
+          <path d="M -104,6 C -84,7 -68,5 -52,6" stroke-width="2.4" />
+          <path d="M 48,-5 C 68,-6 88,-4 108,-5" stroke-width="2.6" />
+          <path d="M 56,5 C 74,6 92,4 114,5" stroke-width="2.4" />
+          <ellipse cx="80" cy="0" rx="9" ry="4" stroke-width="2.5" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g id="stick-front">
+      <g transform="rotate(10)">
+        
+        <g filter="url(#crayon-fill)">
+          <path d="M -12,-124 C -16,-55 -15,55 -11,124 C -4,129 6,129 13,124 C 17,55 16,-55 12,-124 C 5,-129 -5,-129 -12,-124 Z" fill="#c18952" />
+          
+          <path d="M -6,-116 C -9,-45 -8,45 -5,116 L 2,114 C -1,45 -2,-45 1,-116 Z" fill="#d7a26c" opacity="0.75" />
+          
+          <path d="M 13,-72 L 26,-82 L 28,-72 L 14,-60 Z" fill="#ad7540" />
+          
+          <ellipse cx="0" cy="-123" rx="11" ry="5.5" fill="#e8c89b" />
+        </g>
+
+        
+        <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+          
+          <path d="M -13,-124 C -16,-55 -16,55 -12,124 C -5,130 6,130 13,124 C 16,55 16,-15 15,-60 L 28,-72 L 26,-83 L 14,-73 C 14,-92 14,-110 12,-124 C 5,-130 -6,-130 -13,-124 Z" stroke-width="4" />
+          
+          <ellipse cx="0" cy="-124" rx="11.5" ry="5" stroke-width="3" />
+          
+          <path d="M -4,-104 C -6,-86 -3,-70 -5,-54" stroke-width="2.6" />
+          <path d="M 5,-96 C 6,-82 4,-68 5,-56" stroke-width="2.4" />
+          <path d="M -4,48 C -5,68 -3,88 -4,108" stroke-width="2.6" />
+          <path d="M 5,56 C 6,74 4,94 5,112" stroke-width="2.4" />
+          <ellipse cx="0" cy="76" rx="4" ry="9" stroke-width="2.5" />
+        </g>
+      </g>
+    </g>
+
+    
+    <ellipse id="cross-shadow" cx="0" cy="3" rx="22" ry="18" fill="#3b2d22" opacity="0.22" filter="url(#crayon-fill)" />
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="148" y="13" width="904" height="58" rx="24" fill="#f3e3c3" />
+  </g>
+  <rect x="148" y="13" width="904" height="58" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+  <text x="600" y="51" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="31" font-weight="800" fill="#3b2d22" letter-spacing="0.5">
+    綑紮（Lashing）：用繩子把樹枝綁在一起
+  </text>
+
+  
+  <g id="panel-1">
+    
+    <rect x="24" y="88" width="372" height="414" rx="24" fill="#fdf9f1" />
+    <g filter="url(#crayon-fill)">
+      <path d="M 26,442 Q 120,432 210,440 Q 300,448 394,438 L 394,480 Q 394,500 374,500 L 46,500 Q 26,500 26,480 Z" fill="#c3d89b" />
+    </g>
+    <path d="M 26,441 Q 120,432 210,440 Q 300,448 394,438" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <rect x="24" y="88" width="372" height="414" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+
+    
+    
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="46" y="104" width="328" height="56" rx="20" fill="#f6ead2" />
+    </g>
+    <rect x="46" y="104" width="328" height="56" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="210" y="143" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#3b2d22">
+      <tspan font-size="36" fill="#c44d2b">1</tspan> 交叉疊好
+    </text>
+
+    
+    <g transform="translate(210, 312)">
+      <use href="#stick-back" />
+      <use href="#cross-shadow" />
+      <use href="#stick-front" />
+    </g>
+  </g>
+
+  
+  <g id="panel-2">
+    
+    <rect x="414" y="88" width="372" height="414" rx="24" fill="#fdf9f1" />
+    <g filter="url(#crayon-fill)">
+      <path d="M 416,442 Q 510,448 600,439 Q 690,432 784,441 L 784,480 Q 784,500 764,500 L 436,500 Q 416,500 416,480 Z" fill="#c3d89b" />
+    </g>
+    <path d="M 416,442 Q 510,448 600,439 Q 690,432 784,441" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <rect x="414" y="88" width="372" height="414" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="436" y="104" width="328" height="56" rx="20" fill="#f6ead2" />
+    </g>
+    <rect x="436" y="104" width="328" height="56" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="600" y="143" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#3b2d22">
+      <tspan font-size="36" fill="#c44d2b">2</tspan> 斜斜纏繞，拉緊
+    </text>
+
+    
+    <g transform="translate(576, 302)">
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" fill="#e6b353" stroke-linecap="round">
+        <path d="M -27,-12 C -32,-20 -20,-24 -15,-16" />
+        <path d="M 15,-21 C 22,-27 31,-19 25,-12" />
+        <path d="M -25,14 C -31,21 -21,28 -14,20" />
+        <path d="M 15,15 C 21,24 31,19 26,11" />
+      </g>
+
+      
+      <use href="#stick-back" />
+      <use href="#cross-shadow" />
+
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" fill="#ebb95a" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M -25,-10 L -13,-13 L -11,15 L -23,13 C -27,5 -27,-3 -25,-10 Z" />
+        
+        <path d="M 12,-16 L 24,-13 C 27,-5 27,3 24,11 L 12,14 Z" />
+      </g>
+
+      
+      <use href="#stick-front" />
+
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M -25,-8 L -18,-15 L 22,12 L 15,19 Z" fill="#f0c165" />
+        
+        <path d="M -17,-16 L -10,-22 L 27,4 L 21,11 Z" fill="#e5b04f" />
+        
+        <path d="M 16,-20 L 23,-13 L -17,18 L -24,11 Z" fill="#f3c76e" />
+        
+        <path d="M 22,-13 L 28,-6 L -10,23 L -17,17 Z" fill="#e8b454" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.8" fill="none" stroke-linecap="round">
+        <path d="M 21,13 Q 68,46 118,82" stroke="#4a3b2f" stroke-width="9" />
+        <path d="M 21,13 Q 68,46 118,82" stroke="#f0c165" stroke-width="4.5" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)" fill="none" stroke="#d44926" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 52,18 L 96,49" />
+        <path d="M 81,51 L 98,50 L 92,34" />
+      </g>
+
+      
+      <g transform="translate(122, 85) rotate(35)">
+        <g filter="url(#crayon-fill)">
+          
+          <rect x="24" y="-13" width="24" height="26" rx="6" fill="#6ba3be" />
+          
+          <ellipse cx="10" cy="0" rx="17" ry="14" fill="#f6c7a4" />
+          <rect x="-4" y="-12" width="16" height="7" rx="3.5" fill="#f6c7a4" />
+          <rect x="-6" y="-5" width="17" height="7" rx="3.5" fill="#f6c7a4" />
+          <rect x="-5" y="2" width="16" height="7" rx="3.5" fill="#f6c7a4" />
+          <rect x="-2" y="9" width="14" height="6" rx="3" fill="#f6c7a4" />
+        </g>
+        <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 25,-12 L 46,-12 L 46,12 L 25,12" />
+          <path d="M 25,-10 C 18,-14 8,-14 2,-12" />
+          <rect x="-5" y="-12" width="16" height="7" rx="3.5" />
+          <rect x="-7" y="-5" width="17" height="7" rx="3.5" />
+          <rect x="-6" y="2" width="16" height="7" rx="3.5" />
+          <rect x="-3" y="9" width="14" height="6" rx="3" />
+          <path d="M 11,13 C 17,14 22,12 25,10" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="668" y="274" width="90" height="44" rx="16" fill="#fff6e0" />
+    </g>
+    <rect x="668" y="274" width="90" height="44" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="713" y="305" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#c44d2b">
+      拉緊
+    </text>
+  </g>
+
+  
+  <g id="panel-3">
+    
+    <rect x="804" y="88" width="372" height="414" rx="24" fill="#fdf9f1" />
+    <g filter="url(#crayon-fill)">
+      <path d="M 806,440 Q 900,432 990,441 Q 1080,448 1174,439 L 1174,480 Q 1174,500 1154,500 L 826,500 Q 806,500 806,480 Z" fill="#c3d89b" />
+    </g>
+    <path d="M 806,440 Q 900,432 990,441 Q 1080,448 1174,439" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <rect x="804" y="88" width="372" height="414" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+
+    
+    
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="826" y="104" width="328" height="56" rx="20" fill="#f6ead2" />
+    </g>
+    <rect x="826" y="104" width="328" height="56" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="990" y="143" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#3b2d22">
+      <tspan font-size="36" fill="#c44d2b">3</tspan> 打結：樹枝不會滑開
+    </text>
+
+    
+    <g transform="translate(990, 312)">
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" fill="#e6b353" stroke-linecap="round">
+        <path d="M -28,-12 C -33,-21 -20,-25 -15,-16" />
+        <path d="M 15,-22 C 22,-28 32,-19 25,-12" />
+        <path d="M -25,14 C -32,22 -21,29 -14,20" />
+        <path d="M 15,15 C 21,25 32,20 26,11" />
+      </g>
+
+      
+      <use href="#stick-back" />
+      <use href="#cross-shadow" />
+
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" fill="#ebb95a" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -26,-11 L -13,-14 L -11,16 L -24,14 C -28,6 -28,-3 -26,-11 Z" />
+        <path d="M 12,-17 L 25,-14 C 28,-5 28,4 25,12 L 12,15 Z" />
+      </g>
+
+      
+      <use href="#stick-front" />
+
+      
+      <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M -27,-7 L -20,-14 L 20,14 L 13,21 Z" fill="#e5b04f" />
+        <path d="M -21,-13 L -14,-20 L 25,8 L 19,15 Z" fill="#f2c468" />
+        <path d="M -14,-19 L -7,-25 L 29,2 L 23,9 Z" fill="#e8b454" />
+        
+        <path d="M 13,-22 L 20,-15 L -19,16 L -26,9 Z" fill="#eab858" />
+        <path d="M 19,-16 L 26,-9 L -13,22 L -20,15 Z" fill="#f5ca73" />
+        <path d="M 24,-9 L 30,-2 L -7,26 L -14,20 Z" fill="#e3ad4b" />
+      </g>
+
+      
+      <g transform="translate(27, -23)" filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 6,4 Q 20,12 24,25" fill="none" stroke="#4a3b2f" stroke-width="8.5" />
+        <path d="M 6,4 Q 20,12 24,25" fill="none" stroke="#f2c468" stroke-width="4" />
+        <path d="M 8,-2 Q 23,-6 33,4" fill="none" stroke="#4a3b2f" stroke-width="8.5" />
+        <path d="M 8,-2 Q 23,-6 33,4" fill="none" stroke="#f2c468" stroke-width="4" />
+        
+        <ellipse cx="0" cy="2" rx="9" ry="7" transform="rotate(-25)" fill="#f5ca73" />
+        <ellipse cx="7" cy="-3" rx="8" ry="6.5" transform="rotate(30)" fill="#e8b454" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)" fill="none" stroke="#d44926" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M -39,-88 L -31,-41" />
+        <path d="M -40,-51 L -31,-40 L -24,-53" />
+        
+        <path d="M -44,-35 L -19,-39" stroke-width="5.5" />
+
+        
+        <path d="M 94,17 L 46,27" />
+        <path d="M 56,17 L 45,27 L 59,34" />
+        
+        <path d="M 38,15 L 43,40" stroke-width="5.5" />
+      </g>
+    </g>
+  </g>
+</svg>
