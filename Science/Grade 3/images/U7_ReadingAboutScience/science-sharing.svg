@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.43  0 0 0 0 0.28  0 0 0 0.055 0" in="noise" result="tint" />
+      <feComposite operator="in" in="tint" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="softEdge" />
+      <feColorMatrix type="matrix" in="grain" values="0 0 0 0 0.98  0 0 0 0 0.96  0 0 0 0 0.91  0 0 0 0.18 0" result="specks" />
+      <feComposite in="specks" in2="softEdge" operator="atop" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#8c6d46" filter="url(#paper-grain)" />
+
+  
+  <text x="42" y="46" font-size="25" font-weight="700" fill="#4a3b2f" letter-spacing="1">科學家的研究循環與知識累積</text>
+
+  
+  
+  
+
+  
+  <g>
+    <path d="M 326 142 L 434 142 L 434 128 L 474 152 L 434 176 L 434 162 L 326 162 Z" fill="#e68a4c" filter="url(#crayon-fill)" />
+    <path d="M 326 142 L 434 142 L 434 128 L 474 152 L 434 176 L 434 162 L 326 162 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  <g>
+    <path d="M 580 274 L 600 274 L 600 318 L 614 318 L 590 352 L 566 318 L 580 318 Z" fill="#e68a4c" filter="url(#crayon-fill)" />
+    <path d="M 580 274 L 600 274 L 600 318 L 614 318 L 590 352 L 566 318 L 580 318 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  <g>
+    <path d="M 474 435 L 366 435 L 366 421 L 326 445 L 366 469 L 366 455 L 474 455 Z" fill="#e68a4c" filter="url(#crayon-fill)" />
+    <path d="M 474 435 L 366 435 L 366 421 L 326 445 L 366 469 L 366 455 L 474 455 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  <g>
+    <path d="M 200 352 L 220 352 L 220 308 L 234 308 L 210 274 L 186 308 L 200 308 Z" fill="#e68a4c" filter="url(#crayon-fill)" />
+    <path d="M 200 352 L 220 352 L 220 308 L 234 308 L 210 274 L 186 308 L 200 308 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  <g>
+    <path d="M 664 416 Q 716 410 744 398 L 739 385 L 778 394 L 751 423 L 747 410 Q 716 424 664 430 Z" fill="#6ab09e" filter="url(#crayon-fill)" />
+    <path d="M 664 416 Q 716 410 744 398 L 739 385 L 778 394 L 751 423 L 747 410 Q 716 424 664 430 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#ink-wobble)" />
+  </g>
+
+  
+  <g id="station-1">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 152 166 C 152 142 188 142 188 166 Z" fill="#f0c45a" />
+      <circle cx="170" cy="122" r="18" fill="#b87a56" />
+      <path d="M 152 119 C 150 100 189 98 188 120 C 182 110 159 110 152 119 Z" fill="#3b2c24" />
+      
+      <path d="M 212 128 C 224 112 252 112 264 128 L 278 117 L 275 139 L 264 128 C 252 144 224 144 212 128 Z" fill="#eb8258" />
+      <path d="M 232 115 L 241 106 L 247 115 Z" fill="#e06641" />
+      
+      <rect x="198" y="146" width="76" height="11" rx="2" fill="#f7dfa0" />
+      
+      <path d="M 122 165 L 298 165 L 274 198 L 146 198 Z" fill="#d49b63" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)">
+      
+      <circle cx="170" cy="122" r="18" stroke-width="3.5" />
+      <path d="M 152 119 C 150 100 189 98 188 120" stroke-width="3.5" />
+      <circle cx="176" cy="121" r="2" fill="#4a3b2f" stroke="none" />
+      <path d="M 173 130 Q 178 133 182 129" stroke-width="2.8" />
+      <path d="M 153 165 C 154 143 186 143 187 165" stroke-width="3.5" />
+      
+      <path d="M 183 148 L 204 151" stroke-width="3.5" />
+      
+      <rect x="198" y="146" width="76" height="11" rx="2" stroke-width="3" />
+      <line x1="210" y1="146" x2="210" y2="151" stroke-width="2.5" />
+      <line x1="222" y1="146" x2="222" y2="152" stroke-width="2.5" />
+      <line x1="234" y1="146" x2="234" y2="151" stroke-width="2.5" />
+      <line x1="246" y1="146" x2="246" y2="152" stroke-width="2.5" />
+      <line x1="258" y1="146" x2="258" y2="151" stroke-width="2.5" />
+      
+      <path d="M 212 128 C 224 112 252 112 264 128 C 252 144 224 144 212 128 Z" stroke-width="3.5" />
+      <path d="M 264 128 L 278 117 L 275 139 Z" stroke-width="3.5" />
+      <path d="M 232 115 L 241 106 L 247 115" stroke-width="3" />
+      <circle cx="222" cy="126" r="2.2" fill="#4a3b2f" stroke="none" />
+      <path d="M 213 131 Q 217 133 220 131" stroke-width="2.5" />
+      
+      <path d="M 122 165 L 298 165 L 274 198 L 146 198 Z" stroke-width="4" />
+      <line x1="136" y1="181" x2="284" y2="181" stroke-width="2.8" />
+      
+      <path d="M 134 205 Q 154 200 174 205 T 214 205 T 254 205 T 288 205" stroke="#5b9ec9" stroke-width="3.2" />
+    </g>
+
+    
+    <rect x="130" y="218" width="160" height="42" rx="16" fill="#fff9eb" filter="url(#crayon-fill)" />
+    <rect x="130" y="218" width="160" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <text x="210" y="246" text-anchor="middle" font-size="22" font-weight="700" fill="#4a3b2f">① 蒐集資料</text>
+  </g>
+
+  
+  <g id="station-2">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="520" y="86" width="140" height="92" rx="12" fill="#cbd7e3" />
+      <rect x="531" y="96" width="118" height="70" rx="6" fill="#fffdf9" />
+      
+      <rect x="578" y="178" width="24" height="17" fill="#9fb3c8" />
+      <rect x="558" y="193" width="64" height="7" rx="3" fill="#9fb3c8" />
+      
+      <rect x="554" y="136" width="16" height="22" rx="2" fill="#5aa99c" />
+      <rect x="581" y="121" width="16" height="37" rx="2" fill="#e8ad45" />
+      <rect x="608" y="108" width="16" height="50" rx="2" fill="#e57458" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)">
+      <rect x="520" y="86" width="140" height="92" rx="12" stroke-width="4" />
+      <rect x="531" y="96" width="118" height="70" rx="6" stroke-width="3" />
+      <path d="M 578 178 L 578 193 M 602 178 L 602 193" stroke-width="3.5" />
+      <rect x="558" y="193" width="64" height="7" rx="3" stroke-width="3.2" />
+      
+      <path d="M 544 104 L 544 158 L 636 158" stroke-width="3" />
+      <rect x="554" y="136" width="16" height="22" stroke-width="2.8" />
+      <rect x="581" y="121" width="16" height="37" stroke-width="2.8" />
+      <rect x="608" y="108" width="16" height="50" stroke-width="2.8" />
+      
+      <path d="M 562 130 L 589 115 L 616 102" stroke="#d9534f" stroke-width="3" />
+    </g>
+
+    
+    <rect x="510" y="218" width="160" height="42" rx="16" fill="#fff9eb" filter="url(#crayon-fill)" />
+    <rect x="510" y="218" width="160" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <text x="590" y="246" text-anchor="middle" font-size="22" font-weight="700" fill="#4a3b2f">② 整理資料</text>
+  </g>
+
+  
+  <g id="station-3">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="532" y="370" width="102" height="128" rx="8" transform="rotate(-5 583 434)" fill="#f0e2c4" />
+      
+      <path d="M 540 364 L 624 364 L 644 384 L 644 494 C 644 498 640 502 636 502 L 540 502 C 536 502 532 498 532 494 L 532 372 C 532 368 536 364 540 364 Z" fill="#fffdf8" />
+      
+      <path d="M 624 364 L 624 384 L 644 384 Z" fill="#e5d5b5" />
+      
+      <rect x="546" y="378" width="70" height="15" rx="4" fill="#6baed6" />
+      
+      <rect x="548" y="404" width="36" height="30" rx="4" fill="#e8f3f8" />
+      <rect x="553" y="420" width="7" height="11" fill="#5aa99c" />
+      <rect x="563" y="414" width="7" height="17" fill="#e8ad45" />
+      <rect x="573" y="409" width="7" height="22" fill="#e57458" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)">
+      <path d="M 532 378 L 525 380 L 534 494 L 540 494" stroke-width="3.2" />
+      <path d="M 540 364 L 624 364 L 644 384 L 644 494 C 644 498 640 502 636 502 L 540 502 C 536 502 532 498 532 494 L 532 372 C 532 368 536 364 540 364 Z" stroke-width="3.8" />
+      <path d="M 624 364 L 624 384 L 644 384" stroke-width="3.2" />
+      <rect x="546" y="378" width="70" height="15" rx="4" stroke-width="2.8" />
+      <rect x="548" y="404" width="36" height="30" rx="4" stroke-width="2.6" />
+      
+      <line x1="593" y1="409" x2="630" y2="409" stroke-width="3" />
+      <line x1="593" y1="420" x2="630" y2="420" stroke-width="3" />
+      <line x1="593" y1="431" x2="622" y2="431" stroke-width="3" />
+      <line x1="548" y1="448" x2="630" y2="448" stroke-width="3" />
+      <line x1="548" y1="461" x2="630" y2="461" stroke-width="3" />
+      <line x1="548" y1="474" x2="608" y2="474" stroke-width="3" />
+    </g>
+
+    
+    <rect x="526" y="514" width="128" height="42" rx="16" fill="#fff9eb" filter="url(#crayon-fill)" />
+    <rect x="526" y="514" width="128" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <text x="590" y="542" text-anchor="middle" font-size="22" font-weight="700" fill="#4a3b2f">③ 分享</text>
+  </g>
+
+  
+  <g id="station-4">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 188 446 C 188 418 232 418 232 446 Z" fill="#e8ad45" />
+      <circle cx="210" cy="396" r="17" fill="#8d5b3c" />
+      <path d="M 193 394 C 192 375 228 375 227 394 C 221 385 199 385 193 394 Z" fill="#2b1e17" />
+
+      
+      <path d="M 118 466 C 118 436 164 436 164 466 Z" fill="#5aa99c" />
+      <circle cx="141" cy="414" r="17" fill="#f2c6a0" />
+      <path d="M 124 412 C 123 392 158 392 158 412 C 151 402 131 402 124 412 Z" fill="#4a3525" />
+      
+      <path d="M 124 404 C 110 404 108 422 118 428 C 122 421 124 414 124 404 Z" fill="#4a3525" />
+
+      
+      <path d="M 254 466 C 254 436 300 436 300 466 Z" fill="#e57458" />
+      <circle cx="277" cy="414" r="17" fill="#d6996c" />
+      <path d="M 260 415 C 258 392 296 392 294 415 L 296 426 L 288 424 L 288 410 C 282 404 272 404 266 410 L 266 424 L 258 426 Z" fill="#362820" />
+
+      
+      <ellipse cx="210" cy="472" rx="58" ry="16" fill="#d49b63" />
+      <polygon points="184,462 232,462 238,476 180,476" fill="#fffdf8" />
+      
+      <circle cx="222" cy="442" r="10" fill="#d9eef7" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)">
+      
+      <circle cx="210" cy="396" r="17" stroke-width="3.5" />
+      <path d="M 193 394 C 192 375 228 375 227 394" stroke-width="3.5" />
+      
+      <circle cx="204" cy="396" r="4.5" stroke-width="2.4" />
+      <circle cx="216" cy="396" r="4.5" stroke-width="2.4" />
+      <line x1="208.5" y1="396" x2="211.5" y2="396" stroke-width="2.4" />
+      <path d="M 190 444 C 192 419 228 419 230 444" stroke-width="3.5" />
+      
+      <circle cx="222" cy="442" r="10" stroke-width="3" />
+      <line x1="229" y1="449" x2="237" y2="457" stroke-width="3.5" />
+
+      
+      <circle cx="141" cy="414" r="17" stroke-width="3.5" />
+      <path d="M 124 412 C 123 392 158 392 158 412" stroke-width="3.5" />
+      <path d="M 124 404 C 110 404 108 422 118 428" stroke-width="3.5" />
+      <circle cx="146" cy="414" r="2" fill="#4a3b2f" stroke="none" />
+      <path d="M 143 422 Q 148 425 152 421" stroke-width="2.5" />
+      <path d="M 118 466 C 120 437 162 437 164 466" stroke-width="3.5" />
+      
+      <path d="M 156 446 L 182 464" stroke-width="3.5" />
+
+      
+      <circle cx="277" cy="414" r="17" stroke-width="3.5" />
+      <path d="M 260 415 C 258 392 296 392 294 415" stroke-width="3.5" />
+      <circle cx="271" cy="414" r="2" fill="#4a3b2f" stroke="none" />
+      <path d="M 267 422 Q 271 425 275 422" stroke-width="2.5" />
+      <path d="M 254 466 C 256 437 298 437 300 466" stroke-width="3.5" />
+      
+      <path d="M 294 442 L 306 386" stroke-width="4" />
+      <circle cx="307" cy="381" r="5" fill="#d6996c" stroke-width="3" />
+
+      
+      <path d="M 155 466 C 148 478 175 488 210 488 C 245 488 272 478 265 466" stroke-width="3.8" />
+      <polygon points="184,462 232,462 238,476 180,476" stroke-width="3" />
+      <line x1="192" y1="468" x2="225" y2="468" stroke-width="2.2" />
+    </g>
+
+    
+    <rect x="116" y="514" width="188" height="42" rx="16" fill="#fff9eb" filter="url(#crayon-fill)" />
+    <rect x="116" y="514" width="188" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <text x="210" y="542" text-anchor="middle" font-size="22" font-weight="700" fill="#4a3b2f">④ 檢驗與討論</text>
+  </g>
+
+  
+  
+  
+  <g id="giants-shoulders">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="790" y="430" width="94" height="26" rx="5" fill="#7ba882" />
+      <rect x="794" y="404" width="88" height="26" rx="5" fill="#f5e4be" />
+
+      
+      <rect x="876" y="422" width="104" height="34" rx="5" fill="#6d9dc9" />
+      <rect x="880" y="390" width="98" height="32" rx="5" fill="#e6ad49" />
+      <rect x="878" y="362" width="100" height="28" rx="5" fill="#e37459" />
+      <rect x="884" y="338" width="92" height="24" rx="4" fill="#fffdf7" />
+
+      
+      <rect x="968" y="420" width="112" height="36" rx="5" fill="#d96b43" />
+      <rect x="972" y="384" width="106" height="36" rx="5" fill="#5aa99c" />
+      <rect x="970" y="350" width="108" height="34" rx="5" fill="#9f82ab" />
+      <rect x="974" y="318" width="102" height="32" rx="5" fill="#e8b24c" />
+      <rect x="978" y="292" width="96" height="26" rx="4" fill="#f5e4be" />
+      <rect x="982" y="270" width="90" height="22" rx="4" fill="#fffdf8" />
+
+      
+      <rect x="1066" y="420" width="112" height="36" rx="5" fill="#628bb5" />
+      <rect x="1068" y="384" width="110" height="36" rx="5" fill="#88ab6e" />
+      <rect x="1064" y="348" width="114" height="36" rx="5" fill="#e37459" />
+      <rect x="1070" y="312" width="106" height="36" rx="5" fill="#e6ad49" />
+      <rect x="1066" y="276" width="110" height="36" rx="5" fill="#5aa99c" />
+      <rect x="1072" y="240" width="102" height="36" rx="5" fill="#899cc7" />
+      <rect x="1068" y="204" width="108" height="36" rx="5" fill="#fffdf7" />
+
+      
+      
+      <path d="M 1102 176 L 1118 176 L 1121 204 L 1112 204 L 1110 186 L 1107 204 L 1099 204 Z" fill="#4d647a" />
+      
+      <path d="M 1096 136 L 1124 136 L 1128 180 L 1093 180 Z" fill="#fffdf9" />
+      
+      <circle cx="1110" cy="116" r="17" fill="#c98e63" />
+      <path d="M 1093 114 C 1092 94 1128 94 1127 114 C 1120 105 1100 105 1093 114 Z" fill="#362820" />
+      
+      <polygon points="1124,111 1174,98 1176,112 1125,119" fill="#e8ad45" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)">
+      
+      <rect x="790" y="430" width="94" height="26" rx="5" stroke-width="3.5" />
+      <line x1="806" y1="430" x2="806" y2="456" stroke-width="3" />
+      <rect x="794" y="404" width="88" height="26" rx="5" stroke-width="3.5" />
+      <line x1="814" y1="414" x2="872" y2="414" stroke-width="2.4" />
+      <line x1="814" y1="421" x2="866" y2="421" stroke-width="2.4" />
+
+      
+      <rect x="876" y="422" width="104" height="34" rx="5" stroke-width="3.5" />
+      <line x1="894" y1="422" x2="894" y2="456" stroke-width="3" />
+      <rect x="880" y="390" width="98" height="32" rx="5" stroke-width="3.5" />
+      <line x1="900" y1="402" x2="968" y2="402" stroke-width="2.4" />
+      <line x1="900" y1="410" x2="964" y2="410" stroke-width="2.4" />
+      <rect x="878" y="362" width="100" height="28" rx="5" stroke-width="3.5" />
+      <line x1="896" y1="362" x2="896" y2="390" stroke-width="3" />
+      <rect x="884" y="338" width="92" height="24" rx="4" stroke-width="3.5" />
+      <line x1="902" y1="347" x2="966" y2="347" stroke-width="2.4" />
+      <line x1="902" y1="354" x2="960" y2="354" stroke-width="2.4" />
+
+      
+      <rect x="968" y="420" width="112" height="36" rx="5" stroke-width="3.5" />
+      <line x1="986" y1="420" x2="986" y2="456" stroke-width="3" />
+      <rect x="972" y="384" width="106" height="36" rx="5" stroke-width="3.5" />
+      <line x1="992" y1="398" x2="1068" y2="398" stroke-width="2.4" />
+      <line x1="992" y1="406" x2="1064" y2="406" stroke-width="2.4" />
+      <rect x="970" y="350" width="108" height="34" rx="5" stroke-width="3.5" />
+      <line x1="988" y1="350" x2="988" y2="384" stroke-width="3" />
+      <rect x="974" y="318" width="102" height="32" rx="5" stroke-width="3.5" />
+      <line x1="994" y1="330" x2="1066" y2="330" stroke-width="2.4" />
+      <line x1="994" y1="338" x2="1062" y2="338" stroke-width="2.4" />
+      <rect x="978" y="292" width="96" height="26" rx="4" stroke-width="3.5" />
+      <line x1="996" y1="292" x2="996" y2="318" stroke-width="3" />
+      <rect x="982" y="270" width="90" height="22" rx="4" stroke-width="3.5" />
+      <line x1="998" y1="278" x2="1062" y2="278" stroke-width="2.4" />
+      <line x1="998" y1="284" x2="1056" y2="284" stroke-width="2.4" />
+
+      
+      <rect x="1066" y="420" width="112" height="36" rx="5" stroke-width="3.5" />
+      <line x1="1084" y1="420" x2="1084" y2="456" stroke-width="3" />
+      <rect x="1068" y="384" width="110" height="36" rx="5" stroke-width="3.5" />
+      <line x1="1088" y1="398" x2="1168" y2="398" stroke-width="2.4" />
+      <line x1="1088" y1="406" x2="1164" y2="406" stroke-width="2.4" />
+      <rect x="1064" y="348" width="114" height="36" rx="5" stroke-width="3.5" />
+      <line x1="1082" y1="348" x2="1082" y2="384" stroke-width="3" />
+      <rect x="1070" y="312" width="106" height="36" rx="5" stroke-width="3.5" />
+      <line x1="1090" y1="326" x2="1166" y2="326" stroke-width="2.4" />
+      <line x1="1090" y1="334" x2="1162" y2="334" stroke-width="2.4" />
+      <rect x="1066" y="276" width="110" height="36" rx="5" stroke-width="3.5" />
+      <line x1="1084" y1="276" x2="1084" y2="312" stroke-width="3" />
+      <rect x="1072" y="240" width="102" height="36" rx="5" stroke-width="3.5" />
+      <line x1="1092" y1="254" x2="1164" y2="254" stroke-width="2.4" />
+      <line x1="1092" y1="262" x2="1160" y2="262" stroke-width="2.4" />
+      <rect x="1068" y="204" width="108" height="36" rx="5" stroke-width="3.8" />
+      <line x1="1086" y1="204" x2="1086" y2="240" stroke-width="3" />
+      <line x1="1096" y1="218" x2="1166" y2="218" stroke-width="2.4" />
+      <line x1="1096" y1="226" x2="1160" y2="226" stroke-width="2.4" />
+
+      
+      <circle cx="1110" cy="116" r="17" stroke-width="3.5" />
+      <path d="M 1093 114 C 1092 94 1128 94 1127 114" stroke-width="3.5" />
+      
+      <path d="M 1106 98 Q 1109 89 1115 95" stroke-width="3" />
+      
+      <path d="M 1114 124 Q 1119 127 1123 123" stroke-width="2.6" />
+      
+      <path d="M 1096 136 L 1124 136 L 1128 180 L 1093 180 Z" stroke-width="3.5" />
+      <line x1="1111" y1="136" x2="1111" y2="180" stroke-width="2.6" />
+      
+      <path d="M 1103 180 L 1103 203 M 1118 180 L 1118 203" stroke-width="3.5" />
+      <path d="M 1098 203 L 1107 203 M 1114 203 L 1123 203" stroke-width="4" />
+      
+      <path d="M 1116 144 L 1134 118 M 1123 146 L 1152 114" stroke-width="3.5" />
+      
+      <polygon points="1124,111 1174,98 1176,112 1125,119" stroke-width="3.5" />
+      <line x1="1142" y1="106" x2="1143" y2="117" stroke-width="2.8" />
+      <line x1="1158" y1="102" x2="1160" y2="115" stroke-width="2.8" />
+    </g>
+
+    
+    <rect x="790" y="476" width="390" height="86" rx="18" fill="#fff9eb" filter="url(#crayon-fill)" />
+    <rect x="790" y="476" width="390" height="86" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <text x="985" y="512" text-anchor="middle" font-size="22" font-weight="700" fill="#4a3b2f">站在巨人的肩膀上：</text>
+    <text x="985" y="544" text-anchor="middle" font-size="20" font-weight="600" fill="#4a3b2f">在前人的成果上繼續增添新知</text>
+  </g>
+</svg>

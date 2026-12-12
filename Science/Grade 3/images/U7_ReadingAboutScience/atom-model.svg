@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.055 0" in="noise" result="faintNoise" />
+      <feComposite in="faintNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="19" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.8" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="640" fill="#e8dcc4" opacity="0.25" filter="url(#paper-texture)" />
+
+  
+  <g>
+    <path d="M 42 64 Q 185 68 332 62" fill="none" stroke="#e2b86b" stroke-width="6" stroke-linecap="round" opacity="0.65" filter="url(#ink-wobble)" />
+    <text x="44" y="52" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" letter-spacing="1">原子模型（Atom Model）</text>
+  </g>
+
+  
+  <g id="atom-model">
+    
+    <g filter="url(#ink-wobble)">
+      <ellipse cx="460" cy="255" rx="160" ry="62" transform="rotate(-22 460 255)" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <ellipse cx="460" cy="255" rx="160" ry="62" transform="rotate(28 460 255)" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g id="nucleus-cluster">
+      
+      <g filter="url(#crayon-fill)">
+        <circle cx="446" cy="244" r="14" fill="#d96b5a" />
+        <circle cx="471" cy="243" r="13" fill="#a8a39d" />
+        <circle cx="441" cy="264" r="13" fill="#a8a39d" />
+        <circle cx="474" cy="266" r="14" fill="#d96b5a" />
+        <circle cx="458" cy="237" r="13" fill="#a8a39d" />
+        <circle cx="457" cy="272" r="13" fill="#a8a39d" />
+        <circle cx="458" cy="255" r="15" fill="#e07463" />
+      </g>
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3">
+        <circle cx="445" cy="243" r="13.5" />
+        <circle cx="470" cy="242" r="12.5" />
+        <circle cx="440" cy="263" r="12.5" />
+        <circle cx="473" cy="265" r="13.5" />
+        <circle cx="457" cy="236" r="12.5" />
+        <circle cx="456" cy="271" r="12.5" />
+        <circle cx="457" cy="254" r="14.5" />
+      </g>
+    </g>
+
+    
+    <g id="electrons">
+      
+      <circle cx="350" cy="160" r="12.5" fill="#5b9bd5" filter="url(#crayon-fill)" />
+      <circle cx="349" cy="159" r="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+
+      
+      <circle cx="596" cy="177" r="12.5" fill="#5b9bd5" filter="url(#crayon-fill)" />
+      <circle cx="595" cy="176" r="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+
+      
+      <circle cx="333" cy="338" r="12.5" fill="#5b9bd5" filter="url(#crayon-fill)" />
+      <circle cx="332" cy="337" r="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+
+      
+      <circle cx="580" cy="350" r="12.5" fill="#5b9bd5" filter="url(#crayon-fill)" />
+      <circle cx="579" cy="349" r="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g id="label-electron">
+      <rect x="96" y="108" width="194" height="46" rx="16" fill="#eef6fc" filter="url(#crayon-fill)" />
+      <rect x="94" y="106" width="194" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      <path d="M 288 131 Q 312 138 332 151" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#ink-wobble)" />
+      <path d="M 323 152 L 334 152 L 330 142" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+      <text x="191" y="136" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">電子（electron）</text>
+    </g>
+
+    
+    <g id="label-nucleus">
+      <rect x="44" y="232" width="254" height="48" rx="16" fill="#fcedea" filter="url(#crayon-fill)" />
+      <rect x="42" y="230" width="254" height="48" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      <path d="M 296 254 L 420 254" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#ink-wobble)" />
+      <path d="M 411 248 L 422 254 L 411 260" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+      <text x="169" y="261" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19.5" font-weight="700" fill="#4a3b2f">中心（原子核，nucleus）</text>
+    </g>
+  </g>
+
+  
+  <g id="solar-system-comparison">
+    
+    <g filter="url(#ink-wobble)">
+      <ellipse cx="845" cy="112" rx="56" ry="21" transform="rotate(-14 845 112)" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+      <ellipse cx="845" cy="112" rx="100" ry="37" transform="rotate(-14 845 112)" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    </g>
+
+    
+    <g id="mini-sun">
+      <circle cx="846" cy="113" r="21" fill="#f3b249" filter="url(#crayon-fill)" />
+      <circle cx="845" cy="112" r="20" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+      
+      <g stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#ink-wobble)">
+        <line x1="845" y1="84" x2="845" y2="88" />
+        <line x1="845" y1="136" x2="845" y2="140" />
+        <line x1="817" y1="112" x2="821" y2="112" />
+        <line x1="869" y1="112" x2="873" y2="112" />
+        <line x1="825" y1="92" x2="828" y2="95" />
+        <line x1="862" y1="129" x2="865" y2="132" />
+        <line x1="865" y1="92" x2="862" y2="95" />
+        <line x1="828" y1="129" x2="825" y2="132" />
+      </g>
+      
+      <circle cx="839" cy="109" r="2.2" fill="#4a3b2f" />
+      <circle cx="851" cy="109" r="2.2" fill="#4a3b2f" />
+      <path d="M 840 116 Q 845 121 850 116" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="mini-planets">
+      
+      <circle cx="793" cy="123" r="7.5" fill="#d98a5f" filter="url(#crayon-fill)" />
+      <circle cx="792" cy="122" r="7" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#ink-wobble)" />
+
+      
+      <circle cx="939" cy="87" r="9" fill="#68a89a" filter="url(#crayon-fill)" />
+      <circle cx="938" cy="86" r="8.5" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <path d="M 738 142 Q 682 168 625 202" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <path d="M 635 191 L 623 203 L 639 203" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g id="label-solar">
+      <rect x="722" y="176" width="236" height="46" rx="16" fill="#fff4d4" filter="url(#crayon-fill)" />
+      <rect x="720" y="174" width="236" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      <text x="838" y="204" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">看起來有點像太陽系</text>
+    </g>
+  </g>
+
+  
+  <g id="sand-magnifier">
+    
+    <circle cx="126" cy="448" r="44" fill="#eef6f8" opacity="0.85" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 112 452 Q 114 438 128 439 Q 141 441 139 454 Q 136 464 121 463 Q 110 461 112 452 Z" fill="#d9b26f" filter="url(#crayon-fill)" />
+    <path d="M 111 451 Q 113 437 127 438 Q 140 440 138 453 Q 135 463 120 462 Q 109 460 111 451 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#ink-wobble)">
+      <circle cx="125" cy="447" r="44" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="125" cy="447" r="38" fill="none" stroke="#4a3b2f" stroke-width="1.8" />
+      
+      <path d="M 157 478 L 194 514 L 185 523 L 148 487 Z" fill="#c68e59" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <path d="M 118 492 L 122 522" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <g id="label-sand">
+      <rect x="38" y="526" width="290" height="78" rx="18" fill="#f7ebd2" filter="url(#crayon-fill)" />
+      <rect x="36" y="524" width="290" height="78" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      <text x="181" y="557" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">一粒沙子裡就有</text>
+      <text x="181" y="587" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">非常非常多原子</text>
+    </g>
+  </g>
+
+  
+  <g id="note-box">
+    
+    <rect x="366" y="410" width="594" height="200" rx="18" fill="#e6d6b5" opacity="0.7" filter="url(#crayon-fill)" />
+    <rect x="360" y="404" width="594" height="200" rx="18" fill="#fff7dc" filter="url(#crayon-fill)" />
+    <rect x="358" y="402" width="594" height="200" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+
+    
+    <rect x="615" y="391" width="84" height="22" rx="4" fill="#e5cfa0" opacity="0.85" filter="url(#crayon-fill)" />
+    <rect x="614" y="390" width="84" height="22" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+
+    
+    <text x="392" y="446" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="700" fill="#4a3b2f">注意：這只是模型</text>
+    <path d="M 390 455 Q 492 458 594 454" fill="none" stroke="#d96b5a" stroke-width="4" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <text x="392" y="492" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20.5" font-weight="600" fill="#4a3b2f">① 真的電子離中心遠得多</text>
+    <text x="392" y="534" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20.5" font-weight="600" fill="#4a3b2f">② 真的粒子沒有顏色</text>
+    <text x="392" y="576" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20.5" font-weight="600" fill="#4a3b2f">③ 電子不會沿著整齊的圓圈跑</text>
+  </g>
+</svg>

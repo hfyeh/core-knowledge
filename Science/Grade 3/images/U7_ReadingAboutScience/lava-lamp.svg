@@ -1,0 +1,525 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.52   0 0 0 0 0.44   0 0 0 0 0.34   0 0 0 0.04 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <linearGradient id="oil-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdf0b3" />
+      <stop offset="55%" stop-color="#fae287" />
+      <stop offset="100%" stop-color="#f6cf5b" />
+    </linearGradient>
+
+    
+    <radialGradient id="bulb-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff59d" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#ffd54f" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ffb300" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <clipPath id="bottle-interior">
+      <path d="M 365 213 C 353 275, 327 355, 331 415 C 334 460, 345 492, 353 515 L 507 515 C 515 492, 526 460, 529 415 C 533 355, 507 275, 495 213 Z" />
+    </clipPath>
+
+    <style>
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        fill: #4a3b2f;
+        font-weight: 700;
+      }
+
+      /* 燈泡持續微微發光（亮度輕輕變化） */
+      #bulb-glow-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: bulbPulse 2.5s ease-in-out infinite;
+      }
+      #bulb-glass-fill {
+        animation: bulbCoreGlow 2.5s ease-in-out infinite;
+      }
+
+      /* 三團蠟錯開時間上下移動（10秒循環，每段動作後停頓約0.5秒） */
+      /* 蠟泡1：靜止時在上方，先停頓0.5s -&gt; 4s緩慢冷卻下沉 -&gt; 底部停頓0.5s -&gt; 4s受熱拉長上升 -&gt; 頂部停頓 */
+      #wax-blob-top {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: waxTopCycle 10s ease-in-out infinite;
+      }
+
+      /* 蠟泡2：靜止時在中間往上，先上升到頂部 -&gt; 停頓0.5s -&gt; 4s緩慢下沉到底 -&gt; 停頓0.5s -&gt; 受熱上升回中間 */
+      #wax-blob-mid {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: waxMidCycle 10s ease-in-out infinite;
+      }
+
+      /* 蠟泡3：靜止時在下方，先受熱停頓0.5s -&gt; 變長並往上浮到瓶頂（約4s） -&gt; 頂端停頓0.5s -&gt; 慢慢下沉回底部 */
+      #wax-blob-bot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: waxBotCycle 10s ease-in-out infinite;
+      }
+
+      /* 熱的波浪箭頭從瓶子往外一圈圈擴散（10秒循環） */
+      #heat-ring-inner-left, #heat-ring-inner-right {
+        animation: heatInnerWave 10s ease-in-out infinite;
+      }
+      #heat-ring-outer-left {
+        animation: heatOuterWaveLeft 10s ease-in-out infinite;
+      }
+      #heat-ring-outer-right {
+        animation: heatOuterWaveRight 10s ease-in-out infinite;
+      }
+
+      /* 電能進入箭頭輕微流動提示 */
+      #elec-arrow-group {
+        animation: elecFlow 2.5s ease-in-out infinite;
+      }
+
+      /* 黃色光線微微呼吸 */
+      #light-rays-group {
+        animation: lightBreath 2.5s ease-in-out infinite;
+      }
+
+      @keyframes bulbPulse {
+        0%, 100% {
+          opacity: 0.92;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.58;
+          transform: scale(0.92);
+        }
+      }
+
+      @keyframes bulbCoreGlow {
+        0%, 100% {
+          fill: #ffe066;
+        }
+        50% {
+          fill: #ffd23f;
+        }
+      }
+
+      @keyframes waxBotCycle {
+        0%, 5% {
+          transform: translate(0px, 0px) scale(1, 1);
+        }
+        14% {
+          transform: translate(4px, -22px) scale(0.68, 1.52);
+        }
+        45% {
+          transform: translate(12px, -224px) scale(0.76, 1.24);
+        }
+        50%, 55% {
+          transform: translate(8px, -228px) scale(0.96, 0.92);
+        }
+        93% {
+          transform: translate(-2px, -4px) scale(0.94, 1.04);
+        }
+        98%, 100% {
+          transform: translate(0px, 0px) scale(1, 1);
+        }
+      }
+
+      @keyframes waxMidCycle {
+        0% {
+          transform: translate(0px, 0px) scale(1, 1);
+        }
+        20% {
+          transform: translate(-18px, -112px) scale(1.12, 0.78);
+        }
+        25%, 30% {
+          transform: translate(-20px, -115px) scale(1.22, 0.72);
+        }
+        68% {
+          transform: translate(-14px, 112px) scale(1.36, 0.64);
+        }
+        73%, 78% {
+          transform: translate(-10px, 114px) scale(1.42, 0.60);
+        }
+        85% {
+          transform: translate(-5px, 75px) scale(0.88, 1.22);
+        }
+        100% {
+          transform: translate(0px, 0px) scale(1, 1);
+        }
+      }
+
+      @keyframes waxTopCycle {
+        0%, 5% {
+          transform: translate(0px, 0px) scale(1, 1);
+        }
+        44% {
+          transform: translate(16px, 224px) scale(1.18, 0.76);
+        }
+        49%, 54% {
+          transform: translate(18px, 226px) scale(1.24, 0.72);
+        }
+        63% {
+          transform: translate(14px, 192px) scale(0.78, 1.38);
+        }
+        94% {
+          transform: translate(2px, 4px) scale(0.92, 1.12);
+        }
+        99%, 100% {
+          transform: translate(0px, 0px) scale(1, 1);
+        }
+      }
+
+      @keyframes heatInnerWave {
+        0%, 5% {
+          opacity: 1;
+          transform: translateX(0px);
+        }
+        45% {
+          opacity: 0.72;
+          transform: translateX(0px);
+        }
+        50%, 55% {
+          opacity: 1;
+          transform: translateX(0px);
+        }
+        95%, 100% {
+          opacity: 1;
+          transform: translateX(0px);
+        }
+      }
+
+      @keyframes heatOuterWaveLeft {
+        0%, 5% {
+          opacity: 0.85;
+          transform: translateX(0px);
+        }
+        45% {
+          opacity: 0.2;
+          transform: translateX(-22px);
+        }
+        50%, 55% {
+          opacity: 0.95;
+          transform: translateX(0px);
+        }
+        95% {
+          opacity: 0.2;
+          transform: translateX(-22px);
+        }
+        100% {
+          opacity: 0.85;
+          transform: translateX(0px);
+        }
+      }
+
+      @keyframes heatOuterWaveRight {
+        0%, 5% {
+          opacity: 0.85;
+          transform: translateX(0px);
+        }
+        45% {
+          opacity: 0.2;
+          transform: translateX(22px);
+        }
+        50%, 55% {
+          opacity: 0.95;
+          transform: translateX(0px);
+        }
+        95% {
+          opacity: 0.2;
+          transform: translateX(22px);
+        }
+        100% {
+          opacity: 0.85;
+          transform: translateX(0px);
+        }
+      }
+
+      @keyframes elecFlow {
+        0%, 100% {
+          transform: translate(0px, 0px);
+        }
+        50% {
+          transform: translate(7px, -3px);
+        }
+      }
+
+      @keyframes lightBreath {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.78;
+        }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="900" height="760" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="188" y="21" width="524" height="52" rx="18" fill="#f5ead3" />
+    <rect x="185" y="18" width="524" height="52" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="447" y="53" text-anchor="middle" font-size="27" class="label-text">熔岩燈：物質封閉、能量開放</text>
+
+  
+  
+  <g clip-path="url(#bottle-interior)">
+    <rect x="320" y="210" width="225" height="312" fill="url(#oil-grad)" filter="url(#crayon-fill)" />
+
+    
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 473 424 Q 478 378 473 334" fill="none" stroke="#e4572e" stroke-width="4" stroke-linecap="round" />
+      <path d="M 463 347 L 473 330 L 483 347" fill="none" stroke="#e4572e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 501 358 Q 505 408 500 458" fill="none" stroke="#3b7ea1" stroke-width="4" stroke-linecap="round" />
+      <path d="M 490 445 L 500 462 L 510 445" fill="none" stroke="#3b7ea1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    
+    <g id="wax-blob-top">
+      <path d="M 384 256 C 384 239, 438 238, 440 257 C 442 274, 384 274, 384 256 Z" fill="#cf4d82" filter="url(#crayon-fill)" />
+      <path d="M 382 255 C 382 238, 436 237, 438 256 C 440 273, 382 273, 382 255 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="wax-blob-mid">
+      <path d="M 424 373 C 423 344, 435 332, 444 333 C 454 334, 463 348, 461 374 C 459 398, 450 409, 441 409 C 431 409, 425 396, 424 373 Z" fill="#c74378" filter="url(#crayon-fill)" />
+      <path d="M 422 372 C 421 343, 433 331, 442 332 C 452 333, 461 347, 459 373 C 457 397, 448 408, 439 408 C 429 408, 423 395, 422 372 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="wax-blob-bot">
+      <path d="M 380 492 C 380 472, 412 465, 429 467 C 448 469, 474 474, 474 493 C 474 507, 380 507, 380 492 Z" fill="#cf4d82" filter="url(#crayon-fill)" />
+      <path d="M 378 491 C 378 471, 410 464, 427 466 C 446 468, 472 473, 472 492 C 472 506, 378 506, 378 491 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 358 242 C 349 295, 342 355, 345 422" fill="none" stroke="#fffef8" stroke-width="6" stroke-linecap="round" opacity="0.75" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <path d="M 364 212 C 352 275, 326 355, 330 415 C 333 460, 344 492, 352 516 L 508 516 C 516 492, 527 460, 530 415 C 534 355, 508 275, 496 212 Z" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <polygon points="379,168 486,168 498,213 367,213" fill="#9ea6b2" />
+    <polygon points="376,166 484,166 496,212 364,212" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    <line x1="373" y1="189" x2="488" y2="189" stroke="#4a3b2f" stroke-width="2.5" opacity="0.55" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 417 132 V 117 A 13 13 0 0 1 443 117 V 132" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    
+    <rect x="412" y="133" width="38" height="31" rx="6" fill="#eab543" />
+    <rect x="410" y="131" width="38" height="31" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <circle cx="429" cy="144" r="3.5" fill="#4a3b2f" />
+    <line x1="429" y1="146" x2="429" y2="154" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 355 518 C 361 547, 365 564, 361 587 C 355 617, 339 647, 327 670 L 538 670 C 526 647, 510 617, 504 587 C 500 564, 504 547, 510 518 Z" fill="#9ea6b2" />
+    
+    <path d="M 352 516 C 358 545, 362 562, 358 585 C 352 615, 336 645, 324 668 L 536 668 C 524 645, 508 615, 502 585 C 498 562, 502 545, 508 516 Z" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" />
+
+    
+    <path d="M 382 668 L 382 578 A 48 48 0 0 1 478 578 L 478 668 Z" fill="#594131" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="light-bulb-assembly">
+    
+    <circle id="bulb-glow-ring" cx="430" cy="582" r="42" fill="url(#bulb-aura)" />
+
+    
+    <g filter="url(#hand-drawn)">
+      <path id="bulb-glass-fill" d="M 412 599 C 402 586, 405 560, 430 560 C 455 560, 458 586, 448 599 L 443 615 L 417 615 Z" fill="#ffe066" />
+      <path d="M 412 599 C 402 586, 405 560, 430 560 C 455 560, 458 586, 448 599 L 443 615 L 417 615 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+
+      
+      <path d="M 422 601 L 424 590 Q 427 586 430 590 Q 433 586 436 590 L 438 601" fill="none" stroke="#e65100" stroke-width="2.4" stroke-linecap="round" />
+
+      
+      <rect x="417" y="615" width="26" height="19" rx="4" fill="#cfd4dc" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="418" y1="621" x2="442" y2="621" stroke="#4a3b2f" stroke-width="2.4" />
+      <line x1="418" y1="627" x2="442" y2="627" stroke="#4a3b2f" stroke-width="2.4" />
+      <path d="M 423 634 L 437 634 L 434 640 L 426 640 Z" fill="#4a3b2f" />
+    </g>
+
+    
+    <circle cx="422" cy="576" r="2.6" fill="#4a3b2f" />
+    <circle cx="438" cy="576" r="2.6" fill="#4a3b2f" />
+    <path d="M 425 582 Q 430 587 435 582" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="37" y="105" width="314" height="54" rx="16" fill="#fdf7ea" />
+    <rect x="34" y="102" width="314" height="54" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+    <path d="M 350 132 L 402 145" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 390 136 L 404 146 L 387 149" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="191" y="137" text-anchor="middle" font-size="21" class="label-text">蠟和油出不去：物質封閉</text>
+
+  
+  <g id="light-rays-group" filter="url(#hand-drawn)">
+    
+    <path d="M 332 266 L 176 238" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+    <path d="M 332 266 L 176 238" fill="none" stroke="#ffd43b" stroke-width="4.5" stroke-linecap="round" />
+    <polygon points="164,236 184,229 180,247" fill="#ffd43b" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+
+    <path d="M 326 296 L 172 288" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+    <path d="M 326 296 L 172 288" fill="none" stroke="#ffd43b" stroke-width="4.5" stroke-linecap="round" />
+    <polygon points="160,287 179,279 178,297" fill="#ffd43b" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+
+    <path d="M 323 326 L 188 334" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+    <path d="M 323 326 L 188 334" fill="none" stroke="#ffd43b" stroke-width="4.5" stroke-linecap="round" />
+    <polygon points="176,335 194,325 195,343" fill="#ffd43b" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+  </g>
+
+  <g filter="url(#hand-drawn)">
+    <rect x="55" y="227" width="96" height="50" rx="15" fill="#fff9db" />
+    <rect x="52" y="224" width="96" height="50" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="100" y="257" text-anchor="middle" font-size="23" class="label-text">光</text>
+
+  
+  
+  <g id="heat-ring-inner-left" filter="url(#hand-drawn)">
+    <path d="M 316 368 Q 302 360 288 368 Q 274 376 260 368 L 245 368" fill="none" stroke="#e85d2a" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M 255 360 L 241 368 L 255 376" fill="none" stroke="#e85d2a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <path d="M 316 408 Q 302 400 288 408 Q 274 416 260 408 L 245 408" fill="none" stroke="#e85d2a" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M 255 400 L 241 408 L 255 416" fill="none" stroke="#e85d2a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <path d="M 320 448 Q 306 440 292 448 Q 278 456 264 448 L 249 448" fill="none" stroke="#e85d2a" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M 259 440 L 245 448 L 259 456" fill="none" stroke="#e85d2a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="heat-ring-outer-left" filter="url(#hand-drawn)">
+    <path d="M 232 368 Q 222 361 212 368" fill="none" stroke="#f07c4a" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M 232 408 Q 222 401 212 408" fill="none" stroke="#f07c4a" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M 236 448 Q 226 441 216 448" fill="none" stroke="#f07c4a" stroke-width="3.6" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="heat-ring-inner-right" filter="url(#hand-drawn)">
+    <path d="M 522 254 Q 535 246 548 254 Q 561 262 574 254 L 588 254" fill="none" stroke="#e85d2a" stroke-width="4" stroke-linecap="round" />
+    <path d="M 578 246 L 592 254 L 578 262" fill="none" stroke="#e85d2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <path d="M 530 296 Q 543 288 556 296 Q 569 304 582 296 L 596 296" fill="none" stroke="#e85d2a" stroke-width="4" stroke-linecap="round" />
+    <path d="M 586 288 L 600 296 L 586 304" fill="none" stroke="#e85d2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g id="heat-ring-outer-right" filter="url(#hand-drawn)">
+    <path d="M 602 254 Q 612 247 622 254" fill="none" stroke="#f07c4a" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M 610 296 Q 620 289 630 296" fill="none" stroke="#f07c4a" stroke-width="3.6" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="29" y="383" width="174" height="54" rx="16" fill="#fff1eb" />
+    <rect x="26" y="380" width="174" height="54" rx="16" fill="none" stroke="#e85d2a" stroke-width="3.6" />
+  </g>
+  <text x="113" y="415" text-anchor="middle" font-size="21" class="label-text">熱散到房間</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 336 644 C 282 652, 232 696, 165 696 C 132 696, 112 688, 96 686" fill="none" stroke="#4a3b2f" stroke-width="7.5" stroke-linecap="round" />
+    
+    <rect x="64" y="672" width="34" height="28" rx="6" fill="#706257" stroke="#4a3b2f" stroke-width="3.6" />
+    <line x1="46" y1="680" x2="64" y2="680" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    <line x1="46" y1="692" x2="64" y2="692" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="elec-arrow-group" filter="url(#hand-drawn)">
+    <path d="M 192 656 C 234 645, 272 628, 316 618" fill="none" stroke="#3c9d4e" stroke-width="5.5" stroke-linecap="round" />
+    <polygon points="330,615 310,609 314,628" fill="#3c9d4e" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="45" y="549" width="160" height="54" rx="16" fill="#edf8ef" />
+    <rect x="42" y="546" width="160" height="54" rx="16" fill="none" stroke="#3c9d4e" stroke-width="3.6" />
+    
+    <path d="M 148 602 L 195 642" fill="none" stroke="#3c9d4e" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 5" />
+  </g>
+  <text x="122" y="581" text-anchor="middle" font-size="22" class="label-text">電能進入</text>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="651" y="185" width="98" height="50" rx="15" fill="#fdf7ea" />
+    <rect x="648" y="182" width="98" height="50" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="648" y1="207" x2="486" y2="232" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="486" cy="232" r="4.5" fill="#4a3b2f" />
+  </g>
+  <text x="697" y="215" text-anchor="middle" font-size="22" class="label-text">油</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="651" y="263" width="98" height="50" rx="15" fill="#fdf7ea" />
+    <rect x="648" y="260" width="98" height="50" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="648" y1="285" x2="444" y2="262" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="444" cy="262" r="4.5" fill="#4a3b2f" />
+  </g>
+  <text x="697" y="293" text-anchor="middle" font-size="22" class="label-text">蠟</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="625" y="347" width="184" height="54" rx="16" fill="#fdf7ea" />
+    <rect x="622" y="344" width="184" height="54" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="622" y1="371" x2="478" y2="371" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="478" cy="371" r="4.5" fill="#4a3b2f" />
+  </g>
+  <text x="714" y="379" text-anchor="middle" font-size="21" class="label-text">熱讓蠟上升</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="625" y="433" width="184" height="54" rx="16" fill="#fdf7ea" />
+    <rect x="622" y="430" width="184" height="54" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="622" y1="457" x2="502" y2="432" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="502" cy="432" r="4.5" fill="#4a3b2f" />
+  </g>
+  <text x="714" y="465" text-anchor="middle" font-size="21" class="label-text">冷了又下沉</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="651" y="559" width="114" height="52" rx="15" fill="#fdf7ea" />
+    <rect x="648" y="556" width="114" height="52" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="648" y1="582" x2="462" y2="582" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="462" cy="582" r="4.5" fill="#4a3b2f" />
+  </g>
+  <text x="705" y="590" text-anchor="middle" font-size="22" class="label-text">燈泡</text>
+</svg>

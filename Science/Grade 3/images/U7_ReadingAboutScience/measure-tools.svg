@@ -1,0 +1,464 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="8" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fbf5e8" surfaceScale="1.1" result="light">
+        <feDistantLight azimuth="45" elevation="68" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-fine">
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="11" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="14" result="crayon" />
+      <feDisplacementMap in="SourceGraphic" in2="crayon" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="700" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="330" y="16" width="540" height="56" rx="26" fill="#f4e6c8" transform="translate(3, 3)" />
+    <rect x="330" y="16" width="540" height="56" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+  <text x="600" y="55" text-anchor="middle" font-size="34" font-weight="800" fill="#4a3b2f" letter-spacing="1">測量（measure）：用工具</text>
+
+  
+  
+  
+  <g id="panel-count">
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="36" y="90" width="360" height="281" rx="22" fill="#fffcf4" transform="translate(2, 2)" />
+      <rect x="36" y="90" width="360" height="281" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-fine)">
+      <circle cx="72" cy="126" r="22" fill="#f6e3ba" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 67 137 L 67 120 C 67 117, 72 117, 72 120 L 72 127 C 74 126, 77 127, 77 129 C 79 128, 82 129, 82 132 L 82 138 C 82 142, 67 142, 67 137 Z" fill="#e5b08a" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      <circle cx="69.5" cy="112" r="3" fill="#e87a64" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    <text x="106" y="135" font-size="24" font-weight="800" fill="#4a3b2f">數量</text>
+
+    
+    
+    <g filter="url(#crayon-texture)" transform="translate(2, 2)">
+      
+      <rect x="52" y="164" width="166" height="128" rx="12" fill="#e3b984" />
+      <rect x="60" y="172" width="150" height="112" rx="8" fill="#f3dfc1" />
+      
+      <circle cx="76" cy="186" r="8.5" fill="#6da6d9" /><circle cx="100" cy="186" r="8.5" fill="#e87b64" /><circle cx="124" cy="186" r="8.5" fill="#7eb884" /><circle cx="148" cy="186" r="8.5" fill="#f0b85b" /><circle cx="172" cy="186" r="8.5" fill="#6da6d9" /><circle cx="196" cy="186" r="8.5" fill="#e87b64" />
+      <circle cx="76" cy="207" r="8.5" fill="#f0b85b" /><circle cx="100" cy="207" r="8.5" fill="#7eb884" /><circle cx="124" cy="207" r="8.5" fill="#6da6d9" /><circle cx="148" cy="207" r="8.5" fill="#e87b64" /><circle cx="172" cy="207" r="8.5" fill="#7eb884" /><circle cx="196" cy="207" r="8.5" fill="#f0b85b" />
+      <circle cx="76" cy="228" r="8.5" fill="#7eb884" /><circle cx="100" cy="228" r="8.5" fill="#6da6d9" /><circle cx="124" cy="228" r="8.5" fill="#e87b64" /><circle cx="148" cy="228" r="8.5" fill="#7eb884" /><circle cx="172" cy="228" r="8.5" fill="#f0b85b" /><circle cx="196" cy="228" r="8.5" fill="#6da6d9" />
+      <circle cx="76" cy="249" r="8.5" fill="#e87b64" /><circle cx="100" cy="249" r="8.5" fill="#f0b85b" /><circle cx="124" cy="249" r="8.5" fill="#7eb884" /><circle cx="148" cy="249" r="8.5" fill="#6da6d9" /><circle cx="172" cy="249" r="8.5" fill="#e87b64" /><circle cx="196" cy="249" r="8.5" fill="#7eb884" />
+      <circle cx="76" cy="270" r="8.5" fill="#6da6d9" /><circle cx="100" cy="270" r="8.5" fill="#e87b64" /><circle cx="124" cy="270" r="8.5" fill="#f0b85b" /><circle cx="148" cy="270" r="8.5" fill="#7eb884" /><circle cx="172" cy="270" r="8.5" fill="#6da6d9" /><circle cx="196" cy="270" r="8.5" fill="#f0b85b" />
+
+      
+      
+      <path d="M 278 242 C 278 228, 336 228, 336 242 L 342 292 L 272 292 Z" fill="#7eb884" />
+      
+      <circle cx="307" cy="198" r="24" fill="#dfa47d" />
+      <path d="M 282 196 C 282 170, 332 170, 332 196 C 326 184, 290 184, 282 196 Z" fill="#3a2a21" />
+      
+      <path d="M 278 246 L 222 264 L 226 274 L 282 260 Z" fill="#dfa47d" />
+      
+      <rect x="330" y="238" width="46" height="44" rx="5" fill="#fffdf8" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="52" y="164" width="166" height="128" rx="12" stroke-width="3.5" />
+      <rect x="60" y="172" width="150" height="112" rx="8" stroke-width="2.5" />
+      
+      <g stroke-width="2.4">
+        <circle cx="76" cy="186" r="8.5" /><circle cx="100" cy="186" r="8.5" /><circle cx="124" cy="186" r="8.5" /><circle cx="148" cy="186" r="8.5" /><circle cx="172" cy="186" r="8.5" /><circle cx="196" cy="186" r="8.5" />
+        <circle cx="76" cy="207" r="8.5" /><circle cx="100" cy="207" r="8.5" /><circle cx="124" cy="207" r="8.5" /><circle cx="148" cy="207" r="8.5" /><circle cx="172" cy="207" r="8.5" /><circle cx="196" cy="207" r="8.5" />
+        <circle cx="76" cy="228" r="8.5" /><circle cx="100" cy="228" r="8.5" /><circle cx="124" cy="228" r="8.5" /><circle cx="148" cy="228" r="8.5" /><circle cx="172" cy="228" r="8.5" /><circle cx="196" cy="228" r="8.5" />
+        <circle cx="76" cy="249" r="8.5" /><circle cx="100" cy="249" r="8.5" /><circle cx="124" cy="249" r="8.5" /><circle cx="148" cy="249" r="8.5" /><circle cx="172" cy="249" r="8.5" /><circle cx="196" cy="249" r="8.5" />
+        <circle cx="76" cy="270" r="8.5" /><circle cx="100" cy="270" r="8.5" /><circle cx="124" cy="270" r="8.5" /><circle cx="148" cy="270" r="8.5" /><circle cx="172" cy="270" r="8.5" /><circle cx="196" cy="270" r="8.5" />
+      </g>
+
+      
+      <circle cx="307" cy="198" r="24" stroke-width="3.5" />
+      <path d="M 282 196 C 282 170, 332 170, 332 196 C 325 186, 290 186, 282 196 Z" stroke-width="3" />
+      
+      <circle cx="298" cy="198" r="2" fill="#4a3b2f" />
+      <circle cx="313" cy="198" r="2" fill="#4a3b2f" />
+      <path d="M 301 208 Q 305 212 310 208" stroke-width="2.8" />
+      
+      <path d="M 278 242 C 278 228, 336 228, 336 242 L 342 292 L 272 292 Z" stroke-width="3.5" />
+      <path d="M 278 246 L 208 268" stroke-width="4" />
+      <path d="M 278 258 L 226 274" stroke-width="3.2" />
+      
+      <rect x="330" y="238" width="46" height="44" rx="5" stroke-width="3" />
+      
+      <path d="M 338 248 L 352 248 M 345 248 L 345 262 M 345 255 L 351 255 M 339 253 L 339 262 M 336 262 L 354 262" stroke-width="2.4" />
+      <path d="M 358 248 L 370 248 M 364 248 L 364 262 M 364 255 L 369 255 M 359 253 L 359 262 M 357 262 L 372 262" stroke-width="2.4" />
+      <path d="M 340 272 L 352 272 M 358 272 L 366 272" stroke-width="2.4" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="96" y="310" width="240" height="46" rx="20" fill="#f7e3b5" transform="translate(2, 2)" />
+      <rect x="96" y="310" width="240" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="216" y="342" text-anchor="middle" font-size="26" font-weight="800" fill="#4a3b2f">97 顆</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-height">
+    <g filter="url(#hand-drawn)">
+      <rect x="420" y="90" width="360" height="281" rx="22" fill="#fffcf4" transform="translate(2, 2)" />
+      <rect x="420" y="90" width="360" height="281" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-fine)">
+      <circle cx="456" cy="126" r="22" fill="#f6e3ba" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="453" cy="125" r="10" fill="#f5cb5c" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="453" cy="125" r="3.5" fill="#fffcf4" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 453 135 L 470 135 L 470 131" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    <text x="490" y="135" font-size="24" font-weight="800" fill="#4a3b2f">高度</text>
+
+    
+    
+    <g filter="url(#crayon-texture)" transform="translate(2, 2)">
+      
+      <rect x="514" y="150" width="108" height="150" rx="4" fill="#b97d43" />
+      <rect x="524" y="158" width="88" height="142" fill="#dda15e" />
+      <rect x="536" y="170" width="64" height="48" rx="3" fill="#cfa066" />
+      <rect x="536" y="232" width="64" height="54" rx="3" fill="#cfa066" />
+      
+      <circle cx="601" cy="224" r="6" fill="#f5cb5c" />
+      
+      <rect x="638" y="150" width="22" height="142" rx="2" fill="#f6cd5c" />
+      <circle cx="654" cy="284" r="18" fill="#e8835c" />
+      <circle cx="654" cy="284" r="7" fill="#fffcf4" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="514" y="150" width="108" height="150" rx="4" stroke-width="3.5" />
+      <rect x="524" y="158" width="88" height="142" stroke-width="3" />
+      <rect x="536" y="170" width="64" height="48" rx="3" stroke-width="2.5" />
+      <rect x="536" y="232" width="64" height="54" rx="3" stroke-width="2.5" />
+      <circle cx="601" cy="224" r="6" stroke-width="2.8" />
+
+      
+      <path d="M 633 150 L 660 150" stroke-width="4" />
+      <rect x="638" y="150" width="22" height="140" stroke-width="3.2" />
+      
+      <path d="M 638 164 L 648 164 M 638 178 L 645 178 M 638 192 L 649 192 M 638 206 L 645 206 M 638 220 L 649 220 M 638 234 L 645 234 M 638 248 L 649 248 M 638 262 L 645 262" stroke-width="2.5" />
+      
+      <circle cx="654" cy="284" r="18" stroke-width="3.5" />
+      <circle cx="654" cy="284" r="7" stroke-width="2.5" />
+      
+      <path d="M 616 150 L 635 150" stroke="#d9534f" stroke-width="3" stroke-dasharray="4 4" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="480" y="310" width="240" height="46" rx="20" fill="#f7e3b5" transform="translate(2, 2)" />
+      <rect x="480" y="310" width="240" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="600" y="342" text-anchor="middle" font-size="26" font-weight="800" fill="#4a3b2f">203 公分</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-temperature">
+    <g filter="url(#hand-drawn)">
+      <rect x="804" y="90" width="360" height="281" rx="22" fill="#fffcf4" transform="translate(2, 2)" />
+      <rect x="804" y="90" width="360" height="281" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-fine)">
+      <circle cx="840" cy="126" r="22" fill="#f6e3ba" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="837" y="111" width="6" height="19" rx="3" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="840" cy="133" r="6" fill="#e35d4b" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="840" y1="120" x2="840" y2="132" stroke="#e35d4b" stroke-width="3" />
+    </g>
+    <text x="874" y="135" font-size="24" font-weight="800" fill="#4a3b2f">溫度</text>
+
+    
+    
+    <g filter="url(#crayon-texture)" transform="translate(2, 2)">
+      <rect x="904" y="144" width="160" height="158" rx="18" fill="#efe1c6" />
+      <rect x="977" y="160" width="14" height="116" rx="7" fill="#ffffff" />
+      
+      <rect x="980" y="218" width="8" height="62" fill="#e35d4b" />
+      <circle cx="984" cy="284" r="15" fill="#e35d4b" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="904" y="144" width="160" height="158" rx="18" stroke-width="3.5" />
+      
+      <path d="M 977 271 L 977 167 A 7 7 0 0 1 991 167 L 991 271 A 15 15 0 1 1 977 271 Z" stroke-width="3.2" />
+
+      
+      <path d="M 964 176 L 974 176 M 967 190 L 974 190 M 964 204 L 974 204 M 967 232 L 974 232 M 964 246 L 974 246 M 964 266 L 974 266" stroke-width="2.5" />
+      
+      <path d="M 994 176 L 1004 176 M 994 198 L 1004 198 M 994 238 L 1004 238 M 994 258 L 1004 258" stroke-width="2.5" />
+
+      
+      <path d="M 956 218 L 1012 218" stroke="#d94336" stroke-width="3.2" />
+    </g>
+
+    
+    <text x="942" y="164" text-anchor="middle" font-size="15" font-weight="800" fill="#4a3b2f">°F</text>
+    <text x="1026" y="164" text-anchor="middle" font-size="15" font-weight="800" fill="#4a3b2f">°C</text>
+
+    <text x="954" y="181" text-anchor="end" font-size="13" font-weight="700" fill="#4a3b2f">100</text>
+    <text x="954" y="209" text-anchor="end" font-size="13" font-weight="700" fill="#4a3b2f">80</text>
+    <text x="952" y="223" text-anchor="end" font-size="15" font-weight="900" fill="#d94336">70</text>
+    <text x="954" y="251" text-anchor="end" font-size="13" font-weight="700" fill="#4a3b2f">40</text>
+    <text x="954" y="271" text-anchor="end" font-size="13" font-weight="700" fill="#4a3b2f">20</text>
+
+    <text x="1014" y="181" text-anchor="start" font-size="13" font-weight="700" fill="#4a3b2f">40</text>
+    <text x="1014" y="203" text-anchor="start" font-size="13" font-weight="700" fill="#4a3b2f">30</text>
+    <text x="1016" y="223" text-anchor="start" font-size="15" font-weight="900" fill="#d94336">21</text>
+    <text x="1014" y="243" text-anchor="start" font-size="13" font-weight="700" fill="#4a3b2f">10</text>
+    <text x="1014" y="263" text-anchor="start" font-size="13" font-weight="700" fill="#4a3b2f">0</text>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="854" y="310" width="260" height="46" rx="20" fill="#f7e3b5" transform="translate(2, 2)" />
+      <rect x="854" y="310" width="260" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="984" y="342" text-anchor="middle" font-size="25" font-weight="800" fill="#4a3b2f">21 °C（70 °F）</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-weight">
+    <g filter="url(#hand-drawn)">
+      <rect x="36" y="395" width="360" height="281" rx="22" fill="#fffcf4" transform="translate(2, 2)" />
+      <rect x="36" y="395" width="360" height="281" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-fine)">
+      <circle cx="72" cy="431" r="22" fill="#f6e3ba" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 60 422 L 84 422" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="72" y1="422" x2="72" y2="427" stroke="#4a3b2f" stroke-width="2.5" />
+      <rect x="61" y="427" width="22" height="14" rx="4" fill="#6eb39d" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="72" cy="434" r="4.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="1.5" />
+    </g>
+    <text x="106" y="440" font-size="24" font-weight="800" fill="#4a3b2f">重量</text>
+
+    
+    
+    <g filter="url(#crayon-texture)" transform="translate(2, 2)">
+      
+      <rect x="142" y="592" width="148" height="11" rx="5" fill="#528f7b" />
+      <path d="M 164 532 L 268 532 L 278 592 L 154 592 Z" fill="#70b59f" />
+      
+      <path d="M 142 516 Q 216 530 290 516 L 284 524 Q 216 536 148 524 Z" fill="#d9d2c5" />
+      
+      <circle cx="216" cy="563" r="24" fill="#fffdf8" />
+      
+      <ellipse cx="216" cy="488" rx="58" ry="36" fill="#78b86a" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <ellipse cx="216" cy="488" rx="58" ry="36" stroke-width="3.6" />
+      <path d="M 184 457 Q 174 488 184 519" stroke="#3b6e35" stroke-width="4" />
+      <path d="M 203 453 Q 196 488 203 523" stroke="#3b6e35" stroke-width="4" />
+      <path d="M 229 453 Q 236 488 229 523" stroke="#3b6e35" stroke-width="4" />
+      <path d="M 248 457 Q 258 488 248 519" stroke="#3b6e35" stroke-width="4" />
+      
+      <circle cx="204" cy="490" r="2.5" fill="#4a3b2f" />
+      <circle cx="228" cy="490" r="2.5" fill="#4a3b2f" />
+      <path d="M 211 497 Q 216 502 221 497" stroke-width="2.8" />
+
+      
+      <path d="M 142 516 Q 216 530 290 516" stroke-width="3.8" />
+      <line x1="210" y1="523" x2="210" y2="532" stroke-width="3.5" />
+      <line x1="222" y1="523" x2="222" y2="532" stroke-width="3.5" />
+
+      
+      <path d="M 164 532 L 268 532 L 278 592 L 154 592 Z" stroke-width="3.5" />
+      <rect x="142" y="592" width="148" height="11" rx="5" stroke-width="3.5" />
+
+      
+      <circle cx="216" cy="563" r="24" stroke-width="3.2" />
+      <path d="M 216 543 L 216 547 M 231 549 L 228 552 M 236 563 L 232 563 M 201 549 L 204 552 M 196 563 L 200 563" stroke-width="2.2" />
+      <line x1="216" y1="563" x2="230" y2="552" stroke="#d94336" stroke-width="3.5" />
+      <circle cx="216" cy="563" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="96" y="615" width="240" height="46" rx="20" fill="#f7e3b5" transform="translate(2, 2)" />
+      <rect x="96" y="615" width="240" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="216" y="647" text-anchor="middle" font-size="26" font-weight="800" fill="#4a3b2f">4.6 公斤</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-volume">
+    <g filter="url(#hand-drawn)">
+      <rect x="420" y="395" width="360" height="281" rx="22" fill="#fffcf4" transform="translate(2, 2)" />
+      <rect x="420" y="395" width="360" height="281" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-fine)">
+      <circle cx="456" cy="431" r="22" fill="#f6e3ba" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="447" y="427" width="16" height="14" rx="2" fill="#80c7e8" />
+      <path d="M 444 419 L 463 419 L 463 441 L 447 441 L 447 423 Z" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M 463 423 C 469 423, 469 435, 463 435" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+    <text x="490" y="440" font-size="24" font-weight="800" fill="#4a3b2f">體積</text>
+
+    
+    
+    <g filter="url(#crayon-texture)" transform="translate(2, 2)">
+      
+      <path d="M 530 462 L 642 462 L 642 592 A 10 10 0 0 1 632 602 L 552 602 A 10 10 0 0 1 542 592 L 542 474 Z" fill="#f2f9fc" />
+      
+      <path d="M 544 502 L 640 502 L 640 591 A 8 8 0 0 1 632 599 L 552 599 A 8 8 0 0 1 544 591 Z" fill="#82c9eb" />
+      <ellipse cx="592" cy="502" rx="48" ry="5" fill="#aee0f7" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 528 462 L 642 462 L 642 592 A 10 10 0 0 1 632 602 L 552 602 A 10 10 0 0 1 542 592 L 542 475 Z" stroke-width="3.6" />
+      
+      <path d="M 642 482 C 676 482, 676 568, 642 568" stroke-width="4" />
+      <path d="M 642 492 C 664 492, 664 558, 642 558" stroke-width="2.6" />
+
+      
+      <path d="M 543 502 Q 592 508 641 502" stroke="#2d7ea3" stroke-width="3" />
+
+      
+      <path d="M 552 482 L 568 482" stroke-width="2.6" />
+      <path d="M 552 502 L 574 502" stroke="#d94336" stroke-width="3.4" />
+      <path d="M 552 522 L 566 522" stroke-width="2.6" />
+      <path d="M 552 542 L 570 542" stroke-width="2.6" />
+      <path d="M 552 562 L 566 562" stroke-width="2.6" />
+      <path d="M 552 582 L 570 582" stroke-width="2.6" />
+
+      
+      <circle cx="614" cy="554" r="2.2" fill="#4a3b2f" />
+      <circle cx="628" cy="554" r="2.2" fill="#4a3b2f" />
+      <path d="M 618 560 Q 621 564 624 560" stroke-width="2.5" />
+    </g>
+
+    
+    <text x="577" y="486" font-size="13" font-weight="700" fill="#4a3b2f">600</text>
+    <text x="579" y="507" font-size="15" font-weight="900" fill="#d94336">500</text>
+    <text x="577" y="526" font-size="13" font-weight="700" fill="#4a3b2f">400</text>
+    <text x="577" y="546" font-size="13" font-weight="700" fill="#4a3b2f">300</text>
+    <text x="577" y="566" font-size="13" font-weight="700" fill="#4a3b2f">200</text>
+    <text x="577" y="586" font-size="13" font-weight="700" fill="#4a3b2f">100</text>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="480" y="615" width="240" height="46" rx="20" fill="#f7e3b5" transform="translate(2, 2)" />
+      <rect x="480" y="615" width="240" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="600" y="647" text-anchor="middle" font-size="26" font-weight="800" fill="#4a3b2f">500 毫升</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-time">
+    <g filter="url(#hand-drawn)">
+      <rect x="804" y="395" width="360" height="281" rx="22" fill="#fffcf4" transform="translate(2, 2)" />
+      <rect x="804" y="395" width="360" height="281" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-fine)">
+      <circle cx="840" cy="431" r="22" fill="#f6e3ba" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="837" y="413" width="6" height="4" rx="1" fill="#e69653" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="840" cy="432" r="13" fill="#f2a359" stroke="#4a3b2f" stroke-width="2.4" />
+      <circle cx="840" cy="432" r="9.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="1.8" />
+      <path d="M 840 432 L 840 426 M 840 432 L 845 432" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <text x="874" y="440" font-size="24" font-weight="800" fill="#4a3b2f">時間</text>
+
+    
+    
+    <g filter="url(#crayon-texture)" transform="translate(2, 2)">
+      
+      <rect x="971" y="448" width="26" height="10" rx="4" fill="#e69653" />
+      <rect x="978" y="458" width="12" height="14" fill="#d9c7a8" />
+      <rect x="1028" y="476" width="14" height="12" rx="3" transform="rotate(38 1035 482)" fill="#e69653" />
+      
+      <circle cx="984" cy="536" r="64" fill="#f4a65a" />
+      <circle cx="984" cy="536" r="51" fill="#fffdf9" />
+      
+      <rect x="956" y="553" width="56" height="20" rx="4" fill="#e5efe6" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="971" y="448" width="26" height="10" rx="4" stroke-width="3.2" />
+      <rect x="978" y="458" width="12" height="13" stroke-width="3" />
+      <rect x="1028" y="476" width="14" height="12" rx="3" transform="rotate(38 1035 482)" stroke-width="3" />
+
+      
+      <circle cx="984" cy="536" r="64" stroke-width="3.8" />
+      <circle cx="984" cy="536" r="51" stroke-width="3" />
+
+      
+      <path d="M 984 489 L 984 495 M 1007 495 L 1004 500 M 1025 513 L 1020 516 M 1031 536 L 1025 536 M 1025 559 L 1020 556 M 943 559 L 948 556 M 937 536 L 943 536 M 943 513 L 948 516 M 961 495 L 964 500" stroke-width="2.5" />
+
+      
+      <circle cx="984" cy="513" r="13" stroke-width="2.2" />
+      <line x1="984" y1="513" x2="992" y2="508" stroke-width="2.5" />
+
+      
+      <line x1="984" y1="536" x2="1003" y2="503" stroke="#d94336" stroke-width="3.6" />
+      <circle cx="984" cy="536" r="4.5" fill="#4a3b2f" />
+
+      
+      <rect x="956" y="553" width="56" height="20" rx="4" stroke-width="2.4" />
+    </g>
+
+    
+    <text x="984" y="568" text-anchor="middle" font-size="14" font-weight="800" fill="#4a3b2f">02:05</text>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="864" y="615" width="240" height="46" rx="20" fill="#f7e3b5" transform="translate(2, 2)" />
+      <rect x="864" y="615" width="240" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="984" y="647" text-anchor="middle" font-size="26" font-weight="800" fill="#4a3b2f">2 分 05 秒</text>
+  </g>
+</svg>

@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="3" result="noise" />
+      <feColorMatrix type="matrix" values="0.3 0 0 0 0.72  0 0.3 0 0 0.65  0 0 0.3 0 0.55  0 0 0 0.16 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="560" fill="#d9c6ab" filter="url(#paper-texture)" />
+
+  
+  <g id="header-fills" filter="url(#crayon-fill)">
+    
+    <rect x="38" y="20" width="330" height="54" rx="22" fill="#f6df96" />
+    
+    <rect x="388" y="22" width="676" height="50" rx="20" fill="#e4eed6" />
+  </g>
+  <g id="header-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f">
+    <rect x="36" y="18" width="330" height="54" rx="22" stroke-width="3.8" />
+    <rect x="386" y="20" width="676" height="50" rx="20" stroke-width="3.5" />
+  </g>
+  <g id="header-text" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+    <text x="201" y="53" font-size="28" font-weight="800" text-anchor="middle">盲測（blind test）</text>
+    <text x="724" y="53" font-size="22" font-weight="700" text-anchor="middle">盲測把會影響判斷的資訊藏起來，結果比較公平！</text>
+  </g>
+
+  
+  
+  <g id="main-tester-fills" filter="url(#crayon-fill)">
+    
+    <circle cx="152" cy="212" r="24" fill="#3c2b1e" />
+    <circle cx="144" cy="238" r="20" fill="#3c2b1e" />
+    <circle cx="176" cy="192" r="26" fill="#3c2b1e" />
+    <circle cx="204" cy="198" r="22" fill="#3c2b1e" />
+    
+    <path d="M 134 268 C 134 256, 224 256, 228 268 L 238 358 L 124 358 Z" fill="#e07a5f" />
+    
+    <path d="M 162 262 Q 182 280 202 262" fill="#f5ebd6" />
+    
+    <path d="M 136 278 Q 112 314 118 346 L 138 346 Q 136 318 148 292 Z" fill="#e07a5f" />
+    <circle cx="127" cy="348" r="11" fill="#dda176" />
+    
+    <circle cx="182" cy="226" r="38" fill="#dda176" />
+    
+    <circle cx="144" cy="228" r="8" fill="#dda176" />
+    
+    <path d="M 145 218 C 148 188, 212 186, 218 214 C 204 204, 190 212, 178 204 C 166 214, 154 208, 145 218 Z" fill="#3c2b1e" />
+    
+    <ellipse cx="174" cy="238" rx="6.5" ry="4" fill="#e68a73" />
+  </g>
+
+  <g id="main-tester-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 150 238 C 130 236, 130 206, 152 198 C 156 176, 194 174, 206 190 C 222 192, 226 208, 218 218" stroke-width="3.5" />
+    <path d="M 134 268 C 134 256, 224 256, 228 268 L 238 356 L 124 356 Z" stroke-width="3.6" />
+    <path d="M 162 262 Q 182 280 202 262" stroke-width="3" />
+    <path d="M 136 278 Q 112 314 118 346 L 138 346 Q 136 318 148 292" stroke-width="3.4" />
+    <circle cx="127" cy="348" r="11" stroke-width="3.2" />
+    <circle cx="182" cy="226" r="38" stroke-width="3.6" />
+    <path d="M 145 218 C 154 208, 166 214, 178 204 C 190 212, 204 204, 218 214" stroke-width="3.4" />
+    
+    <path d="M 180 212 Q 187 209 193 212" stroke-width="2.8" />
+    <path d="M 201 214 Q 207 211 213 215" stroke-width="2.8" />
+    <path d="M 197 228 Q 202 232 197 235" stroke-width="2.8" />
+    <path d="M 186 245 Q 194 249 201 245" stroke-width="3" />
+  </g>
+  
+  <g fill="#4a3b2f">
+    <circle cx="187" cy="224" r="3.6" />
+    <circle cx="206" cy="226" r="3.6" />
+  </g>
+
+  
+  <g id="main-bubble-fills" filter="url(#crayon-fill)">
+    <rect x="266" y="94" width="406" height="88" rx="38" fill="#fffdf6" />
+    <circle cx="262" cy="193" r="8.5" fill="#fffdf6" />
+    <circle cx="241" cy="209" r="5.5" fill="#fffdf6" />
+  </g>
+  <g id="main-bubble-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f">
+    <rect x="264" y="92" width="406" height="88" rx="38" stroke-width="3.5" />
+    <circle cx="262" cy="193" r="8.5" stroke-width="3.2" />
+    <circle cx="241" cy="209" r="5.5" stroke-width="3" />
+  </g>
+  <g fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="467" y="130">「我不知道這是誰做的，</text>
+    <text x="467" y="160">只看它好不好用。」</text>
+  </g>
+
+  
+  <g id="table-fills" filter="url(#crayon-fill)">
+    
+    <polygon points="78,354 632,354 668,446 42,446" fill="#e5bc86" />
+    
+    <rect x="42" y="446" width="626" height="22" rx="4" fill="#cfa066" />
+    
+    <rect x="68" y="468" width="26" height="72" rx="4" fill="#c7965c" />
+    <rect x="616" y="468" width="26" height="72" rx="4" fill="#c7965c" />
+  </g>
+  <g id="table-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="76,352 630,352 666,444 40,444" stroke-width="3.8" />
+    <rect x="40" y="444" width="626" height="22" rx="4" stroke-width="3.6" />
+    <rect x="66" y="466" width="26" height="72" rx="4" stroke-width="3.5" />
+    <rect x="614" y="466" width="26" height="72" rx="4" stroke-width="3.5" />
+    
+    <path d="M 105 372 Q 185 369 245 373" stroke="#9e7442" stroke-width="2.2" />
+    <path d="M 435 426 Q 520 423 610 427" stroke="#9e7442" stroke-width="2.2" />
+  </g>
+
+  
+  
+  <g id="hammer-A" transform="translate(132, 398) rotate(-22)">
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="-7" y="-44" width="16" height="94" rx="7" fill="#d89f64" />
+      
+      <path d="M -26 -54 L 14 -54 Q 26 -52 32 -40 Q 20 -44 12 -42 L -26 -42 Z" fill="#8b99a8" />
+      
+      <polygon points="-11,-12 13,-14 14,16 -12,15" fill="#f5e6a4" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linejoin="round">
+      <rect x="-8" y="-45" width="16" height="94" rx="7" stroke-width="3.4" />
+      <path d="M -27 -55 L 13 -55 Q 25 -53 31 -41 Q 19 -45 11 -43 L -27 -43 Z" stroke-width="3.4" />
+      <polygon points="-12,-13 12,-15 13,15 -13,14" stroke-width="3" />
+    </g>
+  </g>
+  
+  <text x="132" y="405" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" text-anchor="middle">A</text>
+
+  
+  <g id="wood-block-nail">
+    <g filter="url(#crayon-fill)">
+      
+      <polygon points="342,386 416,386 426,396 426,428 342,428" fill="#edd09e" />
+      <polygon points="416,386 426,396 426,428 416,420" fill="#cfa86e" />
+      
+      <rect x="378" y="358" width="6" height="28" fill="#7c8794" />
+      <rect x="372" y="354" width="18" height="5" rx="2" fill="#7c8794" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linejoin="round">
+      <rect x="340" y="394" width="76" height="34" rx="4" stroke-width="3.3" />
+      <polyline points="340,394 352,384 426,384 426,418 416,428" stroke-width="3.3" />
+      <line x1="416" y1="394" x2="426" y2="384" stroke-width="3" />
+      <rect x="377" y="357" width="6" height="27" stroke-width="2.8" />
+      <rect x="371" y="353" width="18" height="5" rx="2" stroke-width="2.8" />
+      
+      <path d="M 398 342 Q 405 349 399 357" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M 406 338 Q 415 349 407 361" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="hammer-B" transform="translate(306, 316) rotate(48)">
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="-7" y="-52" width="17" height="106" rx="7" fill="#d89f64" />
+      
+      <path d="M -26 -62 L 16 -62 Q 28 -60 34 -46 Q 21 -51 13 -49 L -26 -49 Z" fill="#8b99a8" />
+      
+      <polygon points="-12,-24 14,-26 15,8 -13,6" fill="#f5e6a4" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linejoin="round">
+      <rect x="-8" y="-53" width="17" height="106" rx="7" stroke-width="3.5" />
+      <path d="M -27 -63 L 15 -63 Q 27 -61 33 -47 Q 20 -52 12 -50 L -27 -50 Z" stroke-width="3.5" />
+      <polygon points="-13,-25 13,-27 14,7 -14,5" stroke-width="3" />
+    </g>
+  </g>
+  
+  <g id="tester-right-arm">
+    <g filter="url(#crayon-fill)">
+      <path d="M 222 276 Q 252 292 274 328 L 260 338 Q 236 312 214 296 Z" fill="#e07a5f" />
+      <circle cx="272" cy="339" r="12.5" fill="#dda176" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 222 276 Q 252 292 274 328" stroke-width="3.5" />
+      <path d="M 214 296 Q 236 312 260 338" stroke-width="3.5" />
+      <circle cx="272" cy="339" r="12.5" stroke-width="3.3" />
+    </g>
+  </g>
+  
+  <text x="313" y="317" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" text-anchor="middle">B</text>
+
+  
+  <g id="hammer-C" transform="translate(534, 398) rotate(-22)">
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="-7" y="-44" width="16" height="94" rx="7" fill="#d89f64" />
+      
+      <path d="M -26 -54 L 14 -54 Q 26 -52 32 -40 Q 20 -44 12 -42 L -26 -42 Z" fill="#8b99a8" />
+      
+      <polygon points="-11,-12 13,-14 14,16 -12,15" fill="#f5e6a4" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linejoin="round">
+      <rect x="-8" y="-45" width="16" height="94" rx="7" stroke-width="3.4" />
+      <path d="M -27 -55 L 13 -55 Q 25 -53 31 -41 Q 19 -45 11 -43 L -27 -43 Z" stroke-width="3.4" />
+      <polygon points="-12,-13 12,-15 13,15 -13,14" stroke-width="3" />
+    </g>
+  </g>
+  
+  <text x="534" y="405" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" text-anchor="middle">C</text>
+
+  
+  <g id="tape-caption-fills" filter="url(#crayon-fill)">
+    <rect x="192" y="486" width="326" height="44" rx="18" fill="#fffdf6" />
+  </g>
+  <g id="tape-caption-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+    <rect x="190" y="484" width="326" height="44" rx="18" stroke-width="3.2" />
+    
+    <path d="M 190 502 Q 148 492 140 434" stroke-width="2.8" />
+    <polyline points="133,442 140,432 148,440" stroke-width="2.8" />
+  </g>
+  <text x="353" y="514" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" text-anchor="middle">商標貼著膠帶，只寫 A、B、C</text>
+
+  
+  <g id="contrast-box-fills" filter="url(#crayon-fill)">
+    
+    <rect x="698" y="102" width="366" height="432" rx="26" fill="#f6e4db" />
+    
+    <rect x="720" y="86" width="310" height="44" rx="18" fill="#fbd6ca" />
+  </g>
+  <g id="contrast-box-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f">
+    <rect x="696" y="100" width="366" height="432" rx="26" stroke-width="3.8" />
+    <rect x="718" y="84" width="310" height="44" rx="18" stroke-width="3.3" />
+  </g>
+  
+  <text x="873" y="113" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" text-anchor="middle">看到商標，可能會影響判斷</text>
+
+  
+  <g filter="url(#hand-ink)" stroke="#df5648" stroke-width="11" stroke-linecap="round" opacity="0.16">
+    <line x1="744" y1="168" x2="1014" y2="458" />
+    <line x1="1014" y1="168" x2="744" y2="458" />
+  </g>
+
+  
+  <g id="cross-badge">
+    <g filter="url(#crayon-fill)">
+      <circle cx="1044" cy="110" r="24" fill="#df5648" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none">
+      <circle cx="1044" cy="110" r="24" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="1034" y1="100" x2="1054" y2="120" stroke="#fffdf6" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="1054" y1="100" x2="1034" y2="120" stroke="#fffdf6" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="contrast-bubble-fills" filter="url(#crayon-fill)">
+    <rect x="724" y="148" width="276" height="60" rx="26" fill="#fffdf6" />
+    <circle cx="814" cy="218" r="7.5" fill="#fffdf6" />
+    <circle cx="801" cy="233" r="5" fill="#fffdf6" />
+  </g>
+  <g id="contrast-bubble-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f">
+    <rect x="722" y="146" width="276" height="60" rx="26" stroke-width="3.2" />
+    <circle cx="814" cy="218" r="7.5" stroke-width="3" />
+    <circle cx="801" cy="233" r="5" stroke-width="2.8" />
+  </g>
+  <text x="860" y="184" fill="#4a3b2f" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" text-anchor="middle">「這一定比較好！」</text>
+
+  
+  <g id="contrast-tester">
+    <g filter="url(#crayon-fill)">
+      
+      <circle cx="760" cy="268" r="22" fill="#3c2b1e" />
+      <circle cx="752" cy="292" r="18" fill="#3c2b1e" />
+      <circle cx="782" cy="250" r="24" fill="#3c2b1e" />
+      <circle cx="808" cy="256" r="20" fill="#3c2b1e" />
+      
+      <path d="M 744 322 C 744 310, 828 310, 832 322 L 840 434 L 736 434 Z" fill="#e07a5f" />
+      <path d="M 770 316 Q 788 332 806 316" fill="#f5ebd6" />
+      
+      <path d="M 746 332 Q 726 368 732 404 L 748 404 Q 746 372 756 346 Z" fill="#e07a5f" />
+      <circle cx="740" cy="406" r="10" fill="#dda176" />
+      
+      <circle cx="788" cy="282" r="35" fill="#dda176" />
+      <circle cx="753" cy="284" r="7.5" fill="#dda176" />
+      
+      <path d="M 754 274 C 758 246, 816 244, 822 270 C 808 260, 796 268, 784 260 C 772 270, 762 264, 754 274 Z" fill="#3c2b1e" />
+      
+      <ellipse cx="782" cy="293" rx="6" ry="3.8" fill="#e68a73" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 758 292 C 740 290, 740 262, 760 254 C 764 234, 798 232, 810 248 C 824 250, 828 264, 822 274" stroke-width="3.3" />
+      <path d="M 744 322 C 744 310, 828 310, 832 322 L 840 434 L 736 434 Z" stroke-width="3.4" />
+      <path d="M 770 316 Q 788 332 806 316" stroke-width="2.8" />
+      <path d="M 746 332 Q 726 368 732 404 L 748 404 Q 746 372 756 346" stroke-width="3.2" />
+      <circle cx="740" cy="406" r="10" stroke-width="3" />
+      <circle cx="788" cy="282" r="35" stroke-width="3.4" />
+      <path d="M 754 274 C 762 264, 772 270, 784 260 C 796 268, 808 260, 822 270" stroke-width="3.2" />
+      
+      <path d="M 786 267 Q 793 262 799 267" stroke-width="2.6" />
+      <path d="M 806 267 Q 812 262 818 267" stroke-width="2.6" />
+      <path d="M 803 283 Q 808 287 803 290" stroke-width="2.6" />
+      <path d="M 790 298 Q 800 307 810 298" stroke-width="3" />
+    </g>
+    <g fill="#4a3b2f">
+      <circle cx="793" cy="279" r="3.8" />
+      <circle cx="811" cy="279" r="3.8" />
+    </g>
+  </g>
+
+  
+  <g id="contrast-hammer">
+    <g transform="translate(918, 324) rotate(14)">
+      <g filter="url(#crayon-fill)">
+        
+        <rect x="-8" y="-58" width="18" height="122" rx="8" fill="#d89f64" />
+        
+        <path d="M -28 -68 L 16 -68 Q 30 -66 36 -52 Q 22 -57 14 -55 L -28 -55 Z" fill="#8b99a8" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linejoin="round">
+        <rect x="-9" y="-59" width="18" height="122" rx="8" stroke-width="3.5" />
+        <path d="M -29 -69 L 15 -69 Q 29 -67 35 -53 Q 21 -58 13 -56 L -29 -56 Z" stroke-width="3.5" />
+      </g>
+    </g>
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 826 332 Q 862 346 894 358 L 888 374 Q 854 364 822 350 Z" fill="#e07a5f" />
+      <circle cx="902" cy="366" r="12" fill="#dda176" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 826 332 Q 862 346 894 358" stroke-width="3.4" />
+      <path d="M 822 350 Q 854 364 888 374" stroke-width="3.4" />
+      <circle cx="902" cy="366" r="12" stroke-width="3.2" />
+    </g>
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="886" y="302" width="94" height="38" rx="10" fill="#f9cb46" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f">
+      <rect x="884" y="300" width="94" height="38" rx="10" stroke-width="3.2" />
+    </g>
+    <text x="931" y="326" fill="#a8281e" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" text-anchor="middle">名牌！</text>
+  </g>
+
+  
+  <g id="contrast-bottom-fills" filter="url(#crayon-fill)">
+    <rect x="734" y="468" width="292" height="44" rx="16" fill="#fff8f5" />
+  </g>
+  <g id="contrast-bottom-ink" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f">
+    <rect x="732" y="466" width="292" height="44" rx="16" stroke-width="3" />
+  </g>
+  <text x="878" y="495" fill="#9e2f24" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" text-anchor="middle">沒有遮住商標：容易偏心</text>
+</svg>

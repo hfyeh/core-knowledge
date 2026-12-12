@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="9" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.68  0 0 0 0 0.58  0 0 0 0 0.46  0 0 0 0.16 0" in="noise" result="warmNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.026" numOctaves="2" seed="4" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="zoom-circle-clip">
+      <circle cx="615" cy="324" r="196" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="620" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="368" y="22" width="464" height="52" rx="26" fill="#f7e7be" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+  <text x="600" y="56" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="27" font-weight="800" fill="#4a3b2f" letter-spacing="1">睡蓮葉讓水珠滾下去</text>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <ellipse cx="196" cy="346" rx="166" ry="118" fill="#cde6ef" />
+    <ellipse cx="188" cy="340" rx="142" ry="96" fill="#bce0ec" />
+  </g>
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#6ea8bf" stroke-width="3.2" stroke-linecap="round">
+    <path d="M 56 322 Q 72 315 88 322" />
+    <path d="M 64 398 Q 92 414 128 416" />
+    <path d="M 286 436 Q 322 448 354 432" />
+    <path d="M 284 268 Q 312 276 326 292" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 194 334 L 96 382 A 122 92 0 1 1 132 406 Z" fill="#8ec56b" />
+    <path d="M 190 330 L 106 374 A 104 76 0 1 1 138 394 Z" fill="#a5d681" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 190 332 L 92 380 A 122 92 0 1 1 128 405 Z" stroke-width="4" />
+    
+    <path d="M 190 332 Q 152 296 112 284" stroke="#5b7f43" stroke-width="2.6" />
+    <path d="M 190 332 Q 204 282 212 252" stroke="#5b7f43" stroke-width="2.6" />
+    <path d="M 190 332 Q 248 304 294 298" stroke="#5b7f43" stroke-width="2.6" />
+    <path d="M 190 332 Q 252 346 296 364" stroke="#5b7f43" stroke-width="2.6" />
+    <path d="M 190 332 Q 198 378 194 412" stroke="#5b7f43" stroke-width="2.6" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <circle cx="150" cy="296" r="14" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <circle cx="148" cy="295" r="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 142 290 A 6 6 0 0 1 148 286" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <circle cx="206" cy="282" r="17" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <circle cx="204" cy="280" r="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 196 274 A 8 8 0 0 1 205 269" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <circle cx="298" cy="364" r="16" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <circle cx="296" cy="363" r="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 289 357 A 7 7 0 0 1 297 353" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <ellipse cx="326" cy="414" rx="12" ry="14" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)" fill="none" stroke-linecap="round">
+    <ellipse cx="325" cy="413" rx="12" ry="14" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 320 407 A 5 6 0 0 1 325 404" stroke="#ffffff" stroke-width="2.5" />
+    
+    <path d="M 314 374 Q 328 382 329 393" stroke="#d96b27" stroke-width="3.2" />
+    
+    <path d="M 308 438 Q 325 445 342 438" stroke="#5b9ab3" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <circle cx="236" cy="332" r="30" fill="#ffffff" fill-opacity="0.32" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <line x1="258" y1="310" x2="454" y2="196" stroke="#4a3b2f" stroke-width="3.2" stroke-dasharray="10 8" stroke-linecap="round" />
+    <line x1="258" y1="354" x2="454" y2="452" stroke="#4a3b2f" stroke-width="3.2" stroke-dasharray="10 8" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="64" y="492" width="132" height="48" rx="22" fill="#fffdf6" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="130" y="523" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">睡蓮葉</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="218" y="492" width="148" height="48" rx="22" fill="#e8f6fc" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="292" y="523" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">水珠滾落</text>
+
+
+  
+  
+  <circle cx="615" cy="324" r="196" fill="#fffcf3" />
+
+  
+  <g clip-path="url(#zoom-circle-clip)">
+    
+    <rect x="400" y="388" width="430" height="75" fill="#eaf7fc" />
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 402 440 Q 423 346 444 440 Q 465 346 486 440 Q 507 346 528 440 Q 549 346 570 440 Q 591 346 612 440 Q 633 346 654 440 Q 675 346 696 440 Q 717 346 738 440 Q 759 346 780 440 Q 801 346 822 440 L 822 530 L 402 530 Z" fill="#89c466" />
+      <path d="M 400 444 Q 421 354 442 444 Q 463 354 484 444 Q 505 354 526 444 Q 547 354 568 444 Q 589 354 610 444 Q 631 354 652 444 Q 673 354 694 444 Q 715 354 736 444 Q 757 354 778 444 Q 799 354 820 444 L 820 530 L 400 530 Z" fill="#a2d680" opacity="0.65" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 400 436 Q 421 344 442 436 Q 463 344 484 436 Q 505 344 526 436 Q 547 344 568 436 Q 589 344 610 436 Q 631 344 652 436 Q 673 344 694 436 Q 715 344 736 436 Q 757 344 778 436 Q 799 344 820 436" />
+    </g>
+
+    
+    <g fill="none" stroke="#8ab084" stroke-width="2.2" stroke-dasharray="4 4">
+      <circle cx="463" cy="381" r="6" />
+      <circle cx="505" cy="381" r="6" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <ellipse cx="628" cy="298" rx="97" ry="93" fill="#86cef2" />
+      <ellipse cx="618" cy="288" rx="76" ry="72" fill="#a8def7" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <ellipse cx="625" cy="296" rx="97" ry="93" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+      
+      <path d="M 562 254 A 56 54 0 0 1 612 222" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+      <circle cx="552" cy="272" r="4.5" fill="#ffffff" />
+      
+      <circle cx="606" cy="292" r="4.5" fill="#4a3b2f" />
+      <circle cx="654" cy="292" r="4.5" fill="#4a3b2f" />
+      <path d="M 620 304 Q 630 315 640 304" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+    
+    <ellipse cx="594" cy="303" rx="8" ry="4.5" fill="#f2a29b" opacity="0.75" />
+    <ellipse cx="666" cy="303" rx="8" ry="4.5" fill="#f2a29b" opacity="0.75" />
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 716 218 Q 752 242 758 284" stroke="#d96b27" stroke-width="4.2" />
+      <path d="M 745 273 L 758 286 L 767 270" stroke="#d96b27" stroke-width="4.2" />
+      
+      <path d="M 512 266 Q 505 292 512 318" stroke="#6aa6c4" stroke-width="3.2" />
+      <path d="M 498 278 Q 493 294 498 310" stroke="#6aa6c4" stroke-width="3.2" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="#784f2c" stroke="#4a3b2f" stroke-width="2.5">
+      <circle cx="536" cy="336" r="6.5" />
+      <ellipse cx="555" cy="364" rx="7.5" ry="6" />
+      <circle cx="582" cy="381" r="6" />
+      <ellipse cx="610" cy="386" rx="7" ry="5.5" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="#784f2c" stroke="#4a3b2f" stroke-width="2.5">
+      <circle cx="715" cy="386" r="6" />
+      <ellipse cx="755" cy="389" rx="6.5" ry="5.5" />
+      <circle cx="776" cy="422" r="5.5" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <circle cx="615" cy="324" r="196" fill="none" stroke="#4a3b2f" stroke-width="5" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="462" y="92" width="306" height="50" rx="23" fill="#fff8e3" stroke="#4a3b2f" stroke-width="3.8" />
+    <line x1="615" y1="142" x2="622" y2="196" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="622" cy="196" r="4.5" fill="#4a3b2f" />
+  </g>
+  <text x="615" y="125" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">水珠滾走，帶走灰塵</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="462" y="544" width="306" height="52" rx="23" fill="#edf8e4" stroke="#4a3b2f" stroke-width="3.8" />
+    <line x1="615" y1="544" x2="615" y2="432" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="615" cy="432" r="4.5" fill="#4a3b2f" />
+  </g>
+  <text x="615" y="578" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">微小的凸起（bumps）</text>
+
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#d96b27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 828 324 L 882 324" />
+    <path d="M 866 309 L 884 324 L 866 339" />
+  </g>
+
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    
+    <polygon points="906,184 926,170 926,486 906,496" fill="#d9a182" />
+    
+    <rect x="926" y="170" width="218" height="316" rx="12" fill="#f4efe4" />
+    
+    <path d="M 926 212 Q 980 202 1035 214 Q 1090 224 1144 208 L 1144 486 L 926 486 Z" fill="#e2f1f7" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="906,184 926,170 926,486 906,496" stroke-width="3.8" />
+    <rect x="926" y="170" width="218" height="316" rx="12" stroke-width="4" />
+    
+    <path d="M 926 212 Q 980 202 1035 214 Q 1090 224 1144 208" stroke="#5b9ab3" stroke-width="3.5" />
+    
+    <line x1="976" y1="170" x2="976" y2="206" stroke="#8c7361" stroke-width="2.5" />
+    <line x1="1078" y1="170" x2="1078" y2="216" stroke="#8c7361" stroke-width="2.5" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <circle cx="972" cy="252" r="12" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <circle cx="970" cy="251" r="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 965 246 A 5 5 0 0 1 970 243" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <circle cx="1084" cy="242" r="11" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <circle cx="1082" cy="241" r="11" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 1077 236 A 5 5 0 0 1 1082 233" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#5ba4c7" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6">
+    <line x1="1028" y1="248" x2="1028" y2="294" />
+  </g>
+  <g filter="url(#crayon-fill)">
+    <ellipse cx="1030" cy="316" rx="13" ry="15" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <ellipse cx="1028" cy="315" rx="13" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 1022 308 A 6 7 0 0 1 1028 304" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#5ba4c7" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6">
+    <line x1="972" y1="322" x2="972" y2="372" />
+  </g>
+  <g filter="url(#crayon-fill)">
+    <ellipse cx="974" cy="394" rx="13" ry="15" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <ellipse cx="972" cy="393" rx="13" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 966 386 A 6 7 0 0 1 972 382" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#5ba4c7" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6">
+    <line x1="1088" y1="336" x2="1088" y2="394" />
+  </g>
+  <g filter="url(#crayon-fill)">
+    <ellipse cx="1090" cy="418" rx="14" ry="16" fill="#84ccf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <ellipse cx="1088" cy="417" rx="14" ry="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 1082 410 A 6 7 0 0 1 1088 406" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="915" y="96" width="230" height="48" rx="22" fill="#e8f6fc" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="1030" y="127" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">雨水變成水珠滑下</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="895" y="516" width="270" height="54" rx="23" fill="#fff8e3" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="1030" y="550" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">受到啟發的防水塗料</text>
+</svg>

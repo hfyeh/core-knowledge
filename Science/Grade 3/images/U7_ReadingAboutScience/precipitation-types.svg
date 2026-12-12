@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="9" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <g id="snowflake-icon">
+      <g stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" fill="none">
+        <line x1="0" y1="-18" x2="0" y2="18" />
+        <line x1="-15.6" y1="-9" x2="15.6" y2="9" />
+        <line x1="-15.6" y1="9" x2="15.6" y2="-9" />
+        
+        <polyline points="-5,-12 0,-7 5,-12" />
+        <polyline points="-5,12 0,7 5,12" />
+        <polyline points="-13,-3 -6,-3.5 -8,-10" />
+        <polyline points="13,3 6,3.5 8,10" />
+        <polyline points="-8,10 -6,3.5 -13,3" />
+        <polyline points="8,-10 6,-3.5 13,-3" />
+      </g>
+      <circle cx="0" cy="0" r="3.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="raindrop-icon">
+      <path d="M 1,-16 C 1,-16 14,1 14,9 C 14,16.5 8,21 1,21 C -6,21 -12,16.5 -12,9 C -12,1 1,-16 1,-16 Z" fill="#8ad0ec" transform="translate(2, 1.5)" />
+      <path d="M 0,-17 C 0,-17 13,0 13,8 C 13,15.5 7,20 0,20 C -7,20 -13,15.5 -13,8 C -13,0 0,-17 0,-17 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M -5,6 C -5,10 -3,13 0,14" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="ice-pellet-icon">
+      <polygon points="0,-13 12,-5 9,10 -7,12 -13,-2" fill="#d9f2fc" transform="translate(2, 1.5)" />
+      <polygon points="0,-14 12,-6 9,9 -7,11 -13,-3" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <line x1="-5" y1="-5" x2="2" y2="-8" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="down-arrow">
+      <line x1="0" y1="-12" x2="0" y2="10" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <polyline points="-7,4 0,12 7,4" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="700" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="700" fill="#d9cbb3" filter="url(#paper-texture)" />
+
+  
+  <g id="header-section">
+    
+    <rect x="275" y="14" width="650" height="46" rx="22" fill="#f5ead3" transform="translate(2, 2)" />
+    <rect x="275" y="14" width="650" height="46" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="600" y="45" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="800" fill="#4a3b2f">雪、冰雹和雨是怎麼來的？</text>
+
+    
+    <text x="600" y="86" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#5b4737">看空氣在哪裡比 0 °C 冷、哪裡比 0 °C 熱，就能解釋下雪、冰粒和下雨的規律！</text>
+  </g>
+
+  
+  <g id="temperature-legend">
+    
+    <rect x="28" y="128" width="246" height="538" rx="24" fill="#f6eedc" transform="translate(3, 2)" />
+    <rect x="28" y="128" width="246" height="538" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+
+    
+    <rect x="56" y="142" width="190" height="36" rx="18" fill="#eadbc0" transform="translate(2, 2)" />
+    <rect x="56" y="142" width="190" height="36" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="151" y="166" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">空氣溫度說明</text>
+
+    
+    <rect x="46" y="192" width="210" height="132" rx="18" fill="#9bd0e6" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+    <rect x="46" y="192" width="210" height="132" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <use href="#snowflake-icon" x="151" y="226" filter="url(#hand-ink)" />
+    <text x="151" y="270" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">藍色：低於 0 °C</text>
+    <text x="151" y="300" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">（會結冰）</text>
+
+    
+    <rect x="46" y="338" width="210" height="132" rx="18" fill="#f39574" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+    <rect x="46" y="338" width="210" height="132" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <use href="#raindrop-icon" x="151" y="370" filter="url(#hand-ink)" />
+    <text x="151" y="416" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">紅色：高於 0 °C</text>
+    <text x="151" y="446" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">（會融化）</text>
+
+    
+    <text x="151" y="510" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">形狀變化順序</text>
+
+    
+    <g transform="translate(74, 562) scale(0.82)">
+      <use href="#snowflake-icon" x="0" y="0" filter="url(#hand-ink)" />
+    </g>
+    <text x="74" y="606" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">雪花</text>
+
+    
+    <g transform="translate(112.5, 562)" filter="url(#hand-ink)">
+      <line x1="-8" y1="0" x2="7" y2="0" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <polyline points="2,-5 8,0 2,5" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g transform="translate(151, 562) scale(0.82)">
+      <use href="#raindrop-icon" x="0" y="0" filter="url(#hand-ink)" />
+    </g>
+    <text x="151" y="606" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">水滴</text>
+
+    
+    <g transform="translate(189.5, 562)" filter="url(#hand-ink)">
+      <line x1="-8" y1="0" x2="7" y2="0" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <polyline points="2,-5 8,0 2,5" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g transform="translate(228, 563) scale(0.82)">
+      <use href="#ice-pellet-icon" x="0" y="0" filter="url(#hand-ink)" />
+    </g>
+    <text x="228" y="606" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">冰粒</text>
+  </g>
+
+  
+
+  
+  <g id="column-snow">
+    
+    <rect x="315" y="192" width="186" height="368" rx="14" fill="#9bd0e6" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+    
+    <rect x="315" y="192" width="186" height="368" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <use href="#snowflake-icon" x="408" y="242" filter="url(#hand-ink)" />
+    <use href="#down-arrow" x="408" y="294" filter="url(#hand-ink)" />
+
+    
+    <use href="#snowflake-icon" x="408" y="352" filter="url(#hand-ink)" />
+    <text x="408" y="394" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">全程低於 0 °C</text>
+    <use href="#down-arrow" x="408" y="432" filter="url(#hand-ink)" />
+
+    
+    <use href="#snowflake-icon" x="408" y="488" filter="url(#hand-ink)" />
+
+    
+    <path d="M 304,578 Q 332,542 372,554 Q 408,532 448,552 Q 486,540 512,578 Z" fill="#ffffff" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+    <path d="M 304,578 Q 332,542 372,554 Q 408,532 448,552 Q 486,540 512,578 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <text x="408" y="603" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">地上有積雪</text>
+
+    
+    <rect x="323" y="622" width="170" height="44" rx="22" fill="#d7eef8" transform="translate(2, 2)" />
+    <rect x="323" y="622" width="170" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+    <text x="408" y="651" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">雪（snow）</text>
+  </g>
+
+  
+  <g id="column-sleet">
+    
+    <path d="M 594,206 Q 594,192 608,192 L 766,192 Q 780,192 780,206 L 780,314 L 594,314 Z" fill="#9bd0e6" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+    
+    <rect x="594" y="314" width="186" height="128" fill="#f39574" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+    
+    <path d="M 594,442 L 780,442 L 780,546 Q 780,560 766,560 L 608,560 Q 594,560 594,546 Z" fill="#9bd0e6" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+
+    
+    <rect x="594" y="192" width="186" height="368" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    <line x1="594" y1="314" x2="780" y2="314" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 6" />
+    <line x1="594" y1="442" x2="780" y2="442" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 6" />
+
+    
+    <use href="#snowflake-icon" x="687" y="242" filter="url(#hand-ink)" />
+    <text x="687" y="280" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">高空是雪花</text>
+    <use href="#down-arrow" x="687" y="312" filter="url(#hand-ink)" />
+
+    
+    <use href="#raindrop-icon" x="687" y="362" filter="url(#hand-ink)" />
+    <text x="687" y="408" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">融化成雨滴</text>
+    <use href="#down-arrow" x="687" y="440" filter="url(#hand-ink)" />
+
+    
+    <use href="#ice-pellet-icon" x="687" y="488" filter="url(#hand-ink)" />
+    <text x="687" y="532" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">又凍成冰粒</text>
+
+    
+    <line x1="588" y1="578" x2="786" y2="578" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    
+    <circle cx="622" cy="570" r="6.5" fill="#d9f2fc" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <path d="M 626,563 Q 638,546 650,564" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="655" cy="570" r="7" fill="#d9f2fc" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+
+    <circle cx="705" cy="570" r="7" fill="#d9f2fc" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <path d="M 710,563 Q 724,544 738,563" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="744" cy="570" r="6.5" fill="#d9f2fc" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+
+    <text x="687" y="603" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">地上有彈跳的冰粒</text>
+
+    
+    <rect x="562" y="622" width="250" height="44" rx="22" fill="#e6edf5" transform="translate(2, 2)" />
+    <rect x="562" y="622" width="250" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+    <text x="687" y="651" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">冰粒、冰雹（sleet, hail）</text>
+  </g>
+
+  
+  <g id="column-rain">
+    
+    <path d="M 873,206 Q 873,192 887,192 L 1045,192 Q 1059,192 1059,206 L 1059,314 L 873,314 Z" fill="#9bd0e6" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+    
+    <path d="M 873,314 L 1059,314 L 1059,546 Q 1059,560 1045,560 L 887,560 Q 873,560 873,546 Z" fill="#f39574" filter="url(#crayon-fill)" transform="translate(3, 2)" />
+
+    
+    <rect x="873" y="192" width="186" height="368" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    <line x1="873" y1="314" x2="1059" y2="314" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 6" />
+
+    
+    <use href="#snowflake-icon" x="966" y="242" filter="url(#hand-ink)" />
+    <text x="966" y="280" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">高空是雪花</text>
+    <use href="#down-arrow" x="966" y="312" filter="url(#hand-ink)" />
+
+    
+    <use href="#raindrop-icon" x="966" y="376" filter="url(#hand-ink)" />
+    <text x="966" y="424" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">融化成雨滴</text>
+    <use href="#down-arrow" x="966" y="458" filter="url(#hand-ink)" />
+    <use href="#raindrop-icon" x="966" y="508" filter="url(#hand-ink)" />
+
+    
+    <ellipse cx="966" cy="574" rx="88" ry="11" fill="#8ad0ec" filter="url(#crayon-fill)" transform="translate(2, 1.5)" />
+    <ellipse cx="966" cy="574" rx="88" ry="11" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <ellipse cx="966" cy="574" rx="44" ry="4.5" fill="none" stroke="#ffffff" stroke-width="2.2" filter="url(#hand-ink)" />
+    <text x="966" y="603" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">地上有水窪</text>
+
+    
+    <rect x="881" y="622" width="170" height="44" rx="22" fill="#fbd8ca" transform="translate(2, 2)" />
+    <rect x="881" y="622" width="170" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+    <text x="966" y="651" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">雨（rain）</text>
+  </g>
+
+  
+  <g id="cumulonimbus-clouds">
+    
+    <path d="M 318,196 
+             C 292,196 284,166 306,154 
+             C 302,126 338,110 364,126 
+             C 382,102 426,102 444,126 
+             C 468,104 514,106 532,130 
+             C 554,106 602,106 622,130 
+             C 646,100 718,100 742,130 
+             C 764,106 812,106 832,130 
+             C 854,106 902,106 922,130 
+             C 946,104 996,106 1016,130 
+             C 1044,114 1078,130 1072,158 
+             C 1094,168 1086,196 1060,196 Z" fill="#cbc5bc" filter="url(#crayon-fill)" transform="translate(4, 3)" />
+
+    
+    <path d="M 318,196 
+             C 292,196 284,166 306,154 
+             C 302,126 338,110 364,126 
+             C 382,102 426,102 444,126 
+             C 468,104 514,106 532,130 
+             C 554,106 602,106 622,130 
+             C 646,100 718,100 742,130 
+             C 764,106 812,106 832,130 
+             C 854,106 902,106 922,130 
+             C 946,104 996,106 1016,130 
+             C 1044,114 1078,130 1072,158 
+             C 1094,168 1086,196 1060,196 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <path d="M 432,154 Q 452,140 472,154" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 885,154 Q 905,140 925,154" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <circle cx="668" cy="148" r="4" fill="#4a3b2f" />
+    <circle cx="706" cy="148" r="4" fill="#4a3b2f" />
+    <ellipse cx="657" cy="156" rx="6" ry="3.5" fill="#e9a392" />
+    <ellipse cx="717" cy="156" rx="6" ry="3.5" fill="#e9a392" />
+    <path d="M 680,156 Q 687,164 694,156" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <text x="410" y="179" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">高空積雨雲</text>
+    <text x="965" y="179" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">雲裡開始下雪</text>
+  </g>
+
+  
+  <g id="students-group">
+    
+    <g transform="translate(1105, 488)">
+      
+      <path d="M -16,34 L 16,34 L 20,76 L -20,76 Z" fill="#f4ca64" transform="translate(1.5, 1.5)" />
+      <path d="M -16,34 L 16,34 L 20,76 L -20,76 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <line x1="-8" y1="76" x2="-8" y2="98" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="8" y1="76" x2="8" y2="98" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M -16,42 L -32,26" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 16,42 L 24,62" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <circle cx="-18" cy="-4" r="9" fill="#3a2a21" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <circle cx="18" cy="-4" r="9" fill="#3a2a21" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <circle cx="0" cy="12" r="19" fill="#9c6644" transform="translate(1.5, 1.5)" />
+      <circle cx="0" cy="12" r="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <path d="M -17,6 Q -8,-6 0,2 Q 8,-6 17,6" fill="none" stroke="#3a2a21" stroke-width="4.5" stroke-linecap="round" />
+      
+      <circle cx="-8" cy="13" r="2.5" fill="#4a3b2f" />
+      <circle cx="4" cy="13" r="2.5" fill="#4a3b2f" />
+      <path d="M -6,21 Q -2,25 2,21" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(1158, 502)">
+      
+      <path d="M -15,32 L 15,32 L 18,70 L -18,70 Z" fill="#78b79f" transform="translate(1.5, 1.5)" />
+      <path d="M -15,32 L 15,32 L 18,70 L -18,70 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <line x1="-7" y1="70" x2="-7" y2="90" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="7" y1="70" x2="7" y2="90" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M -15,40 L -24,58" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 15,40 L 23,58" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <circle cx="0" cy="11" r="18" fill="#f2c6a0" transform="translate(1.5, 1.5)" />
+      <circle cx="0" cy="11" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <path d="M -18,9 C -18,-10 18,-10 18,9 C 12,2 -12,2 -18,9 Z" fill="#3b2f28" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      
+      <circle cx="-7" cy="11" r="2.5" fill="#4a3b2f" />
+      <circle cx="4" cy="11" r="2.5" fill="#4a3b2f" />
+      <path d="M -5,19 Q -1,23 3,19" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

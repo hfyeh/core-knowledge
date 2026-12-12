@@ -1,0 +1,462 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="5" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="2" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.035 0" in="paperNoise" result="faintNoise" />
+      <feComposite in="faintNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <style>
+      .title-text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 24px; font-weight: 800; fill: #4a3b2f; }
+      .axis-title { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16px; font-weight: 700; fill: #4a3b2f; }
+      .axis-num { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 15px; font-weight: 700; fill: #4a3b2f; }
+      .label-bold { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16px; font-weight: 800; fill: #4a3b2f; }
+      .label-small { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14px; font-weight: 700; fill: #4a3b2f; }
+      .scene-title { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 19px; font-weight: 800; fill: #4a3b2f; }
+      .ink-stroke { stroke: #4a3b2f; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .ink-thin { stroke: #4a3b2f; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="600" y="36" text-anchor="middle" class="title-text">潮汐（Tides）：每天兩次漲潮、兩次退潮（約每 6 小時換一次）</text>
+
+  
+  
+  
+  <g id="tide-chart">
+    
+    <g stroke="#d8cbb8" stroke-width="1.5" stroke-dasharray="5,5" filter="url(#sketch-line)">
+      
+      
+      <line x1="150" y1="225" x2="1110" y2="225" />
+      <line x1="150" y1="185" x2="1110" y2="185" />
+      <line x1="150" y1="145" x2="1110" y2="145" />
+      <line x1="150" y1="105" x2="1110" y2="105" />
+      
+      
+      <line x1="270" y1="95" x2="270" y2="265" />
+      <line x1="390" y1="95" x2="390" y2="265" />
+      <line x1="510" y1="95" x2="510" y2="265" />
+      <line x1="630" y1="95" x2="630" y2="265" />
+      <line x1="750" y1="95" x2="750" y2="265" />
+      <line x1="870" y1="95" x2="870" y2="265" />
+      <line x1="990" y1="95" x2="990" y2="265" />
+      <line x1="1110" y1="95" x2="1110" y2="265" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="330" y="54" width="120" height="26" rx="12" fill="#f3e2c3" />
+      <rect x="810" y="54" width="120" height="26" rx="12" fill="#e6edd8" />
+    </g>
+    <text x="390" y="72" text-anchor="middle" class="label-small">第一天（Day 1）</text>
+    <text x="870" y="72" text-anchor="middle" class="label-small">第二天（Day 2）</text>
+
+    
+    <g filter="url(#sketch-line)">
+      
+      <path d="M 150 265 L 150 85 M 143 95 L 150 84 L 157 95" class="ink-stroke" stroke-width="3.5" />
+      
+      <path d="M 150 265 L 1135 265 M 1125 258 L 1136 265 L 1125 272" class="ink-stroke" stroke-width="3.5" />
+      
+      <line x1="143" y1="265" x2="150" y2="265" class="ink-stroke" stroke-width="3" />
+      <line x1="143" y1="225" x2="150" y2="225" class="ink-stroke" stroke-width="3" />
+      <line x1="143" y1="185" x2="150" y2="185" class="ink-stroke" stroke-width="3" />
+      <line x1="143" y1="145" x2="150" y2="145" class="ink-stroke" stroke-width="3" />
+      <line x1="143" y1="105" x2="150" y2="105" class="ink-stroke" stroke-width="3" />
+      
+      <line x1="150" y1="265" x2="150" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="270" y1="265" x2="270" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="390" y1="265" x2="390" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="510" y1="265" x2="510" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="630" y1="265" x2="630" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="750" y1="265" x2="750" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="870" y1="265" x2="870" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="990" y1="265" x2="990" y2="272" class="ink-stroke" stroke-width="3" />
+      <line x1="1110" y1="265" x2="1110" y2="272" class="ink-stroke" stroke-width="3" />
+    </g>
+
+    
+    <text x="58" y="168" text-anchor="middle" class="axis-title">海平面高度</text>
+    <text x="58" y="190" text-anchor="middle" class="axis-title">（公尺）</text>
+    <text x="135" y="270" text-anchor="end" class="axis-num">0</text>
+    <text x="135" y="230" text-anchor="end" class="axis-num">1</text>
+    <text x="135" y="190" text-anchor="end" class="axis-num">2</text>
+    <text x="135" y="150" text-anchor="end" class="axis-num">3</text>
+    <text x="135" y="110" text-anchor="end" class="axis-num">4</text>
+
+    
+    <text x="150" y="292" text-anchor="middle" class="axis-num">0</text>
+    <text x="270" y="292" text-anchor="middle" class="axis-num">6</text>
+    <text x="390" y="292" text-anchor="middle" class="axis-num">12</text>
+    <text x="510" y="292" text-anchor="middle" class="axis-num">18</text>
+    <text x="630" y="292" text-anchor="middle" class="axis-num">24</text>
+    <text x="750" y="292" text-anchor="middle" class="axis-num">30</text>
+    <text x="870" y="292" text-anchor="middle" class="axis-num">36</text>
+    <text x="990" y="292" text-anchor="middle" class="axis-num">42</text>
+    <text x="1110" y="292" text-anchor="middle" class="axis-num">48</text>
+    <text x="1135" y="292" text-anchor="start" class="axis-title">小時</text>
+
+    
+    
+    <path d="M 150 235
+             C 195 235, 225 125, 270 125
+             C 315 125, 345 235, 390 235
+             C 435 235, 465 125, 510 125
+             C 555 125, 585 235, 630 235
+             C 675 235, 705 125, 750 125
+             C 795 125, 825 235, 870 235
+             C 915 235, 945 125, 990 125
+             C 1035 125, 1065 235, 1110 235
+             L 1110 264 L 150 264 Z" fill="#bce0ea" opacity="0.55" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 150 235
+               C 195 235, 225 125, 270 125
+               C 315 125, 345 235, 390 235
+               C 435 235, 465 125, 510 125
+               C 555 125, 585 235, 630 235
+               C 675 235, 705 125, 750 125
+               C 795 125, 825 235, 870 235
+               C 915 235, 945 125, 990 125
+               C 1035 125, 1065 235, 1110 235" fill="none" stroke="#2c6e91" stroke-width="5" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)" stroke="#4a3b2f" stroke-width="2.5">
+      
+      <circle cx="150" cy="235" r="6" fill="#f7b267" />
+      <circle cx="390" cy="235" r="6" fill="#f7b267" />
+      <circle cx="630" cy="235" r="6" fill="#f7b267" />
+      <circle cx="870" cy="235" r="6" fill="#f7b267" />
+      <circle cx="1110" cy="235" r="6" fill="#f7b267" />
+      
+      <circle cx="270" cy="125" r="6" fill="#5da9c9" />
+      <circle cx="510" cy="125" r="6" fill="#5da9c9" />
+      <circle cx="750" cy="125" r="6" fill="#5da9c9" />
+      <circle cx="990" cy="125" r="6" fill="#5da9c9" />
+    </g>
+
+    
+    
+    <g>
+      <rect x="195" y="84" width="150" height="28" rx="14" fill="#d9eef7" filter="url(#crayon-fill)" />
+      <rect x="195" y="84" width="150" height="28" rx="14" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="270" y="103" text-anchor="middle" class="label-small">漲潮（high tide）</text>
+    </g>
+    
+    <g>
+      <rect x="435" y="84" width="150" height="28" rx="14" fill="#d9eef7" filter="url(#crayon-fill)" />
+      <rect x="435" y="84" width="150" height="28" rx="14" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="510" y="103" text-anchor="middle" class="label-small">漲潮（high tide）</text>
+    </g>
+    
+    <g>
+      <rect x="675" y="84" width="150" height="28" rx="14" fill="#d9eef7" filter="url(#crayon-fill)" />
+      <rect x="675" y="84" width="150" height="28" rx="14" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="750" y="103" text-anchor="middle" class="label-small">漲潮（high tide）</text>
+    </g>
+    
+    <g>
+      <rect x="915" y="84" width="150" height="28" rx="14" fill="#d9eef7" filter="url(#crayon-fill)" />
+      <rect x="915" y="84" width="150" height="28" rx="14" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="990" y="103" text-anchor="middle" class="label-small">漲潮（high tide）</text>
+    </g>
+
+    
+    
+    <g>
+      <rect x="155" y="216" width="136" height="26" rx="13" fill="#fde3c2" filter="url(#crayon-fill)" />
+      <rect x="155" y="216" width="136" height="26" rx="13" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="223" y="234" text-anchor="middle" class="label-small">退潮（low tide）</text>
+    </g>
+    
+    <g>
+      <rect x="322" y="238" width="136" height="26" rx="13" fill="#fde3c2" filter="url(#crayon-fill)" />
+      <rect x="322" y="238" width="136" height="26" rx="13" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="390" y="256" text-anchor="middle" class="label-small">退潮（low tide）</text>
+    </g>
+    
+    <g>
+      <rect x="562" y="238" width="136" height="26" rx="13" fill="#fde3c2" filter="url(#crayon-fill)" />
+      <rect x="562" y="238" width="136" height="26" rx="13" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="630" y="256" text-anchor="middle" class="label-small">退潮（low tide）</text>
+    </g>
+    
+    <g>
+      <rect x="802" y="238" width="136" height="26" rx="13" fill="#fde3c2" filter="url(#crayon-fill)" />
+      <rect x="802" y="238" width="136" height="26" rx="13" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="870" y="256" text-anchor="middle" class="label-small">退潮（low tide）</text>
+    </g>
+    
+    <g>
+      <rect x="970" y="216" width="136" height="26" rx="13" fill="#fde3c2" filter="url(#crayon-fill)" />
+      <rect x="970" y="216" width="136" height="26" rx="13" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="1038" y="234" text-anchor="middle" class="label-small">退潮（low tide）</text>
+    </g>
+
+    
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 156 172 Q 156 162, 168 162 L 200 162 Q 210 162, 210 154 Q 210 162, 220 162 L 252 162 Q 264 162, 264 172" class="ink-thin" />
+    </g>
+    <text x="210" y="149" text-anchor="middle" class="label-small">約 6 小時</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 276 172 Q 276 162, 288 162 L 320 162 Q 330 162, 330 154 Q 330 162, 340 162 L 372 162 Q 384 162, 384 172" class="ink-thin" />
+    </g>
+    <text x="330" y="149" text-anchor="middle" class="label-small">約 6 小時</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 396 172 Q 396 162, 408 162 L 440 162 Q 450 162, 450 154 Q 450 162, 460 162 L 492 162 Q 504 162, 504 172" class="ink-thin" />
+    </g>
+    <text x="450" y="149" text-anchor="middle" class="label-small">約 6 小時</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 516 172 Q 516 162, 528 162 L 560 162 Q 570 162, 570 154 Q 570 162, 580 162 L 612 162 Q 624 162, 624 172" class="ink-thin" />
+    </g>
+    <text x="570" y="149" text-anchor="middle" class="label-small">約 6 小時</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 636 172 Q 636 162, 648 162 L 680 162 Q 690 162, 690 154 Q 690 162, 700 162 L 732 162 Q 744 162, 744 172" class="ink-thin" />
+    </g>
+    <text x="690" y="149" text-anchor="middle" class="label-small">約 6 小時</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 756 172 Q 756 162, 768 162 L 800 162 Q 810 162, 810 154 Q 810 162, 820 162 L 852 162 Q 864 162, 864 172" class="ink-thin" />
+    </g>
+    <text x="810" y="149" text-anchor="middle" class="label-small">約 6 小時</text>
+  </g>
+
+  
+  
+  
+
+  
+  <g id="pier-high-tide">
+    
+    <rect x="55" y="318" width="525" height="226" rx="18" fill="#fdf9f0" filter="url(#crayon-fill)" />
+    <rect x="55" y="318" width="525" height="226" rx="18" class="ink-stroke" stroke-width="3.5" filter="url(#sketch-line)" />
+
+    
+    <rect x="75" y="328" width="210" height="32" rx="15" fill="#d9eef7" filter="url(#crayon-fill)" />
+    <rect x="75" y="328" width="210" height="32" rx="15" class="ink-thin" filter="url(#sketch-line)" />
+    <text x="180" y="350" text-anchor="middle" class="scene-title">漲潮時（high tide）</text>
+
+    
+    <g transform="translate(525, 355)">
+      <circle cx="0" cy="0" r="18" fill="#f7c95c" filter="url(#crayon-fill)" />
+      <circle cx="0" cy="0" r="18" class="ink-thin" filter="url(#sketch-line)" />
+      
+      <g filter="url(#sketch-line)" class="ink-thin">
+        <line x1="0" y1="-26" x2="0" y2="-22" />
+        <line x1="0" y1="22" x2="0" y2="26" />
+        <line x1="-26" y1="0" x2="-22" y2="0" />
+        <line x1="22" y1="0" x2="26" y2="0" />
+        <line x1="-18" y1="-18" x2="-15" y2="-15" />
+        <line x1="15" y1="15" x2="18" y2="18" />
+        <line x1="-18" y1="18" x2="-15" y2="15" />
+        <line x1="15" y1="-15" x2="18" y2="-18" />
+      </g>
+      
+      <circle cx="-6" cy="-2" r="2" fill="#4a3b2f" />
+      <circle cx="6" cy="-2" r="2" fill="#4a3b2f" />
+      <path d="M -5 4 Q 0 9, 5 4" class="ink-thin" />
+    </g>
+
+    
+    <path d="M 58 490 Q 150 495, 250 515 Q 400 525, 577 520 L 577 540 L 58 540 Z" fill="#c9a87c" filter="url(#crayon-fill)" />
+    
+    <path d="M 58 425 Q 115 425, 135 455 Q 150 475, 175 495 L 58 495 Z" fill="#b8a58e" filter="url(#crayon-fill)" />
+    <path d="M 58 425 Q 115 425, 135 455 Q 150 475, 175 495" class="ink-stroke" stroke-width="3" filter="url(#sketch-line)" />
+
+    
+    <path d="M 122 428 Q 200 422, 280 428 Q 360 434, 440 428 Q 510 423, 577 428 L 577 540 L 58 540 L 58 495 L 175 495 Z" fill="#7ec4df" opacity="0.78" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 225 512 Q 218 492, 228 478 Q 235 492, 228 512 Z" fill="#6b9e59" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 335 518 Q 345 495, 332 480 Q 325 498, 335 518 Z" fill="#6b9e59" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 455 520 Q 448 500, 460 485 Q 466 502, 458 520 Z" fill="#6b9e59" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      
+      <rect x="175" y="410" width="16" height="95" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="260" y="410" width="16" height="105" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="345" y="410" width="16" height="110" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="430" y="410" width="16" height="112" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <rect x="115" y="398" width="350" height="14" rx="4" fill="#c89b6e" stroke="#4a3b2f" stroke-width="3" />
+      
+      <line x1="145" y1="375" x2="145" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="245" y1="375" x2="245" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="345" y1="375" x2="345" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="445" y1="375" x2="445" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="138" y1="378" x2="452" y2="378" class="ink-stroke" stroke-width="3" />
+    </g>
+
+    
+    <g transform="translate(310, 355)">
+      
+      <rect x="-9" y="18" width="18" height="18" rx="5" fill="#f4b942" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-line)" />
+      
+      <line x1="-4" y1="36" x2="-4" y2="43" class="ink-stroke" stroke-width="2.5" />
+      <line x1="4" y1="36" x2="4" y2="43" class="ink-stroke" stroke-width="2.5" />
+      
+      <circle cx="0" cy="8" r="10" fill="#d99b72" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-line)" />
+      
+      <path d="M -10 7 C -12 -3, 12 -3, 10 7 C 10 2, -10 2, -10 7 Z" fill="#3b2b20" stroke="#4a3b2f" stroke-width="2" />
+      
+      <circle cx="4" cy="7" r="1.5" fill="#4a3b2f" />
+      <path d="M 3 11 Q 6 13, 8 11" class="ink-thin" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 122 428 Q 160 423, 198 428 Q 236 433, 274 428 Q 312 423, 350 428 Q 388 433, 426 428 Q 464 423, 502 428 Q 540 433, 577 428" fill="none" stroke="#2c6e91" stroke-width="3.5" />
+    </g>
+
+    
+    <g>
+      <rect x="335" y="452" width="190" height="30" rx="14" fill="#ffffff" opacity="0.9" filter="url(#crayon-fill)" />
+      <rect x="335" y="452" width="190" height="30" rx="14" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="430" y="472" text-anchor="middle" class="label-bold">水淹到柱子上方</text>
+      
+      <path d="M 335 467 L 285 433 M 295 432 L 284 432 L 288 442" class="ink-thin" filter="url(#sketch-line)" />
+    </g>
+  </g>
+
+  
+  <g id="pier-low-tide">
+    
+    <rect x="620" y="318" width="525" height="226" rx="18" fill="#fdf9f0" filter="url(#crayon-fill)" />
+    <rect x="620" y="318" width="525" height="226" rx="18" class="ink-stroke" stroke-width="3.5" filter="url(#sketch-line)" />
+
+    
+    <rect x="640" y="328" width="210" height="32" rx="15" fill="#fde3c2" filter="url(#crayon-fill)" />
+    <rect x="640" y="328" width="210" height="32" rx="15" class="ink-thin" filter="url(#sketch-line)" />
+    <text x="745" y="350" text-anchor="middle" class="scene-title">退潮時（low tide）</text>
+
+    
+    <g transform="translate(1080, 352)">
+      <path d="M -22 8 Q -30 8, -30 0 Q -30 -10, -18 -10 Q -14 -20, 0 -20 Q 14 -20, 18 -10 Q 30 -10, 30 0 Q 30 8, 20 8 Z" fill="#ffffff" filter="url(#crayon-fill)" />
+      <path d="M -22 8 Q -30 8, -30 0 Q -30 -10, -18 -10 Q -14 -20, 0 -20 Q 14 -20, 18 -10 Q 30 -10, 30 0 Q 30 8, 20 8 Z" class="ink-thin" filter="url(#sketch-line)" />
+      
+      <circle cx="-6" cy="-3" r="2" fill="#4a3b2f" />
+      <circle cx="6" cy="-3" r="2" fill="#4a3b2f" />
+      <path d="M -4 2 Q 0 6, 4 2" class="ink-thin" />
+    </g>
+
+    
+    <path d="M 623 488 Q 730 492, 850 508 Q 980 518, 1142 515 L 1142 540 L 623 540 Z" fill="#d2b183" filter="url(#crayon-fill)" />
+    <path d="M 623 488 Q 730 492, 850 508 Q 980 518, 1142 515" class="ink-stroke" stroke-width="2.5" filter="url(#sketch-line)" />
+    
+    <path d="M 623 425 Q 680 425, 700 455 Q 715 475, 740 495 L 623 495 Z" fill="#b8a58e" filter="url(#crayon-fill)" />
+    <path d="M 623 425 Q 680 425, 700 455 Q 715 475, 740 495" class="ink-stroke" stroke-width="3" filter="url(#sketch-line)" />
+
+    
+    <path d="M 920 506 Q 980 502, 1040 506 Q 1095 510, 1142 506 L 1142 540 L 905 540 Z" fill="#7ec4df" opacity="0.78" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#sketch-line)">
+      
+      <rect x="740" y="410" width="16" height="86" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="825" y="410" width="16" height="96" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="910" y="410" width="16" height="102" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="995" y="410" width="16" height="105" rx="3" fill="#a67c52" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <line x1="740" y1="428" x2="756" y2="428" stroke="#5a7d6c" stroke-width="3" stroke-dasharray="3,2" />
+      <line x1="825" y1="428" x2="841" y2="428" stroke="#5a7d6c" stroke-width="3" stroke-dasharray="3,2" />
+      <line x1="910" y1="428" x2="926" y2="428" stroke="#5a7d6c" stroke-width="3" stroke-dasharray="3,2" />
+      <line x1="995" y1="428" x2="1011" y2="428" stroke="#5a7d6c" stroke-width="3" stroke-dasharray="3,2" />
+
+      
+      <rect x="680" y="398" width="350" height="14" rx="4" fill="#c89b6e" stroke="#4a3b2f" stroke-width="3" />
+      
+      <line x1="710" y1="375" x2="710" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="810" y1="375" x2="810" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="910" y1="375" x2="910" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="1010" y1="375" x2="1010" y2="398" class="ink-stroke" stroke-width="3" />
+      <line x1="703" y1="378" x2="1017" y2="378" class="ink-stroke" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      
+      <path d="M 825 468 Q 812 475, 818 488 Q 825 480, 825 468 Z" fill="#6b9e59" stroke="#4a3b2f" stroke-width="2" />
+      
+      <path d="M 785 498 Q 775 480, 788 468 Q 795 482, 788 498 Z" fill="#6b9e59" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 792 498 Q 802 482, 796 472 Q 788 485, 792 498 Z" fill="#7fb36b" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 885 508 Q 876 490, 888 478 Q 896 492, 888 508 Z" fill="#6b9e59" stroke="#4a3b2f" stroke-width="2" />
+      
+      <ellipse cx="755" cy="512" rx="7" ry="4" fill="#e8dcc8" stroke="#4a3b2f" stroke-width="2" />
+      <ellipse cx="855" cy="522" rx="8" ry="4.5" fill="#e8dcc8" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g transform="translate(865, 355)">
+      
+      <rect x="-9" y="18" width="18" height="18" rx="5" fill="#6eb579" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-line)" />
+      
+      <line x1="7" y1="22" x2="16" y2="30" class="ink-stroke" stroke-width="2.5" />
+      
+      <line x1="-4" y1="36" x2="-4" y2="43" class="ink-stroke" stroke-width="2.5" />
+      <line x1="4" y1="36" x2="4" y2="43" class="ink-stroke" stroke-width="2.5" />
+      
+      <circle cx="0" cy="8" r="10" fill="#f7d3ba" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-line)" />
+      
+      <path d="M -10 6 Q -10 -4, 0 -4 Q 10 -4, 10 6" fill="#5c3d2e" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="-11" cy="3" r="4" fill="#5c3d2e" stroke="#4a3b2f" stroke-width="2" />
+      
+      <circle cx="4" cy="7" r="1.5" fill="#4a3b2f" />
+      <circle cx="5" cy="11" r="2" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 920 506 Q 955 501, 990 506 Q 1025 511, 1060 506 Q 1095 501, 1142 506" fill="none" stroke="#2c6e91" stroke-width="3.5" />
+    </g>
+
+    
+    <g>
+      <rect x="925" y="445" width="195" height="30" rx="14" fill="#ffffff" opacity="0.9" filter="url(#crayon-fill)" />
+      <rect x="925" y="445" width="195" height="30" rx="14" class="ink-thin" filter="url(#sketch-line)" />
+      <text x="1022" y="465" text-anchor="middle" class="label-bold">看得到海草和泥灘</text>
+      
+      <path d="M 925 462 L 892 482 M 896 473 L 891 483 L 902 482" class="ink-thin" filter="url(#sketch-line)" />
+    </g>
+  </g>
+</svg>

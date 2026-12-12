@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" style="max-width: 100%; height: auto; display: block;">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="23" result="wcNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wcNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur in="displaced" stdDeviation="0.6" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.14 0" in="grain" />
+    </filter>
+
+    
+    <radialGradient id="white-light-glow" cx="50%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+      <stop offset="32%" stop-color="#fffef5" stop-opacity="0.78" />
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="window-white-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#fffef2" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="orange-light-glow" cx="50%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#f6a25e" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#f8b878" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f8b878" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="moonlight-sea-glow" cx="48%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#fffef2" stop-opacity="0.72" />
+      <stop offset="52%" stop-color="#f7f1d5" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#f7f1d5" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <g id="baby-turtle">
+      
+      <ellipse cx="1" cy="1" rx="15" ry="11" fill="#789c5e" opacity="0.88" />
+      
+      <path d="M 6 -9 C 13 -19, 20 -16, 18 -11 C 15 -7, 11 -6, 8 -6" fill="#6b8e55" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 6 9 C 13 19, 20 16, 18 11 C 15 7, 11 6, 8 6" fill="#6b8e55" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -11 -6 C -18 -12, -22 -9, -19 -5 C -16 -3, -13 -3, -11 -3" fill="#6b8e55" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -11 6 C -18 12, -22 9, -19 5 C -16 3, -13 3, -11 3" fill="#6b8e55" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <ellipse cx="18" cy="0" rx="6" ry="4.8" fill="#789c5e" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="20" cy="-1.5" r="1.3" fill="#4a3b2f" />
+      
+      <ellipse cx="0" cy="0" rx="14.5" ry="10.5" fill="#6b8e55" fill-opacity="0.72" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <path d="M -6 -4 L 5 -4 L 8 0 L 5 4 L -6 4 L -9 0 Z" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+      <line x1="0" y1="-10" x2="0" y2="-4" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="0" y1="4" x2="0" y2="10" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g id="turtle-tracks" stroke="#6d5643" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M 0 -6 L 5 -9 M 0 6 L 5 9" />
+      <path d="M 14 -6 L 19 -9 M 14 6 L 19 9" />
+      <path d="M 28 -6 L 33 -9 M 28 6 L 33 9" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="305" y="14" width="590" height="54" rx="27" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="50" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="33" font-weight="800" fill="#4a3b2f" letter-spacing="1">小海龜會朝著微弱的白光爬</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 600 84 C 598 210, 602 360, 599 584" stroke="#4a3b2f" stroke-width="4" stroke-dasharray="12 8" stroke-linecap="round" fill="none" />
+  </g>
+
+  
+  
+  
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="195" y="86" width="210" height="44" rx="22" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="300" y="116" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">白色亮燈</text>
+
+  
+  <g filter="url(#watercolor)">
+    
+    <path d="M 24 156 L 154 156 C 146 245, 160 340, 148 430 C 142 480, 152 520, 150 552 L 24 552 Z" fill="#2e4a6d" opacity="0.9" />
+    
+    <path d="M 149 156 L 386 156 L 386 552 L 147 552 C 151 505, 141 455, 149 390 C 157 315, 145 230, 149 156 Z" fill="#f1dbb0" opacity="0.92" />
+    
+    <path d="M 149 156 L 176 156 C 170 250, 182 355, 172 455 C 168 500, 175 530, 173 552 L 147 552 Z" fill="#e2c38d" opacity="0.7" />
+    
+    <path d="M 384 166 L 474 166 L 474 548 L 384 548 Z" fill="#7c766f" opacity="0.88" />
+    
+    <path d="M 468 214 L 580 214 L 580 518 L 468 518 Z" fill="#899ab3" opacity="0.9" />
+    <path d="M 464 202 L 583 202 L 583 220 L 464 220 Z" fill="#c97d57" opacity="0.92" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 151 155 C 144 245, 158 340, 147 430 C 141 482, 151 522, 149 552" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" fill="none" />
+    
+    <path d="M 118 205 C 112 245, 122 285, 115 325" stroke="#6f92ba" stroke-width="3" stroke-linecap="round" fill="none" />
+    <path d="M 122 380 C 115 420, 124 460, 117 500" stroke="#6f92ba" stroke-width="3" stroke-linecap="round" fill="none" />
+    <path d="M 66 260 C 60 305, 70 350, 64 395" stroke="#6f92ba" stroke-width="3" stroke-linecap="round" fill="none" />
+
+    
+    <rect x="384" y="166" width="86" height="380" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="396" y1="295" x2="458" y2="295" stroke="#f5efe4" stroke-width="3" stroke-linecap="round" />
+    <line x1="396" y1="365" x2="458" y2="365" stroke="#f5efe4" stroke-width="3" stroke-linecap="round" />
+    <line x1="396" y1="435" x2="458" y2="435" stroke="#f5efe4" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="468" y="216" width="110" height="300" rx="4" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    <rect x="463" y="202" width="118" height="16" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="484" y="242" width="32" height="36" rx="3" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="532" y="242" width="32" height="36" rx="3" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="484" y="304" width="32" height="36" rx="3" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="532" y="304" width="32" height="36" rx="3" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="484" y="366" width="32" height="36" rx="3" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="532" y="366" width="32" height="36" rx="3" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <circle cx="524" cy="315" r="78" fill="url(#window-white-glow)" />
+
+  
+  
+  <path d="M 374 242 L 210 190 L 210 475 L 455 475 L 382 242 Z" fill="url(#white-light-glow)" />
+  <circle cx="376" cy="242" r="105" fill="url(#white-light-glow)" />
+
+  <g filter="url(#hand-drawn)">
+    
+    <circle cx="376" cy="244" r="34" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.92" />
+    <circle cx="376" cy="244" r="52" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.8" />
+    <line x1="334" y1="262" x2="296" y2="278" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+    <line x1="342" y1="280" x2="312" y2="306" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+    <line x1="362" y1="288" x2="352" y2="322" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+
+    
+    <rect x="406" y="458" width="18" height="10" rx="3" fill="#5c4d40" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 415 458 L 415 224 C 415 212, 405 208, 394 212 L 376 226" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    
+    <path d="M 362 232 C 366 220, 386 220, 390 232 Z" fill="#5c4d40" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <circle cx="376" cy="242" r="13" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="372" cy="240" r="1.6" fill="#4a3b2f" />
+    <circle cx="380" cy="240" r="1.6" fill="#4a3b2f" />
+    <circle cx="376" cy="245" r="2.2" fill="#4a3b2f" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <use href="#turtle-tracks" transform="translate(198, 255) rotate(-8)" />
+    <use href="#turtle-tracks" transform="translate(248, 295) rotate(-4)" />
+    <use href="#turtle-tracks" transform="translate(184, 342) rotate(0)" />
+    <use href="#turtle-tracks" transform="translate(256, 388) rotate(5)" />
+    <use href="#turtle-tracks" transform="translate(202, 434) rotate(8)" />
+
+    
+    <use href="#baby-turtle" transform="translate(262, 248) rotate(-10)" />
+    <use href="#baby-turtle" transform="translate(314, 290) rotate(-5)" />
+    <use href="#baby-turtle" transform="translate(248, 342) rotate(0)" />
+    <use href="#baby-turtle" transform="translate(320, 392) rotate(6)" />
+    <use href="#baby-turtle" transform="translate(266, 440) rotate(10)" />
+
+    
+    <path d="M 282 320 L 368 310" stroke="#d64545" stroke-width="4.5" stroke-dasharray="10 7" stroke-linecap="round" fill="none" />
+    <path d="M 358 300 L 374 309 L 360 321" stroke="#d64545" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+    <path d="M 284 366 L 370 364" stroke="#d64545" stroke-width="4.5" stroke-dasharray="10 7" stroke-linecap="round" fill="none" />
+    <path d="M 360 353 L 375 364 L 360 375" stroke="#d64545" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="48" y="164" width="68" height="30" rx="15" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="220" y="164" width="68" height="30" rx="15" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="486" y="164" width="76" height="30" rx="15" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="389" y="508" width="76" height="30" rx="15" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <rect x="172" y="484" width="176" height="48" rx="24" fill="#fdeaea" stroke="#d64545" stroke-width="3.8" />
+  </g>
+  <text x="82" y="185" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">大海</text>
+  <text x="254" y="185" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">沙灘</text>
+  <text x="524" y="185" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">建築物</text>
+  <text x="427" y="529" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">停車場</text>
+  <text x="260" y="516" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="22" font-weight="800" fill="#b82e2e">爬錯方向！</text>
+
+
+  
+  
+  
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="785" y="86" width="230" height="44" rx="22" fill="#ffedd8" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="900" y="116" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">微弱橘色燈</text>
+
+  
+  <g filter="url(#watercolor)">
+    
+    <path d="M 622 156 L 752 156 C 744 245, 758 340, 746 430 C 740 480, 750 520, 748 552 L 622 552 Z" fill="#2e4a6d" opacity="0.9" />
+    
+    <path d="M 747 156 L 984 156 L 984 552 L 745 552 C 749 505, 739 455, 747 390 C 755 315, 743 230, 747 156 Z" fill="#f1dbb0" opacity="0.92" />
+    
+    <path d="M 747 156 L 774 156 C 768 250, 780 355, 770 455 C 766 500, 773 530, 771 552 L 745 552 Z" fill="#e2c38d" opacity="0.7" />
+    
+    <path d="M 982 166 L 1072 166 L 1072 548 L 982 548 Z" fill="#7c766f" opacity="0.88" />
+    
+    <path d="M 1066 214 L 1178 214 L 1178 518 L 1066 518 Z" fill="#899ab3" opacity="0.9" />
+    <path d="M 1062 202 L 1181 202 L 1181 220 L 1062 220 Z" fill="#c97d57" opacity="0.92" />
+  </g>
+
+  
+  <ellipse cx="686" cy="315" rx="64" ry="118" fill="url(#moonlight-sea-glow)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 749 155 C 742 245, 756 340, 745 430 C 739 482, 749 522, 747 552" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" fill="none" />
+
+    
+    <path d="M 654 235 Q 686 229, 718 235" stroke="#fffef2" stroke-width="4.5" stroke-linecap="round" fill="none" />
+    <path d="M 644 262 Q 688 255, 730 262" stroke="#fffef2" stroke-width="5" stroke-linecap="round" fill="none" />
+    <path d="M 640 292 Q 686 284, 734 292" stroke="#fffef2" stroke-width="5.5" stroke-linecap="round" fill="none" />
+    <path d="M 648 322 Q 688 315, 728 322" stroke="#fffef2" stroke-width="4.5" stroke-linecap="round" fill="none" />
+    <path d="M 658 350 Q 688 345, 718 350" stroke="#fffef2" stroke-width="3.8" stroke-linecap="round" fill="none" />
+    <path d="M 668 376 Q 688 372, 708 376" stroke="#fffef2" stroke-width="3" stroke-linecap="round" fill="none" />
+
+    
+    <rect x="982" y="166" width="86" height="380" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="994" y1="295" x2="1056" y2="295" stroke="#f5efe4" stroke-width="3" stroke-linecap="round" />
+    <line x1="994" y1="365" x2="1056" y2="365" stroke="#f5efe4" stroke-width="3" stroke-linecap="round" />
+    <line x1="994" y1="435" x2="1056" y2="435" stroke="#f5efe4" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="1066" y="216" width="110" height="300" rx="4" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    <rect x="1061" y="202" width="118" height="16" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="1082" y="242" width="32" height="36" rx="3" fill="#cfc3b0" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="1130" y="242" width="32" height="36" rx="3" fill="#cfc3b0" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="1082" y="304" width="32" height="36" rx="3" fill="#e5cfa8" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="1130" y="304" width="32" height="36" rx="3" fill="#cfc3b0" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="1082" y="366" width="32" height="36" rx="3" fill="#cfc3b0" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="1130" y="366" width="32" height="36" rx="3" fill="#cfc3b0" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  
+  <circle cx="974" cy="252" r="56" fill="url(#orange-light-glow)" />
+
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="1004" y="458" width="18" height="10" rx="3" fill="#5c4d40" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 1013 458 L 1013 224 C 1013 212, 1003 208, 992 212 L 974 226" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    
+    <path d="M 960 232 C 964 220, 984 220, 988 232 Z" fill="#5c4d40" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <circle cx="974" cy="242" r="13" fill="#f5a65b" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 969 240 Q 971 238, 973 240" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" fill="none" />
+    <path d="M 976 240 Q 978 238, 980 240" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" fill="none" />
+    <path d="M 971 245 Q 974 247, 977 245" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" fill="none" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <use href="#turtle-tracks" transform="translate(888, 255) scale(-1, 1) rotate(-6)" />
+    <use href="#turtle-tracks" transform="translate(932, 296) scale(-1, 1) rotate(-3)" />
+    <use href="#turtle-tracks" transform="translate(874, 342) scale(-1, 1) rotate(0)" />
+    <use href="#turtle-tracks" transform="translate(938, 388) scale(-1, 1) rotate(4)" />
+    <use href="#turtle-tracks" transform="translate(892, 434) scale(-1, 1) rotate(7)" />
+
+    
+    <use href="#baby-turtle" transform="translate(812, 248) scale(-1, 1) rotate(-8)" />
+    <use href="#baby-turtle" transform="translate(864, 292) scale(-1, 1) rotate(-4)" />
+    <use href="#baby-turtle" transform="translate(798, 342) scale(-1, 1) rotate(0)" />
+    <use href="#baby-turtle" transform="translate(870, 392) scale(-1, 1) rotate(5)" />
+    <use href="#baby-turtle" transform="translate(816, 440) scale(-1, 1) rotate(8)" />
+
+    
+    <path d="M 885 320 L 774 316" stroke="#2f855a" stroke-width="4.8" stroke-linecap="round" fill="none" />
+    <path d="M 786 306 L 769 316 L 785 327" stroke="#2f855a" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+    <path d="M 888 366 L 776 366" stroke="#2f855a" stroke-width="4.8" stroke-linecap="round" fill="none" />
+    <path d="M 788 355 L 771 366 L 788 377" stroke="#2f855a" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="630" y="164" width="116" height="30" rx="15" fill="#fffef2" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="838" y="164" width="68" height="30" rx="15" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="1084" y="164" width="76" height="30" rx="15" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="987" y="508" width="76" height="30" rx="15" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <rect x="758" y="484" width="218" height="48" rx="24" fill="#e6f5ec" stroke="#2f855a" stroke-width="3.8" />
+  </g>
+  <text x="688" y="185" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">海面月光反射</text>
+  <text x="872" y="185" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">沙灘</text>
+  <text x="1122" y="185" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">建築物</text>
+  <text x="1025" y="529" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">停車場</text>
+  <text x="867" y="516" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#1f6341">跟著海上的亮光走</text>
+</svg>

@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="一條魚就有好多資料：黑線鱈測量與觀察員記錄表圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="4" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0.15 0 0 0 0.88
+        0 0.14 0 0 0.84
+        0 0 0.12 0 0.76
+        0 0 0 0.09 0" in="noise" result="tintedNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="9" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="15" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" filter="url(#paper-texture)" />
+
+  
+  
+  
+
+  
+  <g id="measuring-board">
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="49" y="64" width="24" height="153" rx="6" fill="#dfc49c" />
+      <rect x="70" y="154" width="460" height="63" rx="8" fill="#ebd7b7" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="52" y="66" width="20" height="149" rx="5" stroke-width="3.5" />
+      
+      <rect x="72" y="155" width="456" height="60" rx="7" stroke-width="3.5" />
+
+      
+      
+      <line x1="72" y1="155" x2="72" y2="175" stroke-width="3" />
+      
+      <line x1="78" y1="155" x2="78" y2="163" stroke-width="2" />
+      <line x1="84" y1="155" x2="84" y2="163" stroke-width="2" />
+      <line x1="90" y1="155" x2="90" y2="163" stroke-width="2" />
+      <line x1="96" y1="155" x2="96" y2="163" stroke-width="2" />
+      <line x1="102" y1="155" x2="102" y2="168" stroke-width="2.4" />
+      <line x1="108" y1="155" x2="108" y2="163" stroke-width="2" />
+      <line x1="114" y1="155" x2="114" y2="163" stroke-width="2" />
+      <line x1="120" y1="155" x2="120" y2="163" stroke-width="2" />
+      <line x1="126" y1="155" x2="126" y2="163" stroke-width="2" />
+      
+      <line x1="132" y1="155" x2="132" y2="175" stroke-width="3" />
+      
+      <line x1="138" y1="155" x2="138" y2="163" stroke-width="2" />
+      <line x1="144" y1="155" x2="144" y2="163" stroke-width="2" />
+      <line x1="150" y1="155" x2="150" y2="163" stroke-width="2" />
+      <line x1="156" y1="155" x2="156" y2="163" stroke-width="2" />
+      <line x1="162" y1="155" x2="162" y2="168" stroke-width="2.4" />
+      <line x1="168" y1="155" x2="168" y2="163" stroke-width="2" />
+      <line x1="174" y1="155" x2="174" y2="163" stroke-width="2" />
+      <line x1="180" y1="155" x2="180" y2="163" stroke-width="2" />
+      <line x1="186" y1="155" x2="186" y2="163" stroke-width="2" />
+      
+      <line x1="192" y1="155" x2="192" y2="175" stroke-width="3" />
+      
+      <line x1="198" y1="155" x2="198" y2="163" stroke-width="2" />
+      <line x1="204" y1="155" x2="204" y2="163" stroke-width="2" />
+      <line x1="210" y1="155" x2="210" y2="163" stroke-width="2" />
+      <line x1="216" y1="155" x2="216" y2="163" stroke-width="2" />
+      <line x1="222" y1="155" x2="222" y2="168" stroke-width="2.4" />
+      <line x1="228" y1="155" x2="228" y2="163" stroke-width="2" />
+      <line x1="234" y1="155" x2="234" y2="163" stroke-width="2" />
+      <line x1="240" y1="155" x2="240" y2="163" stroke-width="2" />
+      <line x1="246" y1="155" x2="246" y2="163" stroke-width="2" />
+      
+      <line x1="252" y1="155" x2="252" y2="175" stroke-width="3" />
+      
+      <line x1="258" y1="155" x2="258" y2="163" stroke-width="2" />
+      <line x1="264" y1="155" x2="264" y2="163" stroke-width="2" />
+      <line x1="270" y1="155" x2="270" y2="163" stroke-width="2" />
+      <line x1="276" y1="155" x2="276" y2="163" stroke-width="2" />
+      <line x1="282" y1="155" x2="282" y2="168" stroke-width="2.4" />
+      <line x1="288" y1="155" x2="288" y2="163" stroke-width="2" />
+      <line x1="294" y1="155" x2="294" y2="163" stroke-width="2" />
+      <line x1="300" y1="155" x2="300" y2="163" stroke-width="2" />
+      <line x1="306" y1="155" x2="306" y2="163" stroke-width="2" />
+      
+      <line x1="312" y1="155" x2="312" y2="175" stroke-width="3" />
+      
+      <line x1="318" y1="155" x2="318" y2="163" stroke-width="2" />
+      <line x1="324" y1="155" x2="324" y2="163" stroke-width="2" />
+      <line x1="330" y1="155" x2="330" y2="163" stroke-width="2" />
+      <line x1="336" y1="155" x2="336" y2="163" stroke-width="2" />
+      <line x1="342" y1="155" x2="342" y2="168" stroke-width="2.4" />
+      <line x1="348" y1="155" x2="348" y2="163" stroke-width="2" />
+      <line x1="354" y1="155" x2="354" y2="163" stroke-width="2" />
+      <line x1="360" y1="155" x2="360" y2="163" stroke-width="2" />
+      <line x1="366" y1="155" x2="366" y2="163" stroke-width="2" />
+      
+      <line x1="372" y1="155" x2="372" y2="175" stroke-width="3" />
+      
+      <line x1="378" y1="155" x2="378" y2="163" stroke-width="2" />
+      <line x1="384" y1="155" x2="384" y2="163" stroke-width="2" />
+      <line x1="390" y1="155" x2="390" y2="163" stroke-width="2" />
+      <line x1="396" y1="155" x2="396" y2="163" stroke-width="2" />
+      <line x1="402" y1="155" x2="402" y2="168" stroke-width="2.4" />
+      <line x1="408" y1="155" x2="408" y2="163" stroke-width="2" />
+      <line x1="414" y1="155" x2="414" y2="163" stroke-width="2" />
+      <line x1="420" y1="155" x2="420" y2="163" stroke-width="2" />
+      <line x1="426" y1="155" x2="426" y2="163" stroke-width="2" />
+      
+      <line x1="432" y1="155" x2="432" y2="175" stroke-width="3" />
+      
+      <line x1="438" y1="155" x2="438" y2="163" stroke-width="2" />
+      <line x1="444" y1="155" x2="444" y2="163" stroke-width="2" />
+      <line x1="450" y1="155" x2="450" y2="163" stroke-width="2" />
+      <line x1="456" y1="155" x2="456" y2="163" stroke-width="2" />
+      <line x1="462" y1="155" x2="462" y2="168" stroke-width="2.4" />
+      <line x1="468" y1="155" x2="468" y2="163" stroke-width="2" />
+      <line x1="474" y1="155" x2="474" y2="173" stroke-width="3" stroke="#b84a39" />
+      <line x1="480" y1="155" x2="480" y2="163" stroke-width="2" />
+      <line x1="486" y1="155" x2="486" y2="163" stroke-width="2" />
+      
+      <line x1="492" y1="155" x2="492" y2="175" stroke-width="3" />
+    </g>
+
+    
+    <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      <text x="82" y="198">0</text>
+      <text x="132" y="198">10</text>
+      <text x="192" y="198">20</text>
+      <text x="252" y="198">30</text>
+      <text x="312" y="198">40</text>
+      <text x="372" y="198">50</text>
+      <text x="432" y="198">60</text>
+      <text x="492" y="198">70</text>
+      <text x="513" y="208" font-size="11">公分</text>
+    </g>
+  </g>
+
+  
+  <g id="haddock">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M172 78 L194 42 L216 74 Z" fill="#9c8f7b" />
+      <path d="M224 75 L258 58 L314 82 L224 84 Z" fill="#9c8f7b" />
+      <path d="M324 85 L350 71 L378 93 L324 93 Z" fill="#9c8f7b" />
+      <path d="M412 103 L474 75 L461 112 L474 146 L412 121 Z" fill="#9c8f7b" />
+      
+      <path d="M236 142 L262 154 L314 140 Z" fill="#cfc3b0" />
+      <path d="M326 138 L350 151 L378 132 Z" fill="#cfc3b0" />
+      <path d="M148 139 L160 153 L175 143 Z" fill="#cfc3b0" />
+
+      
+      <path d="M72 110 C105 142, 220 153, 414 121 L414 103 C260 112, 145 108, 72 110 Z" fill="#ece6da" />
+      
+      <path d="M72 110 C98 76, 175 68, 255 78 C320 86, 375 96, 414 103 L414 113 C260 113, 145 107, 72 110 Z" fill="#7d7061" />
+
+      
+      <path d="M164 119 L204 124 L194 141 L162 134 Z" fill="#d4c7b2" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M174 77 L193 44 L214 75" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M225 76 L258 60 L312 83" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M325 86 L349 73 L376 93" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <path d="M238 142 L262 153 L312 139" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M327 137 L349 149 L376 131" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M149 140 L160 152 L173 143" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <path d="M412 103 L474 77 L462 112 L474 145 L412 121" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <path d="M72 110 C98 76, 175 69, 255 78 C320 86, 375 96, 413 103 L413 121 C345 133, 255 147, 175 144 C120 142, 86 128, 72 110 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+
+      
+      <path d="M145 103 C172 93, 212 97, 265 104 C322 111, 372 113, 412 112" fill="none" stroke="#231d18" stroke-width="3.8" />
+
+      
+      <ellipse cx="180" cy="105" rx="11" ry="8" transform="rotate(-8 180 105)" fill="#231d18" stroke="#231d18" stroke-width="2" />
+
+      
+      <path d="M164 120 L203 125 L193 140 L163 133 Z" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <path d="M144 82 C152 96, 152 116, 142 132" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M73 111 C82 114, 92 115, 100 113" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <circle cx="108" cy="97" r="7.5" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="107" cy="97" r="4" fill="#231d18" />
+    </g>
+    <circle cx="105.5" cy="95.5" r="1.5" fill="#ffffff" />
+  </g>
+
+  
+  <g id="length-indicator">
+    
+    <g filter="url(#hand-ink)" stroke="#6e5a49" stroke-width="2.5" stroke-dasharray="5,5" stroke-linecap="round">
+      <line x1="72" y1="217" x2="72" y2="256" />
+      <line x1="474" y1="217" x2="474" y2="256" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="76" y1="252" x2="188" y2="252" />
+      <polyline points="88,243 75,252 88,261" />
+      <line x1="358" y1="252" x2="470" y2="252" />
+      <polyline points="458,243 471,252 458,261" />
+    </g>
+    
+    <rect x="190" y="231" width="166" height="42" rx="20" fill="#fae5b8" filter="url(#crayon-fill)" />
+    <rect x="191" y="232" width="164" height="40" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="273" y="259" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#3b2d22" text-anchor="middle">長度 67 公分</text>
+  </g>
+
+  
+  <g id="weighing-scale">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="82" y="309" width="178" height="18" rx="8" fill="#d9c6a5" />
+      
+      <rect x="134" y="326" width="14" height="22" fill="#b3a48c" />
+      <rect x="194" y="326" width="14" height="22" fill="#b3a48c" />
+      
+      <path d="M84 347 L258 347 L276 479 L66 479 Z" fill="#8fa9a8" />
+      
+      <rect x="94" y="370" width="154" height="66" rx="12" fill="#fffdf6" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="84" y="310" width="174" height="16" rx="7" stroke-width="3.5" />
+      <line x1="141" y1="326" x2="141" y2="346" stroke-width="4" />
+      <line x1="201" y1="326" x2="201" y2="346" stroke-width="4" />
+      <path d="M86 347 L256 347 L274 477 L68 477 Z" stroke-width="4" />
+      <rect x="96" y="371" width="150" height="64" rx="11" stroke-width="3.5" />
+      
+      <line x1="126" y1="454" x2="216" y2="454" stroke-width="3" />
+      <line x1="171" y1="447" x2="171" y2="461" stroke-width="3" />
+    </g>
+
+    
+    <text x="171" y="413" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="27" font-weight="700" fill="#3b2d22" text-anchor="middle">2.2 公斤</text>
+  </g>
+
+  
+  <g id="scale-sample-bag">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="357" y="303" width="146" height="128" rx="10" fill="#dce9ec" fill-opacity="0.65" />
+      
+      <rect x="358" y="320" width="144" height="8" fill="#d97b66" />
+      
+      <ellipse cx="404" cy="364" rx="18" ry="14" transform="rotate(-15 404 364)" fill="#f6ead5" />
+      <ellipse cx="448" cy="360" rx="17" ry="13" transform="rotate(12 448 360)" fill="#efe0c6" />
+      <ellipse cx="426" cy="386" rx="19" ry="14" transform="rotate(5 426 386)" fill="#f9f0df" />
+      <ellipse cx="395" cy="402" rx="16" ry="12" transform="rotate(-8 395 402)" fill="#efe0c6" />
+      <ellipse cx="458" cy="399" rx="17" ry="13" transform="rotate(18 458 399)" fill="#f6ead5" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="358" y="304" width="144" height="126" rx="9" stroke-width="3.5" />
+      
+      <line x1="359" y1="320" x2="501" y2="320" stroke-width="2.8" />
+      <line x1="359" y1="328" x2="501" y2="328" stroke-width="2.8" />
+
+      
+      <ellipse cx="404" cy="364" rx="17" ry="13" transform="rotate(-15 404 364)" stroke-width="2.5" />
+      <path d="M396 365 C401 359, 409 359, 413 364" stroke-width="1.8" />
+
+      <ellipse cx="448" cy="360" rx="16" ry="12" transform="rotate(12 448 360)" stroke-width="2.5" />
+      <path d="M440 361 C445 355, 453 355, 457 360" stroke-width="1.8" />
+
+      <ellipse cx="426" cy="386" rx="18" ry="13" transform="rotate(5 426 386)" stroke-width="2.5" />
+      <path d="M417 387 C423 381, 431 381, 435 386" stroke-width="1.8" />
+
+      <ellipse cx="395" cy="402" rx="15" ry="11" transform="rotate(-8 395 402)" stroke-width="2.5" />
+      <path d="M388 403 C392 398, 399 398, 403 402" stroke-width="1.8" />
+
+      <ellipse cx="458" cy="399" rx="16" ry="12" transform="rotate(18 458 399)" stroke-width="2.5" />
+      <path d="M450 400 C455 394, 462 394, 466 399" stroke-width="1.8" />
+    </g>
+
+    
+    <rect x="319" y="441" width="222" height="44" rx="21" fill="#fae5b8" filter="url(#crayon-fill)" />
+    <rect x="320" y="442" width="220" height="42" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="430" y="470" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#3b2d22" text-anchor="middle">魚鱗樣本（sample）</text>
+  </g>
+
+  
+  
+  
+  <g id="middle-arrow">
+    <path d="M566 254 L612 254 L612 232 L654 274 L612 316 L612 294 L566 294 Z" fill="#f2b45c" filter="url(#crayon-fill)" />
+    <path d="M568 255 L613 255 L613 234 L652 274 L613 314 L613 293 L568 293 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  
+  
+  <g id="observer-log-sheet">
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="678" y="44" width="488" height="456" rx="14" fill="#e5d7be" />
+      <rect x="671" y="37" width="488" height="456" rx="14" fill="#fffdf7" />
+      
+      <rect x="880" y="23" width="70" height="24" rx="6" fill="#a89982" />
+      
+      <rect x="687" y="99" width="456" height="54" rx="6" fill="#e3ebd6" />
+      
+      <rect x="687" y="155" width="456" height="60" fill="#fdf1d6" />
+      
+      <rect x="687" y="405" width="456" height="74" rx="6" fill="#f8dfb6" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="672" y="38" width="486" height="454" rx="14" stroke-width="4" />
+      
+      <rect x="881" y="24" width="68" height="22" rx="5" stroke-width="3.5" />
+
+      
+      <rect x="687" y="99" width="456" height="380" rx="8" stroke-width="3.5" />
+
+      
+      <line x1="797" y1="99" x2="797" y2="479" stroke-width="3" />
+      <line x1="919" y1="99" x2="919" y2="479" stroke-width="3" />
+      <line x1="1039" y1="99" x2="1039" y2="479" stroke-width="3" />
+
+      
+      <line x1="687" y1="154" x2="1143" y2="154" stroke-width="3.5" />
+      <line x1="687" y1="216" x2="1143" y2="216" stroke-width="2.8" />
+      <line x1="687" y1="278" x2="1143" y2="278" stroke-width="2.8" />
+      <line x1="687" y1="340" x2="1143" y2="340" stroke-width="2.8" />
+      
+      <line x1="687" y1="404" x2="1143" y2="404" stroke-width="4" />
+
+      
+      <polyline points="1081,185 1090,196 1107,174" stroke="#367a54" stroke-width="4.2" />
+      <polyline points="1081,247 1090,258 1107,236" stroke="#367a54" stroke-width="4.2" />
+      <polyline points="1081,309 1090,320 1107,298" stroke="#367a54" stroke-width="4.2" />
+      <polyline points="1081,371 1090,382 1107,360" stroke="#367a54" stroke-width="4.2" />
+    </g>
+
+    
+    <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#3b2d22" text-anchor="middle">
+      
+      <text x="915" y="81" font-size="23" font-weight="700">觀察員記錄表</text>
+
+      
+      <text x="858" y="133" font-size="18" font-weight="700">長度（公分）</text>
+      <text x="979" y="133" font-size="18" font-weight="700">重量（公斤）</text>
+      <text x="1091" y="133" font-size="18" font-weight="700">魚鱗樣本</text>
+
+      
+      <text x="742" y="191" font-size="15" font-weight="700" fill="#6b5847">第 1 條</text>
+      <text x="858" y="193" font-size="22" font-weight="700">67</text>
+      <text x="979" y="193" font-size="22" font-weight="700">2.2</text>
+
+      
+      <text x="742" y="253" font-size="15" fill="#6b5847">第 2 條</text>
+      <text x="858" y="255" font-size="22" font-weight="600">58</text>
+      <text x="979" y="255" font-size="22" font-weight="600">1.6</text>
+
+      
+      <text x="742" y="315" font-size="15" fill="#6b5847">第 3 條</text>
+      <text x="858" y="317" font-size="22" font-weight="600">72</text>
+      <text x="979" y="317" font-size="22" font-weight="600">2.7</text>
+
+      
+      <text x="742" y="377" font-size="15" fill="#6b5847">第 4 條</text>
+      <text x="858" y="379" font-size="22" font-weight="600">63</text>
+      <text x="979" y="379" font-size="22" font-weight="600">2.0</text>
+
+      
+      <text x="742" y="437" font-size="18" font-weight="700">平均</text>
+      <text x="742" y="461" font-size="14" font-weight="700" fill="#4a3b2f">（average）</text>
+      <text x="858" y="451" font-size="25" font-weight="700" fill="#2b2017">65</text>
+      <text x="979" y="451" font-size="25" font-weight="700" fill="#2b2017">2.1</text>
+      <text x="1091" y="450" font-size="22" font-weight="700" fill="#7a6a5b">—</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="bottom-caption">
+    <rect x="178" y="521" width="844" height="62" rx="28" fill="#f5e2ba" filter="url(#crayon-fill)" />
+    <rect x="180" y="522" width="840" height="60" rx="28" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    <text x="600" y="560" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="700" fill="#3b2d22" text-anchor="middle">定量資料（quantitative data）：可以計算或測量的資料</text>
+  </g>
+</svg>

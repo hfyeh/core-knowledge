@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="只改變一個變因：壤土和砂質土實驗比較圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="4" result="inkTurb" />
+      <feDisplacementMap in="SourceGraphic" in2="inkTurb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="11" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="roughFill" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.96 0" in="roughFill" />
+    </filter>
+
+    
+    <clipPath id="left-soil-clip">
+      <rect x="84" y="254" width="292" height="213" rx="6" />
+    </clipPath>
+    <clipPath id="right-soil-clip">
+      <rect x="684" y="254" width="292" height="213" rx="6" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .box-header-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .variable-title {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .variable-highlight {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      fill: #9b3d26;
+    }
+    .callout-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .callout-emphasis {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      fill: #1b6ca8;
+    }
+
+    /*
+      總循環：10 秒（無限循環）
+      0.0s - 0.8s (0% - 8%)   ：初始準備畫面（兩區土壤皆乾、水壺就位）
+      0.8s - 1.3s (8% - 13%)  ：停頓 0.5 秒
+      1.3s - 3.3s (13% - 33%) ：兩支澆水壺同時傾斜倒水，水滴落下
+      3.3s - 3.8s (33% - 38%) ：停頓 0.5 秒，水壺回正
+      3.8s - 7.5s (38% - 75%) ：淡藍色濕土往下擴散（左盒慢、停在中上層種子旁；右盒快、直達底部並滴出水滴）
+      7.5s - 8.0s (75% - 80%) ：停頓 0.5 秒
+      8.0s - 9.5s (80% - 95%) ：停留 1.5 秒完整顯示結果
+      9.5s - 10.0s (95% - 100%)：重置進入下一輪循環
+    */
+
+    /* 左澆水壺傾斜倒水 */
+    #left-can-group {
+      transform-origin: 212px 124px;
+      animation: canTilt 10s ease-in-out infinite;
+    }
+    /* 右澆水壺同時傾斜倒水 */
+    #right-can-group {
+      transform-origin: 812px 124px;
+      animation: canTilt 10s ease-in-out infinite;
+    }
+    @keyframes canTilt {
+      0%, 13% { transform: rotate(0deg); }
+      17%, 31% { transform: rotate(26deg); }
+      35%, 100% { transform: rotate(0deg); }
+    }
+
+    /* 澆水壺倒出的水柱與水滴（靜止預設透明，僅在倒水階段顯示） */
+    #left-pour-stream,
+    #right-pour-stream {
+      animation: pourStream 10s ease-in-out infinite;
+    }
+    @keyframes pourStream {
+      0%, 15% { opacity: 0; transform: translateY(-6px); }
+      18%, 31% { opacity: 0.92; transform: translateY(0px); }
+      34%, 100% { opacity: 0; transform: translateY(8px); }
+    }
+
+    /* 左盒淡藍色濕土範圍：從表面慢慢往下擴散，停在中上層（種子周圍） */
+    #left-wet-zone {
+      transform-origin: 230px 254px;
+      animation: leftSoilSoak 10s ease-out infinite;
+    }
+    @keyframes leftSoilSoak {
+      0%, 19% { transform: scaleY(0); opacity: 0; }
+      23% { transform: scaleY(0.14); opacity: 0.64; }
+      38% { transform: scaleY(0.32); opacity: 0.68; }
+      75%, 95% { transform: scaleY(1); opacity: 0.72; }
+      98%, 100% { transform: scaleY(0); opacity: 0; }
+    }
+
+    /* 右盒移動中的濕土水帶：快速往下穿過種子層到達底部 */
+    #right-wet-transit {
+      animation: rightSoilTransit 10s linear infinite;
+    }
+    @keyframes rightSoilTransit {
+      0%, 19% { transform: translateY(-150px); opacity: 0; }
+      22% { transform: translateY(-142px); opacity: 0.68; }
+      38% { transform: translateY(-110px); opacity: 0.70; }
+      54% { transform: translateY(0px); opacity: 0.72; }
+      95% { transform: translateY(0px); opacity: 0.72; }
+      98%, 100% { transform: translateY(-150px); opacity: 0; }
+    }
+
+    /* 右盒底部積水層（靜止畫面時顯示在最下層） */
+    #right-wet-bottom {
+      animation: rightBottomPool 10s ease-out infinite;
+    }
+    @keyframes rightBottomPool {
+      0%, 49% { opacity: 0; }
+      55%, 95% { opacity: 0.74; }
+      98%, 100% { opacity: 0; }
+    }
+
+    /* 右盒底部滴出的水滴 */
+    #right-bottom-drips {
+      animation: bottomDripLoop 10s ease-in infinite;
+    }
+    @keyframes bottomDripLoop {
+      0%, 54% { opacity: 0; transform: translateY(-8px); }
+      58% { opacity: 0.92; transform: translateY(0px); }
+      74% { opacity: 0.92; transform: translateY(18px); }
+      80%, 95% { opacity: 0.92; transform: translateY(20px); }
+      98%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* 右側結果提示框在結果階段輕微強調 */
+    #result-callout-group {
+      animation: resultEmphasis 10s ease-in-out infinite;
+    }
+    @keyframes resultEmphasis {
+      0%, 78% { transform: scale(1); }
+      82%, 93% { transform: scale(1.03); }
+      96%, 100% { transform: scale(1); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="42" text-anchor="middle" class="title-text">只改變一個變因：壤土和砂質土</text>
+
+  
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="52" y="70" width="126" height="40" rx="18" fill="#fffdf6" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="115" y="96" text-anchor="middle" class="label-text">一樣多的水</text>
+
+  
+  <g id="left-can-group">
+    <g filter="url(#crayon-wash)">
+      
+      <path d="M 183 96 L 235 94 L 241 148 L 179 150 Z" fill="#78b7cc" />
+      
+      <path d="M 181 114 L 237 113 L 240 148 L 180 149 Z" fill="#599fb8" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 182 95 L 236 93 L 242 149 L 178 151 Z" stroke-width="3.8" />
+      
+      <path d="M 188 94 C 190 74, 228 74, 230 93" stroke-width="3.6" />
+      
+      <path d="M 180 105 C 160 106, 160 139, 179 140" stroke-width="3.6" />
+      
+      <path d="M 239 135 L 274 114 L 279 122 L 241 144" fill="#78b7cc" stroke-width="3.5" />
+      <path d="M 273 111 L 284 125" stroke-width="4" />
+      
+      <path d="M 182 114 L 236 113" stroke-width="2.4" stroke-dasharray="6 4" />
+    </g>
+    
+    <circle cx="202" cy="127" r="2.6" fill="#4a3b2f" />
+    <circle cx="220" cy="126" r="2.6" fill="#4a3b2f" />
+    <path d="M 207 133 Q 211 138 215 133" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="left-pour-stream" opacity="0" filter="url(#hand-ink)">
+    <path d="M 262 152 Q 254 188 242 238" fill="none" stroke="#4aa8e0" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" />
+    <path d="M 271 156 Q 266 192 260 242" fill="none" stroke="#4aa8e0" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+    <path d="M 253 158 Q 242 194 224 238" fill="none" stroke="#4aa8e0" stroke-width="3.5" stroke-dasharray="8 10" stroke-linecap="round" />
+  </g>
+
+  
+  <text x="230" y="232" text-anchor="middle" class="box-header-text">實驗區 1：100% 壤土（loam）</text>
+
+  
+  <g filter="url(#crayon-wash)">
+    
+    <rect x="83" y="254" width="295" height="214" rx="5" fill="#7c563a" />
+    
+    <ellipse cx="145" cy="290" rx="36" ry="12" fill="#69462d" opacity="0.55" />
+    <ellipse cx="290" cy="345" rx="44" ry="14" fill="#69462d" opacity="0.5" />
+    <ellipse cx="185" cy="415" rx="52" ry="16" fill="#69462d" opacity="0.55" />
+    <ellipse cx="305" cy="435" rx="34" ry="12" fill="#8c6345" opacity="0.45" />
+    
+    <circle cx="120" cy="275" r="2.2" fill="#543620" />
+    <circle cx="195" cy="280" r="2" fill="#543620" />
+    <circle cx="330" cy="285" r="2.3" fill="#543620" />
+    <circle cx="135" cy="365" r="2.1" fill="#543620" />
+    <circle cx="245" cy="390" r="2.4" fill="#543620" />
+    <circle cx="340" cy="405" r="2" fill="#543620" />
+    <circle cx="115" cy="442" r="2.2" fill="#543620" />
+    <circle cx="265" cy="450" r="2" fill="#543620" />
+  </g>
+
+  
+  <g clip-path="url(#left-soil-clip)">
+    <g id="left-wet-zone">
+      <path d="M 80 252 L 380 252 L 380 368 Q 330 380 280 370 Q 230 382 180 370 Q 130 378 80 366 Z" fill="#59b8eb" fill-opacity="0.62" filter="url(#crayon-wash)" />
+      
+      <path d="M 96 362 Q 145 370 195 362 Q 245 371 295 362 Q 335 369 366 362" fill="none" stroke="#bce6fc" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <g transform="translate(152, 318) rotate(-14)">
+      <ellipse cx="0" cy="0" rx="13" ry="9" fill="#ebb94d" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M -5 -2 Q 0 2 5 -2" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+    
+    <g transform="translate(230, 320) rotate(10)">
+      <ellipse cx="0" cy="0" rx="13" ry="9" fill="#ebb94d" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M -5 -2 Q 0 2 5 -2" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+    
+    <g transform="translate(308, 317) rotate(-8)">
+      <ellipse cx="0" cy="0" rx="13" ry="9" fill="#ebb94d" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M -5 -2 Q 0 2 5 -2" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 102 268 L 128 294" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+    <path d="M 102 284 L 116 298" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+    
+    <path d="M 76 250 L 82 250 L 82 468 L 135 468 M 150 468 L 222 468 M 238 468 L 310 468 M 325 468 L 378 468 L 378 250 L 384 250" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <rect x="408" y="302" width="244" height="106" rx="22" fill="#fdf3d7" stroke="#4a3b2f" stroke-width="3.6" />
+    
+    <path d="M 405 355 L 384 355 M 393 347 L 383 355 L 393 363" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 655 355 L 676 355 M 667 347 L 677 355 L 667 363" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  
+  <text x="530" y="344" text-anchor="middle" class="variable-title">唯一的變因（variable）：</text>
+  <text x="530" y="384" text-anchor="middle" class="variable-highlight">土壤</text>
+
+
+  
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="652" y="70" width="126" height="40" rx="18" fill="#fffdf6" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="715" y="96" text-anchor="middle" class="label-text">一樣多的水</text>
+
+  
+  <g id="right-can-group">
+    <g filter="url(#crayon-wash)">
+      <path d="M 783 96 L 835 94 L 841 148 L 779 150 Z" fill="#78b7cc" />
+      <path d="M 781 114 L 837 113 L 840 148 L 780 149 Z" fill="#599fb8" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 782 95 L 836 93 L 842 149 L 778 151 Z" stroke-width="3.8" />
+      <path d="M 788 94 C 790 74, 828 74, 830 93" stroke-width="3.6" />
+      <path d="M 780 105 C 760 106, 760 139, 779 140" stroke-width="3.6" />
+      <path d="M 839 135 L 874 114 L 879 122 L 841 144" fill="#78b7cc" stroke-width="3.5" />
+      <path d="M 873 111 L 884 125" stroke-width="4" />
+      <path d="M 782 114 L 836 113" stroke-width="2.4" stroke-dasharray="6 4" />
+    </g>
+    
+    <circle cx="802" cy="127" r="2.6" fill="#4a3b2f" />
+    <circle cx="820" cy="126" r="2.6" fill="#4a3b2f" />
+    <path d="M 807 133 Q 811 138 815 133" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="right-pour-stream" opacity="0" filter="url(#hand-ink)">
+    <path d="M 862 152 Q 854 188 842 238" fill="none" stroke="#4aa8e0" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" />
+    <path d="M 871 156 Q 866 192 860 242" fill="none" stroke="#4aa8e0" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+    <path d="M 853 158 Q 842 194 824 238" fill="none" stroke="#4aa8e0" stroke-width="3.5" stroke-dasharray="8 10" stroke-linecap="round" />
+  </g>
+
+  
+  <text x="830" y="232" text-anchor="middle" class="box-header-text">實驗區 2：50% 壤土＋50% 砂土（sand）</text>
+
+  
+  <g filter="url(#crayon-wash)">
+    
+    <rect x="683" y="254" width="295" height="214" rx="5" fill="#c99e63" />
+    
+    <ellipse cx="745" cy="285" rx="34" ry="11" fill="#b3854b" opacity="0.55" />
+    <ellipse cx="895" cy="355" rx="40" ry="13" fill="#b3854b" opacity="0.5" />
+    <ellipse cx="775" cy="400" rx="45" ry="14" fill="#b3854b" opacity="0.5" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <circle cx="712" cy="272" r="3.6" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="748" cy="296" r="3.2" fill="#e5c68b" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="792" cy="270" r="3.8" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="842" cy="284" r="3.3" fill="#e5c68b" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="888" cy="268" r="3.7" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="942" cy="286" r="3.5" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+
+    <circle cx="718" cy="342" r="3.8" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="786" cy="352" r="3.4" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="835" cy="346" r="3.7" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="876" cy="360" r="3.2" fill="#e5c68b" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="948" cy="344" r="3.8" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+
+    <circle cx="710" cy="388" r="3.5" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="762" cy="378" r="3.8" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="814" cy="394" r="3.4" fill="#e5c68b" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="865" cy="382" r="3.7" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="922" cy="392" r="3.5" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="958" cy="378" r="3.2" fill="#e5c68b" stroke="#8a6434" stroke-width="1.3" />
+
+    <circle cx="732" cy="436" r="3.6" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="802" cy="446" r="3.4" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="885" cy="438" r="3.8" fill="#f3e1bc" stroke="#8a6434" stroke-width="1.3" />
+    <circle cx="946" cy="448" r="3.3" fill="#eed7a8" stroke="#8a6434" stroke-width="1.3" />
+  </g>
+
+  
+  <g clip-path="url(#right-soil-clip)">
+    
+    <g id="right-wet-transit">
+      <path d="M 680 408 Q 730 400 780 408 Q 830 400 880 408 Q 930 400 980 408 L 980 468 L 680 468 Z" fill="#59b8eb" fill-opacity="0.52" filter="url(#crayon-wash)" />
+    </g>
+    
+    <g id="right-wet-bottom">
+      <path d="M 680 416 Q 730 409 780 416 Q 830 409 880 416 Q 930 409 980 416 L 980 468 L 680 468 Z" fill="#49aee6" fill-opacity="0.62" filter="url(#crayon-wash)" />
+      <path d="M 696 422 Q 745 416 795 422 Q 845 416 895 422 Q 935 417 966 422" fill="none" stroke="#cdecfc" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <g transform="translate(752, 318) rotate(-12)">
+      <ellipse cx="0" cy="0" rx="13" ry="9" fill="#ebb94d" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M -5 -2 Q 0 2 5 -2" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+    
+    <g transform="translate(830, 320) rotate(12)">
+      <ellipse cx="0" cy="0" rx="13" ry="9" fill="#ebb94d" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M -5 -2 Q 0 2 5 -2" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+    
+    <g transform="translate(908, 317) rotate(-10)">
+      <ellipse cx="0" cy="0" rx="13" ry="9" fill="#ebb94d" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M -5 -2 Q 0 2 5 -2" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 702 268 L 728 294" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+    <path d="M 702 284 L 716 298" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+    
+    <path d="M 676 250 L 682 250 L 682 468 L 735 468 M 750 468 L 822 468 M 838 468 L 910 468 M 925 468 L 978 468 L 978 250 L 984 250" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="right-bottom-drips" filter="url(#hand-ink)">
+    <path d="M 742 475 C 742 475, 735 487, 735 492 A 7 7 0 1 0 749 492 C 749 487, 742 475, 742 475 Z" fill="#59b8eb" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 830 482 C 830 482, 822 496, 822 502 A 8 8 0 1 0 838 502 C 838 496, 830 482, 830 482 Z" fill="#59b8eb" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 918 475 C 918 475, 911 487, 911 492 A 7 7 0 1 0 925 492 C 925 487, 918 475, 918 475 Z" fill="#59b8eb" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+
+  
+  <g id="result-callout-group" style="transform-origin: 1090px 355px;">
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 1018 292 L 1164 292 Q 1184 292 1184 312 L 1184 398 Q 1184 418 1164 418 L 1018 418 Q 998 418 998 398 L 998 368 L 984 356 L 998 344 L 998 312 Q 998 292 1018 292 Z" fill="#eef7fc" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    </g>
+    
+    <text x="1091" y="332" text-anchor="middle" class="callout-text">水流得比較快，</text>
+    <text x="1091" y="364" text-anchor="middle" class="callout-text">種子旁的水</text>
+    <text x="1091" y="397" text-anchor="middle" class="callout-emphasis">比較少</text>
+  </g>
+</svg>

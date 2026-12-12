@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.52
+        0 0 0 0.14 0" in="noise" result="coloredNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="44" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" text-anchor="middle" letter-spacing="1">天平和彈簧秤怎麼量？</text>
+
+  
+  <line x1="600" y1="68" x2="600" y2="574" stroke="#b9a892" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" />
+
+  
+  
+  
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="180" y="68" width="240" height="44" rx="15" ry="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="300" y="97" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f" text-anchor="middle">天平（balance）</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <polygon points="214,474 234,444 372,444 392,474" fill="#d99f59" />
+    
+    <rect x="291" y="206" width="22" height="240" rx="4" fill="#e5b578" />
+    
+    <rect x="122" y="200" width="360" height="14" rx="6" fill="#d99f59" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 268 202 A 32 32 0 0 1 332 202 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <line x1="281" y1="184" x2="286" y2="190" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="300" y1="173" x2="300" y2="183" stroke="#d9534f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="319" y1="184" x2="314" y2="190" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    
+    <line x1="300" y1="202" x2="300" y2="177" stroke="#d9534f" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <polygon points="210,472 232,442 368,442 390,472" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    <rect x="289" y="205" width="22" height="237" rx="4" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    
+    <rect x="120" y="198" width="360" height="14" rx="6" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    
+    <circle cx="300" cy="205" r="7" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <circle cx="135" cy="214" r="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <circle cx="465" cy="214" r="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 74 331 Q 135 352 198 331 Z" fill="#e6be8a" />
+    
+    <path d="M 137 274 C 118 265 102 280 105 304 C 107 324 123 332 137 328 C 151 332 167 324 169 304 C 172 280 156 265 137 274 Z" fill="#e86f58" />
+    
+    <path d="M 139 270 Q 152 255 164 264 Q 152 275 139 270 Z" fill="#7fb069" />
+  </g>
+
+  <g filter="url(#hand-drawn)">
+    
+    <line x1="135" y1="219" x2="80" y2="330" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="135" y1="219" x2="190" y2="330" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    
+    <path d="M 70 330 Q 135 350 200 330 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 135 272 C 116 263 100 278 103 302 C 105 322 121 330 135 326 C 149 330 165 322 167 302 C 170 278 154 263 135 272 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 135 272 Q 134 259 140 253" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 137 268 Q 150 253 162 262 Q 150 273 137 268 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="36" y="136" width="144" height="40" rx="13" ry="13" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 108 178 Q 108 214 122 250" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <polyline points="113,243 123,252 127,239" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="108" y="163" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">不知道多重</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 398 331 Q 465 352 532 331 Z" fill="#e6be8a" />
+    
+    <rect x="405" y="276" width="38" height="53" rx="4" fill="#a7b2bd" />
+    <circle cx="424" cy="270" r="6" fill="#a7b2bd" />
+    
+    <rect x="451" y="288" width="32" height="41" rx="4" fill="#b8c2cc" />
+    <circle cx="467" cy="283" r="5" fill="#b8c2cc" />
+    
+    <rect x="491" y="298" width="28" height="31" rx="4" fill="#c7d0d9" />
+    <circle cx="505" cy="293" r="4.5" fill="#c7d0d9" />
+  </g>
+
+  <g filter="url(#hand-drawn)">
+    
+    <line x1="465" y1="219" x2="405" y2="330" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="465" y1="219" x2="525" y2="330" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    
+    <path d="M 395 330 Q 465 350 535 330 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <rect x="403" y="275" width="38" height="54" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="422" cy="269" r="6" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="449" y="287" width="32" height="42" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="465" cy="282" r="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="489" y="297" width="28" height="32" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="503" cy="292" r="4.5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <text x="418" y="255" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f" text-anchor="middle">100 克</text>
+  <text x="466" y="270" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f" text-anchor="middle">50 克</text>
+  <text x="510" y="282" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f" text-anchor="middle">20 克</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="435" y="136" width="96" height="40" rx="13" ry="13" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 483 178 Q 483 206 474 234" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <polyline points="468,226 473,236 482,229" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="483" y="163" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">砝碼</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="120" y="512" width="360" height="52" rx="16" ry="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="300" y="546" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f" text-anchor="middle">兩邊平衡 → 質量一樣</text>
+
+
+  
+  
+  
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="745" y="68" width="310" height="44" rx="15" ry="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="900" y="97" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f" text-anchor="middle">彈簧秤（spring scale）</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <polygon points="834,474 848,448 956,448 970,474" fill="#c79c6e" />
+    <rect x="895" y="130" width="14" height="320" rx="4" fill="#d9b184" />
+    <rect x="752" y="126" width="300" height="12" rx="5" fill="#c79c6e" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <polygon points="832,472 846,446 954,446 968,472" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    <rect x="893" y="128" width="14" height="318" rx="4" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    <rect x="750" y="124" width="300" height="12" rx="5" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <rect x="750" y="148" width="64" height="150" rx="12" fill="#f3e6cc" />
+    <rect x="755" y="155" width="54" height="134" rx="8" fill="#fffdf8" />
+    
+    <rect x="990" y="148" width="64" height="150" rx="12" fill="#f3e6cc" />
+    <rect x="995" y="155" width="54" height="134" rx="8" fill="#fffdf8" />
+    
+    <path d="M 772 326 Q 756 342 760 362 Q 782 370 804 362 Q 808 342 792 326 Z" fill="#e8b86d" />
+    
+    <path d="M 1008 370 Q 982 394 988 424 Q 1022 436 1056 424 Q 1062 394 1036 370 Z" fill="#df9f4c" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 780 136 L 780 146" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    
+    <rect x="748" y="146" width="64" height="150" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="754" y="154" width="52" height="132" rx="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+
+    
+    <path d="M 767 156 L 767 161 L 760 164 L 774 168 L 760 172 L 774 176 L 760 180 L 774 184 L 767 186" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="757" y1="186" x2="783" y2="186" stroke="#d9534f" stroke-width="4" stroke-linecap="round" />
+    <polygon points="784,186 777,182 777,190" fill="#d9534f" />
+
+    
+    <line x1="784" y1="164" x2="791" y2="164" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="786" y1="175" x2="790" y2="175" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="784" y1="186" x2="791" y2="186" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="786" y1="197" x2="790" y2="197" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="784" y1="208" x2="791" y2="208" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="786" y1="219" x2="790" y2="219" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="784" y1="230" x2="791" y2="230" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="786" y1="241" x2="790" y2="241" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="784" y1="252" x2="791" y2="252" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="786" y1="263" x2="790" y2="263" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="784" y1="274" x2="791" y2="274" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <line x1="767" y1="186" x2="767" y2="296" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 780 296 L 780 310 C 788 310 788 321 780 321" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <path d="M 770 325 L 767 318 L 793 318 L 790 325" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 770 325 Q 754 341 758 361 Q 780 369 802 361 Q 806 341 790 325 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <line x1="780" y1="373" x2="780" y2="412" stroke="#d96b43" stroke-width="4.5" stroke-linecap="round" />
+    <polyline points="771,403 780,414 789,403" fill="none" stroke="#d96b43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <text x="798" y="168" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">0</text>
+  <text x="798" y="190" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="12" font-weight="800" fill="#d9534f" text-anchor="middle">2</text>
+  <text x="798" y="212" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">4</text>
+  <text x="798" y="234" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">6</text>
+  <text x="798" y="256" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">8</text>
+  <text x="798" y="278" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">10</text>
+
+  
+  <text x="780" y="435" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f" text-anchor="middle">重力（gravity）往下拉</text>
+
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 1020 136 L 1020 146" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    
+    <rect x="988" y="146" width="64" height="150" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="994" y="154" width="52" height="132" rx="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+
+    
+    <path d="M 1007 156 L 1007 162 L 1000 168 L 1014 178 L 1000 188 L 1014 198 L 1000 208 L 1014 218 L 1000 226 L 1007 230" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="997" y1="230" x2="1023" y2="230" stroke="#d9534f" stroke-width="4" stroke-linecap="round" />
+    <polygon points="1024,230 1017,226 1017,234" fill="#d9534f" />
+
+    
+    <line x1="1024" y1="164" x2="1031" y2="164" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="1026" y1="175" x2="1030" y2="175" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="1024" y1="186" x2="1031" y2="186" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="1026" y1="197" x2="1030" y2="197" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="1024" y1="208" x2="1031" y2="208" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="1026" y1="219" x2="1030" y2="219" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="1024" y1="230" x2="1031" y2="230" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="1026" y1="241" x2="1030" y2="241" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="1024" y1="252" x2="1031" y2="252" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="1026" y1="263" x2="1030" y2="263" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="1024" y1="274" x2="1031" y2="274" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <line x1="1007" y1="230" x2="1007" y2="296" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 1020 296 L 1020 352 C 1028 352 1028 363 1020 363" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <path d="M 1006 369 L 1002 360 L 1038 360 L 1034 369" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 1006 369 Q 980 393 986 423 Q 1020 435 1054 423 Q 1060 393 1034 369 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <line x1="1020" y1="434" x2="1020" y2="473" stroke="#d96b43" stroke-width="4.5" stroke-linecap="round" />
+    <polyline points="1011,464 1020,475 1029,464" fill="none" stroke="#d96b43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <text x="1038" y="168" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">0</text>
+  <text x="1038" y="190" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">2</text>
+  <text x="1038" y="212" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">4</text>
+  <text x="1038" y="234" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="12" font-weight="800" fill="#d9534f" text-anchor="middle">6</text>
+  <text x="1038" y="256" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">8</text>
+  <text x="1038" y="278" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f" text-anchor="middle">10</text>
+
+  
+  <text x="1020" y="496" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f" text-anchor="middle">重力（gravity）往下拉</text>
+
+
+  
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="626" y="156" width="76" height="36" rx="12" ry="12" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="704" y1="174" x2="758" y2="174" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <polyline points="751,169 760,174 751,179" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="664" y="181" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f" text-anchor="middle">彈簧</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="626" y="206" width="76" height="36" rx="12" ry="12" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 704 224 Q 730 220 755 190" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <polyline points="747,192 756,189 755,199" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="664" y="231" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f" text-anchor="middle">指針</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="1070" y="176" width="116" height="66" rx="13" ry="13" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="1068" y1="208" x2="1035" y2="208" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <polyline points="1042,203 1033,208 1042,213" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="1128" y="198" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">刻度</text>
+  <text x="1128" y="218" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f" text-anchor="middle">0–10 牛頓</text>
+  <text x="1128" y="235" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13" font-weight="600" fill="#4a3b2f" text-anchor="middle">（newton）</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="720" y="512" width="360" height="52" rx="16" ry="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="900" y="546" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f" text-anchor="middle">越重，彈簧拉得越長</text>
+</svg>

@@ -1,0 +1,509 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="用金屬球做彈跳測試：2.3 公斤金屬球從 90 公分落下，測量中底彈起 15 公分的高度">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="7" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.45
+        0 0 0 0 0.36
+        0 0 0 0 0.25
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="4" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="11" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <radialGradient id="metal-ball-grad" cx="36%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#d5dde2" />
+      <stop offset="45%" stop-color="#9aa4ac" />
+      <stop offset="85%" stop-color="#76818a" />
+      <stop offset="100%" stop-color="#5e6870" />
+    </radialGradient>
+
+    <style>
+      .ink-line {
+        stroke: #4a3b2f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      .ink-shape {
+        stroke: #4a3b2f;
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ink-thin {
+        stroke: #4a3b2f;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .label-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .label-sub {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        fill: #665242;
+      }
+      .label-box-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .label-highlight {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        fill: #b83728;
+      }
+      .ruler-num {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .ruler-unit {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+
+      /* 9 秒循環動畫：每段動作後停頓 0.5 秒以上，靜止基準位置停在 15 公分最高點 */
+      .anim-ball {
+        animation: ballBounce 9s infinite;
+      }
+      @keyframes ballBounce {
+        /* 0% - 12% (0s - 1.08s)：夾具夾在 90 公分處停頓 */
+        0%, 12% {
+          transform: translateY(-315px);
+          animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+        }
+        /* 25% (2.25s)：加速落下碰到中底表面 (0 公分) */
+        25% {
+          transform: translateY(63px);
+          animation-timing-function: ease-out;
+        }
+        /* 27.5% (2.48s)：壓扁中底最低點 */
+        27.5% {
+          transform: translateY(75px);
+          animation-timing-function: ease-in;
+        }
+        /* 31% (2.79s)：中底回彈推出 */
+        31% {
+          transform: translateY(60px);
+          animation-timing-function: cubic-bezier(0.16, 0.68, 0.36, 1);
+        }
+        /* 44% - 62% (3.96s - 5.58s)：彈起到 15 公分處停頓超過 1.5 秒供觀察 */
+        44%, 62% {
+          transform: translateY(0px);
+          animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+        }
+        /* 70% (6.30s)：再次落下微壓中底 */
+        70% {
+          transform: translateY(67px);
+          animation-timing-function: ease-out;
+        }
+        /* 75% (6.75s)：第一次小彈（約 6 公分） */
+        75% {
+          transform: translateY(38px);
+          animation-timing-function: ease-in;
+        }
+        /* 80% (7.20s)：落回中底微壓 */
+        80% {
+          transform: translateY(65px);
+          animation-timing-function: ease-out;
+        }
+        /* 84% (7.56s)：第二次微彈（約 2 公分） */
+        84% {
+          transform: translateY(55px);
+          animation-timing-function: ease-in;
+        }
+        /* 88% - 100% (7.92s - 9.00s)：停止在中底上並停頓 1 秒以上 */
+        88%, 100% {
+          transform: translateY(63px);
+        }
+      }
+
+      /* 中底受壓變形動畫（基準點在中底底部 y=605） */
+      .anim-midsole {
+        transform-origin: 420px 605px;
+        animation: midsoleSquish 9s infinite;
+      }
+      @keyframes midsoleSquish {
+        0%, 24.5% {
+          transform: scale(1, 1);
+          animation-timing-function: ease-out;
+        }
+        27.5% {
+          transform: scale(1.13, 0.73);
+          animation-timing-function: ease-in-out;
+        }
+        31.5% {
+          transform: scale(0.96, 1.05);
+          animation-timing-function: ease-out;
+        }
+        35%, 69% {
+          transform: scale(1, 1);
+          animation-timing-function: ease-out;
+        }
+        70.5% {
+          transform: scale(1.06, 0.89);
+          animation-timing-function: ease-out;
+        }
+        73.5%, 79% {
+          transform: scale(1, 1);
+        }
+        80.5% {
+          transform: scale(1.03, 0.94);
+        }
+        83%, 100% {
+          transform: scale(1, 1);
+        }
+      }
+
+      /* 夾具開合動畫 */
+      .anim-jaw-top {
+        animation: jawOpenTop 9s infinite;
+      }
+      @keyframes jawOpenTop {
+        0%, 10% { transform: translateY(0px); }
+        14%, 93% { transform: translateY(-7px); }
+        97%, 100% { transform: translateY(0px); }
+      }
+      .anim-jaw-bottom {
+        animation: jawOpenBottom 9s infinite;
+      }
+      @keyframes jawOpenBottom {
+        0%, 10% { transform: translateY(0px); }
+        14%, 93% { transform: translateY(7px); }
+        97%, 100% { transform: translateY(0px); }
+      }
+
+      /* 攝影機紅燈持續閃爍 */
+      .anim-rec-light {
+        animation: recBlink 1.2s infinite ease-in-out;
+      }
+      @keyframes recBlink {
+        0%, 45%, 100% { opacity: 1; }
+        55%, 90% { opacity: 0.2; }
+      }
+
+      /* 15 公分停頓時筆電畫面高亮提示 */
+      .anim-screen-badge {
+        animation: badgePulse 9s infinite;
+      }
+      @keyframes badgePulse {
+        0%, 43% { opacity: 0.85; }
+        46%, 61% { opacity: 1; }
+        65%, 100% { opacity: 0.85; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="700" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g transform="translate(36, 22)">
+    
+    <rect x="4" y="5" width="376" height="64" rx="18" fill="#f7e5be" filter="url(#crayon-fill)" />
+    
+    <rect x="0" y="0" width="376" height="64" rx="18" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+    <text x="20" y="30" class="label-title">金屬球彈跳測試</text>
+    <text x="20" y="53" class="label-sub">用同樣的球與高度，只比較彈起多高</text>
+  </g>
+
+  
+  
+  <g id="meter-stick">
+    
+    <rect x="456" y="102" width="84" height="506" rx="10" fill="#efe2c8" filter="url(#crayon-fill)" />
+    <rect x="454" y="100" width="84" height="506" rx="10" fill="none" class="ink-thin" filter="url(#hand-ink)" />
+
+    
+    <rect x="468" y="108" width="60" height="492" rx="6" fill="#f4d784" filter="url(#crayon-fill)" />
+    <rect x="466" y="106" width="60" height="492" rx="6" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <line x1="466" y1="140" x2="486" y2="140" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="182" x2="486" y2="182" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="224" x2="486" y2="224" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="266" x2="486" y2="266" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="308" x2="486" y2="308" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="350" x2="486" y2="350" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="392" x2="486" y2="392" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="434" x2="486" y2="434" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="476" x2="486" y2="476" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="518" x2="486" y2="518" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="466" y1="560" x2="486" y2="560" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+      
+      <line x1="466" y1="161" x2="477" y2="161" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="466" y1="203" x2="477" y2="203" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="466" y1="245" x2="477" y2="245" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="466" y1="287" x2="477" y2="287" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="466" y1="329" x2="477" y2="329" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="466" y1="371" x2="477" y2="371" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="466" y1="413" x2="477" y2="413" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="466" y1="455" x2="477" y2="455" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      
+      <line x1="466" y1="497" x2="483" y2="497" stroke="#b83728" stroke-width="3" stroke-linecap="round" />
+      <line x1="466" y1="539" x2="477" y2="539" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <text x="504" y="125" text-anchor="middle" class="ruler-unit">公分</text>
+    <text x="505" y="145" text-anchor="middle" class="ruler-num">100</text>
+    <text x="505" y="187" text-anchor="middle" class="ruler-num">90</text>
+    <text x="505" y="229" text-anchor="middle" class="ruler-num">80</text>
+    <text x="505" y="271" text-anchor="middle" class="ruler-num">70</text>
+    <text x="505" y="313" text-anchor="middle" class="ruler-num">60</text>
+    <text x="505" y="355" text-anchor="middle" class="ruler-num">50</text>
+    <text x="505" y="397" text-anchor="middle" class="ruler-num">40</text>
+    <text x="505" y="439" text-anchor="middle" class="ruler-num">30</text>
+    <text x="505" y="481" text-anchor="middle" class="ruler-num">20</text>
+    <text x="505" y="523" text-anchor="middle" class="ruler-num">10</text>
+    <text x="505" y="565" text-anchor="middle" class="ruler-num">0</text>
+  </g>
+
+  
+  <g id="clamp-and-drop-guide">
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="322" y="130" width="22" height="96" rx="7" fill="#c7a57a" />
+      <rect x="340" y="149" width="44" height="14" rx="5" fill="#82aba0" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="320" y="128" width="22" height="96" rx="7" fill="none" class="ink-shape" />
+      <rect x="338" y="147" width="44" height="14" rx="5" fill="none" class="ink-shape" />
+      
+      <circle cx="331" cy="144" r="3" fill="#4a3b2f" />
+      <circle cx="331" cy="208" r="3" fill="#4a3b2f" />
+    </g>
+
+    
+    <g class="anim-jaw-top" filter="url(#hand-ink)">
+      <path d="M 380 148 Q 394 126 420 126 Q 438 126 446 136" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+    <g class="anim-jaw-bottom" filter="url(#hand-ink)">
+      <path d="M 380 164 Q 394 186 420 186 Q 438 186 446 176" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <circle cx="420" cy="156" r="26" fill="none" stroke="#665242" stroke-width="3" stroke-dasharray="6 5" />
+      
+      <line x1="446" y1="182" x2="466" y2="182" stroke="#665242" stroke-width="2.5" stroke-dasharray="4 4" />
+      
+      <line x1="420" y1="194" x2="420" y2="425" stroke="#7d6856" stroke-width="2.8" stroke-dasharray="7 6" />
+      <polyline points="411,414 420,428 429,414" fill="none" stroke="#7d6856" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="bounce-height-marker">
+    
+    <g filter="url(#hand-ink)">
+      <line x1="252" y1="497" x2="466" y2="497" stroke="#b83728" stroke-width="3" stroke-dasharray="7 5" />
+      
+      <polyline points="455,491 465,497 455,503" fill="none" stroke="#b83728" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g transform="translate(88, 468)">
+      <rect x="4" y="4" width="160" height="54" rx="16" fill="#fbe2dc" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="160" height="54" rx="16" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+      <text x="80" y="34" text-anchor="middle" class="label-highlight">彈起高度</text>
+    </g>
+  </g>
+
+  
+  <g class="anim-ball">
+    
+    <circle cx="422" cy="472" r="25.5" fill="url(#metal-ball-grad)" filter="url(#crayon-fill)" />
+    
+    <circle cx="420" cy="471" r="26" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+    
+    <path d="M 407 459 Q 413 453 421 454" fill="none" stroke="#eef3f6" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="midsole-group">
+    <g class="anim-midsole">
+      
+      <path d="M 353 563 Q 420 559 489 564 Q 496 584 486 605 L 355 605 Q 345 585 353 563 Z" fill="#ef8d65" filter="url(#crayon-fill)" />
+      
+      <path d="M 354 562 Q 420 558 487 562 L 489 573 Q 420 569 352 573 Z" fill="#f7b699" filter="url(#crayon-fill)" />
+      
+      <path d="M 351 561 Q 420 557 488 561 Q 495 583 485 604 L 354 604 Q 344 584 351 561 Z" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+      
+      <path d="M 366 583 Q 420 580 474 583" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g transform="translate(136, 556)">
+      <rect x="4" y="4" width="112" height="48" rx="15" fill="#fde9df" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="112" height="48" rx="15" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+      <text x="56" y="31" text-anchor="middle" class="label-box-text">中底</text>
+    </g>
+    <g filter="url(#hand-ink)">
+      <line x1="250" y1="581" x2="340" y2="581" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <polyline points="330,575 341,581 330,587" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="ball-callout">
+    <g transform="translate(38, 114)">
+      <rect x="4" y="5" width="256" height="76" rx="18" fill="#e7eff2" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="256" height="76" rx="18" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+      <text x="128" y="33" text-anchor="middle" class="label-box-text">金屬球 2.3 公斤</text>
+      <text x="128" y="60" text-anchor="middle" class="label-box-text">從 90 公分落下</text>
+    </g>
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 296 154 Q 332 154 366 155" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <polyline points="356,149 367,155 356,161" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="camera-setup">
+    
+    <g transform="translate(576, 368)">
+      <rect x="4" y="4" width="146" height="48" rx="15" fill="#e8eef0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="146" height="48" rx="15" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+      <text x="73" y="31" text-anchor="middle" class="label-box-text">數位攝影機</text>
+    </g>
+    <g filter="url(#hand-ink)">
+      <line x1="648" y1="418" x2="648" y2="438" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <line x1="642" y1="516" x2="604" y2="604" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="650" y1="516" x2="650" y2="604" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="658" y1="516" x2="696" y2="604" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <line x1="624" y1="558" x2="676" y2="558" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="638" y="505" width="26" height="14" rx="4" fill="#8b9298" />
+      
+      <rect x="607" y="454" width="84" height="52" rx="11" fill="#78828a" />
+      
+      <polygon points="607,466 581,460 581,498 607,492" fill="#5e6870" />
+      <ellipse cx="581" cy="479" rx="5" ry="18" fill="#8ec1d6" />
+      
+      <rect x="646" y="441" width="32" height="14" rx="5" fill="#9aa4ac" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="636" y="504" width="26" height="14" rx="4" fill="none" class="ink-shape" />
+      <rect x="605" y="452" width="84" height="52" rx="11" fill="none" class="ink-shape" />
+      <polygon points="605,465 579,459 579,497 605,491" fill="none" class="ink-shape" />
+      <rect x="644" y="440" width="32" height="14" rx="5" fill="none" class="ink-shape" />
+      
+      <circle cx="622" cy="446" r="7" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g class="anim-rec-light">
+      <circle cx="622" cy="446" r="8.5" fill="#e63946" opacity="0.35" />
+      <circle cx="622" cy="446" r="5.5" fill="#e63946" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <line x1="572" y1="474" x2="534" y2="466" stroke="#7a99a8" stroke-width="2.4" stroke-dasharray="5 5" />
+      <line x1="572" y1="484" x2="534" y2="494" stroke="#7a99a8" stroke-width="2.4" stroke-dasharray="5 5" />
+    </g>
+  </g>
+
+  
+  <g id="laptop-station">
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 692 486 Q 722 486 746 504" fill="none" stroke="#665242" stroke-width="2.6" stroke-dasharray="5 5" />
+      <polyline points="738,505 747,505 744,496" fill="none" stroke="#665242" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="756" y="396" width="202" height="162" rx="13" fill="#8eb0c4" />
+      <rect x="768" y="408" width="178" height="136" rx="7" fill="#fffdf7" />
+      <polygon points="752,558 962,558 974,578 740,578" fill="#a7c2d1" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="754" y="394" width="202" height="162" rx="13" fill="none" class="ink-shape" />
+      <rect x="766" y="406" width="178" height="136" rx="7" fill="none" class="ink-thin" />
+      <polygon points="750,556 960,556 972,576 738,576" fill="none" class="ink-shape" />
+      <line x1="836" y1="566" x2="874" y2="566" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+
+    
+    <text x="855" y="427" text-anchor="middle" class="ruler-num">慢動作畫面</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="908" y="438" width="22" height="94" rx="4" fill="#f4d784" />
+      
+      <rect x="854" y="518" width="46" height="14" rx="5" fill="#ef8d65" />
+      
+      <circle cx="877" cy="489" r="9" fill="#9aa4ac" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="907" y="437" width="22" height="94" rx="4" fill="none" class="ink-thin" />
+      <line x1="907" y1="464" x2="916" y2="464" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="907" y1="498" x2="918" y2="498" stroke="#b83728" stroke-width="2.5" />
+      <line x1="907" y1="518" x2="916" y2="518" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="853" y="517" width="46" height="14" rx="5" fill="none" class="ink-thin" />
+      <circle cx="877" cy="488" r="9" fill="none" class="ink-thin" />
+      
+      <line x1="864" y1="498" x2="907" y2="498" stroke="#b83728" stroke-width="2.2" stroke-dasharray="4 3" />
+    </g>
+
+    
+    <g class="anim-screen-badge" transform="translate(774, 444)">
+      <rect x="3" y="3" width="114" height="52" rx="12" fill="#ffe7a8" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="114" height="52" rx="12" fill="none" class="ink-thin" filter="url(#hand-ink)" />
+      <text x="57" y="24" text-anchor="middle" class="label-highlight" style="font-size: 18px;">彈起</text>
+      <text x="57" y="45" text-anchor="middle" class="label-highlight" style="font-size: 19px;">15 公分</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(210, 628)">
+    <rect x="4" y="4" width="580" height="48" rx="16" fill="#e9f2ec" filter="url(#crayon-fill)" />
+    <rect x="0" y="0" width="580" height="48" rx="16" fill="none" class="ink-shape" filter="url(#hand-ink)" />
+    <text x="290" y="31" text-anchor="middle" class="label-box-text">球不會有意見，用固定條件測量才客觀！</text>
+  </g>
+</svg>

@@ -1,0 +1,480 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 620" width="100%" height="100%" role="img" aria-label="都卜勒雷達怎麼看見雨？教學動圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.78
+        0 0 0 0 0.65
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="textured" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="textured" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="5" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="9" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.07 0" in="grain" result="grainAlpha" />
+      <feComposite operator="in" in="grainAlpha" in2="displaced" result="grainMasked" />
+      <feBlend mode="multiply" in="displaced" in2="grainMasked" />
+    </filter>
+
+    
+    <clipPath id="screen-clip">
+      <rect x="926" y="186" width="298" height="208" rx="10" ry="10" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* 全局字體設定（字體清晰、不套用抖動濾鏡） */
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 2px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .small-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .compass-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+
+    /* 手繪墨線基礎樣式 */
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    /* 動畫設定：10秒一個完整循環，每段動作後留 0.5 秒（5%）停頓 */
+    /* 靜止無動畫時所有關鍵元素預設 opacity: 1，確保 PDF 列印或靜態檢視完整清楚 */
+
+    /* 1. 藍色送出波（0%–22% 依序發射向雲，22%–27% 停頓 0.5s） */
+    .blue-wave-1 {
+      animation: blueWave1 10s ease-in-out infinite;
+    }
+    .blue-wave-2 {
+      animation: blueWave2 10s ease-in-out infinite;
+    }
+    .blue-wave-3 {
+      animation: blueWave3 10s ease-in-out infinite;
+    }
+
+    @keyframes blueWave1 {
+      0%, 2%   { opacity: 0; transform: translate(-12px, 4px) scale(0.92); }
+      7%, 27%  { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      33%, 93% { opacity: 0.25; transform: translate(0px, 0px) scale(1); }
+      96%, 100%{ opacity: 0; transform: translate(-12px, 4px) scale(0.92); }
+    }
+    @keyframes blueWave2 {
+      0%, 7%   { opacity: 0; transform: translate(-16px, 5px) scale(0.92); }
+      14%, 27% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      33%, 93% { opacity: 0.25; transform: translate(0px, 0px) scale(1); }
+      96%, 100%{ opacity: 0; transform: translate(-16px, 5px) scale(0.92); }
+    }
+    @keyframes blueWave3 {
+      0%, 14%  { opacity: 0; transform: translate(-20px, 6px) scale(0.92); }
+      22%, 27% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      33%, 93% { opacity: 0.25; transform: translate(0px, 0px) scale(1); }
+      96%, 100%{ opacity: 0; transform: translate(-20px, 6px) scale(0.92); }
+    }
+
+    /* 2. 雲朵碰到電磁波閃一下（27%–33%，之後 33%–38% 停頓 0.5s） */
+    .cloud-flash-glow {
+      opacity: 0;
+      animation: cloudFlash 10s ease-in-out infinite;
+    }
+    .cloud-body-anim {
+      transform-origin: 765px 175px;
+      animation: cloudPulse 10s ease-in-out infinite;
+    }
+    @keyframes cloudFlash {
+      0%, 26%  { opacity: 0; }
+      29%      { opacity: 0.9; }
+      33%, 100%{ opacity: 0; }
+    }
+    @keyframes cloudPulse {
+      0%, 26%  { transform: scale(1); }
+      29.5%    { transform: scale(1.045); }
+      33%, 100%{ transform: scale(1); }
+    }
+
+    /* 3. 橘色反彈波（38%–60% 從雲反彈回雷達，60%–65% 停頓 0.5s） */
+    .orange-wave-1 {
+      animation: orangeWave1 10s ease-in-out infinite;
+    }
+    .orange-wave-2 {
+      animation: orangeWave2 10s ease-in-out infinite;
+    }
+    .orange-wave-3 {
+      animation: orangeWave3 10s ease-in-out infinite;
+    }
+
+    @keyframes orangeWave1 {
+      0%, 37%  { opacity: 0; transform: translate(14px, -4px) scale(0.92); }
+      44%, 65% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      70%, 93% { opacity: 0.3; transform: translate(0px, 0px) scale(1); }
+      96%, 100%{ opacity: 0; transform: translate(14px, -4px) scale(0.92); }
+    }
+    @keyframes orangeWave2 {
+      0%, 44%  { opacity: 0; transform: translate(18px, -5px) scale(0.92); }
+      52%, 65% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      70%, 93% { opacity: 0.3; transform: translate(0px, 0px) scale(1); }
+      96%, 100%{ opacity: 0; transform: translate(18px, -5px) scale(0.92); }
+    }
+    @keyframes orangeWave3 {
+      0%, 52%  { opacity: 0; transform: translate(22px, -6px) scale(0.92); }
+      60%, 65% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      70%, 93% { opacity: 0.3; transform: translate(0px, 0px) scale(1); }
+      96%, 100%{ opacity: 0; transform: translate(22px, -6px) scale(0.92); }
+    }
+
+    /* 訊號線脈衝（60%–66% 傳遞資料到電腦） */
+    .data-pulse {
+      opacity: 0;
+      animation: dataSignal 10s ease-in-out infinite;
+    }
+    @keyframes dataSignal {
+      0%, 59%  { opacity: 0; }
+      62%      { opacity: 1; }
+      66%, 100%{ opacity: 0; }
+    }
+
+    /* 4. 螢幕降雨區一格一格出現並往東北（右上）移動一點（65%–85%，85%–95% 定格停留） */
+    .rain-zone-group {
+      animation: rainMoveNE 10s ease-in-out infinite;
+    }
+    .rain-green {
+      animation: showGreen 10s ease-out infinite;
+    }
+    .rain-yellow {
+      animation: showYellow 10s ease-out infinite;
+    }
+    .rain-red {
+      animation: showRed 10s ease-out infinite;
+    }
+    .rain-arrow {
+      animation: showArrow 10s ease-out infinite;
+    }
+
+    @keyframes showGreen {
+      0%, 64%  { opacity: 0; transform: scale(0.85); transform-origin: 1045px 305px; }
+      69%, 94% { opacity: 1; transform: scale(1); transform-origin: 1045px 305px; }
+      97%, 100%{ opacity: 0; }
+    }
+    @keyframes showYellow {
+      0%, 69%  { opacity: 0; transform: scale(0.82); transform-origin: 1052px 298px; }
+      74%, 94% { opacity: 1; transform: scale(1); transform-origin: 1052px 298px; }
+      97%, 100%{ opacity: 0; }
+    }
+    @keyframes showRed {
+      0%, 74%  { opacity: 0; transform: scale(0.8); transform-origin: 1058px 292px; }
+      79%, 94% { opacity: 1; transform: scale(1); transform-origin: 1058px 292px; }
+      97%, 100%{ opacity: 0; }
+    }
+    @keyframes showArrow {
+      0%, 77%  { opacity: 0; }
+      81%, 94% { opacity: 1; }
+      97%, 100%{ opacity: 0; }
+    }
+    @keyframes rainMoveNE {
+      0%, 78%  { transform: translate(0px, 0px); }
+      85%, 94% { transform: translate(22px, -18px); }
+      97%, 100%{ transform: translate(0px, 0px); }
+    }
+
+    /* 雨滴輕微落下循環 */
+    .raindrop-fall {
+      animation: dropLoop 2.4s ease-in infinite;
+    }
+    .raindrop-fall-delay {
+      animation: dropLoop 2.4s ease-in 1.2s infinite;
+    }
+    @keyframes dropLoop {
+      0%   { opacity: 0.35; transform: translate(-2px, -5px); }
+      50%  { opacity: 1; transform: translate(0px, 3px); }
+      100% { opacity: 0.35; transform: translate(2px, 10px); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1300" height="620" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g>
+    <text x="650" y="54" text-anchor="middle" class="title-text">都卜勒雷達怎麼看見雨？</text>
+    <path d="M 445 66 Q 650 72 855 65" class="ink-line" stroke-width="3.5" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 205 432 L 258 552 L 928 552 L 962 478" class="ink-line" stroke-width="3.5" stroke-dasharray="10 7" />
+    
+    <path d="M 205 432 L 258 552 L 928 552 L 962 478" stroke="#e8741e" stroke-width="6" stroke-linecap="round" fill="none" class="data-pulse" />
+  </g>
+
+  
+  <g id="radar-station">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 105 452 Q 170 448 235 453 L 238 463 Q 170 466 102 462 Z" fill="#b8afa2" />
+      
+      <path d="M 136 346 L 204 346 L 218 452 L 122 452 Z" fill="#d8cfc2" />
+      
+      <path d="M 184 346 L 204 346 L 218 452 L 194 452 Z" fill="#bfb4a4" />
+      
+      <circle cx="170" cy="274" r="78" fill="#fffdf9" />
+      
+      <path d="M 218 212 A 78 78 0 0 1 124 338 A 74 74 0 0 0 218 212 Z" fill="#e6dfd3" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 104 452 Q 170 449 236 452" class="ink-line" stroke-width="4.5" />
+      
+      <path d="M 136 346 L 122 452 L 218 452 L 204 346" class="ink-line" stroke-width="4" />
+      
+      <path d="M 131 386 Q 170 389 209 386" class="ink-line" stroke-width="3" />
+      <path d="M 157 452 L 157 416 Q 170 412 183 416 L 183 452" class="ink-line" stroke-width="3" />
+      
+      <circle cx="170" cy="274" r="78" class="ink-line" stroke-width="4.5" />
+      
+      <path d="M 96 258 Q 170 238 244 258" class="ink-line" stroke-width="2.2" opacity="0.55" />
+      <path d="M 102 302 Q 170 320 238 302" class="ink-line" stroke-width="2.2" opacity="0.55" />
+      <path d="M 154 198 Q 134 274 156 350" class="ink-line" stroke-width="2.2" opacity="0.55" />
+      <path d="M 192 199 Q 210 274 190 349" class="ink-line" stroke-width="2.2" opacity="0.55" />
+    </g>
+
+    
+    <g>
+      <rect x="74" y="476" width="192" height="50" rx="24" ry="24" fill="#fffcf5" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+      <text x="170" y="509" text-anchor="middle" class="label-text">都卜勒雷達</text>
+    </g>
+  </g>
+
+  
+  
+  <g>
+    <rect x="336" y="104" width="198" height="48" rx="23" ry="23" fill="#fffcf5" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="435" y="136" text-anchor="middle" class="label-text">送出電磁波</text>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <g class="blue-wave-1">
+      <path d="M 294 202 Q 332 232 304 272" stroke="#2979d8" stroke-width="5.5" stroke-linecap="round" fill="none" />
+      <path d="M 294 202 Q 332 232 304 272" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45" />
+    </g>
+    <g class="blue-wave-2">
+      <path d="M 412 174 Q 462 214 426 268" stroke="#2979d8" stroke-width="5.5" stroke-linecap="round" fill="none" />
+      <path d="M 412 174 Q 462 214 426 268" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45" />
+    </g>
+    <g class="blue-wave-3">
+      <path d="M 532 146 Q 594 196 550 264" stroke="#2979d8" stroke-width="5.5" stroke-linecap="round" fill="none" />
+      <path d="M 532 146 Q 594 196 550 264" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <g class="orange-wave-1">
+      <path d="M 594 282 Q 554 316 588 358" stroke="#e8741e" stroke-width="5.5" stroke-linecap="round" fill="none" />
+      <path d="M 594 282 Q 554 316 588 358" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45" />
+    </g>
+    <g class="orange-wave-2">
+      <path d="M 468 294 Q 422 332 460 382" stroke="#e8741e" stroke-width="5.5" stroke-linecap="round" fill="none" />
+      <path d="M 468 294 Q 422 332 460 382" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45" />
+    </g>
+    <g class="orange-wave-3">
+      <path d="M 344 306 Q 292 348 334 404" stroke="#e8741e" stroke-width="5.5" stroke-linecap="round" fill="none" />
+      <path d="M 344 306 Q 292 348 334 404" stroke="#4a3b2f" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45" />
+    </g>
+  </g>
+
+  
+  <g>
+    <rect x="308" y="422" width="276" height="50" rx="24" ry="24" fill="#fffcf5" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="446" y="455" text-anchor="middle" class="label-text">碰到雨滴反彈回來</text>
+  </g>
+
+  
+  <g id="rain-cloud">
+    
+    <path d="M 676 232 C 646 232 632 204 652 182 C 646 150 676 124 708 134 C 724 102 778 100 798 132 C 832 124 862 152 852 182 C 874 202 862 234 832 234 Z" fill="#ffe47a" class="cloud-flash-glow" filter="url(#crayon-fill)" />
+
+    
+    <g class="cloud-body-anim">
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M 684 226 C 658 226 646 202 664 182 C 658 154 684 132 712 140 C 728 112 774 110 792 138 C 822 130 848 156 840 182 C 858 200 848 226 822 226 Z" fill="#b9cee2" />
+        
+        <path d="M 666 206 Q 752 214 842 204 C 846 218 836 226 822 226 L 684 226 C 668 226 662 216 666 206 Z" fill="#97b3ce" />
+      </g>
+
+      
+      <path d="M 684 226 C 658 226 646 202 664 182 C 658 154 684 132 712 140 C 728 112 774 110 792 138 C 822 130 848 156 840 182 C 858 200 848 226 822 226 Z" class="ink-line" stroke-width="4.2" filter="url(#hand-drawn)" />
+
+      
+      <g>
+        
+        <circle cx="738" cy="176" r="4.5" fill="#4a3b2f" />
+        <circle cx="778" cy="176" r="4.5" fill="#4a3b2f" />
+        
+        <circle cx="736.5" cy="174.5" r="1.4" fill="#fffdf9" />
+        <circle cx="776.5" cy="174.5" r="1.4" fill="#fffdf9" />
+        
+        <path d="M 751 189 Q 758 195 765 189" class="ink-line" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <g class="raindrop-fall">
+        <path d="M 692 246 C 692 246 683 260 683 266 A 9 9 0 1 0 701 266 C 701 260 692 246 692 246 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M 744 252 C 744 252 735 266 735 272 A 9 9 0 1 0 753 272 C 753 266 744 252 744 252 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M 798 246 C 798 246 789 260 789 266 A 9 9 0 1 0 807 266 C 807 260 798 246 798 246 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+      </g>
+      
+      <g class="raindrop-fall-delay">
+        <path d="M 672 296 C 672 296 663 310 663 316 A 9 9 0 1 0 681 316 C 681 310 672 296 672 296 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M 722 304 C 722 304 713 318 713 324 A 9 9 0 1 0 731 324 C 731 318 722 304 722 304 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M 774 300 C 774 300 765 314 765 320 A 9 9 0 1 0 783 320 C 783 314 774 300 774 300 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M 822 294 C 822 294 813 308 813 314 A 9 9 0 1 0 831 314 C 831 308 822 294 822 294 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+      </g>
+      
+      <g class="raindrop-fall">
+        <path d="M 696 352 C 696 352 687 366 687 372 A 9 9 0 1 0 705 372 C 705 366 696 352 696 352 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M 750 356 C 750 356 741 370 741 376 A 9 9 0 1 0 759 376 C 759 370 750 356 750 356 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+        <path d="M 802 350 C 802 350 793 364 793 370 A 9 9 0 1 0 811 370 C 811 364 802 350 802 350 Z" fill="#63aee8" stroke="#4a3b2f" stroke-width="2.6" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="radar-monitor">
+    
+    <g>
+      <rect x="884" y="102" width="382" height="48" rx="23" ry="23" fill="#fffcf5" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+      <text x="1075" y="134" text-anchor="middle" class="label-text">雷達地圖：哪裡在下雨？往哪裡走？</text>
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 995 478 L 1155 478 L 1146 466 L 1004 466 Z" fill="#8b7b6c" />
+      
+      <rect x="1052" y="426" width="46" height="42" fill="#78685a" />
+      
+      <rect x="906" y="168" width="338" height="258" rx="18" ry="18" fill="#847466" />
+      
+      <rect x="926" y="186" width="298" height="208" rx="10" ry="10" fill="#e1eff2" />
+    </g>
+
+    
+    <g clip-path="url(#screen-clip)">
+      
+      <path d="M 945 394 Q 952 330 976 285 Q 992 245 1030 220 Q 1072 198 1126 196 Q 1168 202 1172 246 Q 1164 294 1140 338 Q 1118 372 1094 394 Z" fill="#e4ecd4" stroke="#9aa38c" stroke-width="2.5" filter="url(#crayon-fill)" />
+
+      
+      <g stroke="#7a8c7e" stroke-width="1.2" opacity="0.35">
+        <line x1="926" y1="228" x2="1224" y2="228" />
+        <line x1="926" y1="270" x2="1224" y2="270" />
+        <line x1="926" y1="312" x2="1224" y2="312" />
+        <line x1="926" y1="354" x2="1224" y2="354" />
+        <line x1="985" y1="186" x2="985" y2="394" />
+        <line x1="1045" y1="186" x2="1045" y2="394" />
+        <line x1="1105" y1="186" x2="1105" y2="394" />
+        <line x1="1165" y1="186" x2="1165" y2="394" />
+      </g>
+
+      
+      <g class="rain-zone-group">
+        
+        <g class="rain-green" filter="url(#crayon-fill)">
+          <path d="M 994 296 Q 1004 260 1044 256 Q 1088 254 1098 286 Q 1106 324 1072 342 Q 1030 354 1002 332 Q 988 316 994 296 Z" fill="#62bd69" stroke="#4a3b2f" stroke-width="2.2" />
+        </g>
+
+        
+        <g class="rain-yellow" filter="url(#crayon-fill)">
+          <path d="M 1014 296 Q 1022 272 1048 270 Q 1078 270 1084 292 Q 1088 316 1064 326 Q 1036 332 1018 316 Q 1010 306 1014 296 Z" fill="#f2c938" stroke="#4a3b2f" stroke-width="2" />
+        </g>
+
+        
+        <g class="rain-red" filter="url(#crayon-fill)">
+          <path d="M 1034 295 Q 1040 282 1056 282 Q 1070 284 1072 296 Q 1072 308 1058 312 Q 1040 312 1034 295 Z" fill="#e35444" stroke="#4a3b2f" stroke-width="2" />
+        </g>
+
+        
+        <g class="rain-arrow" filter="url(#hand-drawn)">
+          <line x1="1062" y1="288" x2="1114" y2="244" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" />
+          <line x1="1062" y1="288" x2="1114" y2="244" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+          <path d="M 1096 242 L 1118 240 L 1114 262" fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 1096 242 L 1118 240 L 1114 262" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+
+      
+      <g>
+        <rect x="1148" y="194" width="68" height="30" rx="10" ry="10" fill="#fffcf5" opacity="0.9" stroke="#4a3b2f" stroke-width="2" />
+        <text x="1182" y="215" text-anchor="middle" class="compass-text">東北 ↗</text>
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="906" y="168" width="338" height="258" rx="18" ry="18" class="ink-line" stroke-width="4.5" />
+      <rect x="926" y="186" width="298" height="208" rx="10" ry="10" class="ink-line" stroke-width="3.5" />
+      
+      <circle cx="1075" cy="410" r="5" fill="#7ac97e" stroke="#4a3b2f" stroke-width="2" />
+      
+      <path d="M 1052 426 L 1052 466" class="ink-line" stroke-width="4" />
+      <path d="M 1098 426 L 1098 466" class="ink-line" stroke-width="4" />
+      <path d="M 994 478 L 1004 466 L 1146 466 L 1156 478 Z" class="ink-line" stroke-width="4" />
+    </g>
+
+    
+    <g>
+      <rect x="914" y="494" width="322" height="38" rx="18" ry="18" fill="#fffcf5" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <circle cx="944" cy="513" r="8" fill="#62bd69" stroke="#4a3b2f" stroke-width="2" filter="url(#crayon-fill)" />
+      <text x="958" y="519" class="small-label">小雨</text>
+      
+      <circle cx="1038" cy="513" r="8" fill="#f2c938" stroke="#4a3b2f" stroke-width="2" filter="url(#crayon-fill)" />
+      <text x="1052" y="519" class="small-label">中雨</text>
+      
+      <circle cx="1132" cy="513" r="8" fill="#e35444" stroke="#4a3b2f" stroke-width="2" filter="url(#crayon-fill)" />
+      <text x="1146" y="519" class="small-label">大雨</text>
+    </g>
+  </g>
+</svg>

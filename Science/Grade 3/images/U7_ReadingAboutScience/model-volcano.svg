@@ -1,0 +1,474 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="100%" role="img" aria-label="火山模型爆發了！三年級自然科學實驗說明動圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0.35 0    0    0 0.58
+        0    0.30 0    0 0.52
+        0    0    0.22 0 0.42
+        0    0    0    0.055 0" in="noise" result="warmNoise" />
+      <feComposite in="warmNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" seed="21" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="B" result="roughFill" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.94 0" in="roughFill" />
+    </filter>
+
+    
+    <clipPath id="crater-pocket-clip">
+      <path d="M 326 306 C 324 334, 336 376, 372 378 C 408 380, 420 336, 416 306 Z" />
+    </clipPath>
+
+    
+    <clipPath id="flask-liquid-clip">
+      <path d="M 196 164 L 222 164 L 234 218 L 266 266 C 272 275, 266 286, 254 286 L 164 286 C 152 286, 146 275, 152 266 L 184 218 Z" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .subtitle-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #9b3526;
+    }
+    .label-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .label-text-small {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .step-header {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      fill: #4a3b2f;
+    }
+    .step-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .step-note {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #6d5847;
+    }
+
+    /* 動畫設定：總循環 9.5 秒，每段動作後停頓約 0.5 秒 */
+    #flask-hand-group {
+      transform-box: view-box;
+      transform-origin: 255px 245px;
+      animation: tiltFlask 9.5s ease-in-out infinite;
+    }
+
+    #vinegar-stream {
+      transform-box: view-box;
+      transform-origin: 298px 256px;
+      animation: pourVinegar 9.5s ease-in-out infinite;
+    }
+
+    #foam-mid-group {
+      transform-box: view-box;
+      transform-origin: 368px 312px;
+      animation: eruptMidFoam 9.5s ease-in-out infinite;
+    }
+
+    #foam-lower-group {
+      transform-box: view-box;
+      transform-origin: 368px 405px;
+      animation: flowLowerFoam 9.5s ease-in-out infinite;
+    }
+
+    /* 1. 燒瓶傾斜倒入，停頓後回正 */
+    @keyframes tiltFlask {
+      0%, 5% {
+        transform: rotate(38deg) translate(-28px, -24px);
+      }
+      19%, 56% {
+        transform: rotate(0deg) translate(0px, 0px);
+      }
+      74%, 100% {
+        transform: rotate(38deg) translate(-28px, -24px);
+      }
+    }
+
+    /* 2. 紅色醋液在傾斜到位後流出，倒完停止 */
+    @keyframes pourVinegar {
+      0%, 17% {
+        opacity: 0;
+        transform: scaleY(0.15);
+      }
+      22%, 50% {
+        opacity: 0.96;
+        transform: scaleY(1);
+      }
+      56%, 100% {
+        opacity: 0;
+        transform: scaleY(0.15);
+      }
+    }
+
+    /* 3. 倒醋後 0.5 秒（約 27% 處）紅色泡泡從火山口冒起、膨脹至山坡一半，之後慢慢變小消失 */
+    @keyframes eruptMidFoam {
+      0%, 27% {
+        opacity: 0;
+        transform: scale(0.22);
+      }
+      42%, 67% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      85%, 100% {
+        opacity: 0;
+        transform: scale(0.18);
+      }
+    }
+
+    /* 4. 泡泡繼續沿山坡流下，流到烤盤上，停頓 0.5 秒後慢慢縮小消失 */
+    @keyframes flowLowerFoam {
+      0%, 38% {
+        opacity: 0;
+        transform: scaleY(0.12) scaleX(0.75);
+      }
+      55%, 63% {
+        opacity: 1;
+        transform: scaleY(1) scaleX(1);
+      }
+      82%, 100% {
+        opacity: 0;
+        transform: scaleY(0.1) scaleX(0.7);
+      }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="header-section">
+    <text x="48" y="68" class="title-text">火山模型爆發了！</text>
+    <g filter="url(#hand-wobble)">
+      <rect x="46" y="84" width="484" height="36" rx="16" fill="#f7e3d4" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="64" y="109" class="subtitle-text">泡泡從火山口流下來，就像熔岩一樣</text>
+  </g>
+
+  
+  <g id="baking-tray">
+    
+    <ellipse cx="370" cy="586" rx="285" ry="13" fill="#e5dac7" filter="url(#crayon-wash)" />
+    
+    <g filter="url(#crayon-wash)">
+      
+      <path d="M 88 534 L 114 578 C 118 584, 126 586, 136 586 L 604 586 C 614 586, 622 584, 626 578 L 652 534 Z" fill="#9fb0bc" />
+      
+      <ellipse cx="370" cy="536" rx="282" ry="26" fill="#cad6de" />
+    </g>
+    
+    <g filter="url(#hand-wobble)">
+      <path d="M 88 534 L 114 578 C 118 584, 126 586, 136 586 L 604 586 C 614 586, 622 584, 626 578 L 652 534" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="370" cy="535" rx="282" ry="25" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    </g>
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="572" y="546" width="66" height="30" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.6" />
+    </g>
+    <text x="587" y="567" class="label-text-small">烤盤</text>
+  </g>
+
+  
+  <g id="volcano-body">
+    
+    <g filter="url(#crayon-wash)">
+      
+      <path d="M 148 544 C 185 495, 245 415, 304 306 C 325 296, 415 296, 436 306 C 495 415, 555 495, 592 544 C 520 558, 220 558, 148 544 Z" fill="#a56e43" />
+      
+      <path d="M 162 541 C 198 492, 252 414, 308 308 L 330 310 C 292 412, 255 490, 225 546 Z" fill="#bc8456" opacity="0.72" />
+      
+      <path d="M 432 308 C 488 414, 545 492, 584 542 C 550 549, 515 552, 488 552 C 468 485, 442 405, 416 312 Z" fill="#84532e" opacity="0.65" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <path d="M 148 544 C 186 494, 246 414, 304 306" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 436 306 C 494 414, 554 494, 592 544" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 148 544 C 235 558, 505 558, 592 544" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M 225 478 C 242 474, 258 477, 272 482" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" opacity="0.55" />
+      <path d="M 472 465 C 488 461, 504 464, 518 470" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" opacity="0.55" />
+      <path d="M 255 415 C 268 412, 280 414, 290 418" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" opacity="0.5" />
+    </g>
+
+    
+    <g id="volcano-cutaway">
+      
+      <g filter="url(#crayon-wash)">
+        <path d="M 312 304 L 312 384 C 312 396, 336 402, 372 402 C 408 402, 430 396, 430 384 L 430 304 C 405 312, 335 312, 312 304 Z" fill="#cfa074" />
+        
+        <path d="M 326 306 C 324 334, 336 376, 372 378 C 408 380, 420 336, 416 306 Z" fill="#6b4226" />
+      </g>
+
+      
+      <g clip-path="url(#crater-pocket-clip)">
+        <path d="M 322 350 C 338 342, 355 344, 372 341 C 388 338, 405 343, 422 350 L 422 386 L 322 386 Z" fill="#fffdf8" />
+        <path d="M 326 358 C 345 352, 362 355, 378 352 C 394 349, 408 354, 418 360 L 418 386 L 326 386 Z" fill="#f3ece0" />
+        
+        <circle cx="352" cy="356" r="1.8" fill="#c7b9a5" />
+        <circle cx="372" cy="351" r="2" fill="#c7b9a5" />
+        <circle cx="390" cy="357" r="1.7" fill="#c7b9a5" />
+        <circle cx="363" cy="365" r="1.8" fill="#c7b9a5" />
+        <circle cx="383" cy="366" r="1.6" fill="#c7b9a5" />
+      </g>
+
+      
+      <g filter="url(#hand-wobble)">
+        
+        <ellipse cx="370" cy="305" rx="64" ry="13" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        
+        <path d="M 312 306 L 312 384 C 312 396, 336 402, 372 402 C 408 402, 430 396, 430 384 L 430 306" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+        
+        <path d="M 326 307 C 324 334, 336 376, 372 378 C 408 380, 420 336, 416 307" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+        
+        <path d="M 332 349 C 348 343, 360 344, 372 341 C 385 339, 398 343, 411 349" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="foam-lower-group" opacity="0">
+    <g filter="url(#crayon-wash)">
+      
+      <path d="M 244 398 C 224 432, 198 475, 174 518 C 162 534, 172 548, 198 548 C 224 548, 240 538, 236 520 C 244 484, 260 442, 274 404 Z" fill="#e54838" />
+      
+      <path d="M 468 415 C 492 448, 520 486, 546 520 C 558 536, 546 548, 520 548 C 494 548, 480 538, 484 522 C 474 488, 456 452, 442 420 Z" fill="#e54838" />
+      
+      <circle cx="204" cy="528" r="13" fill="#f37c6d" />
+      <circle cx="186" cy="534" r="10" fill="#f37c6d" />
+      <circle cx="222" cy="533" r="9" fill="#f37c6d" />
+      <circle cx="516" cy="528" r="13" fill="#f37c6d" />
+      <circle cx="534" cy="534" r="10" fill="#f37c6d" />
+      <circle cx="498" cy="533" r="9" fill="#f37c6d" />
+    </g>
+    <g filter="url(#hand-wobble)">
+      <path d="M 244 398 C 224 432, 198 475, 174 518 C 162 534, 172 548, 198 548 C 224 548, 240 538, 236 520 C 244 484, 260 442, 274 404" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+      <path d="M 468 415 C 492 448, 520 486, 546 520 C 558 536, 546 548, 520 548 C 494 548, 480 538, 484 522 C 474 488, 456 452, 442 420" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="foam-mid-group">
+    <g filter="url(#crayon-wash)">
+      
+      <path d="M 304 306
+               C 292 292, 304 272, 324 274
+               C 332 258, 358 254, 372 266
+               C 388 254, 414 258, 422 276
+               C 442 276, 452 294, 440 310
+               C 458 342, 476 378, 488 412
+               C 492 424, 480 432, 468 426
+               C 458 434, 444 428, 444 414
+               C 436 382, 424 344, 414 316
+               C 394 310, 348 310, 326 316
+               C 308 352, 286 392, 268 424
+               C 260 436, 244 432, 242 418
+               C 230 422, 220 410, 228 396
+               C 252 362, 280 330, 304 306 Z" fill="#e84938" />
+
+      
+      <circle cx="332" cy="284" r="14" fill="#f58374" />
+      <circle cx="372" cy="276" r="16" fill="#f58374" />
+      <circle cx="410" cy="286" r="13" fill="#f58374" />
+      <circle cx="284" cy="348" r="12" fill="#f58374" />
+      <circle cx="256" cy="394" r="11" fill="#f58374" />
+      <circle cx="448" cy="358" r="12" fill="#f58374" />
+      <circle cx="468" cy="402" r="11" fill="#f58374" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <path d="M 304 306
+               C 292 292, 304 272, 324 274
+               C 332 258, 358 254, 372 266
+               C 388 254, 414 258, 422 276
+               C 442 276, 452 294, 440 310
+               C 458 342, 476 378, 488 412
+               C 492 424, 480 432, 468 426
+               C 458 434, 444 428, 444 414
+               C 436 382, 424 344, 414 316
+               C 394 310, 348 310, 326 316
+               C 308 352, 286 392, 268 424
+               C 260 436, 244 432, 242 418
+               C 230 422, 220 410, 228 396
+               C 252 362, 280 330, 304 306 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <path d="M 326 286 C 332 278, 342 278, 346 285" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 365 278 C 372 270, 382 271, 386 278" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 272 362 C 278 356, 286 358, 288 365" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 446 370 C 452 364, 460 366, 462 373" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="vinegar-stream" opacity="0.96">
+    <g filter="url(#crayon-wash)">
+      <path d="M 294 252 C 318 260, 340 278, 352 318 L 362 318 C 350 274, 326 254, 299 246 Z" fill="#d93829" />
+    </g>
+    <g filter="url(#hand-wobble)">
+      <path d="M 295 251 C 319 259, 341 278, 353 317" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M 299 247 C 325 255, 348 274, 360 317" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="flask-hand-group">
+    
+    <g transform="translate(238, 224) rotate(48) translate(-209, -225)">
+      
+      <g filter="url(#crayon-wash)">
+        <path d="M 194 142 L 224 142 L 224 186 L 268 266 C 275 278, 267 290, 253 290 L 165 290 C 151 290, 143 278, 150 266 L 194 186 Z" fill="#e7f3f7" opacity="0.82" />
+      </g>
+
+      
+      <g clip-path="url(#flask-liquid-clip)" filter="url(#crayon-wash)">
+        <rect x="130" y="216" width="160" height="90" transform="rotate(-48 209 245)" fill="#dc3b2c" />
+        <rect x="130" y="216" width="160" height="10" transform="rotate(-48 209 245)" fill="#f06b5d" />
+      </g>
+
+      
+      <g filter="url(#hand-wobble)">
+        
+        <path d="M 190 206 L 164 256" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+        
+        <rect x="190" y="136" width="38" height="9" rx="4" fill="#d9ebf2" stroke="#4a3b2f" stroke-width="3.2" />
+        
+        <path d="M 194 145 L 194 186 L 150 266 C 143 278, 151 290, 165 290 L 253 290 C 267 290, 275 278, 268 266 L 224 186 L 224 145" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      </g>
+
+      
+      <g id="holding-hand">
+        <g filter="url(#crayon-wash)">
+          
+          <path d="M 142 156 L 188 156 C 198 156, 204 164, 204 176 C 204 188, 196 196, 184 196 L 142 196 Z" fill="#e5b186" />
+          
+          <path d="M 112 150 L 148 150 L 148 202 L 112 202 Z" fill="#5e8fb8" />
+          
+          <rect x="196" y="154" width="36" height="11" rx="5.5" fill="#e5b186" />
+          <rect x="198" y="165" width="38" height="11" rx="5.5" fill="#e5b186" />
+          <rect x="196" y="176" width="36" height="11" rx="5.5" fill="#e5b186" />
+          <rect x="192" y="187" width="32" height="10" rx="5" fill="#e5b186" />
+        </g>
+        <g filter="url(#hand-wobble)">
+          
+          <path d="M 114 150 L 148 150 L 148 202 L 114 202" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          
+          <path d="M 148 156 L 188 156 C 196 156, 200 160, 200 165" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M 148 196 L 186 196 C 194 196, 198 192, 198 188" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+          
+          <rect x="196" y="154" width="36" height="11" rx="5.5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+          <rect x="198" y="165" width="38" height="11" rx="5.5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+          <rect x="196" y="176" width="36" height="11" rx="5.5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+          <rect x="192" y="187" width="32" height="10" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  
+  <g id="label-vinegar">
+    <g filter="url(#hand-wobble)">
+      <rect x="44" y="150" width="136" height="44" rx="18" fill="#fde4e1" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <path d="M 145 196 C 154 214, 168 225, 188 228" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 178 220 L 190 228 L 178 235" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="62" y="179" class="label-text">紅色的醋</text>
+  </g>
+
+  
+  <g id="label-baking-soda">
+    <g filter="url(#hand-wobble)">
+      <rect x="526" y="348" width="138" height="44" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <path d="M 524 370 C 482 370, 444 368, 402 365" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 414 358 L 400 365 L 413 373" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="545" y="377" class="label-text">小蘇打粉</text>
+  </g>
+
+  
+  <g id="label-foam-lava">
+    <g filter="url(#hand-wobble)">
+      <rect x="38" y="366" width="194" height="68" rx="20" fill="#fde4e1" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <path d="M 234 396 C 248 395, 258 392, 268 386" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 256 383 L 270 385 L 262 396" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="55" y="395" class="label-text">泡泡像熔岩一樣</text>
+    <text x="55" y="422" class="label-text">流下來</text>
+  </g>
+
+  
+  <g id="steps-panel">
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="738" y="42" width="322" height="552" rx="24" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <path d="M 762 104 C 845 101, 955 106, 1036 103" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+      
+      <rect x="760" y="124" width="278" height="62" rx="16" fill="#f7efe2" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="760" y="204" width="278" height="62" rx="16" fill="#f7efe2" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="760" y="284" width="278" height="62" rx="16" fill="#f7efe2" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="760" y="364" width="278" height="62" rx="16" fill="#f7efe2" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <rect x="760" y="444" width="278" height="68" rx="16" fill="#fde4e1" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <text x="846" y="84" class="step-header">實驗步驟</text>
+
+    <text x="780" y="163" class="step-text">① 做火山</text>
+    <text x="780" y="243" class="step-text">② 挖火山口</text>
+    <text x="780" y="323" class="step-text">③ 放小蘇打粉</text>
+    <text x="780" y="403" class="step-text">④ 混合醋和紅色色素</text>
+    <text x="780" y="486" class="step-text" fill="#9b3526">⑤ 倒進去，退後！</text>
+
+    
+    <text x="766" y="556" class="step-note">小提醒：約 6 大匙小蘇打粉 + 1 杯醋</text>
+  </g>
+</svg>

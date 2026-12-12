@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.53
+        0 0 0 0.07 0" in="noise" result="coloredNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="7" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="5" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="gentle-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="9" result="smallNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="smallNoise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="earth-clip">
+      <circle cx="595" cy="340" r="119" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="640" filter="url(#paper-grain)" />
+
+  
+  <text x="48" y="56" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1">地球：物質封閉、能量開放</text>
+
+  
+  <g id="sun-group">
+    
+    <g filter="url(#hand-wobble)" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" fill="#f7be38">
+      <polygon points="130,235 121,210 139,210" />
+      <polygon points="82,250 61,232 76,221" />
+      <polygon points="48,295 22,288 30,272" />
+      <polygon points="44,348 18,354 20,336" />
+      <polygon points="62,398 40,415 53,427" />
+      <polygon points="108,425 99,451 117,453" />
+      <polygon points="162,422 169,448 184,439" />
+      <polygon points="182,252 201,232 211,246" />
+    </g>
+
+    
+    <circle cx="134" cy="338" r="85" fill="#ffd662" filter="url(#crayon-fill)" />
+    
+    <circle cx="130" cy="335" r="86" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-wobble)" />
+
+    
+    <circle cx="111" cy="323" r="5" fill="#4a3b2f" />
+    <circle cx="149" cy="323" r="5" fill="#4a3b2f" />
+    <ellipse cx="98" cy="338" rx="8" ry="5" fill="#f29563" opacity="0.65" />
+    <ellipse cx="162" cy="338" rx="8" ry="5" fill="#f29563" opacity="0.65" />
+    <path d="M 115 344 Q 130 359 145 344" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="energy-in-arrows" filter="url(#hand-wobble)">
+    
+    <path d="M 235 268 Q 262.5 252 290 268 T 345 268 T 400 268 L 400 255 L 438 275 L 400 295 L 400 282 Q 372.5 266 345 282 T 290 282 T 235 282 Z" fill="#ffd24c" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 225 328 Q 252.5 312 280 328 T 335 328 T 390 328 L 390 315 L 428 335 L 390 355 L 390 342 Q 362.5 326 335 342 T 280 342 T 225 342 Z" fill="#ffd24c" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 235 388 Q 262.5 372 290 388 T 345 388 T 400 388 L 400 375 L 438 395 L 400 415 L 400 402 Q 372.5 386 345 402 T 290 402 T 235 402 Z" fill="#ffd24c" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="energy-in-label">
+    <rect x="150" y="132" width="328" height="58" rx="18" ry="18" fill="#fff8df" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+    <path d="M 314 190 L 314 234" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="5,5" filter="url(#gentle-wobble)" />
+    <text x="314" y="169" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">能量輸入（energy in）：陽光</text>
+  </g>
+
+  
+  <g id="earth-group">
+    
+    <circle cx="598" cy="342" r="154" fill="#cde9f9" filter="url(#crayon-fill)" />
+    <circle cx="595" cy="340" r="155" fill="none" stroke="#6aaed6" stroke-width="3.5" stroke-dasharray="10,7" filter="url(#hand-wobble)" />
+
+    
+    <circle cx="598" cy="343" r="119" fill="#63add7" filter="url(#crayon-fill)" />
+
+    
+    <g clip-path="url(#earth-clip)" filter="url(#hand-wobble)">
+      
+      <path d="M 505 265 Q 535 255 552 278 Q 565 302 548 325 Q 532 342 545 368 Q 556 392 532 415 Q 508 422 496 392 Q 485 352 492 310 Z" fill="#84b96c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 605 245 Q 645 238 682 265 Q 702 292 688 322 Q 668 338 642 328 Q 618 322 604 302 Q 590 278 605 245 Z" fill="#84b96c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 638 365 Q 668 358 685 378 Q 692 402 670 416 Q 644 420 632 400 Q 624 380 638 365 Z" fill="#84b96c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    </g>
+
+    
+    <circle cx="595" cy="340" r="120" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-wobble)" />
+  </g>
+
+  
+  <g id="energy-out-arrows" filter="url(#hand-wobble)">
+    
+    <g transform="translate(696, 255) rotate(-32)">
+      <path d="M 0 -6 Q 22 -20 44 -6 T 88 -6 L 88 -18 L 124 0 L 88 18 L 88 6 Q 66 -8 44 6 T 0 6 Z" fill="#ee6c44" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+    
+    <g transform="translate(722, 294) rotate(-32)">
+      <path d="M 0 -6 Q 22 -20 44 -6 T 88 -6 L 88 -18 L 124 0 L 88 18 L 88 6 Q 66 -8 44 6 T 0 6 Z" fill="#ee6c44" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="energy-out-label">
+    <rect x="556" y="72" width="388" height="58" rx="18" ry="18" fill="#ffece3" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+    <path d="M 762 130 L 784 176" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="5,5" filter="url(#gentle-wobble)" />
+    <text x="750" y="109" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">能量輸出（energy out）：熱回到太空</text>
+  </g>
+
+  
+  
+  <g id="meteorite-group" filter="url(#gentle-wobble)">
+    
+    <path d="M 392 496 Q 396 476 416 475 Q 435 478 440 495 Q 441 513 422 519 Q 400 520 392 496 Z" fill="#9d8873" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <ellipse cx="410" cy="491" rx="5" ry="4" fill="#7d6a58" />
+    <ellipse cx="424" cy="504" rx="4" ry="3" fill="#7d6a58" />
+    
+    <path d="M 447 472 L 478 447" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <polygon points="487,440 470,443 479,455" fill="#4a3b2f" />
+  </g>
+
+  
+  <g id="space-probe-group" filter="url(#gentle-wobble)">
+    
+    <path d="M 702 435 L 732 459" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <polygon points="741,466 724,463 733,451" fill="#4a3b2f" />
+
+    
+    <g transform="translate(776, 492) rotate(38)">
+      
+      <rect x="-34" y="-7" width="22" height="14" rx="2" fill="#5e96ce" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="-23" y1="-7" x2="-23" y2="7" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="12" y="-7" width="22" height="14" rx="2" fill="#5e96ce" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="23" y1="-7" x2="23" y2="7" stroke="#4a3b2f" stroke-width="2" />
+      
+      <rect x="-12" y="-11" width="24" height="22" rx="4" fill="#e5edf4" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M -9 11 Q 0 21 9 11" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="0" y1="16" x2="0" y2="23" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="matter-label">
+    <rect x="462" y="555" width="268" height="54" rx="18" ry="18" fill="#f4ecda" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+    
+    <path d="M 462 574 L 428 524" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5,5" filter="url(#gentle-wobble)" />
+    <path d="M 730 574 L 762 524" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5,5" filter="url(#gentle-wobble)" />
+    <text x="596" y="590" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">只有很少的物質進出</text>
+  </g>
+
+  
+  <g id="summary-card">
+    
+    <rect x="890" y="250" width="284" height="216" rx="22" ry="22" fill="#efe3c8" />
+    
+    <rect x="885" y="245" width="284" height="216" rx="22" ry="22" fill="#fffdf8" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-wobble)" />
+
+    
+    <g id="lock-icon" filter="url(#gentle-wobble)">
+      <path d="M 918 301 L 918 291 A 10 10 0 0 1 938 291 L 938 301" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <rect x="912" y="300" width="32" height="25" rx="5" ry="5" fill="#f3b94b" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="928" cy="310" r="3" fill="#4a3b2f" />
+      <line x1="928" y1="312" x2="928" y2="318" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    <text x="958" y="319" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">物質：幾乎封閉</text>
+
+    
+    <path d="M 908 353 L 1146 353" fill="none" stroke="#d4c5ab" stroke-width="2.5" stroke-dasharray="6,6" filter="url(#gentle-wobble)" />
+
+    
+    <g id="double-arrow-icon" filter="url(#gentle-wobble)">
+      <path d="M 907 398 L 920 386 L 920 393 L 936 393 L 936 386 L 949 398 L 936 410 L 936 403 L 920 403 L 920 410 Z" fill="#ee6c44" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <text x="958" y="407" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">能量：開放</text>
+  </g>
+</svg>

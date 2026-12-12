@@ -1,0 +1,353 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="auto" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="4" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="9" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="15" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <g id="icon-sprout">
+      
+      <path d="M 0 12 Q -1 3 0 -4" fill="none" stroke="#367a32" stroke-width="3.2" stroke-linecap="round" />
+      
+      <path d="M 0 1 C -9 -6 -15 -2 -12 5 C -9 9 -3 6 0 1 Z" fill="#6dc464" stroke="#367a32" stroke-width="2" stroke-linejoin="round" />
+      
+      <path d="M 0 -2 C 9 -9 15 -5 12 2 C 9 6 3 3 0 -2 Z" fill="#82d479" stroke="#367a32" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    <g id="icon-seed">
+      <ellipse cx="0" cy="2" rx="6" ry="4.8" fill="#8c6239" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="640" fill="#dfd2b8" opacity="0.22" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="32" y="21" width="1138" height="82" rx="22" fill="#f5e9d0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="30" y="19" width="1140" height="84" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  
+  <text x="58" y="55" font-size="28" font-weight="800" fill="#4a3b2f">兩個實驗區的向日葵長多高？</text>
+  <text x="58" y="86" font-size="18" font-weight="700" fill="#6b4e35">把表格裡的數字畫成圖，就看得出「壤土區」發芽比較多、長得比較高！</text>
+
+  
+  <g transform="translate(1112, 61)">
+    <circle cx="0" cy="0" r="32" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    
+    <g filter="url(#hand-ink)">
+      <path d="M -17 -4 C -19 -18 -9 -24 0 -24 C 10 -24 19 -18 17 -4 C 19 2 16 8 13 10 L -13 10 C -16 8 -19 2 -17 -4 Z" fill="#3b2a1e" />
+      <circle cx="0" cy="1" r="13" fill="#d99b6c" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M -13 -3 C -8 -11 7 -11 13 -3" fill="#3b2a1e" stroke="#4a3b2f" stroke-width="2" />
+      
+      <circle cx="-4.5" cy="0" r="1.7" fill="#4a3b2f" />
+      <circle cx="4.5" cy="0" r="1.7" fill="#4a3b2f" />
+      <path d="M -4 5.5 Q 0 9.5 4 5.5" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      
+      <path d="M -12 22 C -10 15 10 15 12 22" fill="#5da657" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="32" y="120" width="398" height="496" rx="24" fill="#fffaf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="30" y="118" width="400" height="498" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  <text x="230" y="152" text-anchor="middle" font-size="20" font-weight="800" fill="#4a3b2f">每區 15 顆種子，有幾顆發芽？</text>
+
+  
+  <text x="52" y="191" font-size="18" font-weight="800" fill="#2c6328">實驗區 1（壤土）</text>
+  <g filter="url(#crayon-fill)">
+    <rect x="278" y="170" width="130" height="30" rx="14" fill="#cbe8c5" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="277" y="169" width="131" height="31" rx="14" fill="none" stroke="#367a32" stroke-width="2.6" />
+  </g>
+  <text x="342.5" y="191" text-anchor="middle" font-size="16" font-weight="800" fill="#1f4f1c">12／15 發芽</text>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="55" y="210" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="127" y="210" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="199" y="210" width="63" height="43" rx="10" fill="#f3ece0" />
+    <rect x="271" y="210" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="343" y="210" width="63" height="43" rx="10" fill="#e5f3e0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="54" y="209" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="126" y="209" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="198" y="209" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="270" y="209" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="342" y="209" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <use href="#icon-sprout" x="86" y="232" />
+    <use href="#icon-sprout" x="158" y="232" />
+    <use href="#icon-seed" x="230" y="231" />
+    <use href="#icon-sprout" x="302" y="232" />
+    <use href="#icon-sprout" x="374" y="232" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="55" y="261" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="127" y="261" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="199" y="261" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="271" y="261" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="343" y="261" width="63" height="43" rx="10" fill="#f3ece0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="54" y="260" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="126" y="260" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="198" y="260" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="270" y="260" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="342" y="260" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <use href="#icon-sprout" x="86" y="283" />
+    <use href="#icon-sprout" x="158" y="283" />
+    <use href="#icon-sprout" x="230" y="283" />
+    <use href="#icon-sprout" x="302" y="283" />
+    <use href="#icon-seed" x="374" y="282" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="55" y="312" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="127" y="312" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="199" y="312" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="271" y="312" width="63" height="43" rx="10" fill="#e5f3e0" />
+    <rect x="343" y="312" width="63" height="43" rx="10" fill="#f3ece0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="54" y="311" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="126" y="311" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="198" y="311" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="270" y="311" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="342" y="311" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <use href="#icon-sprout" x="86" y="334" />
+    <use href="#icon-sprout" x="158" y="334" />
+    <use href="#icon-sprout" x="230" y="334" />
+    <use href="#icon-sprout" x="302" y="334" />
+    <use href="#icon-seed" x="374" y="333" />
+  </g>
+
+  
+  <text x="52" y="395" font-size="18" font-weight="800" fill="#9c4814">實驗區 2（砂質土）</text>
+  <g filter="url(#crayon-fill)">
+    <rect x="286" y="374" width="122" height="30" rx="14" fill="#fde0c5" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="285" y="373" width="123" height="31" rx="14" fill="none" stroke="#c45c1c" stroke-width="2.6" />
+  </g>
+  <text x="346.5" y="395" text-anchor="middle" font-size="16" font-weight="800" fill="#823508">8／15 發芽</text>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="55" y="414" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="127" y="414" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="199" y="414" width="63" height="43" rx="10" fill="#f3ece0" />
+    <rect x="271" y="414" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="343" y="414" width="63" height="43" rx="10" fill="#f3ece0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="54" y="413" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="126" y="413" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="198" y="413" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="270" y="413" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="342" y="413" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <use href="#icon-sprout" x="86" y="436" />
+    <use href="#icon-sprout" x="158" y="436" />
+    <use href="#icon-seed" x="230" y="435" />
+    <use href="#icon-sprout" x="302" y="436" />
+    <use href="#icon-seed" x="374" y="435" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="55" y="465" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="127" y="465" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="199" y="465" width="63" height="43" rx="10" fill="#f3ece0" />
+    <rect x="271" y="465" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="343" y="465" width="63" height="43" rx="10" fill="#f3ece0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="54" y="464" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="126" y="464" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="198" y="464" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="270" y="464" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="342" y="464" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <use href="#icon-sprout" x="86" y="487" />
+    <use href="#icon-sprout" x="158" y="487" />
+    <use href="#icon-seed" x="230" y="486" />
+    <use href="#icon-sprout" x="302" y="487" />
+    <use href="#icon-seed" x="374" y="486" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="55" y="516" width="63" height="43" rx="10" fill="#f3ece0" />
+    <rect x="127" y="516" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="199" y="516" width="63" height="43" rx="10" fill="#f3ece0" />
+    <rect x="271" y="516" width="63" height="43" rx="10" fill="#fdf0e2" />
+    <rect x="343" y="516" width="63" height="43" rx="10" fill="#f3ece0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="54" y="515" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="126" y="515" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="198" y="515" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="270" y="515" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="342" y="515" width="64" height="44" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <use href="#icon-seed" x="86" y="537" />
+    <use href="#icon-sprout" x="158" y="538" />
+    <use href="#icon-seed" x="230" y="537" />
+    <use href="#icon-sprout" x="302" y="538" />
+    <use href="#icon-seed" x="374" y="537" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <use href="#icon-sprout" x="148" y="586" />
+    <use href="#icon-seed" x="258" y="585" />
+  </g>
+  <text x="168" y="593" font-size="16" font-weight="700" fill="#4a3b2f">發芽</text>
+  <text x="274" y="593" font-size="16" font-weight="700" fill="#4a3b2f">沒發芽</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="450" y="120" width="720" height="496" rx="24" fill="#fffaf0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="448" y="118" width="722" height="498" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  
+  <text x="832" y="152" text-anchor="middle" font-size="20" font-weight="800" fill="#4a3b2f">第 15 天到第 22 天的平均莖高變化</text>
+  <text x="466" y="176" font-size="16" font-weight="800" fill="#4a3b2f">平均莖高（公分）</text>
+
+  
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <line x1="538" y1="192" x2="1055" y2="192" stroke="#cbbba4" stroke-width="2" stroke-dasharray="7 6" />
+    <line x1="538" y1="277" x2="1055" y2="277" stroke="#cbbba4" stroke-width="2" stroke-dasharray="7 6" />
+    <line x1="538" y1="362" x2="1055" y2="362" stroke="#cbbba4" stroke-width="2" stroke-dasharray="7 6" />
+    <line x1="538" y1="447" x2="1055" y2="447" stroke="#cbbba4" stroke-width="2" stroke-dasharray="7 6" />
+
+    
+    <line x1="538" y1="186" x2="538" y2="532" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="538" y1="532" x2="1062" y2="532" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <line x1="531" y1="192" x2="538" y2="192" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="531" y1="277" x2="538" y2="277" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="531" y1="362" x2="538" y2="362" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="531" y1="447" x2="538" y2="447" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <line x1="538" y1="532" x2="538" y2="540" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="611" y1="532" x2="611" y2="540" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="684" y1="532" x2="684" y2="540" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="757" y1="532" x2="757" y2="540" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="830" y1="532" x2="830" y2="540" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="903" y1="532" x2="903" y2="540" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="976" y1="532" x2="976" y2="540" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="1049" y1="532" x2="1049" y2="540" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <text x="524" y="198" text-anchor="end" font-size="17" font-weight="700" fill="#4a3b2f">20</text>
+  <text x="524" y="283" text-anchor="end" font-size="17" font-weight="700" fill="#4a3b2f">15</text>
+  <text x="524" y="368" text-anchor="end" font-size="17" font-weight="700" fill="#4a3b2f">10</text>
+  <text x="524" y="453" text-anchor="end" font-size="17" font-weight="700" fill="#4a3b2f">5</text>
+  <text x="524" y="538" text-anchor="end" font-size="17" font-weight="700" fill="#4a3b2f">0</text>
+
+  
+  <text x="538" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">15</text>
+  <text x="611" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">16</text>
+  <text x="684" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">17</text>
+  <text x="757" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">18</text>
+  <text x="830" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">19</text>
+  <text x="903" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">20</text>
+  <text x="976" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">21</text>
+  <text x="1049" y="563" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">22</text>
+  <text x="793.5" y="595" text-anchor="middle" font-size="18" font-weight="800" fill="#4a3b2f">第幾天</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="557" y="206" width="264" height="82" rx="16" fill="#f7eedb" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="556" y="205" width="265" height="83" rx="16" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <line x1="572" y1="230" x2="612" y2="230" stroke="#367a32" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="592" cy="230" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    
+    <line x1="572" y1="264" x2="612" y2="264" stroke="#c45c1c" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="592" cy="264" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+  </g>
+  <text x="622" y="236" font-size="17" font-weight="800" fill="#235420">實驗區 1（壤土）</text>
+  <text x="622" y="270" font-size="17" font-weight="800" fill="#853608">實驗區 2（砂質土）</text>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <polyline points="538,477.6 611,450.4 684,423.2 757,392.6 830,362.0 903,329.7 976,294.0 1049,261.7" fill="none" stroke="#c45c1c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <polyline points="538,452.1 611,431.7 684,402.8 757,370.5 830,333.1 903,297.4 976,261.7 1049,212.4" fill="none" stroke="#367a32" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <circle cx="538" cy="477.6" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+    <circle cx="611" cy="450.4" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+    <circle cx="684" cy="423.2" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+    <circle cx="757" cy="392.6" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+    <circle cx="830" cy="362.0" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+    <circle cx="903" cy="329.7" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+    <circle cx="976" cy="294.0" r="5.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.5" />
+    <circle cx="1049" cy="261.7" r="6.5" fill="#f29450" stroke="#c45c1c" stroke-width="2.8" />
+
+    
+    <circle cx="538" cy="452.1" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    <circle cx="611" cy="431.7" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    <circle cx="684" cy="402.8" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    <circle cx="757" cy="370.5" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    <circle cx="830" cy="333.1" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    <circle cx="903" cy="297.4" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    <circle cx="976" cy="261.7" r="5.5" fill="#6dc464" stroke="#367a32" stroke-width="2.5" />
+    <circle cx="1049" cy="212.4" r="6.5" fill="#6dc464" stroke="#367a32" stroke-width="2.8" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="1067" y="195" width="76" height="34" rx="13" fill="#cbe8c5" />
+    <rect x="1067" y="245" width="76" height="34" rx="13" fill="#fde0c5" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="1066" y="194" width="77" height="35" rx="13" fill="none" stroke="#367a32" stroke-width="2.8" />
+    <rect x="1066" y="244" width="77" height="35" rx="13" fill="none" stroke="#c45c1c" stroke-width="2.8" />
+  </g>
+  <text x="1104.5" y="219" text-anchor="middle" font-size="20" font-weight="800" fill="#1f4f1c">18.8</text>
+  <text x="1104.5" y="269" text-anchor="middle" font-size="20" font-weight="800" fill="#823508">15.9</text>
+</svg>

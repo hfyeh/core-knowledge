@@ -1,0 +1,507 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="5.5" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <marker id="arrow-ink" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 2 2.5 L 11.5 7 L 2 11.5 Q 4.5 7 2 2.5 Z" fill="#4a3b2f" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 2 2.5 L 11.5 7 L 2 11.5 Q 4.5 7 2 2.5 Z" fill="#46799b" />
+    </marker>
+
+    <style>
+      .ink {
+        stroke: #4a3b2f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .subtitle-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        fill: #6a5646;
+      }
+      .label-main {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .label-time {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        fill: #7d4e2d;
+      }
+      .label-box {
+        fill: #fffdf8;
+        stroke: #4a3b2f;
+        stroke-width: 3px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* 12 秒循環動畫：每站停留約 0.8s (約 6.7%)，靜止畫面 (0% 與 100%) 位於雲裡 */
+      /* 站點順序：
+         0% - 6.7%: 雲裡 (610, 128) [預設靜止格]
+         14% - 20.7%: 降水落入湖泊 (610, 520)
+         28% - 34.7%: 樹根吸收與樹葉蒸散 (815, 360)
+         42% - 48.7%: 回到雲裡 (740, 132)
+         56% - 62.7%: 變成雪花落到冰川 (1145, 290)
+         70% - 76.7%: 順溪流回到海洋 (220, 560)
+         84% - 90.7%: 海面蒸發往上飄 (220, 320)
+         96% - 100%: 回到雲裡 (610, 128)
+      */
+      @keyframes h2o-journey {
+        0%, 6.7% {
+          transform: translate(610px, 128px) scale(1);
+        }
+        14%, 20.7% {
+          transform: translate(610px, 520px) scale(0.96);
+        }
+        28%, 34.7% {
+          transform: translate(815px, 360px) scale(0.92);
+        }
+        42%, 48.7% {
+          transform: translate(740px, 132px) scale(1);
+        }
+        56%, 62.7% {
+          transform: translate(1145px, 290px) scale(0.95);
+        }
+        70%, 76.7% {
+          transform: translate(220px, 560px) scale(1);
+        }
+        84%, 90.7% {
+          transform: translate(220px, 320px) scale(0.95);
+        }
+        96%, 100% {
+          transform: translate(610px, 128px) scale(1);
+        }
+      }
+
+      /* 標籤高亮動畫：對應各站停留時間變亮 */
+      @keyframes tag-cloud {
+        0%, 6.7%, 42%, 48.7%, 96%, 100% {
+          fill: #ffe89e;
+          stroke: #b5651d;
+          stroke-width: 4.5px;
+        }
+        10%, 38%, 52%, 92% {
+          fill: #fffdf8;
+          stroke: #4a3b2f;
+          stroke-width: 3px;
+        }
+      }
+
+      @keyframes tag-precip-lake {
+        0%, 10%, 25%, 100% {
+          fill: #fffdf8;
+          stroke: #4a3b2f;
+          stroke-width: 3px;
+        }
+        14%, 20.7% {
+          fill: #ffe89e;
+          stroke: #b5651d;
+          stroke-width: 4.5px;
+        }
+      }
+
+      @keyframes tag-transpiration {
+        0%, 24%, 39%, 100% {
+          fill: #fffdf8;
+          stroke: #4a3b2f;
+          stroke-width: 3px;
+        }
+        28%, 34.7% {
+          fill: #ffe89e;
+          stroke: #b5651d;
+          stroke-width: 4.5px;
+        }
+      }
+
+      @keyframes tag-glacier {
+        0%, 52%, 67%, 100% {
+          fill: #fffdf8;
+          stroke: #4a3b2f;
+          stroke-width: 3px;
+        }
+        56%, 62.7% {
+          fill: #ffe89e;
+          stroke: #b5651d;
+          stroke-width: 4.5px;
+        }
+      }
+
+      @keyframes tag-ocean {
+        0%, 66%, 81%, 100% {
+          fill: #fffdf8;
+          stroke: #4a3b2f;
+          stroke-width: 3px;
+        }
+        70%, 76.7% {
+          fill: #ffe89e;
+          stroke: #b5651d;
+          stroke-width: 4.5px;
+        }
+      }
+
+      @keyframes tag-evap {
+        0%, 80%, 94%, 100% {
+          fill: #fffdf8;
+          stroke: #4a3b2f;
+          stroke-width: 3px;
+        }
+        84%, 90.7% {
+          fill: #ffe89e;
+          stroke: #b5651d;
+          stroke-width: 4.5px;
+        }
+      }
+
+      /* 雨滴與雪花在雲裡時隱形，降水站點時特別明顯；靜止畫面仍可看到雨雪 */
+      @keyframes rain-morph {
+        0%, 7%, 24%, 100% { opacity: 0; transform: scale(0.5); }
+        11%, 20.7% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes snow-morph {
+        0%, 50%, 66%, 100% { opacity: 0; transform: scale(0.5); }
+        54%, 62.7% { opacity: 1; transform: scale(1); }
+      }
+
+      .h2o-mover {
+        animation: h2o-journey 12s ease-in-out infinite;
+      }
+      .box-cloud { animation: tag-cloud 12s ease-in-out infinite; }
+      .box-precip { animation: tag-precip-lake 12s ease-in-out infinite; }
+      .box-lake { animation: tag-precip-lake 12s ease-in-out infinite; }
+      .box-transp { animation: tag-transpiration 12s ease-in-out infinite; }
+      .box-glacier { animation: tag-glacier 12s ease-in-out infinite; }
+      .box-ocean { animation: tag-ocean 12s ease-in-out infinite; }
+      .box-evap { animation: tag-evap 12s ease-in-out infinite; }
+      .rain-jacket { animation: rain-morph 12s ease-in-out infinite; }
+      .snow-jacket { animation: snow-morph 12s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1400" height="760" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1400" height="760" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="42" y="54" class="title-text">一個水分子的旅行（H₂O）</text>
+
+  
+  <g transform="translate(1155, 52)">
+    <rect x="-20" y="-26" width="230" height="54" rx="16" class="label-box" filter="url(#sketch-line)" />
+    <circle cx="14" cy="4" r="13" fill="#e05a47" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="2" cy="-7" r="7" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="26" cy="-7" r="7" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="44" y="9" style="font-family: sans-serif; font-size: 16px; font-weight: 800; fill: #4a3b2f;">1個氧 + 2個氫 = H₂O</text>
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <circle cx="115" cy="168" r="42" fill="#f7c954" />
+
+    
+    <polygon points="935,445 1070,185 1175,320 1245,165 1385,445" fill="#9a938c" />
+    
+    <polygon points="1070,185 1022,278 1052,268 1075,292 1102,265 1126,280" fill="#eef6fa" />
+    <polygon points="1245,165 1185,280 1135,345 1085,435 1210,442 1285,335 1315,275" fill="#d9eef8" />
+
+    
+    <path d="M 355 465 Q 560 415 790 432 Q 1030 420 1385 435 L 1385 735 L 365 735 Z" fill="#b7cf86" />
+    <path d="M 410 565 Q 690 525 1020 580 Q 1210 610 1385 570 L 1385 735 L 380 735 Z" fill="#9ec06d" />
+
+    
+    <path d="M 1110 432 Q 1045 470 970 485 Q 860 505 760 518 L 760 536 Q 875 524 985 502 Q 1075 484 1140 436 Z" fill="#82c2df" />
+    
+    <path d="M 488 538 Q 425 535 375 512 L 368 530 Q 422 554 485 556 Z" fill="#82c2df" />
+
+    
+    <ellipse cx="625" cy="538" rx="145" ry="44" fill="#7ec0de" />
+    <ellipse cx="625" cy="534" rx="122" ry="30" fill="#9cd3eb" />
+
+    
+    <polygon points="392,625 515,610 538,655 408,672" fill="#d4cdc2" />
+    <ellipse cx="465" cy="640" rx="44" ry="15" fill="#8cc8e3" />
+
+    
+    <path d="M 355 462 Q 395 545 365 645 Q 345 695 365 735 L 415 735 Q 395 660 410 555 Q 418 495 385 460 Z" fill="#ebd29b" />
+    <path d="M 28 485 Q 195 472 368 488 Q 395 595 365 735 L 28 735 Z" fill="#5da9cf" />
+    <path d="M 28 565 Q 200 550 375 568 L 365 735 L 28 735 Z" fill="#468fb8" />
+
+    
+    <path d="M 55 732 Q 62 678 78 682 Q 86 708 94 672 Q 112 670 110 706 Q 124 686 135 694 Q 134 725 142 732 Z" fill="#e67e6b" />
+    <path d="M 195 732 Q 202 688 218 690 Q 225 712 236 680 Q 252 684 248 716 Q 262 698 272 706 Q 268 726 276 732 Z" fill="#e9a45c" />
+    <ellipse cx="166" cy="726" rx="28" ry="11" fill="#c78bb8" />
+
+    
+    
+    <path d="M 795 492 L 802 405 L 826 405 L 833 492 Z" fill="#8c6244" />
+    <path d="M 885 478 L 891 402 L 911 402 L 917 478 Z" fill="#8c6244" />
+    
+    <circle cx="785" cy="365" r="44" fill="#6ca354" />
+    <circle cx="842" cy="362" r="46" fill="#5e9647" />
+    <circle cx="814" cy="324" r="48" fill="#77b05d" />
+    <circle cx="882" cy="368" r="36" fill="#639b4c" />
+    <circle cx="922" cy="366" r="35" fill="#74ad5b" />
+    <circle cx="902" cy="336" r="38" fill="#5a9144" />
+
+    
+    <ellipse cx="972" cy="542" rx="30" ry="18" fill="#c98c53" />
+    <circle cx="998" cy="512" r="14" fill="#c98c53" />
+    <ellipse cx="988" cy="500" rx="5" ry="9" transform="rotate(-25 988 500)" fill="#c98c53" />
+    <ellipse cx="1008" cy="500" rx="5" ry="9" transform="rotate(25 1008 500)" fill="#c98c53" />
+
+    
+    <path d="M 525 178 Q 492 178 492 148 Q 492 122 522 118 Q 535 84 578 86 Q 612 68 648 92 Q 685 88 696 122 Q 724 128 720 156 Q 716 178 685 178 Z" fill="#ffffff" />
+    <path d="M 718 175 Q 694 175 694 150 Q 694 128 720 125 Q 734 96 772 98 Q 804 84 834 106 Q 866 104 874 134 Q 896 140 892 162 Q 888 175 862 175 Z" fill="#f3f8fc" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)" fill="none" class="ink">
+    
+    <circle cx="115" cy="168" r="41" stroke-width="3.8" />
+    <path d="M 115 112 L 115 98 M 115 224 L 115 238 M 59 168 L 45 168 M 171 168 L 185 168 M 75 128 L 65 118 M 155 208 L 165 218 M 155 128 L 165 118 M 75 208 L 65 218" stroke-width="3.5" />
+    <circle cx="103" cy="163" r="2.8" fill="#4a3b2f" />
+    <circle cx="127" cy="163" r="2.8" fill="#4a3b2f" />
+    <path d="M 106 176 Q 115 185 124 176" stroke-width="3" />
+
+    
+    <path d="M 525 178 Q 492 178 492 148 Q 492 122 522 118 Q 535 84 578 86 Q 612 68 648 92 Q 685 88 696 122 Q 724 128 720 156 Q 716 178 685 178 Z" stroke-width="4" />
+    <circle cx="566" cy="142" r="2.8" fill="#4a3b2f" />
+    <circle cx="592" cy="142" r="2.8" fill="#4a3b2f" />
+    <path d="M 572 152 Q 579 159 586 152" stroke-width="3" />
+
+    <path d="M 718 175 Q 694 175 694 150 Q 694 128 720 125 Q 734 96 772 98 Q 804 84 834 106 Q 866 104 874 134 Q 896 140 892 162 Q 888 175 862 175 Z" stroke-width="3.8" />
+    <circle cx="782" cy="142" r="2.5" fill="#4a3b2f" />
+    <circle cx="806" cy="142" r="2.5" fill="#4a3b2f" />
+    <path d="M 788 151 Q 794 157 800 151" stroke-width="2.8" />
+
+    
+    <polyline points="935,445 1070,185 1175,320 1245,165 1385,445" stroke-width="4" />
+    <polyline points="1022,278 1052,268 1075,292 1102,265 1126,280" stroke-width="3.2" />
+    <path d="M 1185 280 L 1135 345 L 1085 435 M 1285 335 L 1210 442" stroke-width="3.5" />
+    <path d="M 1148 368 L 1185 358 M 1120 402 L 1168 392" stroke-width="2.5" />
+
+    
+    <path d="M 365 465 Q 560 415 790 432 Q 1030 420 1385 435" stroke-width="3.8" />
+    
+    <path d="M 28 485 Q 68 475 108 485 Q 148 495 188 485 Q 228 475 268 485 Q 318 495 368 488" stroke-width="3.8" />
+    <path d="M 368 488 Q 395 595 365 735" stroke-width="3.8" />
+    <path d="M 65 532 Q 105 524 145 532 M 215 526 Q 255 518 295 526 M 115 612 Q 160 604 205 612" stroke-width="2.8" />
+
+    
+    <path d="M 55 732 Q 62 678 78 682 Q 86 708 94 672 Q 112 670 110 706 Q 124 686 135 694 Q 134 725 142 732" stroke-width="3.2" />
+    <path d="M 195 732 Q 202 688 218 690 Q 225 712 236 680 Q 252 684 248 716 Q 262 698 272 706 Q 268 726 276 732" stroke-width="3.2" />
+    <ellipse cx="166" cy="726" rx="28" ry="11" stroke-width="3" />
+
+    
+    <path d="M 1110 432 Q 1045 470 970 485 Q 860 505 760 518" stroke-width="3.2" />
+    <path d="M 1140 436 Q 1075 484 985 502 Q 875 524 760 536" stroke-width="3.2" />
+    <path d="M 488 538 Q 425 535 375 512 M 485 556 Q 422 554 368 530" stroke-width="3.2" />
+
+    
+    <ellipse cx="625" cy="538" rx="145" ry="44" stroke-width="3.8" />
+    <path d="M 555 536 Q 595 530 635 536 M 620 552 Q 660 546 695 552" stroke-width="2.5" />
+
+    
+    <polygon points="392,625 515,610 538,655 408,672" stroke-width="3" />
+    <ellipse cx="465" cy="640" rx="44" ry="15" stroke-width="3" />
+
+    
+    <path d="M 795 492 L 802 405 M 826 405 L 833 492" stroke-width="3.8" />
+    
+    <path d="M 795 492 Q 775 512 752 522 M 806 492 Q 796 518 784 532 M 822 492 Q 832 518 846 530 M 833 492 Q 852 510 870 518" stroke-width="2.8" />
+    
+    <path d="M 762 402 Q 735 385 745 352 Q 752 325 778 322 Q 785 280 822 282 Q 855 284 862 322 Q 890 328 886 364 Q 882 396 848 404 Z" stroke-width="3.8" />
+    
+    <path d="M 885 478 L 891 402 M 911 402 L 917 478" stroke-width="3.5" />
+    <path d="M 862 398 Q 842 380 852 352 Q 860 332 878 330 Q 885 300 912 302 Q 936 304 940 332 Q 960 338 955 368 Q 950 394 922 398 Z" stroke-width="3.5" />
+
+    
+    <ellipse cx="972" cy="542" rx="30" ry="18" stroke-width="3.5" />
+    <path d="M 988 528 L 994 516" stroke-width="3.5" />
+    <circle cx="998" cy="510" r="14" stroke-width="3.5" />
+    
+    <path d="M 993 496 L 988 476 M 990 486 L 982 482 M 1003 496 L 1008 476 M 1005 486 L 1014 482" stroke-width="3" />
+    
+    <ellipse cx="984" cy="502" rx="4" ry="8" transform="rotate(-30 984 502)" stroke-width="2.8" />
+    <circle cx="1003" cy="508" r="2.2" fill="#4a3b2f" />
+    <circle cx="1011" cy="512" r="2.5" fill="#4a3b2f" />
+    
+    <path d="M 952 556 L 948 592 M 964 558 L 962 592 M 982 558 L 982 592 M 992 555 L 996 592 M 942 536 L 932 528" stroke-width="3.5" />
+    
+    <path d="M 1020 510 Q 1032 504 1042 512 Q 1052 518 1062 510" stroke="#5b9bd5" stroke-width="3" />
+    <path d="M 1024 498 Q 1038 490 1050 498" stroke="#5b9bd5" stroke-width="2.8" />
+
+    
+    <rect x="28" y="102" width="1344" height="632" rx="18" stroke-width="4" />
+  </g>
+
+  
+  <g filter="url(#sketch-line)">
+    
+    <path d="M 555 205 Q 549 218 555 224 Q 561 218 555 205 Z" fill="#63b3ed" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 585 245 Q 579 258 585 264 Q 591 258 585 245 Z" fill="#63b3ed" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 635 215 Q 629 228 635 234 Q 641 228 635 215 Z" fill="#63b3ed" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 665 260 Q 659 273 665 279 Q 671 273 665 260 Z" fill="#63b3ed" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 575 310 Q 569 323 575 329 Q 581 323 575 310 Z" fill="#63b3ed" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <g stroke="#46799b" stroke-width="3" stroke-linecap="round">
+      <path d="M 960 195 L 960 215 M 950 205 L 970 205 M 953 198 L 967 212 M 967 198 L 953 212" />
+      <path d="M 1030 225 L 1030 245 M 1020 235 L 1040 235 M 1023 228 L 1037 242 M 1037 228 L 1023 242" />
+      <path d="M 1110 215 L 1110 235 M 1100 225 L 1120 225 M 1103 218 L 1117 232 M 1117 218 L 1103 232" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#sketch-line)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round">
+    
+    <path d="M 220 468 Q 205 425 220 385 Q 235 345 220 305 Q 208 265 235 232" marker-end="url(#arrow-ink)" />
+    <path d="M 275 468 Q 262 432 275 395 Q 288 358 275 322" stroke="#46799b" stroke-width="3.2" marker-end="url(#arrow-blue)" />
+
+    
+    <path d="M 465 618 Q 455 588 465 558" stroke="#46799b" stroke-width="3" stroke-dasharray="6,6" marker-end="url(#arrow-blue)" />
+
+    
+    <path d="M 275 185 Q 375 142 475 145" marker-end="url(#arrow-ink)" />
+
+    
+    <path d="M 610 192 L 610 472" stroke-dasharray="10,8" marker-end="url(#arrow-ink)" />
+
+    
+    <path d="M 735 522 Q 775 515 798 485" stroke="#46799b" stroke-width="3.2" marker-end="url(#arrow-blue)" />
+    <path d="M 815 275 Q 802 238 812 195" marker-end="url(#arrow-ink)" />
+
+    
+    <path d="M 1045 485 Q 1035 445 1015 410" stroke="#46799b" stroke-width="3" stroke-dasharray="6,6" marker-end="url(#arrow-blue)" />
+
+    
+    <path d="M 902 148 Q 1045 152 1135 255" stroke-dasharray="10,8" marker-end="url(#arrow-ink)" />
+
+    
+    <path d="M 1085 452 Q 960 492 785 522" stroke="#46799b" stroke-width="3.5" marker-end="url(#arrow-blue)" />
+    <path d="M 480 545 Q 425 538 380 518" stroke="#46799b" stroke-width="3.5" marker-end="url(#arrow-blue)" />
+  </g>
+
+  
+  
+  <g transform="translate(52, 265)">
+    <rect x="0" y="0" width="235" height="74" rx="18" class="label-box box-evap" filter="url(#sketch-line)" />
+    <text x="16" y="31" class="label-main">蒸發（evaporation）</text>
+    <text x="16" y="57" class="label-time">空氣停留：約 9 天</text>
+  </g>
+
+  
+  <g transform="translate(642, 194)">
+    <rect x="0" y="0" width="154" height="44" rx="15" class="label-box box-cloud" filter="url(#sketch-line)" />
+    <text x="16" y="29" class="label-main">雲（cloud）</text>
+  </g>
+
+  
+  <g transform="translate(362, 305)">
+    <rect x="0" y="0" width="228" height="48" rx="16" class="label-box box-precip" filter="url(#sketch-line)" />
+    <text x="15" y="31" class="label-main">降水（precipitation）</text>
+  </g>
+
+  
+  <g transform="translate(838, 212)">
+    <rect x="0" y="0" width="256" height="68" rx="18" class="label-box box-transp" filter="url(#sketch-line)" />
+    <text x="14" y="29" class="label-main">蒸散作用（transpiration）</text>
+    <text x="14" y="54" class="label-time">從樹葉釋放到空氣中</text>
+  </g>
+
+  
+  <g transform="translate(1152, 360)">
+    <rect x="0" y="0" width="204" height="72" rx="18" class="label-box box-glacier" filter="url(#sketch-line)" />
+    <text x="15" y="30" class="label-main">冰川（glacier）</text>
+    <text x="15" y="56" class="label-time">停留：幾千年</text>
+  </g>
+
+  
+  <g transform="translate(1038, 520)">
+    <rect x="0" y="0" width="196" height="46" rx="16" class="label-box" filter="url(#sketch-line)" />
+    <text x="15" y="30" class="label-main">鹿呼出的水氣</text>
+  </g>
+
+  
+  <g transform="translate(548, 594)">
+    <rect x="0" y="0" width="265" height="74" rx="18" class="label-box box-lake" filter="url(#sketch-line)" />
+    <text x="15" y="30" class="label-main">流入湖泊（lake）和海洋</text>
+    <text x="15" y="56" class="label-time">湖泊停留：幾個月到很多年</text>
+  </g>
+
+  
+  <g transform="translate(382, 678)">
+    <rect x="0" y="0" width="224" height="44" rx="15" class="label-box" filter="url(#sketch-line)" />
+    <text x="14" y="28" class="label-time">水坑（puddle）：幾小時</text>
+  </g>
+
+  
+  <g transform="translate(52, 578)">
+    <rect x="0" y="0" width="220" height="74" rx="18" class="label-box box-ocean" filter="url(#sketch-line)" />
+    <text x="16" y="30" class="label-main">海洋（ocean）</text>
+    <text x="16" y="56" class="label-time">停留：約 3000 年</text>
+  </g>
+
+  
+  
+  <g class="h2o-mover" transform="translate(610, 128)">
+    
+    <path class="rain-jacket" d="M 0 -46 Q -32 -6 -30 16 A 30 30 0 1 0 30 16 Q 32 -6 0 -46 Z" fill="#8fd3f4" fill-opacity="0.7" stroke="#4a3b2f" stroke-width="3" opacity="0" />
+
+    
+    <g class="snow-jacket" stroke="#7cc2e8" stroke-width="4" stroke-linecap="round" opacity="0">
+      <path d="M 0 -42 L 0 42 M -42 0 L 42 0 M -30 -30 L 30 30 M 30 -30 L -30 30" />
+    </g>
+
+    
+    <circle cx="-18" cy="-16" r="11.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="18" cy="-16" r="11.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.2" />
+    <text x="-22" y="-12" style="font-family: sans-serif; font-size: 11px; font-weight: 800; fill: #4a3b2f;">H</text>
+    <text x="14" y="-12" style="font-family: sans-serif; font-size: 11px; font-weight: 800; fill: #4a3b2f;">H</text>
+
+    
+    <circle cx="0" cy="4" r="21" fill="#e05a47" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <circle cx="-7" cy="1" r="3" fill="#ffffff" />
+    <circle cx="-6.5" cy="1" r="1.6" fill="#4a3b2f" />
+    <circle cx="7" cy="1" r="3" fill="#ffffff" />
+    <circle cx="7.5" cy="1" r="1.6" fill="#4a3b2f" />
+    
+    <path d="M -5 9 Q 0 14 5 9" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <rect x="-24" y="28" width="48" height="20" rx="8" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="-16" y="42" style="font-family: sans-serif; font-size: 13px; font-weight: 800; fill: #4a3b2f;">H₂O</text>
+  </g>
+  <text x="42" y="84" class="subtitle-text" style="paint-order:stroke;stroke:#faf3e6;stroke-width:7px;stroke-linejoin:round">蒸發 → 雲 → 降水 → 湖海、冰川、生物 → 再蒸發，水分子一直在循環！</text>
+</svg>

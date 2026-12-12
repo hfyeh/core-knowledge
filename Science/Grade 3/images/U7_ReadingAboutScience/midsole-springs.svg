@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="三種中底技術：泡棉、螺旋彈簧、板簧的壓縮與回彈原理">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="turbulence" baseFrequency="0.09" numOctaves="2" seed="19" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <g id="coil-spring-unit">
+      
+      <path d="M -18,-76 L 18,-62 M -18,-54 L 18,-40 M -18,-32 L 18,-18" fill="none" stroke="#5b6973" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M -18,-76 L 18,-62 M -18,-54 L 18,-40 M -18,-32 L 18,-18" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      
+      <path d="M -16,-82 C -24,-80 -24,-74 -16,-72 L 16,-62 C 24,-60 24,-54 16,-52 L -16,-42 C -24,-40 -24,-34 -16,-32 L 16,-22 C 24,-20 24,-14 16,-12 L -14,-6" fill="none" stroke="#4a3b2f" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -16,-82 C -24,-80 -24,-74 -16,-72 L 16,-62 C 24,-60 24,-54 16,-52 L -16,-42 C -24,-40 -24,-34 -16,-32 L 16,-22 C 24,-20 24,-14 16,-12 L -14,-6" fill="none" stroke="#c3d3dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <rect x="-20" y="-86" width="40" height="6" rx="3" fill="#89a4b3" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="-20" y="-6" width="40" height="6" rx="3" fill="#89a4b3" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g id="arrow-up">
+      <path d="M 0,-42 L -19,-18 L -8,-18 L -8,28 L 8,28 L 8,-18 L 19,-18 Z" fill="#e45d38" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="arrow-down">
+      <path d="M 0,42 L -19,18 L -8,18 L -8,-28 L 8,-28 L 8,18 L 19,18 Z" fill="#4f83ad" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    </g>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      letter-spacing: 0.5px;
+    }
+
+    .caption-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 33px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      letter-spacing: 2px;
+    }
+
+    /* 8 秒循環動畫：動作慢而清楚，每段動作結束後停 0.5 秒以上 */
+    .shoe-anim {
+      animation: shoeBounce 8s ease-in-out infinite;
+    }
+
+    .foam-anim {
+      animation: foamSquash 8s ease-in-out infinite;
+    }
+
+    .coil-springs-anim {
+      animation: springSquash 8s ease-in-out infinite;
+    }
+
+    .top-plate-anim {
+      animation: plateMove 8s ease-in-out infinite;
+    }
+
+    .leaf-spring-anim {
+      animation: leafSquash 8s ease-in-out infinite;
+    }
+
+    .rebound-arrows-anim {
+      animation: reboundArrowFlow 8s ease-in-out infinite;
+    }
+
+    .press-arrows-anim {
+      animation: pressArrowFlow 8s ease-in-out infinite;
+    }
+
+    /* 鞋子位置（原點在鞋底中心，基準 x 依各格指定） */
+    @keyframes shoeBounce {
+      0%, 6.25% {
+        transform: translateY(370px);
+      }
+      25%, 37.5% {
+        transform: translateY(325px);
+      }
+      50%, 56.25% {
+        transform: translateY(286px);
+      }
+      62.5% {
+        transform: translateY(325px);
+      }
+      81.25%, 100% {
+        transform: translateY(370px);
+      }
+    }
+
+    /* 泡棉變扁與回彈（錨點於泡棉底部中心 y=0） */
+    @keyframes foamSquash {
+      0%, 6.25% {
+        transform: scale(1.07, 0.591);
+      }
+      25%, 62.5% {
+        transform: scale(1, 1);
+      }
+      81.25%, 100% {
+        transform: scale(1.07, 0.591);
+      }
+    }
+
+    /* 螺旋彈簧縮短與伸長（錨點於下薄板頂面 y=0） */
+    @keyframes springSquash {
+      0%, 6.25% {
+        transform: scale(1, 0.4767);
+      }
+      25%, 62.5% {
+        transform: scale(1, 1);
+      }
+      81.25%, 100% {
+        transform: scale(1, 0.4767);
+      }
+    }
+
+    /* 螺旋彈簧上薄板上下移動 */
+    @keyframes plateMove {
+      0%, 6.25% {
+        transform: translateY(382px);
+      }
+      25%, 62.5% {
+        transform: translateY(337px);
+      }
+      81.25%, 100% {
+        transform: translateY(382px);
+      }
+    }
+
+    /* 板簧變平與彎回弓形（錨點於底座頂面 y=0） */
+    @keyframes leafSquash {
+      0%, 6.25% {
+        transform: scale(1.08, 0.55);
+      }
+      25%, 62.5% {
+        transform: scale(1, 1);
+      }
+      81.25%, 100% {
+        transform: scale(1.08, 0.55);
+      }
+    }
+
+    /* 向上彈回箭頭：靜止時可見，回彈時往上推進 */
+    @keyframes reboundArrowFlow {
+      0%, 6.25% {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+      25%, 37.5% {
+        opacity: 1;
+        transform: translateY(-38px);
+      }
+      46%, 81.25% {
+        opacity: 0;
+        transform: translateY(-38px);
+      }
+      87.5%, 100% {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+    }
+
+    /* 向下踩壓箭頭：僅在往下踩階段出現 */
+    @keyframes pressArrowFlow {
+      0%, 54% {
+        opacity: 0;
+        transform: translateY(-24px);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-10px);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(24px);
+      }
+      86%, 100% {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="36" y="20" width="356" height="446" rx="26" fill="#f5ecd8" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="422" y="20" width="356" height="446" rx="26" fill="#f5ecd8" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="808" y="20" width="356" height="446" rx="26" fill="#f5ecd8" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+
+  
+  <g id="panel-foam">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="74" y="36" width="280" height="52" rx="20" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="214" y="71" text-anchor="middle" class="label-text">泡棉（foam）</text>
+
+    
+    <g transform="translate(214, 435)">
+      <g class="foam-anim" transform="scale(1.07, 0.591)">
+        
+        <g filter="url(#crayon-wash)">
+          <rect x="-99" y="-108" width="202" height="106" rx="14" fill="#f49746" />
+          <path d="M -98,-32 L 101,-32 L 101,-14 C 101,-6 95,-2 87,-2 L -85,-2 C -93,-2 -98,-6 -98,-14 Z" fill="#e17a28" />
+        </g>
+        
+        <g stroke="#4a3b2f" stroke-width="2.2" fill="#ffd6a5">
+          <circle cx="-72" cy="-84" r="7.5" />
+          <circle cx="-38" cy="-88" r="5.5" />
+          <circle cx="0" cy="-82" r="8" />
+          <circle cx="42" cy="-87" r="6" />
+          <circle cx="76" cy="-80" r="7" />
+          <circle cx="-82" cy="-54" r="6" />
+          <circle cx="-50" cy="-56" r="8.5" />
+          <circle cx="-14" cy="-52" r="6" />
+          <circle cx="22" cy="-56" r="8" />
+          <circle cx="62" cy="-52" r="6.5" />
+          <circle cx="-68" cy="-24" r="7" />
+          <circle cx="-26" cy="-22" r="8" />
+          <circle cx="18" cy="-25" r="6.5" />
+          <circle cx="66" cy="-22" r="7.5" />
+        </g>
+        
+        <g filter="url(#hand-ink)">
+          <rect x="-102" y="-110" width="204" height="110" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(214, 265)">
+      <g class="press-arrows-anim" opacity="0" filter="url(#hand-ink)">
+        <use href="#arrow-down" x="-122" y="0" />
+        <use href="#arrow-down" x="122" y="0" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(214, 336)">
+      <g class="rebound-arrows-anim" opacity="1" filter="url(#hand-ink)">
+        <use href="#arrow-up" x="-124" y="0" />
+        <use href="#arrow-up" x="124" y="0" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(214, 0)">
+      <g class="shoe-anim" transform="translate(0, 370)">
+        <g filter="url(#crayon-wash)">
+          
+          <path d="M -68,-14 L -68,-54 C -68,-62 -56,-64 -46,-56 C -34,-46 -18,-48 -4,-62 L 10,-62 C 26,-44 54,-38 72,-28 C 78,-24 80,-18 78,-14 Z" fill="#6ea6c4" />
+          
+          <path d="M 48,-14 C 52,-26 66,-28 76,-22 C 79,-19 80,-16 78,-14 Z" fill="#fff8eb" />
+          <rect x="-72" y="-14" width="152" height="14" rx="7" fill="#fff8eb" />
+        </g>
+        <g filter="url(#hand-ink)">
+          
+          <path d="M -68,-14 L -68,-54 C -68,-62 -56,-64 -46,-56 C -34,-46 -18,-48 -4,-62 L 10,-62 C 26,-44 54,-38 72,-28 C 78,-24 80,-18 78,-14" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 48,-14 C 52,-26 66,-28 76,-22" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+          
+          <path d="M -56,-56 C -42,-44 -20,-44 -6,-56" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 14,-50 L 24,-43 M 26,-42 L 36,-35 M 38,-35 L 48,-28" fill="none" stroke="#fff8eb" stroke-width="4" stroke-linecap="round" />
+          <path d="M 14,-50 L 24,-43 M 26,-42 L 36,-35 M 38,-35 L 48,-28" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="-72" y="-14" width="152" height="14" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="panel-coil">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="444" y="36" width="312" height="52" rx="20" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="600" y="71" text-anchor="middle" class="label-text">螺旋彈簧（coil spring）</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="492" y="423" width="216" height="12" rx="6" fill="#89a4b3" stroke="#4a3b2f" stroke-width="3.6" />
+    </g>
+
+    
+    <g transform="translate(600, 423)">
+      <g class="coil-springs-anim" transform="scale(1, 0.4767)" filter="url(#hand-ink)">
+        <use href="#coil-spring-unit" x="-68" y="0" />
+        <use href="#coil-spring-unit" x="0" y="0" />
+        <use href="#coil-spring-unit" x="68" y="0" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(600, 0)">
+      <g class="top-plate-anim" transform="translate(0, 382)" filter="url(#hand-ink)">
+        <rect x="-108" y="-12" width="216" height="12" rx="6" fill="#89a4b3" stroke="#4a3b2f" stroke-width="3.6" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(600, 265)">
+      <g class="press-arrows-anim" opacity="0" filter="url(#hand-ink)">
+        <use href="#arrow-down" x="-122" y="0" />
+        <use href="#arrow-down" x="122" y="0" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(600, 336)">
+      <g class="rebound-arrows-anim" opacity="1" filter="url(#hand-ink)">
+        <use href="#arrow-up" x="-124" y="0" />
+        <use href="#arrow-up" x="124" y="0" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(600, 0)">
+      <g class="shoe-anim" transform="translate(0, 370)">
+        <g filter="url(#crayon-wash)">
+          <path d="M -68,-14 L -68,-54 C -68,-62 -56,-64 -46,-56 C -34,-46 -18,-48 -4,-62 L 10,-62 C 26,-44 54,-38 72,-28 C 78,-24 80,-18 78,-14 Z" fill="#dc6f55" />
+          <path d="M 48,-14 C 52,-26 66,-28 76,-22 C 79,-19 80,-16 78,-14 Z" fill="#fff8eb" />
+          <rect x="-72" y="-14" width="152" height="14" rx="7" fill="#fff8eb" />
+        </g>
+        <g filter="url(#hand-ink)">
+          <path d="M -68,-14 L -68,-54 C -68,-62 -56,-64 -46,-56 C -34,-46 -18,-48 -4,-62 L 10,-62 C 26,-44 54,-38 72,-28 C 78,-24 80,-18 78,-14" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 48,-14 C 52,-26 66,-28 76,-22" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M -56,-56 C -42,-44 -20,-44 -6,-56" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 14,-50 L 24,-43 M 26,-42 L 36,-35 M 38,-35 L 48,-28" fill="none" stroke="#fff8eb" stroke-width="4" stroke-linecap="round" />
+          <path d="M 14,-50 L 24,-43 M 26,-42 L 36,-35 M 38,-35 L 48,-28" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="-72" y="-14" width="152" height="14" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="panel-leaf">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="844" y="36" width="284" height="52" rx="20" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="986" y="71" text-anchor="middle" class="label-text">板簧（leaf spring）</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="862" y="425" width="248" height="10" rx="5" fill="#d8cbb8" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="864" y="415" width="10" height="12" rx="3" fill="#b8a892" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="1098" y="415" width="10" height="12" rx="3" fill="#b8a892" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g transform="translate(986, 425)">
+      <g class="leaf-spring-anim" transform="scale(1.08, 0.55)">
+        
+        <g filter="url(#crayon-wash)">
+          <path d="M -104,-6 C -68,-74 68,-74 104,-6 L 94,0 C 60,-58 -60,-58 -94,0 Z" fill="#67b28a" />
+          <path d="M -98,-8 C -64,-70 64,-70 98,-8" fill="none" stroke="#8fd1ad" stroke-width="4" stroke-linecap="round" />
+        </g>
+        
+        <g filter="url(#hand-ink)">
+          <path d="M -105,-8 C -68,-126 68,-126 105,-8 C 107,-3 101,1 95,-2 C 62,-102 -62,-102 -95,-2 C -101,1 -107,-3 -105,-8 Z" fill="#67b28a" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(986, 265)">
+      <g class="press-arrows-anim" opacity="0" filter="url(#hand-ink)">
+        <use href="#arrow-down" x="-122" y="0" />
+        <use href="#arrow-down" x="122" y="0" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(986, 336)">
+      <g class="rebound-arrows-anim" opacity="1" filter="url(#hand-ink)">
+        <use href="#arrow-up" x="-124" y="0" />
+        <use href="#arrow-up" x="124" y="0" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(986, 0)">
+      <g class="shoe-anim" transform="translate(0, 370)">
+        <g filter="url(#crayon-wash)">
+          <path d="M -68,-14 L -68,-54 C -68,-62 -56,-64 -46,-56 C -34,-46 -18,-48 -4,-62 L 10,-62 C 26,-44 54,-38 72,-28 C 78,-24 80,-18 78,-14 Z" fill="#e3b24c" />
+          <path d="M 48,-14 C 52,-26 66,-28 76,-22 C 79,-19 80,-16 78,-14 Z" fill="#fff8eb" />
+          <rect x="-72" y="-14" width="152" height="14" rx="7" fill="#fff8eb" />
+        </g>
+        <g filter="url(#hand-ink)">
+          <path d="M -68,-14 L -68,-54 C -68,-62 -56,-64 -46,-56 C -34,-46 -18,-48 -4,-62 L 10,-62 C 26,-44 54,-38 72,-28 C 78,-24 80,-18 78,-14" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 48,-14 C 52,-26 66,-28 76,-22" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M -56,-56 C -42,-44 -20,-44 -6,-56" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 14,-50 L 24,-43 M 26,-42 L 36,-35 M 38,-35 L 48,-28" fill="none" stroke="#fff8eb" stroke-width="4" stroke-linecap="round" />
+          <path d="M 14,-50 L 24,-43 M 26,-42 L 36,-35 M 38,-35 L 48,-28" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="-72" y="-14" width="152" height="14" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="370" y="484" width="460" height="58" rx="28" fill="#f5ecd8" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="600" y="525" text-anchor="middle" class="caption-text">壓下去 → 彈回來</text>
+</svg>

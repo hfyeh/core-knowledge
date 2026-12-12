@@ -1,0 +1,424 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.78  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 0.14 0" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <marker id="arrow-end" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrow-start" viewBox="0 0 14 14" refX="3" refY="7" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 12 2 L 3 7 L 12 12" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrow-brown" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#8c583a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="640" filter="url(#paper-grain)" />
+
+  
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="366" y="25" width="376" height="38" rx="19" fill="#f2e2c2" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="366" y="25" width="376" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="48" y="54" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">瑪莉亞的 1:36 比例尺</text>
+  <text x="554" y="50" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">每樣東西都用同一個比例縮小</text>
+
+  
+  
+  
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="52" y="84" width="122" height="34" rx="15" fill="#f5e6c8" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="52" y="84" width="122" height="34" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="113" y="107" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">真實海灘</text>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.8, 1.8)">
+    
+    <path d="M 161 230 Q 154 180 166 136 L 176 138 Q 166 182 173 230 Z" fill="#9e6d43" />
+    <path d="M 168 138 C 142 122, 118 130, 108 148 C 128 143, 148 144, 168 144 Z" fill="#6ca468" />
+    <path d="M 170 136 C 154 108, 130 104, 114 116 C 134 117, 152 125, 168 139 Z" fill="#7eb673" />
+    <path d="M 172 137 C 192 112, 218 112, 232 126 C 212 125, 192 131, 173 141 Z" fill="#6ca468" />
+    <path d="M 172 140 C 198 130, 222 140, 228 158 C 210 150, 190 146, 171 144 Z" fill="#7eb673" />
+    <circle cx="164" cy="145" r="5" fill="#7b4e2d" />
+    <circle cx="174" cy="146" r="5" fill="#7b4e2d" />
+
+    
+    <rect x="284" y="218" width="12" height="12" rx="2" fill="#736a63" />
+    <rect x="287" y="134" width="6" height="84" fill="#736a63" />
+    <path d="M 277 134 L 303 134 L 299 112 L 281 112 Z" fill="#f7d363" />
+    <path d="M 275 112 L 290 101 L 305 112 Z" fill="#736a63" />
+
+    
+    <path d="M 412 230 Q 422 176 410 124 L 420 122 Q 432 176 424 230 Z" fill="#9e6d43" />
+    <path d="M 413 125 C 386 110, 362 118, 352 136 C 372 131, 392 132, 413 131 Z" fill="#7eb673" />
+    <path d="M 415 123 C 398 96, 374 92, 358 104 C 378 105, 396 113, 414 126 Z" fill="#6ca468" />
+    <path d="M 417 123 C 436 98, 462 98, 476 112 C 456 111, 436 117, 417 127 Z" fill="#7eb673" />
+    <path d="M 417 126 C 444 116, 468 126, 474 144 C 456 136, 436 132, 416 130 Z" fill="#6ca468" />
+    <circle cx="410" cy="133" r="5" fill="#7b4e2d" />
+    <circle cx="420" cy="133" r="5" fill="#7b4e2d" />
+
+    
+    <rect x="523" y="198" width="24" height="32" rx="3" fill="#5e91aa" />
+    <rect x="520" y="192" width="30" height="6" rx="3" fill="#4f7f96" />
+
+    
+    <rect x="636" y="218" width="12" height="12" rx="2" fill="#736a63" />
+    <rect x="639" y="134" width="6" height="84" fill="#736a63" />
+    <path d="M 629 134 L 655 134 L 651 112 L 633 112 Z" fill="#f7d363" />
+    <path d="M 627 112 L 642 101 L 657 112 Z" fill="#736a63" />
+
+    
+    <rect x="75" y="230" width="650" height="22" rx="4" fill="#eec070" />
+    <rect x="75" y="251" width="650" height="14" rx="4" fill="#d89f4c" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 161 230 Q 154 180 166 136 L 176 138 Q 166 182 173 230" stroke-width="3.5" />
+    <path d="M 160 206 L 171 206 M 160 182 L 171 182 M 162 158 L 172 158" stroke-width="2.5" />
+    <path d="M 168 138 C 142 122, 118 130, 108 148 C 128 143, 148 144, 168 144" stroke-width="3.2" />
+    <path d="M 170 136 C 154 108, 130 104, 114 116 C 134 117, 152 125, 168 139" stroke-width="3.2" />
+    <path d="M 172 137 C 192 112, 218 112, 232 126 C 212 125, 192 131, 173 141" stroke-width="3.2" />
+    <path d="M 172 140 C 198 130, 222 140, 228 158 C 210 150, 190 146, 171 144" stroke-width="3.2" />
+    <circle cx="164" cy="145" r="5" stroke-width="2.8" />
+    <circle cx="174" cy="146" r="5" stroke-width="2.8" />
+
+    
+    <rect x="284" y="218" width="12" height="12" rx="2" stroke-width="3.2" />
+    <line x1="290" y1="218" x2="290" y2="134" stroke-width="4.5" />
+    <path d="M 277 134 L 303 134 L 299 112 L 281 112 Z" stroke-width="3.2" />
+    <path d="M 275 112 L 290 101 L 305 112 Z" stroke-width="3.2" />
+    <circle cx="286" cy="121" r="1.4" fill="#4a3b2f" />
+    <circle cx="294" cy="121" r="1.4" fill="#4a3b2f" />
+    <path d="M 287 126 Q 290 129 293 126" stroke-width="2.2" />
+
+    
+    <path d="M 412 230 Q 422 176 410 124 L 420 122 Q 432 176 424 230" stroke-width="3.5" />
+    <path d="M 415 204 L 426 204 M 417 178 L 427 178 M 415 152 L 424 152" stroke-width="2.5" />
+    <path d="M 413 125 C 386 110, 362 118, 352 136 C 372 131, 392 132, 413 131" stroke-width="3.2" />
+    <path d="M 415 123 C 398 96, 374 92, 358 104 C 378 105, 396 113, 414 126" stroke-width="3.2" />
+    <path d="M 417 123 C 436 98, 462 98, 476 112 C 456 111, 436 117, 417 127" stroke-width="3.2" />
+    <path d="M 417 126 C 444 116, 468 126, 474 144 C 456 136, 436 132, 416 130" stroke-width="3.2" />
+    <circle cx="410" cy="133" r="5" stroke-width="2.8" />
+    <circle cx="420" cy="133" r="5" stroke-width="2.8" />
+
+    
+    <rect x="523" y="198" width="24" height="32" rx="3" stroke-width="3.2" />
+    <rect x="520" y="192" width="30" height="6" rx="3" stroke-width="3.2" />
+    <path d="M 531 192 L 531 188 L 539 188 L 539 192" stroke-width="2.8" />
+    <line x1="530" y1="203" x2="530" y2="225" stroke-width="2.2" />
+    <line x1="535" y1="203" x2="535" y2="225" stroke-width="2.2" />
+    <line x1="540" y1="203" x2="540" y2="225" stroke-width="2.2" />
+    
+    <path d="M 535 182 L 535 170" stroke-width="2.5" stroke-dasharray="4 3" />
+
+    
+    <rect x="636" y="218" width="12" height="12" rx="2" stroke-width="3.2" />
+    <line x1="642" y1="218" x2="642" y2="134" stroke-width="4.5" />
+    <path d="M 629 134 L 655 134 L 651 112 L 633 112 Z" stroke-width="3.2" />
+    <path d="M 627 112 L 642 101 L 657 112 Z" stroke-width="3.2" />
+
+    
+    <rect x="75" y="230" width="650" height="35" rx="6" stroke-width="4" />
+    <line x1="78" y1="251" x2="722" y2="251" stroke-width="2.5" />
+
+    
+    <line x1="75" y1="271" x2="75" y2="299" stroke-width="3.2" />
+    <line x1="725" y1="271" x2="725" y2="299" stroke-width="3.2" />
+    <line x1="80" y1="285" x2="720" y2="285" stroke-width="3.5" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="466" y="134" width="144" height="32" rx="14" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="466" y="134" width="144" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="538" y="156" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">垃圾桶 約 3 英尺</text>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="235" y="266" width="330" height="38" rx="16" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="235" y="266" width="330" height="38" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="400" y="292" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">真實：90 英尺（約 27.4 公尺）</text>
+
+  
+  
+  
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.8, 1.8)">
+    
+    <rect x="160" y="366" width="22" height="190" rx="2" fill="#d9c19c" />
+    <rect x="498" y="366" width="22" height="190" rx="2" fill="#d9c19c" />
+    <rect x="155" y="346" width="370" height="20" rx="4" fill="#cbb086" />
+    
+    <polygon points="520,366 576,380 576,544 520,556" fill="#e8d6b7" />
+
+    
+    
+    <circle cx="314" cy="404" r="12" fill="#3f2d23" />
+    <circle cx="366" cy="404" r="12" fill="#3f2d23" />
+    <circle cx="340" cy="406" r="26" fill="#3f2d23" />
+    
+    <rect x="334" y="428" width="12" height="12" rx="3" fill="#d99a70" />
+    <circle cx="340" cy="412" r="21" fill="#d99a70" />
+    
+    <path d="M 320 407 Q 332 396 344 404 Q 352 397 360 407 Q 354 390 340 390 Q 326 390 320 407 Z" fill="#3f2d23" />
+    
+    <ellipse cx="328" cy="417" rx="4" ry="2.5" fill="#e58678" />
+    <ellipse cx="352" cy="417" rx="4" ry="2.5" fill="#e58678" />
+    
+    <path d="M 316 440 Q 340 436 364 440 L 370 502 L 310 502 Z" fill="#df7a5e" />
+    
+    <path d="M 314 446 Q 280 462 246 476 L 252 486 Q 286 474 316 460 Z" fill="#df7a5e" />
+    <path d="M 366 446 Q 400 462 434 476 L 428 486 Q 394 474 364 460 Z" fill="#df7a5e" />
+    <circle cx="246" cy="481" r="7" fill="#d99a70" />
+    <circle cx="434" cy="481" r="7" fill="#d99a70" />
+    
+    <path d="M 316 502 L 336 502 L 333 546 L 314 546 Z" fill="#5d7f9c" />
+    <path d="M 344 502 L 364 502 L 368 546 L 348 546 Z" fill="#5d7f9c" />
+    <rect x="307" y="545" width="27" height="11" rx="5" fill="#7c553e" />
+    <rect x="347" y="545" width="27" height="11" rx="5" fill="#7c553e" />
+
+    
+    
+    
+    <line x1="250" y1="472" x2="250" y2="444" stroke="#9e6d43" stroke-width="3.5" />
+    <path d="M 250 444 C 238 438, 230 444, 228 450 M 250 444 C 262 438, 270 444, 272 450" stroke="#6ca468" stroke-width="4" />
+    
+    <line x1="296" y1="472" x2="296" y2="442" stroke="#736a63" stroke-width="3" />
+    <rect x="292" y="435" width="8" height="7" fill="#f7d363" />
+    
+    <line x1="342" y1="472" x2="342" y2="440" stroke="#9e6d43" stroke-width="3.5" />
+    <path d="M 342 440 C 330 434, 322 440, 320 446 M 342 440 C 354 434, 362 440, 364 446" stroke="#7eb673" stroke-width="4" />
+    
+    <rect x="384" y="458" width="12" height="14" rx="2" fill="#5e91aa" />
+    
+    <line x1="430" y1="472" x2="430" y2="442" stroke="#736a63" stroke-width="3" />
+    <rect x="426" y="435" width="8" height="7" fill="#f7d363" />
+
+    
+    <rect x="215" y="472" width="250" height="14" rx="3" fill="#eec070" />
+    <rect x="213" y="486" width="254" height="8" rx="3" fill="#b88454" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="160" y="366" width="22" height="190" rx="2" stroke-width="3.6" />
+    <rect x="498" y="366" width="22" height="190" rx="2" stroke-width="3.6" />
+    <rect x="155" y="346" width="370" height="20" rx="4" stroke-width="3.6" />
+    <polygon points="520,366 576,380 576,544 520,556" stroke-width="3.5" />
+    <circle cx="566" cy="464" r="4" fill="#e0a943" stroke-width="2.6" />
+
+    
+    <circle cx="314" cy="404" r="11" stroke-width="3.2" />
+    <circle cx="366" cy="404" r="11" stroke-width="3.2" />
+    <circle cx="340" cy="412" r="21" stroke-width="3.4" />
+    <path d="M 320 407 Q 332 396 344 404 Q 352 397 360 407" stroke-width="3.2" />
+    <path d="M 321 402 A 22 22 0 0 1 359 402" stroke-width="3.4" />
+    
+    <circle cx="333" cy="412" r="2" fill="#4a3b2f" />
+    <circle cx="347" cy="412" r="2" fill="#4a3b2f" />
+    <path d="M 335 420 Q 340 425 345 420" stroke-width="2.6" />
+    
+    <path d="M 316 440 Q 340 436 364 440 L 368 472 M 316 440 L 312 472" stroke-width="3.4" />
+    <path d="M 314 446 Q 280 462 246 476" stroke-width="3.4" />
+    <path d="M 366 446 Q 400 462 434 476" stroke-width="3.4" />
+    <circle cx="246" cy="481" r="7" stroke-width="3.2" />
+    <circle cx="434" cy="481" r="7" stroke-width="3.2" />
+    <path d="M 314 494 L 314 545 L 333 545 L 336 494" stroke-width="3.4" />
+    <path d="M 344 494 L 348 545 L 368 545 L 366 494" stroke-width="3.4" />
+    <rect x="307" y="545" width="27" height="11" rx="5" stroke-width="3.2" />
+    <rect x="347" y="545" width="27" height="11" rx="5" stroke-width="3.2" />
+
+    
+    <line x1="250" y1="472" x2="250" y2="444" stroke-width="2.8" />
+    <path d="M 233 449 Q 250 439 267 449 M 237 441 Q 250 436 263 441" stroke-width="2.6" />
+    <line x1="296" y1="472" x2="296" y2="442" stroke-width="2.6" />
+    <rect x="292" y="435" width="8" height="7" stroke-width="2.4" />
+    <line x1="342" y1="472" x2="342" y2="440" stroke-width="2.8" />
+    <path d="M 325 445 Q 342 435 359 445 M 329 437 Q 342 432 355 437" stroke-width="2.6" />
+    <rect x="384" y="458" width="12" height="14" rx="2" stroke-width="2.6" />
+    <line x1="382" y1="458" x2="398" y2="458" stroke-width="2.6" />
+    <line x1="430" y1="472" x2="430" y2="442" stroke-width="2.6" />
+    <rect x="426" y="435" width="8" height="7" stroke-width="2.4" />
+
+    <rect x="215" y="472" width="250" height="14" rx="3" stroke-width="3.4" />
+    <rect x="213" y="486" width="254" height="8" rx="3" stroke-width="3.4" />
+
+    
+    <line x1="186" y1="480" x2="210" y2="480" stroke-width="2.2" />
+    <line x1="470" y1="480" x2="494" y2="480" stroke-width="2.2" />
+
+    
+    <line x1="215" y1="498" x2="215" y2="594" stroke-width="2.6" stroke-dasharray="5 5" />
+    <line x1="465" y1="498" x2="465" y2="594" stroke-width="2.6" stroke-dasharray="5 5" />
+    <line x1="220" y1="582" x2="460" y2="582" stroke-width="3.5" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="524" y="334" width="174" height="32" rx="14" fill="#f5e6c8" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="524" y="334" width="174" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="611" y="356" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">門口（門寬比模型略大）</text>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="64" y="396" width="84" height="32" rx="14" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="64" y="396" width="84" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="106" y="418" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">瑪莉亞</text>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="190" y="563" width="300" height="38" rx="16" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="190" y="563" width="300" height="38" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="340" y="589" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">模型：30 英吋（約 76 公分）</text>
+
+  
+  
+  
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+    <rect x="768" y="30" width="396" height="580" rx="24" fill="#fffaf0" />
+    
+    <rect x="792" y="84" width="348" height="122" rx="16" fill="#f7ebd2" />
+    
+    <rect x="854" y="346" width="76" height="152" rx="6" fill="#5e91aa" />
+    <rect x="848" y="334" width="88" height="13" rx="5" fill="#4f7f96" />
+    
+    <rect x="1044" y="456" width="26" height="42" rx="3" fill="#5e91aa" />
+    <rect x="1041" y="451" width="32" height="6" rx="3" fill="#4f7f96" />
+    
+    <rect x="792" y="544" width="348" height="44" rx="14" fill="#f6dfb0" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="768" y="30" width="396" height="580" rx="24" stroke-width="4" />
+    
+    <rect x="792" y="84" width="348" height="122" rx="16" stroke-width="3.2" />
+
+    
+    <line x1="796" y1="228" x2="1136" y2="228" stroke-width="2.8" stroke-dasharray="8 6" />
+
+    
+    <line x1="816" y1="498" x2="1126" y2="498" stroke-width="3.5" />
+
+    
+    <rect x="854" y="346" width="76" height="152" rx="6" stroke-width="3.6" />
+    <rect x="848" y="334" width="88" height="13" rx="5" stroke-width="3.6" />
+    <path d="M 880 334 L 880 325 L 904 325 L 904 334" stroke-width="3.2" />
+    <line x1="874" y1="362" x2="874" y2="482" stroke-width="2.6" />
+    <line x1="892" y1="362" x2="892" y2="482" stroke-width="2.6" />
+    <line x1="910" y1="362" x2="910" y2="482" stroke-width="2.6" />
+    
+    <line x1="824" y1="334" x2="842" y2="334" stroke-width="2.6" />
+    <line x1="832" y1="339" x2="832" y2="493" stroke-width="3" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)" />
+
+    
+    <rect x="1044" y="456" width="26" height="42" rx="3" stroke-width="3.2" />
+    <rect x="1041" y="451" width="32" height="6" rx="3" stroke-width="3.2" />
+    <path d="M 1052 451 L 1052 447 L 1062 447 L 1062 451" stroke-width="2.6" />
+    <line x1="1052" y1="463" x2="1052" y2="491" stroke-width="2.2" />
+    <line x1="1057" y1="463" x2="1057" y2="491" stroke-width="2.2" />
+    <line x1="1062" y1="463" x2="1062" y2="491" stroke-width="2.2" />
+    
+    <line x1="1079" y1="451" x2="1097" y2="451" stroke-width="2.6" />
+    <line x1="1088" y1="455" x2="1088" y2="494" stroke-width="2.8" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)" />
+
+    
+    <line x1="940" y1="334" x2="1037" y2="451" stroke="#8c583a" stroke-width="2.8" stroke-dasharray="6 5" marker-end="url(#arrow-brown)" />
+    <line x1="934" y1="348" x2="1039" y2="457" stroke="#8c583a" stroke-width="2.4" stroke-dasharray="6 5" />
+
+    
+    <rect x="792" y="544" width="348" height="44" rx="14" stroke-width="3" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="896" y="42" width="140" height="32" rx="14" fill="#f2e2c2" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="896" y="42" width="140" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="966" y="64" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">比例尺換算</text>
+
+  
+  <text x="966" y="130" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">1 英吋 ＝ 3 英尺 ＝ 36 英吋</text>
+  <text x="966" y="182" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="900" fill="#b44524">→ 1:36</text>
+
+  
+  <text x="966" y="264" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">例子：垃圾桶也用同比例縮小</text>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="794" y="282" width="166" height="34" rx="14" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="794" y="282" width="166" height="34" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="877" y="305" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">3 英尺（36 英吋）</text>
+
+  
+  <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+    <rect x="1026" y="394" width="110" height="34" rx="14" fill="#fffdf7" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="1026" y="394" width="110" height="34" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="1081" y="417" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#b44524">1 英吋</text>
+
+  
+  <text x="892" y="524" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">真實垃圾桶</text>
+  <text x="1057" y="524" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">模型垃圾桶</text>
+
+  
+  <text x="966" y="573" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">模型 1 英吋 ＝ 真實 36 英吋</text>
+</svg>

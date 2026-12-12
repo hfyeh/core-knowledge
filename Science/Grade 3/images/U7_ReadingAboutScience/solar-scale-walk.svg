@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.55
+        0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="19" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="roughFill" />
+    </filter>
+  </defs>
+
+  
+  <g id="paper-background">
+    <rect x="0" y="0" width="1400" height="520" fill="#fbf5e8" />
+    <rect x="0" y="0" width="1400" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+  </g>
+
+  
+  <g id="header-shapes" filter="url(#hand-drawn)">
+    
+    <path d="M 44 63 Q 210 66 378 62" fill="none" stroke="#e9b858" stroke-width="8" stroke-linecap="round" opacity="0.65" />
+
+    
+    <rect x="1032" y="24" width="324" height="68" rx="18" ry="18" fill="#f5e6c8" filter="url(#crayon-fill)" />
+    <rect x="1030" y="22" width="324" height="68" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <path d="M 1312 68 L 1340 68 M 1331 60 L 1341 68 L 1331 76" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="walkway-layer">
+    
+    <polygon points="97,227 1282,250 1282,304 97,327" fill="#e9dcc2" filter="url(#crayon-fill)" />
+    
+    <polygon points="1245,249 1295,250 1295,303 1245,304" fill="#f2e8d3" filter="url(#crayon-fill)" />
+
+    
+    <polygon points="478.7,232.4 524.0,233.3 524.0,316.7 478.7,317.6" fill="#f7d574" opacity="0.75" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round">
+      
+      <path d="M 95 225 L 1285 248" fill="none" stroke-width="3.8" />
+      <path d="M 95 325 L 1285 302" fill="none" stroke-width="3.8" />
+      
+      <path d="M 95 225 L 95 325" fill="none" stroke-width="3.6" />
+
+      
+      
+      <line x1="135.0" y1="225.8" x2="135.0" y2="324.2" stroke-width="2.6" />
+      
+      <line x1="187.4" y1="226.8" x2="187.4" y2="323.2" stroke-width="2.2" opacity="0.78" />
+      
+      <line x1="238.5" y1="227.8" x2="238.5" y2="322.2" stroke-width="2.2" opacity="0.78" />
+      
+      <line x1="288.4" y1="228.8" x2="288.4" y2="321.2" stroke-width="2.2" opacity="0.78" />
+      
+      <line x1="337.1" y1="229.7" x2="337.1" y2="320.3" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="384.6" y1="230.6" x2="384.6" y2="319.4" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="431.0" y1="231.5" x2="431.0" y2="318.5" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="478.7" y1="232.4" x2="478.7" y2="317.6" stroke-width="2.8" />
+      
+      <line x1="524.0" y1="233.3" x2="524.0" y2="316.7" stroke-width="2.8" />
+      
+      <line x1="568.3" y1="234.2" x2="568.3" y2="315.8" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="611.6" y1="235.0" x2="611.6" y2="315.0" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="653.9" y1="235.8" x2="653.9" y2="314.2" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="695.3" y1="236.6" x2="695.3" y2="313.4" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="735.8" y1="237.4" x2="735.8" y2="312.6" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="775.4" y1="238.2" x2="775.4" y2="311.8" stroke-width="2.0" opacity="0.7" />
+      
+      <line x1="804.9" y1="238.8" x2="804.9" y2="311.2" stroke-width="2.4" opacity="0.82" />
+      
+      <line x1="842.7" y1="239.5" x2="842.7" y2="310.5" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="879.7" y1="240.2" x2="879.7" y2="309.8" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="915.9" y1="240.9" x2="915.9" y2="309.1" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="951.3" y1="241.6" x2="951.3" y2="308.4" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="986.0" y1="242.3" x2="986.0" y2="307.7" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1019.9" y1="242.9" x2="1019.9" y2="307.1" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1053.1" y1="243.6" x2="1053.1" y2="306.4" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1085.6" y1="244.2" x2="1085.6" y2="305.8" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1117.4" y1="244.8" x2="1117.4" y2="305.2" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1148.5" y1="245.4" x2="1148.5" y2="304.6" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1179.0" y1="246.0" x2="1179.0" y2="304.0" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1208.8" y1="246.6" x2="1208.8" y2="303.4" stroke-width="1.9" opacity="0.65" />
+      
+      <line x1="1235.0" y1="247.1" x2="1235.0" y2="302.9" stroke-width="2.4" opacity="0.82" />
+      
+      <line x1="1263.5" y1="247.7" x2="1263.5" y2="302.3" stroke-width="1.8" opacity="0.5" />
+    </g>
+  </g>
+
+  
+  <g id="solar-markers">
+    
+    <g filter="url(#hand-drawn)">
+      
+      <g stroke="#e08e26" stroke-width="3.2" stroke-linecap="round">
+        <line x1="135" y1="244" x2="135" y2="238" />
+        <line x1="135" y1="306" x2="135" y2="312" />
+        <line x1="104" y1="275" x2="98" y2="275" />
+        <line x1="166" y1="275" x2="172" y2="275" />
+        <line x1="113" y1="253" x2="109" y2="249" />
+        <line x1="157" y1="297" x2="161" y2="301" />
+        <line x1="157" y1="253" x2="161" y2="249" />
+        <line x1="113" y1="297" x2="109" y2="301" />
+      </g>
+      
+      <circle cx="137" cy="276" r="21" fill="#f7be38" filter="url(#crayon-fill)" />
+      
+      <circle cx="135" cy="275" r="21" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <circle cx="128" cy="272" r="2.2" fill="#4a3b2f" />
+      <circle cx="142" cy="272" r="2.2" fill="#4a3b2f" />
+      <path d="M 130 280 Q 135 285 140 280" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <ellipse cx="188.4" cy="276" rx="13" ry="8" fill="#c98a4b" filter="url(#crayon-fill)" />
+      <ellipse cx="187.4" cy="275" rx="13" ry="8" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="187.4" cy="275" r="2.4" fill="#4a3b2f" />
+
+      
+      <ellipse cx="239.5" cy="276" rx="13" ry="8" fill="#c98a4b" filter="url(#crayon-fill)" />
+      <ellipse cx="238.5" cy="275" rx="13" ry="8" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="238.5" cy="275" r="3.2" fill="#4a3b2f" />
+
+      
+      <ellipse cx="289.4" cy="276" rx="14" ry="8.5" fill="#c98a4b" filter="url(#crayon-fill)" />
+      <ellipse cx="288.4" cy="275" rx="14" ry="8.5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="288.4" cy="275" r="3.6" fill="#4a3b2f" />
+
+      
+      <ellipse cx="361.9" cy="276" rx="13" ry="8" fill="#c98a4b" filter="url(#crayon-fill)" />
+      <ellipse cx="360.9" cy="275" rx="13" ry="8" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="360.9" cy="275" r="2.8" fill="#4a3b2f" />
+
+      
+      <ellipse cx="805.9" cy="276" rx="14" ry="8" fill="#c98a4b" filter="url(#crayon-fill)" />
+      <ellipse cx="804.9" cy="275" rx="14" ry="8" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="804.9" cy="275" r="4.6" fill="#4a3b2f" />
+
+      
+      <ellipse cx="1236.0" cy="276" rx="14" ry="8" fill="#c98a4b" filter="url(#crayon-fill)" />
+      <ellipse cx="1235.0" cy="275" rx="14" ry="8" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <circle cx="1235.0" cy="275" r="3.4" fill="#4a3b2f" />
+      <ellipse cx="1235.0" cy="275" rx="7.5" ry="2.2" fill="none" stroke="#4a3b2f" stroke-width="1.6" />
+    </g>
+  </g>
+
+  
+  <g id="student-character" filter="url(#hand-drawn)">
+    
+    <ellipse cx="322" cy="237" rx="14" ry="4" fill="#c4b393" opacity="0.7" />
+
+    
+    <path d="M 317 212 L 315 234" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 326 212 L 328 234" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <ellipse cx="312" cy="235" rx="6" ry="3.5" fill="#e67e51" stroke="#4a3b2f" stroke-width="2.6" />
+    <ellipse cx="326" cy="235" rx="6" ry="3.5" fill="#e67e51" stroke="#4a3b2f" stroke-width="2.6" />
+
+    
+    <path d="M 312 199 L 331 199 L 332 213 L 323 213 L 322 206 L 320 213 L 311 213 Z" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+
+    
+    <path d="M 311 176 Q 321.5 173 332 176 L 334 200 L 310 200 Z" fill="#76b39d" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+
+    
+    <path d="M 332 180 Q 338 190 335 198" fill="none" stroke="#d89b68" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 332 180 Q 338 190 335 198" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+
+    <path d="M 311 180 Q 301 192 296 205" fill="none" stroke="#d89b68" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 311 180 Q 301 192 296 205" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+
+    
+    <circle cx="321.5" cy="161" r="14.5" fill="#d89b68" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <circle cx="335" cy="153" r="6.5" fill="#4a3b2f" />
+    <path d="M 307 161 C 306 146, 336 144, 336 160 C 332 153, 323 151, 316 154 C 312 155, 309 158, 307 161 Z" fill="#4a3b2f" stroke="#4a3b2f" stroke-width="2" />
+
+    
+    <circle cx="314.5" cy="162" r="2" fill="#4a3b2f" />
+    <circle cx="323.5" cy="162" r="2" fill="#4a3b2f" />
+    <path d="M 316 168.5 Q 319 171.5 322 168.5" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="planet-callout-boxes" filter="url(#hand-drawn)">
+    
+    <line x1="118" y1="164" x2="132" y2="246" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <rect x="74" y="114" width="96" height="50" rx="15" ry="15" fill="#fde396" filter="url(#crayon-fill)" />
+    <rect x="72" y="112" width="96" height="50" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <line x1="187" y1="216" x2="187.4" y2="265" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <rect x="145" y="170" width="96" height="46" rx="14" ry="14" fill="#ebe3d5" filter="url(#crayon-fill)" />
+    <rect x="143" y="168" width="96" height="46" rx="14" ry="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <line x1="226" y1="342" x2="238.5" y2="285" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <rect x="166" y="344" width="98" height="46" rx="14" ry="14" fill="#f7dfb0" filter="url(#crayon-fill)" />
+    <rect x="164" y="342" width="98" height="46" rx="14" ry="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <line x1="268" y1="158" x2="288.4" y2="265" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <rect x="214" y="112" width="102" height="46" rx="14" ry="14" fill="#cce3f5" filter="url(#crayon-fill)" />
+    <rect x="212" y="110" width="102" height="46" rx="14" ry="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <line x1="348" y1="342" x2="360.9" y2="285" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <rect x="294" y="344" width="110" height="46" rx="14" ry="14" fill="#f5cfc0" filter="url(#crayon-fill)" />
+    <rect x="292" y="342" width="110" height="46" rx="14" ry="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <line x1="804.9" y1="208" x2="804.9" y2="265" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <rect x="748" y="158" width="116" height="50" rx="15" ry="15" fill="#f3d6b8" filter="url(#crayon-fill)" />
+    <rect x="746" y="156" width="116" height="50" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <line x1="1235.0" y1="208" x2="1235.0" y2="265" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <rect x="1178" y="158" width="116" height="50" rx="15" ry="15" fill="#f5e4b3" filter="url(#crayon-fill)" />
+    <rect x="1176" y="156" width="116" height="50" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g id="enlarged-ruler-shapes" filter="url(#hand-drawn)">
+    
+    <line x1="478.7" y1="319" x2="430" y2="412" stroke="#4a3b2f" stroke-width="2.6" stroke-dasharray="8 7" stroke-linecap="round" />
+    <line x1="524.0" y1="319" x2="1030" y2="412" stroke="#4a3b2f" stroke-width="2.6" stroke-dasharray="8 7" stroke-linecap="round" />
+
+    
+    <rect x="572" y="346" width="186" height="36" rx="12" ry="12" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.4" />
+
+    
+    <rect x="433" y="414" width="600" height="54" rx="10" ry="10" fill="#f6cf65" filter="url(#crayon-fill)" />
+    <rect x="430" y="412" width="600" height="54" rx="10" ry="10" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+
+    
+    <g stroke="#4a3b2f" stroke-linecap="round">
+      
+      <line x1="450" y1="412" x2="450" y2="438" stroke-width="3" />
+      
+      <line x1="468.7" y1="412" x2="468.7" y2="424" stroke-width="2" />
+      <line x1="487.3" y1="412" x2="487.3" y2="424" stroke-width="2" />
+      <line x1="506.0" y1="412" x2="506.0" y2="424" stroke-width="2" />
+      <line x1="524.7" y1="412" x2="524.7" y2="424" stroke-width="2" />
+      
+      <line x1="543.3" y1="412" x2="543.3" y2="431" stroke-width="2.5" />
+      
+      <line x1="562.0" y1="412" x2="562.0" y2="424" stroke-width="2" />
+      <line x1="580.7" y1="412" x2="580.7" y2="424" stroke-width="2" />
+      <line x1="599.3" y1="412" x2="599.3" y2="424" stroke-width="2" />
+      <line x1="618.0" y1="412" x2="618.0" y2="424" stroke-width="2" />
+      
+      <line x1="636.7" y1="412" x2="636.7" y2="438" stroke-width="3" />
+      
+      <line x1="655.3" y1="412" x2="655.3" y2="424" stroke-width="2" />
+      <line x1="674.0" y1="412" x2="674.0" y2="424" stroke-width="2" />
+      <line x1="692.7" y1="412" x2="692.7" y2="424" stroke-width="2" />
+      <line x1="711.3" y1="412" x2="711.3" y2="424" stroke-width="2" />
+      
+      <line x1="730.0" y1="412" x2="730.0" y2="431" stroke-width="2.5" />
+      
+      <line x1="748.7" y1="412" x2="748.7" y2="424" stroke-width="2" />
+      <line x1="767.3" y1="412" x2="767.3" y2="424" stroke-width="2" />
+      <line x1="786.0" y1="412" x2="786.0" y2="424" stroke-width="2" />
+      <line x1="804.7" y1="412" x2="804.7" y2="424" stroke-width="2" />
+      
+      <line x1="823.3" y1="412" x2="823.3" y2="438" stroke-width="3" />
+      
+      <line x1="842.0" y1="412" x2="842.0" y2="424" stroke-width="2" />
+      <line x1="860.7" y1="412" x2="860.7" y2="424" stroke-width="2" />
+      <line x1="879.3" y1="412" x2="879.3" y2="424" stroke-width="2" />
+      <line x1="898.0" y1="412" x2="898.0" y2="424" stroke-width="2" />
+      
+      <line x1="916.7" y1="412" x2="916.7" y2="431" stroke-width="2.5" />
+      
+      <line x1="935.3" y1="412" x2="935.3" y2="424" stroke-width="2" />
+      <line x1="954.0" y1="412" x2="954.0" y2="424" stroke-width="2" />
+      <line x1="972.7" y1="412" x2="972.7" y2="424" stroke-width="2" />
+      <line x1="991.3" y1="412" x2="991.3" y2="424" stroke-width="2" />
+      
+      <line x1="1010.0" y1="412" x2="1010.0" y2="438" stroke-width="3" />
+    </g>
+
+    
+    <rect x="492" y="474" width="476" height="36" rx="12" ry="12" fill="#f5e6c8" filter="url(#crayon-fill)" />
+    <rect x="490" y="472" width="476" height="36" rx="12" ry="12" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+
+  
+  <g id="crisp-text-layer" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="46" y="54" font-size="28" font-weight="800" letter-spacing="1">走在太陽系比例模型上</text>
+    <text x="46" y="84" font-size="16" font-weight="600" fill="#685343">格里斐斯天文台（Griffith Observatory）比例模型：地上的一小段，代表太空中很長的距離</text>
+
+    
+    <text x="1050" y="51" font-size="16" font-weight="700">天王星、海王星的軌道更遠，</text>
+    <text x="1050" y="75" font-size="16" font-weight="700">畫不下！</text>
+
+    
+    <text x="120" y="136" font-size="19" font-weight="800" text-anchor="middle">太陽</text>
+    <text x="120" y="155" font-size="13" font-weight="600" text-anchor="middle" fill="#685343">起點 0 格</text>
+
+    
+    <text x="191" y="189" font-size="17" font-weight="800" text-anchor="middle">水星</text>
+    <text x="191" y="207" font-size="13" font-weight="600" text-anchor="middle" fill="#685343">約 1 格</text>
+
+    
+    <text x="213" y="363" font-size="17" font-weight="800" text-anchor="middle">金星</text>
+    <text x="213" y="381" font-size="13" font-weight="600" text-anchor="middle" fill="#685343">約 2 格</text>
+
+    
+    <text x="263" y="131" font-size="17" font-weight="800" text-anchor="middle">地球</text>
+    <text x="263" y="149" font-size="13" font-weight="600" text-anchor="middle" fill="#685343">約 3 格</text>
+
+    
+    <text x="347" y="363" font-size="17" font-weight="800" text-anchor="middle">火星</text>
+    <text x="347" y="381" font-size="13" font-weight="600" text-anchor="middle" fill="#685343">約 4.5 格</text>
+
+    
+    <text x="804" y="179" font-size="18" font-weight="800" text-anchor="middle">木星</text>
+    <text x="804" y="198" font-size="14" font-weight="600" text-anchor="middle" fill="#685343">約 15 格</text>
+
+    
+    <text x="1234" y="179" font-size="18" font-weight="800" text-anchor="middle">土星</text>
+    <text x="1234" y="198" font-size="14" font-weight="600" text-anchor="middle" fill="#685343">約 28 格</text>
+
+    
+    <text x="665" y="370" font-size="15" font-weight="700" text-anchor="middle">把地上 1 格步道放大看</text>
+
+    
+    <text x="450" y="457" font-size="15" font-weight="700" text-anchor="middle">0</text>
+    <text x="636.7" y="457" font-size="15" font-weight="700" text-anchor="middle">10</text>
+    <text x="823.3" y="457" font-size="15" font-weight="700" text-anchor="middle">20</text>
+    <text x="996" y="457" font-size="15" font-weight="700" text-anchor="middle">30 公分</text>
+
+    
+    <text x="728" y="497" font-size="19" font-weight="800" text-anchor="middle">地上 30 公分 ＝ 太空中 3200 萬公里</text>
+  </g>
+</svg>
