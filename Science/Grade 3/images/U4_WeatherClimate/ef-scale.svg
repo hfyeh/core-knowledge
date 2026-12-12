@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="4" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.42
+        0 0 0 0 0.34
+        0 0 0 0 0.25
+        0 0 0 0.045 0" in="noise" result="warmNoise" />
+      <feComposite in="warmNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="9" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="4" seed="15" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <pattern id="crayon-texture" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="none" />
+      <path d="M2,6 L14,4 M20,10 L35,8 M6,18 L24,16 M12,28 L32,26 M4,36 L19,35" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.16" stroke-linecap="round" />
+      <path d="M8,12 L22,13 M16,22 L36,21 M3,31 L27,32" stroke="#4a3b2f" stroke-width="0.9" stroke-opacity="0.07" stroke-linecap="round" />
+    </pattern>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="640" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="42" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">改良藤田級數（EF 級數）</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 66,73 L 1094,72 L 1094,61 L 1144,85 L 1093,108 L 1093,97 L 65,96 Z" fill="#f7c96b" />
+    <path d="M 66,73 L 1094,72 L 1094,61 L 1144,85 L 1093,108 L 1093,97 L 65,96 Z" fill="url(#crayon-texture)" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 64,71 L 1092,70 L 1092,59 L 1142,83 L 1091,106 L 1091,95 L 63,94 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <rect x="462" y="61" width="276" height="44" rx="21" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="90" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" letter-spacing="1">風越強，破壞越大</text>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="52" y="323" width="161" height="75" rx="8" fill="#9fd695" />
+    <rect x="52" y="323" width="161" height="75" rx="8" fill="url(#crayon-texture)" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="49" y="321" width="162" height="75" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="130" y="307" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">EF0</text>
+  <text x="130" y="354" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">65–85</text>
+  <text x="130" y="378" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">mph</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <rect x="94" y="469" width="75" height="62" rx="3" fill="#f3e3c3" />
+    
+    <polygon points="131,428 84,470 178,470" fill="#d97b59" />
+    
+    <polygon points="146,445 156,445 160,453 149,453" fill="#f3e3c3" />
+    <polygon points="154,457 165,457 169,465 157,465" fill="#f3e3c3" />
+    
+    <rect x="104" y="493" width="18" height="38" rx="2" fill="#b0754c" />
+    <rect x="136" y="486" width="22" height="22" rx="2" fill="#9ecae1" />
+    
+    <rect x="171" y="423" width="13" height="7" rx="1" transform="rotate(-18 171 423)" fill="#c86442" />
+    <rect x="186" y="438" width="13" height="7" rx="1" transform="rotate(14 186 438)" fill="#c86442" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="92" y="468" width="76" height="62" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <polygon points="130,427 82,468 178,468" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <polyline points="145,445 156,445 159,453 148,453" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    <polyline points="153,457 165,457 168,465 156,465" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    <rect x="103" y="492" width="18" height="38" rx="2" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="135" y="485" width="22" height="22" rx="2" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <line x1="146" y1="485" x2="146" y2="507" stroke="#4a3b2f" stroke-width="2.2" />
+    <line x1="135" y1="496" x2="157" y2="496" stroke="#4a3b2f" stroke-width="2.2" />
+    
+    <rect x="170" y="422" width="13" height="7" rx="1" transform="rotate(-18 170 422)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="185" y="437" width="13" height="7" rx="1" transform="rotate(14 185 437)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 158,433 Q 174,428 188,431" fill="none" stroke="#6e5d4f" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 168,448 Q 182,445 196,449" fill="none" stroke="#6e5d4f" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="49" y="548" width="162" height="60" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="130" y="584" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">屋瓦被吹掉一些</text>
+
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="240" y="291" width="161" height="107" rx="8" fill="#f6d76b" />
+    <rect x="240" y="291" width="161" height="107" rx="8" fill="url(#crayon-texture)" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="237" y="289" width="162" height="107" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="318" y="275" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">EF1</text>
+  <text x="318" y="338" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">86–110</text>
+  <text x="318" y="363" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">mph</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="282" y="469" width="75" height="62" rx="3" fill="#f3e3c3" />
+    
+    <polygon points="319,428 272,470 366,470" fill="#d97b59" />
+    <polygon points="328,438 349,456 355,469 331,469 325,452" fill="#5e493a" />
+    
+    <rect x="292" y="493" width="18" height="38" rx="2" fill="#b0754c" />
+    <polygon points="324,486 346,486 346,498 338,502 346,508 324,508" fill="#9ecae1" />
+    
+    <rect x="357" y="422" width="15" height="7" rx="1" transform="rotate(-24 357 422)" fill="#c86442" />
+    <rect x="373" y="437" width="14" height="7" rx="1" transform="rotate(16 373 437)" fill="#d97b59" />
+    <polygon points="354,506 361,503 359,511" fill="#9ecae1" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="280" y="468" width="76" height="62" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <polyline points="317,472 321,480 316,488" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    
+    <polyline points="328,437 318,427 270,468 366,468 355,458" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <polyline points="328,437 332,448 343,446 349,457 355,458" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <line x1="331" y1="450" x2="342" y2="468" stroke="#4a3b2f" stroke-width="2.4" />
+    <rect x="291" y="492" width="18" height="38" rx="2" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <rect x="323" y="485" width="22" height="22" rx="2" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <polyline points="323,485 335,496 345,491" fill="none" stroke="#4a3b2f" stroke-width="2.3" />
+    <polyline points="335,496 329,507" fill="none" stroke="#4a3b2f" stroke-width="2.3" />
+    <polyline points="335,496 345,504" fill="none" stroke="#4a3b2f" stroke-width="2.3" />
+    
+    <rect x="356" y="421" width="15" height="7" rx="1" transform="rotate(-24 356 421)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="372" y="436" width="14" height="7" rx="1" transform="rotate(16 372 436)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 346,434 Q 366,426 385,431" fill="none" stroke="#6e5d4f" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 355,449 Q 373,444 390,450" fill="none" stroke="#6e5d4f" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="237" y="548" width="162" height="60" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="318" y="574" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">窗戶破、</text>
+  <text x="318" y="596" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">屋頂受損</text>
+
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="428" y="259" width="161" height="139" rx="8" fill="#f39c55" />
+    <rect x="428" y="259" width="161" height="139" rx="8" fill="url(#crayon-texture)" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="425" y="257" width="162" height="139" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="506" y="243" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">EF2</text>
+  <text x="506" y="322" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">111–135</text>
+  <text x="506" y="347" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">mph</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <polygon points="469,478 483,473 498,478 515,472 531,477 544,474 544,531 469,531" fill="#f3e3c3" />
+    <rect x="480" y="495" width="17" height="36" rx="2" fill="#b0754c" />
+    <rect x="512" y="489" width="21" height="20" rx="2" fill="#9ecae1" />
+    
+    <polygon points="516,412 475,455 568,438" fill="#d97b59" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <polygon points="468,477 482,472 497,477 514,471 530,476 543,473 543,530 468,530" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <rect x="479" y="494" width="17" height="36" rx="2" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="511" y="488" width="21" height="20" rx="2" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <polyline points="511,488 523,499 532,493" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    
+    <polygon points="515,411 474,454 567,437" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <path d="M 465,466 Q 495,456 548,452" fill="none" stroke="#6e5d4f" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 548,418 Q 568,414 582,422" fill="none" stroke="#6e5d4f" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 474,470 L 481,460 M 534,468 L 543,457" stroke="#6e5d4f" stroke-width="2.3" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="425" y="548" width="162" height="60" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="506" y="584" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">屋頂被掀掉</text>
+
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="616" y="227" width="161" height="171" rx="8" fill="#e65c53" />
+    <rect x="616" y="227" width="161" height="171" rx="8" fill="url(#crayon-texture)" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="613" y="225" width="162" height="171" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="694" y="211" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">EF3</text>
+  <text x="694" y="306" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#fffdf8">136–165</text>
+  <text x="694" y="331" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#fffdf8">mph</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <polygon points="656,474 676,471 686,489 697,498 697,531 656,531" fill="#f3e3c3" />
+    
+    <polygon points="664,495 681,497 679,531 662,531" fill="#b0754c" />
+    
+    <polygon points="699,512 729,503 734,519 701,528" fill="#e5cfa8" />
+    <polygon points="716,522 752,516 754,530 715,531" fill="#d9be93" />
+    <rect x="703" y="497" width="32" height="7" rx="1" transform="rotate(24 703 497)" fill="#b0754c" />
+    
+    <rect x="724" y="454" width="18" height="8" rx="1" transform="rotate(-28 724 454)" fill="#e5cfa8" />
+    <rect x="742" y="473" width="16" height="7" rx="1" transform="rotate(18 742 473)" fill="#b0754c" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <polygon points="655,473 675,470 685,488 696,497 696,530 655,530" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <polygon points="663,494 680,496 678,530 661,530" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <polygon points="698,511 728,502 733,518 700,527" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <polygon points="715,521 751,515 753,529 714,530" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <rect x="702" y="496" width="32" height="7" rx="1" transform="rotate(24 702 496)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <rect x="723" y="453" width="18" height="8" rx="1" transform="rotate(-28 723 453)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="741" y="472" width="16" height="7" rx="1" transform="rotate(18 741 472)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 688,464 Q 718,452 756,458" fill="none" stroke="#6e5d4f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 696,482 Q 726,472 760,480" fill="none" stroke="#6e5d4f" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="613" y="548" width="162" height="60" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="694" y="584" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">牆倒了幾面</text>
+
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="804" y="195" width="161" height="203" rx="8" fill="#b8323c" />
+    <rect x="804" y="195" width="161" height="203" rx="8" fill="url(#crayon-texture)" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="801" y="193" width="162" height="203" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="882" y="179" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">EF4</text>
+  <text x="882" y="290" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#fffdf8">166–200</text>
+  <text x="882" y="315" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#fffdf8">mph</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <polygon points="835,492 851,498 857,531 835,531" fill="#f3e3c3" />
+    
+    <polygon points="855,514 892,505 903,525 858,531" fill="#d97b59" />
+    <polygon points="886,516 928,509 935,529 888,531" fill="#e5cfa8" />
+    <rect x="862" y="503" width="44" height="7" rx="1" transform="rotate(14 862 503)" fill="#b0754c" />
+    <rect x="896" y="499" width="38" height="7" rx="1" transform="rotate(-16 896 499)" fill="#b0754c" />
+    
+    <rect x="885" y="444" width="18" height="7" rx="1" transform="rotate(-32 885 444)" fill="#d97b59" />
+    <rect x="914" y="458" width="20" height="7" rx="1" transform="rotate(22 914 458)" fill="#b0754c" />
+    <polygon points="904,475 917,471 919,482 905,484" fill="#e5cfa8" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <polygon points="834,491 850,497 856,530 834,530" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <polygon points="854,513 891,504 902,524 857,530" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <polygon points="885,515 927,508 934,528 887,530" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <rect x="861" y="502" width="44" height="7" rx="1" transform="rotate(14 861 502)" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    <rect x="895" y="498" width="38" height="7" rx="1" transform="rotate(-16 895 498)" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <rect x="884" y="443" width="18" height="7" rx="1" transform="rotate(-32 884 443)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="913" y="457" width="20" height="7" rx="1" transform="rotate(22 913 457)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <polygon points="903,474 916,470 918,481 904,483" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 852,456 Q 892,438 942,448" fill="none" stroke="#6e5d4f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 862,478 Q 902,462 946,474" fill="none" stroke="#6e5d4f" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="801" y="548" width="162" height="60" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="882" y="584" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">房子大部分倒塌</text>
+
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="992" y="163" width="161" height="235" rx="8" fill="#8c569b" />
+    <rect x="992" y="163" width="161" height="235" rx="8" fill="url(#crayon-texture)" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="989" y="161" width="162" height="235" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+  <text x="1070" y="147" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">EF5</text>
+  <text x="1070" y="274" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="800" fill="#fffdf8">超過 200</text>
+  <text x="1070" y="299" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#fffdf8">mph</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <rect x="1032" y="424" width="17" height="7" rx="1" transform="rotate(-35 1032 424)" fill="#d97b59" />
+    <rect x="1096" y="418" width="21" height="7" rx="1" transform="rotate(28 1096 418)" fill="#b0754c" />
+    <polygon points="1072,445 1086,440 1089,451 1074,454" fill="#e5cfa8" />
+    <rect x="1112" y="454" width="16" height="6" rx="1" transform="rotate(-22 1112 454)" fill="#d97b59" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <polygon points="1070,478 1036,502 1043,502 1043,530 1097,530 1097,502 1104,502" fill="none" stroke="#9c8a78" stroke-width="2.4" stroke-dasharray="6,5" stroke-linejoin="round" />
+    
+    <path d="M 1018,488 C 1035,468 1095,465 1118,448" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 1024,462 C 1052,445 1088,442 1126,424" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 1044,498 C 1068,488 1098,484 1122,468" fill="none" stroke="#6e5d4f" stroke-width="2.6" stroke-linecap="round" />
+    
+    <rect x="1031" y="423" width="17" height="7" rx="1" transform="rotate(-35 1031 423)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="1095" y="417" width="21" height="7" rx="1" transform="rotate(28 1095 417)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <polygon points="1071,444 1085,439 1088,450 1073,453" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="1111" y="453" width="16" height="6" rx="1" transform="rotate(-22 1111 453)" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="989" y="548" width="162" height="60" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="1070" y="584" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">房子整個被吹走</text>
+</svg>

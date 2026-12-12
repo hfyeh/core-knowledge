@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="天氣圖上的冷鋒和暖鋒三年級圖解">
+  <defs>
+    
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="14" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.68  0 0 0 0 0.60  0 0 0 0 0.48  0 0 0 0.055 0" in="grain" result="paperTint" />
+      <feComposite in="paperTint" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter id="hand-ink" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-wash" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="21" result="brush" />
+      <feDisplacementMap in="SourceGraphic" in2="brush" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="map-clip">
+      <rect x="42" y="92" width="746" height="552" rx="22" ry="22" />
+    </clipPath>
+
+    
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2 L 10 6 L 2 10 L 4.2 6 Z" fill="#2563a6" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2 L 10 6 L 2 10 L 4.2 6 Z" fill="#cf4336" />
+    </marker>
+    <marker id="arrow-brown" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 2 2 L 10 6 L 2 10 L 4.2 6 Z" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="680" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="680" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="header">
+    <rect x="42" y="18" width="1116" height="56" rx="18" ry="18" fill="#f3e8d2" transform="translate(3,3)" filter="url(#crayon-wash)" />
+    <rect x="42" y="18" width="1116" height="56" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="68" y="55" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f">天氣圖上的冷鋒和暖鋒</text>
+    <text x="435" y="53" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#5e493a">看圖口訣：藍線三角是冷鋒、紅線半圓是暖鋒，符號朝向＝鋒面移動方向</text>
+  </g>
+
+  
+  <g id="weather-map">
+    
+    <rect x="47" y="97" width="746" height="552" rx="22" ry="22" fill="#e5dac3" filter="url(#crayon-wash)" />
+
+    
+    <g clip-path="url(#map-clip)">
+      
+      <rect x="40" y="90" width="752" height="558" fill="#cce7f5" />
+      <path d="M 40 90 L 792 90 L 792 360 Q 520 390 40 330 Z" fill="#d8eef9" opacity="0.65" filter="url(#crayon-wash)" />
+
+      
+      <path d="M 105 155 Q 195 118 305 142 Q 410 120 515 155 Q 625 140 698 205 Q 748 268 718 355 Q 742 435 675 505 Q 612 565 502 558 Q 412 595 318 552 Q 210 580 142 512 Q 88 448 118 365 Q 78 282 105 155 Z" fill="#c9e4b4" filter="url(#crayon-wash)" />
+      
+      <path d="M 665 568 Q 705 552 735 578 Q 745 608 708 622 Q 668 620 665 568 Z" fill="#c9e4b4" filter="url(#crayon-wash)" />
+      
+      <path d="M 108 158 Q 195 122 305 145 Q 410 124 515 158 Q 622 144 694 208 Q 744 268 714 354 Q 738 432 672 502 Q 610 560 502 554 Q 412 590 318 548 Q 212 576 145 508 Q 92 446 121 364 Q 82 282 108 158 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <path d="M 668 570 Q 705 555 732 580 Q 742 606 708 619 Q 671 617 668 570 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 40 90 L 445 90 L 430 265 L 412 292 Q 315 445 185 585 L 40 648 Z" fill="#8cc8f2" fill-opacity="0.38" filter="url(#crayon-wash)" />
+
+      
+      <path d="M 430 265 L 452 260 Q 605 278 755 312 L 792 320 L 792 648 L 185 648 L 185 585 Q 315 445 412 292 Z" fill="#f7b267" fill-opacity="0.34" filter="url(#crayon-wash)" />
+
+      
+      <path d="M 185 190 Q 275 225 365 252" fill="none" stroke="#2563a6" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round" marker-end="url(#arrow-blue)" filter="url(#hand-ink)" />
+      <path d="M 665 535 Q 575 435 478 312" fill="none" stroke="#cf4336" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round" marker-end="url(#arrow-red)" filter="url(#hand-ink)" />
+
+      
+      
+      <g id="map-cold-front">
+        <path d="M 412 292 Q 315 445 185 585" fill="none" stroke="#2563a6" stroke-width="4.8" stroke-linecap="round" filter="url(#hand-ink)" />
+        
+        <polygon points="0,-12 24,0 0,12" fill="#2563a6" stroke="#2563a6" stroke-width="1.5" stroke-linejoin="round" transform="translate(380,341) rotate(34)" filter="url(#crayon-wash)" />
+        <polygon points="0,-12 24,0 0,12" fill="#2563a6" stroke="#2563a6" stroke-width="1.5" stroke-linejoin="round" transform="translate(342,395) rotate(36)" filter="url(#crayon-wash)" />
+        <polygon points="0,-12 24,0 0,12" fill="#2563a6" stroke="#2563a6" stroke-width="1.5" stroke-linejoin="round" transform="translate(302,448) rotate(38)" filter="url(#crayon-wash)" />
+        <polygon points="0,-12 24,0 0,12" fill="#2563a6" stroke="#2563a6" stroke-width="1.5" stroke-linejoin="round" transform="translate(260,500) rotate(40)" filter="url(#crayon-wash)" />
+        <polygon points="0,-12 24,0 0,12" fill="#2563a6" stroke="#2563a6" stroke-width="1.5" stroke-linejoin="round" transform="translate(216,551) rotate(42)" filter="url(#crayon-wash)" />
+        
+        <line x1="335" y1="448" x2="368" y2="473" stroke="#2563a6" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" filter="url(#hand-ink)" />
+      </g>
+
+      
+      <g id="map-warm-front">
+        <path d="M 452 260 Q 605 278 755 312" fill="none" stroke="#cf4336" stroke-width="4.8" stroke-linecap="round" filter="url(#hand-ink)" />
+        
+        <path d="M 0 -13 A 14 14 0 0 1 0 13 Z" fill="#cf4336" transform="translate(501,266) rotate(-82)" filter="url(#crayon-wash)" />
+        <path d="M 0 -13 A 14 14 0 0 1 0 13 Z" fill="#cf4336" transform="translate(559,274) rotate(-81)" filter="url(#crayon-wash)" />
+        <path d="M 0 -13 A 14 14 0 0 1 0 13 Z" fill="#cf4336" transform="translate(616,283) rotate(-80)" filter="url(#crayon-wash)" />
+        <path d="M 0 -13 A 14 14 0 0 1 0 13 Z" fill="#cf4336" transform="translate(674,294) rotate(-79)" filter="url(#crayon-wash)" />
+        <path d="M 0 -13 A 14 14 0 0 1 0 13 Z" fill="#cf4336" transform="translate(725,304) rotate(-78)" filter="url(#crayon-wash)" />
+        
+        <line x1="622" y1="260" x2="629" y2="222" stroke="#cf4336" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-red)" filter="url(#hand-ink)" />
+      </g>
+
+      
+      
+      <g id="front-cloud-1" transform="translate(222, 412)">
+        <path d="M 16 32 Q 4 32 4 21 Q 4 11 15 10 Q 20 1 32 3 Q 43 1 48 11 Q 59 11 59 22 Q 59 32 46 32 Z" fill="#ffffff" />
+        <path d="M 16 32 Q 4 32 4 21 Q 4 11 15 10 Q 20 1 32 3 Q 43 1 48 11 Q 59 11 59 22 Q 59 32 46 32 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+        
+        <circle cx="24" cy="20" r="2.2" fill="#4a3b2f" />
+        <circle cx="39" cy="20" r="2.2" fill="#4a3b2f" />
+        <path d="M 29 24 Q 31.5 27 34 24" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+        
+        <path d="M 18 39 Q 14 46 18 49 Q 22 46 18 39 Z" fill="#3b82c4" />
+        <path d="M 32 42 Q 28 49 32 52 Q 36 49 32 42 Z" fill="#3b82c4" />
+        <path d="M 45 38 Q 41 45 45 48 Q 49 45 45 38 Z" fill="#3b82c4" />
+      </g>
+
+      
+      <g id="front-cloud-2" transform="translate(548, 196)">
+        <path d="M 14 29 Q 3 29 3 19 Q 3 10 13 9 Q 18 1 29 3 Q 39 1 44 10 Q 54 10 54 20 Q 54 29 42 29 Z" fill="#ffffff" />
+        <path d="M 14 29 Q 3 29 3 19 Q 3 10 13 9 Q 18 1 29 3 Q 39 1 44 10 Q 54 10 54 20 Q 54 29 42 29 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+        
+        <path d="M 16 35 Q 12 41 16 44 Q 20 41 16 35 Z" fill="#3b82c4" />
+        <path d="M 29 38 Q 25 44 29 47 Q 33 44 29 38 Z" fill="#3b82c4" />
+        <path d="M 41 35 Q 37 41 41 44 Q 45 41 41 35 Z" fill="#3b82c4" />
+      </g>
+
+      
+      
+      <g id="cold-air-label">
+        <rect x="64" y="255" width="176" height="66" rx="16" ry="16" fill="#eef8ff" transform="translate(2,2)" filter="url(#crayon-wash)" />
+        <rect x="64" y="255" width="176" height="66" rx="16" ry="16" fill="none" stroke="#2563a6" stroke-width="3.2" filter="url(#hand-ink)" />
+        
+        <g transform="translate(95, 288)" stroke="#2563a6" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)">
+          <line x1="0" y1="-15" x2="0" y2="15" />
+          <line x1="-13" y1="-7.5" x2="13" y2="7.5" />
+          <line x1="-13" y1="7.5" x2="13" y2="-7.5" />
+          <polyline points="-4,-10 0,-6 4,-10" fill="none" />
+          <polyline points="-4,10 0,6 4,10" fill="none" />
+        </g>
+        <text x="122" y="286" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#1e4f8a">冷氣團</text>
+        <text x="122" y="309" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#3a6696">天氣較冷</text>
+      </g>
+
+      
+      <g id="warm-air-label">
+        <rect x="498" y="395" width="176" height="66" rx="16" ry="16" fill="#fff5ea" transform="translate(2,2)" filter="url(#crayon-wash)" />
+        <rect x="498" y="395" width="176" height="66" rx="16" ry="16" fill="none" stroke="#d96b27" stroke-width="3.2" filter="url(#hand-ink)" />
+        
+        <g transform="translate(520, 428)" fill="none" stroke="#d96b27" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)">
+          <path d="M 0 -8 Q 7 -13 14 -8 T 28 -8" />
+          <path d="M 0 0 Q 7 -5 14 0 T 28 0" />
+          <path d="M 0 8 Q 7 3 14 8 T 28 8" />
+        </g>
+        <text x="558" y="426" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#b54d12">暖氣團</text>
+        <text x="558" y="449" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#9c5627">天氣較暖</text>
+      </g>
+
+      
+      <g id="active-weather-label">
+        <line x1="255" y1="538" x2="318" y2="546" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" marker-start="url(#arrow-brown)" filter="url(#hand-ink)" />
+        <rect x="318" y="522" width="248" height="58" rx="15" ry="15" fill="#fffdf6" transform="translate(2,2)" filter="url(#crayon-wash)" />
+        <rect x="318" y="522" width="248" height="58" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+        <text x="442" y="548" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">鋒面附近天氣最活躍</text>
+        <text x="442" y="570" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#6b5344">冷暖氣團相遇，容易雲多下雨</text>
+      </g>
+
+      
+      
+      <g id="high-pressure-1">
+        <circle cx="135" cy="162" r="30" fill="#eef8ff" opacity="0.92" filter="url(#crayon-wash)" />
+        <circle cx="135" cy="162" r="30" fill="none" stroke="#2563a6" stroke-width="3" filter="url(#hand-ink)" />
+        <text x="135" y="176" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="40" font-weight="900" fill="#2563a6">H</text>
+        <rect x="97" y="198" width="76" height="26" rx="10" ry="10" fill="#eef8ff" stroke="#2563a6" stroke-width="2.2" filter="url(#hand-ink)" />
+        <text x="135" y="216" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="800" fill="#1e4f8a">高氣壓</text>
+      </g>
+
+      
+      <g id="high-pressure-2">
+        <circle cx="695" cy="568" r="30" fill="#fff7ed" opacity="0.92" filter="url(#crayon-wash)" />
+        <circle cx="695" cy="568" r="30" fill="none" stroke="#2563a6" stroke-width="3" filter="url(#hand-ink)" />
+        <text x="695" y="582" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="40" font-weight="900" fill="#2563a6">H</text>
+        <rect x="657" y="604" width="76" height="26" rx="10" ry="10" fill="#fffdf7" stroke="#2563a6" stroke-width="2.2" filter="url(#hand-ink)" />
+        <text x="695" y="622" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="800" fill="#1e4f8a">高氣壓</text>
+      </g>
+
+      
+      <g id="low-pressure">
+        <circle cx="430" cy="252" r="32" fill="#fff5f5" opacity="0.95" filter="url(#crayon-wash)" />
+        <circle cx="430" cy="252" r="32" fill="none" stroke="#cf4336" stroke-width="3.2" filter="url(#hand-ink)" />
+        <text x="430" y="267" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="42" font-weight="900" fill="#cf4336">L</text>
+        <rect x="392" y="184" width="76" height="28" rx="10" ry="10" fill="#fff5f5" stroke="#cf4336" stroke-width="2.4" filter="url(#hand-ink)" />
+        <text x="430" y="203" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="800" fill="#b33025">低氣壓</text>
+      </g>
+
+      
+      <g id="airflow-note">
+        <rect x="208" y="140" width="166" height="32" rx="11" ry="11" fill="#fffdf6" fill-opacity="0.92" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+        <text x="291" y="161" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">氣團從高壓流向低壓</text>
+      </g>
+    </g>
+
+    
+    <rect x="42" y="92" width="746" height="552" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="legend-card">
+    
+    <rect x="815" y="97" width="346" height="552" rx="22" ry="22" fill="#e5dac3" filter="url(#crayon-wash)" />
+    <rect x="810" y="92" width="346" height="552" rx="22" ry="22" fill="#fffdf7" />
+    <rect x="810" y="92" width="346" height="552" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <rect x="832" y="110" width="302" height="42" rx="13" ry="13" fill="#f3e8d2" filter="url(#crayon-wash)" />
+    <rect x="832" y="110" width="302" height="42" rx="13" ry="13" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="983" y="138" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">天氣圖符號圖例卡</text>
+
+    
+    <g id="legend-cold-front">
+      <rect x="832" y="164" width="302" height="106" rx="15" ry="15" fill="#f2f8fd" filter="url(#crayon-wash)" />
+      <rect x="832" y="164" width="302" height="106" rx="15" ry="15" fill="none" stroke="#2563a6" stroke-width="2.8" filter="url(#hand-ink)" />
+      
+      <line x1="850" y1="224" x2="964" y2="224" stroke="#2563a6" stroke-width="4.5" stroke-linecap="round" />
+      <polygon points="864,224 875,204 886,224" fill="#2563a6" filter="url(#crayon-wash)" />
+      <polygon points="898,224 909,204 920,224" fill="#2563a6" filter="url(#crayon-wash)" />
+      <polygon points="932,224 943,204 954,224" fill="#2563a6" filter="url(#crayon-wash)" />
+      
+      <line x1="909" y1="196" x2="909" y2="174" stroke="#2563a6" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+      <text x="920" y="188" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13" font-weight="700" fill="#2563a6">移動方向</text>
+
+      
+      <text x="980" y="198" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#1e4f8a">冷鋒</text>
+      <text x="980" y="218" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#3b6998">(cold front)</text>
+      <text x="980" y="242" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">冷氣團往前推，</text>
+      <text x="980" y="260" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">帶來較冷天氣</text>
+    </g>
+
+    
+    <g id="legend-warm-front">
+      <rect x="832" y="280" width="302" height="106" rx="15" ry="15" fill="#fff5f3" filter="url(#crayon-wash)" />
+      <rect x="832" y="280" width="302" height="106" rx="15" ry="15" fill="none" stroke="#cf4336" stroke-width="2.8" filter="url(#hand-ink)" />
+      
+      <line x1="850" y1="340" x2="964" y2="340" stroke="#cf4336" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 863 340 A 12 12 0 0 1 887 340 Z" fill="#cf4336" filter="url(#crayon-wash)" />
+      <path d="M 897 340 A 12 12 0 0 1 921 340 Z" fill="#cf4336" filter="url(#crayon-wash)" />
+      <path d="M 931 340 A 12 12 0 0 1 955 340 Z" fill="#cf4336" filter="url(#crayon-wash)" />
+      
+      <line x1="909" y1="322" x2="909" y2="300" stroke="#cf4336" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-red)" />
+      <text x="920" y="314" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13" font-weight="700" fill="#cf4336">移動方向</text>
+
+      
+      <text x="980" y="314" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#b33025">暖鋒</text>
+      <text x="980" y="334" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#b84a3e">(warm front)</text>
+      <text x="980" y="358" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">暖氣團往前推，</text>
+      <text x="980" y="376" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">帶來較暖天氣</text>
+    </g>
+
+    
+    <g id="legend-direction-rule">
+      <rect x="832" y="396" width="302" height="58" rx="14" ry="14" fill="#fbe8be" filter="url(#crayon-wash)" />
+      <rect x="832" y="396" width="302" height="58" rx="14" ry="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <line x1="850" y1="425" x2="878" y2="425" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-brown)" />
+      <text x="890" y="422" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">符號指向＝鋒面移動方向</text>
+      <text x="890" y="443" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13.5" font-weight="700" fill="#6b5344">三角或半圓朝哪邊，就往哪邊走！</text>
+    </g>
+
+    
+    <g id="legend-high">
+      <rect x="832" y="465" width="302" height="76" rx="15" ry="15" fill="#f7fbff" filter="url(#crayon-wash)" />
+      <rect x="832" y="465" width="302" height="76" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <circle cx="878" cy="503" r="24" fill="#e5f2fc" stroke="#2563a6" stroke-width="2.8" filter="url(#hand-ink)" />
+      <text x="878" y="515" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="34" font-weight="900" fill="#2563a6">H</text>
+      
+      <line x1="908" y1="503" x2="932" y2="503" stroke="#2563a6" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+      <text x="944" y="498" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#1e4f8a">高氣壓</text>
+      <text x="944" y="522" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">氣團從高壓往低壓移動</text>
+    </g>
+
+    
+    <g id="legend-low">
+      <rect x="832" y="551" width="302" height="76" rx="15" ry="15" fill="#fff8f7" filter="url(#crayon-wash)" />
+      <rect x="832" y="551" width="302" height="76" rx="15" ry="15" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <circle cx="878" cy="589" r="24" fill="#fde8e6" stroke="#cf4336" stroke-width="2.8" filter="url(#hand-ink)" />
+      <text x="878" y="601" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="34" font-weight="900" fill="#cf4336">L</text>
+      
+      <line x1="932" y1="589" x2="908" y2="589" stroke="#cf4336" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-red)" />
+      <text x="944" y="584" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#b33025">低氣壓</text>
+      <text x="944" y="608" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">冷暖氣團相遇形成鋒面</text>
+    </g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # 天氣與氣候 (Weather and Climate)
 
-<!-- figure: cover -->
+![雷雨雲籠罩著大地](images/U4_WeatherClimate/cover-storm-clouds.jpg)
 
 ---
 
@@ -40,7 +40,9 @@
 
 你看見那條看起來像發著微光的藍色細線了嗎？那條細線和你所看到的雲朵，都是地球大氣層的一部分。
 
-<!-- figure -->
+![從太空站看地球邊緣，有一條發亮的藍色細線](images/U4_WeatherClimate/atmosphere-iss.jpg)
+
+*圖 1.1：地球邊緣那條發亮的藍色細線就是大氣層。*
 
 <!-- pdf page 8 -->
 ### 空氣是物質（Air Is Matter）
@@ -57,7 +59,9 @@
 
 你認為是什麼讓像這樣的渦輪機轉動的呢？風的推力提供了證據，證明空氣是由物質構成的，物質可以移動並將運動能量轉移給物體。
 
-<!-- figure -->
+![風力發電場的渦輪機](images/U4_WeatherClimate/wind-turbines.jpg)
+
+*圖 1.2：風推動渦輪機轉動，證明空氣是物質。*
 
 <!-- pdf page 9 -->
 ### 氣壓（Air Pressure）
@@ -72,7 +76,9 @@
 
 海平面是海水與陸地相接處的海洋表面高度。
 
-<!-- figure -->
+![海邊和山頂的小孩頭上各有一根空氣柱，海邊的比較長](images/U4_WeatherClimate/air-pressure-altitude.svg)
+
+*圖 1.3：上面的空氣越多，氣壓越大；越往高處，氣壓越小。*
 
 <!-- pdf page 10 -->
 ### 氣壓的變化（Changes in Air Pressure）
@@ -87,7 +93,9 @@
 
 你會如何描述這種天氣？你認為這個地區的氣壓是高還是低？
 
-<!-- figure -->
+![晴朗的藍天](images/U4_WeatherClimate/clear-sky.jpg)
+
+*圖 1.4：晴朗的天空，通常表示氣壓高。*
 
 ---
 
@@ -103,7 +111,9 @@
 
 如果一個地方有許多綠色植物，這代表當地可能經常下雨。
 
-<!-- figure -->
+![綠意盎然的森林](images/U4_WeatherClimate/lush-green-forest.jpg)
+
+*圖 2.1：綠色植物多的地方，通常常常下雨。*
 
 <!-- pdf page 12 -->
 ### 水以降水形式落回地球（Water Falls to Earth as Precipitation）
@@ -120,7 +130,11 @@
 
 當大氣中有足夠的水分且氣溫夠低時，降雪量可達數英吋。
 
-<!-- figure -->
+![積了厚厚一層雪的地面](images/U4_WeatherClimate/deep-snow.jpg)
+
+![雨、雪、冰霰、冰雹四種降水和溫度計](images/U4_WeatherClimate/precipitation-types.svg)
+
+*圖 2.2：降水有四種：落下的是哪一種，要看氣溫。*
 
 <!-- pdf page 13 -->
 ### 水蒸發時會上升進入大氣（Water Rises into the Atmosphere When It Evaporates）
@@ -141,7 +155,11 @@
 >
 > 看看「evaporate」（蒸發）這個詞。如果把它拆成幾個部分，你注意到了什麼？它包含了「vapor」（蒸氣）這個詞。
 
-<!-- figure -->
+![水面上升起的水氣](images/U4_WeatherClimate/lake-mist.jpg)
+
+![水循環：蒸發、凝結、降水、流回海洋](images/U4_WeatherClimate/water-cycle.svg)
+
+*圖 2.3：水在地面和天空之間不停地循環。*
 
 <!-- pdf page 14 -->
 ### 水蒸氣凝結形成液態水（Water Vapor Condenses to Form Liquid Water）
@@ -160,7 +178,13 @@
 
 哪一種雲會產生降水？哪一種看起來含有比較多凝結的水？
 
-<!-- figure -->
+![藍天上蓬鬆的白雲](images/U4_WeatherClimate/cumulus-clouds.jpg)
+
+![正在下雨的灰黑色雲](images/U4_WeatherClimate/rain-clouds.jpg)
+
+![草葉上的露水](images/U4_WeatherClimate/dew-grass.jpg)
+
+*圖 2.4：晴天的白雲（上）、會下雨的灰黑色雲（中），和早晨草上的露水（下）。*
 
 ---
 
@@ -181,7 +205,9 @@
 當你在戶外時，你可以感受到風存在的證據。
 風可以被視為一種力嗎？它是推力還是拉力？
 
-<!-- figure -->
+![在風中飄揚的旗子](images/U4_WeatherClimate/windy-flag.jpg)
+
+*圖 3.1：飄揚的旗子是風存在的證據。*
 
 <!-- pdf page 16 -->
 ### 氣團（Air Masses）
@@ -198,7 +224,11 @@
 
 氣團有不同的種類。這裡的「海洋性」（maritime）是指水域上空。「大陸性」（continental）是指陸地上空。「極地」（polar）是指極地地區上空的冷空氣。「熱帶」（tropical）是指熱帶地區上空的暖空氣。
 
-<!-- figure -->
+![正在上升的熱氣球](images/U4_WeatherClimate/hot-air-balloon.jpg)
+
+*圖 3.2：熱氣球裡的空氣被加熱，所以會上升。*
+
+<ck-lab src="images/U4_WeatherClimate/labs/L1_wind.js" poster="images/U4_WeatherClimate/labs/L1_wind_preview.webp" title="動手做：風從哪裡來？"></ck-lab>
 
 <!-- pdf page 17 -->
 ### 風速的變化（Wind Changes Speed）
@@ -215,7 +245,9 @@
 
 這個工具用來測量風速，稱為風速計。風推動風杯，使它們旋轉。
 
-<!-- figure -->
+![有三個風杯的風速計](images/U4_WeatherClimate/anemometer.jpg)
+
+*圖 3.3：風速計：風推動風杯旋轉。*
 
 <!-- pdf page 18 -->
 ### 風向的變化（Wind Changes Direction）
@@ -232,7 +264,11 @@
 
 科學家使用風向標和風向袋等工具來測定風向。在這些圖片中，風是從哪個方向吹來的？
 
-<!-- figure -->
+![被風吹鼓的風向袋](images/U4_WeatherClimate/windsock.jpg)
+
+![屋頂上的風向標](images/U4_WeatherClimate/weather-vane.jpg)
+
+*圖 3.4：風向袋（上）和風向標（下）都能看出風從哪裡吹來。*
 
 ---
 
@@ -256,7 +292,9 @@
 
 電腦顯示的資料有助於氣象學家預測天氣。
 
-<!-- figure -->
+![氣象學家看著電腦上的天氣資料](images/U4_WeatherClimate/meteorologist-computer.jpg)
+
+*圖 4.1：氣象學家用電腦上的資料預測天氣。*
 
 <!-- pdf page 20 -->
 ### 氣象學家收集天氣資料（Meteorologists Collect Weather Data）
@@ -269,7 +307,9 @@
 
 濕度計測量濕度，也就是空氣中水分的含量。
 
-<!-- figure -->
+![六種氣象工具：風速計、風向標、溫度計、濕度計、雨量計、氣壓計](images/U4_WeatherClimate/weather-tools.svg)
+
+*圖 4.2：每種氣象工具量一種天氣資料。*
 
 <!-- pdf page 21 -->
 降雨量是用雨量計測量的。氣壓則是用氣壓計測量的。
@@ -278,7 +318,9 @@
 
 氣象學家也利用氣象站來收集資訊。地面自動觀測系統（ASOS）在美國設有許多測站。這些測站會自動測量溫度、風速與風向、降水、濕度以及氣壓。它們大約每二十分鐘回報一次天氣狀況。這有助於氣象學家隨時掌握全國各地的天氣。
 
-<!-- figure -->
+![自動氣象站](images/U4_WeatherClimate/weather-station.jpg)
+
+*圖 4.3：氣象站裡有好幾種收集天氣資料的儀器。*
 
 <!-- pdf page 22 -->
 ### 氣象學家呈現天氣資料（Meteorologists Display Weather Data）
@@ -302,7 +344,9 @@
 >
 > 上表顯示的溫度單位為華氏度（寫作 °F）。華氏溫標主要在美國使用。溫度也可以用攝氏度表示（寫作 °C）。攝氏溫標是公制系統中使用的溫標。
 
-<!-- figure -->
+![一週每天最高溫和最低溫的長條圖](images/U4_WeatherClimate/week-temperature-chart.svg)
+
+*圖 4.4：一週的最高溫和最低溫：星期三最熱，星期四最冷。*
 
 <!-- pdf page 23 -->
 **圖表：** 長條圖是觀察規律的一種很有用的方式。它可以呈現測量值如何隨時間增加或減少。下圖顯示了每天的最高溫和最低溫。哪一天最熱？哪一天最冷？
@@ -311,7 +355,9 @@
 
 地圖有助於氣象學家看清大範圍區域的天氣模式。這張地圖顯示了主要為水域之上廣大區域的大量天氣資料。
 
-<!-- figure -->
+![衛星拍到的大西洋上空雲圖](images/U4_WeatherClimate/ocean-weather-map.jpg)
+
+*圖 4.5：衛星拍到的大西洋上空雲圖，可以看到大範圍的天氣。*
 
 <!-- pdf page 24 -->
 ### 資料呈現展示規律並有助於預測（Data Displays Show Patterns and Help with Predictions）
@@ -324,7 +370,9 @@
 
 天氣圖上的藍線表示冷鋒，紅線表示暖鋒。藍色三角符號和紅色半圓符號表示鋒面正在移動的方向。
 
-<!-- figure -->
+![天氣圖上的冷鋒、暖鋒、高氣壓和低氣壓符號](images/U4_WeatherClimate/weather-fronts.svg)
+
+*圖 4.6：天氣圖上，藍線三角是冷鋒，紅線半圓是暖鋒。*
 
 ---
 
@@ -358,7 +406,9 @@
 
 你在這些資料中看出了什麼規律？
 
-<!-- figure -->
+![奧馬哈一年十二個月的平均最高溫和最低溫折線圖](images/U4_WeatherClimate/omaha-temperatures.svg)
+
+*圖 5.1：奧馬哈的氣溫從冬天升高到夏天，再降回冬天。*
 
 <!-- pdf page 26 -->
 ### 天氣呈現季節性規律（Weather Occurs in Seasonal Patterns）
@@ -375,7 +425,7 @@
 >
 > 「季節性的」（seasonal）是指與季節（夏季、秋季、冬季或春季）有關。
 
-<!-- figure -->
+<ck-lab src="images/U4_WeatherClimate/labs/L2_seasons.js" poster="images/U4_WeatherClimate/labs/L2_seasons_preview.webp" title="動手做：地球傾斜與季節"></ck-lab>
 
 <!-- pdf page 27 -->
 這張表格顯示了明尼蘇達州明尼阿波利斯（Minneapolis, Minnesota）的資料。它列出每個月第一天的日出與日落時間，同時也列出了平均最高溫與最低溫。你能解釋你所看到的規律嗎？日照時間較長的日子是比較溫暖還是比較寒冷？為什麼？
@@ -399,7 +449,9 @@
 >
 > 每次閱讀表格中的一行直欄資料。從「日出」和「日落」欄開始。當你沿著直欄由上往下閱讀數值時，時間是持續變早嗎？還是持續變晚？接著在氣溫欄中尋找規律。當你沿著直欄由上往下閱讀數值時，氣溫是持續變暖嗎？還是持續變冷？
 
-<!-- figure -->
+![明尼阿波利斯每月白天長度和最高溫](images/U4_WeatherClimate/daylight-temperature.svg)
+
+*圖 5.2：白天越長的月份，天氣越溫暖。*
 
 <!-- pdf page 28 -->
 ### 氣候是多年以來的氣象規律（Climate Is the Pattern of Weather over Many Years）
@@ -421,7 +473,9 @@
 
 哥斯大黎加聖荷西的天氣模式，構成了該地區的氣候。
 
-<!-- figure -->
+![哥斯大黎加聖荷西](images/U4_WeatherClimate/san-jose-costa-rica.jpg)
+
+*圖 5.3：哥斯大黎加聖荷西的氣候溫暖。*
 
 <!-- pdf page 29 -->
 你能在每個表格中找出規律嗎？試著回答以下問題：
@@ -443,7 +497,9 @@
 
 阿拉斯加費爾班克斯的天氣模式，構成了該地區的氣候。
 
-<!-- figure -->
+![冬天的阿拉斯加費爾班克斯](images/U4_WeatherClimate/fairbanks-winter.jpg)
+
+*圖 5.4：阿拉斯加費爾班克斯的氣候寒冷。*
 
 <!-- pdf page 30 -->
 ### 地球的氣候隨時間而改變（Earth’s Climates Change over Time）
@@ -454,7 +510,11 @@
 
 大象的近親猛獁象（長毛象）曾生活在北美洲、歐洲和亞洲。牠們身上覆蓋著長毛以抵禦寒冷。猛獁象非常適應寒冷的氣候。
 
-<!-- figure -->
+![八十萬年來地球氣候冷暖變化的曲線](images/U4_WeatherClimate/ice-age-climate.svg)
+
+![長毛象](images/U4_WeatherClimate/woolly-mammoth.jpg)
+
+*圖 5.5：地球的氣候在冰河時期和溫暖時期之間變化（上）；長毛象適應寒冷的氣候（下）。*
 
 ---
 
@@ -472,7 +532,9 @@
 
 現今許多手機都可以接收來自聯邦、州或地方政府的天氣警報。這些警報會在惡劣天氣可能來臨時向人們發出預警。
 
-<!-- figure -->
+![手機上的天氣警報](images/U4_WeatherClimate/weather-alert-phone.jpg)
+
+*圖 6.1：手機可以收到天氣警報。*
 
 <!-- pdf page 32 -->
 ### 雷雨引發閃電與洪水（Thunderstorms Cause Lightning and Flooding）
@@ -485,7 +547,11 @@
 
 當閃電擊中地面時，可能引發火災和其他損害。
 
-<!-- figure -->
+![閃電擊中地面](images/U4_WeatherClimate/lightning-strike.jpg)
+
+![被洪水淹沒的道路](images/U4_WeatherClimate/flash-flood.jpg)
+
+*圖 6.2：閃電（上）和洪水（下）都是強烈雷雨可能帶來的災害。*
 
 <!-- pdf page 33 -->
 ### 龍捲風產生強風（Tornadoes Produce Strong Wind）
@@ -496,7 +562,11 @@
 
 形成龍捲風的雷雨也可能產生大**冰雹（hail）**。冰雹是從空中落下的冰球。一顆冰雹可以小如豌豆，也可以大如壘球。大型的冰雹暴會破壞建築結構，例如汽車車窗或房屋屋頂，還會破壞農作物。
 
-<!-- figure -->
+![龍捲風](images/U4_WeatherClimate/tornado.jpg)
+
+![大顆的冰雹](images/U4_WeatherClimate/hailstones.jpg)
+
+*圖 6.3：龍捲風（上）；形成龍捲風的雷雨也可能下大冰雹（下）。*
 
 <!-- pdf page 34 -->
 ### 颶風引發強風與洪水（Hurricanes Cause Wind and Flooding）
@@ -507,7 +577,11 @@
 
 颶風的豪雨與強風可能會持續數小時之久。
 
-<!-- figure -->
+![從太空看颶風](images/U4_WeatherClimate/hurricane-satellite.jpg)
+
+![颶風造成的洪水](images/U4_WeatherClimate/hurricane-flooding.jpg)
+
+*圖 6.4：從太空看颶風（上）；艾薩克颶風造成的洪水（下）。*
 
 <!-- pdf page 35 -->
 ### 冰雪是冬季的天氣災害（Snow and Ice Are Winter Weather Hazards）
@@ -520,7 +594,11 @@
 
 有些暴風雪帶來的雪量非常驚人，甚至能把汽車掩埋！
 
-<!-- figure -->
+![被雪掩埋的汽車](images/U4_WeatherClimate/blizzard-buried-car.jpg)
+
+![結滿冰的樹枝](images/U4_WeatherClimate/ice-storm.jpg)
+
+*圖 6.5：暴風雪把汽車埋住（上）；冰暴讓樹枝結滿冰（下）。*
 
 <!-- pdf page 36 -->
 ### 乾旱引發水資源與糧食短缺（Drought Causes Water and Food Shortages）
@@ -533,7 +611,9 @@
 
 乾旱會對需要雨水滋潤的農作物造成損害。
 
-<!-- figure -->
+![乾旱中枯萎的農作物](images/U4_WeatherClimate/drought-crops.jpg)
+
+*圖 6.6：乾旱傷害了需要雨水的農作物。*
 
 ---
 
@@ -553,7 +633,9 @@
 >
 > 在工程學中，「問題」（problem）是指需要以某種方式加以解決的狀況。「解決方案」（solution）則是解決該問題的方法。
 
-<!-- figure -->
+![工程設計流程：找出問題、想出辦法、做模型、測試、改進](images/U4_WeatherClimate/engineering-design-process.svg)
+
+*圖 7.1：工程設計流程：測試不成功，就改進再試。*
 
 <!-- pdf page 38 -->
 ### 工程師設計防洪解決方案（Engineers Design Solutions for Flooding）
@@ -564,7 +646,9 @@
 
 沙包必須按照特定方式堆疊才能正常發揮作用。
 
-<!-- figure -->
+![堆疊整齊的沙包](images/U4_WeatherClimate/sandbags.jpg)
+
+*圖 7.2：沙包必須按照特定方式堆疊。*
 
 <!-- pdf page 39 -->
 **堤防與海堤：** 堤防是阻擋水流或迫使水流朝特定方向移動的牆。堤防由天然材料與人造材料製成。如果水量過多，堤防可能會決口破裂。工程師尋找解決方案來防止這種情況發生。他們研究水流的方式，並將所學應用到他們的設計中。
@@ -577,7 +661,11 @@
 
 如果沒有這座防護海堤，這些住宅在暴風雨期間會更容易被淹沒。
 
-<!-- figure -->
+![河邊的堤防](images/U4_WeatherClimate/levee.jpg)
+
+![保護海邊城鎮的海堤](images/U4_WeatherClimate/seawall.jpg)
+
+*圖 7.3：堤防（上）和海堤（下）都能擋住水。*
 
 <!-- pdf page 40 -->
 ### 工程師設計抗颶風建築（Engineers Design Hurricane-Proof Buildings）
@@ -588,7 +676,9 @@
 
 這座抗颶風住宅擁有金屬屋頂，並高架於立柱之上以躲避洪水。
 
-<!-- figure -->
+![高架在柱子上的房子](images/U4_WeatherClimate/stilt-house.jpg)
+
+*圖 7.4：高架在柱子上的房子可以躲避洪水。*
 
 <!-- pdf page 41 -->
 ### 工程師設計其他防範危險天氣的解決方案（Engineers Design Other Hazardous Weather Solutions）
@@ -599,7 +689,9 @@
 
 避雷針改變電流方向，讓建築物和其他結構物更安全。
 
-<!-- figure -->
+![閃電打到屋頂的避雷針，電沿導線流到地下](images/U4_WeatherClimate/lightning-rod.svg)
+
+*圖 7.5：避雷針把閃電的電沿導線送到地下。*
 
 <!-- pdf page 42 -->
 **防雪柵欄：** 在暴風雪期間，風會使雪堆積成巨大的雪堆。風通常會把雪吹到道路上，這會使道路變得不安全。解決這個問題的一個方法是防雪柵欄。防雪柵欄沿著道路兩側建造。雪會堆積在柵欄旁，而不會飄積到道路上。
@@ -611,8 +703,6 @@
 > 「評估」（evaluate）某件事物意味著對其進行檢視並判定其價值。如果你評估問題的答案，你是在確定該答案是否正確。如果你評估問題的解決方案，你是在確定該解決方案的效果如何。
 
 在設有防雪柵欄的地區，道路上的交通事故已經減少。
-
-<!-- figure -->
 
 ---
 
@@ -632,7 +722,9 @@
 
 像這樣的氣象站擁有各種類型的氣象科技，以協助氣象學家觀察和測量天氣。
 
-<!-- figure -->
+![氣象站的白色百葉箱](images/U4_WeatherClimate/weather-instruments-station.jpg)
+
+*圖 8.1：百葉箱裡放著溫度計等氣象儀器。*
 
 <!-- pdf page 44 -->
 ### 埃萬傑利斯塔·托里切利發明了氣壓計（Evangelista Torricelli Invented the Barometer）
@@ -643,7 +735,11 @@
 
 在最早的氣壓計中，管內的液體會隨著氣壓的變化而上升或下降。埃萬傑利斯塔·托里切利生活於 1600 年代。
 
-<!-- figure -->
+![托里切利的畫像](images/U4_WeatherClimate/torricelli.jpg)
+
+![氣壓高和氣壓低時，水銀氣壓計的水銀柱高度](images/U4_WeatherClimate/mercury-barometer.svg)
+
+*圖 8.2：托里切利（上）；氣壓高時水銀柱上升，氣壓低時下降（下）。*
 
 <!-- pdf page 45 -->
 ### 班傑明·富蘭克林發明了避雷針（Benjamin Franklin Invented the Lightning Rod）
@@ -655,7 +751,9 @@
 班傑明·富蘭克林在 1750 年代研究閃電。
 避雷針透過導線將來自閃電的電流導入地面。這有助於保護建築物免於損壞。
 
-<!-- figure -->
+![班傑明·富蘭克林的畫像](images/U4_WeatherClimate/franklin.jpg)
+
+*圖 8.3：班傑明·富蘭克林發明了避雷針。*
 
 <!-- pdf page 46 -->
 ### 科學家研發了藤田-皮爾遜級數（Scientists Developed the Fujita-Pearson Scale）
@@ -666,7 +764,11 @@
 
 這是現今科學家使用的改良藤田級數。風速以每小時英里數（mph）計算。
 
-<!-- figure -->
+![龍捲風造成的破壞](images/U4_WeatherClimate/tornado-damage.jpg)
+
+![改良藤田級數 EF0 到 EF5 的風速和破壞程度](images/U4_WeatherClimate/ef-scale.svg)
+
+*圖 8.4：龍捲風的破壞（上）；改良藤田級數：數字越大，風越強，破壞越大（下）。*
 
 <!-- pdf page 47 -->
 ### 瑪麗·安德森發明了雨刷（Mary Anderson Invented Windshield Wipers）
@@ -679,7 +781,11 @@
 
 想像一下，每逢下雨就無法開車出行，因為駕駛可能看不清前方路況而無法安全行駛。現在汽車上都必須強制安裝雨刷。
 
-<!-- figure -->
+![瑪麗·安德森的雨刷專利圖](images/U4_WeatherClimate/wiper-patent.jpg)
+
+![1900 年代初的有軌電車](images/U4_WeatherClimate/old-streetcar.jpg)
+
+*圖 8.5：瑪麗·安德森的雨刷專利圖（上）；1900 年代初紐約被大雪困住的有軌電車（下）。*
 
 <!-- pdf page 48 -->
 ### 瓊安·辛普森研究雲層（Joanne Simpson Studied Clouds）
@@ -692,7 +798,11 @@
 
 熱帶降雨測量任務（TRMM）是一台裝載在衛星上的雷達，由瓊安·辛普森協助研發。該衛星收集資料，電腦則將資料轉換為雲層的三維圖像。這張影像展示了艾薩克颶風（Hurricane Isaac）在五個小時內的移動過程。白色圓圈內的紅色區域是記錄開始和結束時的風眼位置。圖中標示了田納西州（Tennessee）、阿肯色州（Arkansas）、密西西比州（Mississippi）、路易斯安那州（Louisiana）與墨西哥灣（Gulf of Mexico）。
 
-<!-- figure -->
+![1950 年代，瓊安·辛普森正在研究雲的照片](images/U4_WeatherClimate/joanne-simpson.jpg)
+
+![衛星雷達資料做成的艾薩克颶風立體影像](images/U4_WeatherClimate/trmm-hurricane-isaac.jpg)
+
+*圖 8.6：1950 年代的瓊安·辛普森（上）；熱帶降雨測量任務衛星記錄的艾薩克颶風降雨（下）。*
 
 ---
 

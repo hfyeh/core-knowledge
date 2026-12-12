@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" height="100%">
+  <defs>
+    
+    <filter id="ink-wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-fill" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="19" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="4.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.55
+        0 0 0 0 0.48
+        0 0 0 0 0.38
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="620" filter="url(#paper-grain)" pointer-events="none" />
+
+  
+  <g filter="url(#ink-wobble)" stroke="#d8c8b4" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round">
+    <line x1="348" y1="26" x2="348" y2="594" />
+    <line x1="626" y1="26" x2="626" y2="594" />
+    <line x1="904" y1="26" x2="904" y2="594" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="27" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+    <text x="174" y="48">雨（rain）</text>
+    <text x="487" y="48">雪（snow）</text>
+    <text x="765" y="48">冰霰（sleet）</text>
+    <text x="1052" y="48">冰雹（hail）</text>
+  </g>
+
+  
+  <g id="freezing-point-long-line">
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="12" y="293" width="174" height="34" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.8" />
+    </g>
+  </g>
+
+  
+  <g id="col-rain">
+    
+    <path d="M 178 184 C 156 184 146 166 158 150 C 156 130 178 118 196 126 C 208 108 242 108 254 126 C 274 118 296 132 292 152 C 306 164 298 184 278 184 Z" fill="#bec4ca" filter="url(#crayon-fill)" />
+    
+    <path d="M 178 184 C 156 184 146 166 158 150 C 156 130 178 118 196 126 C 208 108 242 108 254 126 C 274 118 296 132 292 152 C 306 164 298 184 278 184 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#ink-wobble)" fill="#4a3b2f" stroke="#4a3b2f" stroke-linecap="round">
+      <circle cx="212" cy="154" r="3" />
+      <circle cx="240" cy="154" r="3" />
+      <path d="M 220 163 Q 226 169 232 163" fill="none" stroke-width="2.6" />
+    </g>
+
+    
+    <g fill="#56a8f5" filter="url(#crayon-fill)">
+      <path d="M 184 202 C 184 202 175 216 175 223 A 9 9 0 0 0 193 223 C 193 216 184 202 184 202 Z" />
+      <path d="M 226 198 C 226 198 217 212 217 219 A 9 9 0 0 0 235 219 C 235 212 226 198 226 198 Z" />
+      <path d="M 268 196 C 268 196 259 210 259 217 A 9 9 0 0 0 277 217 C 277 210 268 196 268 196 Z" />
+      <path d="M 218 276 C 218 276 209 290 209 297 A 9 9 0 0 0 227 297 C 227 290 218 276 218 276 Z" />
+      <path d="M 266 284 C 266 284 257 298 257 305 A 9 9 0 0 0 275 305 C 275 298 266 284 266 284 Z" />
+      <path d="M 198 344 C 198 344 189 358 189 365 A 9 9 0 0 0 207 365 C 207 358 198 344 198 344 Z" />
+      <path d="M 248 362 C 248 362 239 376 239 383 A 9 9 0 0 0 257 383 C 257 376 248 362 248 362 Z" />
+      <path d="M 188 418 C 188 418 179 432 179 439 A 9 9 0 0 0 197 439 C 197 432 188 418 188 418 Z" />
+      <path d="M 236 436 C 236 436 227 450 227 457 A 9 9 0 0 0 245 457 C 245 450 236 436 236 436 Z" />
+      <path d="M 280 426 C 280 426 271 440 271 447 A 9 9 0 0 0 289 447 C 289 440 280 426 280 426 Z" />
+    </g>
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#ink-wobble)">
+      <path d="M 184 202 C 184 202 175 216 175 223 A 9 9 0 0 0 193 223 C 193 216 184 202 184 202 Z" />
+      <path d="M 226 198 C 226 198 217 212 217 219 A 9 9 0 0 0 235 219 C 235 212 226 198 226 198 Z" />
+      <path d="M 268 196 C 268 196 259 210 259 217 A 9 9 0 0 0 277 217 C 277 210 268 196 268 196 Z" />
+      <path d="M 218 276 C 218 276 209 290 209 297 A 9 9 0 0 0 227 297 C 227 290 218 276 218 276 Z" />
+      <path d="M 266 284 C 266 284 257 298 257 305 A 9 9 0 0 0 275 305 C 275 298 266 284 266 284 Z" />
+      <path d="M 198 344 C 198 344 189 358 189 365 A 9 9 0 0 0 207 365 C 207 358 198 344 198 344 Z" />
+      <path d="M 248 362 C 248 362 239 376 239 383 A 9 9 0 0 0 257 383 C 257 376 248 362 248 362 Z" />
+      <path d="M 188 418 C 188 418 179 432 179 439 A 9 9 0 0 0 197 439 C 197 432 188 418 188 418 Z" />
+      <path d="M 236 436 C 236 436 227 450 227 457 A 9 9 0 0 0 245 457 C 245 450 236 436 236 436 Z" />
+      <path d="M 280 426 C 280 426 271 440 271 447 A 9 9 0 0 0 289 447 C 289 440 280 426 280 426 Z" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="309" y="214" width="14" height="234" rx="7" fill="#fffdf8" />
+      <circle cx="316" cy="459" r="15" fill="#e05353" />
+      <rect x="311" y="244" width="10" height="208" rx="4" fill="#e05353" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+      <path d="M 309 446 L 309 221 A 7 7 0 0 1 323 221 L 323 446 A 15 15 0 1 1 309 446 Z" />
+      
+      <line x1="323" y1="246" x2="329" y2="246" stroke-width="2.4" />
+      <line x1="323" y1="278" x2="328" y2="278" stroke-width="2.4" />
+      <line x1="323" y1="348" x2="328" y2="348" stroke-width="2.4" />
+      <line x1="323" y1="388" x2="328" y2="388" stroke-width="2.4" />
+      <line x1="323" y1="424" x2="329" y2="424" stroke-width="2.4" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="192" y="228" width="102" height="34" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="294" y1="245" x2="307" y2="245" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+    <text x="243" y="251" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">比冰點暖</text>
+
+    
+    <path d="M 24 518 Q 105 512 180 517 Q 255 522 336 516 L 336 588 L 24 588 Z" fill="#8cc64a" filter="url(#crayon-fill)" />
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 24 518 Q 105 512 180 517 Q 255 522 336 516" />
+      
+      <path d="M 58 516 L 54 505 M 64 516 L 68 504" stroke-width="3" />
+      <path d="M 142 516 L 138 503 M 148 516 L 151 505 M 154 517 L 160 507" stroke-width="3" />
+      <path d="M 232 518 L 228 506 M 238 518 L 243 505" stroke-width="3" />
+      <path d="M 304 517 L 301 506 M 310 517 L 315 507" stroke-width="3" />
+    </g>
+  </g>
+
+  
+  <g id="col-snow">
+    
+    <path d="M 404 184 C 382 184 372 166 384 150 C 382 130 404 118 422 126 C 434 108 468 108 480 126 C 500 118 522 132 518 152 C 532 164 524 184 504 184 Z" fill="#b7bfc9" filter="url(#crayon-fill)" />
+    
+    <path d="M 404 184 C 382 184 372 166 384 150 C 382 130 404 118 422 126 C 434 108 468 108 480 126 C 500 118 522 132 518 152 C 532 164 524 184 504 184 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#ink-wobble)" fill="#4a3b2f" stroke="#4a3b2f">
+      <circle cx="438" cy="154" r="3" />
+      <circle cx="466" cy="154" r="3" />
+      <circle cx="452" cy="165" r="3.2" fill="none" stroke-width="2.4" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round">
+      
+      <circle cx="410" cy="224" r="11" fill="#ffffff" stroke="none" />
+      <line x1="410" y1="211" x2="410" y2="237" />
+      <line x1="399" y1="217.5" x2="421" y2="230.5" />
+      <line x1="421" y1="217.5" x2="399" y2="230.5" />
+
+      
+      <circle cx="486" cy="218" r="11" fill="#ffffff" stroke="none" />
+      <line x1="486" y1="205" x2="486" y2="231" />
+      <line x1="475" y1="211.5" x2="497" y2="224.5" />
+      <line x1="497" y1="211.5" x2="475" y2="224.5" />
+
+      
+      <circle cx="446" cy="276" r="12" fill="#ffffff" stroke="none" />
+      <line x1="446" y1="262" x2="446" y2="290" />
+      <line x1="434" y1="269" x2="458" y2="283" />
+      <line x1="458" y1="269" x2="434" y2="283" />
+
+      
+      <circle cx="514" cy="286" r="10" fill="#ffffff" stroke="none" />
+      <line x1="514" y1="274" x2="514" y2="298" />
+      <line x1="504" y1="280" x2="524" y2="292" />
+      <line x1="524" y1="280" x2="504" y2="292" />
+
+      
+      <circle cx="406" cy="354" r="11" fill="#ffffff" stroke="none" />
+      <line x1="406" y1="341" x2="406" y2="367" />
+      <line x1="395" y1="347.5" x2="417" y2="360.5" />
+      <line x1="417" y1="347.5" x2="395" y2="360.5" />
+
+      
+      <circle cx="442" cy="444" r="11" fill="#ffffff" stroke="none" />
+      <line x1="442" y1="431" x2="442" y2="457" />
+      <line x1="431" y1="437.5" x2="453" y2="450.5" />
+      <line x1="453" y1="437.5" x2="431" y2="450.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="587" y="214" width="14" height="234" rx="7" fill="#fffdf8" />
+      <circle cx="594" cy="459" r="15" fill="#e05353" />
+      <rect x="589" y="368" width="10" height="84" rx="3" fill="#e05353" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+      <path d="M 587 446 L 587 221 A 7 7 0 0 1 601 221 L 601 446 A 15 15 0 1 1 587 446 Z" />
+      
+      <line x1="601" y1="246" x2="607" y2="246" stroke-width="2.4" />
+      <line x1="601" y1="278" x2="606" y2="278" stroke-width="2.4" />
+      <line x1="601" y1="348" x2="606" y2="348" stroke-width="2.4" />
+      <line x1="601" y1="388" x2="606" y2="388" stroke-width="2.4" />
+      <line x1="601" y1="424" x2="607" y2="424" stroke-width="2.4" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="470" y="351" width="102" height="34" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="572" y1="368" x2="585" y2="368" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+    <text x="521" y="374" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">比冰點冷</text>
+
+    
+    <path d="M 360 522 L 614 522 L 614 588 L 360 588 Z" fill="#cbb79f" filter="url(#crayon-fill)" />
+    <path d="M 360 504 Q 402 492 446 504 Q 494 514 542 498 Q 580 488 614 504 L 614 526 L 360 526 Z" fill="#ffffff" filter="url(#crayon-fill)" />
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 360 504 Q 402 492 446 504 Q 494 514 542 498 Q 580 488 614 504" />
+      <path d="M 360 525 Q 487 522 614 525" stroke-width="2.8" />
+    </g>
+  </g>
+
+  
+  <g id="col-sleet">
+    
+    <path d="M 682 184 C 660 184 650 166 662 150 C 660 130 682 118 700 126 C 712 108 746 108 758 126 C 778 118 800 132 796 152 C 810 164 802 184 782 184 Z" fill="#bec4ca" filter="url(#crayon-fill)" />
+    
+    <path d="M 682 184 C 660 184 650 166 662 150 C 660 130 682 118 700 126 C 712 108 746 108 758 126 C 778 118 800 132 796 152 C 810 164 802 184 782 184 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#ink-wobble)" fill="#cfeaff" fill-opacity="0.72" stroke="#4a3b2f" stroke-width="2.4">
+      <circle cx="682" cy="214" r="4.5" />
+      <circle cx="722" cy="222" r="4" />
+      <circle cx="764" cy="210" r="4.5" />
+      <circle cx="700" cy="256" r="4.5" />
+      <circle cx="746" cy="264" r="4" />
+      <circle cx="786" cy="250" r="4.5" />
+      <circle cx="678" cy="304" r="4" />
+      <circle cx="728" cy="314" r="4.5" />
+      <circle cx="774" cy="302" r="4.5" />
+      <circle cx="704" cy="364" r="4.5" />
+      <circle cx="754" cy="376" r="4" />
+      <circle cx="684" cy="418" r="4.5" />
+      <circle cx="734" cy="428" r="4.5" />
+      <circle cx="780" cy="412" r="4" />
+      <circle cx="712" cy="472" r="4.5" />
+      <circle cx="764" cy="478" r="4.5" />
+    </g>
+    
+    <g fill="#ffffff">
+      <circle cx="680.5" cy="212.5" r="1.4" />
+      <circle cx="720.5" cy="220.5" r="1.3" />
+      <circle cx="762.5" cy="208.5" r="1.4" />
+      <circle cx="698.5" cy="254.5" r="1.4" />
+      <circle cx="744.5" cy="262.5" r="1.3" />
+      <circle cx="784.5" cy="248.5" r="1.4" />
+      <circle cx="676.5" cy="302.5" r="1.3" />
+      <circle cx="726.5" cy="312.5" r="1.4" />
+      <circle cx="772.5" cy="300.5" r="1.4" />
+      <circle cx="702.5" cy="362.5" r="1.4" />
+      <circle cx="752.5" cy="374.5" r="1.3" />
+      <circle cx="682.5" cy="416.5" r="1.4" />
+      <circle cx="732.5" cy="426.5" r="1.4" />
+      <circle cx="778.5" cy="410.5" r="1.3" />
+      <circle cx="710.5" cy="470.5" r="1.4" />
+      <circle cx="762.5" cy="476.5" r="1.4" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="865" y="214" width="14" height="234" rx="7" fill="#fffdf8" />
+      <circle cx="872" cy="459" r="15" fill="#e05353" />
+      <rect x="867" y="348" width="10" height="104" rx="3" fill="#e05353" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+      <path d="M 865 446 L 865 221 A 7 7 0 0 1 879 221 L 879 446 A 15 15 0 1 1 865 446 Z" />
+      
+      <line x1="879" y1="246" x2="885" y2="246" stroke-width="2.4" />
+      <line x1="879" y1="278" x2="884" y2="278" stroke-width="2.4" />
+      <line x1="879" y1="348" x2="884" y2="348" stroke-width="2.4" />
+      <line x1="879" y1="388" x2="884" y2="388" stroke-width="2.4" />
+      <line x1="879" y1="424" x2="885" y2="424" stroke-width="2.4" />
+    </g>
+
+    
+    <path d="M 638 518 Q 765 514 892 518 L 892 588 L 638 588 Z" fill="#c4b299" filter="url(#crayon-fill)" />
+    <path d="M 638 518 Q 765 514 892 518" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#ink-wobble)" fill="#cfeaff" fill-opacity="0.78" stroke="#4a3b2f" stroke-width="2.2">
+      <circle cx="670" cy="513" r="4" />
+      <circle cx="688" cy="515" r="3.8" />
+      <circle cx="720" cy="512" r="4.2" />
+      <circle cx="740" cy="514" r="3.8" />
+      <circle cx="764" cy="512" r="4" />
+      <circle cx="792" cy="514" r="4.2" />
+      <circle cx="824" cy="513" r="3.8" />
+      <circle cx="850" cy="515" r="4" />
+    </g>
+  </g>
+
+  
+  <g id="col-hail">
+    
+    <path d="M 944 198 C 922 198 912 180 926 164 C 920 144 934 126 952 124 C 952 96 974 74 1002 74 C 1030 74 1052 96 1052 124 C 1070 126 1084 144 1078 164 C 1092 180 1082 198 1060 198 Z" fill="#aeb6c0" filter="url(#crayon-fill)" />
+    
+    <path d="M 944 198 C 922 198 912 180 926 164 C 920 144 934 126 952 124 C 952 96 974 74 1002 74 C 1030 74 1052 96 1052 124 C 1070 126 1084 144 1078 164 C 1092 180 1082 198 1060 198 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#ink-wobble)" fill="#e0f2fe" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round">
+      <polygon points="986,86 992,94 986,102 980,94" />
+      <polygon points="1014,84 1020,92 1014,100 1008,92" />
+      <polygon points="972,108 978,116 972,124 966,116" />
+      <polygon points="1002,106 1008,114 1002,122 996,114" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="1066" y="78" width="104" height="34" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="1066" y1="95" x2="1038" y2="95" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+    <text x="1118" y="101" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f" text-anchor="middle">很冷的高空</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="984" cy="226" r="12" fill="#ffffff" />
+      <circle cx="1036" cy="252" r="11.5" fill="#ffffff" />
+      <circle cx="998" cy="304" r="12.5" fill="#ffffff" />
+      <circle cx="1042" cy="368" r="12" fill="#ffffff" />
+      <circle cx="982" cy="414" r="12" fill="#ffffff" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2">
+      <circle cx="984" cy="226" r="12" />
+      <circle cx="1036" cy="252" r="11.5" />
+      <circle cx="998" cy="304" r="12.5" />
+      <circle cx="1042" cy="368" r="12" />
+      <circle cx="982" cy="414" r="12" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="1151" y="214" width="14" height="234" rx="7" fill="#fffdf8" />
+      <circle cx="1158" cy="459" r="15" fill="#e05353" />
+      <rect x="1153" y="356" width="10" height="96" rx="3" fill="#e05353" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+      <path d="M 1151 446 L 1151 221 A 7 7 0 0 1 1165 221 L 1165 446 A 15 15 0 1 1 1151 446 Z" />
+      
+      <line x1="1165" y1="246" x2="1171" y2="246" stroke-width="2.4" />
+      <line x1="1165" y1="278" x2="1170" y2="278" stroke-width="2.4" />
+      <line x1="1165" y1="348" x2="1170" y2="348" stroke-width="2.4" />
+      <line x1="1165" y1="388" x2="1170" y2="388" stroke-width="2.4" />
+      <line x1="1165" y1="424" x2="1171" y2="424" stroke-width="2.4" />
+    </g>
+
+    
+    <path d="M 916 518 Q 1052 514 1188 518 L 1188 588 L 916 588 Z" fill="#a9ba8c" filter="url(#crayon-fill)" />
+    <path d="M 916 518 Q 1052 514 1188 518" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round">
+      
+      <line x1="922" y1="504" x2="914" y2="496" />
+      <line x1="952" y1="504" x2="960" y2="496" />
+      
+      <path d="M 942 498 Q 958 464 976 474" stroke-dasharray="4 4" />
+      <path d="M 984 476 Q 1000 484 1010 502" stroke-dasharray="4 4" />
+    </g>
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="937" cy="505" r="11.5" fill="#ffffff" />
+      <circle cx="980" cy="475" r="11.5" fill="#ffffff" />
+      <circle cx="1012" cy="505" r="11.5" fill="#ffffff" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2">
+      <circle cx="937" cy="505" r="11.5" />
+      <circle cx="980" cy="475" r="11.5" />
+      <circle cx="1012" cy="505" r="11.5" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="1032" y="476" width="148" height="34" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="1032" y1="490" x2="994" y2="478" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+    <text x="1106" y="499" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f" text-anchor="middle">來不及融化就落地</text>
+  </g>
+<g id="freezing-top">
+    <line x1="186" y1="310" x2="886" y2="310" stroke="#93c5fd" stroke-width="2.8" stroke-dasharray="10 7" stroke-linecap="round" />
+    
+    <line x1="303" y1="310" x2="329" y2="310" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="5 3" stroke-linecap="round" />
+    
+    <line x1="581" y1="310" x2="607" y2="310" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="5 3" stroke-linecap="round" />
+    
+    <line x1="859" y1="310" x2="885" y2="310" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="5 3" stroke-linecap="round" />
+    
+    <line x1="1145" y1="310" x2="1171" y2="310" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="5 3" stroke-linecap="round" />
+    <text x="99" y="316" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">冰點（freezing point）</text></g>
+</svg>

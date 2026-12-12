@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35   0 0 0 0 0.28   0 0 0 0 0.20   0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter id="handdrawn-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="5" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter id="crayon-texture" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="8" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="roughFill" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#d9c8ae" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="45" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="27" font-weight="700" fill="#4a3b2f" letter-spacing="1.5">
+    八十萬年來地球氣候的變化
+  </text>
+
+  
+  <g filter="url(#crayon-texture)" transform="translate(2, 2)">
+    
+    <polygon points="162,275 178,174 194,248 202,232 212,275" fill="#f7a959" fill-opacity="0.58" />
+    <polygon points="288,275 298,184 315,254 323,238 332,275" fill="#f7a959" fill-opacity="0.58" />
+    <polygon points="408,275 418,186 435,255 443,240 452,275" fill="#f7a959" fill-opacity="0.58" />
+    <polygon points="528,275 538,172 555,248 563,232 573,275" fill="#f7a959" fill-opacity="0.58" />
+    <polygon points="649,275 658,160 676,242 685,225 696,275" fill="#f7a959" fill-opacity="0.58" />
+    <polygon points="773,275 782,166 801,246 810,230 821,275" fill="#f7a959" fill-opacity="0.58" />
+    <polygon points="902,275 912,155 932,238 942,220 955,275" fill="#f7a959" fill-opacity="0.58" />
+    <polygon points="1062,275 1075,162 1075,275" fill="#f7a959" fill-opacity="0.62" />
+
+    
+    <polygon points="155,275 155,315 162,275" fill="#8ccbf0" fill-opacity="0.52" />
+    <polygon points="212,275 228,336 237,318 260,386 276,404 288,275" fill="#8ccbf0" fill-opacity="0.56" />
+    <polygon points="332,275 348,340 357,322 380,390 396,408 408,275" fill="#8ccbf0" fill-opacity="0.56" />
+    <polygon points="452,275 468,342 477,324 500,394 516,412 528,275" fill="#8ccbf0" fill-opacity="0.56" />
+    <polygon points="573,275 589,344 598,326 622,396 638,414 649,275" fill="#8ccbf0" fill-opacity="0.56" />
+    <polygon points="696,275 712,338 721,320 745,388 762,406 773,275" fill="#8ccbf0" fill-opacity="0.56" />
+    <polygon points="821,275 838,342 848,324 872,392 890,410 902,275" fill="#8ccbf0" fill-opacity="0.56" />
+    <polygon points="955,275 974,336 984,318 1012,388 1032,408 1046,416 1062,275" fill="#8ccbf0" fill-opacity="0.6" />
+  </g>
+
+  
+  <g filter="url(#handdrawn-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <line x1="158" y1="275" x2="1080" y2="275" stroke="#9e8b76" stroke-width="2" stroke-dasharray="7 7" />
+
+    
+    <line x1="155" y1="98" x2="155" y2="455" stroke-width="3.8" />
+    <polyline points="146,112 155,96 164,112" stroke-width="3.5" />
+    <polyline points="146,441 155,456 164,441" stroke-width="3.5" />
+
+    
+    <line x1="155" y1="455" x2="1095" y2="455" stroke-width="3.8" />
+    <polyline points="1081,447 1096,455 1081,463" stroke-width="3.5" />
+
+    
+    <line x1="155" y1="448" x2="155" y2="463" stroke-width="3.2" />
+    <line x1="385" y1="448" x2="385" y2="463" stroke-width="3.2" />
+    <line x1="615" y1="448" x2="615" y2="463" stroke-width="3.2" />
+    <line x1="845" y1="448" x2="845" y2="463" stroke-width="3.2" />
+    <line x1="1075" y1="448" x2="1075" y2="463" stroke-width="3.5" />
+
+    
+    <polyline points="155,315 162,275 178,174 194,248 202,232 212,275 228,336 237,318 260,386 276,404
+              288,275 298,184 315,254 323,238 332,275 348,340 357,322 380,390 396,408
+              408,275 418,186 435,255 443,240 452,275 468,342 477,324 500,394 516,412
+              528,275 538,172 555,248 563,232 573,275 589,344 598,326 622,396 638,414
+              649,275 658,160 676,242 685,225 696,275 712,338 721,320 745,388 762,406
+              773,275 782,166 801,246 810,230 821,275 838,342 848,324 872,392 890,410
+              902,275 912,155 932,238 942,220 955,275 974,336 984,318 1012,388 1032,408 1046,416
+              1062,275 1075,162" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+
+  
+  <g filter="url(#handdrawn-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="76" cy="120" r="18" fill="#fbd050" stroke-width="3.2" />
+    
+    <line x1="76" y1="92" x2="76" y2="97" stroke-width="3" />
+    <line x1="76" y1="143" x2="76" y2="148" stroke-width="3" />
+    <line x1="48" y1="120" x2="53" y2="120" stroke-width="3" />
+    <line x1="99" y1="120" x2="104" y2="120" stroke-width="3" />
+    <line x1="56" y1="100" x2="60" y2="104" stroke-width="3" />
+    <line x1="92" y1="136" x2="96" y2="140" stroke-width="3" />
+    <line x1="96" y1="100" x2="92" y2="104" stroke-width="3" />
+    <line x1="60" y1="136" x2="56" y2="140" stroke-width="3" />
+    
+    <circle cx="70" cy="117" r="1.8" fill="#4a3b2f" stroke="none" />
+    <circle cx="82" cy="117" r="1.8" fill="#4a3b2f" stroke="none" />
+    <path d="M 71 124 Q 76 129 81 124" fill="none" stroke-width="2.2" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="3" fill="none">
+      <line x1="76" y1="364" x2="76" y2="412" />
+      <line x1="55" y1="376" x2="97" y2="400" />
+      <line x1="55" y1="400" x2="97" y2="376" />
+      
+      <polyline points="70,371 76,376 82,371" stroke-width="2.4" />
+      <polyline points="70,405 76,400 82,405" stroke-width="2.4" />
+      <polyline points="59,384 65,382 63,375" stroke-width="2.4" />
+      <polyline points="89,401 87,394 93,392" stroke-width="2.4" />
+      <polyline points="63,401 65,394 59,392" stroke-width="2.4" />
+      <polyline points="93,384 87,382 89,375" stroke-width="2.4" />
+      <circle cx="76" cy="388" r="4" fill="#8ccbf0" stroke-width="2.2" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#handdrawn-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <path d="M 906 336 Q 898 340 899 348" fill="none" stroke-width="2.6" />
+    
+    <rect x="912" y="348" width="9" height="17" rx="3" fill="#8d5b3c" stroke-width="2.8" />
+    <rect x="926" y="350" width="9" height="16" rx="3" fill="#7a4d31" stroke-width="2.8" />
+    <rect x="945" y="348" width="9" height="17" rx="3" fill="#8d5b3c" stroke-width="2.8" />
+    
+    <path d="M 906 346 C 904 326, 924 316, 940 322 C 948 313, 965 316, 967 331 C 969 341, 964 350, 954 352 L 912 352 Z" fill="#9a6544" stroke-width="3" />
+    
+    <path d="M 964 334 C 974 338, 978 352, 971 360 C 967 364, 961 361, 963 356" fill="none" stroke-width="3.6" />
+    
+    <path d="M 959 344 Q 974 349 981 338" fill="none" stroke="#fff8e7" stroke-width="4.2" />
+    <path d="M 959 344 Q 974 349 981 338" fill="none" stroke="#4a3b2f" stroke-width="1.8" />
+    
+    <path d="M 947 327 C 941 327, 940 338, 947 339" fill="#825235" stroke-width="2.4" />
+    <circle cx="957" cy="328" r="2" fill="#4a3b2f" stroke="none" />
+
+    
+    
+    <rect x="1102" y="164" width="44" height="32" rx="2" fill="#fbe29c" stroke-width="3" />
+    
+    <polygon points="1096,166 1124,142 1152,166" fill="#e56e53" stroke-width="3" />
+    
+    <rect x="1136" y="145" width="7" height="12" fill="#d98a6c" stroke-width="2.5" />
+    
+    <rect x="1111" y="177" width="11" height="19" rx="1" fill="#b97a56" stroke-width="2.5" />
+    <rect x="1128" y="173" width="11" height="11" rx="1" fill="#bfe6fa" stroke-width="2.4" />
+
+    
+    <circle cx="1168" cy="158" r="8.5" fill="#ffd9b3" stroke-width="2.8" />
+    
+    <circle cx="1165.5" cy="156.5" r="1.2" fill="#4a3b2f" stroke="none" />
+    <circle cx="1170.5" cy="156.5" r="1.2" fill="#4a3b2f" stroke="none" />
+    <path d="M 1165.5 160.5 Q 1168 163 1170.5 160.5" fill="none" stroke-width="1.8" />
+    
+    <path d="M 1161 167 L 1175 167 L 1177 183 L 1159 183 Z" fill="#5da9e9" stroke-width="2.6" />
+    <line x1="1160" y1="171" x2="1152" y2="162" stroke-width="2.6" />
+    <line x1="1176" y1="171" x2="1182" y2="179" stroke-width="2.6" />
+    <line x1="1164" y1="183" x2="1163" y2="196" stroke-width="2.6" />
+    <line x1="1172" y1="183" x2="1173" y2="196" stroke-width="2.6" />
+  </g>
+
+  
+  <g filter="url(#handdrawn-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="272" y="84" width="94" height="36" rx="16" fill="#fde3be" stroke-width="3" />
+    <path d="M 312 120 L 302 170" fill="none" stroke-width="2.6" />
+    <polyline points="298,162 302,171 308,164" fill="none" stroke-width="2.6" />
+
+    
+    <rect x="636" y="78" width="94" height="36" rx="16" fill="#fde3be" stroke-width="3" />
+    <path d="M 676 114 L 664 148" fill="none" stroke-width="2.6" />
+    <polyline points="660,140 664,149 670,143" fill="none" stroke-width="2.6" />
+
+    
+    <rect x="166" y="394" width="92" height="35" rx="15" fill="#dff2fc" stroke-width="3" />
+    <path d="M 258 408 L 270 398" fill="none" stroke-width="2.6" />
+    <polyline points="262,397 271,397 268,405" fill="none" stroke-width="2.6" />
+
+    
+    <rect x="404" y="398" width="92" height="35" rx="15" fill="#dff2fc" stroke-width="3" />
+    <path d="M 496 412 L 509 403" fill="none" stroke-width="2.6" />
+    <polyline points="501,401 510,402 507,410" fill="none" stroke-width="2.6" />
+
+    
+    <rect x="650" y="394" width="92" height="35" rx="15" fill="#dff2fc" stroke-width="3" />
+    <path d="M 742 408 L 755 398" fill="none" stroke-width="2.6" />
+    <polyline points="747,397 756,397 753,405" fill="none" stroke-width="2.6" />
+
+    
+    <rect x="814" y="388" width="198" height="38" rx="16" fill="#fff7e6" stroke-width="3" />
+    <path d="M 1012 411 L 1038 414" fill="none" stroke-width="2.6" />
+    <polyline points="1031,409 1039,414 1031,419" fill="none" stroke-width="2.6" />
+
+    
+    <rect x="1110" y="206" width="62" height="32" rx="14" fill="#fde3be" stroke-width="2.8" />
+    <path d="M 1110 216 L 1083 172" fill="none" stroke-width="2.5" />
+    <polyline points="1082,180 1082,171 1090,175" fill="none" stroke-width="2.5" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="76" y="169" text-anchor="middle" font-size="20" font-weight="700">比較暖</text>
+    <text x="76" y="439" text-anchor="middle" font-size="20" font-weight="700">比較冷</text>
+
+    
+    <text x="155" y="492" text-anchor="middle" font-size="19" font-weight="700">80 萬年前</text>
+    <text x="385" y="492" text-anchor="middle" font-size="19" font-weight="700">60 萬年前</text>
+    <text x="615" y="492" text-anchor="middle" font-size="19" font-weight="700">40 萬年前</text>
+    <text x="845" y="492" text-anchor="middle" font-size="19" font-weight="700">20 萬年前</text>
+    <text x="1075" y="492" text-anchor="middle" font-size="20" font-weight="700">0（今天）</text>
+
+    
+    <text x="319" y="108" text-anchor="middle" font-size="17" font-weight="700">溫暖時期</text>
+    <text x="683" y="102" text-anchor="middle" font-size="17" font-weight="700">溫暖時期</text>
+
+    
+    <text x="212" y="418" text-anchor="middle" font-size="17" font-weight="700">冰河時期</text>
+    <text x="450" y="422" text-anchor="middle" font-size="17" font-weight="700">冰河時期</text>
+    <text x="696" y="418" text-anchor="middle" font-size="17" font-weight="700">冰河時期</text>
+
+    
+    <text x="913" y="413" text-anchor="middle" font-size="16" font-weight="700">長毛象生活在寒冷的時期</text>
+
+    
+    <text x="1141" y="228" text-anchor="middle" font-size="17" font-weight="700">今天</text>
+  </g>
+</svg>
