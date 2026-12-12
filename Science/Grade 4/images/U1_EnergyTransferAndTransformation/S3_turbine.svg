@@ -28,8 +28,23 @@
     </clipPath>
 
     
+    <clipPath id="small-gear-clip">
+      <rect x="325" y="294" width="34" height="9" rx="3" />
+    </clipPath>
+
+    
+    <clipPath id="vshaft-clip">
+      <rect x="337" y="428" width="10" height="68" />
+    </clipPath>
+
+    
     <clipPath id="mill-window-clip">
       <path d="M 300 596 L 300 475 Q 300 432, 365 432 Q 430 432, 430 475 L 430 596 Z" />
+    </clipPath>
+
+    
+    <clipPath id="upper-stone-clip">
+      <rect x="309" y="496" width="66" height="18" rx="3" />
     </clipPath>
   </defs>
 
@@ -49,18 +64,38 @@
       to { stroke-dashoffset: 0; }
     }
 
-    /* Dutch windmill sails: 6s per full rotation around (365, 265) */
+    /* Dutch windmill sails + concentric 12-tooth large gear: 6s per full rotation around (342, 262) */
     .windmill-sails {
       transform-box: view-box;
-      transform-origin: 365px 265px;
+      transform-origin: 342px 262px;
       animation: spin-cw 6s linear infinite;
     }
 
-    /* Upper millstone synced with windmill sails: 6s per rotation around (365, 492) */
-    .millstone-upper {
-      transform-box: view-box;
-      transform-origin: 365px 492px;
-      animation: spin-cw 6s linear infinite;
+    /* Small gear (4 teeth, 1/3 of 12-tooth large gear) on top of vertical shaft: 2s per rotation (3x faster!) */
+    .small-gear-teeth {
+      animation: small-gear-roll 2s linear infinite;
+    }
+    @keyframes small-gear-roll {
+      from { transform: translateX(20px); }
+      to { transform: translateX(-20px); }
+    }
+
+    /* Vertical drive shaft rotation stripes: 2s per rotation (3x faster than sails) */
+    .vshaft-stripe {
+      animation: vshaft-spin 2s linear infinite;
+    }
+    @keyframes vshaft-spin {
+      from { transform: translateX(10px); }
+      to { transform: translateX(-10px); }
+    }
+
+    /* Upper horizontal millstone side stripes: 2s per rotation (3x faster than sails) */
+    .millstone-upper-stripe {
+      animation: millstone-spin 2s linear infinite;
+    }
+    @keyframes millstone-spin {
+      from { transform: translateX(13.2px); }
+      to { transform: translateX(0px); }
     }
 
     /* Modern wind turbine 3 blades: 4s per full rotation around (720, 245) */
@@ -75,13 +110,13 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Shaft rotation stripe moving vertically across the cylinder */
+    /* Turbine main shaft rotation stripes: 4s per cycle (synced 1:1 with turbine blades) */
     .shaft-stripe {
-      animation: shaft-roll 1.333s linear infinite;
+      animation: shaft-roll 4s linear infinite;
     }
     @keyframes shaft-roll {
       from { transform: translateY(-14px); }
-      to { transform: translateY(14px); }
+      to { transform: translateY(0px); }
     }
 
     /* Falling white flour particles */
@@ -156,9 +191,8 @@
       text-anchor: middle;
       dominant-baseline: central;
     }
-  
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-</style>
+
+  </style>
 
   
   <rect x="0" y="0" width="1200" height="720" fill="#fbf5e8" />
@@ -176,7 +210,6 @@
 
       
       <g transform="translate(1132, 72)">
-        
         <g stroke="#e8a825" stroke-width="4" stroke-linecap="round">
           <line x1="0" y1="-44" x2="0" y2="-54" />
           <line x1="31" y1="-31" x2="38" y2="-38" />
@@ -187,10 +220,8 @@
           <line x1="-44" y1="0" x2="-54" y2="0" />
           <line x1="-31" y1="-31" x2="-38" y2="-38" />
         </g>
-        
         <circle cx="2" cy="2" r="30" fill="#ffd447" />
         <circle cx="0" cy="0" r="30" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
-        
         <circle cx="-10" cy="-4" r="2.8" fill="#4a3b2f" />
         <circle cx="10" cy="-4" r="2.8" fill="#4a3b2f" />
         <path d="M -8 7 Q 0 15, 8 7" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
@@ -202,7 +233,6 @@
       <path d="M 0 622 Q 300 612, 600 622 Q 900 632, 1200 618 L 1200 720 L 0 720 Z" fill="#c7db95" />
       <path d="M 0 650 Q 400 638, 800 652 Q 1000 658, 1200 645 L 1200 720 L 0 720 Z" fill="#b7ce82" opacity="0.65" />
       <path d="M 0 622 Q 300 612, 600 622 Q 900 632, 1200 618" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
-      
       <path d="M 165 620 L 160 607 M 168 620 L 173 608" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
       <path d="M 635 622 L 630 609 M 638 622 L 644 610" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
       <path d="M 992 624 L 987 611 M 995 624 L 1000 612" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
@@ -218,7 +248,6 @@
         <path d="M 28 392 Q 68 380, 108 392 T 186 392" />
         <path d="M 42 442 Q 78 430, 112 442 T 174 442" />
       </g>
-      
       <g fill="none" stroke="#2f7fc1" stroke-width="4.5" stroke-linecap="round">
         <path class="wind-dash" d="M 38 242 Q 75 230, 110 242 T 178 242" />
         <path class="wind-dash-2" d="M 28 292 Q 68 280, 108 292 T 186 292" />
@@ -229,6 +258,25 @@
         <polyline points="170,235 180,242 170,249" />
         <polyline points="174,335 184,342 174,349" />
         <polyline points="166,435 176,442 166,449" />
+      </g>
+
+      
+      <g fill="none" stroke="#2f7fc1" stroke-width="4.5" stroke-linecap="round" opacity="0.28">
+        <path d="M 510 176 Q 544 164, 578 176 T 638 176" />
+        <path d="M 502 226 Q 538 214, 574 226 T 644 226" />
+        <path d="M 512 276 Q 546 264, 580 276 T 640 276" />
+        <path d="M 506 322 Q 540 310, 574 322 T 634 322" />
+      </g>
+      <g fill="none" stroke="#2f7fc1" stroke-width="4.5" stroke-linecap="round">
+        <path class="wind-dash" d="M 510 176 Q 544 164, 578 176 T 638 176" />
+        <path class="wind-dash-2" d="M 502 226 Q 538 214, 574 226 T 644 226" />
+        <path class="wind-dash" d="M 512 276 Q 546 264, 580 276 T 640 276" />
+        <path class="wind-dash-2" d="M 506 322 Q 540 310, 574 322 T 634 322" />
+        
+        <polyline points="630,169 640,176 630,183" />
+        <polyline points="636,219 646,226 636,233" />
+        <polyline points="632,269 642,276 632,283" />
+        <polyline points="626,315 636,322 626,329" />
       </g>
     </g>
 
@@ -243,8 +291,7 @@
 
       
       <g stroke="#9c7349" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
-        <line x1="295" y1="360" x2="322" y2="360" />
-        <line x1="412" y1="340" x2="435" y2="340" />
+        <line x1="416" y1="340" x2="435" y2="340" />
         <line x1="282" y1="490" x2="294" y2="490" />
         <line x1="438" y1="470" x2="452" y2="470" />
       </g>
@@ -252,76 +299,135 @@
       
       <path d="M 304 218 Q 302 176, 365 154 Q 428 176, 426 218 Z" fill="#c96f4b" />
       <path d="M 302 216 Q 300 174, 365 152 Q 430 174, 428 216 Z" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linejoin="round" />
-      
       <line x1="365" y1="152" x2="365" y2="136" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
       <circle cx="365" cy="134" r="4" fill="#c96f4b" stroke="#4a3b2f" stroke-width="3" />
 
       
-      <rect x="359" y="265" width="12" height="175" fill="#8a5e3c" stroke="#4a3b2f" stroke-width="3.5" />
+      <g id="upper-gear-cutaway">
+        <rect x="304" y="262" width="76" height="84" rx="14" fill="#5e4736" />
+
+        
+        <rect x="337" y="300" width="10" height="46" fill="#9c6b43" stroke="#4a3b2f" stroke-width="2.8" />
+
+        
+        <g id="small-pinion-gear">
+          
+          <ellipse cx="342" cy="297" rx="18" ry="6.5" fill="#d9a15b" stroke="#4a3b2f" stroke-width="2.8" />
+          
+          <g clip-path="url(#small-gear-clip)">
+            <g class="small-gear-teeth" fill="#f2c44d" stroke="#4a3b2f" stroke-width="2">
+              <rect x="309.5" y="294" width="5" height="7" rx="1" />
+              <rect x="319.5" y="294" width="5" height="7" rx="1" />
+              <rect x="329.5" y="294" width="5" height="7" rx="1" />
+              <rect x="339.5" y="294" width="5" height="7" rx="1" />
+              <rect x="349.5" y="294" width="5" height="7" rx="1" />
+              <rect x="359.5" y="294" width="5" height="7" rx="1" />
+              <rect x="369.5" y="294" width="5" height="7" rx="1" />
+            </g>
+          </g>
+          
+          <ellipse cx="342" cy="296" rx="6" ry="2.4" fill="#7a5436" stroke="#4a3b2f" stroke-width="2" />
+        </g>
+
+        
+        <rect x="304" y="262" width="76" height="84" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      </g>
+
+      
+      <rect x="337" y="346" width="10" height="88" fill="#8a5e3c" stroke="#4a3b2f" stroke-width="3.2" />
 
       
       <g id="mill-cutaway">
-        
         <path d="M 300 596 L 300 475 Q 300 432, 365 432 Q 430 432, 430 475 L 430 596 Z" fill="#5e4736" />
 
         <g clip-path="url(#mill-window-clip)">
           
-          <rect x="359" y="428" width="12" height="58" fill="#9c6b43" stroke="#4a3b2f" stroke-width="3" />
+          <rect x="337" y="428" width="10" height="68" fill="#9c6b43" stroke="#4a3b2f" stroke-width="3" />
+          
+          <g clip-path="url(#vshaft-clip)">
+            <g class="vshaft-stripe" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round">
+              <line x1="328" y1="440" x2="336" y2="448" />
+              <line x1="338" y1="440" x2="346" y2="448" />
+              <line x1="348" y1="440" x2="356" y2="448" />
+              <line x1="328" y1="464" x2="336" y2="472" />
+              <line x1="338" y1="464" x2="346" y2="472" />
+              <line x1="348" y1="464" x2="356" y2="472" />
+            </g>
+          </g>
+
+          
+          <path d="M 358 456 C 364 465, 344 470, 323 464" fill="none" stroke="#2f7fc1" stroke-width="3.5" stroke-linecap="round" />
+          <polyline points="329,460 321,464 328,470" fill="none" stroke="#2f7fc1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
 
           
           <g id="grain-sack">
-            <path d="M 306 594 Q 302 562, 314 552 L 310 542 Q 320 538, 330 542 L 326 552 Q 338 562, 334 594 Z" fill="#d4a363" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
-            
-            <line x1="312" y1="552" x2="328" y2="552" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
-            
-            <ellipse cx="320" cy="542" rx="7" ry="3.5" fill="#f2c44d" />
+            <path d="M 301 594 Q 298 564, 307 554 L 304 545 Q 312 541, 320 545 L 317 554 Q 326 564, 323 594 Z" fill="#d4a363" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+            <line x1="306" y1="554" x2="318" y2="554" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+            <ellipse cx="312" cy="545" rx="6" ry="3" fill="#f2c44d" />
+          </g>
+
+          
+          <g id="millstone-stand">
+            <rect x="312" y="534" width="60" height="8" rx="2" fill="#9c6b43" stroke="#4a3b2f" stroke-width="2.5" />
+            <rect x="323" y="542" width="9" height="54" fill="#8a5e3c" stroke="#4a3b2f" stroke-width="2.5" />
+            <rect x="352" y="542" width="9" height="54" fill="#8a5e3c" stroke="#4a3b2f" stroke-width="2.5" />
           </g>
 
           
           <g id="millstone-lower">
-            <circle cx="365" cy="512" r="40" fill="#9e9992" stroke="#4a3b2f" stroke-width="3.5" />
-            <circle cx="365" cy="512" r="32" fill="none" stroke="#7d7871" stroke-width="2" stroke-dasharray="6 5" />
+            <rect x="307" y="516" width="70" height="18" rx="3" fill="#9e9992" stroke="#4a3b2f" stroke-width="3.2" />
+            
+            <g stroke="#7d7871" stroke-width="2.2" stroke-linecap="round">
+              <line x1="320" y1="521" x2="320" y2="529" />
+              <line x1="342" y1="521" x2="342" y2="529" />
+              <line x1="364" y1="521" x2="364" y2="529" />
+            </g>
           </g>
 
           
-          <g class="millstone-upper">
-            <circle cx="365" cy="492" r="38" fill="#c7c2ba" stroke="#4a3b2f" stroke-width="3.5" />
+          <g id="millstone-upper">
             
-            <g stroke="#5e5952" stroke-width="3" stroke-linecap="round">
-              <line x1="365" y1="458" x2="365" y2="480" />
-              <line x1="365" y1="504" x2="365" y2="526" />
-              <line x1="331" y1="492" x2="353" y2="492" />
-              <line x1="377" y1="492" x2="399" y2="492" />
-              <line x1="341" y1="468" x2="356" y2="483" />
-              <line x1="374" y1="501" x2="389" y2="516" />
-              <line x1="389" y1="468" x2="374" y2="483" />
-              <line x1="356" y1="501" x2="341" y2="516" />
+            <rect x="309" y="496" width="66" height="18" rx="3" fill="#c7c2ba" stroke="#4a3b2f" stroke-width="3.2" />
+            
+            <g clip-path="url(#upper-stone-clip)">
+              <g class="millstone-upper-stripe" stroke="#5e5952" stroke-width="3" stroke-linecap="round">
+                <line x1="313.0" y1="498" x2="313.0" y2="512" />
+                <line x1="326.2" y1="498" x2="326.2" y2="512" />
+                <line x1="339.4" y1="498" x2="339.4" y2="512" />
+                <line x1="352.6" y1="498" x2="352.6" y2="512" />
+                <line x1="365.8" y1="498" x2="365.8" y2="512" />
+                <line x1="379.0" y1="498" x2="379.0" y2="512" />
+              </g>
             </g>
             
-            <circle cx="365" cy="492" r="8" fill="#7a5436" stroke="#4a3b2f" stroke-width="3" />
+            <rect x="309" y="496" width="66" height="18" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+            
+            <ellipse cx="342" cy="496" rx="33" ry="4.5" fill="#dcd7cf" stroke="#4a3b2f" stroke-width="2.8" />
+            
+            <ellipse cx="342" cy="496" rx="7" ry="2.2" fill="#7a5436" stroke="#4a3b2f" stroke-width="2" />
           </g>
 
           
           <g fill="#ffffff">
             <g class="flour-drop-1">
-              <circle cx="378" cy="536" r="3.2" />
-              <circle cx="390" cy="544" r="2.6" />
-              <circle cx="383" cy="552" r="3" />
+              <circle cx="376" cy="518" r="3" />
+              <circle cx="385" cy="526" r="2.5" />
+              <circle cx="380" cy="534" r="2.8" />
             </g>
             <g class="flour-drop-2">
-              <circle cx="388" cy="535" r="3" />
-              <circle cx="376" cy="546" r="2.8" />
-              <circle cx="392" cy="554" r="3.2" />
+              <circle cx="383" cy="517" r="2.8" />
+              <circle cx="375" cy="528" r="2.6" />
+              <circle cx="386" cy="536" r="3" />
             </g>
             <g class="flour-drop-3">
-              <circle cx="382" cy="538" r="2.6" />
-              <circle cx="394" cy="547" r="3" />
-              <circle cx="379" cy="556" r="2.8" />
+              <circle cx="379" cy="520" r="2.5" />
+              <circle cx="387" cy="529" r="2.8" />
+              <circle cx="376" cy="538" r="2.6" />
             </g>
           </g>
 
           
-          <path d="M 352 595 Q 368 574, 386 572 Q 406 574, 422 595 Z" fill="#ffffff" stroke="#e0d6c5" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M 366 595 Q 384 572, 400 570 Q 416 572, 428 595 Z" fill="#ffffff" stroke="#e0d6c5" stroke-width="2.5" stroke-linejoin="round" />
         </g>
 
         
@@ -329,62 +435,94 @@
       </g>
 
       
+      <path d="M 224 224 A 126 126 0 0 1 258 164" fill="none" stroke="#2f7fc1" stroke-width="4.5" stroke-linecap="round" />
+      <polyline points="246,162 260,162 257,176" fill="none" stroke="#2f7fc1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
       <g class="windmill-sails">
         
-        <g transform="rotate(-45 365 265)">
-          <rect x="361" y="122" width="8" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="3" />
-          <rect x="369" y="126" width="28" height="106" fill="#fff8e8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
-          <g stroke="#8c6239" stroke-width="2.2">
-            <line x1="369" y1="147" x2="397" y2="147" />
-            <line x1="369" y1="168" x2="397" y2="168" />
-            <line x1="369" y1="189" x2="397" y2="189" />
-            <line x1="369" y1="210" x2="397" y2="210" />
-            <line x1="383" y1="126" x2="383" y2="232" />
+        <g id="large-front-gear">
+          
+          <g fill="#f2c44d" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round">
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(0 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(30 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(60 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(90 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(120 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(150 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(180 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(210 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(240 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(270 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(300 342 262)" />
+            <rect x="338.5" y="227" width="7" height="8" rx="1.2" transform="rotate(330 342 262)" />
+          </g>
+          
+          <circle cx="342" cy="262" r="29" fill="#c98a42" stroke="#4a3b2f" stroke-width="3" />
+          
+          <circle cx="342" cy="262" r="21" fill="#b57632" stroke="#4a3b2f" stroke-width="2" />
+          
+          <g stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round">
+            <line x1="342" y1="241" x2="342" y2="283" />
+            <line x1="321" y1="262" x2="363" y2="262" />
           </g>
         </g>
 
         
-        <g transform="rotate(45 365 265)">
-          <rect x="361" y="122" width="8" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="3" />
-          <rect x="369" y="126" width="28" height="106" fill="#fff8e8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
-          <g stroke="#8c6239" stroke-width="2.2">
-            <line x1="369" y1="147" x2="397" y2="147" />
-            <line x1="369" y1="168" x2="397" y2="168" />
-            <line x1="369" y1="189" x2="397" y2="189" />
-            <line x1="369" y1="210" x2="397" y2="210" />
-            <line x1="383" y1="126" x2="383" y2="232" />
+        <g transform="rotate(-45 342 262)">
+          <rect x="339" y="119" width="6" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="2.6" />
+          <rect x="345" y="123" width="26" height="100" fill="#fff8e8" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+          <g stroke="#8c6239" stroke-width="2">
+            <line x1="345" y1="143" x2="371" y2="143" />
+            <line x1="345" y1="163" x2="371" y2="163" />
+            <line x1="345" y1="183" x2="371" y2="183" />
+            <line x1="345" y1="203" x2="371" y2="203" />
+            <line x1="358" y1="123" x2="358" y2="223" />
           </g>
         </g>
 
         
-        <g transform="rotate(135 365 265)">
-          <rect x="361" y="122" width="8" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="3" />
-          <rect x="369" y="126" width="28" height="106" fill="#fff8e8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
-          <g stroke="#8c6239" stroke-width="2.2">
-            <line x1="369" y1="147" x2="397" y2="147" />
-            <line x1="369" y1="168" x2="397" y2="168" />
-            <line x1="369" y1="189" x2="397" y2="189" />
-            <line x1="369" y1="210" x2="397" y2="210" />
-            <line x1="383" y1="126" x2="383" y2="232" />
+        <g transform="rotate(45 342 262)">
+          <rect x="339" y="119" width="6" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="2.6" />
+          <rect x="345" y="123" width="26" height="100" fill="#fff8e8" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+          <g stroke="#8c6239" stroke-width="2">
+            <line x1="345" y1="143" x2="371" y2="143" />
+            <line x1="345" y1="163" x2="371" y2="163" />
+            <line x1="345" y1="183" x2="371" y2="183" />
+            <line x1="345" y1="203" x2="371" y2="203" />
+            <line x1="358" y1="123" x2="358" y2="223" />
           </g>
         </g>
 
         
-        <g transform="rotate(225 365 265)">
-          <rect x="361" y="122" width="8" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="3" />
-          <rect x="369" y="126" width="28" height="106" fill="#fff8e8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
-          <g stroke="#8c6239" stroke-width="2.2">
-            <line x1="369" y1="147" x2="397" y2="147" />
-            <line x1="369" y1="168" x2="397" y2="168" />
-            <line x1="369" y1="189" x2="397" y2="189" />
-            <line x1="369" y1="210" x2="397" y2="210" />
-            <line x1="383" y1="126" x2="383" y2="232" />
+        <g transform="rotate(135 342 262)">
+          <rect x="339" y="119" width="6" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="2.6" />
+          <rect x="345" y="123" width="26" height="100" fill="#fff8e8" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+          <g stroke="#8c6239" stroke-width="2">
+            <line x1="345" y1="143" x2="371" y2="143" />
+            <line x1="345" y1="163" x2="371" y2="163" />
+            <line x1="345" y1="183" x2="371" y2="183" />
+            <line x1="345" y1="203" x2="371" y2="203" />
+            <line x1="358" y1="123" x2="358" y2="223" />
           </g>
         </g>
 
         
-        <circle cx="365" cy="265" r="14" fill="#c96f4b" stroke="#4a3b2f" stroke-width="4" />
-        <circle cx="365" cy="265" r="5" fill="#4a3b2f" />
+        <g transform="rotate(225 342 262)">
+          <rect x="339" y="119" width="6" height="143" fill="#7a5436" stroke="#4a3b2f" stroke-width="2.6" />
+          <rect x="345" y="123" width="26" height="100" fill="#fff8e8" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+          <g stroke="#8c6239" stroke-width="2">
+            <line x1="345" y1="143" x2="371" y2="143" />
+            <line x1="345" y1="163" x2="371" y2="163" />
+            <line x1="345" y1="183" x2="371" y2="183" />
+            <line x1="345" y1="203" x2="371" y2="203" />
+            <line x1="358" y1="123" x2="358" y2="223" />
+          </g>
+        </g>
+
+        
+        <circle cx="342" cy="262" r="13" fill="#c96f4b" stroke="#4a3b2f" stroke-width="3.8" />
+        <circle cx="342" cy="262" r="4.5" fill="#4a3b2f" />
       </g>
     </g>
 
@@ -399,61 +537,56 @@
 
       
       <g id="nacelle">
-        
         <rect x="722" y="206" width="166" height="76" rx="28" fill="#f7f9fa" />
         <rect x="720" y="204" width="166" height="76" rx="28" fill="none" stroke="#4a3b2f" stroke-width="4.5" />
-
-        
         <rect x="738" y="216" width="136" height="52" rx="14" fill="#465766" stroke="#4a3b2f" stroke-width="3.5" />
 
         
         <rect x="738" y="238" width="72" height="14" rx="2" fill="#b4c2cc" stroke="#4a3b2f" stroke-width="3" />
-        
         <g clip-path="url(#shaft-clip)">
           <g class="shaft-stripe" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round">
+            <line x1="752" y1="216" x2="764" y2="228" />
+            <line x1="774" y1="216" x2="786" y2="228" />
             <line x1="752" y1="230" x2="764" y2="242" />
             <line x1="774" y1="230" x2="786" y2="242" />
             <line x1="752" y1="244" x2="764" y2="256" />
             <line x1="774" y1="244" x2="786" y2="256" />
+            <line x1="752" y1="258" x2="764" y2="270" />
+            <line x1="774" y1="258" x2="786" y2="270" />
           </g>
         </g>
 
         
         <g id="generator-unit">
           <rect x="808" y="222" width="56" height="40" rx="8" fill="#52a888" stroke="#4a3b2f" stroke-width="3.5" />
-          
           <line x1="818" y1="223" x2="818" y2="261" stroke="#e08b44" stroke-width="4" />
           <line x1="854" y1="223" x2="854" y2="261" stroke="#e08b44" stroke-width="4" />
-
-          
           <polygon class="bolt-flash" points="838,225 826,243 835,243 831,259 846,240 837,240" fill="#ffd43b" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
         </g>
       </g>
 
       
+      <path d="M 654 148 A 118 118 0 0 1 702 128" fill="none" stroke="#2f7fc1" stroke-width="4.5" stroke-linecap="round" />
+      <polyline points="691,122 704,128 696,139" fill="none" stroke="#2f7fc1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
       <g class="turbine-blades">
-        
         <g>
           <path d="M 716 245 L 714 112 Q 718 102, 723 112 L 729 195 L 724 245 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
         </g>
-        
         <g transform="rotate(120 720 245)">
           <path d="M 716 245 L 714 112 Q 718 102, 723 112 L 729 195 L 724 245 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
         </g>
-        
         <g transform="rotate(240 720 245)">
           <path d="M 716 245 L 714 112 Q 718 102, 723 112 L 729 195 L 724 245 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
         </g>
-        
         <circle cx="720" cy="245" r="16" fill="#e6edf2" stroke="#4a3b2f" stroke-width="4" />
         <circle cx="720" cy="245" r="6" fill="#2f7fc1" />
       </g>
 
       
       <g id="power-line-group">
-        
         <path d="M 778 592 Q 895 612, 1025 588" fill="none" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" />
-        
         <path class="electric-dots" d="M 778 592 Q 895 612, 1025 588" fill="none" stroke="#1f9e6e" stroke-width="11" stroke-linecap="round" />
 
         
@@ -465,27 +598,19 @@
 
       
       <g id="cozy-house">
-        
         <rect x="1126" y="454" width="18" height="44" fill="#c96f4b" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
-        
         <polygon points="1028,506 1094,452 1160,506 1160,620 1028,620" fill="#f7dec2" />
         <polygon points="1026,506 1094,450 1162,506 1162,620 1026,620" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linejoin="round" />
-        
         <polyline points="1014,514 1094,446 1174,514" fill="none" stroke="#c96f4b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
         <polyline points="1014,514 1094,446 1174,514" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
 
-        
         <rect x="1108" y="550" width="34" height="70" rx="4" fill="#b57a4c" stroke="#4a3b2f" stroke-width="3.5" />
         <circle cx="1116" cy="586" r="2.8" fill="#4a3b2f" />
 
-        
         <g class="house-light" filter="url(#window-glow)">
-          
           <rect x="1046" y="522" width="44" height="44" rx="5" fill="#ffe054" />
-          
           <circle cx="1094" cy="486" r="14" fill="#ffe054" />
         </g>
-        
         <rect x="1046" y="522" width="44" height="44" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
         <line x1="1068" y1="522" x2="1068" y2="566" stroke="#4a3b2f" stroke-width="3" />
         <line x1="1046" y1="544" x2="1090" y2="544" stroke="#4a3b2f" stroke-width="3" />
@@ -499,18 +624,20 @@
     <g id="label-frames">
       
       <path d="M 255 86 Q 365 92, 475 86" fill="none" stroke="#e09b56" stroke-width="5" stroke-linecap="round" />
-      
       <path d="M 755 86 Q 915 92, 1075 86" fill="none" stroke="#5aa1cf" stroke-width="5" stroke-linecap="round" />
 
       
       <rect x="73" y="482" width="64" height="46" rx="16" fill="#ffffff" stroke="#2f7fc1" stroke-width="3.5" />
 
       
-      <line x1="248" y1="152" x2="282" y2="178" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="541" y="346" width="64" height="46" rx="16" fill="#ffffff" stroke="#2f7fc1" stroke-width="3.5" />
+
+      
+      <line x1="248" y1="152" x2="274" y2="174" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
       <rect x="152" y="122" width="96" height="46" rx="16" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.5" />
 
       
-      <line x1="436" y1="515" x2="468" y2="515" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="422" y1="515" x2="468" y2="515" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
       <rect x="468" y="492" width="124" height="46" rx="16" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.5" />
 
       
@@ -527,10 +654,11 @@
 
   
   <g id="text-layer">
-    <text x="365" y="58" class="title-text" stroke="#fbf5e8" stroke-width="6" paint-order="stroke" stroke-linejoin="round">以前的風車</text>
-    <text x="915" y="58" class="title-text" stroke="#fbf5e8" stroke-width="6" paint-order="stroke" stroke-linejoin="round">現代的風力渦輪機</text>
+    <text x="365" y="58" class="title-text" stroke="#fbf5e8" stroke-width="6" stroke-linejoin="round">以前的風車</text>
+    <text x="915" y="58" class="title-text" stroke="#fbf5e8" stroke-width="6" stroke-linejoin="round">現代的風力渦輪機</text>
 
     <text x="105" y="505" class="label-text">風</text>
+    <text x="573" y="369" class="label-text">風</text>
     <text x="200" y="145" class="label-text">葉片</text>
     <text x="530" y="515" class="label-text">磨穀物</text>
     <text x="973" y="245" class="label-text">發電機</text>

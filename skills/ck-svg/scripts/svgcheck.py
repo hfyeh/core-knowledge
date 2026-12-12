@@ -6,11 +6,11 @@ Usage:
 
 Checks: well-formed XML, viewBox, no <script>/<foreignObject>/on* handlers/
 external http(s) references. Animated SVGs (CSS @keyframes or SMIL) must
-also carry a prefers-reduced-motion rule.
+not carry a prefers-reduced-motion rule: they play regardless of OS settings.
 
 --shots renders each SVG as <img> (the way the reader embeds it) with
 headless Chromium via Playwright: <name>_t<sec>.png for each --at time
-(seconds since load) and <name>_still.png (prefers-reduced-motion = the
+(seconds since load) and <name>_still.png (all animations removed = the
 frame used for PDF/EPUB). Use several times to review an animation's physics.
 Run with: uv run --with playwright python svgcheck.py ... --shots DIR
 Set CHROME to the browser binary (default /usr/bin/google-chrome).
@@ -60,8 +60,8 @@ def check(path):
     if re.search(r'url\(\s*[\'"]?\s*(https?:)?//', text) or re.search(r'@import', text):
         problems.append('external CSS reference')
     animated = smil or '@keyframes' in text
-    if animated and 'prefers-reduced-motion' not in text:
-        problems.append('animated but no prefers-reduced-motion rule')
+    if animated and 'prefers-reduced-motion' in text:
+        problems.append('prefers-reduced-motion rule found: animated diagrams must always play')
     return problems, animated
 
 
@@ -74,7 +74,11 @@ def shoot(paths, outdir, width, times):
             page = browser.new_page(viewport={'width': width, 'height': 600},
                                     reduced_motion='reduce' if reduced else 'no-preference')
             for path in paths:
-                data = base64.b64encode(path.read_bytes()).decode()
+                text = path.read_text(encoding='utf-8')
+                if reduced:
+                    # The still frame = the SVG with every animation removed (what PDF/EPUB shows).
+                    text = text.replace('</svg>', '<style>*{animation:none!important}</style></svg>')
+                data = base64.b64encode(text.encode('utf-8')).decode()
                 page.set_content(f'<body style="margin:0;background:#fff">'
                                  f'<img id="i" style="width:{width}px;display:block" '
                                  f'src="data:image/svg+xml;base64,{data}"></body>')

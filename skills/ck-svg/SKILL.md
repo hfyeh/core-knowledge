@@ -46,7 +46,7 @@ SVG 由 Gemini 透過 BrowserOS neo 畫；本 skill 負責寫請求、委派、�
 - 只用 SVG 內的 CSS `@keyframes`（必要時 SMIL `<animate>`、`<animateTransform>`），不用 `<script>`。圖片以 `<img>` 嵌入讀本，script 不會執行。
 - 無限循環，一個循環 4–12 秒，動作慢到四年級學生看得清楚。
 - **不動的時候也要是一張完整的說明圖**：把所有動畫拿掉時，畫面停在最能說明重點的那一格。印成 PDF／EPUB 時就用這一格。
-- 加 `@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }`。這條規則停不了 SMIL，所以優先用 CSS 動畫。
+- 不加 `prefers-reduced-motion` 規則：系統設定減少動態（例如 GNOME 關掉動畫）時，動圖也要照動。Gemini 自己加的話請它拿掉。
 
 ## 六、送 Gemini
 
@@ -54,7 +54,7 @@ SVG 由 Gemini 透過 BrowserOS neo 畫；本 skill 負責寫請求、委派、�
 
 ## 七、驗收
 
-1. `python3 skills/ck-svg/scripts/svgcheck.py svg/<name>.svg`：XML 合法、有 `viewBox`；沒有 `<script>`、`on*` 事件屬性、`<foreignObject>`、外部連結；動圖要有動畫和 `prefers-reduced-motion` 規則。
+1. `python3 skills/ck-svg/scripts/svgcheck.py svg/<name>.svg`：XML 合法、有 `viewBox`；沒有 `<script>`、`on*` 事件屬性、`<foreignObject>`、外部連結；動圖要有動畫，而且不能有 `prefers-reduced-motion` 規則。
 2. **物理正確性**：照 [物理審核](references/physics-review.md) 逐項審，動圖用 `--shots <dir> --at 0,1,2,3,5` 依時間截圖並讀 `@keyframes` 數值。不正確就回同一個 Gemini 對話修，修完重新整份審核。
 3. 目視：中文不重疊、不被切掉；320 px 寬仍看得清楚；動圖的靜止格（`_still.png`）本身就看得懂。
 4. 小而明確的修正（一個標籤位置、一個顏色）可手改，在 `REVIEW.md` 記「手改」。
