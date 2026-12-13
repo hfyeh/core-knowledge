@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-FONT_STACK = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'
+FONT_STACK = '"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif'
 NO_LINE_START = set('，。、？！」』）：；…—,.?!)')
 PAD = 16
 MAX_SIZE, MIN_SIZE = 26, 22
@@ -34,12 +34,22 @@ def wrap(text: str, per_line: int) -> list[str]:
     return lines
 
 
-def fit(text: str, w: float, h: float) -> tuple[int, list[str]]:
+def fit(text: str, w: float, h: float, inset: float = 0) -> tuple[int, list[str]]:
+    """Pick the largest font size whose wrapped lines fit; inset narrows the text width for round corners."""
+    usable = w - 2 * (PAD + inset)
     for size in range(MAX_SIZE, MIN_SIZE - 1, -1):
-        lines = wrap(text, math.floor((w - 2 * PAD) / size))
+        lines = wrap(text, math.floor(usable / size))
         if len(lines) * size * LEADING <= h - 2 * PAD:
-            return size, lines
-    return MIN_SIZE, wrap(text, math.floor((w - 2 * PAD) / MIN_SIZE))
+            return size, balance(text, lines)
+    return MIN_SIZE, balance(text, wrap(text, math.floor(usable / MIN_SIZE)))
+
+
+def balance(text: str, lines: list[str]) -> list[str]:
+    """Re-wrap to the same line count with even line lengths, so no line is a lone orphan."""
+    if len(lines) < 2:
+        return lines
+    even = wrap(text, math.ceil(len(text) / len(lines)))
+    return even if len(even) <= len(lines) else lines
 
 
 def _tail(box, tail, shape):
@@ -73,7 +83,7 @@ def bubble_svg(b: dict) -> str:
         parts += [f'<polygon points="{tri}" fill="#fff" {STROKE}/>', f'<polygon points="{tri}" fill="#fff"/>']
     parts.append(f'<rect {rect} fill="#fff"/>')
     parts.append(extra)
-    size, lines = fit(b['text'], w, h)
+    size, lines = fit(b['text'], w, h, rx * 0.5)
     cx = x + w / 2
     top = y + h / 2 - (len(lines) - 1) * size * LEADING / 2 + size * 0.35
     spans = ''.join(f'<tspan x="{cx:.1f}" y="{top + i * size * LEADING:.1f}">{escape(line)}</tspan>'

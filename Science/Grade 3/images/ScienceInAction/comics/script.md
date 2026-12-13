@@ -70,7 +70,7 @@ Speakers recovered from the original PDF bubbles. One section per original page;
 ### p15
 - 格 1：哥哥們坐在沙發上，克里斯蒂安把綠色方塊腳凳搬到自己座位前；哥哥們互看咧嘴笑。
 - 格 2：三兄弟各自翹腳看比賽，克里斯蒂安的腳舒服地放在自己的腳凳上。
-  - 哥哥：「問題解決得太棒了，克里斯蒂安！」
+  - 安德魯：「問題解決得太棒了，克里斯蒂安！」
 
 ## 第三章
 

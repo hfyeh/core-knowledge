@@ -82,3 +82,19 @@ class BuildComicTests(unittest.TestCase):
         svg = build_svg(_spec(text=text, box=(0, 0, 300, 160), shape='cloud'), self.base)
         root = ET.fromstring(svg)
         self.assertGreaterEqual(float(next(root.iter(SVG + 'text')).get('font-size')), 22)
+
+
+def test_round_corner_inset_narrows_lines():
+    from build_comic import fit
+    text = '甲' * 40
+    _, plain = fit(text, 480, 300)
+    _, inset = fit(text, 480, 300, inset=50)
+    assert max(map(len, inset)) < max(map(len, plain))
+
+
+def test_lines_are_balanced():
+    from build_comic import fit
+    text = '你可以用你的零用錢買一張自己的腳凳啊。'
+    _, lines = fit(text, 440, 100)
+    assert len(lines) == 2
+    assert min(map(len, lines)) >= 5
