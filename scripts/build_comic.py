@@ -8,6 +8,7 @@ Usage: python3 scripts/build_comic.py <spec.json>...   (writes <spec>.svg)
 import base64
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
@@ -21,16 +22,32 @@ MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg
 STROKE = 'stroke="#222" stroke-width="3" stroke-linejoin="round"'
 
 
-def wrap(text: str, per_line: int) -> list[str]:
-    """Break CJK text by character; a punctuation mark never starts a line (it hangs instead)."""
+TOKEN = re.compile(r'[A-Za-z0-9]+ ?|.', re.S)
+LATIN_EM = 0.55  # an ASCII glyph is roughly half as wide as a CJK one
+
+
+def em_width(text: str) -> float:
+    return sum(LATIN_EM if c.isascii() else 1 for c in text)
+
+
+def wrap(text: str, per_line: float) -> list[str]:
+    """Break CJK text by character and Latin text by word, measuring in em.
+
+    A punctuation mark never starts a line (it hangs instead); a word longer
+    than a line gets a line of its own.
+    """
     per_line = max(per_line, 1)
-    lines, i = [], 0
-    while i < len(text):
-        j = min(i + per_line, len(text))
-        while j < len(text) and text[j] in NO_LINE_START:
-            j += 1
-        lines.append(text[i:j])
-        i = j
+    tokens = TOKEN.findall(text)
+    lines, cur, width = [], '', 0.0
+    for tok in tokens:
+        w = em_width(tok)
+        if cur and width + w > per_line and tok[0] not in NO_LINE_START:
+            lines.append(cur)
+            cur, width = '', 0.0
+        cur += tok
+        width += w
+    if cur:
+        lines.append(cur)
     return lines
 
 
@@ -48,7 +65,7 @@ def balance(text: str, lines: list[str]) -> list[str]:
     """Re-wrap to the same line count with even line lengths, so no line is a lone orphan."""
     if len(lines) < 2:
         return lines
-    even = wrap(text, math.ceil(len(text) / len(lines)))
+    even = wrap(text, math.ceil(em_width(text) / len(lines)))
     return even if len(even) <= len(lines) else lines
 
 

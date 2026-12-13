@@ -98,3 +98,18 @@ def test_lines_are_balanced():
     _, lines = fit(text, 440, 100)
     assert len(lines) == 2
     assert min(map(len, lines)) >= 5
+
+
+def test_latin_words_are_not_split():
+    from build_comic import wrap
+    text = '你們每個人都要設計一台魯布·戈德堡機械（Rube Goldberg machine）。設計出最複雜的學生'
+    for per_line in range(8, 24):
+        lines = wrap(text, per_line)
+        assert ''.join(lines) == text
+        for a, b in zip(lines, lines[1:]):
+            assert not (a[-1].isascii() and a[-1].isalpha() and b[0].isascii() and b[0].isalpha()), (per_line, lines)
+
+
+def test_latin_letters_count_as_narrow():
+    from build_comic import wrap
+    assert wrap('Rube Goldberg一二', 10) == ['Rube Goldberg一二']
