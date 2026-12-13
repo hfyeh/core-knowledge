@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="全球定位系統（GPS）怎麼知道你在哪裡？圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.78
+        0 0 0 0 0.66
+        0 0 0 0.09 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="3" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="19" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="4.8" xChannelSelector="R" yChannelSelector="G" result="displacedWash" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="pigment" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.16 0.84" in="pigment" result="pigmentAlpha" />
+      <feComposite in="displacedWash" in2="pigmentAlpha" operator="in" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="earth-park">
+    
+    <g filter="url(#watercolor-wash)">
+      
+      <path d="M -10 502 Q 390 434 1210 518 L 1210 570 L -10 570 Z" fill="#cf9564" />
+      
+      <path d="M -10 468 Q 390 398 1210 484 L 1210 522 Q 390 438 -10 506 Z" fill="#8ec070" />
+      
+      <path d="M 40 462 Q 380 404 740 444 Q 380 426 40 474 Z" fill="#abd489" />
+      
+      <path d="M 160 446 Q 360 416 580 436 Q 360 432 160 458 Z" fill="#ead5aa" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M -8 466 Q 390 396 1208 482" stroke-width="4.2" />
+      
+      <path d="M -8 504 Q 390 436 1208 518" stroke-width="3.2" />
+
+      
+      <g id="park-tree">
+        
+        <path d="M 42 388 C 22 385 18 354 38 344 C 34 316 68 302 88 318 C 110 302 142 320 134 346 C 154 356 148 388 124 390 Z" fill="#7eb362" stroke="none" />
+        
+        <path d="M 76 452 L 80 384 L 94 384 L 98 452 Z" fill="#966540" stroke="none" />
+        
+        <path d="M 76 452 L 80 384 M 94 384 L 98 452" stroke-width="3.8" />
+        <path d="M 40 386 C 20 383 16 352 36 342 C 32 314 66 300 86 316 C 108 300 140 318 132 344 C 152 354 146 386 122 388 Z" stroke-width="3.6" />
+      </g>
+
+      
+      <g id="park-bench">
+        <rect x="462" y="392" width="84" height="12" rx="4" fill="#c78a52" stroke-width="3" />
+        <rect x="458" y="408" width="92" height="9" rx="3" fill="#b5763f" stroke-width="3" />
+        <path d="M 470 392 L 468 428 M 538 392 L 540 428" stroke-width="3.5" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="child-with-phone">
+    
+    <g filter="url(#watercolor-wash)">
+      
+      <ellipse cx="242" cy="425" rx="12" ry="6" fill="#d96248" />
+      <ellipse cx="269" cy="425" rx="12" ry="6" fill="#d96248" />
+      
+      <rect x="239" y="398" width="9" height="24" rx="4" fill="#c9895b" />
+      <rect x="261" y="398" width="9" height="24" rx="4" fill="#c9895b" />
+      
+      <path d="M 236 378 L 274 378 L 276 401 L 257 401 L 255 391 L 253 401 L 234 401 Z" fill="#5c82a6" />
+      
+      <path d="M 235 346 Q 255 342 275 346 L 278 380 L 232 380 Z" fill="#eeb24c" />
+      
+      <path d="M 235 350 L 224 375" stroke="#c9895b" stroke-width="8" stroke-linecap="round" />
+      <path d="M 274 350 L 296 334" stroke="#c9895b" stroke-width="8" stroke-linecap="round" />
+      
+      <circle cx="255" cy="326" r="21" fill="#c9895b" />
+      
+      <path d="M 234 324 C 231 308 244 299 257 301 C 271 300 280 310 276 324 C 271 314 261 312 252 314 C 243 313 237 318 234 324 Z" fill="#36261b" />
+      
+      <rect x="291" y="313" width="15" height="25" rx="3" transform="rotate(-14 298 325)" fill="#bfeae5" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <ellipse cx="242" cy="425" rx="12" ry="6" stroke-width="3.2" />
+      <ellipse cx="269" cy="425" rx="12" ry="6" stroke-width="3.2" />
+      
+      <path d="M 241 401 L 241 420 M 247 401 L 247 420" stroke-width="3" />
+      <path d="M 263 401 L 263 420 M 269 401 L 269 420" stroke-width="3" />
+      
+      <path d="M 236 378 L 274 378 L 276 401 L 257 401 L 255 391 L 253 401 L 234 401 Z" stroke-width="3.3" />
+      
+      <path d="M 235 346 Q 255 342 275 346 L 278 380 L 232 380 Z" stroke-width="3.5" />
+      
+      <path d="M 235 350 L 224 375" stroke-width="3.5" />
+      <path d="M 274 350 L 296 334" stroke-width="3.5" />
+      
+      <circle cx="255" cy="326" r="21" stroke-width="3.6" />
+      <path d="M 234 324 C 231 308 244 299 257 301 C 271 300 280 310 276 324" stroke-width="3.8" />
+      
+      <circle cx="250" cy="322" r="1.8" fill="#4a3b2f" />
+      <circle cx="263" cy="321" r="1.8" fill="#4a3b2f" />
+      <path d="M 252 331 Q 258 336 264 330" stroke-width="2.6" />
+      
+      <rect x="291" y="313" width="15" height="25" rx="3" transform="rotate(-14 298 325)" stroke-width="3.3" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="318" y="346" width="66" height="34" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="351" y="369" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">手機</text>
+  </g>
+
+  
+  
+  <g id="satellite-a" transform="translate(165, 165) rotate(36)">
+    <g filter="url(#watercolor-wash)">
+      
+      <rect x="-66" y="-14" width="42" height="28" rx="4" fill="#639fd6" />
+      <rect x="24" y="-14" width="42" height="28" rx="4" fill="#639fd6" />
+      
+      <rect x="-20" y="-22" width="40" height="44" rx="10" fill="#f2cf72" />
+      
+      <path d="M -12 22 Q 0 34 12 22" fill="#e6b85c" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="-66" y="-14" width="42" height="28" rx="4" stroke-width="3.4" />
+      <path d="M -45 -14 L -45 14 M -66 0 L -24 0" stroke-width="2.2" />
+      <rect x="24" y="-14" width="42" height="28" rx="4" stroke-width="3.4" />
+      <path d="M 45 -14 L 45 14 M 24 0 L 66 0" stroke-width="2.2" />
+      
+      <path d="M -24 0 L -20 0 M 20 0 L 24 0" stroke-width="3.5" />
+      
+      <rect x="-20" y="-22" width="40" height="44" rx="10" stroke-width="3.8" />
+      
+      <path d="M -12 22 Q 0 34 12 22" stroke-width="3.2" />
+      <path d="M 0 28 L 0 35" stroke-width="3" />
+      
+      <circle cx="-7" cy="-3" r="2" fill="#4a3b2f" />
+      <circle cx="7" cy="-3" r="2" fill="#4a3b2f" />
+      <path d="M -5 5 Q 0 10 5 5" stroke-width="2.6" />
+    </g>
+  </g>
+  
+  <g filter="url(#hand-ink)">
+    <rect x="34" y="96" width="118" height="54" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="93" y="120" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f" text-anchor="middle">衛星（A）</text>
+  <text x="93" y="141" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#17857d" text-anchor="middle">離手機近</text>
+
+  
+  <g id="satellite-b" transform="translate(565, 118) rotate(-32)">
+    <g filter="url(#watercolor-wash)">
+      <rect x="-66" y="-14" width="42" height="28" rx="4" fill="#639fd6" />
+      <rect x="24" y="-14" width="42" height="28" rx="4" fill="#639fd6" />
+      <rect x="-20" y="-22" width="40" height="44" rx="10" fill="#f2cf72" />
+      <path d="M -12 22 Q 0 34 12 22" fill="#e6b85c" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-66" y="-14" width="42" height="28" rx="4" stroke-width="3.4" />
+      <path d="M -45 -14 L -45 14 M -66 0 L -24 0" stroke-width="2.2" />
+      <rect x="24" y="-14" width="42" height="28" rx="4" stroke-width="3.4" />
+      <path d="M 45 -14 L 45 14 M 24 0 L 66 0" stroke-width="2.2" />
+      <path d="M -24 0 L -20 0 M 20 0 L 24 0" stroke-width="3.5" />
+      <rect x="-20" y="-22" width="40" height="44" rx="10" stroke-width="3.8" />
+      
+      <rect x="-10" y="-11" width="20" height="10" rx="2" stroke-width="2.4" />
+      <path d="M -9 8 L 9 8" stroke-width="2.6" />
+      <path d="M -12 22 Q 0 34 12 22" stroke-width="3.2" />
+      <path d="M 0 28 L 0 35" stroke-width="3" />
+    </g>
+  </g>
+  
+  <g filter="url(#hand-ink)">
+    <rect x="624" y="64" width="122" height="54" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="685" y="88" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f" text-anchor="middle">衛星（B）</text>
+  <text x="685" y="109" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#b86b14" text-anchor="middle">距離中等</text>
+
+  
+  <g id="satellite-c" transform="translate(1045, 82) rotate(-18)">
+    <g filter="url(#watercolor-wash)">
+      <rect x="-66" y="-14" width="42" height="28" rx="4" fill="#639fd6" />
+      <rect x="24" y="-14" width="42" height="28" rx="4" fill="#639fd6" />
+      <rect x="-20" y="-22" width="40" height="44" rx="10" fill="#f2cf72" />
+      <path d="M -12 22 Q 0 34 12 22" fill="#e6b85c" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-66" y="-14" width="42" height="28" rx="4" stroke-width="3.4" />
+      <path d="M -45 -14 L -45 14 M -66 0 L -24 0" stroke-width="2.2" />
+      <rect x="24" y="-14" width="42" height="28" rx="4" stroke-width="3.4" />
+      <path d="M 45 -14 L 45 14 M 24 0 L 66 0" stroke-width="2.2" />
+      <path d="M -24 0 L -20 0 M 20 0 L 24 0" stroke-width="3.5" />
+      <rect x="-20" y="-22" width="40" height="44" rx="10" stroke-width="3.8" />
+      <circle cx="0" cy="-4" r="7" stroke-width="2.6" />
+      <path d="M -12 22 Q 0 34 12 22" stroke-width="3.2" />
+      <path d="M 0 28 L 0 35" stroke-width="3" />
+    </g>
+  </g>
+  
+  <g filter="url(#hand-ink)">
+    <rect x="996" y="136" width="118" height="54" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="1055" y="160" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f" text-anchor="middle">衛星（C）</text>
+  <text x="1055" y="181" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#c44d34" text-anchor="middle">離手機遠</text>
+
+  
+  <g id="radio-wave-arrows" filter="url(#hand-ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 282 307 L 190 195" stroke="#8adbd4" stroke-width="9" opacity="0.55" />
+    <path d="M 282 307 L 190 195" stroke="#189990" stroke-width="4" />
+    
+    <path d="M 267 302 L 282 307 L 281 291" stroke="#189990" stroke-width="4" />
+    <path d="M 191 211 L 190 195 L 205 200" stroke="#189990" stroke-width="4" />
+    
+    <path d="M 225 262 Q 237 254 244 244" stroke="#189990" stroke-width="2.6" />
+    <path d="M 218 253 Q 230 245 237 235" stroke="#189990" stroke-width="2.6" />
+
+    
+    <path d="M 322 307 L 532 144" stroke="#8adbd4" stroke-width="9" opacity="0.55" />
+    <path d="M 322 307 L 532 144" stroke="#189990" stroke-width="4" />
+    
+    <path d="M 338 306 L 322 307 L 327 292" stroke="#189990" stroke-width="4" />
+    <path d="M 527 159 L 532 144 L 516 145" stroke="#189990" stroke-width="4" />
+    
+    <path d="M 416 218 Q 427 226 432 238" stroke="#189990" stroke-width="2.6" />
+    <path d="M 426 210 Q 437 218 442 230" stroke="#189990" stroke-width="2.6" />
+
+    
+    <path d="M 325 318 L 998 97" stroke="#8adbd4" stroke-width="9" opacity="0.55" />
+    <path d="M 325 318 L 998 97" stroke="#189990" stroke-width="4" />
+    
+    <path d="M 341 322 L 325 318 L 335 305" stroke="#189990" stroke-width="4" />
+    <path d="M 988 110 L 998 97 L 982 93" stroke="#189990" stroke-width="4" />
+    
+    <path d="M 652 197 Q 661 208 661 221" stroke="#189990" stroke-width="2.6" />
+    <path d="M 664 193 Q 673 204 673 217" stroke="#189990" stroke-width="2.6" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 812 132 L 792 162" fill="none" stroke="#189990" stroke-width="2.8" stroke-linecap="round" />
+    <rect x="752" y="92" width="166" height="40" rx="15" fill="#e6f7f5" stroke="#189990" stroke-width="3" />
+  </g>
+  <text x="835" y="118" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#136e68" text-anchor="middle">往返的無線電波</text>
+
+  
+  
+  <g id="stopwatch-badge-a">
+    <g filter="url(#hand-ink)">
+      <rect x="54" y="218" width="148" height="66" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <rect x="85" y="226" width="8" height="5" rx="1.5" fill="#d9cfc1" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 103 233 L 107 229" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      
+      <circle cx="89" cy="252" r="20" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 89 252 L 89 235 A 17 17 0 0 1 104 243 Z" fill="#68c7be" />
+      
+      <path d="M 89 252 L 101 244" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <circle cx="89" cy="252" r="2.2" fill="#4a3b2f" />
+    </g>
+    <text x="155" y="243" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#6b5847" text-anchor="middle">往返時間</text>
+    <text x="155" y="270" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#147a73" text-anchor="middle">很快</text>
+  </g>
+
+  
+  <g id="stopwatch-badge-b">
+    <g filter="url(#hand-ink)">
+      <rect x="314" y="138" width="148" height="66" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <rect x="345" y="146" width="8" height="5" rx="1.5" fill="#d9cfc1" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 363 153 L 367 149" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      
+      <circle cx="349" cy="172" r="20" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 349 172 L 349 155 A 17 17 0 0 1 349 189 Z" fill="#f2b857" />
+      
+      <path d="M 349 172 L 349 187" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <circle cx="349" cy="172" r="2.2" fill="#4a3b2f" />
+    </g>
+    <text x="415" y="163" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#6b5847" text-anchor="middle">往返時間</text>
+    <text x="415" y="190" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#b86b14" text-anchor="middle">中等</text>
+  </g>
+
+  
+  <g id="stopwatch-badge-c">
+    <g filter="url(#hand-ink)">
+      <rect x="632" y="226" width="162" height="66" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <rect x="663" y="234" width="8" height="5" rx="1.5" fill="#d9cfc1" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 681 241 L 685 237" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      
+      <circle cx="667" cy="260" r="20" fill="#ffffff" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 667 260 L 667 243 A 17 17 0 1 1 652 251 Z" fill="#e87c61" />
+      
+      <path d="M 667 260 L 654 252" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <circle cx="667" cy="260" r="2.2" fill="#4a3b2f" />
+    </g>
+    <text x="739" y="251" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#6b5847" text-anchor="middle">往返時間</text>
+    <text x="739" y="278" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#c44d34" text-anchor="middle">比較久</text>
+  </g>
+
+  
+  <g id="main-title">
+    <g filter="url(#watercolor-wash)">
+      <rect x="36" y="26" width="514" height="54" rx="18" fill="#f6e3ba" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="34" y="24" width="514" height="54" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+    </g>
+    <text x="291" y="59" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="800" fill="#3d2e22" text-anchor="middle">全球定位系統（GPS）怎麼知道你在哪裡？</text>
+  </g>
+
+  
+  <g id="steps-box">
+    
+    <g filter="url(#watercolor-wash)">
+      <rect x="768" y="328" width="398" height="202" rx="22" fill="#fff8ea" />
+      <rect x="776" y="336" width="382" height="186" rx="16" fill="#f9ebd0" opacity="0.55" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="766" y="326" width="398" height="202" rx="22" stroke-width="3.8" />
+
+      
+      <path d="M 1094 374 L 1118 374" stroke="#189990" stroke-width="3.2" />
+      <path d="M 1111 368 L 1118 374 L 1111 380" stroke="#189990" stroke-width="3.2" />
+      <path d="M 1124 366 Q 1130 374 1124 382" stroke="#189990" stroke-width="2.6" />
+
+      
+      <circle cx="1112" cy="432" r="12" fill="#ffffff" stroke-width="2.8" />
+      <path d="M 1112 432 L 1112 424 M 1112 432 L 1118 435" stroke-width="2.5" />
+
+      
+      <path d="M 1112 476 C 1104 476 1100 482 1100 488 C 1100 496 1112 505 1112 505 C 1112 505 1124 496 1124 488 C 1124 482 1120 476 1112 476 Z" fill="#e87c61" stroke-width="2.8" />
+      <circle cx="1112" cy="488" r="3" fill="#fff8ea" stroke-width="2.2" />
+    </g>
+
+    
+    <text x="802" y="383" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#3d2e22">① 送出訊號</text>
+    <text x="802" y="441" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#3d2e22">② 量往返時間</text>
+    <text x="802" y="499" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#3d2e22">③ 算出位置</text>
+  </g>
+</svg>

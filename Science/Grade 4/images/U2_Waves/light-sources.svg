@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fbf5e8" surfaceScale="1.2" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="2" seed="8" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g transform="translate(600, 44)">
+    <rect x="-250" y="-28" width="500" height="52" rx="22" fill="#f3e6cc" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="0" y="6" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1">光源（light source）</text>
+  </g>
+  <text x="600" y="92" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="600" fill="#6b5645">自己會發光的物體：把其他種類的能量轉換成光能</text>
+
+  
+  
+  
+  <g transform="translate(36, 114)">
+    
+    <rect x="0" y="0" width="264" height="378" rx="20" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <circle cx="134" cy="133" r="54" fill="#ffbe3b" />
+      <circle cx="129" cy="137" r="49" fill="#ffd25a" opacity="0.7" />
+    </g>
+
+    
+    <g stroke="#e3a600" stroke-width="5" stroke-linecap="round" filter="url(#hand-drawn)">
+      <line x1="132" y1="64" x2="132" y2="38" />
+      <line x1="132" y1="206" x2="132" y2="232" />
+      <line x1="61" y1="135" x2="35" y2="135" />
+      <line x1="203" y1="135" x2="229" y2="135" />
+      <line x1="82" y1="85" x2="63" y2="66" />
+      <line x1="182" y1="185" x2="201" y2="204" />
+      <line x1="182" y1="85" x2="201" y2="66" />
+      <line x1="82" y1="185" x2="63" y2="204" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <circle cx="132" cy="135" r="52" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      
+      <path d="M 96 112 Q 106 98 122 102" fill="none" stroke="#e0603a" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 164 155 Q 155 168 140 166" fill="none" stroke="#e0603a" stroke-width="2.5" stroke-linecap="round" />
+      
+      <circle cx="116" cy="130" r="3.8" fill="#4a3b2f" />
+      <circle cx="148" cy="130" r="3.8" fill="#4a3b2f" />
+      <ellipse cx="106" cy="140" rx="5.5" ry="3.2" fill="#e0603a" opacity="0.55" />
+      <ellipse cx="158" cy="140" rx="5.5" ry="3.2" fill="#e0603a" opacity="0.55" />
+      <path d="M 123 142 Q 132 152 141 142" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="14" y="252" width="236" height="108" rx="16" fill="#f7edd8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="132" y="284" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">太陽</text>
+    
+    <text x="132" y="317" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">裡面的反應</text>
+    
+    <g filter="url(#hand-drawn)">
+      <line x1="86" y1="339" x2="122" y2="339" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <polyline points="114,333 123,339 114,345" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="148" y="346" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="900" fill="#e3a600">光</text>
+  </g>
+
+  
+  
+  
+  <g transform="translate(324, 114)">
+    <rect x="0" y="0" width="264" height="378" rx="20" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+
+    
+    <g stroke="#e3a600" stroke-width="5" stroke-linecap="round" filter="url(#hand-drawn)">
+      <line x1="112" y1="42" x2="112" y2="20" />
+      <line x1="65" y1="62" x2="46" y2="44" />
+      <line x1="159" y1="62" x2="178" y2="44" />
+      <line x1="48" y1="106" x2="24" y2="106" />
+      <line x1="176" y1="106" x2="200" y2="106" />
+      <line x1="65" y1="148" x2="46" y2="164" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 74 105 C 74 72 91 54 114 54 C 137 54 154 72 154 105 C 154 126 138 139 135 159 L 93 159 C 90 139 74 126 74 105 Z" fill="#ffdf73" />
+      
+      <rect x="93" y="159" width="38" height="24" rx="4" fill="#c7b8a3" />
+      
+      <rect x="192" y="176" width="28" height="34" rx="5" fill="#1f9e6e" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 72 104 C 72 70 90 52 112 52 C 134 52 152 70 152 104 C 152 125 136 138 133 158 L 91 158 C 88 138 72 125 72 104 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+      
+      <path d="M 101 158 L 101 118 L 106 110 L 112 119 L 118 110 L 123 118 L 123 158" fill="none" stroke="#e3a600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <circle cx="96" cy="86" r="3.2" fill="#4a3b2f" />
+      <circle cx="128" cy="86" r="3.2" fill="#4a3b2f" />
+      <path d="M 106 93 Q 112 99 118 93" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+      
+      <rect x="92" y="158" width="40" height="25" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <line x1="92" y1="166" x2="132" y2="166" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="92" y1="174" x2="132" y2="174" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 102 183 L 106 190 L 118 190 L 122 183" fill="#4a3b2f" />
+
+      
+      <path d="M 112 190 C 112 224 162 224 162 194 C 162 178 178 192 192 192" fill="none" stroke="#1f9e6e" stroke-width="4.5" stroke-linecap="round" />
+
+      
+      <rect x="192" y="175" width="28" height="34" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <line x1="220" y1="184" x2="236" y2="184" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="220" y1="200" x2="236" y2="200" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="14" y="252" width="236" height="108" rx="16" fill="#f7edd8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="132" y="286" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">燈泡</text>
+    
+    <text x="82" y="334" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="900" fill="#1f9e6e">電</text>
+    <g filter="url(#hand-drawn)">
+      <line x1="108" y1="326" x2="152" y2="326" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <polyline points="143,319 153,326 143,333" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="180" y="334" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="900" fill="#e3a600">光</text>
+  </g>
+
+  
+  
+  
+  <g transform="translate(612, 114)">
+    <rect x="0" y="0" width="264" height="378" rx="20" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+
+    
+    <g stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-drawn)">
+      <line x1="78" y1="74" x2="58" y2="54" />
+      <line x1="114" y1="54" x2="104" y2="30" />
+      <line x1="60" y1="112" x2="36" y2="102" />
+      <line x1="158" y1="84" x2="178" y2="64" />
+      <line x1="94" y1="158" x2="74" y2="178" />
+      <line x1="194" y1="126" x2="218" y2="116" />
+      <line x1="134" y1="194" x2="124" y2="218" />
+    </g>
+
+    
+    <g transform="translate(132, 130) rotate(-42)" filter="url(#crayon-fill)">
+      
+      <rect x="-82" y="-19" width="164" height="38" rx="19" fill="#ffe680" opacity="0.65" />
+      
+      <path d="M -72 -13 L 0 -13 L 0 13 L -72 13 C -79 13 -82 7 -82 0 C -82 -7 -79 -13 -72 -13 Z" fill="#7dd3b0" />
+      <path d="M 0 -13 L 72 -13 C 79 -13 82 -7 82 0 C 82 7 79 13 72 13 L 0 13 Z" fill="#ffd84d" />
+      
+      <rect x="-46" y="-6" width="92" height="12" rx="6" fill="#fff3a8" opacity="0.85" />
+    </g>
+
+    
+    <g transform="translate(132, 130) rotate(-42)" filter="url(#hand-drawn)">
+      <rect x="-78" y="-14" width="156" height="28" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      
+      <line x1="-58" y1="-14" x2="-58" y2="14" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="58" y1="-14" x2="58" y2="14" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M -42 -4 L -6 -6 L -2 5 L -42 4 Z" fill="none" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 42 -4 L 6 -5 L 3 6 L 42 4 Z" fill="none" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M -12 0 Q -4 -6 0 0 T 12 0" fill="none" stroke="#e3a600" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="14" y="252" width="236" height="108" rx="16" fill="#f7edd8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="132" y="284" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">螢光棒</text>
+    
+    <text x="132" y="317" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">化學物質混合</text>
+    <g filter="url(#hand-drawn)">
+      <line x1="86" y1="339" x2="122" y2="339" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <polyline points="114,333 123,339 114,345" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="148" y="346" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="900" fill="#e3a600">光</text>
+  </g>
+
+  
+  
+  
+  <g transform="translate(900, 114)">
+    <rect x="0" y="0" width="264" height="378" rx="20" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+
+    
+    <g stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-drawn)">
+      <line x1="132" y1="42" x2="132" y2="20" />
+      <line x1="88" y1="58" x2="72" y2="40" />
+      <line x1="176" y1="58" x2="192" y2="40" />
+      <line x1="66" y1="98" x2="44" y2="92" />
+      <line x1="198" y1="98" x2="220" y2="92" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 132 54 C 154 84 176 106 172 138 C 169 162 152 174 132 174 C 112 174 95 162 92 138 C 88 106 110 84 132 54 Z" fill="#e0603a" />
+      
+      <path d="M 132 92 C 145 112 156 126 153 148 C 151 164 142 172 132 172 C 122 172 113 164 111 148 C 108 126 119 112 132 92 Z" fill="#ffd24c" />
+      
+      <rect x="74" y="176" width="116" height="18" rx="8" transform="rotate(16 132 185)" fill="#9e6b43" />
+      <rect x="74" y="176" width="116" height="18" rx="8" transform="rotate(-16 132 185)" fill="#b87e52" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 132 52 C 155 82 177 106 173 138 C 170 162 152 174 132 174 C 112 174 94 162 91 138 C 87 106 109 82 132 52 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+      
+      <path d="M 132 92 C 145 112 156 126 153 148 C 151 164 142 172 132 172 C 122 172 113 164 111 148 C 108 126 119 112 132 92 Z" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+
+      
+      <g transform="rotate(16 132 185)">
+        <rect x="74" y="176" width="116" height="18" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <ellipse cx="183" cy="185" rx="5" ry="8" fill="#d9b38c" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+      <g transform="rotate(-16 132 185)">
+        <rect x="74" y="176" width="116" height="18" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+        <ellipse cx="81" cy="185" rx="5" ry="8" fill="#d9b38c" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+
+      
+      <path d="M 74 138 Q 66 126 74 114 Q 82 102 74 90" fill="none" stroke="#e0603a" stroke-width="3" stroke-linecap="round" />
+      <path d="M 190 138 Q 198 126 190 114 Q 182 102 190 90" fill="none" stroke="#e0603a" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="14" y="252" width="236" height="108" rx="16" fill="#f7edd8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="132" y="286" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">火</text>
+    
+    <text x="58" y="334" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">燃燒</text>
+    <g filter="url(#hand-drawn)">
+      <line x1="88" y1="326" x2="124" y2="326" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <polyline points="116,319 125,326 116,333" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="184" y="334" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="900">
+      <tspan fill="#e3a600">光</tspan><tspan fill="#4a3b2f" font-size="19" font-weight="700">和</tspan><tspan fill="#e0603a">熱</tspan>
+    </text>
+  </g>
+</svg>

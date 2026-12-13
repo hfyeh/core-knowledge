@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" seed="12" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fbf5e8" surfaceScale="1.2" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend mode="multiply" in="SourceGraphic" in2="light" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="8" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="rough" />
+      <feComponentTransfer in="grain" result="alphaGrain">
+        <feFuncA type="linear" slope="0.18" intercept="0.82" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="alphaGrain" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="5" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .wave-stroke {
+      stroke: #8a5cc2;
+      stroke-linecap: round;
+      fill: none;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="row-volume">
+    
+    <text x="52" y="48" class="title-text">音量（volume）：大聲還是小聲？</text>
+
+    
+    <g id="scene-loud">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <circle cx="152" cy="142" r="30" fill="#523728" />
+        <circle cx="132" cy="124" r="12" fill="#523728" />
+        <circle cx="172" cy="126" r="11" fill="#523728" />
+        <circle cx="155" cy="147" r="24" fill="#e5b38c" />
+        
+        <path d="M128,174 Q155,168 182,175 L192,235 L122,235 Z" fill="#e88a55" />
+        
+        <path d="M178,182 L218,150 L226,162 L184,198 Z" fill="#e5b38c" />
+        <path d="M132,182 L106,144 L118,136 L142,176 Z" fill="#e5b38c" />
+
+        
+        <ellipse cx="292" cy="186" rx="54" ry="64" fill="#d95b43" />
+        <rect x="242" y="122" width="50" height="128" fill="#d95b43" />
+        <ellipse cx="242" cy="186" rx="34" ry="64" fill="#f7eedc" />
+        
+        <ellipse cx="242" cy="186" rx="36" ry="66" fill="none" stroke="#c89654" stroke-width="8" />
+      </g>
+
+      
+      <g class="ink-line" filter="url(#sketch-line)">
+        
+        <path d="M133,136 C126,122 142,108 158,113 C174,110 186,125 180,141" stroke-width="3.8" />
+        <path d="M134,142 C131,158 142,171 157,171 C171,171 180,159 179,143" stroke-width="3.6" />
+        
+        <path d="M148,141 L155,145 L148,149" stroke-width="3.2" />
+        <path d="M169,141 L162,145 L169,149" stroke-width="3.2" />
+        
+        <path d="M153,156 Q161,154 168,156 Q166,166 159,166 Q153,165 153,156 Z" fill="#c94a4a" stroke-width="2.8" />
+
+        
+        <path d="M130,174 Q156,169 180,175 L188,234 L124,234 Z" stroke-width="3.8" />
+        
+        <path d="M178,182 L216,152" stroke-width="4" />
+        <path d="M182,194 L222,162" stroke-width="4" />
+        <circle cx="221" cy="156" r="6" fill="#e5b38c" stroke-width="3" />
+        <line x1="218" y1="158" x2="245" y2="174" stroke-width="4.5" />
+        <circle cx="246" cy="175" r="5" fill="#4a3b2f" />
+        
+        <path d="M132,182 L108,144" stroke-width="4" />
+        <path d="M140,192 L117,153" stroke-width="4" />
+        <circle cx="112" cy="146" r="6" fill="#e5b38c" stroke-width="3" />
+        <line x1="115" y1="148" x2="92" y2="118" stroke-width="4.5" />
+        <circle cx="91" cy="117" r="5" fill="#4a3b2f" />
+
+        
+        <ellipse cx="242" cy="186" rx="34" ry="64" stroke-width="4.2" />
+        <path d="M242,122 L292,122 C324,122 346,150 346,186 C346,222 324,250 292,250 L242,250" stroke-width="4.2" />
+        <path d="M262,124 L282,185 L264,248 M282,124 L304,185 L284,248 M304,126 L324,185 L304,246" stroke-width="2.8" />
+        
+        <path d="M254,249 L238,266 M288,249 L304,266" stroke-width="4.5" />
+      </g>
+
+      
+      <g class="wave-stroke" filter="url(#sketch-line)">
+        <path d="M364,152 A 52 52 0 0 1 364,220" stroke-width="5.5" />
+        <path d="M388,132 A 82 82 0 0 1 388,240" stroke-width="6.5" />
+        <path d="M414,110 A 114 114 0 0 1 414,262" stroke-width="7.5" />
+        <path d="M442,88 A 146 146 0 0 1 442,284" stroke-width="8.5" />
+      </g>
+
+      
+      <rect x="492" y="156" width="102" height="52" rx="22" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="543" y="190" text-anchor="middle" class="label-text">大聲</text>
+    </g>
+
+    
+    <g id="scene-quiet">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <circle cx="716" cy="144" r="26" fill="#2e2926" />
+        <circle cx="719" cy="148" r="22" fill="#f5d2b8" />
+        <path d="M694,174 Q718,169 742,175 L748,235 L688,235 Z" fill="#6ba6c9" />
+        
+        <ellipse cx="745" cy="162" rx="9" ry="12" fill="#f5d2b8" />
+
+        
+        <circle cx="888" cy="134" r="13" fill="#3a261c" />
+        <circle cx="838" cy="136" r="12" fill="#3a261c" />
+        <circle cx="863" cy="146" r="24" fill="#3a261c" />
+        <circle cx="860" cy="150" r="22" fill="#9c6848" />
+        <path d="M836,176 Q860,171 885,177 L892,235 L830,235 Z" fill="#e5b84b" />
+      </g>
+
+      
+      <g class="ink-line" filter="url(#sketch-line)">
+        
+        <path d="M696,144 C695,123 718,116 734,126 C741,132 742,144 739,156 C735,167 723,172 712,170 C701,168 696,156 696,144 Z" stroke-width="3.6" />
+        <path d="M697,138 Q714,128 738,136" stroke-width="3.5" />
+        <circle cx="726" cy="145" r="2.5" fill="#4a3b2f" />
+        <path d="M729,157 Q734,159 737,156" stroke-width="2.8" />
+        <path d="M694,174 Q718,169 742,175 L748,234 L688,234 Z" stroke-width="3.6" />
+        
+        <path d="M734,186 L747,168" stroke-width="3.5" />
+        <path d="M741,154 C748,152 752,162 746,169 C741,172 737,165 741,154 Z" stroke-width="3" />
+
+        
+        <circle cx="889" cy="133" r="11" stroke-width="3.2" />
+        <circle cx="838" cy="135" r="10" stroke-width="3.2" />
+        <path d="M839,148 C839,130 858,121 875,130 C885,137 885,156 876,166 C866,174 846,172 840,158 Z" stroke-width="3.6" />
+        <circle cx="850" cy="147" r="2.5" fill="#4a3b2f" />
+        <path d="M846,158 Q852,162 858,158" stroke-width="2.8" />
+        <path d="M836,176 Q860,171 885,177 L892,234 L830,234 Z" stroke-width="3.6" />
+        
+        <path d="M836,184 L828,160" stroke-width="3.5" />
+        <path d="M826,151 C822,155 824,164 831,163" stroke-width="3" />
+      </g>
+
+      
+      <g class="wave-stroke" filter="url(#sketch-line)" opacity="0.55">
+        <path d="M768,152 A 14 14 0 0 1 768,168" stroke-width="2.2" />
+        <path d="M778,148 A 22 22 0 0 1 778,172" stroke-width="2" />
+        <path d="M788,145 A 30 30 0 0 1 788,175" stroke-width="1.8" />
+      </g>
+
+      
+      <rect x="938" y="156" width="102" height="52" rx="22" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="989" y="190" text-anchor="middle" class="label-text">小聲</text>
+    </g>
+  </g>
+
+  
+  <line x1="48" y1="278" x2="1152" y2="278" stroke="#4a3b2f" stroke-width="3.2" stroke-dasharray="14 8" stroke-linecap="round" />
+
+  
+  <g id="row-pitch">
+    
+    <text x="52" y="324" class="title-text">音調（pitch）：高還是低？</text>
+
+    
+    <g id="scene-high-pitch">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M98,494 Q165,484 236,492" stroke="#9e744f" stroke-width="12" fill="none" stroke-linecap="round" />
+        
+        <path d="M135,456 C135,420 172,402 198,418 C216,430 214,462 192,474 C166,486 122,482 108,472 C122,466 132,462 135,456 Z" fill="#f5cf47" />
+        
+        <path d="M148,448 C164,438 184,444 182,458 C178,468 156,466 148,448 Z" fill="#e5a93b" />
+        
+        <polygon points="208,424 228,418 212,433" fill="#e8743b" />
+        <polygon points="210,434 226,440 208,441" fill="#d9622b" />
+      </g>
+
+      
+      <g class="ink-line" filter="url(#sketch-line)">
+        
+        <path d="M98,494 Q165,484 236,492" stroke-width="4.2" />
+        <path d="M118,491 C108,480 96,484 102,494" fill="#8cb369" stroke-width="3" />
+        <path d="M214,489 C224,478 236,482 230,491" fill="#8cb369" stroke-width="3" />
+
+        
+        <path d="M136,455 C136,419 173,401 199,418 C216,430 214,463 191,475 C165,487 121,482 106,472 C120,466 132,462 136,455 Z" stroke-width="3.8" />
+        <path d="M148,448 C165,438 184,444 182,458 C177,468 156,466 148,448 Z" stroke-width="3.2" />
+        
+        <path d="M164,477 L162,489 M178,476 L178,488" stroke-width="3.2" />
+        
+        <path d="M185,427 Q190,421 195,427" stroke-width="3" />
+        <path d="M208,423 L228,417 L211,433" stroke-width="3.2" />
+        <path d="M210,434 L226,441 L207,441" stroke-width="3.2" />
+      </g>
+
+      
+      <g class="wave-stroke" filter="url(#sketch-line)">
+        <path d="M242,414 A 26 26 0 0 1 242,444" stroke-width="2.5" />
+        <path d="M251,410 A 34 34 0 0 1 251,448" stroke-width="2.5" />
+        <path d="M260,406 A 42 42 0 0 1 260,452" stroke-width="2.5" />
+        <path d="M269,402 A 50 50 0 0 1 269,456" stroke-width="2.5" />
+        <path d="M278,398 A 58 58 0 0 1 278,460" stroke-width="2.5" />
+        <path d="M287,394 A 66 66 0 0 1 287,464" stroke-width="2.5" />
+        <path d="M296,390 A 74 74 0 0 1 296,468" stroke-width="2.5" />
+        <path d="M305,386 A 82 82 0 0 1 305,472" stroke-width="2.5" />
+        <path d="M314,382 A 90 90 0 0 1 314,476" stroke-width="2.5" />
+      </g>
+
+      
+      <rect x="348" y="404" width="188" height="54" rx="22" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="442" y="439" text-anchor="middle" class="label-text">高音：尖尖的</text>
+    </g>
+
+    
+    <g id="scene-low-pitch">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <circle cx="678" cy="404" r="28" fill="#463529" />
+        <circle cx="682" cy="408" r="24" fill="#ecc09c" />
+        
+        <circle cx="697" cy="414" r="9" fill="#e59b84" />
+        
+        <path d="M652,436 Q680,430 708,437 L716,522 L644,522 Z" fill="#6e997a" />
+
+        
+        
+        <path d="M744,412 C754,378 784,352 806,348 L824,394 C794,404 776,422 768,444 Z" fill="#eab946" />
+        <ellipse cx="815" cy="371" rx="14" ry="26" transform="rotate(-22 815 371)" fill="#c99326" />
+        
+        <rect x="704" y="424" width="66" height="84" rx="30" fill="none" stroke="#eab946" stroke-width="18" />
+        <rect x="716" y="436" width="44" height="60" rx="20" fill="none" stroke="#d9a432" stroke-width="11" />
+      </g>
+
+      
+      <g class="ink-line" filter="url(#sketch-line)">
+        
+        <path d="M658,402 C658,378 684,370 700,382 C708,390 708,408 702,421 C694,432 672,432 662,420 Z" stroke-width="3.8" />
+        <path d="M660,393 Q682,383 702,392" stroke-width="3.8" />
+        <circle cx="690" cy="400" r="2.6" fill="#4a3b2f" />
+        
+        <path d="M694,408 C703,407 706,419 696,421" stroke-width="3" />
+        
+        <path d="M703,414 L722,420" stroke-width="4" />
+
+        
+        <path d="M652,436 Q680,430 708,437 L716,522 L644,522 Z" stroke-width="3.8" />
+        <path d="M662,452 L714,468" stroke-width="4" />
+        <circle cx="718" cy="469" r="6" fill="#ecc09c" stroke-width="3" />
+
+        
+        <rect x="704" y="424" width="66" height="84" rx="30" stroke-width="3.8" />
+        <rect x="718" y="438" width="38" height="56" rx="18" stroke-width="3" />
+        <path d="M744,424 C752,386 782,354 806,348" stroke-width="4" />
+        <path d="M768,442 C776,418 796,400 824,394" stroke-width="4" />
+        <ellipse cx="815" cy="371" rx="13" ry="25" transform="rotate(-22 815 371)" stroke-width="3.8" />
+        
+        <line x1="730" y1="454" x2="742" y2="454" stroke-width="3" />
+        <line x1="730" y1="464" x2="742" y2="464" stroke-width="3" />
+        <line x1="730" y1="474" x2="742" y2="474" stroke-width="3" />
+      </g>
+
+      
+      <g class="wave-stroke" filter="url(#sketch-line)">
+        <path d="M842,350 A 38 38 0 0 1 854,396" stroke-width="5.5" />
+        <path d="M876,336 A 66 66 0 0 1 894,414" stroke-width="5.5" />
+        <path d="M914,322 A 96 96 0 0 1 938,434" stroke-width="5.5" />
+      </g>
+
+      
+      <rect x="964" y="404" width="188" height="54" rx="22" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+      <text x="1058" y="439" text-anchor="middle" class="label-text">低音：低沉的</text>
+    </g>
+  </g>
+</svg>

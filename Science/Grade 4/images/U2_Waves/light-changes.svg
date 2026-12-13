@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="8" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#8c7355" filter="url(#paper-texture)" />
+
+  
+  <text x="48" y="60" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="34" font-weight="800" fill="#4a3b2f" letter-spacing="2">光能引起改變</text>
+  <path d="M 46 72 Q 152 68 260 73" fill="none" stroke="#e3a600" stroke-width="5" stroke-linecap="round" filter="url(#sketch-line)" />
+
+  
+  <g id="sun-group">
+    
+    <circle cx="603" cy="70" r="44" fill="#ffd452" filter="url(#crayon-fill)" />
+    <circle cx="598" cy="73" r="41" fill="#f7be2c" opacity="0.55" filter="url(#crayon-fill)" />
+
+    
+    <g stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" filter="url(#sketch-line)">
+      <line x1="600" y1="8" x2="600" y2="20" />
+      <line x1="552" y1="22" x2="561" y2="31" />
+      <line x1="648" y1="22" x2="639" y2="31" />
+      <line x1="532" y1="62" x2="545" y2="64" />
+      <line x1="668" y1="62" x2="655" y2="64" />
+    </g>
+
+    
+    <circle cx="600" cy="72" r="44" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-line)" />
+
+    
+    <g filter="url(#sketch-line)">
+      <circle cx="585" cy="67" r="3.8" fill="#4a3b2f" />
+      <circle cx="615" cy="67" r="3.8" fill="#4a3b2f" />
+      <ellipse cx="576" cy="77" rx="6" ry="3.5" fill="#f08c6c" opacity="0.7" />
+      <ellipse cx="624" cy="77" rx="6" ry="3.5" fill="#f08c6c" opacity="0.7" />
+      <path d="M 591 80 Q 600 90 609 80" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 544 102 L 245 178" fill="none" stroke="#f7cf52" stroke-width="16" stroke-linecap="round" opacity="0.45" />
+      <path d="M 544 102 L 245 178" fill="none" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 263 163 L 240 179 L 268 184" fill="none" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="372" y="132" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#b88200">光</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 600 124 L 600 178" fill="none" stroke="#f7cf52" stroke-width="16" stroke-linecap="round" opacity="0.45" />
+      <path d="M 600 124 L 600 178" fill="none" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 588 161 L 600 181 L 612 161" fill="none" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="618" y="158" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#b88200">光</text>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 656 102 L 955 178" fill="none" stroke="#f7cf52" stroke-width="16" stroke-linecap="round" opacity="0.45" />
+      <path d="M 656 102 L 955 178" fill="none" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 932 184 L 960 179 L 937 163" fill="none" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="808" y="132" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#b88200">光</text>
+  </g>
+
+  
+  <g fill="#fffdf8" fill-opacity="0.65" stroke="#cbbba6" stroke-width="3" filter="url(#sketch-line)">
+    <rect x="38" y="190" width="354" height="306" rx="26" />
+    <rect x="423" y="190" width="354" height="306" rx="26" />
+    <rect x="808" y="190" width="354" height="306" rx="26" />
+  </g>
+
+  
+  <g id="panel-skin">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 206 246 C 202 214, 240 202, 268 214 C 294 218, 304 244, 294 268 C 282 262, 265 246, 244 244 C 228 242, 216 248, 206 246 Z" fill="#3b2c24" />
+      
+      <ellipse cx="250" cy="256" rx="34" ry="37" fill="#d8986e" />
+      <rect x="239" y="288" width="22" height="22" rx="6" fill="#cf8c62" />
+      
+      <path d="M 192 314 C 212 302, 286 302, 304 316 L 316 352 L 290 360 L 286 408 L 208 408 L 204 358 L 180 348 Z" fill="#68a4b5" />
+      
+      <path d="M 186 336 L 132 368 C 122 374, 128 390, 140 386 L 198 356 Z" fill="#d8986e" />
+      
+      <path d="M 304 348 L 322 396 C 325 405, 310 410, 306 400 L 290 356 Z" fill="#d8986e" />
+      
+      <ellipse cx="158" cy="364" rx="28" ry="14" transform="rotate(-28 158 364)" fill="#e0603a" opacity="0.48" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)">
+      
+      <path d="M 215 256 C 215 282, 232 294, 250 294 C 268 294, 285 282, 285 256" />
+      <path d="M 212 254 C 202 246, 204 224, 222 216 C 234 206, 260 206, 274 216 C 294 222, 302 244, 290 262 C 276 250, 256 242, 238 242 C 226 242, 218 248, 212 254 Z" />
+      
+      <circle cx="236" cy="258" r="3" fill="#4a3b2f" />
+      <circle cx="262" cy="258" r="3" fill="#4a3b2f" />
+      <path d="M 229 248 Q 236 244 242 248" stroke-width="3" />
+      <path d="M 256 248 Q 263 244 270 248" stroke-width="3" />
+      <ellipse cx="248" cy="276" rx="6" ry="7.5" fill="#d66b58" stroke-width="3" />
+      
+      <line x1="240" y1="293" x2="240" y2="306" />
+      <line x1="260" y1="293" x2="260" y2="306" />
+      <path d="M 192 314 C 214 303, 284 303, 304 316 L 316 350 L 288 358 L 285 408 L 209 408 L 206 356 L 180 346 Z" />
+      
+      <path d="M 185 336 L 131 368 C 121 374, 128 390, 141 385 L 198 355" />
+      <path d="M 304 348 L 321 395 C 324 404, 310 409, 306 399 L 290 356" />
+    </g>
+
+    
+    <g fill="none" stroke="#e0603a" stroke-width="4.2" stroke-linecap="round" filter="url(#sketch-line)">
+      <path d="M 122 350 Q 112 336 122 322 Q 132 308 122 294" />
+      <path d="M 144 340 Q 134 326 144 312 Q 154 298 144 284" />
+      <path d="M 166 330 Q 156 316 166 302 Q 176 288 166 274" />
+    </g>
+    <text x="116" y="274" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#e0603a">熱</text>
+
+    
+    <rect x="52" y="428" width="326" height="54" rx="25" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+    <text x="215" y="462" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">皮膚：光 → 熱，好燙！</text>
+  </g>
+
+  
+  <g id="panel-solar">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <polygon points="454,312 536,246 618,312 618,408 454,408" fill="#f3dfc1" />
+      <polygon points="440,316 536,238 632,316 620,328 536,258 452,328" fill="#d97a54" />
+      
+      <polygon points="478,292 544,238 598,274 532,328" fill="#3a6b8c" />
+      
+      <circle cx="702" cy="278" r="46" fill="#ffe47a" opacity="0.45" />
+      <path d="M 678 294 C 668 282, 670 252, 702 252 C 734 252, 736 282, 726 294 L 718 312 L 686 312 Z" fill="#ffd84d" />
+      
+      <rect x="686" y="312" width="32" height="22" rx="4" fill="#8b7d70" />
+      <rect x="676" y="334" width="52" height="14" rx="6" fill="#6b5d52" />
+    </g>
+
+    
+    <g fill="none" stroke-linecap="round" filter="url(#sketch-line)">
+      
+      <path d="M 564 304 C 584 358, 636 376, 682 344" stroke="#1f9e6e" stroke-width="11" opacity="0.28" />
+      
+      <path d="M 564 304 C 584 358, 636 376, 682 344" stroke="#4a3b2f" stroke-width="4" />
+      
+      <path d="M 578 332 L 592 346" stroke="#1f9e6e" stroke-width="5" />
+      <path d="M 612 356 L 630 359" stroke="#1f9e6e" stroke-width="5" />
+      <path d="M 650 357 L 668 350" stroke="#1f9e6e" stroke-width="5" />
+      <path d="M 661 344 L 672 349 L 665 359" stroke="#1f9e6e" stroke-width="4" stroke-linejoin="round" />
+    </g>
+    <text x="615" y="392" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#1f9e6e">電</text>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)">
+      
+      <polyline points="456,314 456,408 616,408 616,314" />
+      <rect x="488" y="346" width="34" height="34" rx="4" fill="#fff9ed" stroke-width="3" />
+      <line x1="505" y1="346" x2="505" y2="380" stroke-width="2.5" />
+      <line x1="488" y1="363" x2="522" y2="363" stroke-width="2.5" />
+      
+      <polygon points="440,316 536,238 632,316 620,328 536,258 452,328" />
+      
+      <polygon points="478,292 544,238 598,274 532,328" />
+      <line x1="511" y1="265" x2="565" y2="301" stroke-width="2.8" />
+      <line x1="505" y1="310" x2="571" y2="256" stroke-width="2.8" />
+      
+      <path d="M 678 294 C 668 282, 670 252, 702 252 C 734 252, 736 282, 726 294 L 718 312 L 686 312 Z" />
+      <rect x="686" y="312" width="32" height="22" rx="4" />
+      <rect x="676" y="334" width="52" height="14" rx="6" />
+      
+      <path d="M 689 278 Q 693 272 697 278" stroke-width="3" />
+      <path d="M 707 278 Q 711 272 715 278" stroke-width="3" />
+      <path d="M 696 288 Q 702 295 708 288" stroke-width="3" />
+    </g>
+
+    
+    <g stroke="#e3a600" stroke-width="3.8" stroke-linecap="round" filter="url(#sketch-line)">
+      <line x1="702" y1="226" x2="702" y2="239" />
+      <line x1="664" y1="242" x2="673" y2="251" />
+      <line x1="740" y1="242" x2="731" y2="251" />
+      <line x1="652" y1="276" x2="664" y2="276" />
+      <line x1="752" y1="276" x2="740" y2="276" />
+    </g>
+
+    
+    <rect x="442" y="428" width="316" height="54" rx="25" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+    <text x="600" y="462" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">太陽能板：光 → 電</text>
+  </g>
+
+  
+  <g id="panel-plant">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <polygon points="942,350 1028,350 1016,408 954,408" fill="#c97953" />
+      <rect x="935" y="338" width="100" height="14" rx="6" fill="#d98760" />
+      <ellipse cx="985" cy="338" rx="44" ry="8" fill="#7a5b43" />
+
+      
+      <path d="M 982 338 Q 980 286 986 244 L 993 244 Q 988 286 990 338 Z" fill="#529448" />
+      
+      <path d="M 984 306 C 950 284, 912 292, 904 316 C 928 328, 962 324, 984 306 Z" fill="#6ab359" />
+      
+      <path d="M 985 268 C 952 234, 916 236, 908 260 C 930 278, 962 280, 985 268 Z" fill="#7bc267" />
+      
+      <path d="M 988 298 C 1022 276, 1060 284, 1068 308 C 1044 320, 1010 316, 988 298 Z" fill="#6ab359" />
+      
+      <path d="M 988 256 C 1018 214, 1068 210, 1084 238 C 1064 266, 1020 272, 988 256 Z" fill="#84cc6e" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch-line)">
+      
+      <polygon points="942,350 1028,350 1016,408 954,408" />
+      <rect x="935" y="338" width="100" height="14" rx="6" />
+      <path d="M 944 338 Q 985 328 1026 338" />
+      
+      <path d="M 984 338 Q 982 286 988 242" stroke-width="4.5" />
+      
+      <path d="M 984 306 C 950 284, 912 292, 904 316 C 928 328, 962 324, 984 306 Z" />
+      <path d="M 980 307 Q 944 306 916 314" stroke-width="2.5" />
+
+      <path d="M 985 268 C 952 234, 916 236, 908 260 C 930 278, 962 280, 985 268 Z" />
+      <path d="M 981 267 Q 946 254 918 258" stroke-width="2.5" />
+
+      <path d="M 988 298 C 1022 276, 1060 284, 1068 308 C 1044 320, 1010 316, 988 298 Z" />
+      <path d="M 992 299 Q 1028 298 1056 306" stroke-width="2.5" />
+
+      <path d="M 988 256 C 1018 214, 1068 210, 1084 238 C 1064 266, 1020 272, 988 256 Z" />
+      <path d="M 993 254 Q 1034 236 1072 238" stroke-width="2.5" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <circle cx="1038" cy="240" r="6" fill="#ffd24c" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="1018" cy="248" r="5" fill="#ffd24c" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 1012 252 Q 996 260 992 276" fill="none" stroke="#2f7a3e" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 987 270 L 992 278 L 998 271" fill="none" stroke="#2f7a3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="1085" y="214" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#2f7a3e">養分（化學能）</text>
+
+    
+    <rect x="816" y="428" width="338" height="54" rx="25" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3.8" filter="url(#sketch-line)" />
+    <text x="985" y="462" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">植物：光 → 養分（化學能）</text>
+  </g>
+</svg>

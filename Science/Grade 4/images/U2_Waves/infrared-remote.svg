@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paperGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35   0 0 0 0 0.27   0 0 0 0 0.18   0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="handDrawnLine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="4" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayonTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="19" result="speckle" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   0 0 0 0.12 0" in="speckle" result="softSpeckle" />
+      <feComposite operator="over" in="softSpeckle" in2="displaced" />
+    </filter>
+
+    
+    <radialGradient id="thermalBodyGrad" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#fff07c" />
+      <stop offset="32%" stop-color="#ff6b35" />
+      <stop offset="68%" stop-color="#ff9f1c" />
+      <stop offset="88%" stop-color="#5c4d9c" />
+      <stop offset="100%" stop-color="#35469c" />
+    </radialGradient>
+
+    <radialGradient id="thermalHeadGrad" cx="48%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#fff380" />
+      <stop offset="45%" stop-color="#ff6238" />
+      <stop offset="78%" stop-color="#ff9e2c" />
+      <stop offset="100%" stop-color="#4e4b9e" />
+    </radialGradient>
+
+    
+    <radialGradient id="hotCocoaGrad" cx="50%" cy="45%" r="56%">
+      <stop offset="0%" stop-color="#fff38a" />
+      <stop offset="40%" stop-color="#ff8c24" />
+      <stop offset="78%" stop-color="#e63926" />
+      <stop offset="100%" stop-color="#b8252a" />
+    </radialGradient>
+
+    
+    <linearGradient id="iceWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ea8de" />
+      <stop offset="45%" stop-color="#2b59c3" />
+      <stop offset="100%" stop-color="#1b2266" />
+    </linearGradient>
+
+    
+    <linearGradient id="thermalScaleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e63926" />
+      <stop offset="26%" stop-color="#ff8c24" />
+      <stop offset="52%" stop-color="#ffe66d" />
+      <stop offset="76%" stop-color="#4ea8de" />
+      <stop offset="100%" stop-color="#26236b" />
+    </linearGradient>
+
+    
+    <clipPath id="thermalFrameClip">
+      <rect x="634" y="140" width="392" height="300" rx="14" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#d8c3a5" filter="url(#paperGrain)" />
+
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="372" y="15" width="456" height="46" rx="18" fill="#f5e9d0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="46" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f">看不見的紅外線（infrared）</text>
+
+  
+  <g filter="url(#handDrawnLine)">
+    
+    <rect x="24" y="74" width="562" height="382" rx="20" fill="#fcf8ef" stroke="#4a3b2f" stroke-width="4" />
+    
+    <rect x="614" y="74" width="562" height="382" rx="20" fill="#fcf8ef" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+
+  
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="42" y="88" width="246" height="38" rx="14" fill="#f3dfc1" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="165" y="113" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">遙控器（remote control）</text>
+
+  
+  <g filter="url(#crayonTexture)">
+    <rect x="45" y="258" width="48" height="172" rx="16" fill="#e2a878" />
+    <rect x="78" y="344" width="128" height="86" rx="14" fill="#e9b98e" />
+    <rect x="52" y="392" width="152" height="40" rx="10" fill="#d49362" />
+  </g>
+  <g filter="url(#handDrawnLine)">
+    <rect x="42" y="255" width="48" height="174" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="76" y="342" width="128" height="87" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 48 392 L 202 392" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#crayonTexture)">
+    
+    <path d="M 142 336 L 198 338 L 204 416 L 178 416 L 174 358 L 136 358 Z" fill="#5e81ac" />
+    <ellipse cx="195" cy="422" rx="18" ry="9" fill="#c96a4b" />
+    
+    <path d="M 104 256 C 102 292, 102 325, 106 344 L 164 344 C 166 320, 165 288, 160 256 Z" fill="#76a9c9" />
+    <path d="M 105 286 L 163 286 L 163 302 L 104 302 Z" fill="#f4e6c3" />
+    <path d="M 105 316 L 164 316 L 164 330 L 105 330 Z" fill="#f4e6c3" />
+    
+    <rect x="125" y="242" width="16" height="18" rx="6" fill="#d6976c" />
+    <circle cx="134" cy="216" r="30" fill="#db9e74" />
+    
+    <path d="M 103 214 C 100 186, 128 176, 152 184 C 166 190, 167 205, 161 212 C 152 201, 134 198, 118 205 C 113 208, 109 216, 106 222 Z" fill="#3d2c22" />
+    
+    <path d="M 148 268 L 210 278 L 208 294 L 144 286 Z" fill="#db9e74" />
+    
+    <rect x="206" y="269" width="52" height="17" rx="6" transform="rotate(8 206 269)" fill="#5c534c" />
+  </g>
+  <g filter="url(#handDrawnLine)">
+    
+    <path d="M 142 336 L 198 338 L 204 416 L 178 416 L 174 358 L 136 358" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <ellipse cx="195" cy="422" rx="18" ry="9" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 104 256 C 102 292, 102 325, 106 344 L 164 344 C 166 320, 165 288, 160 256 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="134" cy="216" r="30" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 103 214 C 100 186, 128 176, 152 184 C 166 190, 167 205, 161 212 C 152 201, 134 198, 118 205 C 113 208, 109 216, 106 222 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <circle cx="147" cy="214" r="2.8" fill="#4a3b2f" />
+    <path d="M 143 226 Q 150 232 156 225" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    
+    <path d="M 148 268 L 208 277" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 144 285 L 206 293" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <rect x="206" y="269" width="52" height="17" rx="6" transform="rotate(8 206 269)" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <circle cx="258" cy="283" r="4.5" fill="#d93829" stroke="#4a3b2f" stroke-width="2" />
+  </g>
+
+  
+  <g filter="url(#crayonTexture)">
+    
+    <rect x="424" y="352" width="122" height="78" rx="8" fill="#c99363" />
+    
+    <rect x="404" y="212" width="162" height="138" rx="12" fill="#594d44" />
+    
+    <rect x="415" y="223" width="140" height="104" rx="6" fill="#fff2a6" />
+    <path d="M 415 304 Q 452 272 488 302 T 555 294 L 555 327 L 415 327 Z" fill="#9bc995" />
+    <path d="M 465 312 Q 505 278 555 310 L 555 327 L 465 327 Z" fill="#77ad78" />
+  </g>
+  <g filter="url(#handDrawnLine)">
+    
+    <rect x="422" y="350" width="124" height="80" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="484" y1="350" x2="484" y2="430" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="402" y="210" width="164" height="138" rx="12" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    <rect x="414" y="222" width="140" height="104" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    
+    <circle cx="416" cy="338" r="5" fill="#e63926" stroke="#4a3b2f" stroke-width="2" />
+  </g>
+
+  
+  <g filter="url(#handDrawnLine)">
+    <path d="M 266 285 L 406 335" fill="none" stroke="#d93829" stroke-width="4.5" stroke-dasharray="11,8" stroke-linecap="round" />
+    
+    <path d="M 394 323 L 408 336 L 390 339" fill="none" stroke="#d93829" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="214" y="182" width="232" height="40" rx="14" fill="#fff8eb" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 330 222 L 336 306" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5,4" />
+  </g>
+  <text x="330" y="208" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="700" fill="#b8291e">紅外線（infrared）：看不見</text>
+
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="352" y="130" width="218" height="40" rx="14" fill="#fff2b2" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 476 170 L 482 208" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="461" y="156" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">電視收到訊號，打開了</text>
+
+
+  
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="632" y="88" width="292" height="38" rx="14" fill="#f3dfc1" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="778" y="113" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">紅外線相機（infrared camera）</text>
+
+  
+  <g clip-path="url(#thermalFrameClip)">
+    
+    <rect x="632" y="138" width="396" height="304" fill="#2c2f75" filter="url(#crayonTexture)" />
+
+    
+    <g filter="url(#crayonTexture)">
+      
+      <path d="M 672 288 C 668 332, 668 386, 674 442 L 784 442 C 788 386, 786 332, 780 288 Z" fill="url(#thermalBodyGrad)" />
+      
+      <rect x="716" y="268" width="22" height="24" rx="8" fill="#ff7b29" />
+      
+      <circle cx="727" cy="236" r="38" fill="url(#thermalHeadGrad)" />
+      
+      <path d="M 688 232 C 685 196, 718 184, 748 194 C 765 201, 767 220, 760 228 C 748 214, 726 210, 706 219 C 700 223, 695 233, 691 240 Z" fill="#4a489c" />
+    </g>
+
+    
+    <rect x="808" y="382" width="220" height="60" fill="#3a418f" filter="url(#crayonTexture)" />
+
+    
+    <g filter="url(#crayonTexture)">
+      
+      <path d="M 852 312 Q 845 298 853 284" fill="none" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round" />
+      <path d="M 868 310 Q 875 294 867 278" fill="none" stroke="#ffe66d" stroke-width="5" stroke-linecap="round" />
+      <path d="M 883 313 Q 877 299 884 286" fill="none" stroke="#ff6b35" stroke-width="4.5" stroke-linecap="round" />
+      
+      <path d="M 894 334 C 908 334, 908 364, 894 364" fill="none" stroke="#ff7b29" stroke-width="7" stroke-linecap="round" />
+      <rect x="838" y="320" width="56" height="62" rx="8" fill="url(#hotCocoaGrad)" />
+      <ellipse cx="866" cy="322" rx="26" ry="6" fill="#fff59d" />
+    </g>
+
+    
+    <g filter="url(#crayonTexture)">
+      <path d="M 932 312 L 990 312 L 984 382 L 938 382 Z" fill="url(#iceWaterGrad)" />
+      
+      <rect x="943" y="320" width="16" height="15" rx="3" transform="rotate(-10 943 320)" fill="#181e5c" />
+      <rect x="963" y="324" width="16" height="15" rx="3" transform="rotate(12 963 324)" fill="#1c256e" />
+      <rect x="951" y="340" width="17" height="15" rx="3" transform="rotate(6 951 340)" fill="#1a2163" />
+    </g>
+
+    
+    <g filter="url(#handDrawnLine)">
+      
+      <path d="M 672 288 C 668 332, 668 386, 674 442 M 784 442 C 788 386, 786 332, 780 288" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="727" cy="236" r="38" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 688 232 C 685 196, 718 184, 748 194 C 765 201, 767 220, 760 228 C 748 214, 726 210, 706 219 C 700 223, 695 233, 691 240 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <circle cx="716" cy="234" r="3" fill="#4a3b2f" />
+      <circle cx="742" cy="234" r="3" fill="#4a3b2f" />
+      <path d="M 720 248 Q 729 255 738 248" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      
+      <line x1="808" y1="382" x2="1028" y2="382" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <rect x="838" y="320" width="56" height="62" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M 894 334 C 908 334, 908 364, 894 364" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      
+      <path d="M 932 312 L 990 312 L 984 382 L 938 382 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="634" y="140" width="392" height="300" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+
+  
+  <g filter="url(#handDrawnLine)">
+    
+    <rect x="646" y="150" width="166" height="34" rx="12" fill="#fff6e0" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <rect x="820" y="212" width="122" height="34" rx="12" fill="#fff2d6" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="868" y1="246" x2="868" y2="274" stroke="#fff6e0" stroke-width="2.6" />
+    
+    <rect x="902" y="256" width="114" height="34" rx="12" fill="#e8f3ff" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="960" y1="290" x2="960" y2="309" stroke="#e8f3ff" stroke-width="2.6" />
+  </g>
+  <text x="729" y="173" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">身體較溫暖（黃紅）</text>
+  <text x="881" y="235" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#b8291e">熱可可（溫暖）</text>
+  <text x="959" y="279" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#1e3d8f">冰水（較涼）</text>
+
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="1040" y="140" width="122" height="300" rx="16" fill="#f7eedc" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="1081" y="204" width="40" height="194" rx="10" fill="url(#thermalScaleGrad)" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="1101" y="167" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">冷 ← → 熱</text>
+  <text x="1101" y="195" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="700" fill="#c93022">熱</text>
+  <text x="1101" y="424" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="700" fill="#26236b">冷</text>
+
+  
+  <g filter="url(#handDrawnLine)">
+    <rect x="24" y="468" width="1152" height="40" rx="14" fill="#f5e9d0" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="600" y="494" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">紅外線（infrared）是看不見的光：遙控器用它把訊號送到電視，紅外線相機用它看出哪裡溫暖、哪裡涼。</text>
+</svg>

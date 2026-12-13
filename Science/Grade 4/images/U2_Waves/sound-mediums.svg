@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="45" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="8" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.55
+        0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <linearGradient id="wave-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b4fc9" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#a86ce0" stop-opacity="0.65" />
+    </linearGradient>
+
+    
+    <linearGradient id="water-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b9e3f5" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#8ecbe8" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="1200" height="520" fill="#fbf5e8" />
+  <rect width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="28" y="24" width="364" height="408" rx="22" ry="22" fill="#fffdf8" fill-opacity="0.45" />
+    
+    <rect x="418" y="24" width="364" height="408" rx="22" ry="22" fill="#fffdf8" fill-opacity="0.45" />
+    
+    <rect x="808" y="24" width="364" height="408" rx="22" ry="22" fill="#fffdf8" fill-opacity="0.45" />
+  </g>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="96" y="38" width="228" height="46" rx="18" ry="18" fill="#f7e3b5" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="210" y="69" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">氣體：空氣</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 62 396 L 68 232 L 154 232 L 160 396 Z" fill="#e6b89c" />
+    
+    <path d="M 52 152 L 111 102 L 170 152 Z" fill="#d97b66" />
+    
+    <rect x="70" y="150" width="14" height="84" fill="#d49e82" />
+    <rect x="138" y="150" width="14" height="84" fill="#d49e82" />
+    
+    <path d="M 88 205 C 88 172, 134 172, 134 205 L 140 220 L 82 220 Z" fill="#f4c44e" />
+    
+    <rect x="136" y="168" width="36" height="10" rx="4" transform="rotate(-24 136 168)" fill="#b57c52" />
+  </g>
+
+  <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <path d="M 65 395 L 70 232 L 152 232 L 157 395" stroke-width="3.8" />
+    
+    <path d="M 97 325 L 97 282 C 97 268, 125 268, 125 282 L 125 325 Z" fill="#7c685a" stroke-width="3.2" />
+    
+    <line x1="72" y1="232" x2="72" y2="152" stroke-width="4" />
+    <line x1="83" y1="232" x2="83" y2="152" stroke-width="3.2" />
+    <line x1="150" y1="232" x2="150" y2="152" stroke-width="4" />
+    <line x1="139" y1="232" x2="139" y2="152" stroke-width="3.2" />
+    
+    <path d="M 52 152 L 111 103 L 170 152 Z" stroke-width="3.8" />
+    
+    <circle cx="111" cy="96" r="5" fill="#f4c44e" stroke-width="3" />
+    
+    <g transform="rotate(-10 111 160)">
+      <path d="M 88 205 C 88 172, 134 172, 134 205 L 140 220 L 82 220 Z" stroke-width="3.8" />
+      <circle cx="111" cy="223" r="6" fill="#d98a3c" stroke-width="3" />
+    </g>
+    
+    <g transform="rotate(-24 142 172)">
+      <rect x="138" y="167" width="38" height="10" rx="4" stroke-width="3.2" />
+      <ellipse cx="140" cy="172" rx="5" ry="7" fill="#8c583a" stroke-width="3" />
+    </g>
+    
+    <line x1="147" y1="186" x2="158" y2="182" stroke-width="3" />
+    <line x1="150" y1="195" x2="162" y2="195" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="url(#wave-purple)" stroke-linecap="round">
+    <path d="M 164 196 Q 178 214, 166 234" stroke-width="4.2" />
+    <path d="M 186 192 Q 206 220, 188 248" stroke-width="4.2" />
+    <path d="M 210 190 Q 236 228, 212 266" stroke-width="4.2" />
+    <path d="M 235 194 Q 264 238, 236 280" stroke-width="4" />
+    <path d="M 260 206 Q 288 248, 260 288" stroke-width="3.8" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 294 395 L 298 312 C 298 296, 352 296, 352 312 L 356 395 Z" fill="#6ba392" />
+    
+    <circle cx="326" cy="264" r="27" fill="#c98e6b" />
+    <circle cx="297" cy="266" r="8" fill="#c98e6b" />
+    
+    <path d="M 298 320 Q 280 296, 290 274" stroke="#c98e6b" stroke-width="11" stroke-linecap="round" fill="none" />
+  </g>
+
+  <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <path d="M 303 248 C 298 232, 314 224, 326 228 C 338 222, 356 232, 354 248 C 362 258, 356 276, 346 280" fill="#3b2b20" stroke-width="3.5" />
+    
+    <path d="M 302 252 C 297 272, 308 291, 326 291 C 342 291, 351 278, 350 260" stroke-width="3.6" />
+    
+    <path d="M 301 258 C 291 258, 291 275, 301 275" stroke-width="3.5" />
+    
+    <circle cx="313" cy="261" r="2.6" fill="#4a3b2f" />
+    <path d="M 307 268 L 304 271 L 308 272" stroke-width="2.6" />
+    <path d="M 310 279 Q 316 283, 322 278" stroke-width="2.8" />
+    
+    <path d="M 294 395 L 298 312 C 298 296, 352 296, 352 312 L 356 395" stroke-width="3.8" />
+    <path d="M 315 298 Q 326 308, 336 298" stroke-width="3" />
+    
+    <path d="M 302 322 Q 281 302, 290 276" stroke-width="3.6" />
+    <path d="M 286 276 C 283 268, 291 264, 294 272" stroke-width="3.2" />
+  </g>
+
+  
+  <text x="192" y="166" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#6e36a8">噹——！</text>
+  <text x="282" y="198" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">聽到了！</text>
+
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="486" y="38" width="228" height="46" rx="18" ry="18" fill="#cdebf7" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="600" y="69" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">液體：水</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 434 152 Q 480 142, 526 152 T 618 152 T 710 152 T 766 152 L 766 396 C 766 408, 756 416, 744 416 L 456 416 C 444 416, 434 408, 434 396 Z" fill="url(#water-fill)" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round">
+    <path d="M 436 152 Q 460 142, 484 152 T 532 152 T 580 152 T 628 152 T 676 152 T 724 152 T 764 152" />
+    
+    <path d="M 465 375 Q 505 368, 545 375 T 625 375" stroke="#538ba6" stroke-width="2.6" />
+    <path d="M 555 395 Q 605 388, 655 395 T 735 395" stroke="#538ba6" stroke-width="2.6" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 452 246 C 452 204, 528 198, 554 234 C 562 246, 560 264, 544 270 C 514 280, 472 276, 456 260 L 438 274 L 444 252 L 434 236 Z" fill="#527fa8" />
+    
+    <path d="M 464 260 C 492 273, 528 274, 548 262 C 542 272, 502 278, 464 260 Z" fill="#dceef7" />
+  </g>
+
+  <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <path d="M 454 246 C 454 204, 528 198, 554 234 C 562 246, 560 264, 544 270 C 514 280, 472 276, 456 260 L 438 274 L 445 252 L 435 236 Z" stroke-width="3.6" />
+    
+    <path d="M 466 260 C 496 269, 530 268, 553 257" stroke-width="2.8" />
+    
+    <path d="M 498 258 C 492 275, 504 284, 513 266" fill="#527fa8" stroke-width="3.2" />
+    
+    <circle cx="536" cy="240" r="2.8" fill="#4a3b2f" />
+    <path d="M 544 252 Q 552 256, 556 250" stroke-width="3" />
+    
+    <path d="M 514 205 Q 510 185, 500 182" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 518 205 Q 524 185, 534 183" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="url(#wave-purple)" stroke-linecap="round">
+    <path d="M 570 236 Q 584 254, 570 272" stroke-width="4.2" />
+    <path d="M 592 232 Q 612 260, 592 288" stroke-width="4.2" />
+    <path d="M 616 232 Q 642 268, 616 304" stroke-width="4.2" />
+    <path d="M 642 238 Q 668 276, 642 312" stroke-width="4" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 744 294 C 744 260, 686 256, 666 284 C 660 294, 662 308, 674 313 C 698 321, 730 318, 742 305 L 756 316 L 751 298 L 759 286 Z" fill="#6393bd" />
+    <path d="M 734 305 C 712 315, 684 315, 670 307 C 676 315, 706 319, 734 305 Z" fill="#dceef7" />
+  </g>
+
+  <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 744 294 C 744 260, 686 256, 666 284 C 660 294, 662 308, 674 313 C 698 321, 730 318, 742 305 L 756 316 L 751 298 L 759 286 Z" stroke-width="3.5" />
+    <path d="M 734 305 C 710 312, 684 311, 667 302" stroke-width="2.6" />
+    <path d="M 708 303 C 713 316, 703 324, 696 310" fill="#6393bd" stroke-width="3" />
+    <circle cx="680" cy="289" r="2.5" fill="#4a3b2f" />
+    <path d="M 668 298 Q 674 302, 679 298" stroke-width="2.8" />
+  </g>
+
+  
+  <text x="605" y="214" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#6e36a8" text-anchor="middle">嗚——！</text>
+  <text x="708" y="246" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f" text-anchor="middle">收到了！</text>
+
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="876" y="38" width="228" height="46" rx="18" ry="18" fill="#f3d4b8" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="990" y="69" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">固體：桌子</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <rect x="826" y="274" width="328" height="24" rx="6" fill="#d49653" />
+    <rect x="844" y="298" width="20" height="106" fill="#b87b3e" />
+    <rect x="1116" y="298" width="20" height="106" fill="#b87b3e" />
+
+    
+    <path d="M 852 274 C 856 226, 916 216, 954 236 L 970 274 Z" fill="#f2a65a" />
+    
+    <ellipse cx="978" cy="246" rx="31" ry="26" fill="#f7d5b8" />
+    
+    <ellipse cx="978" cy="270" rx="10" ry="6" fill="#eab896" />
+    
+    <path d="M 936 254 Q 988 266, 1044 252" stroke="#f2a65a" stroke-width="16" stroke-linecap="round" fill="none" />
+    <circle cx="1050" cy="250" r="10" fill="#f7d5b8" />
+    
+    <rect x="1054" y="210" width="10" height="58" rx="2" transform="rotate(24 1054 210)" fill="#f7d046" />
+  </g>
+
+  <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <path d="M 950 256 C 942 232, 964 214, 990 220 C 1006 224, 1014 238, 1008 254 C 998 242, 976 238, 950 256 Z" fill="#4f3728" stroke-width="3.5" />
+    
+    <circle cx="964" cy="216" r="11" fill="#4f3728" stroke-width="3.3" />
+    
+    <path d="M 950 250 C 952 268, 972 274, 992 271 C 1006 268, 1012 256, 1007 244" stroke-width="3.6" />
+    
+    <path d="M 969 268 C 969 275, 987 275, 987 268" stroke-width="3.3" />
+    
+    <path d="M 984 247 Q 990 243, 995 247" stroke-width="2.8" />
+    <path d="M 998 256 Q 1003 261, 1005 255" stroke-width="2.8" />
+    
+    <path d="M 852 274 C 856 226, 916 216, 954 236" stroke-width="3.8" />
+    <path d="M 922 246 Q 982 264, 1042 250" stroke-width="3.6" />
+    <path d="M 926 264 Q 984 274, 1044 258" stroke-width="3.4" />
+    
+    <circle cx="1050" cy="250" r="10" stroke-width="3.4" />
+
+    
+    <g transform="rotate(24 1056 238)">
+      
+      <rect x="1051" y="198" width="10" height="9" rx="2" fill="#e87a7a" stroke-width="3" />
+      
+      <rect x="1051" y="207" width="10" height="48" stroke-width="3.2" />
+      
+      <polygon points="1051,255 1061,255 1056,269" fill="#f2d5b3" stroke-width="3" />
+      <polygon points="1054,264 1058,264 1056,269" fill="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <line x1="1032" y1="262" x2="1024" y2="256" stroke-width="3" />
+    <line x1="1056" y1="262" x2="1064" y2="256" stroke-width="3" />
+
+    
+    <rect x="826" y="274" width="328" height="24" rx="6" stroke-width="3.8" />
+    
+    <line x1="846" y1="286" x2="915" y2="286" stroke="#8f5a24" stroke-width="2.4" />
+    <line x1="1076" y1="286" x2="1136" y2="286" stroke="#8f5a24" stroke-width="2.4" />
+    
+    <rect x="844" y="298" width="20" height="106" stroke-width="3.6" />
+    <rect x="1116" y="298" width="20" height="106" stroke-width="3.6" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="url(#wave-purple)" stroke-linecap="round">
+    <path d="M 1036 277 Q 1026 286, 1036 295" stroke-width="4.2" />
+    <path d="M 1018 277 Q 1006 286, 1018 295" stroke-width="4.2" />
+    <path d="M 1000 277 Q 988 286, 1000 295" stroke-width="4.2" />
+    <path d="M 984 277 Q 974 286, 984 295" stroke-width="4.2" />
+  </g>
+
+  
+  <text x="1086" y="226" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#6e36a8">叩叩！</text>
+  <text x="1086" y="254" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">更清楚</text>
+
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="250" y="448" width="700" height="54" rx="22" ry="22" fill="#f5e1a4" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="600" y="484" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="27" font-weight="800" fill="#4a3b2f" text-anchor="middle">聲音穿過的物質叫做介質（medium）</text>
+</svg>

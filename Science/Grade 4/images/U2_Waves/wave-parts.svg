@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="4" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.55
+        0 0 0 0 0.46
+        0 0 0 0 0.35
+        0 0 0 0.045 0" in="noise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="9" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="15" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="displacedFill" />
+      <feColorMatrix type="matrix" values="
+        0.15 0 0 0 0.45
+        0 0.15 0 0 0.62
+        0 0 0.15 0 0.72
+        0 0 0 0.10 0" in="washNoise" result="grainOverlay" />
+      <feComposite in="grainOverlay" in2="displacedFill" operator="atop" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#watercolor-fill)" transform="translate(2, 2)">
+    
+    <path d="M 60 308.7
+             C 104 272, 121.3 200, 200 200
+             C 278.7 200, 337.3 350, 416 350
+             C 494.7 350, 553.3 200, 632 200
+             C 710.7 200, 769.3 350, 848 350
+             C 926.7 350, 985.3 200, 1064 200
+             C 1106 200, 1114 215.9, 1140 241.3
+             L 1140 422
+             L 60 422
+             Z" fill="#bfe3f4" />
+    
+    <path d="M 60 356
+             C 140 348, 220 364, 310 356
+             C 400 348, 490 366, 590 356
+             C 690 346, 790 365, 890 356
+             C 990 347, 1070 362, 1140 354
+             L 1140 422
+             L 60 422
+             Z" fill="#9fd0ea" opacity="0.55" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="60" y1="275" x2="1140" y2="275" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="13 10" stroke-linecap="round" opacity="0.72" />
+  </g>
+
+  
+  <g id="sailboat">
+    
+    <g filter="url(#watercolor-fill)" transform="translate(1.5, 1.5)">
+      
+      <path d="M 198 104 L 154 176 L 198 176 Z" fill="#f5c35b" />
+      
+      <path d="M 207 96 L 207 176 L 252 176 Z" fill="#eb8668" />
+      
+      <path d="M 142 182 L 256 182 L 243 205 L 160 205 Z" fill="#d97b54" />
+      
+      <path d="M 149 191 L 251 191 L 247 197 L 154 197 Z" fill="#f7e8cc" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <line x1="202" y1="90" x2="202" y2="182" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M 198 104 L 153 176 L 198 176 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+      
+      <path d="M 207 95 L 207 176 L 253 176 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+      
+      <path d="M 141 182 L 257 182 L 243 205 L 160 205 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <circle cx="164" cy="192" r="2.3" fill="#4a3b2f" />
+      <circle cx="177" cy="192" r="2.3" fill="#4a3b2f" />
+      <path d="M 167 196 Q 170.5 200 174 196" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 60 308.7
+             C 104 272, 121.3 200, 200 200
+             C 278.7 200, 337.3 350, 416 350
+             C 494.7 350, 553.3 200, 632 200
+             C 710.7 200, 769.3 350, 848 350
+             C 926.7 350, 985.3 200, 1064 200
+             C 1106 200, 1114 215.9, 1140 241.3" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    
+    <line x1="60" y1="422" x2="1140" y2="422" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <line x1="575" y1="82" x2="626" y2="188" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 612 181 L 627 190 L 629 173" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="416" y1="158" x2="416" y2="338" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 406 325 L 416 340 L 426 325" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="632" y1="118" x2="632" y2="192" stroke="#4a3b2f" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round" />
+    <line x1="1064" y1="118" x2="1064" y2="192" stroke="#4a3b2f" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round" />
+    <line x1="638" y1="132" x2="1058" y2="132" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    
+    <path d="M 651 123 L 636 132 L 651 141" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 1045 123 L 1060 132 L 1045 141" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="836" y1="200" x2="1056" y2="200" stroke="#4a3b2f" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round" />
+    <line x1="848" y1="205" x2="848" y2="344" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" />
+    
+    <path d="M 839 218 L 848 203 L 857 218" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 839 331 L 848 346 L 857 331" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <line x1="848" y1="275" x2="872" y2="275" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <line x1="150" y1="472" x2="1045" y2="472" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M 1024 460 L 1048 472 L 1024 484" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  <g>
+    <rect x="442" y="30" width="226" height="50" rx="25" ry="25" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="555" y="63" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="700" fill="#4a3b2f">波峰（crest）</text>
+  </g>
+
+  
+  <g>
+    <rect x="301" y="106" width="230" height="50" rx="25" ry="25" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="416" y="139" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="700" fill="#4a3b2f">波谷（trough）</text>
+  </g>
+
+  
+  <g>
+    <rect x="703" y="42" width="290" height="50" rx="25" ry="25" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="848" y="75" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="700" fill="#4a3b2f">波長（wavelength）</text>
+  </g>
+
+  
+  <g>
+    <rect x="872" y="250" width="286" height="50" rx="25" ry="25" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="1015" y="283" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="700" fill="#4a3b2f">波高（wave height）</text>
+  </g>
+
+  
+  <g>
+    <rect x="468" y="446" width="264" height="50" rx="25" ry="25" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="600" y="479" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="700" fill="#4a3b2f">能量移動的方向</text>
+  </g>
+</svg>

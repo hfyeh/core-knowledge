@@ -1,0 +1,524 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.78
+        0 0 0 0 0.65
+        0 0 0 0.06 0" in="grain" result="tintedGrain" />
+    </filter>
+
+    
+    <marker id="arrow-brown" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#4a3b2f" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#8a5cc2" />
+    </marker>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 0.5px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .sub-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      fill: #5c4b3c;
+    }
+    .purple-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      fill: #8a5cc2;
+    }
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ink-thin {
+      stroke: #4a3b2f;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .purple-wave {
+      stroke: #8a5cc2;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    /* 8s loop: 0%-78% active wave propagation, 78%-100% hold/pause on static keyframe */
+    @keyframes particle-osc {
+      0% { transform: translateX(0px); }
+      14% { transform: translateX(17px); }
+      28% { transform: translateX(-11px); }
+      42% { transform: translateX(7px); }
+      56% { transform: translateX(-3px); }
+      70%, 100% { transform: translateX(0px); }
+    }
+
+    /* Throat vocal cord vibration flicker */
+    @keyframes throat-vibrate {
+      0%, 100% { opacity: 1; transform: translateX(0px); }
+      4% { opacity: 0.45; transform: translateX(-2.5px); }
+      8% { opacity: 1; transform: translateX(2.5px); }
+      12% { opacity: 0.45; transform: translateX(-2px); }
+      16% { opacity: 1; transform: translateX(2px); }
+      20% { opacity: 0.55; transform: translateX(-1.5px); }
+      24% { opacity: 1; transform: translateX(0px); }
+      45% { opacity: 0.45; transform: translateX(-2.5px); }
+      49% { opacity: 1; transform: translateX(2.5px); }
+      53% { opacity: 0.45; transform: translateX(-2px); }
+      57% { opacity: 1; transform: translateX(2px); }
+      61% { opacity: 0.55; transform: translateX(-1.5px); }
+      65%, 94% { opacity: 1; transform: translateX(0px); }
+    }
+
+    /* Mouth vibrate callout pulse */
+    @keyframes mouth-pulse {
+      0%, 100% { transform: scale(1); }
+      10% { transform: scale(1.06); }
+      20% { transform: scale(0.98); }
+      50% { transform: scale(1.06); }
+      60% { transform: scale(1); }
+    }
+
+    /* Ear purple sound arcs reacting when compression reaches the ear */
+    @keyframes ear-arc-1 {
+      0%, 36% { opacity: 0.25; transform: scale(0.92); }
+      46% { opacity: 1; transform: scale(1.06); }
+      58% { opacity: 0.3; transform: scale(0.95); }
+      72%, 100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes ear-arc-2 {
+      0%, 40% { opacity: 0.2; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.08); }
+      62% { opacity: 0.25; transform: scale(0.94); }
+      72%, 100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes ear-arc-3 {
+      0%, 44% { opacity: 0.15; transform: scale(0.88); }
+      54% { opacity: 1; transform: scale(1.1); }
+      66% { opacity: 0.2; transform: scale(0.94); }
+      72%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Traveling compression highlight wave inside the magnifier box */
+    @keyframes wave-front-travel {
+      0% { transform: translateX(0px); opacity: 0.85; }
+      62% { transform: translateX(430px); opacity: 0.85; }
+      70% { transform: translateX(460px); opacity: 0; }
+      74% { transform: translateX(215px); opacity: 0; }
+      78%, 100% { transform: translateX(215px); opacity: 0.65; }
+    }
+
+    .throat-anim {
+      transform-origin: 205px 318px;
+      animation: throat-vibrate 8s ease-in-out infinite;
+    }
+    .mouth-anim {
+      transform-origin: 265px 225px;
+      animation: mouth-pulse 8s ease-in-out infinite;
+    }
+    .ear-arc-a {
+      transform-origin: 965px 255px;
+      animation: ear-arc-1 8s ease-in-out infinite;
+    }
+    .ear-arc-b {
+      transform-origin: 965px 255px;
+      animation: ear-arc-2 8s ease-in-out infinite;
+    }
+    .ear-arc-c {
+      transform-origin: 965px 255px;
+      animation: ear-arc-3 8s ease-in-out infinite;
+    }
+    .wave-highlight {
+      animation: wave-front-travel 8s linear infinite;
+    }
+
+    /* Column-by-column phase-delayed oscillation (creates visible traveling compression) */
+    .p-col-0  { animation: particle-osc 8s ease-in-out -0.10s infinite; }
+    .p-col-1  { animation: particle-osc 8s ease-in-out  0.12s infinite; }
+    .p-col-2  { animation: particle-osc 8s ease-in-out  0.34s infinite; }
+    .p-col-3  { animation: particle-osc 8s ease-in-out  0.56s infinite; }
+    .p-col-4  { animation: particle-osc 8s ease-in-out  0.78s infinite; }
+    .p-col-5  { animation: particle-osc 8s ease-in-out  1.00s infinite; }
+    .p-col-6  { animation: particle-osc 8s ease-in-out  1.22s infinite; }
+    .p-col-7  { animation: particle-osc 8s ease-in-out  1.44s infinite; }
+    .p-col-8  { animation: particle-osc 8s ease-in-out  1.66s infinite; }
+    .p-col-9  { animation: particle-osc 8s ease-in-out  1.88s infinite; }
+    .p-col-10 { animation: particle-osc 8s ease-in-out  2.10s infinite; }
+    .p-col-11 { animation: particle-osc 8s ease-in-out  2.32s infinite; }
+    .p-col-12 { animation: particle-osc 8s ease-in-out  2.54s infinite; }
+    .p-col-13 { animation: particle-osc 8s ease-in-out  2.76s infinite; }
+    .p-col-14 { animation: particle-osc 8s ease-in-out  2.98s infinite; }
+    .p-col-15 { animation: particle-osc 8s ease-in-out  3.20s infinite; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" filter="url(#paper-grain)" opacity="0.85" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="235" y="16" width="730" height="52" rx="24" fill="#f2e6cf" opacity="0.9" />
+  </g>
+  <g filter="url(#wobble)">
+    <rect x="235" y="16" width="730" height="52" rx="24" class="ink-line" />
+  </g>
+  <text x="600" y="50" text-anchor="middle" class="title-text">
+    振動 → 粒子一個撞一個 → <tspan fill="#8a5cc2">聲波（sound wave）</tspan>
+  </text>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 96 422 C 102 365, 134 345, 178 345 C 218 345, 246 364, 254 422 Z" fill="#89b89c" />
+    
+    <path d="M 156 294 L 158 352 L 194 352 L 192 294 Z" fill="#eab88c" />
+    
+    <path d="M 122 222 C 122 174, 162 152, 202 162 C 234 170, 246 196, 244 222 L 253 236 L 243 244 C 242 278, 214 300, 178 300 C 142 300, 122 272, 122 222 Z" fill="#eab88c" />
+    
+    <ellipse cx="212" cy="244" rx="12" ry="7" fill="#e58c7a" opacity="0.55" />
+    
+    <path d="M 225 256 C 238 254, 244 264, 241 273 C 235 280, 224 276, 222 266 Z" fill="#d96b66" />
+    
+    <path d="M 118 228 C 104 214, 108 188, 124 178 C 124 156, 148 144, 168 150 C 186 142, 214 148, 224 166 C 238 170, 246 184, 238 196 C 222 184, 198 182, 180 190 C 166 196, 164 218, 152 224 C 146 210, 132 212, 134 230 C 136 244, 146 254, 132 260 C 118 258, 114 242, 118 228 Z" fill="#4f3728" />
+    
+    <path d="M 114 398 C 118 358, 138 332, 165 322 L 172 338 C 152 348, 142 372, 138 404 Z" fill="#eab88c" />
+    <path d="M 162 318 C 174 312, 188 313, 192 320 C 194 326, 184 330, 174 332 C 182 334, 186 340, 178 343 C 170 345, 160 340, 158 330 Z" fill="#eab88c" />
+  </g>
+
+  
+  <g filter="url(#wobble)">
+    
+    <path d="M 96 422 C 102 365, 134 345, 178 345 C 218 345, 246 364, 254 422" class="ink-line" />
+    
+    <path d="M 156 295 L 158 348" class="ink-line" />
+    <path d="M 192 295 L 194 348" class="ink-line" />
+    
+    <path d="M 136 260 C 146 286, 168 300, 194 298 C 218 296, 236 284, 241 273 C 232 272, 224 268, 224 262 C 224 256, 234 255, 242 256 L 243 244 L 253 236 L 243 222 C 244 206, 240 194, 234 186" class="ink-line" />
+    
+    <path d="M 118 228 C 104 214, 108 188, 124 178 C 124 156, 148 144, 168 150 C 186 142, 214 148, 224 166 C 238 170, 246 184, 238 196 C 222 184, 198 182, 180 190 C 166 196, 164 218, 152 224 C 146 210, 132 212, 134 230 C 136 244, 146 254, 132 260 C 118 258, 114 242, 118 228 Z" class="ink-line" />
+    
+    <path d="M 204 202 C 210 198, 218 199, 223 203" class="ink-thin" />
+    <circle cx="214" cy="215" r="4.2" fill="#4a3b2f" />
+    <circle cx="215.5" cy="213.5" r="1.4" fill="#fbf5e8" />
+    
+    <path d="M 116 392 C 120 356, 138 332, 162 322" class="ink-line" />
+    <path d="M 140 398 C 144 372, 152 352, 168 342" class="ink-line" />
+    <path d="M 162 320 C 174 313, 189 314, 192 320 C 194 326, 184 330, 174 331" class="ink-thin" />
+    <path d="M 174 331 C 184 332, 188 338, 181 342 C 174 345, 165 342, 162 338" class="ink-thin" />
+
+    
+    <g class="throat-anim">
+      <path d="M 199 306 Q 205 313 199 320 Q 193 327 199 334" stroke="#8a5cc2" stroke-width="3.4" fill="none" stroke-linecap="round" />
+      <path d="M 209 303 Q 216 313 209 323 Q 202 333 209 341" stroke="#8a5cc2" stroke-width="3.4" fill="none" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 254 252 Q 262 262 254 272" stroke="#8a5cc2" stroke-width="3" fill="none" stroke-linecap="round" />
+    <path d="M 263 246 Q 273 262 263 278" stroke="#8a5cc2" stroke-width="3" fill="none" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="mouth-anim">
+    <g filter="url(#crayon-fill)">
+      <rect x="228" y="114" width="176" height="44" rx="20" fill="#efe2f8" />
+    </g>
+    <g filter="url(#wobble)">
+      <rect x="228" y="114" width="176" height="44" rx="20" stroke="#8a5cc2" stroke-width="3.2" fill="none" />
+      <path d="M 272 158 L 258 232" stroke="#8a5cc2" stroke-width="2.8" stroke-dasharray="5,5" fill="none" marker-end="url(#arrow-purple)" />
+    </g>
+    <text x="316" y="143" text-anchor="middle" class="purple-text" font-size="20">振動（vibrate）</text>
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="96" y="438" width="152" height="48" rx="22" fill="#f4e6d2" />
+  </g>
+  <g filter="url(#wobble)">
+    <rect x="96" y="438" width="152" height="48" rx="22" class="ink-line" />
+    <path d="M 192 438 L 204 348" class="ink-thin" marker-end="url(#arrow-brown)" />
+  </g>
+  <text x="172" y="469" text-anchor="middle" class="label-text">聲帶振動</text>
+
+
+  
+  
+  <g filter="url(#wobble)">
+    <path d="M 278 242 L 342 186" class="ink-thin" stroke-dasharray="6,6" opacity="0.65" />
+    <path d="M 278 282 L 342 356" class="ink-thin" stroke-dasharray="6,6" opacity="0.65" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="342" y="176" width="526" height="190" rx="28" fill="#f5ede0" />
+  </g>
+
+  
+  <g clip-path="inset(4px round 24px)">
+    <g class="wave-highlight">
+      <ellipse cx="385" cy="271" rx="34" ry="82" fill="#8a5cc2" opacity="0.18" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#wobble)">
+    <rect x="342" y="176" width="526" height="190" rx="28" class="ink-line" />
+    
+    <rect x="498" y="154" width="214" height="38" rx="18" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="605" y="180" text-anchor="middle" class="label-text" font-size="20">放大鏡下的空氣</text>
+
+  
+  <g filter="url(#wobble)">
+    <path d="M 378 206 L 826 206" class="purple-wave" marker-end="url(#arrow-purple)" />
+  </g>
+
+  
+  <g id="air-particles">
+    
+    <g class="p-col-0">
+      <circle cx="372" cy="230" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="375" cy="252" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="371" cy="274" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="374" cy="296" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="372" cy="318" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-1">
+      <circle cx="408" cy="231" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="405" cy="253" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="409" cy="275" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="406" cy="297" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="408" cy="319" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-2">
+      <circle cx="430" cy="229" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="433" cy="251" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="429" cy="273" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="432" cy="295" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="430" cy="317" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-3">
+      <circle cx="446" cy="232" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="444" cy="254" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="447" cy="276" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="445" cy="298" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="446" cy="320" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-4">
+      <circle cx="462" cy="230" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="465" cy="252" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="461" cy="274" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="464" cy="296" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="462" cy="318" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-5">
+      <circle cx="496" cy="231" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="493" cy="253" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="497" cy="275" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="494" cy="297" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="496" cy="319" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-6">
+      <circle cx="544" cy="229" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="547" cy="251" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="543" cy="273" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="546" cy="295" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="544" cy="317" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-7">
+      <circle cx="592" cy="232" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="589" cy="254" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="593" cy="276" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="590" cy="298" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="592" cy="320" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-8">
+      <circle cx="634" cy="230" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="637" cy="252" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="633" cy="274" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="636" cy="296" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="634" cy="318" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-9">
+      <circle cx="656" cy="231" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="654" cy="253" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="657" cy="275" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="655" cy="297" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="656" cy="319" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-10">
+      <circle cx="672" cy="229" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="675" cy="251" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="671" cy="273" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="674" cy="295" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="672" cy="317" r="6.5" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-11">
+      <circle cx="688" cy="232" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="685" cy="254" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="689" cy="276" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="686" cy="298" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="688" cy="320" r="6.4" fill="#8a5cc2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-12">
+      <circle cx="722" cy="230" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="725" cy="252" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="721" cy="274" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="724" cy="296" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="722" cy="318" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-13">
+      <circle cx="768" cy="231" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="765" cy="253" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="769" cy="275" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="766" cy="297" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="768" cy="319" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-14">
+      <circle cx="808" cy="229" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="811" cy="251" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="807" cy="273" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="810" cy="295" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="808" cy="317" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="p-col-15">
+      <circle cx="838" cy="232" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="835" cy="254" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="839" cy="276" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="836" cy="298" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="838" cy="320" r="6.2" fill="#5b84b1" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#wobble)">
+    <path d="M 532 346 L 558 346" class="ink-thin" marker-start="url(#arrow-brown)" marker-end="url(#arrow-brown)" />
+  </g>
+  <text x="646" y="352" text-anchor="middle" class="sub-text" font-size="16">粒子原地左右擺動</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="415" y="438" width="380" height="48" rx="22" fill="#e6eff6" />
+  </g>
+  <g filter="url(#wobble)">
+    <rect x="415" y="438" width="380" height="48" rx="22" class="ink-line" />
+    <path d="M 605 438 L 605 372" class="ink-thin" marker-end="url(#arrow-brown)" />
+  </g>
+  <text x="605" y="469" text-anchor="middle" class="label-text">空氣粒子（看不見，這裡放大畫）</text>
+
+
+  
+  
+  <g filter="url(#wobble)">
+    <path d="M 868 202 L 948 232" class="ink-thin" stroke-dasharray="6,6" opacity="0.65" />
+    <path d="M 868 338 L 948 286" class="ink-thin" stroke-dasharray="6,6" opacity="0.65" />
+  </g>
+
+  
+  <g filter="url(#wobble)">
+    <path d="M 918 228 Q 902 256 918 284" class="purple-wave ear-arc-c" />
+    <path d="M 932 234 Q 919 256 932 278" class="purple-wave ear-arc-b" />
+    <path d="M 946 240 Q 936 256 946 272" class="purple-wave ear-arc-a" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 956 422 C 964 365, 994 345, 1036 345 C 1078 345, 1106 365, 1114 422 Z" fill="#e6a15c" />
+    
+    <path d="M 1018 294 L 1018 352 L 1054 352 L 1054 294 Z" fill="#c68658" />
+    
+    <path d="M 974 202 C 946 196, 932 216, 938 236 C 944 252, 962 246, 974 226 Z" fill="#2c221e" />
+    
+    <path d="M 976 226 C 976 174, 1014 152, 1056 160 C 1088 166, 1102 192, 1100 220 L 1108 234 L 1098 242 C 1096 278, 1068 300, 1032 300 C 996 300, 976 272, 976 226 Z" fill="#c68658" />
+    
+    <path d="M 974 228 C 972 176, 1008 148, 1054 156 C 1084 162, 1098 182, 1094 198 C 1074 184, 1044 182, 1020 192 C 1002 200, 994 218, 986 232 Z" fill="#2c221e" />
+    
+    <path d="M 982 234 C 962 230, 956 248, 962 266 C 968 282, 984 282, 990 270 Z" fill="#c68658" />
+    
+    <ellipse cx="1074" cy="244" rx="11" ry="6.5" fill="#b85d4c" opacity="0.45" />
+  </g>
+
+  
+  <g filter="url(#wobble)">
+    
+    <path d="M 956 422 C 964 365, 994 345, 1036 345 C 1078 345, 1106 365, 1114 422" class="ink-line" />
+    
+    <path d="M 1018 296 L 1018 348" class="ink-line" />
+    <path d="M 1054 296 L 1054 348" class="ink-line" />
+    
+    <path d="M 974 202 C 946 196, 932 216, 938 236 C 944 252, 962 246, 974 226" class="ink-line" />
+    
+    <path d="M 974 228 C 972 176, 1008 148, 1054 156 C 1084 162, 1098 182, 1094 198 C 1074 184, 1044 182, 1020 192 C 1002 200, 994 218, 986 232" class="ink-line" />
+    <path d="M 982 276 C 994 294, 1016 302, 1044 300 C 1074 298, 1094 280, 1098 250 L 1098 242 L 1108 234 L 1098 220 C 1100 206, 1096 196, 1092 188" class="ink-line" />
+    
+    <path d="M 984 234 C 962 230, 956 248, 962 266 C 968 282, 984 282, 990 270" class="ink-line" />
+    <path d="M 978 244 C 968 244, 966 258, 974 264" class="ink-thin" />
+    
+    <path d="M 1064 202 C 1070 198, 1078 199, 1083 203" class="ink-thin" />
+    <path d="M 1067 216 Q 1074 210 1081 216" class="ink-line" />
+    <path d="M 1076 262 Q 1086 268 1094 260" class="ink-thin" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="858" y="438" width="320" height="48" rx="22" fill="#efe2f8" />
+  </g>
+  <g filter="url(#wobble)">
+    <rect x="858" y="438" width="320" height="48" rx="22" stroke="#8a5cc2" stroke-width="3.4" fill="none" />
+    <path d="M 986 438 L 972 288" stroke="#8a5cc2" stroke-width="2.8" fill="none" marker-end="url(#arrow-purple)" />
+  </g>
+  <text x="1018" y="469" text-anchor="middle" class="label-text" font-size="19.5">
+    <tspan fill="#8a5cc2" font-weight="800">聲波</tspan>傳到耳朵，我們聽見聲音
+  </text>
+</svg>

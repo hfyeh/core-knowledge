@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="diagram-title">
+  <title id="diagram-title">為什麼方塊是藍色或黃色？光的反射與吸收圖解</title>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.52
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 27px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .block-tag {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .bottom-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      letter-spacing: 0.5px;
+    }
+    .ink-thick {
+      stroke: #4a3b2f;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ink-medium {
+      stroke: #4a3b2f;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-drawn-line)">
+    <path d="M 422 54 Q 600 58 778 53" class="ink-medium" />
+  </g>
+
+  
+  <g opacity="0.7">
+    <path d="M 206 250 L 332 250" stroke="#fffdf8" stroke-width="36" stroke-linecap="round" />
+    <path d="M 332 248 L 568 110" stroke="#fffdf8" stroke-width="34" stroke-linecap="round" />
+    <path d="M 332 252 L 568 305" stroke="#fffdf8" stroke-width="34" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-texture)">
+    
+    <rect x="52" y="231" width="102" height="42" rx="10" fill="#e28d6b" />
+    <polygon points="152,231 198,215 198,287 152,271" fill="#eab95c" />
+    <rect x="94" y="220" width="24" height="10" rx="4" fill="#8fb399" />
+    <ellipse cx="201" cy="251" rx="6" ry="34" fill="#fff7d6" />
+
+    
+    <polygon points="528,125 612,125 612,203 528,203" fill="#63a1db" />
+    <polygon points="528,125 554,107 638,107 612,125" fill="#82b8e8" />
+    <polygon points="612,125 638,107 638,185 612,203" fill="#4c87bf" />
+
+    
+    <polygon points="528,320 612,320 612,398 528,398" fill="#f3c64f" />
+    <polygon points="528,320 554,302 638,302 612,320" fill="#f8d778" />
+    <polygon points="612,320 638,302 638,380 612,398" fill="#dfb038" />
+
+    
+    
+    <path d="M 1018 205 C 1015 170, 1052 152, 1092 162 C 1126 168, 1146 196, 1140 232 C 1146 254, 1134 278, 1112 286 L 1084 282 L 1076 232 L 1036 218 Z" fill="#463529" />
+    
+    <path d="M 1015 215 C 998 228, 994 252, 998 274 C 1003 295, 1022 308, 1046 308 L 1048 330 L 1086 330 L 1084 294 C 1096 278, 1096 242, 1082 222 C 1066 206, 1034 204, 1015 215 Z" fill="#dc9e6c" />
+    
+    <ellipse cx="1014" cy="249" rx="13" ry="10" fill="#fffdf9" />
+    
+    <circle cx="1008" cy="249" r="6" fill="#4a3b2f" />
+    
+    <path d="M 1016 346 C 1028 328, 1094 328, 1114 348 L 1126 394 L 1006 394 Z" fill="#7aa686" />
+
+    
+    <rect x="74" y="114" width="234" height="46" rx="16" fill="#fffcf4" />
+    <rect x="316" y="64" width="256" height="42" rx="15" fill="#fffcf4" />
+    <rect x="668" y="88" width="230" height="42" rx="15" fill="#edf5fc" />
+    <rect x="246" y="370" width="256" height="42" rx="15" fill="#fffcf4" />
+    <rect x="668" y="342" width="230" height="42" rx="15" fill="#fdf7e2" />
+
+    
+    <rect x="288" y="446" width="628" height="52" rx="18" fill="#f5e6c8" />
+  </g>
+
+  
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <line x1="205" y1="237.5" x2="330" y2="237.5" stroke="#d94e4e" stroke-width="3.2" />
+    <line x1="205" y1="242.5" x2="330" y2="242.5" stroke="#e8833a" stroke-width="3.2" />
+    <line x1="205" y1="247.5" x2="330" y2="247.5" stroke="#e5a91a" stroke-width="3.2" />
+    <line x1="205" y1="252.5" x2="330" y2="252.5" stroke="#43995b" stroke-width="3.2" />
+    <line x1="205" y1="257.5" x2="330" y2="257.5" stroke="#2f74c7" stroke-width="3.2" />
+    <line x1="205" y1="262.5" x2="330" y2="262.5" stroke="#8254b5" stroke-width="3.2" />
+
+    
+    
+    <line x1="330" y1="237.5" x2="546" y2="112" stroke="#d94e4e" stroke-width="3" />
+    <line x1="330" y1="242.5" x2="555" y2="112" stroke="#e8833a" stroke-width="3" />
+    <line x1="330" y1="247.5" x2="564" y2="112" stroke="#e5a91a" stroke-width="3" />
+    <line x1="330" y1="252.5" x2="573" y2="112" stroke="#43995b" stroke-width="3" />
+    <line x1="330" y1="257.5" x2="582" y2="112" stroke="#2f74c7" stroke-width="3.5" />
+    <line x1="330" y1="262.5" x2="591" y2="112" stroke="#8254b5" stroke-width="3" />
+
+    
+    <line x1="546" y1="112" x2="551" y2="119" stroke="#d94e4e" stroke-width="3" />
+    <line x1="548" y1="121" x2="554" y2="117" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="555" y1="112" x2="560" y2="119" stroke="#e8833a" stroke-width="3" />
+    <line x1="557" y1="121" x2="563" y2="117" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="564" y1="112" x2="569" y2="119" stroke="#e5a91a" stroke-width="3" />
+    <line x1="566" y1="121" x2="572" y2="117" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="573" y1="112" x2="578" y2="119" stroke="#43995b" stroke-width="3" />
+    <line x1="575" y1="121" x2="581" y2="117" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="591" y1="112" x2="596" y2="119" stroke="#8254b5" stroke-width="3" />
+    <line x1="593" y1="121" x2="599" y2="117" stroke="#4a3b2f" stroke-width="2.2" />
+
+    
+    <line x1="582" y1="112" x2="982" y2="241" stroke="#2f74c7" stroke-width="4.5" />
+    <polyline points="968,229 984,242 964,244" stroke="#2f74c7" stroke-width="4.5" />
+
+    
+    
+    <line x1="330" y1="237.5" x2="591" y2="306" stroke="#d94e4e" stroke-width="3" />
+    <line x1="330" y1="242.5" x2="582" y2="306" stroke="#e8833a" stroke-width="3" />
+    <line x1="330" y1="247.5" x2="573" y2="306" stroke="#e5a91a" stroke-width="3.5" />
+    <line x1="330" y1="252.5" x2="564" y2="306" stroke="#43995b" stroke-width="3" />
+    <line x1="330" y1="257.5" x2="555" y2="306" stroke="#2f74c7" stroke-width="3" />
+    <line x1="330" y1="262.5" x2="546" y2="306" stroke="#8254b5" stroke-width="3" />
+
+    
+    <line x1="591" y1="306" x2="596" y2="313" stroke="#d94e4e" stroke-width="3" />
+    <line x1="593" y1="315" x2="599" y2="311" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="582" y1="306" x2="587" y2="313" stroke="#e8833a" stroke-width="3" />
+    <line x1="584" y1="315" x2="590" y2="311" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="564" y1="306" x2="569" y2="313" stroke="#43995b" stroke-width="3" />
+    <line x1="566" y1="315" x2="572" y2="311" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="555" y1="306" x2="560" y2="313" stroke="#2f74c7" stroke-width="3" />
+    <line x1="557" y1="315" x2="563" y2="311" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="546" y1="306" x2="551" y2="313" stroke="#8254b5" stroke-width="3" />
+    <line x1="548" y1="315" x2="554" y2="311" stroke="#4a3b2f" stroke-width="2.2" />
+
+    
+    <line x1="573" y1="306" x2="982" y2="255" stroke="#e5a91a" stroke-width="4.5" />
+    <polyline points="965,249 984,255 968,265" stroke="#e5a91a" stroke-width="4.5" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-line)">
+    
+    <rect x="54" y="230" width="100" height="40" rx="9" class="ink-thick" />
+    <polygon points="154,230 200,214 200,286 154,270" class="ink-thick" />
+    <rect x="95" y="219" width="22" height="11" rx="4" class="ink-medium" />
+    <line x1="74" y1="230" x2="74" y2="270" class="ink-medium" />
+    <ellipse cx="200" cy="250" rx="5" ry="36" class="ink-medium" />
+
+    
+    <polygon points="530,124 614,124 614,202 530,202" class="ink-thick" />
+    <polygon points="530,124 556,106 640,106 614,124" class="ink-thick" />
+    <polygon points="614,124 640,106 640,184 614,202" class="ink-thick" />
+
+    
+    <polygon points="530,318 614,318 614,396 530,396" class="ink-thick" />
+    <polygon points="530,318 556,300 640,300 614,318" class="ink-thick" />
+    <polygon points="614,318 640,300 640,378 614,396" class="ink-thick" />
+
+    
+    
+    <path d="M 1016 214 C 998 228, 994 252, 998 274 C 1003 295, 1022 308, 1046 308 L 1048 330" class="ink-thick" />
+    <path d="M 1084 294 L 1086 330" class="ink-thick" />
+    
+    <path d="M 1018 212 C 1014 172, 1052 152, 1092 162 C 1126 168, 1146 196, 1140 232 C 1146 254, 1134 278, 1112 286 C 1098 290, 1086 286, 1082 276" class="ink-thick" />
+    <path d="M 1018 212 C 1034 218, 1054 216, 1068 226 C 1076 234, 1074 252, 1084 256" class="ink-medium" />
+    
+    <path d="M 1082 254 C 1094 252, 1096 274, 1082 276" class="ink-medium" />
+    
+    <path d="M 1004 231 Q 1014 226 1025 231" class="ink-medium" />
+    <path d="M 1003 282 Q 1014 290 1025 284" class="ink-medium" />
+    
+    <ellipse cx="1014" cy="249" rx="13" ry="10" class="ink-thick" />
+    <circle cx="1008" cy="249" r="5.5" fill="#4a3b2f" />
+    
+    <path d="M 1016 346 C 1028 328, 1094 328, 1114 348 L 1126 394" class="ink-thick" />
+    <path d="M 1016 346 L 1006 394" class="ink-thick" />
+    <path d="M 1044 331 Q 1066 344 1088 331" class="ink-medium" />
+
+    
+    
+    <rect x="72" y="112" width="234" height="46" rx="16" class="ink-medium" />
+    <path d="M 218 158 Q 238 194 260 226" class="ink-medium" />
+    <polyline points="250,222 261,228 263,215" class="ink-medium" />
+
+    
+    <rect x="314" y="62" width="256" height="42" rx="15" class="ink-medium" />
+    <path d="M 526 104 L 542 114" class="ink-medium" />
+
+    
+    <rect x="666" y="86" width="230" height="42" rx="15" class="ink-medium" />
+    <path d="M 756 128 L 738 154" class="ink-medium" />
+
+    
+    <rect x="244" y="368" width="256" height="42" rx="15" class="ink-medium" />
+    <path d="M 470 368 L 538 330" class="ink-medium" />
+
+    
+    <rect x="666" y="340" width="230" height="42" rx="15" class="ink-medium" />
+    <path d="M 756 340 L 742 292" class="ink-medium" />
+
+    
+    <rect x="286" y="444" width="628" height="52" rx="18" class="ink-thick" />
+  </g>
+
+  
+  <text x="600" y="42" text-anchor="middle" class="title-text">為什麼方塊是藍色或黃色？</text>
+
+  <text x="189" y="141" text-anchor="middle" class="label-text">白光：有很多顏色</text>
+
+  <text x="442" y="89" text-anchor="middle" class="label-text">其他顏色被吸收（absorb）</text>
+  <text x="781" y="113" text-anchor="middle" class="label-text">藍光被反射（reflect）</text>
+  <text x="582" y="226" text-anchor="middle" class="block-tag">藍方塊</text>
+
+  <text x="372" y="395" text-anchor="middle" class="label-text">其他顏色被吸收（absorb）</text>
+  <text x="781" y="367" text-anchor="middle" class="label-text">黃光被反射（reflect）</text>
+  <text x="582" y="420" text-anchor="middle" class="block-tag">黃方塊</text>
+
+  <text x="600" y="477" text-anchor="middle" class="bottom-text">我們看到的顏色＝被反射進眼睛的光</text>
+</svg>

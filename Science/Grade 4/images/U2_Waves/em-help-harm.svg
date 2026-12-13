@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0.35 0 0 0 0.55
+        0 0.32 0 0 0.48
+        0 0 0.25 0 0.36
+        0 0 0 0.14 0" in="noise" result="warmNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="9" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <g id="radiation-trefoil">
+      <circle cx="0" cy="0" r="54" fill="#f6c93b" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="0" cy="0" r="9.5" fill="#2b241d" />
+      
+      <path d="M 22.0 38.1 A 44 44 0 0 1 -22.0 38.1 L -7.75 13.42 A 15.5 15.5 0 0 0 7.75 13.42 Z" fill="#2b241d" />
+      
+      <path d="M -44.0 0 A 44 44 0 0 1 -22.0 -38.1 L -7.75 -13.42 A 15.5 15.5 0 0 0 -15.5 0 Z" fill="#2b241d" />
+      
+      <path d="M 22.0 -38.1 A 44 44 0 0 1 44.0 0 L 15.5 0 A 15.5 15.5 0 0 0 7.75 -13.42 Z" fill="#2b241d" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="405" y="16" width="390" height="36" rx="18" fill="#efe2c6" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="26" y="70" width="560" height="468" rx="26" fill="#e4f1db" />
+  </g>
+  <g filter="url(#ink-wobble)">
+    <rect x="24" y="68" width="564" height="472" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+    
+    <rect x="224" y="50" width="164" height="40" rx="20" fill="#b9dc9e" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="614" y="70" width="560" height="468" rx="26" fill="#fae3cc" />
+  </g>
+  <g filter="url(#ink-wobble)">
+    <rect x="612" y="68" width="564" height="472" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+    
+    <rect x="812" y="50" width="164" height="40" rx="20" fill="#f5b476" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+
+  
+
+  
+  <g id="illu-gps">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <path d="M 66 250 C 66 222, 118 222, 118 250 Z" fill="#f3c868" />
+      <circle cx="92" cy="196" r="21" fill="#d69667" />
+      <path d="M 70 194 C 68 172, 116 172, 114 194 C 110 183, 74 183, 70 194 Z" fill="#3a2b22" />
+      <circle cx="71" cy="182" r="8" fill="#3a2b22" />
+      <circle cx="113" cy="182" r="8" fill="#3a2b22" />
+      
+      <rect x="128" y="182" width="42" height="68" rx="8" fill="#7bb2d6" />
+      <rect x="133" y="190" width="32" height="50" rx="4" fill="#fffdf7" />
+      <circle cx="149" cy="208" r="7" fill="#e87948" />
+      
+      <rect x="180" y="122" width="24" height="16" rx="4" fill="#6395bf" />
+      <rect x="242" y="122" width="24" height="16" rx="4" fill="#6395bf" />
+      <rect x="208" y="114" width="30" height="32" rx="7" fill="#b4c8d8" />
+    </g>
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 66 250 C 66 222, 118 222, 118 250" stroke-width="3.4" />
+      <circle cx="92" cy="196" r="21" stroke-width="3.4" />
+      <path d="M 71 190 C 73 173, 111 173, 113 190" stroke-width="3.4" />
+      <circle cx="71" cy="182" r="7.5" stroke-width="3" />
+      <circle cx="113" cy="182" r="7.5" stroke-width="3" />
+      <circle cx="86" cy="197" r="2" fill="#4a3b2f" />
+      <circle cx="99" cy="197" r="2" fill="#4a3b2f" />
+      <path d="M 89 205 Q 93 209 97 205" stroke-width="2.6" />
+      
+      <rect x="128" y="182" width="42" height="68" rx="8" stroke-width="3.5" />
+      <rect x="133" y="190" width="32" height="50" rx="4" stroke-width="2.5" />
+      <path d="M 138 234 Q 152 226 149 216" stroke="#5a9bc4" stroke-width="2.8" />
+      <path d="M 149 216 C 144 210, 144 202, 149 202 C 154 202, 154 210, 149 216 Z" stroke-width="2.5" />
+      
+      <rect x="208" y="114" width="30" height="32" rx="7" stroke-width="3.4" />
+      <rect x="180" y="122" width="24" height="16" rx="3" stroke-width="3" />
+      <line x1="192" y1="122" x2="192" y2="138" stroke-width="2.4" />
+      <line x1="204" y1="130" x2="208" y2="130" stroke-width="3.2" />
+      <rect x="242" y="122" width="24" height="16" rx="3" stroke-width="3" />
+      <line x1="254" y1="122" x2="254" y2="138" stroke-width="2.4" />
+      <line x1="238" y1="130" x2="242" y2="130" stroke-width="3.2" />
+      <line x1="223" y1="146" x2="218" y2="155" stroke-width="3" />
+      
+      <circle cx="218" cy="128" r="1.8" fill="#4a3b2f" />
+      <circle cx="228" cy="128" r="1.8" fill="#4a3b2f" />
+      <path d="M 220 135 Q 223 138 226 135" stroke-width="2.4" />
+      
+      <path d="M 172 174 Q 186 172 192 184" stroke="#4c8cb5" stroke-width="3" />
+      <path d="M 180 164 Q 198 161 206 176" stroke="#4c8cb5" stroke-width="3" />
+      <path d="M 188 154 Q 210 150 220 168" stroke="#4c8cb5" stroke-width="3" />
+    </g>
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="58" y="266" width="214" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="illu-wifi">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <rect x="348" y="214" width="126" height="34" rx="10" fill="#82b6d6" />
+      <rect x="356" y="222" width="110" height="18" rx="6" fill="#eef6fa" />
+      
+      <rect x="492" y="126" width="56" height="42" rx="6" fill="#9bc7b2" />
+      <rect x="497" y="131" width="46" height="32" rx="3" fill="#fffdf7" />
+    </g>
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <line x1="374" y1="214" x2="366" y2="168" stroke-width="4" />
+      <circle cx="366" cy="165" r="3.5" fill="#4a3b2f" />
+      <line x1="448" y1="214" x2="456" y2="168" stroke-width="4" />
+      <circle cx="456" cy="165" r="3.5" fill="#4a3b2f" />
+      
+      <rect x="348" y="214" width="126" height="34" rx="10" stroke-width="3.6" />
+      <circle cx="374" cy="231" r="3.5" fill="#6ab57d" />
+      <circle cx="390" cy="231" r="3.5" fill="#6ab57d" />
+      <circle cx="406" cy="231" r="3.5" fill="#f2b84b" />
+      <line x1="426" y1="231" x2="452" y2="231" stroke-width="3" />
+      
+      <path d="M 398 186 Q 411 176 424 186" stroke="#4c8cb5" stroke-width="3.4" />
+      <path d="M 388 172 Q 411 156 434 172" stroke="#4c8cb5" stroke-width="3.4" />
+      <path d="M 378 158 Q 411 136 444 158" stroke="#4c8cb5" stroke-width="3.4" />
+      
+      <rect x="492" y="126" width="56" height="42" rx="6" stroke-width="3.4" />
+      <rect x="497" y="131" width="46" height="32" rx="3" stroke-width="2.4" />
+      <path d="M 512 152 Q 520 146 528 152" stroke="#4c8cb5" stroke-width="2.6" />
+      <path d="M 507 145 Q 520 136 533 145" stroke="#4c8cb5" stroke-width="2.6" />
+    </g>
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="314" y="266" width="262" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="illu-radar">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <path d="M 74 464 L 84 434 L 114 434 L 124 464 Z" fill="#89a3b8" />
+      <path d="M 68 386 C 72 426, 114 438, 138 412 Z" fill="#dce7ef" />
+      
+      <path d="M 196 368 C 184 368, 180 352, 192 348 C 194 334, 216 332, 224 344 C 236 340, 248 350, 244 362 C 248 368, 240 374, 232 374 L 196 374 Z" fill="#99b3c7" />
+    </g>
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 74 464 L 84 434 L 114 434 L 124 464 Z" stroke-width="3.5" />
+      <line x1="66" y1="464" x2="132" y2="464" stroke-width="3.8" />
+      
+      <path d="M 68 386 C 72 426, 114 438, 138 412 Z" stroke-width="3.6" />
+      <line x1="103" y1="399" x2="122" y2="380" stroke-width="3.4" />
+      <circle cx="124" cy="378" r="4" fill="#e68549" />
+      
+      <path d="M 134 368 Q 146 368 148 380" stroke="#4c8cb5" stroke-width="3" />
+      <path d="M 144 358 Q 160 358 163 374" stroke="#4c8cb5" stroke-width="3" />
+      <path d="M 154 348 Q 174 348 178 368" stroke="#4c8cb5" stroke-width="3" />
+      
+      <path d="M 196 368 C 184 368, 180 352, 192 348 C 194 334, 216 332, 224 344 C 236 340, 248 350, 244 362 C 248 368, 240 374, 232 374 L 196 374 Z" stroke-width="3.4" />
+      <line x1="198" y1="382" x2="194" y2="394" stroke="#4c8cb5" stroke-width="3" />
+      <line x1="214" y1="382" x2="210" y2="394" stroke="#4c8cb5" stroke-width="3" />
+      <line x1="230" y1="382" x2="226" y2="394" stroke="#4c8cb5" stroke-width="3" />
+    </g>
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="64" y="480" width="202" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="illu-microwave">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <rect x="358" y="346" width="174" height="114" rx="14" fill="#f3ede0" />
+      
+      <rect x="372" y="362" width="106" height="82" rx="8" fill="#fde3a2" />
+      
+      <rect x="488" y="362" width="32" height="82" rx="6" fill="#9bc7b2" />
+      
+      <path d="M 402 424 L 448 424 L 442 438 L 408 438 Z" fill="#e67e49" />
+    </g>
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="358" y="346" width="174" height="114" rx="14" stroke-width="3.8" />
+      <rect x="372" y="362" width="106" height="82" rx="8" stroke-width="3.2" />
+      
+      <line x1="378" y1="460" x2="378" y2="466" stroke-width="4" />
+      <line x1="512" y1="460" x2="512" y2="466" stroke-width="4" />
+      
+      <path d="M 402 424 L 448 424 L 442 438 L 408 438 Z" stroke-width="3" />
+      <path d="M 408 424 Q 425 412 442 424" stroke-width="2.8" />
+      <path d="M 406 406 Q 402 398 406 390 Q 410 382 406 374" stroke="#d96b38" stroke-width="2.8" />
+      <path d="M 425 406 Q 421 398 425 390 Q 429 382 425 374" stroke="#d96b38" stroke-width="2.8" />
+      <path d="M 444 406 Q 440 398 444 390 Q 448 382 444 374" stroke="#d96b38" stroke-width="2.8" />
+      
+      <circle cx="504" cy="382" r="9" stroke-width="2.8" />
+      <line x1="504" y1="382" x2="509" y2="377" stroke-width="2.5" />
+      <circle cx="504" cy="406" r="6" stroke-width="2.6" />
+      <circle cx="499" cy="426" r="1.8" fill="#4a3b2f" />
+      <circle cx="509" cy="426" r="1.8" fill="#4a3b2f" />
+      <path d="M 501 432 Q 504 435 507 432" stroke-width="2.3" />
+    </g>
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="385" y="480" width="120" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+
+  
+
+  
+  <g id="illu-uv">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <path d="M 638 176 L 678 164 L 690 218 L 646 228 Z" fill="#77b3b6" />
+      
+      <path d="M 680 172 L 774 162 L 826 176 C 836 179, 836 192, 824 192 L 802 192 L 828 196 C 838 198, 836 210, 824 209 L 774 206 L 688 212 Z" fill="#e6b692" />
+      
+      <ellipse cx="734" cy="176" rx="34" ry="12" transform="rotate(-6 734 176)" fill="#e86854" />
+    </g>
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 638 176 L 678 164 L 690 218 L 646 228" stroke-width="3.6" />
+      
+      <path d="M 680 172 L 774 162 L 824 175 C 835 178, 834 190, 822 189 L 800 188" stroke-width="3.5" />
+      <path d="M 800 188 L 828 193 C 838 195, 836 206, 824 205 L 796 202" stroke-width="3.5" />
+      <path d="M 796 202 L 818 207 C 826 209, 824 218, 814 217 L 774 208 L 688 212" stroke-width="3.5" />
+      
+      <path d="M 716 154 L 712 146" stroke="#d95343" stroke-width="2.8" />
+      <path d="M 734 152 L 734 143" stroke="#d95343" stroke-width="2.8" />
+      <path d="M 752 152 L 756 144" stroke="#d95343" stroke-width="2.8" />
+      
+      <path d="M 776 108 Q 766 116 772 126 Q 778 136 768 144" stroke="#8556a3" stroke-width="3.2" />
+      <path d="M 764 138 L 767 146 L 776 144" stroke="#8556a3" stroke-width="3.2" />
+      <path d="M 800 112 Q 790 120 796 130 Q 802 140 792 148" stroke="#8556a3" stroke-width="3.2" />
+      <path d="M 788 142 L 791 150 L 800 148" stroke="#8556a3" stroke-width="3.2" />
+      <path d="M 824 118 Q 814 126 820 136 Q 826 146 816 154" stroke="#8556a3" stroke-width="3.2" />
+      <path d="M 812 148 L 815 156 L 824 154" stroke="#8556a3" stroke-width="3.2" />
+    </g>
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="675" y="266" width="160" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="illu-xray">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <rect x="912" y="124" width="38" height="28" rx="6" fill="#8ca4b8" />
+      
+      <polygon points="950,132 1018,162 1018,216 950,146" fill="#bce6ee" opacity="0.7" />
+      
+      <path d="M 996 250 C 996 214, 1046 214, 1046 250 Z" fill="#87b889" />
+      <circle cx="1021" cy="186" r="20" fill="#8d5b3c" />
+      <circle cx="1010" cy="168" r="8" fill="#2d221c" />
+      <circle cx="1022" cy="165" r="9" fill="#2d221c" />
+      <circle cx="1034" cy="169" r="8" fill="#2d221c" />
+      
+      <rect x="1076" y="138" width="66" height="88" rx="8" fill="#3a5269" />
+    </g>
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 922 108 L 922 124" stroke-width="4" />
+      <rect x="912" y="124" width="38" height="28" rx="6" stroke-width="3.4" />
+      <line x1="950" y1="132" x2="1014" y2="164" stroke="#539ab0" stroke-width="2.6" stroke-dasharray="5 5" />
+      <line x1="950" y1="146" x2="1014" y2="214" stroke="#539ab0" stroke-width="2.6" stroke-dasharray="5 5" />
+      
+      <path d="M 996 250 C 996 214, 1046 214, 1046 250" stroke-width="3.4" />
+      <circle cx="1021" cy="186" r="20" stroke-width="3.4" />
+      <path d="M 1003 176 C 1003 160, 1039 160, 1039 176" stroke-width="3.4" />
+      <circle cx="1015" cy="187" r="2" fill="#4a3b2f" />
+      <circle cx="1028" cy="187" r="2" fill="#4a3b2f" />
+      <path d="M 1018 195 Q 1022 198 1026 195" stroke-width="2.5" />
+      
+      <line x1="1056" y1="154" x2="1056" y2="246" stroke-width="4.2" />
+      
+      <rect x="1076" y="138" width="66" height="88" rx="8" stroke-width="3.5" />
+      <line x1="1109" y1="152" x2="1109" y2="212" stroke="#f5f9fc" stroke-width="3.5" />
+      <path d="M 1092 162 Q 1109 156 1126 162" stroke="#f5f9fc" stroke-width="3" />
+      <path d="M 1090 176 Q 1109 170 1128 176" stroke="#f5f9fc" stroke-width="3" />
+      <path d="M 1092 190 Q 1109 184 1126 190" stroke="#f5f9fc" stroke-width="3" />
+      <path d="M 1096 204 Q 1109 198 1122 204" stroke="#f5f9fc" stroke-width="3" />
+    </g>
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="932" y="266" width="196" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="illu-gamma">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <rect x="720" y="346" width="110" height="118" rx="12" fill="#738291" />
+      
+      <rect x="714" y="342" width="122" height="16" rx="6" fill="#8fa0b0" />
+      <rect x="714" y="446" width="122" height="16" rx="6" fill="#596775" />
+    </g>
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <rect x="720" y="346" width="110" height="118" rx="12" stroke-width="3.8" />
+      <rect x="714" y="342" width="122" height="16" rx="6" stroke-width="3.5" />
+      <rect x="714" y="446" width="122" height="16" rx="6" stroke-width="3.5" />
+      <line x1="734" y1="342" x2="734" y2="358" stroke-width="3" />
+      <line x1="775" y1="342" x2="775" y2="358" stroke-width="3" />
+      <line x1="816" y1="342" x2="816" y2="358" stroke-width="3" />
+      
+      <path d="M 674 374 L 688 382 L 678 390 L 698 398 L 682 412" stroke="#c94a5a" stroke-width="3.2" />
+      <path d="M 876 374 L 862 382 L 872 390 L 852 398 L 868 412" stroke="#c94a5a" stroke-width="3.2" />
+    </g>
+    
+    <use href="#radiation-trefoil" transform="translate(775, 404) scale(0.56)" />
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="648" y="480" width="254" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="illu-symbol-zoom">
+    
+    <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round" fill="none">
+      <line x1="808" y1="386" x2="942" y2="342" stroke-width="2.6" stroke-dasharray="6 6" />
+      <line x1="808" y1="422" x2="942" y2="454" stroke-width="2.6" stroke-dasharray="6 6" />
+    </g>
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="936" y="324" width="226" height="196" rx="22" fill="#fff9eb" />
+    </g>
+    <g filter="url(#ink-wobble)">
+      <rect x="934" y="322" width="230" height="200" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    
+    <use href="#radiation-trefoil" transform="translate(1049, 396) scale(1.12)" />
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="942" y="474" width="214" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f" text-anchor="middle">
+    
+    <text x="600" y="43" font-size="29" font-weight="800" letter-spacing="1">電磁能：有用也可能有害</text>
+
+    
+    <text x="306" y="78" font-size="24" font-weight="800" fill="#364d27">有用</text>
+    <text x="894" y="78" font-size="24" font-weight="800" fill="#5e3312">要小心</text>
+
+    
+    <text x="165" y="292" font-size="19" font-weight="700">手機與衛星（GPS）</text>
+    <text x="445" y="292" font-size="18.5" font-weight="700">無線網路路由器（Wi-Fi）</text>
+    <text x="165" y="506" font-size="19" font-weight="700">雷達天線預報天氣</text>
+    <text x="445" y="506" font-size="19" font-weight="700">微波爐</text>
+
+    
+    <text x="755" y="292" font-size="19" font-weight="700">紫外線：曬傷</text>
+    <text x="1030" y="292" font-size="19" font-weight="700">X 光：不能照太多</text>
+    <text x="775" y="506" font-size="18.5" font-weight="700">伽馬射線：要好好封起來</text>
+
+    
+    <text x="1049" y="500" font-size="17.5" font-weight="700">輻射危險符號（symbol）</text>
+  </g>
+</svg>

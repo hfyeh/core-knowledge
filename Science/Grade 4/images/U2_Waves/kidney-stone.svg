@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="handDrawnLine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayonFill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="25" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paperTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.80
+        0 0 0 0 0.72
+        0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paperTexture)" />
+
+  
+  <g transform="translate(600, 44)">
+    <rect x="-250" y="-28" width="500" height="46" rx="22" fill="#f3e5c8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+    <text x="0" y="4" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="25" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">
+      用聲波震碎腎結石
+    </text>
+  </g>
+
+  
+  <g id="panel-1" transform="translate(30, 82)">
+    
+    <rect x="0" y="0" width="340" height="350" rx="24" fill="#fffaf0" fill-opacity="0.65" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+    
+    
+    <circle cx="32" cy="32" r="18" fill="#f2b86d" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="32" y="39" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">1</text>
+
+    
+    <g filter="url(#crayonFill)">
+      
+      <path d="M 118 82 C 115 52, 168 50, 170 84 C 172 105, 165 112, 160 112 L 122 110 Z" fill="#5c4033" />
+      
+      <ellipse cx="144" cy="92" rx="22" ry="24" fill="#e8b892" />
+      <rect x="137" y="112" width="14" height="14" fill="#e8b892" />
+      
+      <path d="M 106 130 C 112 122, 176 122, 182 130 L 194 218 L 94 218 Z" fill="#8cc4b8" />
+      
+      <path d="M 105 132 L 85 186 C 83 192, 91 196, 95 190 L 111 154" fill="#e8b892" />
+      <path d="M 183 132 L 203 186 C 205 192, 197 196, 193 190 L 177 154" fill="#e8b892" />
+      
+      <path d="M 104 218 L 184 218 L 178 272 L 150 272 L 144 240 L 138 272 L 110 272 Z" fill="#6f8eb3" />
+      
+      <ellipse cx="148" cy="175" rx="34" ry="30" fill="#fdf1dc" />
+      
+      <path d="M 145 153 C 162 151, 170 163, 168 176 C 166 190, 155 198, 143 195 C 136 193, 136 184, 141 179 C 145 175, 144 169, 140 166 C 136 162, 138 154, 145 153 Z" fill="#df7a68" />
+      
+      <path d="M 151 171 C 155 168, 161 171, 160 177 C 159 182, 152 183, 149 178 C 147 175, 149 172, 151 171 Z" fill="#d9cbb8" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawnLine)">
+      
+      <path d="M 123 86 C 120 62, 166 60, 165 88" stroke-width="3.5" />
+      <path d="M 122 85 C 116 74, 124 58, 144 58 C 164 58, 173 74, 166 86" stroke-width="3.5" />
+      <path d="M 124 88 C 123 106, 133 115, 144 115 C 155 115, 164 106, 164 88" stroke-width="3.5" />
+      
+      <path d="M 133 83 L 140 85" stroke-width="2.5" />
+      <path d="M 155 83 L 148 85" stroke-width="2.5" />
+      <circle cx="136" cy="90" r="2" fill="#4a3b2f" />
+      <circle cx="152" cy="90" r="2" fill="#4a3b2f" />
+      <path d="M 139 102 Q 144 98 149 102" stroke-width="2.5" />
+      
+      <path d="M 138 115 L 138 124 M 150 115 L 150 124" stroke-width="3" />
+      <path d="M 106 130 C 114 123, 174 123, 182 130 L 192 216 L 96 216 Z" stroke-width="3.5" />
+      <path d="M 106 131 L 86 186 C 84 192, 92 195, 95 189 L 110 154" stroke-width="3.5" />
+      <path d="M 182 131 L 202 186 C 204 192, 196 195, 193 189 L 178 154" stroke-width="3.5" />
+      
+      <path d="M 106 216 L 111 271 L 138 271 L 144 240 L 150 271 L 177 271 L 182 216" stroke-width="3.5" />
+      
+      <ellipse cx="148" cy="175" rx="34" ry="30" stroke-width="3" stroke-dasharray="6 4" />
+      
+      <path d="M 145 153 C 162 151, 170 163, 168 176 C 166 190, 155 198, 143 195 C 136 193, 136 184, 141 179 C 145 175, 144 169, 140 166 C 136 162, 138 154, 145 153 Z" stroke-width="3.2" />
+      
+      <path d="M 151 171 C 155 168, 161 171, 160 177 C 159 182, 152 183, 149 178 C 147 175, 149 172, 151 171 Z" stroke-width="2.8" />
+    </g>
+
+    
+    <path d="M 162 175 L 222 152" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4 4" filter="url(#handDrawnLine)" />
+    <circle cx="246" cy="144" r="24" fill="#fdf1dc" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <path d="M 240 137 C 247 132, 256 137, 255 146 C 253 154, 242 156, 237 148 C 234 143, 237 139, 240 137 Z" fill="#d9cbb8" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+
+    
+    <rect x="24" y="286" width="292" height="46" rx="20" fill="#f7e3c1" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="170" y="316" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">
+      腎結石：像小石頭
+    </text>
+  </g>
+
+  
+  <g transform="translate(376, 240)" filter="url(#handDrawnLine)">
+    <path d="M 4 16 L 34 16 L 34 6 L 52 22 L 34 38 L 34 28 L 4 28 Z" fill="#f2b86d" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="panel-2" transform="translate(430, 82)">
+    
+    <rect x="0" y="0" width="340" height="350" rx="24" fill="#fffaf0" fill-opacity="0.65" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+
+    
+    <circle cx="32" cy="32" r="18" fill="#c7a4e0" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="32" y="39" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">2</text>
+
+    
+    <g filter="url(#crayonFill)">
+      
+      <rect x="24" y="138" width="52" height="72" rx="10" fill="#9fb6c9" />
+      <rect x="32" y="148" width="36" height="22" rx="4" fill="#e6f2f5" />
+      <path d="M 76 162 L 96 154 L 96 194 L 76 186 Z" fill="#7c96ab" />
+
+      
+      <path d="M 192 80 C 192 54, 244 54, 244 82 C 244 96, 236 102, 236 102 L 198 102 Z" fill="#2f2a28" />
+      <ellipse cx="218" cy="92" rx="21" ry="23" fill="#f5cfb0" />
+      <rect x="211" y="112" width="14" height="14" fill="#f5cfb0" />
+      
+      <path d="M 180 130 C 186 122, 250 122, 256 130 L 266 218 L 170 218 Z" fill="#f2cf7e" />
+      
+      <path d="M 178 218 L 258 218 L 252 272 L 224 272 L 218 240 L 212 272 L 184 272 Z" fill="#6f8eb3" />
+
+      
+      <ellipse cx="218" cy="175" rx="34" ry="30" fill="#fdf1dc" />
+      
+      <path d="M 215 153 C 232 151, 240 163, 238 176 C 236 190, 225 198, 213 195 C 206 193, 206 184, 211 179 C 215 175, 214 169, 210 166 C 206 162, 208 154, 215 153 Z" fill="#df7a68" />
+      
+      <path d="M 221 171 C 225 168, 231 171, 230 177 C 229 182, 222 183, 219 178 C 217 175, 219 172, 221 171 Z" fill="#d9cbb8" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawnLine)">
+      
+      <rect x="24" y="138" width="52" height="72" rx="10" stroke-width="3.5" />
+      <rect x="32" y="148" width="36" height="22" rx="4" stroke-width="2.5" />
+      
+      <polyline points="36,160 43,160 47,153 52,166 56,158 63,158" stroke-width="2.2" />
+      <circle cx="42" cy="186" r="4" stroke-width="2.5" />
+      <circle cx="58" cy="186" r="4" stroke-width="2.5" />
+      
+      <path d="M 76 162 L 96 154 L 96 194 L 76 186 Z" stroke-width="3.5" />
+
+      
+      <path d="M 108 152 C 118 164, 118 184, 108 196" stroke="#7d4ea8" stroke-width="4" />
+      <path d="M 128 156 C 136 166, 136 182, 128 192" stroke="#7d4ea8" stroke-width="4" />
+      <path d="M 148 160 C 154 168, 154 180, 148 188" stroke="#7d4ea8" stroke-width="4" />
+      <path d="M 168 164 C 173 170, 173 178, 168 184" stroke="#7d4ea8" stroke-width="4" />
+      <path d="M 188 168 C 192 172, 192 176, 188 180" stroke="#7d4ea8" stroke-width="4" />
+      
+      <line x1="100" y1="150" x2="215" y2="173" stroke="#7d4ea8" stroke-width="2" stroke-dasharray="5 5" />
+      <line x1="100" y1="198" x2="215" y2="177" stroke="#7d4ea8" stroke-width="2" stroke-dasharray="5 5" />
+
+      
+      <path d="M 197 86 C 195 62, 241 62, 239 86" stroke-width="3.5" />
+      <path d="M 197 86 C 197 105, 207 115, 218 115 C 229 115, 239 105, 239 86" stroke-width="3.5" />
+      
+      <circle cx="210" cy="89" r="2" fill="#4a3b2f" />
+      <circle cx="226" cy="89" r="2" fill="#4a3b2f" />
+      <path d="M 213 100 Q 218 104 223 100" stroke-width="2.5" />
+      
+      <path d="M 212 115 L 212 124 M 224 115 L 224 124" stroke-width="3" />
+      <path d="M 180 130 C 188 123, 248 123, 256 130 L 266 216 L 170 216 Z" stroke-width="3.5" />
+      <path d="M 180 131 L 164 176" stroke-width="3.5" />
+      <path d="M 256 131 L 274 184 C 276 190, 268 193, 265 187 L 252 154" stroke-width="3.5" />
+      <path d="M 178 216 L 184 271 L 212 271 L 218 240 L 224 271 L 252 271 L 258 216" stroke-width="3.5" />
+
+      
+      <ellipse cx="218" cy="175" rx="34" ry="30" stroke-width="3" stroke-dasharray="6 4" />
+      <path d="M 215 153 C 232 151, 240 163, 238 176 C 236 190, 225 198, 213 195 C 206 193, 206 184, 211 179 C 215 175, 214 169, 210 166 C 206 162, 208 154, 215 153 Z" stroke-width="3.2" />
+      
+      <path d="M 221 171 C 225 168, 231 171, 230 177 C 229 182, 222 183, 219 178 C 217 175, 219 172, 221 171 Z" stroke-width="2.8" />
+      <polyline points="222,172 225,176 223,180" stroke-width="2.2" />
+    </g>
+
+    
+    <rect x="14" y="286" width="312" height="46" rx="20" fill="#eadcf5" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="170" y="316" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      聲源（source）發出聲波
+    </text>
+  </g>
+
+  
+  <g transform="translate(776, 240)" filter="url(#handDrawnLine)">
+    <path d="M 4 16 L 34 16 L 34 6 L 52 22 L 34 38 L 34 28 L 4 28 Z" fill="#f2b86d" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="panel-3" transform="translate(830, 82)">
+    
+    <rect x="0" y="0" width="340" height="350" rx="24" fill="#fffaf0" fill-opacity="0.65" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+
+    
+    <circle cx="32" cy="32" r="18" fill="#9bd19b" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="32" y="39" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">3</text>
+
+    
+    <g filter="url(#crayonFill)">
+      
+      <path d="M 118 76 C 118 54, 170 54, 170 76 Z" fill="#7a4b32" />
+      <ellipse cx="144" cy="92" rx="22" ry="23" fill="#c98e6b" />
+      <rect x="137" y="112" width="14" height="14" fill="#c98e6b" />
+      
+      <path d="M 106 130 C 112 122, 176 122, 182 130 L 194 218 L 94 218 Z" fill="#f09c7a" />
+      
+      <path d="M 105 132 L 82 96 C 79 90, 87 86, 91 92 L 111 124" fill="#c98e6b" />
+      <path d="M 183 132 L 206 96 C 209 90, 201 86, 197 92 L 177 124" fill="#c98e6b" />
+      
+      <path d="M 104 218 L 184 218 L 178 272 L 150 272 L 144 240 L 138 272 L 110 272 Z" fill="#5e7c9e" />
+
+      
+      <ellipse cx="148" cy="175" rx="34" ry="30" fill="#fdf1dc" />
+      
+      <path d="M 145 153 C 162 151, 170 163, 168 176 C 166 190, 155 198, 143 195 C 136 193, 136 184, 141 179 C 145 175, 144 169, 140 166 C 136 162, 138 154, 145 153 Z" fill="#df7a68" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawnLine)">
+      
+      <path d="M 122 82 C 122 60, 166 60, 166 82" stroke-width="3.5" />
+      <path d="M 122 82 C 122 104, 132 115, 144 115 C 156 115, 166 104, 166 82" stroke-width="3.5" />
+      
+      <path d="M 132 88 Q 136 83 140 88" stroke-width="2.5" />
+      <path d="M 148 88 Q 152 83 156 88" stroke-width="2.5" />
+      <path d="M 137 98 Q 144 106 151 98 Z" fill="#df7a68" stroke-width="2.5" />
+      
+      <path d="M 138 115 L 138 124 M 150 115 L 150 124" stroke-width="3" />
+      <path d="M 106 130 C 114 123, 174 123, 182 130 L 192 216 L 96 216 Z" stroke-width="3.5" />
+      <path d="M 106 131 L 83 96 C 80 90, 88 86, 92 92 L 111 124" stroke-width="3.5" />
+      <path d="M 182 131 L 205 96 C 208 90, 200 86, 196 92 L 177 124" stroke-width="3.5" />
+      
+      <path d="M 106 216 L 111 271 L 138 271 L 144 240 L 150 271 L 177 271 L 182 216" stroke-width="3.5" />
+
+      
+      <ellipse cx="148" cy="175" rx="34" ry="30" stroke-width="3" stroke-dasharray="6 4" />
+      
+      <path d="M 145 153 C 162 151, 170 163, 168 176 C 166 190, 155 198, 143 195 C 136 193, 136 184, 141 179 C 145 175, 144 169, 140 166 C 136 162, 138 154, 145 153 Z" stroke-width="3.2" />
+
+      
+      <polygon points="151,168 155,167 154,171" fill="#d9cbb8" stroke-width="2" />
+      <polygon points="158,172 162,171 160,175" fill="#d9cbb8" stroke-width="2" />
+      <polygon points="150,175 154,175 152,179" fill="#d9cbb8" stroke-width="2" />
+      <polygon points="156,179 160,178 158,182" fill="#d9cbb8" stroke-width="2" />
+      <polygon points="148,182 152,183 149,186" fill="#d9cbb8" stroke-width="2" />
+      <polygon points="152,188 155,188 153,192" fill="#d9cbb8" stroke-width="2" />
+      <polygon points="148,194 151,195 149,198" fill="#d9cbb8" stroke-width="2" />
+      
+      <path d="M 145 196 L 145 203 M 142 200 L 145 203 L 148 200" stroke-width="2.2" />
+    </g>
+
+    
+    <path d="M 162 178 L 222 154" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4 4" filter="url(#handDrawnLine)" />
+    <circle cx="248" cy="144" r="26" fill="#fdf1dc" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <g fill="#d9cbb8" stroke="#4a3b2f" stroke-width="2.2" filter="url(#handDrawnLine)">
+      <polygon points="238,136 244,134 242,140" />
+      <polygon points="250,135 256,137 252,142" />
+      <polygon points="241,145 247,144 245,150" />
+      <polygon points="252,146 258,148 254,153" />
+      <polygon points="244,154 249,153 247,158" />
+    </g>
+
+    
+    <rect x="14" y="286" width="312" height="46" rx="20" fill="#dff2df" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="170" y="316" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      震成小碎片，可以排出來
+    </text>
+  </g>
+
+  
+  <g transform="translate(600, 476)">
+    <rect x="-320" y="-26" width="640" height="46" rx="22" fill="#f5d59c" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+    <text x="0" y="5" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+      聲音是一種能量，能引起改變
+    </text>
+  </g>
+</svg>

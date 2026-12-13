@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="15" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="clippedNoise" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="clippedNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="3" seed="8" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="2" seed="5" result="tex" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" in="tex" result="alphaTex" />
+      <feComposite operator="atop" in="alphaTex" in2="displaced" />
+    </filter>
+  </defs>
+
+  <style>
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ink-thick {
+      stroke: #4a3b2f;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ink-med {
+      stroke: #4a3b2f;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .text-title {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .text-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .text-sub {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 600;
+      fill: #5c493a;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g transform="translate(45, 52)">
+    <text x="0" y="0" font-size="32" class="text-title">聲音跑得有多快？</text>
+    <path d="M -2 10 Q 145 14 295 8" class="ink-thick" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g transform="translate(0, 72)">
+    
+    <line x1="120" y1="8" x2="120" y2="125" stroke="#8c7563" stroke-width="2.5" stroke-dasharray="6,6" />
+    <line x1="1080" y1="8" x2="1080" y2="125" stroke="#8c7563" stroke-width="2.5" stroke-dasharray="6,6" />
+    
+    <path d="M 125 22 L 420 22 M 780 22 L 1075 22" class="ink-med" filter="url(#hand-drawn)" />
+    <path d="M 138 14 L 122 22 L 138 30" class="ink-med" filter="url(#hand-drawn)" />
+    <path d="M 1062 14 L 1078 22 L 1062 30" class="ink-med" filter="url(#hand-drawn)" />
+    
+    <rect x="430" y="2" width="340" height="42" rx="18" ry="18" fill="#f5e6c8" filter="url(#crayon-fill)" />
+    <rect x="430" y="2" width="340" height="42" rx="18" ry="18" class="ink-med" filter="url(#hand-drawn)" />
+    <text x="600" y="30" font-size="21" text-anchor="middle" class="text-label">橋長：約 1 英里（約 1.6 公里）</text>
+  </g>
+
+  
+  <g transform="translate(0, 395)">
+    <path d="M 35 28 Q 200 18 360 28 T 680 26 T 1000 30 T 1165 24 L 1165 78 Q 980 86 780 76 T 420 80 T 35 74 Z" fill="#a8d5e5" filter="url(#crayon-fill)" />
+    
+    <path d="M 50 28 Q 180 19 310 27 T 570 26 T 830 28 T 1150 24" class="ink-thick" filter="url(#hand-drawn)" />
+    <path d="M 140 46 Q 210 40 280 46" class="ink-med" filter="url(#hand-drawn)" />
+    <path d="M 480 50 Q 560 44 640 50" class="ink-med" filter="url(#hand-drawn)" />
+    <path d="M 850 45 Q 920 39 990 45" class="ink-med" filter="url(#hand-drawn)" />
+    <path d="M 270 64 Q 340 58 410 64" class="ink-med" filter="url(#hand-drawn)" />
+    <path d="M 690 66 Q 760 60 830 66" class="ink-med" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g id="brooklyn-bridge">
+    
+    <g transform="translate(305, 118)">
+      
+      <path d="M 4 302 L 10 35 L 35 12 L 60 35 L 66 302 Z" fill="#d9c3a3" filter="url(#crayon-fill)" />
+      
+      <path d="M 6 302 L 12 36 L 35 14 L 58 36 L 64 302" class="ink-thick" filter="url(#hand-drawn)" />
+      
+      <line x1="10" y1="42" x2="60" y2="42" class="ink-med" />
+      <line x1="9" y1="54" x2="61" y2="54" class="ink-med" />
+      
+      <path d="M 18 145 L 18 85 Q 25 68 32 85 L 32 145 Z" fill="#fbf5e8" filter="url(#crayon-fill)" />
+      <path d="M 18 145 L 18 85 Q 25 68 32 85 L 32 145 Z" class="ink-med" filter="url(#hand-drawn)" />
+      <path d="M 38 145 L 38 85 Q 45 68 52 85 L 52 145 Z" fill="#fbf5e8" filter="url(#crayon-fill)" />
+      <path d="M 38 145 L 38 85 Q 45 68 52 85 L 52 145 Z" class="ink-med" filter="url(#hand-drawn)" />
+      
+      <rect x="0" y="294" width="70" height="14" rx="4" fill="#c7ae8b" filter="url(#crayon-fill)" />
+      <rect x="0" y="294" width="70" height="14" rx="4" class="ink-med" filter="url(#hand-drawn)" />
+    </g>
+
+    
+    <g transform="translate(825, 118)">
+      <path d="M 4 302 L 10 35 L 35 12 L 60 35 L 66 302 Z" fill="#d9c3a3" filter="url(#crayon-fill)" />
+      <path d="M 6 302 L 12 36 L 35 14 L 58 36 L 64 302" class="ink-thick" filter="url(#hand-drawn)" />
+      <line x1="10" y1="42" x2="60" y2="42" class="ink-med" />
+      <line x1="9" y1="54" x2="61" y2="54" class="ink-med" />
+      
+      <path d="M 18 145 L 18 85 Q 25 68 32 85 L 32 145 Z" fill="#fbf5e8" filter="url(#crayon-fill)" />
+      <path d="M 18 145 L 18 85 Q 25 68 32 85 L 32 145 Z" class="ink-med" filter="url(#hand-drawn)" />
+      <path d="M 38 145 L 38 85 Q 45 68 52 85 L 52 145 Z" fill="#fbf5e8" filter="url(#crayon-fill)" />
+      <path d="M 38 145 L 38 85 Q 45 68 52 85 L 52 145 Z" class="ink-med" filter="url(#hand-drawn)" />
+      
+      <rect x="0" y="294" width="70" height="14" rx="4" fill="#c7ae8b" filter="url(#crayon-fill)" />
+      <rect x="0" y="294" width="70" height="14" rx="4" class="ink-med" filter="url(#hand-drawn)" />
+    </g>
+
+    
+    <path d="M 85 268 Q 210 250 340 158 Q 600 265 860 158 Q 990 250 1115 268" class="ink-thick" filter="url(#hand-drawn)" />
+    <path d="M 85 274 Q 210 256 340 165 Q 600 272 860 165 Q 990 256 1115 274" stroke="#4a3b2f" stroke-width="2" fill="none" filter="url(#hand-drawn)" />
+
+    
+    <g stroke="#6b5645" stroke-width="2" fill="none" filter="url(#hand-drawn)">
+      
+      <line x1="150" y1="260" x2="150" y2="275" />
+      <line x1="200" y1="246" x2="200" y2="275" />
+      <line x1="250" y1="224" x2="250" y2="275" />
+      <line x1="295" y1="195" x2="295" y2="275" />
+      <line x1="340" y1="162" x2="175" y2="275" />
+      <line x1="340" y1="162" x2="230" y2="275" />
+      <line x1="340" y1="162" x2="280" y2="275" />
+
+      
+      <line x1="395" y1="194" x2="395" y2="275" />
+      <line x1="445" y1="222" x2="445" y2="275" />
+      <line x1="495" y1="243" x2="495" y2="275" />
+      <line x1="545" y1="256" x2="545" y2="275" />
+      <line x1="600" y1="261" x2="600" y2="275" />
+      <line x1="655" y1="256" x2="655" y2="275" />
+      <line x1="705" y1="243" x2="705" y2="275" />
+      <line x1="755" y1="222" x2="755" y2="275" />
+      <line x1="805" y1="194" x2="805" y2="275" />
+      
+      <line x1="340" y1="162" x2="420" y2="275" />
+      <line x1="340" y1="162" x2="475" y2="275" />
+      <line x1="340" y1="162" x2="530" y2="275" />
+      <line x1="860" y1="162" x2="780" y2="275" />
+      <line x1="860" y1="162" x2="725" y2="275" />
+      <line x1="860" y1="162" x2="670" y2="275" />
+
+      
+      <line x1="905" y1="195" x2="905" y2="275" />
+      <line x1="950" y1="224" x2="950" y2="275" />
+      <line x1="1000" y1="246" x2="1000" y2="275" />
+      <line x1="1050" y1="260" x2="1050" y2="275" />
+      <line x1="860" y1="162" x2="920" y2="275" />
+      <line x1="860" y1="162" x2="970" y2="275" />
+      <line x1="860" y1="162" x2="1025" y2="275" />
+    </g>
+
+    
+    
+    <rect x="75" y="275" width="1050" height="44" rx="8" fill="#efe2cc" filter="url(#crayon-fill)" />
+    
+    <rect x="75" y="319" width="1050" height="46" rx="8" fill="#f3e6f7" filter="url(#crayon-fill)" />
+    
+    <rect x="75" y="275" width="1050" height="90" rx="8" class="ink-thick" filter="url(#hand-drawn)" />
+    <line x1="78" y1="319" x2="1122" y2="319" class="ink-thick" />
+    
+    <path d="M 85 365 L 1115 365" class="ink-med" filter="url(#hand-drawn)" />
+    
+    <line x1="120" y1="275" x2="120" y2="365" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="5,4" />
+    <line x1="1080" y1="275" x2="1080" y2="365" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="5,4" />
+  </g>
+
+  
+  
+  <g transform="translate(126, 272)">
+    
+    <path d="M 8 28 L 12 16 Q 16 10 26 10 L 48 10 Q 58 10 62 18 L 72 20 Q 78 21 78 28 L 78 34 L 6 34 Z" fill="#f28c52" filter="url(#crayon-fill)" />
+    
+    <path d="M 18 19 L 21 13 L 34 13 L 34 19 Z" fill="#d9eef7" />
+    <path d="M 38 19 L 38 13 L 50 13 L 55 19 Z" fill="#d9eef7" />
+    
+    <path d="M 8 28 L 12 16 Q 16 10 26 10 L 48 10 Q 58 10 62 18 L 72 20 Q 78 21 78 28 L 78 34 L 6 34 Z" class="ink-med" filter="url(#hand-drawn)" />
+    <path d="M 18 19 L 21 13 L 34 13 L 34 19 Z" stroke="#4a3b2f" stroke-width="2" fill="none" />
+    <path d="M 38 19 L 38 13 L 50 13 L 55 19 Z" stroke="#4a3b2f" stroke-width="2" fill="none" />
+    
+    <circle cx="22" cy="35" r="7" fill="#5c493a" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="22" cy="35" r="2.5" fill="#fbf5e8" />
+    <circle cx="60" cy="35" r="7" fill="#5c493a" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="60" cy="35" r="2.5" fill="#fbf5e8" />
+    
+    <line x1="86" y1="22" x2="104" y2="22" class="ink-med" />
+    <line x1="84" y1="29" x2="96" y2="29" class="ink-med" />
+  </g>
+
+  
+  <g transform="translate(395, 198)">
+    
+    <rect x="0" y="0" width="435" height="58" rx="22" ry="22" fill="#ffe4cc" filter="url(#crayon-fill)" />
+    <rect x="0" y="0" width="435" height="58" rx="22" ry="22" class="ink-thick" filter="url(#hand-drawn)" />
+
+    
+    <g transform="translate(34, 29)">
+      <circle cx="0" cy="0" r="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <circle cx="0" cy="0" r="2.5" fill="#4a3b2f" />
+      
+      <line x1="0" y1="0" x2="0" y2="-11" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="0" y1="0" x2="9" y2="3" stroke="#e06d3b" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <text x="64" y="37" font-size="23" class="text-label">汽車（時速 30 英里）：約 2 分鐘</text>
+  </g>
+
+  
+  
+  <g transform="translate(88, 304)">
+    
+    <path d="M 18 42 Q 25 38 32 42 L 35 58 L 15 58 Z" fill="#f7c85c" filter="url(#crayon-fill)" />
+    <path d="M 18 42 Q 25 38 32 42 L 35 58 L 15 58 Z" class="ink-med" filter="url(#hand-drawn)" />
+    
+    <path d="M 31 44 L 46 35" class="ink-med" filter="url(#hand-drawn)" />
+    
+    <circle cx="25" cy="28" r="11" fill="#e0a97d" filter="url(#crayon-fill)" />
+    <circle cx="25" cy="28" r="11" class="ink-med" filter="url(#hand-drawn)" />
+    
+    <path d="M 14 27 Q 13 15 25 15 Q 37 15 36 27 Q 32 21 25 22 Q 18 21 14 27 Z" fill="#3d2c22" />
+    
+    <circle cx="23" cy="27" r="1.4" fill="#4a3b2f" />
+    <circle cx="29" cy="27" r="1.4" fill="#4a3b2f" />
+    <path d="M 24 32 Q 27 34 30 31" stroke="#4a3b2f" stroke-width="2" fill="none" stroke-linecap="round" />
+
+    
+    <g transform="translate(46, 24)">
+      <path d="M 4 14 Q 6 3 12 3 Q 18 3 20 14 L 23 17 L 1 17 Z" fill="#f5c242" filter="url(#crayon-fill)" />
+      <path d="M 4 14 Q 6 3 12 3 Q 18 3 20 14 L 23 17 L 1 17 Z" class="ink-med" filter="url(#hand-drawn)" />
+      <circle cx="12" cy="19" r="2.5" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g stroke="#8a4fbf" stroke-linecap="round" fill="none" filter="url(#hand-drawn)">
+    
+    <path d="M 168 331 Q 176 342 168 353" stroke-width="3.5" />
+    <path d="M 182 327 Q 193 342 182 357" stroke-width="3.5" />
+
+    <path d="M 255 329 Q 265 342 255 355" stroke-width="3.5" />
+    <path d="M 272 325 Q 285 342 272 359" stroke-width="3.5" />
+
+    <path d="M 365 329 Q 375 342 365 355" stroke-width="3.5" />
+    <path d="M 382 325 Q 395 342 382 359" stroke-width="3.5" />
+
+    <path d="M 485 329 Q 495 342 485 355" stroke-width="3.5" />
+    <path d="M 502 325 Q 515 342 502 359" stroke-width="3.5" />
+
+    <path d="M 605 329 Q 615 342 605 355" stroke-width="3.5" />
+    <path d="M 622 325 Q 635 342 622 359" stroke-width="3.5" />
+
+    <path d="M 725 329 Q 735 342 725 355" stroke-width="3.5" />
+    <path d="M 742 325 Q 755 342 742 359" stroke-width="3.5" />
+
+    <path d="M 845 329 Q 855 342 845 355" stroke-width="3.5" />
+    <path d="M 862 325 Q 875 342 862 359" stroke-width="3.5" />
+
+    <path d="M 960 328 Q 972 342 960 356" stroke-width="4" />
+    <path d="M 980 324 Q 995 342 980 360" stroke-width="4" />
+    <path d="M 1002 322 Q 1020 342 1002 362" stroke-width="4.5" />
+    
+    <path d="M 1026 320 Q 1046 342 1026 364" stroke-width="4.5" />
+    <path d="M 1044 342 L 1068 342 M 1057 334 L 1069 342 L 1057 350" stroke-width="4" />
+  </g>
+
+  
+  <g transform="translate(150, 412)">
+    
+    <rect x="0" y="0" width="320" height="62" rx="22" ry="22" fill="#ead8fa" filter="url(#crayon-fill)" />
+    <rect x="0" y="0" width="320" height="62" rx="22" ry="22" class="ink-thick" filter="url(#hand-drawn)" />
+
+    
+    <g transform="translate(38, 33)">
+      
+      <rect x="-4" y="-23" width="8" height="5" rx="1" fill="#8a4fbf" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="11" y1="-17" x2="15" y2="-21" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      
+      <circle cx="0" cy="0" r="17" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <path d="M 0 0 L 0 -13 A 13 13 0 0 1 11 -6 Z" fill="#c79ef0" />
+      <line x1="0" y1="0" x2="10" y2="-6" stroke="#8a4fbf" stroke-width="3" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="2.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <text x="70" y="40" font-size="26" class="text-label">聲音：約 5 秒</text>
+  </g>
+
+  
+  <g transform="translate(765, 414)">
+    <rect x="0" y="0" width="380" height="58" rx="20" ry="20" fill="#dff0d8" filter="url(#crayon-fill)" />
+    <rect x="0" y="0" width="380" height="58" rx="20" ry="20" class="ink-thick" filter="url(#hand-drawn)" />
+    <text x="190" y="37" font-size="22" text-anchor="middle" class="text-label">聲音每秒大約走 343 公尺</text>
+  </g>
+</svg>
