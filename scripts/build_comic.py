@@ -1,0 +1,111 @@
+"""Build self-contained comic SVGs: a raster page with speech bubbles overlaid as text.
+
+The site shows images through <img>, which blocks external references and web
+fonts, so the raster is embedded as a data URI and the text uses system fonts.
+
+Usage: python3 scripts/build_comic.py <spec.json>...   (writes <spec>.svg)
+"""
+import base64
+import json
+import math
+import sys
+from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
+
+FONT_STACK = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'
+NO_LINE_START = set('，。、？！」』）：；…—,.?!)')
+PAD = 16
+MAX_SIZE, MIN_SIZE = 26, 22
+LEADING = 1.3
+MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}
+STROKE = 'stroke="#222" stroke-width="3" stroke-linejoin="round"'
+
+
+def wrap(text: str, per_line: int) -> list[str]:
+    """Break CJK text by character; a punctuation mark never starts a line (it hangs instead)."""
+    per_line = max(per_line, 1)
+    lines, i = [], 0
+    while i < len(text):
+        j = min(i + per_line, len(text))
+        while j < len(text) and text[j] in NO_LINE_START:
+            j += 1
+        lines.append(text[i:j])
+        i = j
+    return lines
+
+
+def fit(text: str, w: float, h: float) -> tuple[int, list[str]]:
+    for size in range(MAX_SIZE, MIN_SIZE - 1, -1):
+        lines = wrap(text, math.floor((w - 2 * PAD) / size))
+        if len(lines) * size * LEADING <= h - 2 * PAD:
+            return size, lines
+    return MIN_SIZE, wrap(text, math.floor((w - 2 * PAD) / MIN_SIZE))
+
+
+def _tail(box, tail, shape):
+    x, y, w, h = box
+    cx, cy = x + w / 2, y + h / 2
+    tx, ty = tail
+    if shape == 'cloud':
+        circles = []
+        for k, r in ((0.55, 12), (0.75, 8), (0.92, 5)):
+            px = cx + (tx - cx) * k if not (x <= tx <= x + w and y <= ty <= y + h) else tx
+            py = cy + (ty - cy) * k
+            circles.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="#fff" {STROKE}/>')
+        return '', ''.join(circles)
+    # Triangle whose base sits inside the box, so the bubble's fill hides it.
+    ang = math.atan2(ty - cy, tx - cx)
+    nx, ny = -math.sin(ang), math.cos(ang)
+    half = min(w, h) * 0.12
+    bx, by = cx + (tx - cx) * 0.2, cy + (ty - cy) * 0.2
+    pts = f'{bx + nx * half:.1f},{by + ny * half:.1f} {tx:.1f},{ty:.1f} {bx - nx * half:.1f},{by - ny * half:.1f}'
+    return pts, ''
+
+
+def bubble_svg(b: dict) -> str:
+    x, y, w, h = b['box']
+    shape = b.get('shape', 'round')
+    rx = min(w, h) * (0.5 if shape == 'cloud' else 0.35)
+    rect = f'x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx:.1f}"'
+    tri, extra = _tail(b['box'], b['tail'], shape) if b.get('tail') else ('', '')
+    parts = [f'<rect {rect} fill="#fff" {STROKE}/>']
+    if tri:
+        parts += [f'<polygon points="{tri}" fill="#fff" {STROKE}/>', f'<polygon points="{tri}" fill="#fff"/>']
+    parts.append(f'<rect {rect} fill="#fff"/>')
+    parts.append(extra)
+    size, lines = fit(b['text'], w, h)
+    cx = x + w / 2
+    top = y + h / 2 - (len(lines) - 1) * size * LEADING / 2 + size * 0.35
+    spans = ''.join(f'<tspan x="{cx:.1f}" y="{top + i * size * LEADING:.1f}">{escape(line)}</tspan>'
+                    for i, line in enumerate(lines))
+    parts.append(f'<text font-family={quoteattr(FONT_STACK)} font-size="{size}" fill="#111" '
+                 f'text-anchor="middle">{spans}</text>')
+    label = escape(b.get('speaker', ''))
+    return f'<g><title>{label}</title>{"".join(parts)}</g>'
+
+
+def build_svg(spec: dict, base_dir: Path) -> str:
+    img = Path(base_dir) / spec['image']
+    if not img.is_file():
+        raise FileNotFoundError(img)
+    mime = MIME[img.suffix.lower()]
+    data = base64.b64encode(img.read_bytes()).decode('ascii')
+    w, h = spec['width'], spec['height']
+    bubbles = ''.join(bubble_svg(b) for b in spec.get('bubbles', []))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
+            f'<image href="data:{mime};base64,{data}" x="0" y="0" width="{w}" height="{h}"/>'
+            f'{bubbles}</svg>\n')
+
+
+def main(argv: list[str]) -> int:
+    for arg in argv:
+        path = Path(arg)
+        spec = json.loads(path.read_text(encoding='utf-8'))
+        out = path.with_suffix('.svg')
+        out.write_text(build_svg(spec, path.parent), encoding='utf-8')
+        print(out)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
