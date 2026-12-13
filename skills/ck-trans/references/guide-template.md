@@ -11,6 +11,7 @@ Rules
 - Bracketed notes in the source such as `[Captions inside the picture, in order: "..." / "..."]` and `[The picture below shows ...]` are NOT part of the printed text flow: they give you the text printed inside the picture. Convert each caption into its own italic line placed right BEFORE the image line, in the same order, e.g. `*她的電動牙刷在浴室裡。*`. Do not output the bracket note itself.
 - First occurrence of a key term in the whole book may carry the English in parentheses, e.g. 電子裝置（electronic device）; later mentions Chinese only. Because chapters are translated separately, add the English in parentheses at the first mention within each chapter only for the bold-worthy vocabulary: 桌上型電腦、筆記型電腦、觸控板、應用程式、圖示、平板電腦、觸控螢幕、網際網路、智慧型手機、網路、電子郵件、密碼、遊戲主機、捲動、滑動. Use **bold** for these defined vocabulary words at the place where the book defines them ("It is called a desktop computer", "These small pictures are called icons", "Programs are also called applications", etc.).
 - Keep the story simple. Do not add explanations or teacher notes. Do not invent anything.
+- Banned (the repo's `zhtw-mcp lint` rejects them): the double em dash `——` and 「至關重要」. An English em dash becomes ，／：／（） or two sentences; "crucial / vital / essential" becomes 非常重要、很關鍵、不可或缺 or a rewrite.
 - Keep numbers/dates exactly: June 2 -> 6月2日.
 
 Glossary (use consistently)
@@ -25,7 +26,7 @@ The PDF text arrives flat. Rebuild the page structure in Markdown instead of cop
 - Objectives, materials, vocabulary entries, answers and steps are `- ` bullets (nest with two spaces, e.g. the example sentence under its vocabulary word). One `✓` per objective: drop duplicated glyphs (`✓ ✓`), stray bullets (`•`) and repeated labels left by the PDF (a lone `AP 1.2` line after it was already named).
 - Vocabulary: `**中文（english）**，名詞：定義。（第18頁）`, the example sentence and inflected forms on a nested bullet.
 - Student-reader text quoted in the lesson is a `> ` blockquote (keep its subheads in bold inside the quote; a blank `>` line between paragraphs).
-- Teaching-prompt labels are bold with English, followed by an em dash: `**核心詞彙（CORE VOCABULARY）——**`, `**輔助說明（SUPPORT）——**`, `**字面理解題（LITERAL）——**`, `**推論題（INFERENTIAL）——**`, `**評估題（EVALUATIVE）——**`; the expected answers follow as `- ` bullets.
+- Teaching-prompt labels are bold with English, followed by a full-width colon (never `——`): `**核心詞彙（CORE VOCABULARY）：**`, `**輔助說明（SUPPORT）：**`, `**字面理解題（LITERAL）：**`, `**推論題（INFERENTIAL）：**`, `**評估題（EVALUATIVE）：**`; the expected answers follow as `- ` bullets.
 - Page markers from the reader margin become bold lines such as `**第18頁**`; captions or text printed in a picture become `（圖說：……）` / `（圖上文字：……）` lines.
 - Tables (pacing guides, answer keys) stay Markdown tables.
 

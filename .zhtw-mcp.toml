@@ -1,0 +1,9 @@
+# zhtw-mcp project config (https://github.com/sysprog21/zhtw-mcp).
+# Gate for translated books: run `zhtw-mcp lint <book>.md`; any error fails.
+# Enabled families: punctuation, quotes, ai. The banned 「——」 and 「至關重要」
+# are ai_filler rules in the global ~/.config/zhtw-mcp/overrides.json
+# (versioned in ~/.config/config). Vocabulary (spelling) and translationese
+# stay off: too many false positives on history and science prose.
+content_type = "markdown"
+max_errors = 0
+off = ["spelling", "casing", "spacing", "colon", "dunhao", "range", "variant", "ellipsis", "grammar", "translationese", "rhythm"]
