@@ -1,0 +1,567 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" role="img" aria-label="再生和非再生資源比較圖：再生資源補回來的速度比用掉的快；非再生資源需要幾百萬年形成，卻很快就會燒完。">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.55
+        0 0 0 0 0.45
+        0 0 0 0 0.35
+        0 0 0 0.08 0" in="grain" result="tintedGrain" />
+    </filter>
+
+    
+    <clipPath id="clip-top-cylinder">
+      <rect x="918" y="48" width="80" height="195" rx="6" />
+    </clipPath>
+    <clipPath id="clip-bottom-cylinder">
+      <rect x="918" y="321" width="80" height="195" rx="6" />
+    </clipPath>
+
+    <style>
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        fill: #4a3b2f;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .sub-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        fill: #4a3b2f;
+        font-weight: 600;
+      }
+
+      /* 上條（10秒一輪，每段動作後停 0.5 秒 = 5%） */
+      @keyframes axe-chop {
+        0%, 5%   { transform: rotate(0deg); }
+        10%      { transform: rotate(-38deg); }
+        16%      { transform: rotate(18deg); }
+        20%, 25% { transform: rotate(0deg); }
+        100%     { transform: rotate(0deg); }
+      }
+
+      @keyframes tree-fall {
+        0%, 14%  { transform: rotate(0deg) scale(1); opacity: 1; }
+        20%, 25% { transform: rotate(68deg) scale(0.85); opacity: 0; }
+        70%, 82% { transform: rotate(0deg) scale(0.2); opacity: 0; }
+        92%, 100%{ transform: rotate(0deg) scale(1); opacity: 1; }
+      }
+
+      @keyframes logs-appear {
+        0%, 14%  { transform: scale(0.75); opacity: 0.35; }
+        20%, 65% { transform: scale(1); opacity: 1; }
+        75%, 100%{ transform: scale(0.75); opacity: 0.35; }
+      }
+
+      @keyframes sapling-grow {
+        0%, 25%  { transform: scale(0.42); }
+        65%, 70% { transform: scale(1.06); }
+        90%, 95% { transform: scale(0.42); }
+        100%     { transform: scale(0.42); }
+      }
+
+      @keyframes renew-level-cycle {
+        0%, 12%  { transform: scaleY(1); }
+        20%, 25% { transform: scaleY(0.82); }
+        65%, 70% { transform: scaleY(1.02); }
+        95%, 100%{ transform: scaleY(1); }
+      }
+
+      @keyframes sun-spin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* 下條（10秒一輪，每段動作後停 0.5 秒 = 5%） */
+      @keyframes static-coal-hide {
+        0%, 100% { opacity: 0; }
+      }
+
+      @keyframes coal-feed-1 {
+        0%       { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        18%      { transform: translate(112px, -28px) scale(0.85); opacity: 1; }
+        20%, 75% { transform: translate(125px, -24px) scale(0.4); opacity: 0; }
+        88%, 100%{ transform: translate(0px, 0px) scale(1); opacity: 1; }
+      }
+
+      @keyframes coal-feed-2 {
+        0%, 25%  { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        43%      { transform: translate(126px, -34px) scale(0.85); opacity: 1; }
+        45%, 75% { transform: translate(138px, -30px) scale(0.4); opacity: 0; }
+        90%, 100%{ transform: translate(0px, 0px) scale(1); opacity: 1; }
+      }
+
+      @keyframes coal-feed-3 {
+        0%, 50%  { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        68%      { transform: translate(140px, -24px) scale(0.85); opacity: 1; }
+        70%, 75% { transform: translate(152px, -20px) scale(0.4); opacity: 0; }
+        92%, 100%{ transform: translate(0px, 0px) scale(1); opacity: 1; }
+      }
+
+      @keyframes flame-burn {
+        0%, 100% { transform: scale(1, 1); }
+        16%, 20% { transform: scale(1.18, 1.28); }
+        25%      { transform: scale(0.96, 0.94); }
+        41%, 45% { transform: scale(1.2, 1.32); }
+        50%      { transform: scale(0.96, 0.94); }
+        66%, 70% { transform: scale(1.22, 1.35); }
+        75%, 95% { transform: scale(0.92, 0.9); }
+      }
+
+      @keyframes smoke-puff {
+        0%, 15%  { transform: translate(0px, 0px) scale(0.7); opacity: 0.3; }
+        22%, 47%, 72% { transform: translate(8px, -18px) scale(1.15); opacity: 0.85; }
+        32%, 57%, 82% { transform: translate(16px, -34px) scale(1.35); opacity: 0; }
+        100%     { transform: translate(0px, 0px) scale(0.7); opacity: 0.3; }
+      }
+
+      /* 靜止時 rect 預設 height=97（即 50% 一半水位）；播放時從 1.7（85%）一格一格降到 0.36（18%） */
+      @keyframes nonrenew-drop {
+        0%, 4%   { transform: scaleY(1.72); }
+        20%, 25% { transform: scaleY(1.30); }
+        45%, 50% { transform: scaleY(0.88); }
+        70%, 75% { transform: scaleY(0.36); }
+        92%, 100%{ transform: scaleY(1.72); }
+      }
+
+      @keyframes stopwatch-fast {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      @keyframes clock-slow {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .anim-axe {
+        transform-origin: 334px 186px;
+        animation: axe-chop 10s ease-in-out infinite;
+      }
+      .anim-chop-tree {
+        transform-origin: 256px 224px;
+        animation: tree-fall 10s ease-in-out infinite;
+      }
+      .anim-logs {
+        transform-origin: 300px 236px;
+        animation: logs-appear 10s ease-in-out infinite;
+      }
+      /* 靜止預設 scale(0.86) 讓小樹苗完整呈現；動畫開始後從 0.42 長大到 1.06 */
+      .anim-sapling {
+        transform: scale(0.86);
+        transform-origin: 425px 245px;
+        animation: sapling-grow 10s ease-in-out infinite;
+      }
+      .anim-renew-level {
+        transform-origin: 958px 243px;
+        animation: renew-level-cycle 10s ease-in-out infinite;
+      }
+      .anim-sun-rays {
+        transform-origin: 785px 62px;
+        animation: sun-spin 24s linear infinite;
+      }
+      .anim-static-coal {
+        animation: static-coal-hide 10s linear infinite;
+      }
+      .anim-coal-1 {
+        animation: coal-feed-1 10s ease-in-out infinite;
+      }
+      .anim-coal-2 {
+        animation: coal-feed-2 10s ease-in-out infinite;
+      }
+      .anim-coal-3 {
+        animation: coal-feed-3 10s ease-in-out infinite;
+      }
+      .anim-flame {
+        transform-origin: 638px 488px;
+        animation: flame-burn 10s ease-in-out infinite;
+      }
+      .anim-smoke {
+        transform-origin: 655px 322px;
+        animation: smoke-puff 10s ease-out infinite;
+      }
+      .anim-nonrenew-level {
+        transform-origin: 958px 516px;
+        animation: nonrenew-drop 10s ease-in-out infinite;
+      }
+      .anim-stopwatch {
+        transform-origin: 786px 402px;
+        animation: stopwatch-fast 2s linear infinite;
+      }
+      .anim-clock {
+        transform-origin: 362px 402px;
+        animation: clock-slow 60s linear infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" filter="url(#paper-grain)" pointer-events="none" />
+
+  
+  
+  
+  <g id="top-strip">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="27" y="17" width="368" height="42" rx="21" fill="#cde4b5" />
+      <rect x="24" y="14" width="368" height="42" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="208" y="42" text-anchor="middle" font-size="21" class="label-text">再生資源（renewable resource）</text>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 65 245 L 67 175 L 77 175 L 79 245 Z" fill="#8d6346" />
+      <path d="M 63 245 L 65 175 L 75 175 L 77 245 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <circle cx="72" cy="144" r="35" fill="#7ab356" />
+      <circle cx="69" cy="141" r="35" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <path d="M 124 245 L 127 152 L 139 152 L 142 245 Z" fill="#8d6346" />
+      <path d="M 122 245 L 125 152 L 137 152 L 140 245 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <path d="M 92 128 C 88 95, 118 74, 136 76 C 158 74, 182 96, 176 128 C 180 152, 156 166, 134 164 C 110 166, 88 150, 92 128 Z" fill="#6da34d" />
+      <path d="M 89 125 C 85 92, 115 71, 133 73 C 155 71, 179 93, 173 125 C 177 149, 153 163, 131 161 C 107 163, 85 147, 89 125 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <path d="M 186 245 L 188 172 L 198 172 L 200 245 Z" fill="#8d6346" />
+      <path d="M 184 245 L 186 172 L 196 172 L 198 245 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <circle cx="194" cy="142" r="36" fill="#8bc34a" />
+      <circle cx="191" cy="139" r="36" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <path d="M 48 246 Q 130 242, 214 246" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 247 245 L 249 223 L 265 223 L 267 245 Z" fill="#a67553" />
+      <path d="M 245 245 L 247 223 L 263 223 L 265 245 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <ellipse cx="255" cy="223" rx="9" ry="3.5" fill="#f2d8b3" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <g class="anim-chop-tree">
+        <path d="M 250 222 L 251 162 L 262 162 L 263 222 Z" fill="#8d6346" />
+        <path d="M 248 222 L 249 162 L 260 162 L 261 222 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="257" cy="133" r="34" fill="#7ab356" />
+        <circle cx="254" cy="130" r="34" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      </g>
+
+      
+      <g class="anim-logs">
+        
+        <rect x="276" y="232" width="26" height="12" rx="5" fill="#a67553" stroke="#4a3b2f" stroke-width="3" />
+        <circle cx="298" cy="238" r="5" fill="#f2d8b3" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <rect x="296" y="232" width="26" height="12" rx="5" fill="#8d6346" stroke="#4a3b2f" stroke-width="3" />
+        <circle cx="318" cy="238" r="5" fill="#f2d8b3" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <rect x="286" y="220" width="26" height="12" rx="5" fill="#b5835a" stroke="#4a3b2f" stroke-width="3" />
+        <circle cx="308" cy="226" r="5" fill="#f2d8b3" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 343 222 L 341 244 M 357 222 L 359 244" stroke="#d99b72" stroke-width="6" stroke-linecap="round" />
+      <ellipse cx="339" cy="245" rx="6" ry="3.5" fill="#5c534e" stroke="#4a3b2f" stroke-width="2.5" />
+      <ellipse cx="361" cy="245" rx="6" ry="3.5" fill="#5c534e" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 338 208 L 362 208 L 365 224 L 352 224 L 350 218 L 348 224 L 335 224 Z" fill="#c9b18a" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+
+      
+      <path d="M 337 180 C 337 175, 363 175, 363 180 L 365 209 L 335 209 Z" fill="#5b9aa9" />
+      <path d="M 335 179 C 335 174, 361 174, 361 179 L 363 208 L 333 208 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+      
+      <circle cx="350" cy="158" r="18" fill="#d99b72" />
+      <circle cx="348" cy="157" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 331 154 C 328 139, 342 132, 353 134 C 365 135, 371 144, 367 155 C 363 147, 354 145, 346 146 C 339 147, 334 150, 331 154 Z" fill="#3a2921" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <circle cx="342" cy="157" r="2" fill="#4a3b2f" />
+      <circle cx="354" cy="157" r="2" fill="#4a3b2f" />
+      <path d="M 344 164 Q 348 168, 352 164" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+      
+      <g class="anim-axe">
+        <path d="M 334 186 L 315 196" stroke="#d99b72" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 317 204 L 306 177" stroke="#8d6346" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M 307 180 L 295 176 L 297 187 L 309 185 Z" fill="#9aa5ab" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+      </g>
+
+      
+      <path d="M 363 186 L 383 198" stroke="#d99b72" stroke-width="5.5" stroke-linecap="round" />
+      <circle cx="385" cy="199" r="3.5" fill="#d99b72" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 404 246 Q 425 241, 446 246" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <g class="anim-sapling">
+        <path d="M 423 244 L 423 182 L 429 182 L 429 244 Z" fill="#8d6346" stroke="#4a3b2f" stroke-width="3" />
+        
+        <path d="M 423 214 C 408 208, 404 196, 415 194 C 422 193, 424 204, 423 214 Z" fill="#8bc34a" stroke="#4a3b2f" stroke-width="3" />
+        <path d="M 429 208 C 444 202, 448 190, 437 188 C 430 187, 428 198, 429 208 Z" fill="#8bc34a" stroke="#4a3b2f" stroke-width="3" />
+        
+        <circle cx="427" cy="166" r="26" fill="#7ab356" />
+        <circle cx="425" cy="164" r="26" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      </g>
+
+      
+      <path d="M 465 224 L 465 174 M 456 184 L 465 172 L 474 184" fill="none" stroke="#2e6b34" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <rect x="546" y="42" width="188" height="42" rx="21" fill="#f7e6b5" />
+      <rect x="543" y="39" width="188" height="42" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M 733 60 L 746 60" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+      
+      <g class="anim-sun-rays">
+        <line x1="785" y1="16" x2="785" y2="25" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="785" y1="99" x2="785" y2="108" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="739" y1="62" x2="748" y2="62" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="822" y1="62" x2="831" y2="62" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="753" y1="30" x2="760" y2="37" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="810" y1="87" x2="817" y2="94" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="817" y1="30" x2="810" y2="37" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="760" y1="87" x2="753" y2="94" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+      <circle cx="787" cy="64" r="28" fill="#f6b93b" />
+      <circle cx="785" cy="62" r="28" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+    </g>
+    <text x="637" y="66" text-anchor="middle" font-size="18" class="label-text">太陽每天都會升起</text>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 522 156 L 824 156 M 812 147 L 826 156 L 812 165" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="532" y1="146" x2="532" y2="164" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="625" y1="149" x2="625" y2="162" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="718" y1="149" x2="718" y2="162" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="802" y1="146" x2="802" y2="164" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+      
+      <rect x="537" y="191" width="276" height="44" rx="22" fill="#e1f0d1" />
+      <rect x="534" y="188" width="276" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="532" y="139" text-anchor="middle" font-size="14" class="sub-text">1年</text>
+    <text x="625" y="139" text-anchor="middle" font-size="14" class="sub-text">10年</text>
+    <text x="718" y="139" text-anchor="middle" font-size="14" class="sub-text">20年</text>
+    <text x="802" y="139" text-anchor="middle" font-size="14" class="sub-text">30年</text>
+    <text x="672" y="217" text-anchor="middle" font-size="19" class="label-text">幾年～幾十年就長回來</text>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <rect x="918" y="48" width="80" height="195" rx="6" fill="#edf6f8" />
+      
+      <g clip-path="url(#clip-top-cylinder)">
+        <g class="anim-renew-level">
+          <rect x="918" y="88" width="80" height="155" fill="#7ab356" />
+          <line x1="918" y1="88" x2="998" y2="88" stroke="#4a3b2f" stroke-width="3" />
+        </g>
+      </g>
+      
+      <rect x="918" y="48" width="80" height="195" rx="6" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      <line x1="910" y1="48" x2="1006" y2="48" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="908" y1="243" x2="1008" y2="243" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+      
+      <line x1="918" y1="97" x2="938" y2="97" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="918" y1="145" x2="946" y2="145" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="918" y1="194" x2="938" y2="194" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      
+      <path d="M 1052 175 L 1118 175 M 1061 167 L 1050 175 L 1061 183 M 1109 167 L 1120 175 L 1109 183" fill="none" stroke="#2e6b34" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="1085" y="114" text-anchor="middle" font-size="23" class="label-text">庫存</text>
+    <text x="1085" y="148" text-anchor="middle" font-size="18" class="label-text" style="fill:#2e6b34;">保持差不多</text>
+  </g>
+
+  
+  
+  
+  <path d="M 24 280 Q 320 278, 600 280 T 1176 280" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-dasharray="12 9" stroke-linecap="round" filter="url(#hand-ink)" />
+
+  
+  
+  
+  <g id="bottom-strip">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="27" y="297" width="416" height="42" rx="21" fill="#f5d3a8" />
+      <rect x="24" y="294" width="416" height="42" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="232" y="322" text-anchor="middle" font-size="20" class="label-text">非再生資源（nonrenewable resource）</text>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 38 352 L 266 352 L 266 392 Q 152 388, 38 392 Z" fill="#deb887" />
+      
+      <path d="M 38 392 Q 152 388, 266 392 L 266 434 Q 152 438, 38 434 Z" fill="#bc8f6f" />
+      
+      <path d="M 38 434 Q 152 438, 266 434 L 266 470 Q 152 466, 38 470 Z" fill="#2b282c" />
+      
+      <path d="M 52 447 L 95 447 M 202 453 L 248 453 M 64 459 L 102 459" stroke="#575259" stroke-width="2.5" stroke-linecap="round" />
+      
+      <path d="M 38 470 Q 152 466, 266 470 L 266 520 L 38 520 Z" fill="#8a796d" />
+
+      
+      <path d="M 38 392 Q 152 388, 266 392" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 38 434 Q 152 438, 266 434" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 38 470 Q 152 466, 266 470" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="38" y="352" width="228" height="168" rx="8" fill="none" stroke="#4a3b2f" stroke-width="4" />
+
+      
+      <rect x="114" y="438" width="76" height="27" rx="13" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="152" y="458" text-anchor="middle" font-size="17" class="label-text">煤層</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <circle cx="364" cy="404" r="34" fill="#fffdf7" />
+      <circle cx="362" cy="402" r="34" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <line x1="362" y1="373" x2="362" y2="379" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="362" y1="425" x2="362" y2="431" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="333" y1="402" x2="339" y2="402" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="385" y1="402" x2="391" y2="402" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      
+      <line x1="362" y1="402" x2="377" y2="402" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <g class="anim-clock">
+        <line x1="362" y1="402" x2="362" y2="381" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+      <circle cx="362" cy="402" r="3.5" fill="#4a3b2f" />
+
+      
+      <rect x="283" y="455" width="164" height="44" rx="22" fill="#efe2d0" />
+      <rect x="280" y="452" width="164" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="362" y="481" text-anchor="middle" font-size="18" class="label-text">形成要幾百萬年</text>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 456 502 L 548 502" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+      
+      <path d="M 464 500 L 470 482 L 488 480 L 494 499 Z" fill="#2b282c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 490 500 L 497 481 L 516 483 L 520 500 Z" fill="#3a363b" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 516 500 L 522 484 L 538 486 L 542 500 Z" fill="#2b282c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+
+      
+      <path d="M 518 446 Q 546 434, 574 446 M 564 437 L 576 447 L 561 452" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <g class="anim-static-coal">
+        <path d="M 538 446 L 544 434 L 558 435 L 560 447 Z" fill="#2b282c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      </g>
+
+      
+      <g class="anim-coal-1">
+        <path d="M 476 480 L 483 464 L 501 465 L 505 480 Z" fill="#2b282c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      </g>
+      <g class="anim-coal-2">
+        <path d="M 502 481 L 509 465 L 526 467 L 529 482 Z" fill="#3a363b" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      </g>
+      <g class="anim-coal-3">
+        <path d="M 489 464 L 496 449 L 513 450 L 516 465 Z" fill="#2b282c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      </g>
+
+      
+      
+      <rect x="646" y="334" width="24" height="36" rx="3" fill="#6b625d" />
+      <rect x="644" y="332" width="24" height="36" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <g class="anim-smoke">
+        <circle cx="656" cy="316" r="10" fill="#b8b0a8" stroke="#4a3b2f" stroke-width="2.5" />
+        <circle cx="668" cy="303" r="12" fill="#cbc4bd" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+
+      
+      <rect x="585" y="368" width="110" height="136" rx="12" fill="#cc6b49" />
+      <rect x="582" y="365" width="110" height="136" rx="12" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      
+      <path d="M 594 388 L 622 388 M 646 396 L 676 396 M 594 410 L 614 410" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+      
+      <path d="M 603 501 L 603 446 C 603 422, 671 422, 671 446 L 671 501 Z" fill="#2b2422" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <g class="anim-flame">
+        <path d="M 614 497 C 610 474, 624 456, 632 444 C 635 456, 642 454, 646 438 C 658 454, 666 474, 660 497 Z" fill="#f26430" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+        <path d="M 624 497 C 622 482, 631 468, 638 458 C 646 468, 653 482, 649 497 Z" fill="#f6b93b" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <rect x="780" y="357" width="12" height="11" rx="2" fill="#9aa5ab" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 808 372 L 815 365" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <circle cx="788" cy="404" r="32" fill="#fffdf7" />
+      <circle cx="786" cy="402" r="32" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <line x1="786" y1="375" x2="786" y2="381" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="786" y1="423" x2="786" y2="429" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="759" y1="402" x2="765" y2="402" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="807" y1="402" x2="813" y2="402" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      
+      <g class="anim-stopwatch">
+        <line x1="786" y1="402" x2="786" y2="379" stroke="#b03a2e" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+      <circle cx="786" cy="402" r="3.5" fill="#4a3b2f" />
+
+      
+      <rect x="709" y="455" width="160" height="44" rx="22" fill="#f9d6cf" />
+      <rect x="706" y="452" width="160" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="786" y="481" text-anchor="middle" font-size="18" class="label-text">燒掉只要幾分鐘</text>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <rect x="918" y="321" width="80" height="195" rx="6" fill="#edf6f8" />
+      
+      <g clip-path="url(#clip-bottom-cylinder)">
+        <g class="anim-nonrenew-level">
+          <rect x="918" y="419" width="80" height="97" fill="#3d3532" />
+          <line x1="918" y1="419" x2="998" y2="419" stroke="#4a3b2f" stroke-width="3" />
+        </g>
+      </g>
+      
+      <rect x="918" y="321" width="80" height="195" rx="6" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      <line x1="910" y1="321" x2="1006" y2="321" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="908" y1="516" x2="1008" y2="516" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+      
+      <line x1="918" y1="370" x2="938" y2="370" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="918" y1="419" x2="948" y2="419" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="918" y1="467" x2="938" y2="467" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      
+      <path d="M 1085 434 L 1085 474 M 1075 463 L 1085 476 L 1095 463" fill="none" stroke="#b03a2e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="1085" y="387" text-anchor="middle" font-size="23" class="label-text">庫存</text>
+    <text x="1085" y="421" text-anchor="middle" font-size="18" class="label-text" style="fill:#b03a2e;">越來越少</text>
+  </g>
+
+  
+  
+  
+  <g filter="url(#hand-ink)">
+    <rect x="213" y="544" width="780" height="44" rx="22" fill="#f7e6b5" />
+    <rect x="210" y="541" width="780" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="571" text-anchor="middle" font-size="22" class="label-text">關鍵：補回來的速度，比用掉的速度快還是慢？</text>
+</svg>

@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="這些東西都是石油做的：原油可以製成凡士林、煤油燈、塑膠叉子和餐盒、尼龍背包、籃球（合成橡膠）以及汽油（給車子）">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="3" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.82
+        0 0 0 0 0.76
+        0 0 0 0 0.65
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="textured" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="textured" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobble-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="8" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="600" y="45" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="32" font-weight="800" fill="#4a3b2f" letter-spacing="2">這些東西都是石油做的</text>
+  <path d="M 415 56 Q 600 61 785 55" fill="none" stroke="#c88a4b" stroke-width="4" stroke-linecap="round" filter="url(#wobble-ink)" />
+
+  
+  <g fill="none" stroke="#6e533e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+    
+    <path d="M 526 226 Q 435 182 346 146" />
+    <path d="M 358 142 L 343 145 L 352 157" />
+
+    
+    <path d="M 520 264 Q 415 268 308 266" />
+    <path d="M 319 259 L 306 266 L 319 273" />
+
+    
+    <path d="M 526 302 Q 442 350 358 394" />
+    <path d="M 365 382 L 356 395 L 371 395" />
+
+    
+    <path d="M 674 226 Q 765 182 854 146" />
+    <path d="M 848 157 L 857 145 L 842 142" />
+
+    
+    <path d="M 680 264 Q 785 268 892 266" />
+    <path d="M 881 273 L 894 266 L 881 259" />
+
+    
+    <path d="M 674 302 Q 758 350 842 394" />
+    <path d="M 829 395 L 844 395 L 835 382" />
+  </g>
+
+  
+  <g id="center-crude-oil">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 550 186 L 550 314 C 550 324 654 324 654 314 L 654 186 Z" fill="#634028" />
+      <path d="M 552 186 L 552 313 C 552 318 585 321 585 313 L 585 186 Z" fill="#7c5236" opacity="0.7" />
+      <ellipse cx="602" cy="186" rx="52" ry="13" fill="#7c5338" />
+      
+      <path d="M 600 238 C 600 238 587 254 587 263 C 587 271 593 277 600 277 C 607 277 613 271 613 263 C 613 254 600 238 600 238 Z" fill="#3a2416" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+      <path d="M 548 186 L 548 313 C 548 323 652 323 652 313 L 652 186" />
+      <ellipse cx="600" cy="186" rx="52" ry="13" />
+      
+      <ellipse cx="626" cy="185" rx="8" ry="3.5" fill="#4a3b2f" />
+      
+      <path d="M 545 226 C 545 234 655 234 655 226" stroke-width="4.5" />
+      <path d="M 545 282 C 545 290 655 290 655 282" stroke-width="4.5" />
+      
+      <path d="M 600 238 C 600 238 587 254 587 263 C 587 271 593 277 600 277 C 607 277 613 271 613 263 C 613 254 600 238 600 238 Z" stroke-width="3" />
+    </g>
+
+    
+    <rect x="488" y="334" width="224" height="44" rx="20" ry="20" fill="#f2e3c6" stroke="#4a3b2f" stroke-width="3.5" filter="url(#wobble-ink)" />
+    <text x="600" y="363" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">原油（crude oil）</text>
+  </g>
+
+  
+  <g id="item-vaseline">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="200" y="96" width="72" height="46" rx="10" fill="#b6d8e4" />
+      
+      <rect x="205" y="106" width="62" height="31" rx="6" fill="#f7edd6" />
+      
+      <rect x="197" y="79" width="78" height="18" rx="6" fill="#5386b0" />
+      
+      <rect x="214" y="111" width="44" height="20" rx="3" fill="#4f82ad" opacity="0.85" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+      <rect x="199" y="95" width="72" height="46" rx="10" />
+      <rect x="196" y="78" width="78" height="18" rx="6" />
+      
+      <line x1="210" y1="81" x2="210" y2="93" stroke-width="2.5" />
+      <line x1="223" y1="81" x2="223" y2="93" stroke-width="2.5" />
+      <line x1="236" y1="81" x2="236" y2="93" stroke-width="2.5" />
+      <line x1="249" y1="81" x2="249" y2="93" stroke-width="2.5" />
+      <line x1="261" y1="81" x2="261" y2="93" stroke-width="2.5" />
+      
+      <rect x="213" y="110" width="44" height="20" rx="3" stroke-width="2.5" />
+    </g>
+
+    
+    <rect x="176" y="150" width="118" height="40" rx="18" ry="18" fill="#f5ead4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="235" y="177" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">凡士林</text>
+  </g>
+
+  
+  <g id="item-kerosene-lamp">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 171 214 L 199 214 C 204 232 211 244 202 260 L 168 260 C 159 244 166 232 171 214 Z" fill="#e2f1f5" />
+      
+      <path d="M 185 227 C 185 227 177 240 177 247 C 177 253 181 256 185 256 C 189 256 193 253 193 247 C 193 240 185 227 185 227 Z" fill="#f29b27" />
+      <path d="M 185 237 C 185 237 181 245 181 249 C 181 252 183 254 185 254 C 187 254 189 252 189 249 C 189 245 185 237 185 237 Z" fill="#ffe26a" />
+      
+      <rect x="169" y="259" width="32" height="9" rx="3" fill="#c78832" />
+      <ellipse cx="185" cy="279" rx="28" ry="12" fill="#de9e3c" />
+      <rect x="165" y="289" width="40" height="7" rx="3" fill="#b87a28" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+      
+      <path d="M 170 213 L 200 213 C 205 232 212 244 202 259 L 168 259 C 158 244 165 232 170 213 Z" />
+      
+      <path d="M 185 228 C 185 228 178 240 178 247 C 178 252 181 255 185 255 C 189 255 192 252 192 247 C 192 240 185 228 185 228 Z" stroke-width="2.5" />
+      
+      <rect x="169" y="259" width="32" height="8" rx="3" />
+      <line x1="201" y1="263" x2="211" y2="263" stroke-width="3" />
+      <circle cx="213" cy="263" r="3" fill="#4a3b2f" />
+      
+      <ellipse cx="185" cy="278" rx="28" ry="12" />
+      <rect x="165" y="289" width="40" height="6" rx="3" />
+    </g>
+
+    
+    <rect x="126" y="303" width="118" height="40" rx="18" ry="18" fill="#f5ead4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="185" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">煤油燈</text>
+  </g>
+
+  
+  <g id="item-plastic-fork-lunchbox">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <polygon points="184,394 266,394 260,427 190,427" fill="#e88a63" />
+      
+      <polygon points="184,394 196,371 274,371 266,394" fill="#f5e3c1" />
+      
+      <polygon points="227,374 268,374 262,391 224,391" fill="#edd3a6" />
+      
+      <rect x="291" y="395" width="8" height="33" rx="4" fill="#76b5ad" />
+      <path d="M 284 369 L 284 388 C 284 394 306 394 306 388 L 306 369 L 301 369 L 301 382 L 297 382 L 297 369 L 293 369 L 293 382 L 289 382 L 289 369 Z" fill="#76b5ad" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+      
+      <polygon points="183,394 266,394 259,426 190,426" />
+      
+      <polygon points="183,394 196,370 274,370 266,394" />
+      
+      <line x1="227" y1="371" x2="222" y2="393" stroke-width="2.8" />
+      
+      <path d="M 284 369 L 284 387 C 284 392 291 394 291 396 L 291 424 C 291 428 299 428 299 424 L 299 396 C 299 394 306 392 306 387 L 306 369" />
+      <line x1="291" y1="369" x2="291" y2="383" stroke-width="3" />
+      <line x1="299" y1="369" x2="299" y2="383" stroke-width="3" />
+    </g>
+
+    
+    <rect x="148" y="434" width="194" height="40" rx="18" ry="18" fill="#f5ead4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="245" y="461" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">塑膠叉子和餐盒</text>
+  </g>
+
+  
+  <g id="item-nylon-backpack">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 932 95 C 919 102 918 124 929 135" fill="none" stroke="#457368" stroke-width="7" stroke-linecap="round" />
+      <path d="M 1000 95 C 1013 102 1014 124 1003 135" fill="none" stroke="#457368" stroke-width="7" stroke-linecap="round" />
+      
+      <path d="M 934 139 L 934 103 C 934 84 998 84 998 103 L 998 139 C 998 143 934 143 934 139 Z" fill="#5d9b8c" />
+      
+      <rect x="944" y="114" width="44" height="24" rx="7" fill="#e0a64b" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+      
+      <path d="M 956 87 C 956 75 974 75 974 87" stroke-width="3.5" />
+      
+      <path d="M 932 96 C 919 103 919 124 931 135" />
+      <path d="M 998 96 C 1011 103 1011 124 999 135" />
+      
+      <path d="M 932 138 L 932 103 C 932 83 998 83 998 103 L 998 138 C 998 142 932 142 932 138 Z" />
+      
+      <path d="M 941 103 C 953 96 977 96 989 103" stroke-width="2.5" />
+      
+      <rect x="943" y="113" width="44" height="24" rx="7" />
+      <line x1="948" y1="121" x2="982" y2="121" stroke-width="2.5" />
+    </g>
+
+    
+    <rect x="898" y="150" width="134" height="40" rx="18" ry="18" fill="#f5ead4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="965" y="177" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">尼龍背包</text>
+  </g>
+
+  
+  <g id="item-basketball">
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="1016" cy="256" r="37" fill="#df7435" />
+      <path d="M 992 230 C 1005 220 1025 220 1038 230 C 1022 226 1004 228 992 230 Z" fill="#f09254" opacity="0.8" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+      <circle cx="1015" cy="255" r="37" />
+      
+      <line x1="1015" y1="218" x2="1015" y2="292" stroke-width="3" />
+      <path d="M 978 255 Q 1015 262 1052 255" stroke-width="3" />
+      <path d="M 991 227 Q 1004 255 991 283" stroke-width="3" />
+      <path d="M 1039 227 Q 1026 255 1039 283" stroke-width="3" />
+    </g>
+
+    
+    <rect x="910" y="303" width="210" height="40" rx="18" ry="18" fill="#f5ead4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="1015" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">籃球（合成橡膠）</text>
+  </g>
+
+  
+  <g id="item-gasoline-car">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="893" y="372" width="38" height="53" rx="6" fill="#d95f43" />
+      
+      <rect x="899" y="379" width="26" height="15" rx="3" fill="#f7eedc" />
+      
+      <path d="M 951 418 L 951 405 C 951 400 956 398 962 398 L 970 385 C 973 381 979 380 986 380 L 1003 380 C 1010 380 1015 382 1018 387 L 1024 398 C 1029 399 1032 402 1032 407 L 1032 418 Z" fill="#eab344" />
+      
+      <polygon points="973,384 989,384 989,396 966,396" fill="#add2e3" />
+      <polygon points="994,384 1011,384 1017,396 994,396" fill="#add2e3" />
+      
+      <circle cx="969" cy="419" r="8" fill="#52463d" />
+      <circle cx="1014" cy="419" r="8" fill="#52463d" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-ink)">
+      
+      <rect x="892" y="371" width="38" height="53" rx="6" />
+      <rect x="898" y="378" width="26" height="15" rx="3" stroke-width="2.5" />
+      <line x1="887" y1="424" x2="935" y2="424" stroke-width="3.5" />
+      
+      <path d="M 930 398 C 940 398 938 416 947 411 L 952 405" stroke-width="3" />
+      
+      <path d="M 951 417 L 951 405 C 951 400 956 398 962 398 L 970 385 C 973 381 979 380 986 380 L 1003 380 C 1010 380 1015 382 1018 387 L 1024 398 C 1029 399 1032 402 1032 407 L 1032 417 L 1022 417" />
+      <line x1="977" y1="417" x2="1006" y2="417" />
+      
+      <polygon points="973,384 989,384 989,396 966,396" stroke-width="2.5" />
+      <polygon points="994,384 1011,384 1017,396 994,396" stroke-width="2.5" />
+      
+      <circle cx="969" cy="419" r="8" />
+      <circle cx="969" cy="419" r="2.5" fill="#f5ead4" stroke-width="2" />
+      <circle cx="1014" cy="419" r="8" />
+      <circle cx="1014" cy="419" r="2.5" fill="#f5ead4" stroke-width="2" />
+    </g>
+
+    
+    <rect x="866" y="434" width="188" height="40" rx="18" ry="18" fill="#f5ead4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-ink)" />
+    <text x="960" y="461" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">汽油（給車子）</text>
+  </g>
+
+  
+  <rect x="330" y="498" width="540" height="44" rx="22" ry="22" fill="#f2e4c8" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble-ink)" />
+  <text x="600" y="527" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">找找看：你身邊有哪些東西是石油做的？</text>
+</svg>

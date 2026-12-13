@@ -1,0 +1,656 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="原子分裂的連鎖反應動畫圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="14" result="paperNoise" />
+      <feDiffuseLighting in="paperNoise" lighting-color="#fffdf8" surfaceScale="1.1" result="paperLight">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feComposite in="paperLight" in2="SourceGraphic" operator="arithmetic" k1="0.22" k2="0.82" k3="0" k4="0" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="9" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="turbulence" baseFrequency="0.048" numOctaves="3" seed="4" result="paintNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="5.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <radialGradient id="heat-glow-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe082" stop-opacity="0.95" />
+      <stop offset="42%" stop-color="#ff8c42" stop-opacity="0.78" />
+      <stop offset="76%" stop-color="#e85325" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#e85325" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10 6 L 1.5 10 Q 3.5 6 1.5 2 Z" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      fill: #3d2f24;
+      letter-spacing: 1px;
+    }
+    .subtitle-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      fill: #5c493a;
+    }
+    .gen-header {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #6e5745;
+      text-anchor: middle;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #3d2f24;
+      text-anchor: middle;
+    }
+    .label-small {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      fill: #3d2f24;
+      text-anchor: middle;
+    }
+    .heat-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      fill: #b83714;
+      text-anchor: middle;
+    }
+    .box-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #3d2f24;
+    }
+    .banner-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      fill: #3d2f24;
+      text-anchor: middle;
+      letter-spacing: 0.5px;
+    }
+
+    /* 10 秒一輪無限循環動畫（每段動作後停 0.5 秒，最後完整畫面停 1 秒） */
+    /* 0–13%: 第一顆中子飛入 | 13–18%: 停 0.5s */
+    .anim-n0 {
+      animation: n0Fly 10s ease-in-out infinite;
+    }
+    @keyframes n0Fly {
+      0% { opacity: 1; transform: translate(-134px, 0px); }
+      13% { opacity: 1; transform: translate(0px, 0px); }
+      18% { opacity: 1; transform: translate(0px, 0px); }
+      21% { opacity: 0; transform: translate(8px, 0px); }
+      100% { opacity: 0; transform: translate(8px, 0px); }
+    }
+
+    /* 18–27%: 第一代鈾原子裂開閃光並放熱 | 27–32%: 停 0.5s */
+    .anim-g1-intact {
+      animation: g1Intact 10s ease-out infinite;
+    }
+    @keyframes g1Intact {
+      0%, 17% { opacity: 1; transform: scale(1); }
+      20% { opacity: 0; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+
+    .anim-g1-split {
+      animation: g1Split 10s ease-out infinite;
+    }
+    @keyframes g1Split {
+      0%, 17% { opacity: 0; }
+      20%, 100% { opacity: 1; }
+    }
+
+    .anim-g1-frag-a {
+      animation: g1FragA 10s ease-out infinite;
+    }
+    @keyframes g1FragA {
+      0%, 18% { transform: translate(10px, 24px); }
+      25%, 100% { transform: translate(0px, 0px); }
+    }
+
+    .anim-g1-frag-b {
+      animation: g1FragB 10s ease-out infinite;
+    }
+    @keyframes g1FragB {
+      0%, 18% { transform: translate(-10px, -24px); }
+      25%, 100% { transform: translate(0px, 0px); }
+    }
+
+    .anim-heat-g1 {
+      animation: heatG1 10s ease-out infinite;
+    }
+    @keyframes heatG1 {
+      0%, 17% { opacity: 0; }
+      22%, 100% { opacity: 1; }
+    }
+
+    .anim-arrows-g1 {
+      animation: arrowsG1 10s ease-out infinite;
+    }
+    @keyframes arrowsG1 {
+      0%, 22% { opacity: 0; }
+      27%, 100% { opacity: 1; }
+    }
+
+    /* 32–45%: 射出中子飛向第二代與控制棒 | 45–50%: 停 0.5s */
+    .anim-n1a {
+      animation: n1aFly 10s ease-in-out infinite;
+    }
+    @keyframes n1aFly {
+      0%, 31% { opacity: 0; transform: translate(-237px, 82px); }
+      32% { opacity: 1; transform: translate(-237px, 82px); }
+      45% { opacity: 1; transform: translate(0px, 0px); }
+      50% { opacity: 1; transform: translate(0px, 0px); }
+      53%, 100% { opacity: 0; transform: translate(6px, -2px); }
+    }
+
+    .anim-n1b {
+      animation: n1bFly 10s ease-in-out infinite;
+    }
+    @keyframes n1bFly {
+      0%, 31% { opacity: 0; transform: translate(-237px, -82px); }
+      32% { opacity: 1; transform: translate(-237px, -82px); }
+      45% { opacity: 1; transform: translate(0px, 0px); }
+      50% { opacity: 1; transform: translate(0px, 0px); }
+      53%, 100% { opacity: 0; transform: translate(6px, 2px); }
+    }
+
+    .anim-n1c {
+      animation: n1cFly 10s ease-in-out infinite;
+    }
+    @keyframes n1cFly {
+      0%, 31% { opacity: 0; transform: translate(-503px, 227px); }
+      32% { opacity: 1; transform: translate(-503px, 227px); }
+      45% { opacity: 1; transform: translate(0px, 0px); }
+      52% { opacity: 0.45; transform: translate(0px, 0px); }
+      100% { opacity: 0.35; transform: translate(0px, 0px); }
+    }
+
+    /* 50–59%: 第二代裂開並放出更多熱光 | 59–64%: 停 0.5s */
+    .anim-g2-intact {
+      animation: g2Intact 10s ease-out infinite;
+    }
+    @keyframes g2Intact {
+      0%, 49% { opacity: 1; }
+      52%, 100% { opacity: 0; }
+    }
+
+    .anim-g2-split {
+      animation: g2Split 10s ease-out infinite;
+    }
+    @keyframes g2Split {
+      0%, 49% { opacity: 0; }
+      52%, 100% { opacity: 1; }
+    }
+
+    .anim-g2-frag-up {
+      animation: g2FragUp 10s ease-out infinite;
+    }
+    @keyframes g2FragUp {
+      0%, 50% { transform: translate(8px, 19px); }
+      57%, 100% { transform: translate(0px, 0px); }
+    }
+
+    .anim-g2-frag-dn {
+      animation: g2FragDn 10s ease-out infinite;
+    }
+    @keyframes g2FragDn {
+      0%, 50% { transform: translate(-8px, -19px); }
+      57%, 100% { transform: translate(0px, 0px); }
+    }
+
+    .anim-heat-g2 {
+      animation: heatG2 10s ease-out infinite;
+    }
+    @keyframes heatG2 {
+      0%, 49% { opacity: 0; }
+      55%, 100% { opacity: 1; }
+    }
+
+    .anim-arrows-g2 {
+      animation: arrowsG2 10s ease-out infinite;
+    }
+    @keyframes arrowsG2 {
+      0%, 54% { opacity: 0; }
+      59%, 100% { opacity: 1; }
+    }
+
+    /* 64–77%: 4 顆中子飛向第三代 | 77–82%: 停 0.5s */
+    .anim-n2a1 {
+      animation: n2a1Fly 10s ease-in-out infinite;
+    }
+    @keyframes n2a1Fly {
+      0%, 63% { opacity: 0; transform: translate(-266px, 35px); }
+      64% { opacity: 1; transform: translate(-266px, 35px); }
+      77%, 82% { opacity: 1; transform: translate(0px, 0px); }
+      85%, 100% { opacity: 0; transform: translate(6px, -1px); }
+    }
+
+    .anim-n2a2 {
+      animation: n2a2Fly 10s ease-in-out infinite;
+    }
+    @keyframes n2a2Fly {
+      0%, 63% { opacity: 0; transform: translate(-266px, -47px); }
+      64% { opacity: 1; transform: translate(-266px, -47px); }
+      77%, 82% { opacity: 1; transform: translate(0px, 0px); }
+      85%, 100% { opacity: 0; transform: translate(6px, 1px); }
+    }
+
+    .anim-n2b1 {
+      animation: n2b1Fly 10s ease-in-out infinite;
+    }
+    @keyframes n2b1Fly {
+      0%, 63% { opacity: 0; transform: translate(-266px, 38px); }
+      64% { opacity: 1; transform: translate(-266px, 38px); }
+      77%, 82% { opacity: 1; transform: translate(0px, 0px); }
+      85%, 100% { opacity: 0; transform: translate(6px, -1px); }
+    }
+
+    .anim-n2b2 {
+      animation: n2b2Fly 10s ease-in-out infinite;
+    }
+    @keyframes n2b2Fly {
+      0%, 63% { opacity: 0; transform: translate(-266px, -44px); }
+      64% { opacity: 1; transform: translate(-266px, -44px); }
+      77%, 82% { opacity: 1; transform: translate(0px, 0px); }
+      85%, 100% { opacity: 0; transform: translate(6px, 1px); }
+    }
+
+    /* 82–90%: 第三代全部裂開、熱光越來越多、射出下一波中子 | 90–100%: 停 1.0s 後重來 */
+    .anim-g3-intact {
+      animation: g3Intact 10s ease-out infinite;
+    }
+    @keyframes g3Intact {
+      0%, 81% { opacity: 1; }
+      84%, 100% { opacity: 0; }
+    }
+
+    .anim-g3-split {
+      animation: g3Split 10s ease-out infinite;
+    }
+    @keyframes g3Split {
+      0%, 81% { opacity: 0; }
+      84%, 100% { opacity: 1; }
+    }
+
+    .anim-g3-frag-up {
+      animation: g3FragUp 10s ease-out infinite;
+    }
+    @keyframes g3FragUp {
+      0%, 82% { transform: translate(7px, 16px); }
+      88%, 100% { transform: translate(0px, 0px); }
+    }
+
+    .anim-g3-frag-dn {
+      animation: g3FragDn 10s ease-out infinite;
+    }
+    @keyframes g3FragDn {
+      0%, 82% { transform: translate(-7px, -16px); }
+      88%, 100% { transform: translate(0px, 0px); }
+    }
+
+    .anim-heat-g3 {
+      animation: heatG3 10s ease-out infinite;
+    }
+    @keyframes heatG3 {
+      0%, 81% { opacity: 0; }
+      87%, 100% { opacity: 1; }
+    }
+
+    .anim-arrows-g3 {
+      animation: arrowsG3 10s ease-out infinite;
+    }
+    @keyframes arrowsG3 {
+      0%, 85% { opacity: 0; }
+      90%, 100% { opacity: 1; }
+    }
+
+    .anim-n3-up {
+      animation: n3UpFly 10s ease-out infinite;
+    }
+    @keyframes n3UpFly {
+      0%, 84% { opacity: 0; transform: translate(-115px, 21px); }
+      85% { opacity: 1; transform: translate(-115px, 21px); }
+      90%, 100% { opacity: 1; transform: translate(0px, 0px); }
+    }
+
+    .anim-n3-dn {
+      animation: n3DnFly 10s ease-out infinite;
+    }
+    @keyframes n3DnFly {
+      0%, 84% { opacity: 0; transform: translate(-115px, -21px); }
+      85% { opacity: 1; transform: translate(-115px, -21px); }
+      90%, 100% { opacity: 1; transform: translate(0px, 0px); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" opacity="0.45" />
+
+  
+  <text x="44" y="50" class="title-text">原子分裂的連鎖反應</text>
+  <text x="45" y="79" class="subtitle-text">一個鈾原子被撞裂開並放熱，射出的小粒子再撞下一個原子，一個接一個</text>
+
+  
+
+  
+  <g id="control-rod-box">
+    <rect x="702" y="18" width="462" height="86" rx="18" ry="18" fill="#f6ead2" filter="url(#watercolor-fill)" />
+    <rect x="700" y="16" width="462" height="86" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+
+    
+    <rect x="738" y="29" width="22" height="52" rx="8" ry="8" fill="#827b73" filter="url(#watercolor-fill)" />
+    <rect x="736" y="28" width="22" height="52" rx="8" ry="8" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+    <text x="747" y="96" class="label-small">控制棒</text>
+
+    
+    <text x="782" y="53" class="box-text">控制棒吸收一些小粒子，</text>
+    <text x="782" y="79" class="box-text">讓反應不要太快</text>
+  </g>
+
+  
+  <g id="trajectory-arrows">
+    
+    <path d="M 68 290 L 194 290" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+
+    
+    <g class="anim-arrows-g1" opacity="1">
+      <path d="M 281 278 L 474 211" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 281 302 L 474 369" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 278 275 L 726 73" fill="none" stroke="#6e5d4f" stroke-width="2.6" stroke-dasharray="6 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-arrows-g2" opacity="1">
+      <path d="M 552 191 L 778 161" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 552 201 L 778 240" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 552 380 L 778 348" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 552 390 L 778 428" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6 6" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-arrows-g3" opacity="1">
+      <path d="M 852 149 L 927 136" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 852 161 L 927 174" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+
+      <path d="M 852 242 L 927 229" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 852 254 L 927 267" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+
+      <path d="M 852 336 L 927 323" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 852 348 L 927 361" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+
+      <path d="M 852 429 L 927 416" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+      <path d="M 852 441 L 927 454" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrow-ink)" filter="url(#ink-wobble)" />
+    </g>
+  </g>
+
+  
+  <g id="generation-1">
+    
+    <g class="anim-heat-g1" opacity="1">
+      <circle cx="245" cy="290" r="68" fill="url(#heat-glow-grad)" filter="url(#watercolor-fill)" />
+      <path d="M 245 232 C 258 256, 282 252, 298 268 C 282 284, 296 306, 284 326 C 264 316, 254 338, 236 344 C 228 322, 204 328, 194 310 C 210 294, 196 272, 212 254 C 230 264, 234 244, 245 232 Z" fill="#f26b3a" opacity="0.34" filter="url(#watercolor-fill)" />
+    </g>
+
+    
+    <g class="anim-g1-intact" opacity="0">
+      <circle cx="247" cy="292" r="35" fill="#e7b654" filter="url(#watercolor-fill)" />
+      <circle cx="238" cy="281" r="14" fill="#f7da94" opacity="0.55" />
+      <circle cx="245" cy="290" r="35" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-g1-split" opacity="1">
+      <g class="anim-g1-frag-a">
+        <circle cx="237" cy="268" r="21" fill="#eb8a64" filter="url(#watercolor-fill)" />
+        <circle cx="235" cy="266" r="21" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+      </g>
+      <g class="anim-g1-frag-b">
+        <circle cx="257" cy="316" r="21" fill="#7db38e" filter="url(#watercolor-fill)" />
+        <circle cx="255" cy="314" r="21" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="generation-2">
+    
+    <g class="anim-heat-g2" opacity="1">
+      <circle cx="520" cy="195" r="64" fill="url(#heat-glow-grad)" filter="url(#watercolor-fill)" />
+      <path d="M 520 144 C 532 164, 554 160, 566 176 C 552 190, 564 210, 552 228 C 534 218, 526 238, 510 242 C 502 222, 482 228, 474 210 C 488 196, 476 176, 490 160 C 506 168, 510 152, 520 144 Z" fill="#f26b3a" opacity="0.34" filter="url(#watercolor-fill)" />
+
+      <circle cx="520" cy="385" r="64" fill="url(#heat-glow-grad)" filter="url(#watercolor-fill)" />
+      <path d="M 520 334 C 532 354, 554 350, 566 366 C 552 380, 564 400, 552 418 C 534 408, 526 428, 510 432 C 502 412, 482 418, 474 400 C 488 386, 476 366, 490 350 C 506 358, 510 342, 520 334 Z" fill="#f26b3a" opacity="0.34" filter="url(#watercolor-fill)" />
+    </g>
+
+    
+    <g class="anim-g2-intact" opacity="0">
+      <circle cx="522" cy="197" r="30" fill="#e7b654" filter="url(#watercolor-fill)" />
+      <circle cx="520" cy="195" r="30" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+
+      <circle cx="522" cy="387" r="30" fill="#e7b654" filter="url(#watercolor-fill)" />
+      <circle cx="520" cy="385" r="30" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-g2-split" opacity="1">
+      
+      <g class="anim-g2-frag-up">
+        <circle cx="514" cy="178" r="18" fill="#eb8a64" filter="url(#watercolor-fill)" />
+        <circle cx="512" cy="176" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#ink-wobble)" />
+      </g>
+      <g class="anim-g2-frag-dn">
+        <circle cx="530" cy="216" r="18" fill="#7db38e" filter="url(#watercolor-fill)" />
+        <circle cx="528" cy="214" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#ink-wobble)" />
+      </g>
+
+      
+      <g class="anim-g2-frag-up">
+        <circle cx="514" cy="368" r="18" fill="#eb8a64" filter="url(#watercolor-fill)" />
+        <circle cx="512" cy="366" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#ink-wobble)" />
+      </g>
+      <g class="anim-g2-frag-dn">
+        <circle cx="530" cy="406" r="18" fill="#7db38e" filter="url(#watercolor-fill)" />
+        <circle cx="528" cy="404" r="18" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#ink-wobble)" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="generation-3">
+    
+    <g class="anim-heat-g3" opacity="1">
+      <ellipse cx="820" cy="295" rx="76" ry="188" fill="url(#heat-glow-grad)" opacity="0.55" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="155" r="52" fill="url(#heat-glow-grad)" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="248" r="52" fill="url(#heat-glow-grad)" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="342" r="52" fill="url(#heat-glow-grad)" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="435" r="52" fill="url(#heat-glow-grad)" filter="url(#watercolor-fill)" />
+    </g>
+
+    
+    <g class="anim-g3-intact" opacity="0">
+      <circle cx="822" cy="157" r="25" fill="#e7b654" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="155" r="25" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+
+      <circle cx="822" cy="250" r="25" fill="#e7b654" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="248" r="25" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+
+      <circle cx="822" cy="344" r="25" fill="#e7b654" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="342" r="25" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+
+      <circle cx="822" cy="437" r="25" fill="#e7b654" filter="url(#watercolor-fill)" />
+      <circle cx="820" cy="435" r="25" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-g3-split" opacity="1">
+      
+      <g class="anim-g3-frag-up">
+        <circle cx="815" cy="141" r="15" fill="#eb8a64" filter="url(#watercolor-fill)" />
+        <circle cx="813" cy="139" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+      <g class="anim-g3-frag-dn">
+        <circle cx="829" cy="173" r="15" fill="#7db38e" filter="url(#watercolor-fill)" />
+        <circle cx="827" cy="171" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+
+      
+      <g class="anim-g3-frag-up">
+        <circle cx="815" cy="234" r="15" fill="#eb8a64" filter="url(#watercolor-fill)" />
+        <circle cx="813" cy="232" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+      <g class="anim-g3-frag-dn">
+        <circle cx="829" cy="266" r="15" fill="#7db38e" filter="url(#watercolor-fill)" />
+        <circle cx="827" cy="264" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+
+      
+      <g class="anim-g3-frag-up">
+        <circle cx="815" cy="328" r="15" fill="#eb8a64" filter="url(#watercolor-fill)" />
+        <circle cx="813" cy="326" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+      <g class="anim-g3-frag-dn">
+        <circle cx="829" cy="360" r="15" fill="#7db38e" filter="url(#watercolor-fill)" />
+        <circle cx="827" cy="358" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+
+      
+      <g class="anim-g3-frag-up">
+        <circle cx="815" cy="421" r="15" fill="#eb8a64" filter="url(#watercolor-fill)" />
+        <circle cx="813" cy="419" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+      <g class="anim-g3-frag-dn">
+        <circle cx="829" cy="453" r="15" fill="#7db38e" filter="url(#watercolor-fill)" />
+        <circle cx="827" cy="451" r="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="neutrons">
+    
+    <g class="anim-n0" opacity="1">
+      <circle cx="203" cy="291" r="8" fill="#4c8ec9" filter="url(#watercolor-fill)" />
+      <circle cx="202" cy="290" r="8" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-n1a" opacity="1">
+      <circle cx="483" cy="209" r="7.5" fill="#4c8ec9" filter="url(#watercolor-fill)" />
+      <circle cx="482" cy="208" r="7.5" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#ink-wobble)" />
+    </g>
+    <g class="anim-n1b" opacity="1">
+      <circle cx="483" cy="373" r="7.5" fill="#4c8ec9" filter="url(#watercolor-fill)" />
+      <circle cx="482" cy="372" r="7.5" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-n1c" opacity="0.65">
+      <circle cx="747" cy="54" r="11" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="3 3" />
+      <circle cx="747" cy="54" r="6.5" fill="#4c8ec9" />
+      <circle cx="747" cy="54" r="6.5" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    <g class="anim-n2a1" opacity="1">
+      <circle cx="787" cy="161" r="7" fill="#4c8ec9" filter="url(#watercolor-fill)" />
+      <circle cx="786" cy="160" r="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+    </g>
+    <g class="anim-n2a2" opacity="1">
+      <circle cx="787" cy="243" r="7" fill="#4c8ec9" filter="url(#watercolor-fill)" />
+      <circle cx="786" cy="242" r="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+    </g>
+    <g class="anim-n2b1" opacity="1">
+      <circle cx="787" cy="348" r="7" fill="#4c8ec9" filter="url(#watercolor-fill)" />
+      <circle cx="786" cy="347" r="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+    </g>
+    <g class="anim-n2b2" opacity="1">
+      <circle cx="787" cy="430" r="7" fill="#4c8ec9" filter="url(#watercolor-fill)" />
+      <circle cx="786" cy="429" r="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <g class="anim-n3-up" opacity="1">
+      <circle cx="935" cy="134" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="134" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="935" cy="227" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="227" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="935" cy="321" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="321" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="935" cy="414" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="414" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+    <g class="anim-n3-dn" opacity="1">
+      <circle cx="935" cy="176" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="176" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="935" cy="269" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="269" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="935" cy="363" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="363" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="935" cy="456" r="6" fill="#4c8ec9" />
+      <circle cx="935" cy="456" r="6" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+  </g>
+
+  
+  <g id="labels-layer">
+    
+    <rect x="26" y="218" width="154" height="36" rx="18" ry="18" fill="#e6f1fa" filter="url(#watercolor-fill)" />
+    <rect x="24" y="216" width="154" height="36" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+    <line x1="101" y1="252" x2="101" y2="282" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4 4" />
+    <text x="101" y="240" class="label-small">中子（Neutron）</text>
+
+    
+    <rect x="128" y="382" width="234" height="38" rx="19" ry="19" fill="#fdf1d6" filter="url(#watercolor-fill)" />
+    <rect x="126" y="380" width="234" height="38" rx="19" ry="19" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+    <line x1="245" y1="342" x2="245" y2="380" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4 4" />
+    <text x="243" y="405" class="label-small">鈾-235 原子（Uranium-235）</text>
+
+    
+    <rect x="183" y="168" width="128" height="36" rx="18" ry="18" fill="#ffe6d6" filter="url(#watercolor-fill)" />
+    <rect x="181" y="166" width="128" height="36" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+    <line x1="245" y1="202" x2="245" y2="232" stroke="#b83714" stroke-width="2.5" stroke-dasharray="4 4" />
+    <text x="245" y="190" class="heat-label">熱（能量）</text>
+
+    
+    <rect x="458" y="114" width="128" height="34" rx="17" ry="17" fill="#ffe6d6" filter="url(#watercolor-fill)" />
+    <rect x="456" y="112" width="128" height="34" rx="17" ry="17" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#ink-wobble)" />
+    <text x="520" y="135" class="heat-label">熱（能量）</text>
+
+    
+    <rect x="970" y="236" width="194" height="114" rx="18" ry="18" fill="#fffdf8" filter="url(#watercolor-fill)" />
+    <rect x="968" y="234" width="194" height="114" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#ink-wobble)" />
+    <text x="1065" y="268" class="label-small">裂成兩個較小的原子，</text>
+    <text x="1065" y="296" class="label-small">放出更多熱，</text>
+    <text x="1065" y="324" class="label-small">射出小粒子繼續撞！</text>
+
+    
+    <rect x="212" y="484" width="776" height="54" rx="22" ry="22" fill="#f6e4be" filter="url(#watercolor-fill)" />
+    <rect x="210" y="482" width="776" height="54" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+    <text x="598" y="517" class="banner-text">一個撞一個，一直接下去 → 連鎖反應（Chain Reaction）</text>
+  </g>
+</svg>

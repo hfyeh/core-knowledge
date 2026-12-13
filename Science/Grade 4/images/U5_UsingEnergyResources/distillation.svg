@@ -1,0 +1,639 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.045 0" in="noise" result="softNoise" />
+      <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="18" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="temp-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5aa9e6" />
+      <stop offset="35%" stop-color="#8ac926" />
+      <stop offset="68%" stop-color="#ffca3a" />
+      <stop offset="100%" stop-color="#e63946" />
+    </linearGradient>
+
+    
+    <linearGradient id="tower-bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eef6fb" />
+      <stop offset="50%" stop-color="#fdf8ec" />
+      <stop offset="100%" stop-color="#fde8e4" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .subtitle-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      fill: #6b5645;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-text-lg {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ink-box {
+      stroke: #4a3b2f;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* 10秒循環總時程規劃：
+       0% - 20%  (2.0s)：加熱爐火焰旺起閃動（把原油加熱）
+       20% - 25% (0.5s)：停頓 0.5 秒，蒸氣準備進入塔底
+       25% - 55% (3.0s)：彩色小圓點從塔底進入並往上升，停在不同高度
+       55% - 60% (0.5s)：停頓 0.5 秒，觀察各層分布（越上面越少）
+       60% - 75% (1.5s)：小圓點凝結成托盤液體，管口出現液滴
+       75% - 80% (0.5s)：停頓 0.5 秒
+       80% - 95% (1.5s)：液滴沿管子流進各自小桶，小桶水位微微上升
+       95% - 100%(0.5s)：停頓 0.5 秒展示完整結果
+    */
+
+    /* 1. 加熱爐火焰閃動 */
+    .flame-outer {
+      transform-origin: 205px 575px;
+      animation: flamePulse 10s ease-in-out infinite;
+    }
+    .flame-inner {
+      transform-origin: 205px 578px;
+      animation: flameInnerPulse 10s ease-in-out infinite;
+    }
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1, 1) rotate(0deg); }
+      5% { transform: scale(1.12, 1.18) rotate(-2deg); }
+      10% { transform: scale(0.96, 1.05) rotate(2deg); }
+      15% { transform: scale(1.14, 1.2) rotate(-1.5deg); }
+      20% { transform: scale(1.02, 1.04) rotate(0deg); }
+      50% { transform: scale(0.95, 0.96) rotate(1deg); }
+      80% { transform: scale(1.03, 1.05) rotate(-1deg); }
+    }
+    @keyframes flameInnerPulse {
+      0%, 100% { transform: scale(1, 1); }
+      6% { transform: scale(1.15, 1.22); }
+      12% { transform: scale(0.92, 0.98); }
+      18% { transform: scale(1.12, 1.16); }
+      55% { transform: scale(0.95, 0.95); }
+    }
+
+    /* 原油流進加熱爐的脈動 */
+    .crude-flow {
+      stroke-dasharray: 14 10;
+      animation: crudeMove 10s linear infinite;
+    }
+    @keyframes crudeMove {
+      0% { stroke-dashoffset: 0; }
+      20% { stroke-dashoffset: -72; }
+      100% { stroke-dashoffset: -144; }
+    }
+
+    /* 2. 蒸氣小圓點：靜止時位於各層，動畫時從塔底(435, 572)上升至各層並凝結 */
+    .vapor-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* 第5層 瀝青（最底層 y≈535，最多顆：7顆） */
+    .v-l5-1 { animation: riseL5A 10s ease-in-out infinite; }
+    .v-l5-2 { animation: riseL5B 10s ease-in-out infinite; }
+    .v-l5-3 { animation: riseL5C 10s ease-in-out infinite; }
+    .v-l5-4 { animation: riseL5D 10s ease-in-out infinite; }
+    .v-l5-5 { animation: riseL5E 10s ease-in-out infinite; }
+    .v-l5-6 { animation: riseL5F 10s ease-in-out infinite; }
+    .v-l5-7 { animation: riseL5G 10s ease-in-out infinite; }
+
+    @keyframes riseL5A {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-25px, 34px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-25px, 34px) scale(0.9); opacity: 1; }
+      36%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL5B {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-45px, 42px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-45px, 42px) scale(0.9); opacity: 1; }
+      38%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL5C {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-68px, 32px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-68px, 32px) scale(0.9); opacity: 1; }
+      37%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL5D {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-92px, 44px) scale(0.7); opacity: 0; }
+      27% { transform: translate(-92px, 44px) scale(0.9); opacity: 1; }
+      39%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL5E {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-115px, 35px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-115px, 35px) scale(0.9); opacity: 1; }
+      38%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL5F {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-138px, 45px) scale(0.7); opacity: 0; }
+      28% { transform: translate(-138px, 45px) scale(0.9); opacity: 1; }
+      40%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL5G {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-158px, 36px) scale(0.7); opacity: 0; }
+      27% { transform: translate(-158px, 36px) scale(0.9); opacity: 1; }
+      39%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+
+    /* 第4層 柴油（y≈440，6顆） */
+    .v-l4-1 { animation: riseL4A 10s ease-in-out infinite; }
+    .v-l4-2 { animation: riseL4B 10s ease-in-out infinite; }
+    .v-l4-3 { animation: riseL4C 10s ease-in-out infinite; }
+    .v-l4-4 { animation: riseL4D 10s ease-in-out infinite; }
+    .v-l4-5 { animation: riseL4E 10s ease-in-out infinite; }
+    .v-l4-6 { animation: riseL4F 10s ease-in-out infinite; }
+
+    @keyframes riseL4A {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-30px, 130px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-30px, 130px) scale(0.9); opacity: 1; }
+      42%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL4B {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-55px, 138px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-55px, 138px) scale(0.9); opacity: 1; }
+      44%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL4C {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-80px, 128px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-80px, 128px) scale(0.9); opacity: 1; }
+      43%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL4D {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-106px, 140px) scale(0.7); opacity: 0; }
+      27% { transform: translate(-106px, 140px) scale(0.9); opacity: 1; }
+      45%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL4E {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-132px, 130px) scale(0.7); opacity: 0; }
+      27% { transform: translate(-132px, 130px) scale(0.9); opacity: 1; }
+      44%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL4F {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-154px, 138px) scale(0.7); opacity: 0; }
+      28% { transform: translate(-154px, 138px) scale(0.9); opacity: 1; }
+      46%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+
+    /* 第3層 煤油（y≈345，5顆） */
+    .v-l3-1 { animation: riseL3A 10s ease-in-out infinite; }
+    .v-l3-2 { animation: riseL3B 10s ease-in-out infinite; }
+    .v-l3-3 { animation: riseL3C 10s ease-in-out infinite; }
+    .v-l3-4 { animation: riseL3D 10s ease-in-out infinite; }
+    .v-l3-5 { animation: riseL3E 10s ease-in-out infinite; }
+
+    @keyframes riseL3A {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-38px, 224px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-38px, 224px) scale(0.9); opacity: 1; }
+      47%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL3B {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-68px, 232px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-68px, 232px) scale(0.9); opacity: 1; }
+      48%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL3C {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-96px, 222px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-96px, 222px) scale(0.9); opacity: 1; }
+      48%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL3D {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-124px, 234px) scale(0.7); opacity: 0; }
+      27% { transform: translate(-124px, 234px) scale(0.9); opacity: 1; }
+      49%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL3E {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-150px, 225px) scale(0.7); opacity: 0; }
+      28% { transform: translate(-150px, 225px) scale(0.9); opacity: 1; }
+      50%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+
+    /* 第2層 汽油（y≈250，4顆） */
+    .v-l2-1 { animation: riseL2A 10s ease-in-out infinite; }
+    .v-l2-2 { animation: riseL2B 10s ease-in-out infinite; }
+    .v-l2-3 { animation: riseL2C 10s ease-in-out infinite; }
+    .v-l2-4 { animation: riseL2D 10s ease-in-out infinite; }
+
+    @keyframes riseL2A {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-45px, 320px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-45px, 320px) scale(0.9); opacity: 1; }
+      51%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL2B {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-80px, 328px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-80px, 328px) scale(0.9); opacity: 1; }
+      52%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL2C {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-114px, 318px) scale(0.7); opacity: 0; }
+      27% { transform: translate(-114px, 318px) scale(0.9); opacity: 1; }
+      52%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL2D {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-146px, 328px) scale(0.7); opacity: 0; }
+      28% { transform: translate(-146px, 328px) scale(0.9); opacity: 1; }
+      53%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+
+    /* 第1層 丙烷（最頂層 y≈155，最少顆：3顆） */
+    .v-l1-1 { animation: riseL1A 10s ease-in-out infinite; }
+    .v-l1-2 { animation: riseL1B 10s ease-in-out infinite; }
+    .v-l1-3 { animation: riseL1C 10s ease-in-out infinite; }
+
+    @keyframes riseL1A {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-55px, 415px) scale(0.7); opacity: 0; }
+      25% { transform: translate(-55px, 415px) scale(0.9); opacity: 1; }
+      54%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL1B {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-96px, 422px) scale(0.7); opacity: 0; }
+      26% { transform: translate(-96px, 422px) scale(0.9); opacity: 1; }
+      55%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    @keyframes riseL1C {
+      0%, 19% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      22% { transform: translate(-138px, 414px) scale(0.7); opacity: 0; }
+      27% { transform: translate(-138px, 414px) scale(0.9); opacity: 1; }
+      55%, 60% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+      74% { transform: translate(0px, 14px) scale(0.35); opacity: 0.25; }
+      80%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+
+    /* 3. 托盤液體在凝結階段（60% - 75%）微微增厚 */
+    .tray-liquid {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: trayCondense 10s ease-in-out infinite;
+    }
+    @keyframes trayCondense {
+      0%, 58% { transform: scaleY(1); }
+      72%, 80% { transform: scaleY(1.32); }
+      92%, 100% { transform: scaleY(1); }
+    }
+
+    /* 4. 液滴沿管子流進小桶（60%-75% 凝結變大，80%-95% 沿管子滑進小桶） */
+    .pipe-droplet {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dropletFlow 10s ease-in-out infinite;
+    }
+    @keyframes dropletFlow {
+      0%, 58% { transform: translate(55px, 6px) scale(1); opacity: 1; }
+      62% { transform: translate(0px, 0px) scale(0.2); opacity: 0; }
+      74%, 80% { transform: translate(0px, 0px) scale(1.15); opacity: 1; }
+      88% { transform: translate(75px, 0px) scale(1.05); opacity: 1; }
+      94% { transform: translate(118px, 24px) scale(0.7); opacity: 0; }
+      96%, 100% { transform: translate(55px, 6px) scale(1); opacity: 1; }
+    }
+
+    /* 5. 小桶水位在 80% - 95% 微微上升 */
+    .bucket-liquid {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bucketRise 10s ease-in-out infinite;
+    }
+    @keyframes bucketRise {
+      0%, 25% { transform: scaleY(1); }
+      35%, 84% { transform: scaleY(0.84); }
+      94%, 100% { transform: scaleY(1.04); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="700" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="42" y="54" class="title-text">煉油塔把石油分開</text>
+  <text x="42" y="84" class="subtitle-text">原油加熱變成蒸氣往上升，</text><text x="42" y="108" class="subtitle-text">在不同高度冷卻變回液體</text>
+
+  
+  <g id="furnace-section">
+    
+    <path d="M 22 528 L 135 528 L 135 550 L 22 550 Z" fill="#5c4b3e" filter="url(#crayon-fill)" />
+    
+    <line x1="28" y1="539" x2="128" y2="539" stroke="#d9c7b8" stroke-width="3.5" stroke-linecap="round" class="crude-flow" />
+    
+    <path d="M 20 528 L 132 528 M 20 550 L 132 550" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <rect x="24" y="480" width="76" height="36" rx="14" fill="#efe3d0" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="62" y="505" text-anchor="middle" class="label-text">原油</text>
+    
+    <path d="M 106 502 L 122 515 M 113 516 L 123 516 L 121 506" class="ink-line" filter="url(#sketch-ink)" />
+
+    
+    <rect x="134" y="438" width="148" height="162" rx="26" fill="#e68a68" filter="url(#crayon-fill)" />
+    
+    <path d="M 178 438 L 178 415 L 238 415 L 238 438" fill="#d97754" filter="url(#crayon-fill)" />
+    <path d="M 178 438 L 178 415 L 238 415 L 238 438" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <rect x="132" y="436" width="150" height="164" rx="26" fill="none" class="ink-box" filter="url(#sketch-ink)" />
+
+    
+
+    
+    <rect x="156" y="492" width="104" height="90" rx="18" fill="#5e3023" class="ink-box" filter="url(#sketch-ink)" />
+    <g class="flame-outer" filter="url(#crayon-fill)">
+      <path d="M 208 504 C 228 526 244 544 236 568 C 231 579 218 580 208 580 C 198 580 185 579 180 568 C 172 544 188 526 208 504 Z" fill="#f77f00" />
+    </g>
+    <g class="flame-inner">
+      <path d="M 208 524 C 220 538 228 550 223 566 C 220 574 214 576 208 576 C 202 576 196 574 193 566 C 188 550 196 538 208 524 Z" fill="#fcbf49" />
+      <path d="M 208 542 C 214 550 218 558 215 568 C 213 572 210 573 208 573 C 206 573 203 572 201 568 C 198 558 202 550 208 542 Z" fill="#fff3b0" />
+    </g>
+
+    
+    <rect x="122" y="614" width="170" height="46" rx="18" fill="#fde4cf" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="207" y="644" text-anchor="middle" class="label-text-lg">把原油加熱</text>
+
+    
+    <path d="M 282 555 L 348 555 Q 368 555 368 568 L 418 568 L 418 590 L 358 590 Q 344 590 344 577 L 282 577 Z" fill="#f5b895" filter="url(#crayon-fill)" />
+    <path d="M 282 555 L 348 555 Q 368 555 368 568 L 418 568 M 282 577 L 344 577 Q 352 577 352 590 L 418 590" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 304 566 L 336 566 M 327 559 L 337 566 L 327 573" class="ink-line" filter="url(#sketch-ink)" />
+  </g>
+
+  
+  <g id="temperature-bar">
+    
+    <rect x="364" y="135" width="24" height="395" rx="12" fill="url(#temp-grad)" filter="url(#crayon-fill)" />
+    <rect x="364" y="135" width="24" height="395" rx="12" fill="none" class="ink-box" filter="url(#sketch-ink)" />
+
+    
+    <rect x="256" y="128" width="94" height="42" rx="16" fill="#d9eefb" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="303" y="156" text-anchor="middle" class="label-text">比較冷</text>
+
+    
+    <rect x="272" y="494" width="78" height="42" rx="16" fill="#fbd8d8" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="311" y="522" text-anchor="middle" class="label-text">很熱</text>
+
+    
+    <path d="M 326 462 L 326 205 M 317 218 L 326 202 L 335 218" class="ink-line" filter="url(#sketch-ink)" />
+  </g>
+
+  
+  <g id="fractionating-tower">
+    
+    <rect x="454" y="34" width="132" height="44" rx="18" fill="#f7ebd2" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="520" y="64" text-anchor="middle" class="label-text-lg">分餾塔</text>
+
+    
+    <rect x="420" y="92" width="204" height="534" rx="96" fill="url(#tower-bg-grad)" filter="url(#crayon-fill)" />
+
+    
+    
+    <rect x="424" y="167" width="194" height="12" rx="4" fill="#5aa9e6" class="tray-liquid" filter="url(#crayon-fill)" />
+    
+    <rect x="424" y="262" width="194" height="12" rx="4" fill="#62b682" class="tray-liquid" filter="url(#crayon-fill)" />
+    
+    <rect x="424" y="357" width="194" height="12" rx="4" fill="#f4c95d" class="tray-liquid" filter="url(#crayon-fill)" />
+    
+    <rect x="424" y="452" width="194" height="12" rx="4" fill="#f28f3b" class="tray-liquid" filter="url(#crayon-fill)" />
+    
+    <rect x="424" y="547" width="194" height="13" rx="4" fill="#7d6b7d" class="tray-liquid" filter="url(#crayon-fill)" />
+
+    
+    
+    <path d="M 420 179 L 488 179 M 528 179 L 620 179 M 488 171 L 528 171" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 420 274 L 465 274 M 505 274 L 545 274 M 582 274 L 620 274 M 465 266 L 505 266 M 545 266 L 582 266" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 420 369 L 488 369 M 528 369 L 620 369 M 488 361 L 528 361" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 420 464 L 465 464 M 505 464 L 545 464 M 582 464 L 620 464 M 465 456 L 505 456 M 545 456 L 582 456" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 420 560 L 488 560 M 528 560 L 620 560 M 488 552 L 528 552" class="ink-line" filter="url(#sketch-ink)" />
+
+    
+    <rect x="418" y="90" width="204" height="536" rx="96" fill="none" stroke="#4a3b2f" stroke-width="4.2" filter="url(#sketch-ink)" />
+
+    
+    
+    <circle cx="460" cy="538" r="6.5" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l5-1" />
+    <circle cx="480" cy="530" r="6.5" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l5-2" />
+    <circle cx="503" cy="540" r="6.5" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l5-3" />
+    <circle cx="527" cy="528" r="6.5" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l5-4" />
+    <circle cx="550" cy="537" r="6.5" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l5-5" />
+    <circle cx="573" cy="527" r="6.5" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l5-6" />
+    <circle cx="593" cy="536" r="6.5" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l5-7" />
+
+    
+    <circle cx="465" cy="442" r="6.5" fill="#f28f3b" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l4-1" />
+    <circle cx="490" cy="434" r="6.5" fill="#f28f3b" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l4-2" />
+    <circle cx="515" cy="444" r="6.5" fill="#f28f3b" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l4-3" />
+    <circle cx="541" cy="432" r="6.5" fill="#f28f3b" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l4-4" />
+    <circle cx="567" cy="442" r="6.5" fill="#f28f3b" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l4-5" />
+    <circle cx="589" cy="434" r="6.5" fill="#f28f3b" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l4-6" />
+
+    
+    <circle cx="473" cy="348" r="6.5" fill="#f4c95d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l3-1" />
+    <circle cx="503" cy="340" r="6.5" fill="#f4c95d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l3-2" />
+    <circle cx="531" cy="350" r="6.5" fill="#f4c95d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l3-3" />
+    <circle cx="559" cy="338" r="6.5" fill="#f4c95d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l3-4" />
+    <circle cx="585" cy="347" r="6.5" fill="#f4c95d" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l3-5" />
+
+    
+    <circle cx="480" cy="252" r="6.5" fill="#62b682" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l2-1" />
+    <circle cx="515" cy="244" r="6.5" fill="#62b682" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l2-2" />
+    <circle cx="549" cy="254" r="6.5" fill="#62b682" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l2-3" />
+    <circle cx="581" cy="244" r="6.5" fill="#62b682" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l2-4" />
+
+    
+    <circle cx="490" cy="157" r="6.5" fill="#5aa9e6" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l1-1" />
+    <circle cx="531" cy="150" r="6.5" fill="#5aa9e6" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l1-2" />
+    <circle cx="573" cy="158" r="6.5" fill="#5aa9e6" stroke="#4a3b2f" stroke-width="1.8" class="vapor-dot v-l1-3" />
+  </g>
+
+  
+
+  
+  <g id="output-propane">
+    
+    <path d="M 622 167 L 748 167 Q 762 167 762 181 L 762 192 L 748 192 L 748 180 L 622 180 Z" fill="#d9eefb" filter="url(#crayon-fill)" />
+    <path d="M 622 167 L 748 167 Q 762 167 762 181 L 762 190 M 622 180 L 748 180 L 748 190" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 636 168 C 642 168 646 171 646 174 C 646 177 642 180 636 180 C 631 180 627 177 627 174 C 627 171 631 168 636 168 Z" fill="#5aa9e6" stroke="#4a3b2f" stroke-width="1.8" class="pipe-droplet" />
+    
+    <path d="M 730 182 L 784 182 L 779 224 Q 778 228 773 228 L 741 228 Q 736 228 735 224 Z" fill="#f4efe6" />
+    <path d="M 733 198 L 781 198 L 779 224 Q 778 228 773 228 L 741 228 Q 736 228 735 224 Z" fill="#5aa9e6" class="bucket-liquid" filter="url(#crayon-fill)" />
+    <path d="M 730 182 L 784 182 L 779 224 Q 778 228 773 228 L 741 228 Q 736 228 735 224 Z" fill="none" class="ink-box" filter="url(#sketch-ink)" />
+    
+    <rect x="802" y="176" width="184" height="44" rx="16" fill="#e1f1fc" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="894" y="205" text-anchor="middle" class="label-text">丙烷（瓦斯）</text>
+  </g>
+
+  
+  <g id="output-gasoline">
+    
+    <path d="M 622 262 L 748 262 Q 762 262 762 276 L 762 287 L 748 287 L 748 275 L 622 275 Z" fill="#dcf2e4" filter="url(#crayon-fill)" />
+    <path d="M 622 262 L 748 262 Q 762 262 762 276 L 762 285 M 622 275 L 748 275 L 748 285" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 636 263 C 642 263 646 266 646 269 C 646 272 642 275 636 275 C 631 275 627 272 627 269 C 627 266 631 263 636 263 Z" fill="#62b682" stroke="#4a3b2f" stroke-width="1.8" class="pipe-droplet" />
+    
+    <path d="M 730 277 L 784 277 L 779 319 Q 778 323 773 323 L 741 323 Q 736 323 735 319 Z" fill="#f4efe6" />
+    <path d="M 733 293 L 781 293 L 779 319 Q 778 323 773 323 L 741 323 Q 736 323 735 319 Z" fill="#62b682" class="bucket-liquid" filter="url(#crayon-fill)" />
+    <path d="M 730 277 L 784 277 L 779 319 Q 778 323 773 323 L 741 323 Q 736 323 735 319 Z" fill="none" class="ink-box" filter="url(#sketch-ink)" />
+    
+    <rect x="802" y="271" width="118" height="44" rx="16" fill="#e2f5e9" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="861" y="300" text-anchor="middle" class="label-text">汽油</text>
+  </g>
+
+  
+  <g id="output-kerosene">
+    
+    <path d="M 622 357 L 748 357 Q 762 357 762 371 L 762 382 L 748 382 L 748 370 L 622 370 Z" fill="#fcf1d2" filter="url(#crayon-fill)" />
+    <path d="M 622 357 L 748 357 Q 762 357 762 371 L 762 380 M 622 370 L 748 370 L 748 380" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 636 358 C 642 358 646 361 646 364 C 646 367 642 370 636 370 C 631 370 627 367 627 364 C 627 361 631 358 636 358 Z" fill="#f4c95d" stroke="#4a3b2f" stroke-width="1.8" class="pipe-droplet" />
+    
+    <path d="M 730 372 L 784 372 L 779 414 Q 778 418 773 418 L 741 418 Q 736 418 735 414 Z" fill="#f4efe6" />
+    <path d="M 733 388 L 781 388 L 779 414 Q 778 418 773 418 L 741 418 Q 736 418 735 414 Z" fill="#f4c95d" class="bucket-liquid" filter="url(#crayon-fill)" />
+    <path d="M 730 372 L 784 372 L 779 414 Q 778 418 773 418 L 741 418 Q 736 418 735 414 Z" fill="none" class="ink-box" filter="url(#sketch-ink)" />
+    
+    <rect x="802" y="366" width="118" height="44" rx="16" fill="#fdf3d7" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="861" y="395" text-anchor="middle" class="label-text">煤油</text>
+  </g>
+
+  
+  <g id="output-diesel">
+    
+    <path d="M 622 452 L 748 452 Q 762 452 762 466 L 762 477 L 748 477 L 748 465 L 622 465 Z" fill="#fbe4d0" filter="url(#crayon-fill)" />
+    <path d="M 622 452 L 748 452 Q 762 452 762 466 L 762 475 M 622 465 L 748 465 L 748 475" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 636 453 C 642 453 646 456 646 459 C 646 462 642 465 636 465 C 631 465 627 462 627 459 C 627 456 631 453 636 453 Z" fill="#f28f3b" stroke="#4a3b2f" stroke-width="1.8" class="pipe-droplet" />
+    
+    <path d="M 730 467 L 784 467 L 779 509 Q 778 513 773 513 L 741 513 Q 736 513 735 509 Z" fill="#f4efe6" />
+    <path d="M 733 483 L 781 483 L 779 509 Q 778 513 773 513 L 741 513 Q 736 513 735 509 Z" fill="#f28f3b" class="bucket-liquid" filter="url(#crayon-fill)" />
+    <path d="M 730 467 L 784 467 L 779 509 Q 778 513 773 513 L 741 513 Q 736 513 735 509 Z" fill="none" class="ink-box" filter="url(#sketch-ink)" />
+    
+    <rect x="802" y="461" width="118" height="44" rx="16" fill="#fde8d6" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="861" y="490" text-anchor="middle" class="label-text">柴油</text>
+  </g>
+
+  
+  <g id="output-asphalt">
+    
+    <path d="M 622 547 L 748 547 Q 762 547 762 561 L 762 572 L 748 572 L 748 560 L 622 560 Z" fill="#e6dfe6" filter="url(#crayon-fill)" />
+    <path d="M 622 547 L 748 547 Q 762 547 762 561 L 762 570 M 622 560 L 748 560 L 748 570" class="ink-line" filter="url(#sketch-ink)" />
+    
+    <path d="M 636 548 C 642 548 646 551 646 554 C 646 557 642 560 636 560 C 631 560 627 557 627 554 C 627 551 631 548 636 548 Z" fill="#7d6b7d" stroke="#4a3b2f" stroke-width="1.8" class="pipe-droplet" />
+    
+    <path d="M 730 562 L 784 562 L 779 604 Q 778 608 773 608 L 741 608 Q 736 608 735 604 Z" fill="#f4efe6" />
+    <path d="M 733 578 L 781 578 L 779 604 Q 778 608 773 608 L 741 608 Q 736 608 735 604 Z" fill="#7d6b7d" class="bucket-liquid" filter="url(#crayon-fill)" />
+    <path d="M 730 562 L 784 562 L 779 604 Q 778 608 773 608 L 741 608 Q 736 608 735 604 Z" fill="none" class="ink-box" filter="url(#sketch-ink)" />
+    
+    <rect x="802" y="556" width="206" height="44" rx="16" fill="#ebe5eb" class="ink-box" filter="url(#sketch-ink)" />
+    <text x="905" y="585" text-anchor="middle" class="label-text">瀝青（鋪馬路）</text>
+  </g>
+</svg>

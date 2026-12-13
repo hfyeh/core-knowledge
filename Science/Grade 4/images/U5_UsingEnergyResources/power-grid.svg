@@ -1,0 +1,754 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="電網把電送到各家：風力發電場與屋頂太陽能板發電透過電網送到學校與房屋，多餘電力存入大型電池供夜晚使用">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="12" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="5" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <marker id="arrow-day" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 Z" fill="#3da352" stroke="#4a3b2f" stroke-width="1.3" stroke-linejoin="round" />
+    </marker>
+
+    
+    <marker id="arrow-bi" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 Z" fill="#e59a38" stroke="#4a3b2f" stroke-width="1.3" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <style>
+    /* 基礎字體設定：繁體中文無襯線體，清晰易讀，絕不套用濾鏡 */
+    .title-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 18.5px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-text-sm {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .phase-text {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+
+    /* 手繪墨線與填色樣式 */
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#sketch-ink);
+    }
+    .ink-thin {
+      stroke: #4a3b2f;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#sketch-ink);
+    }
+    .crayon-fill {
+      filter: url(#crayon-wash);
+    }
+
+    /* ==========================================================
+       10 秒循環動畫（0–4.5s 白天有風 | 4.5–5s 停頓 | 5–9.5s 晚上沒風 | 9.5–10s 停頓）
+       靜止預設（t=0）為白天狀態，所有標籤與電流方向完整呈現
+       ========================================================== */
+
+    /* 1. 風力渦輪機葉片：0-45% 旋轉，45-95% 停止，95-100% 停頓 */
+    .blade-spin-1 {
+      transform-origin: 105px 215px;
+      animation: spinTurbine 10s linear infinite;
+    }
+    .blade-spin-2 {
+      transform-origin: 195px 175px;
+      animation: spinTurbine 10s linear infinite;
+    }
+    .blade-spin-3 {
+      transform-origin: 285px 210px;
+      animation: spinTurbine 10s linear infinite;
+    }
+    .blade-spin-4 {
+      transform-origin: 165px 315px;
+      animation: spinTurbine 10s linear infinite;
+    }
+    @keyframes spinTurbine {
+      0%   { transform: rotate(0deg); }
+      45%  { transform: rotate(540deg); }
+      50%  { transform: rotate(540deg); }
+      95%  { transform: rotate(540deg); }
+      100% { transform: rotate(540deg); }
+    }
+
+    /* 2. 太陽與雲朵：白天明亮，夜晚變淡 */
+    .sun-group {
+      animation: sunCycle 10s ease-in-out infinite;
+    }
+    @keyframes sunCycle {
+      0%   { opacity: 1; }
+      45%  { opacity: 1; }
+      50%  { opacity: 0.14; }
+      95%  { opacity: 0.14; }
+      100% { opacity: 1; }
+    }
+
+    .sun-rays {
+      transform-origin: 102px 124px;
+      animation: raysPulse 10s linear infinite;
+    }
+    @keyframes raysPulse {
+      0%   { transform: rotate(0deg) scale(1); }
+      22%  { transform: rotate(18deg) scale(1.06); }
+      45%  { transform: rotate(36deg) scale(1); }
+      50%  { transform: rotate(36deg) scale(0.95); }
+      95%  { transform: rotate(36deg) scale(0.95); }
+      100% { transform: rotate(36deg) scale(1); }
+    }
+
+    /* 3. 夜晚天色變深遮罩（靜止時 opacity: 0 為白天） */
+    .night-veil {
+      opacity: 0;
+      animation: nightSky 10s ease-in-out infinite;
+    }
+    @keyframes nightSky {
+      0%   { opacity: 0; }
+      45%  { opacity: 0; }
+      50%  { opacity: 0.34; }
+      95%  { opacity: 0.34; }
+      100% { opacity: 0; }
+    }
+
+    /* 4. 狀態提示徽章切換（白天 vs 晚上） */
+    .badge-day {
+      opacity: 1;
+      animation: showDayBadge 10s step-end infinite;
+    }
+    @keyframes showDayBadge {
+      0%   { opacity: 1; }
+      48%  { opacity: 0; }
+      98%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    .badge-night {
+      opacity: 0;
+      animation: showNightBadge 10s step-end infinite;
+    }
+    @keyframes showNightBadge {
+      0%   { opacity: 0; }
+      48%  { opacity: 1; }
+      98%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* 5. 房屋、學校、商店窗戶燈光：夜晚亮起暖黃色燈光 */
+    .window-glow {
+      fill: #d8ecf3;
+      animation: windowLights 10s ease-in-out infinite;
+    }
+    @keyframes windowLights {
+      0%   { fill: #d8ecf3; }
+      46%  { fill: #d8ecf3; }
+      50%  { fill: #ffd859; }
+      95%  { fill: #ffd859; }
+      99%  { fill: #d8ecf3; }
+      100% { fill: #d8ecf3; }
+    }
+
+    /* 6. 大型電池電量條：白天上升（30% -&gt; 95%），停 0.5s，晚上下降（95% -&gt; 30%），停 0.5s */
+    /* 靜止基準高度為 52px（約 70% 滿格），透過 scaleY 控制充放電 */
+    .battery-level-bar {
+      transform-origin: 847px 527px;
+      animation: batteryCharge 10s ease-in-out infinite;
+    }
+    @keyframes batteryCharge {
+      0%   { transform: scaleY(0.45); fill: #5ec26e; }
+      45%  { transform: scaleY(1.36); fill: #3eb556; }
+      50%  { transform: scaleY(1.36); fill: #3eb556; }
+      95%  { transform: scaleY(0.45); fill: #76c86e; }
+      100% { transform: scaleY(0.45); fill: #5ec26e; }
+    }
+
+    /* 7. 白天綠色電流點（0–45% 流動，45–50% 停頓，50–98% 隱藏） */
+    /* 段 A：風力發電場 -&gt; 變電所 */
+    .dot-wind-sub-1 {
+      animation: flowWindSub1 10s linear infinite;
+    }
+    @keyframes flowWindSub1 {
+      0%   { transform: translate(205px, 345px); opacity: 1; }
+      45%  { transform: translate(375px, 355px); opacity: 1; }
+      50%  { transform: translate(375px, 355px); opacity: 0; }
+      97%  { transform: translate(205px, 345px); opacity: 0; }
+      100% { transform: translate(205px, 345px); opacity: 1; }
+    }
+
+    /* 段 B：變電所 -&gt; 高壓電塔 1 -&gt; 高壓電塔 2 -&gt; 電網匯流點 */
+    .dot-grid-1 {
+      animation: flowGrid1 10s linear infinite;
+    }
+    @keyframes flowGrid1 {
+      0%   { transform: translate(485px, 320px); opacity: 1; }
+      22%  { transform: translate(545px, 185px); opacity: 1; }
+      45%  { transform: translate(615px, 182px); opacity: 1; }
+      50%  { transform: translate(615px, 182px); opacity: 0; }
+      97%  { transform: translate(485px, 320px); opacity: 0; }
+      100% { transform: translate(485px, 320px); opacity: 1; }
+    }
+
+    .dot-grid-2 {
+      animation: flowGrid2 10s linear infinite;
+    }
+    @keyframes flowGrid2 {
+      0%   { transform: translate(615px, 182px); opacity: 1; }
+      22%  { transform: translate(685px, 180px); opacity: 1; }
+      45%  { transform: translate(768px, 260px); opacity: 1; }
+      50%  { transform: translate(768px, 260px); opacity: 0; }
+      97%  { transform: translate(615px, 182px); opacity: 0; }
+      100% { transform: translate(615px, 182px); opacity: 1; }
+    }
+
+    /* 段 C：屋頂太陽能板 -&gt; 房屋與電網匯流點 */
+    .dot-solar-1 {
+      animation: flowSolar1 10s linear infinite;
+    }
+    @keyframes flowSolar1 {
+      0%   { transform: translate(855px, 175px); opacity: 1; }
+      45%  { transform: translate(768px, 260px); opacity: 1; }
+      50%  { transform: translate(768px, 260px); opacity: 0; }
+      97%  { transform: translate(855px, 175px); opacity: 0; }
+      100% { transform: translate(855px, 175px); opacity: 1; }
+    }
+
+    .dot-solar-2 {
+      animation: flowSolar2 10s linear infinite;
+    }
+    @keyframes flowSolar2 {
+      0%   { transform: translate(1025px, 205px); opacity: 1; }
+      45%  { transform: translate(920px, 260px); opacity: 1; }
+      50%  { transform: translate(920px, 260px); opacity: 0; }
+      97%  { transform: translate(1025px, 205px); opacity: 0; }
+      100% { transform: translate(1025px, 205px); opacity: 1; }
+    }
+
+    /* 段 D：電網匯流點 -&gt; 學校與商店（白天直接供電） */
+    .dot-day-town-1 {
+      animation: flowDayTown1 10s linear infinite;
+    }
+    @keyframes flowDayTown1 {
+      0%   { transform: translate(768px, 260px); opacity: 1; }
+      45%  { transform: translate(865px, 310px); opacity: 1; }
+      50%  { transform: translate(865px, 310px); opacity: 0; }
+      97%  { transform: translate(768px, 260px); opacity: 0; }
+      100% { transform: translate(768px, 260px); opacity: 1; }
+    }
+
+    .dot-day-town-2 {
+      animation: flowDayTown2 10s linear infinite;
+    }
+    @keyframes flowDayTown2 {
+      0%   { transform: translate(865px, 260px); opacity: 1; }
+      45%  { transform: translate(1045px, 315px); opacity: 1; }
+      50%  { transform: translate(1045px, 315px); opacity: 0; }
+      97%  { transform: translate(865px, 260px); opacity: 0; }
+      100% { transform: translate(865px, 260px); opacity: 1; }
+    }
+
+    /* 段 E：電網匯流點 -&gt; 大型電池（白天多餘電力存進電池） */
+    .dot-to-battery-1 {
+      animation: flowToBattery1 10s linear infinite;
+    }
+    @keyframes flowToBattery1 {
+      0%   { transform: translate(768px, 260px); opacity: 1; }
+      45%  { transform: translate(768px, 365px); opacity: 1; }
+      50%  { transform: translate(768px, 365px); opacity: 0; }
+      97%  { transform: translate(768px, 260px); opacity: 0; }
+      100% { transform: translate(768px, 260px); opacity: 1; }
+    }
+
+    .dot-to-battery-2 {
+      animation: flowToBattery2 10s linear infinite;
+    }
+    @keyframes flowToBattery2 {
+      0%   { transform: translate(768px, 365px); opacity: 1; }
+      45%  { transform: translate(768px, 455px); opacity: 1; }
+      50%  { transform: translate(768px, 455px); opacity: 0; }
+      97%  { transform: translate(768px, 365px); opacity: 0; }
+      100% { transform: translate(768px, 365px); opacity: 1; }
+    }
+
+    /* 8. 夜晚電池回送電流點（靜止時 opacity: 0，50–95% 從電池流回房子、學校與商店） */
+    .dot-from-battery-1 {
+      opacity: 0;
+      animation: flowFromBattery1 10s linear infinite;
+    }
+    @keyframes flowFromBattery1 {
+      0%   { transform: translate(768px, 455px); opacity: 0; }
+      49%  { transform: translate(768px, 455px); opacity: 0; }
+      50%  { transform: translate(768px, 455px); opacity: 1; }
+      95%  { transform: translate(768px, 260px); opacity: 1; }
+      100% { transform: translate(768px, 260px); opacity: 0; }
+    }
+
+    .dot-from-battery-house {
+      opacity: 0;
+      animation: flowFromBatteryHouse 10s linear infinite;
+    }
+    @keyframes flowFromBatteryHouse {
+      0%   { transform: translate(768px, 260px); opacity: 0; }
+      49%  { transform: translate(768px, 260px); opacity: 0; }
+      50%  { transform: translate(768px, 260px); opacity: 1; }
+      72%  { transform: translate(865px, 205px); opacity: 1; }
+      95%  { transform: translate(1035px, 225px); opacity: 1; }
+      100% { transform: translate(1035px, 225px); opacity: 0; }
+    }
+
+    .dot-from-battery-school {
+      opacity: 0;
+      animation: flowFromBatterySchool 10s linear infinite;
+    }
+    @keyframes flowFromBatterySchool {
+      0%   { transform: translate(768px, 260px); opacity: 0; }
+      49%  { transform: translate(768px, 260px); opacity: 0; }
+      50%  { transform: translate(768px, 260px); opacity: 1; }
+      72%  { transform: translate(875px, 315px); opacity: 1; }
+      95%  { transform: translate(1055px, 330px); opacity: 1; }
+      100% { transform: translate(1055px, 330px); opacity: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <rect class="night-veil" x="0" y="0" width="1200" height="600" fill="#233352" />
+
+  
+  <g class="sun-group">
+    
+    <circle class="crayon-fill" cx="105" cy="126" r="30" fill="#f7c443" />
+    
+    <g class="sun-rays ink-line">
+      <line x1="102" y1="78" x2="102" y2="87" />
+      <line x1="102" y1="161" x2="102" y2="170" />
+      <line x1="56" y1="124" x2="65" y2="124" />
+      <line x1="139" y1="124" x2="148" y2="124" />
+      <line x1="69" y1="91" x2="76" y2="98" />
+      <line x1="128" y1="150" x2="135" y2="157" />
+      <line x1="135" y1="91" x2="128" y2="98" />
+      <line x1="76" y1="150" x2="69" y2="157" />
+    </g>
+    
+    <circle class="ink-line" cx="102" cy="124" r="28" fill="none" />
+  </g>
+
+  
+  <g>
+    <path class="crayon-fill" d="M 218 112 C 218 99, 234 93, 244 101 C 253 89, 276 92, 281 106 C 294 107, 298 124, 285 128 L 222 128 C 210 127, 209 114, 218 112 Z" fill="#ffffff" opacity="0.88" />
+    <path class="ink-thin" d="M 216 110 C 216 97, 232 91, 242 99 C 251 87, 274 90, 279 104 C 292 105, 296 122, 283 126 L 220 126 C 208 125, 207 112, 216 110 Z" fill="none" />
+  </g>
+
+  
+  
+  <path class="crayon-fill" d="M 22 448 L 22 335 C 58 272, 138 228, 224 232 C 298 236, 342 292, 366 376 L 348 448 Z" fill="#b7d192" />
+  <path class="crayon-fill" d="M 38 446 C 95 390, 215 385, 346 446 Z" fill="#9fc077" />
+  
+  <path class="ink-line" d="M 24 446 L 24 332 C 60 269, 140 225, 222 229 C 296 233, 340 290, 364 374 L 346 446 Z" fill="none" />
+
+  
+  <path class="ink-thin" d="M 105 295 L 165 345 L 205 345 M 195 260 L 205 345 M 285 290 L 245 345 L 205 345 M 165 395 L 205 345" fill="none" stroke-dasharray="5 5" />
+
+  
+  <g>
+    <polygon class="crayon-fill" points="191,260 199,260 197,175 193,175" fill="#f3efe6" />
+    <polygon class="ink-line" points="191,260 199,260 197,175 193,175" fill="none" />
+    <g class="blade-spin-2">
+      <path class="ink-thin" d="M 195 175 L 191 124 C 193 121, 197 121, 199 124 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 195 175 L 240 198 C 241 202, 239 205, 235 204 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 195 175 L 154 203 C 151 201, 150 197, 153 195 Z" fill="#ffffff" />
+    </g>
+    <circle class="ink-thin" cx="195" cy="175" r="5" fill="#d9825b" />
+  </g>
+
+  
+  <g>
+    <polygon class="crayon-fill" points="101,295 109,295 107,215 103,215" fill="#f3efe6" />
+    <polygon class="ink-line" points="101,295 109,295 107,215 103,215" fill="none" />
+    <g class="blade-spin-1">
+      <path class="ink-thin" d="M 105 215 L 101 168 C 103 165, 107 165, 109 168 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 105 215 L 147 236 C 148 240, 146 243, 142 242 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 105 215 L 67 241 C 64 239, 63 235, 66 233 Z" fill="#ffffff" />
+    </g>
+    <circle class="ink-thin" cx="105" cy="215" r="4.8" fill="#d9825b" />
+  </g>
+
+  
+  <g>
+    <polygon class="crayon-fill" points="281,290 289,290 287,210 283,210" fill="#f3efe6" />
+    <polygon class="ink-line" points="281,290 289,290 287,210 283,210" fill="none" />
+    <g class="blade-spin-3">
+      <path class="ink-thin" d="M 285 210 L 281 163 C 283 160, 287 160, 289 163 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 285 210 L 327 231 C 328 235, 326 238, 322 237 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 285 210 L 247 236 C 244 234, 243 230, 246 228 Z" fill="#ffffff" />
+    </g>
+    <circle class="ink-thin" cx="285" cy="210" r="4.8" fill="#d9825b" />
+  </g>
+
+  
+  <g>
+    <polygon class="crayon-fill" points="161,395 169,395 167,315 163,315" fill="#f3efe6" />
+    <polygon class="ink-line" points="161,395 169,395 167,315 163,315" fill="none" />
+    <g class="blade-spin-4">
+      <path class="ink-thin" d="M 165 315 L 161 268 C 163 265, 167 265, 169 268 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 165 315 L 207 336 C 208 340, 206 343, 202 342 Z" fill="#ffffff" />
+      <path class="ink-thin" d="M 165 315 L 127 341 C 124 339, 123 335, 126 333 Z" fill="#ffffff" />
+    </g>
+    <circle class="ink-thin" cx="165" cy="315" r="4.8" fill="#d9825b" />
+  </g>
+
+  
+  <g>
+    
+    <polygon class="crayon-fill" points="374,368 412,324 504,324 472,398 374,398" fill="#dfd8c8" />
+    <polygon class="ink-line" points="372,366 410,322 502,322 470,396 372,396" fill="none" />
+    
+    <rect class="crayon-fill" x="394" y="340" width="32" height="36" rx="3" fill="#89a8b8" />
+    <rect class="ink-line" x="392" y="338" width="32" height="36" rx="3" fill="none" />
+    <line class="ink-thin" x1="400" y1="338" x2="400" y2="328" />
+    <line class="ink-thin" x1="414" y1="338" x2="414" y2="328" />
+    
+    <rect class="crayon-fill" x="438" y="340" width="32" height="36" rx="3" fill="#89a8b8" />
+    <rect class="ink-line" x="436" y="338" width="32" height="36" rx="3" fill="none" />
+    <line class="ink-thin" x1="444" y1="338" x2="444" y2="328" />
+    <line class="ink-thin" x1="458" y1="338" x2="458" y2="328" />
+    
+    <polyline class="ink-line" points="478,365 478,315 494,315 494,365" fill="none" />
+  </g>
+
+  
+  
+  <g class="ink-line" fill="none">
+    <polygon points="532,272 545,154 558,272" />
+    <line x1="524" y1="184" x2="566" y2="184" />
+    <line x1="528" y1="208" x2="562" y2="208" />
+    <line x1="536" y1="236" x2="554" y2="236" />
+    <line x1="536" y1="236" x2="556" y2="268" stroke-width="2.2" />
+    <line x1="554" y1="236" x2="534" y2="268" stroke-width="2.2" />
+  </g>
+
+  
+  <g class="ink-line" fill="none">
+    <polygon points="672,268 685,150 698,268" />
+    <line x1="664" y1="180" x2="706" y2="180" />
+    <line x1="668" y1="204" x2="702" y2="204" />
+    <line x1="676" y1="232" x2="694" y2="232" />
+    <line x1="676" y1="232" x2="696" y2="264" stroke-width="2.2" />
+    <line x1="694" y1="232" x2="674" y2="264" stroke-width="2.2" />
+  </g>
+
+  
+  <path class="crayon-fill" d="M 730 235 C 785 130, 1085 125, 1168 220 C 1185 310, 1170 430, 1095 452 C 960 470, 765 445, 730 365 Z" fill="#dce3be" opacity="0.72" />
+  
+  <path class="crayon-fill" d="M 745 275 Q 920 268 1135 285 L 1135 302 Q 920 286 745 292 Z" fill="#eadbc2" />
+
+  
+  <g fill="none">
+    
+    <path class="ink-line" d="M 205 345 Q 290 362 372 355" marker-mid="url(#arrow-day)" />
+    
+    <path class="ink-line" d="M 485 315 Q 512 240 545 184" />
+    <path class="ink-thin" d="M 494 318 Q 520 250 545 208" />
+    
+    <path class="ink-line" d="M 545 184 Q 615 202 685 180" marker-mid="url(#arrow-day)" />
+    <path class="ink-thin" d="M 545 208 Q 615 224 685 204" />
+    
+    <path class="ink-line" d="M 685 180 Q 732 212 768 260" marker-mid="url(#arrow-day)" />
+    <path class="ink-thin" d="M 685 204 Q 732 232 768 272" />
+  </g>
+
+  
+  <g>
+    <line class="ink-line" x1="768" y1="252" x2="768" y2="338" />
+    <line class="ink-line" x1="754" y1="262" x2="782" y2="262" />
+    <circle class="ink-thin" cx="768" cy="260" r="5" fill="#5ec26e" />
+  </g>
+
+  
+  <g fill="none">
+    
+    <path class="ink-thin" d="M 768 260 Q 815 225 855 188" />
+    <path class="ink-thin" d="M 855 188 Q 940 205 1025 212" />
+    
+    <path class="ink-thin" d="M 768 265 Q 820 295 868 312" />
+    <path class="ink-thin" d="M 868 312 Q 960 315 1048 325" />
+    
+    <path class="ink-line" d="M 768 338 L 768 455" stroke-dasharray="8 6" />
+  </g>
+
+  
+
+  
+  <g>
+    
+    <polygon class="crayon-fill" points="824,186 916,186 916,238 824,238" fill="#fdf6e6" />
+    <polygon class="ink-line" points="822,184 914,184 914,236 822,236" fill="none" />
+    
+    <polygon class="crayon-fill" points="814,186 868,144 924,186" fill="#e08867" />
+    <polygon class="ink-line" points="812,184 868,142 922,184" fill="none" />
+    
+    <g>
+      <polygon class="crayon-fill" points="834,179 864,154 888,154 860,179" fill="#4676a8" />
+      <polygon class="ink-thin" points="833,178 863,153 887,153 859,178" fill="none" />
+      <line class="ink-thin" x1="848" y1="166" x2="873" y2="166" />
+      <line class="ink-thin" x1="860" y1="154" x2="846" y2="178" />
+    </g>
+    
+    <rect class="ink-thin" x="840" y="206" width="16" height="30" rx="2" fill="#b87a56" />
+    <rect class="window-glow ink-thin" x="872" y="198" width="24" height="20" rx="2" />
+    <line class="ink-thin" x1="884" y1="198" x2="884" y2="218" />
+  </g>
+
+  
+  <g>
+    
+    <polygon class="crayon-fill" points="996,214 1092,214 1092,266 996,266" fill="#fdf6e6" />
+    <polygon class="ink-line" points="994,212 1090,212 1090,264 994,264" fill="none" />
+    
+    <polygon class="crayon-fill" points="986,214 1044,172 1102,214" fill="#e6b35c" />
+    <polygon class="ink-line" points="984,212 1044,170 1100,212" fill="none" />
+    
+    <g>
+      <polygon class="crayon-fill" points="1008,207 1038,182 1064,182 1036,207" fill="#4676a8" />
+      <polygon class="ink-thin" points="1007,206 1037,181 1063,181 1035,206" fill="none" />
+      <line class="ink-thin" x1="1022" y1="194" x2="1049" y2="194" />
+      <line class="ink-thin" x1="1036" y1="182" x2="1022" y2="206" />
+    </g>
+    
+    <rect class="ink-thin" x="1056" y="234" width="16" height="30" rx="2" fill="#b87a56" />
+    <rect class="window-glow ink-thin" x="1012" y="226" width="26" height="20" rx="2" />
+    <line class="ink-thin" x1="1025" y1="226" x2="1025" y2="246" />
+  </g>
+
+  
+  <g>
+    
+    <rect class="crayon-fill" x="806" y="314" width="146" height="68" rx="3" fill="#fcf3df" />
+    <rect class="ink-line" x="804" y="312" width="146" height="68" rx="3" fill="none" />
+    
+    <polygon class="crayon-fill" points="796,314 879,274 960,314" fill="#cb6d56" />
+    <polygon class="ink-line" points="794,312 877,272 958,312" fill="none" />
+    
+    <circle class="ink-thin" cx="877" cy="295" r="11" fill="#ffffff" />
+    <polyline class="ink-thin" points="877,288 877,295 882,295" fill="none" />
+    
+    <rect class="ink-thin" x="863" y="346" width="28" height="34" rx="2" fill="#b57754" />
+    <line class="ink-thin" x1="877" y1="346" x2="877" y2="380" />
+    
+    <rect class="window-glow ink-thin" x="816" y="326" width="18" height="22" rx="2" />
+    <rect class="window-glow ink-thin" x="840" y="326" width="18" height="22" rx="2" />
+    <rect class="window-glow ink-thin" x="898" y="326" width="18" height="22" rx="2" />
+    <rect class="window-glow ink-thin" x="922" y="326" width="18" height="22" rx="2" />
+  </g>
+
+  
+  <g>
+    
+    <circle class="ink-thin" cx="968" cy="354" r="6.5" fill="#9c6b4e" />
+    <path class="ink-thin" d="M 962 352 C 962 346, 974 346, 974 352" fill="#3a2c24" />
+    <path class="crayon-fill" d="M 961 362 L 975 362 L 973 378 L 963 378 Z" fill="#6b9ac4" />
+    <path class="ink-thin" d="M 961 362 L 975 362 L 973 378 L 963 378 Z" fill="none" />
+    
+    <circle class="ink-thin" cx="989" cy="356" r="6.5" fill="#f3cbb2" />
+    <circle class="ink-thin" cx="982" cy="353" r="3" fill="#2f2621" />
+    <circle class="ink-thin" cx="996" cy="353" r="3" fill="#2f2621" />
+    <path class="crayon-fill" d="M 982 364 L 996 364 L 994 380 L 984 380 Z" fill="#e9b854" />
+    <path class="ink-thin" d="M 982 364 L 996 364 L 994 380 L 984 380 Z" fill="none" />
+  </g>
+
+  
+  <g>
+    
+    <rect class="crayon-fill" x="1020" y="324" width="118" height="66" rx="3" fill="#fdf6e6" />
+    <rect class="ink-line" x="1018" y="322" width="118" height="66" rx="3" fill="none" />
+    
+    <rect class="crayon-fill" x="1014" y="308" width="128" height="16" rx="2" fill="#d9896c" />
+    <rect class="ink-line" x="1012" y="306" width="128" height="16" rx="2" fill="none" />
+    
+    <polygon class="crayon-fill" points="1012,336 1144,336 1138,348 1018,348" fill="#e07a5f" />
+    <polygon class="ink-thin" points="1010,335 1142,335 1136,347 1016,347" fill="none" />
+    <line class="ink-thin" x1="1036" y1="335" x2="1036" y2="347" />
+    <line class="ink-thin" x1="1062" y1="335" x2="1062" y2="347" />
+    <line class="ink-thin" x1="1088" y1="335" x2="1088" y2="347" />
+    <line class="ink-thin" x1="1114" y1="335" x2="1114" y2="347" />
+    
+    <rect class="window-glow ink-thin" x="1028" y="354" width="56" height="24" rx="2" />
+    <rect class="ink-thin" x="1096" y="354" width="24" height="34" rx="2" fill="#b87a56" />
+  </g>
+
+  
+  <g>
+    
+    <polygon class="crayon-fill" points="644,462 666,446 814,446 794,462" fill="#82b3b3" />
+    <polygon class="ink-line" points="642,460 664,444 812,444 792,460" fill="none" />
+    
+    <rect class="crayon-fill" x="644" y="462" width="150" height="72" rx="3" fill="#639698" />
+    <rect class="ink-line" x="642" y="460" width="150" height="72" rx="3" fill="none" />
+    
+    <polygon class="crayon-fill" points="794,462 814,446 814,518 794,534" fill="#507f82" />
+    <polygon class="ink-line" points="792,460 812,444 812,516 792,532" fill="none" />
+    
+    <line class="ink-thin" x1="664" y1="468" x2="664" y2="524" />
+    <line class="ink-thin" x1="684" y1="468" x2="684" y2="524" />
+    <line class="ink-thin" x1="752" y1="468" x2="752" y2="524" />
+    <line class="ink-thin" x1="772" y1="468" x2="772" y2="524" />
+    
+    <polygon class="ink-thin" points="722,472 706,498 718,498 712,520 732,492 720,492" fill="#f7c948" />
+  </g>
+
+  
+  <g>
+    
+    <rect class="ink-thin" x="840" y="444" width="14" height="7" rx="2" fill="#8d8275" />
+    
+    <rect x="833" y="451" width="28" height="78" rx="4" fill="#efe7d6" />
+    
+    <rect class="battery-level-bar" x="836" y="475" width="22" height="52" rx="2" fill="#4cb863" />
+    
+    <line class="ink-thin" x1="834" y1="471" x2="860" y2="471" />
+    <line class="ink-thin" x1="834" y1="490" x2="860" y2="490" />
+    <line class="ink-thin" x1="834" y1="509" x2="860" y2="509" />
+    
+    <rect class="ink-line" x="833" y="451" width="28" height="78" rx="4" fill="none" />
+  </g>
+
+  
+  <g>
+    
+    <circle class="dot-wind-sub-1" cx="0" cy="0" r="6.5" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-grid-1" cx="0" cy="0" r="6.5" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-grid-2" cx="0" cy="0" r="6.5" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-solar-1" cx="0" cy="0" r="6" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-solar-2" cx="0" cy="0" r="6" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-day-town-1" cx="0" cy="0" r="6" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-day-town-2" cx="0" cy="0" r="6" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-to-battery-1" cx="0" cy="0" r="6.5" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-to-battery-2" cx="0" cy="0" r="6.5" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+
+    
+    <circle class="dot-from-battery-1" cx="0" cy="0" r="7" fill="#6ee878" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-from-battery-house" cx="0" cy="0" r="6.5" fill="#6ee878" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle class="dot-from-battery-school" cx="0" cy="0" r="6.5" fill="#6ee878" stroke="#4a3b2f" stroke-width="2.2" />
+  </g>
+
+  
+  
+  <g id="labels-layer">
+    
+    <text class="title-text" x="34" y="48">電網把電送到各家</text>
+    <path class="ink-thin" d="M 34 57 Q 155 61 275 56" fill="none" />
+
+    
+    <g class="badge-day">
+      <rect class="ink-line" x="435" y="18" width="320" height="38" rx="19" fill="#f9df8b" />
+      <text class="phase-text" x="595" y="43" text-anchor="middle">白天有風：發電並存進電池</text>
+    </g>
+    <g class="badge-night">
+      <rect class="ink-line" x="435" y="18" width="320" height="38" rx="19" fill="#9fb8e3" />
+      <text class="phase-text" x="595" y="43" text-anchor="middle">晚上沒風：電池供電給大家</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="168" y1="468" x2="165" y2="412" />
+      <rect class="ink-line" x="34" y="468" width="268" height="40" rx="18" fill="#fffaf0" />
+      <text class="label-text" x="168" y="494" text-anchor="middle">風力發電場（wind farm）</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="432" y1="422" x2="432" y2="398" />
+      <rect class="ink-line" x="382" y="422" width="100" height="38" rx="18" fill="#fffaf0" />
+      <text class="label-text" x="432" y="447" text-anchor="middle">變電所</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="615" y1="124" x2="615" y2="184" />
+      <rect class="ink-line" x="555" y="86" width="120" height="38" rx="18" fill="#fffaf0" />
+      <text class="label-text" x="615" y="111" text-anchor="middle">輸電線路</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="726" y1="306" x2="764" y2="286" />
+      <rect class="ink-line" x="516" y="294" width="212" height="40" rx="18" fill="#fffaf0" />
+      <text class="label-text" x="622" y="320" text-anchor="middle">電網（power grid）</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="948" y1="112" x2="875" y2="154" />
+      <line class="ink-thin" x1="1015" y1="114" x2="1032" y2="180" />
+      <rect class="ink-line" x="916" y="76" width="166" height="38" rx="18" fill="#fffaf0" />
+      <text class="label-text" x="999" y="101" text-anchor="middle">屋頂太陽能板</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="877" y1="398" x2="877" y2="382" />
+      <rect class="ink-line" x="835" y="398" width="84" height="36" rx="17" fill="#fffaf0" />
+      <text class="label-text" x="877" y="422" text-anchor="middle">學校</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="1078" y1="406" x2="1078" y2="390" />
+      <rect class="ink-line" x="1038" y="406" width="80" height="34" rx="16" fill="#fffaf0" />
+      <text class="label-text-sm" x="1078" y="428" text-anchor="middle">商店</text>
+    </g>
+
+    
+    <g>
+      <line class="ink-thin" x1="726" y1="548" x2="726" y2="534" />
+      <rect class="ink-line" x="666" y="548" width="120" height="38" rx="18" fill="#fffaf0" />
+      <text class="label-text" x="726" y="573" text-anchor="middle">大型電池</text>
+    </g>
+    <text class="label-text-sm" x="869" y="496">電量條</text>
+
+    
+    <g>
+      <circle cx="48" cy="564" r="6.5" fill="#42c95e" stroke="#4a3b2f" stroke-width="2.2" />
+      <text class="label-text-sm" x="62" y="570">綠色電流移動方向</text>
+    </g>
+  </g>
+</svg>

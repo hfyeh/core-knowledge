@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="14" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36
+                                           0 0 0 0 0.28
+                                           0 0 0 0 0.19
+                                           0 0 0 0.045 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="9" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="ocean-clip">
+      <rect x="48" y="185" width="845" height="275" rx="6" />
+    </clipPath>
+
+    
+    <path id="subsea-cable-path" d="M 210,452 L 390,452 L 615,452 L 735,452 C 785,452 845,355 888,282 C 900,264 912,262 925,262" fill="none" />
+
+    
+    <path id="overhead-wire-path" d="M 925,162 Q 978,186 1032,178" fill="none" />
+  </defs>
+
+  <style>
+    /* 8 秒一輪：0%–93.75%（7.5 秒）海浪由左往右推進一個波長（360px），93.75%–100%（0.5 秒）短暫停頓 */
+    @keyframes wave-scroll {
+      0%      { transform: translateX(0px); }
+      93.75%  { transform: translateX(360px); }
+      100%    { transform: translateX(360px); }
+    }
+
+    /* 第一座點吸收器（x=210）：靜止 t=0 位於波峰（-26px），隨波浪上下起伏 */
+    @keyframes absorber-1-motion {
+      0%      { transform: translateY(-26px); }
+      5.86%   { transform: translateY(-24.0px); }
+      11.72%  { transform: translateY(-18.4px); }
+      17.58%  { transform: translateY(-10.0px); }
+      23.44%  { transform: translateY(0px); }
+      29.30%  { transform: translateY(10.0px); }
+      35.16%  { transform: translateY(18.4px); }
+      41.02%  { transform: translateY(24.0px); }
+      46.88%  { transform: translateY(26px); }
+      52.73%  { transform: translateY(24.0px); }
+      58.59%  { transform: translateY(18.4px); }
+      64.45%  { transform: translateY(10.0px); }
+      70.31%  { transform: translateY(0px); }
+      76.17%  { transform: translateY(-10.0px); }
+      82.03%  { transform: translateY(-18.4px); }
+      87.89%  { transform: translateY(-24.0px); }
+      93.75%  { transform: translateY(-26px); }
+      100%    { transform: translateY(-26px); }
+    }
+
+    /* 第二座點吸收器（x=390）：靜止 t=0 位於波谷（+26px），與第一座反相起伏 */
+    @keyframes absorber-2-motion {
+      0%      { transform: translateY(26px); }
+      5.86%   { transform: translateY(24.0px); }
+      11.72%  { transform: translateY(18.4px); }
+      17.58%  { transform: translateY(10.0px); }
+      23.44%  { transform: translateY(0px); }
+      29.30%  { transform: translateY(-10.0px); }
+      35.16%  { transform: translateY(-18.4px); }
+      41.02%  { transform: translateY(-24.0px); }
+      46.88%  { transform: translateY(-26px); }
+      52.73%  { transform: translateY(-24.0px); }
+      58.59%  { transform: translateY(-18.4px); }
+      64.45%  { transform: translateY(-10.0px); }
+      70.31%  { transform: translateY(0px); }
+      76.17%  { transform: translateY(10.0px); }
+      82.03%  { transform: translateY(18.4px); }
+      87.89%  { transform: translateY(24.0px); }
+      93.75%  { transform: translateY(26px); }
+      100%    { transform: translateY(26px); }
+    }
+
+    /* 第三座點吸收器（x=615）：靜止 t=0 位於波坡（-18.4px），依序抵達波峰與波谷 */
+    @keyframes absorber-3-motion {
+      0%      { transform: translateY(-18.4px); }
+      5.86%   { transform: translateY(-24.0px); }
+      11.72%  { transform: translateY(-26px); }
+      17.58%  { transform: translateY(-24.0px); }
+      23.44%  { transform: translateY(-18.4px); }
+      29.30%  { transform: translateY(-10.0px); }
+      35.16%  { transform: translateY(0px); }
+      41.02%  { transform: translateY(10.0px); }
+      46.88%  { transform: translateY(18.4px); }
+      52.73%  { transform: translateY(24.0px); }
+      58.59%  { transform: translateY(26px); }
+      64.45%  { transform: translateY(24.0px); }
+      70.31%  { transform: translateY(18.4px); }
+      76.17%  { transform: translateY(10.0px); }
+      82.03%  { transform: translateY(0px); }
+      87.89%  { transform: translateY(-10.0px); }
+      93.75%  { transform: translateY(-18.4px); }
+      100%    { transform: translateY(-18.4px); }
+    }
+
+    /* 海底電纜綠色電流點流動（0%–93.75% 持續流向陸地，最後 0.5 秒停頓） */
+    @keyframes cable-current-flow {
+      0%      { stroke-dashoffset: 0; opacity: 1; }
+      93.75%  { stroke-dashoffset: -360; opacity: 1; }
+      96%     { stroke-dashoffset: -360; opacity: 0.35; }
+      100%    { stroke-dashoffset: -360; opacity: 0.35; }
+    }
+
+    @keyframes wire-current-flow {
+      0%      { stroke-dashoffset: 0; opacity: 1; }
+      93.75%  { stroke-dashoffset: -120; opacity: 1; }
+      96%     { stroke-dashoffset: -120; opacity: 0.35; }
+      100%    { stroke-dashoffset: -120; opacity: 0.35; }
+    }
+
+    /* 房子窗戶發亮（靜止 t=0 保持亮起，運動期間隨發電閃亮，0.5 秒停頓時微暗） */
+    @keyframes window-glow {
+      0%      { fill: #ffe066; }
+      12%     { fill: #fff199; }
+      25%     { fill: #ffd43b; }
+      48%     { fill: #fff199; }
+      70%     { fill: #ffd43b; }
+      93.75%  { fill: #ffe066; }
+      96%     { fill: #d8c79e; }
+      100%    { fill: #d8c79e; }
+    }
+
+    /* 左上角海風輕拂律動 */
+    @keyframes wind-blow {
+      0%      { transform: translateX(0px); opacity: 0.95; }
+      46.88%  { transform: translateX(12px); opacity: 1; }
+      93.75%  { transform: translateX(0px); opacity: 0.95; }
+      100%    { transform: translateX(0px); opacity: 0.95; }
+    }
+
+    .wave-group {
+      animation: wave-scroll 8s linear infinite;
+    }
+    .absorber-moving-1 {
+      animation: absorber-1-motion 8s linear infinite;
+    }
+    .absorber-moving-2 {
+      animation: absorber-2-motion 8s linear infinite;
+    }
+    .absorber-moving-3 {
+      animation: absorber-3-motion 8s linear infinite;
+    }
+    .cable-dots {
+      stroke-dasharray: 2 34;
+      stroke-linecap: round;
+      animation: cable-current-flow 8s linear infinite;
+    }
+    .cable-dots-core {
+      stroke-dasharray: 1 35;
+      stroke-linecap: round;
+      animation: cable-current-flow 8s linear infinite;
+    }
+    .wire-dots {
+      stroke-dasharray: 2 22;
+      stroke-linecap: round;
+      animation: wire-current-flow 8s linear infinite;
+    }
+    .house-window {
+      animation: window-glow 8s linear infinite;
+    }
+    .wind-swirl {
+      animation: wind-blow 8s ease-in-out infinite;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g class="wind-swirl" filter="url(#hand-drawn-line)">
+    <path d="M 66,132 Q 125,125 186,132 Q 204,134 202,123 Q 199,114 189,118" fill="none" stroke="#6aa5c7" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 82,148 Q 152,142 228,149 Q 246,151 244,161 Q 241,169 231,165" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <path d="M 58,164 Q 112,160 165,165" fill="none" stroke="#6aa5c7" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g clip-path="url(#ocean-clip)">
+    <g class="wave-group">
+      
+      <path d="M -330,273
+               C -265,273 -215,221 -150,221
+               C -85,221 -35,273 30,273
+               C 95,273 145,221 210,221
+               C 275,221 325,273 390,273
+               C 455,273 505,221 570,221
+               C 635,221 685,273 750,273
+               C 815,273 865,221 930,221
+               C 995,221 1045,273 1110,273
+               L 1110,465 L -330,465 Z" fill="#9ad1e6" fill-opacity="0.72" filter="url(#crayon-fill)" />
+
+      
+      <path d="M -330,335 Q 30,322 390,338 T 1110,335 L 1110,465 L -330,465 Z" fill="#75bad6" fill-opacity="0.45" filter="url(#crayon-fill)" />
+
+      
+      <path d="M -330,276
+               C -265,276 -215,224 -150,224
+               C -85,224 -35,276 30,276
+               C 95,276 145,224 210,224
+               C 275,224 325,276 390,276
+               C 455,276 505,224 570,224
+               C 635,224 685,276 750,276
+               C 815,276 865,224 930,224
+               C 995,224 1045,276 1110,276" fill="none" stroke="#ffffff" stroke-width="3" stroke-opacity="0.75" stroke-linecap="round" />
+
+      
+      <g stroke="#569bb8" stroke-width="2.2" stroke-linecap="round" opacity="0.65" filter="url(#hand-drawn-line)">
+        <path d="M -210,295 Q -175,289 -140,295" fill="none" />
+        <path d="M 150,295 Q 185,289 220,295" fill="none" />
+        <path d="M 330,315 Q 365,309 400,315" fill="none" />
+        <path d="M 510,295 Q 545,289 580,295" fill="none" />
+        <path d="M 690,315 Q 725,309 760,315" fill="none" />
+        <path d="M 870,295 Q 905,289 940,295" fill="none" />
+      </g>
+
+      
+      <path d="M -330,271
+               C -265,271 -215,219 -150,219
+               C -85,219 -35,271 30,271
+               C 95,271 145,219 210,219
+               C 275,219 325,271 390,271
+               C 455,271 505,219 570,219
+               C 635,219 685,271 750,271
+               C 815,271 865,219 930,219
+               C 995,219 1045,271 1110,271" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    </g>
+  </g>
+
+  
+  <path d="M 50,248 L 50,524" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+  
+  <g>
+    
+    <path d="M 52,446 L 735,446 C 790,446 845,342 892,268 L 1148,268 L 1148,524 L 52,524 Z" fill="#d9b382" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 52,446 L 735,446 C 790,446 845,342 892,268 L 1148,268 L 1148,286 L 902,286 C 855,358 796,466 735,466 L 52,466 Z" fill="#edd3a7" filter="url(#crayon-fill)" />
+
+    
+    <g fill="#c29763" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-drawn-line)">
+      <ellipse cx="135" cy="492" rx="11" ry="6" />
+      <ellipse cx="305" cy="500" rx="14" ry="7" />
+      <ellipse cx="660" cy="496" rx="12" ry="6" />
+      <ellipse cx="835" cy="445" rx="13" ry="7" />
+      <ellipse cx="965" cy="365" rx="15" ry="8" />
+      <ellipse cx="1075" cy="430" rx="14" ry="7" />
+    </g>
+    <g fill="none" stroke="#8c6742" stroke-width="2" stroke-linecap="round" opacity="0.6" filter="url(#hand-drawn-line)">
+      <path d="M 85,482 Q 160,478 235,484" />
+      <path d="M 595,484 Q 685,480 765,486" />
+      <path d="M 885,335 Q 985,330 1110,336" />
+      <path d="M 915,402 Q 1015,398 1120,404" />
+    </g>
+
+    
+    <path d="M 50,445 L 735,445 C 790,445 845,340 892,266 L 1148,266 L 1148,524 L 50,524" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+  </g>
+
+  
+  <g>
+    
+    <use href="#subsea-cable-path" stroke="#4a3b2f" stroke-width="9" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    
+    <use href="#subsea-cable-path" stroke="#75685d" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <use href="#subsea-cable-path" stroke="#2ecc71" stroke-width="11" class="cable-dots" />
+    
+    <use href="#subsea-cable-path" stroke="#c8f7dc" stroke-width="5" class="cable-dots-core" />
+  </g>
+
+  
+
+  
+  <g id="point-absorber-1">
+    
+    <g class="absorber-moving-1">
+      <rect x="160" y="232" width="100" height="26" rx="13" fill="#d97138" filter="url(#crayon-fill)" />
+      <rect x="158" y="230" width="104" height="28" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g>
+      
+      <rect x="200" y="184" width="22" height="148" rx="4" fill="#829eb0" filter="url(#crayon-fill)" />
+      <rect x="198" y="182" width="24" height="150" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      
+      <rect x="194" y="177" width="32" height="9" rx="4" fill="#5e798a" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+
+      
+      <rect x="197" y="332" width="26" height="86" rx="3" fill="#fdf6df" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+
+      
+      <rect x="198" y="418" width="24" height="22" fill="#829eb0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M 182,446 L 190,434 L 230,434 L 238,446 Z" fill="#6b8394" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      
+      <rect x="203" y="444" width="14" height="11" rx="2" fill="#4a3b2f" />
+    </g>
+
+    
+    <g class="absorber-moving-1">
+      
+      <path d="M 159,244 C 159,254 176,259 210,259 C 244,259 261,254 261,244 L 261,249 C 261,257 244,261 210,261 C 176,261 159,257 159,249 Z" fill="#f59a62" />
+      <path d="M 159,244 C 159,253 178,258 210,258 C 242,258 261,253 261,244" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      
+      <path d="M 173,237 Q 190,234 202,236" fill="none" stroke="#ffe3cc" stroke-width="2.5" stroke-linecap="round" />
+
+      
+      <line x1="210" y1="260" x2="210" y2="368" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+
+      
+      <rect x="200" y="366" width="20" height="18" rx="3" fill="#eab543" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      <line x1="201" y1="372" x2="219" y2="372" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="201" y1="378" x2="219" y2="378" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g id="point-absorber-2">
+    
+    <g class="absorber-moving-2">
+      <rect x="340" y="232" width="100" height="26" rx="13" fill="#d97138" filter="url(#crayon-fill)" />
+      <rect x="338" y="230" width="104" height="28" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g>
+      <rect x="380" y="184" width="22" height="148" rx="4" fill="#829eb0" filter="url(#crayon-fill)" />
+      <rect x="378" y="182" width="24" height="150" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <rect x="374" y="177" width="32" height="9" rx="4" fill="#5e798a" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+
+      <rect x="377" y="332" width="26" height="86" rx="3" fill="#fdf6df" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+
+      <rect x="378" y="418" width="24" height="22" fill="#829eb0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M 362,446 L 370,434 L 410,434 L 418,446 Z" fill="#6b8394" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <rect x="383" y="444" width="14" height="11" rx="2" fill="#4a3b2f" />
+    </g>
+
+    
+    <g class="absorber-moving-2">
+      <path d="M 339,244 C 339,254 356,259 390,259 C 424,259 441,254 441,244 L 441,249 C 441,257 424,261 390,261 C 356,261 339,257 339,249 Z" fill="#f59a62" />
+      <path d="M 339,244 C 339,253 358,258 390,258 C 422,258 441,253 441,244" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 353,237 Q 370,234 382,236" fill="none" stroke="#ffe3cc" stroke-width="2.5" stroke-linecap="round" />
+
+      <line x1="390" y1="260" x2="390" y2="368" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+
+      <rect x="380" y="366" width="20" height="18" rx="3" fill="#eab543" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      <line x1="381" y1="372" x2="399" y2="372" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="381" y1="378" x2="399" y2="378" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g id="point-absorber-3">
+    
+    <g class="absorber-moving-3">
+      <rect x="565" y="232" width="100" height="26" rx="13" fill="#d97138" filter="url(#crayon-fill)" />
+      <rect x="563" y="230" width="104" height="28" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g>
+      <rect x="605" y="184" width="22" height="148" rx="4" fill="#829eb0" filter="url(#crayon-fill)" />
+      <rect x="603" y="182" width="24" height="150" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <rect x="599" y="177" width="32" height="9" rx="4" fill="#5e798a" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+
+      <rect x="602" y="332" width="26" height="86" rx="3" fill="#fdf6df" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+
+      <rect x="603" y="418" width="24" height="22" fill="#829eb0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <path d="M 587,446 L 595,434 L 635,434 L 643,446 Z" fill="#6b8394" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <rect x="608" y="444" width="14" height="11" rx="2" fill="#4a3b2f" />
+    </g>
+
+    
+    <g class="absorber-moving-3">
+      <path d="M 564,244 C 564,254 581,259 615,259 C 649,259 666,254 666,244 L 666,249 C 666,257 649,261 615,261 C 581,261 564,257 564,249 Z" fill="#f59a62" />
+      <path d="M 564,244 C 564,253 583,258 615,258 C 647,258 666,253 666,244" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 578,237 Q 595,234 607,236" fill="none" stroke="#ffe3cc" stroke-width="2.5" stroke-linecap="round" />
+
+      <line x1="615" y1="260" x2="615" y2="368" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+
+      <rect x="605" y="366" width="20" height="18" rx="3" fill="#eab543" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      <line x1="606" y1="372" x2="624" y2="372" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="606" y1="378" x2="624" y2="378" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <g stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#hand-drawn-line)">
+      
+      <path d="M 906,266 L 925,138 L 944,266" />
+      
+      <line x1="902" y1="162" x2="948" y2="162" />
+      <line x1="907" y1="192" x2="943" y2="192" />
+      
+      <line x1="911" y1="234" x2="939" y2="234" />
+      <line x1="908" y1="256" x2="939" y2="234" />
+      <line x1="942" y1="256" x2="911" y2="234" />
+      <line x1="912" y1="232" x2="935" y2="194" />
+      <line x1="938" y1="232" x2="915" y2="194" />
+      
+      <rect x="916" y="253" width="18" height="13" rx="2" fill="#829eb0" />
+    </g>
+
+    
+    <use href="#overhead-wire-path" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    <use href="#overhead-wire-path" stroke="#2ecc71" stroke-width="8" class="wire-dots" />
+
+    
+    <g>
+      
+      <rect x="1095" y="156" width="14" height="28" rx="2" fill="#c97a63" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      
+      <line x1="1032" y1="176" x2="1032" y2="188" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="1032" cy="176" r="3.5" fill="#4a3b2f" />
+
+      
+      <rect x="1014" y="198" width="106" height="68" rx="3" fill="#fff3d6" filter="url(#crayon-fill)" />
+      <rect x="1012" y="196" width="108" height="70" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+
+      
+      <polygon points="1002,200 1066,150 1130,200" fill="#de7356" filter="url(#crayon-fill)" />
+      <polygon points="1000,198 1066,148 1132,198" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+      
+      <rect x="1055" y="224" width="22" height="42" rx="3" fill="#b37a54" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      <circle cx="1072" cy="246" r="2.2" fill="#4a3b2f" />
+
+      
+      <rect x="1024" y="216" width="22" height="22" rx="3" class="house-window" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+      <line x1="1035" y1="216" x2="1035" y2="238" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="1024" y1="227" x2="1046" y2="227" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <rect x="1086" y="216" width="22" height="22" rx="3" class="house-window" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+      <line x1="1097" y1="216" x2="1097" y2="238" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="1086" y1="227" x2="1108" y2="227" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn-line)">
+    
+    <rect x="54" y="72" width="212" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="488" y="114" width="84" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 538,152 Q 550,182 560,210" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 552,202 L 560,211 L 564,199" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="708" y="142" width="84" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 750,180 L 750,260" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 744,250 L 750,261 L 756,250" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="62" y="196" width="84" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 146,216 L 155,216" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 149,211 L 156,216 L 149,221" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="62" y="292" width="84" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 146,311 L 192,311" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 183,305 L 193,311 L 183,317" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="260" y="354" width="84" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 260,373 L 226,373" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 235,367 L 225,373 L 235,379" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="435" y="478" width="124" height="38" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 497,478 L 497,459" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 491,467 L 497,458 L 503,467" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="600" y="45" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="1.5">點吸收器：隨海浪上下發電</text>
+
+    
+    <text x="160" y="98" text-anchor="middle" font-size="19" font-weight="700">海浪是風吹出來的</text>
+
+    
+    <text x="530" y="140" text-anchor="middle" font-size="20" font-weight="700">波峰</text>
+    <text x="750" y="168" text-anchor="middle" font-size="20" font-weight="700">波谷</text>
+    <text x="104" y="222" text-anchor="middle" font-size="20" font-weight="700">浮筒</text>
+    <text x="104" y="318" text-anchor="middle" font-size="20" font-weight="700">直柱</text>
+    <text x="302" y="380" text-anchor="middle" font-size="20" font-weight="700">活塞</text>
+    <text x="497" y="504" text-anchor="middle" font-size="20" font-weight="700">海底電纜</text>
+  </g>
+</svg>

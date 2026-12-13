@@ -1,0 +1,410 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise" />
+      <feComposite operator="in" in="softNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="4" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#b89f78" filter="url(#paper-grain)" />
+
+  
+  <g id="header">
+    
+    <text x="44" y="62" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="38" font-weight="900" fill="#4a3b2f" letter-spacing="1">美國的電從哪裡來？</text>
+    
+    <text x="46" y="96" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#6b5645">每一格代表 1%（10 × 10 方格，合計 100%）</text>
+
+    
+    <rect x="506" y="24" width="658" height="78" rx="16" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="504" y="22" width="662" height="82" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="524" y="54" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">美國大部分的電來自天然氣、煤和核能（約 82%）；</text>
+    <text x="524" y="84" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#2e663b">再生能源加起來只有約 17%，地熱更少（僅 0.4%）。</text>
+  </g>
+
+  
+  <g id="source-legend">
+    
+    <g transform="translate(38, 124)">
+      <rect x="2" y="2" width="304" height="68" rx="14" fill="#f7efe0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="308" height="72" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <rect x="14" y="16" width="22" height="40" rx="5" fill="#7e9bb0" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <g filter="url(#hand-ink)">
+        <path d="M68 58 C53 58, 49 43, 57 31 C60 26, 65 20, 67 12 C72 19, 77 24, 79 30 C82 26, 84 22, 84 18 C91 27, 92 43, 83 52 C79 56, 74 58, 68 58 Z" fill="#5da9c9" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M68 57 C60 57, 58 48, 63 40 C66 36, 68 32, 69 27 C73 33, 78 40, 76 49 C74 54, 71 57, 68 57 Z" fill="#f4b942" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      </g>
+      <text x="104" y="34" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">天然氣</text>
+      <text x="104" y="59" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">約 35%（35 格）</text>
+    </g>
+
+    
+    <g transform="translate(38, 206)">
+      <rect x="2" y="2" width="304" height="68" rx="14" fill="#f7efe0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="308" height="72" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <rect x="14" y="16" width="22" height="40" rx="5" fill="#5e6268" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <g filter="url(#hand-ink)">
+        <polygon points="48,48 53,27 68,18 85,22 92,38 84,54 58,55" fill="#5e6268" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        <polyline points="53,27 69,33 85,22" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="69" y1="33" x2="67" y2="54" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="59" y1="26" x2="65" y2="23" stroke="#b5bac2" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+      <text x="104" y="34" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">煤</text>
+      <text x="104" y="59" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">約 27%（27 格）</text>
+    </g>
+
+    
+    <g transform="translate(38, 288)">
+      <rect x="2" y="2" width="304" height="68" rx="14" fill="#f7efe0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="308" height="72" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <rect x="14" y="16" width="22" height="40" rx="5" fill="#b8d154" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <g filter="url(#hand-ink)">
+        <ellipse cx="69" cy="36" rx="22" ry="8.5" transform="rotate(-30 69 36)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        <ellipse cx="69" cy="36" rx="22" ry="8.5" transform="rotate(30 69 36)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        <ellipse cx="69" cy="36" rx="22" ry="8.5" transform="rotate(90 69 36)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+        <circle cx="69" cy="36" r="6" fill="#b8d154" stroke="#4a3b2f" stroke-width="2.8" />
+      </g>
+      <text x="104" y="34" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">核能</text>
+      <text x="104" y="59" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">20%（20 格）</text>
+    </g>
+
+    
+    <g transform="translate(38, 370)">
+      <rect x="2" y="2" width="304" height="68" rx="14" fill="#eef6ea" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="308" height="72" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <rect x="14" y="16" width="22" height="40" rx="5" fill="#59ab68" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <g filter="url(#hand-ink)">
+        <line x1="69" y1="33" x2="69" y2="60" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="57" y1="60" x2="81" y2="60" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M69 33 L65 13 L73 13 Z" fill="#82cc8e" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M69 33 L88 41 L84 48 Z" fill="#82cc8e" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M69 33 L50 41 L54 48 Z" fill="#82cc8e" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+        <circle cx="69" cy="33" r="4" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.6" />
+      </g>
+      <text x="104" y="34" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#2b6138">再生能源</text>
+      <text x="104" y="59" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#2b6138">約 17%（17 格）</text>
+    </g>
+
+    
+    <g transform="translate(38, 452)">
+      <rect x="2" y="2" width="304" height="58" rx="14" fill="#f7efe0" filter="url(#crayon-fill)" />
+      <rect x="0" y="0" width="308" height="62" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <rect x="14" y="13" width="22" height="36" rx="5" fill="#cfc5b2" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <g filter="url(#hand-ink)">
+        <rect x="57" y="24" width="24" height="16" rx="4" fill="#cfc5b2" stroke="#4a3b2f" stroke-width="3" />
+        <line x1="64" y1="14" x2="64" y2="24" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+        <line x1="74" y1="14" x2="74" y2="24" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+        <path d="M69 40 L69 51" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <text x="104" y="38" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">其他：1%（1 格）</text>
+    </g>
+  </g>
+
+  
+  <g id="grid-10x10">
+    
+    <rect x="370" y="124" width="393" height="393" rx="14" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="370" y="124" width="393" height="393" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="379" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="417" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="455" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="493" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="531" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="569" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="607" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="645" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="683" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="721" y="133" width="33" height="33" rx="4" fill="#7e9bb0" />
+
+      
+      <rect x="379" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="417" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="455" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="493" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="531" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="569" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="607" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="645" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="683" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="721" y="171" width="33" height="33" rx="4" fill="#7e9bb0" />
+
+      
+      <rect x="379" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="417" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="455" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="493" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="531" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="569" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="607" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="645" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="683" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="721" y="209" width="33" height="33" rx="4" fill="#7e9bb0" />
+
+      
+      <rect x="379" y="247" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="417" y="247" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="455" y="247" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="493" y="247" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="531" y="247" width="33" height="33" rx="4" fill="#7e9bb0" />
+      <rect x="569" y="247" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="607" y="247" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="645" y="247" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="683" y="247" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="721" y="247" width="33" height="33" rx="4" fill="#5e6268" />
+
+      
+      <rect x="379" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="417" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="455" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="493" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="531" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="569" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="607" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="645" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="683" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="721" y="285" width="33" height="33" rx="4" fill="#5e6268" />
+
+      
+      <rect x="379" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="417" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="455" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="493" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="531" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="569" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="607" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="645" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="683" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="721" y="323" width="33" height="33" rx="4" fill="#5e6268" />
+
+      
+      <rect x="379" y="361" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="417" y="361" width="33" height="33" rx="4" fill="#5e6268" />
+      <rect x="455" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="493" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="531" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="569" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="607" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="645" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="683" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="721" y="361" width="33" height="33" rx="4" fill="#b8d154" />
+
+      
+      <rect x="379" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="417" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="455" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="493" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="531" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="569" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="607" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="645" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="683" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="721" y="399" width="33" height="33" rx="4" fill="#b8d154" />
+
+      
+      <rect x="379" y="437" width="33" height="33" rx="4" fill="#b8d154" />
+      <rect x="417" y="437" width="33" height="33" rx="4" fill="#b8d154" />
+      
+      <rect x="455" y="437" width="33" height="33" rx="4" fill="#4da362" />
+      <rect x="493" y="437" width="33" height="33" rx="4" fill="#4da362" />
+      <rect x="531" y="437" width="33" height="33" rx="4" fill="#4da362" />
+      <rect x="569" y="437" width="33" height="33" rx="4" fill="#4da362" />
+      <rect x="607" y="437" width="33" height="33" rx="4" fill="#4da362" />
+      <rect x="645" y="437" width="33" height="33" rx="4" fill="#4da362" />
+      <rect x="683" y="437" width="33" height="33" rx="4" fill="#4da362" />
+      
+      <rect x="721" y="437" width="33" height="33" rx="4" fill="#66b87a" />
+
+      
+      
+      <rect x="379" y="475" width="33" height="33" rx="4" fill="#66b87a" />
+      <rect x="417" y="475" width="33" height="33" rx="4" fill="#66b87a" />
+      <rect x="455" y="475" width="33" height="33" rx="4" fill="#66b87a" />
+      <rect x="493" y="475" width="33" height="33" rx="4" fill="#66b87a" />
+      <rect x="531" y="475" width="33" height="33" rx="4" fill="#66b87a" />
+      
+      <rect x="569" y="475" width="33" height="33" rx="4" fill="#85cc78" />
+      <rect x="607" y="475" width="33" height="33" rx="4" fill="#85cc78" />
+      <rect x="645" y="475" width="33" height="33" rx="4" fill="#85cc78" />
+      
+      <rect x="683" y="475" width="20" height="33" rx="3" fill="#72b359" />
+      <rect x="703" y="475" width="13" height="33" rx="2" fill="#e06d53" />
+      
+      <rect x="721" y="475" width="33" height="33" rx="4" fill="#cfc5b2" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)">
+      
+      <rect x="378" y="132" width="35" height="35" rx="4" /><rect x="416" y="132" width="35" height="35" rx="4" /><rect x="454" y="132" width="35" height="35" rx="4" /><rect x="492" y="132" width="35" height="35" rx="4" /><rect x="530" y="132" width="35" height="35" rx="4" />
+      <rect x="568" y="132" width="35" height="35" rx="4" /><rect x="606" y="132" width="35" height="35" rx="4" /><rect x="644" y="132" width="35" height="35" rx="4" /><rect x="682" y="132" width="35" height="35" rx="4" /><rect x="720" y="132" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="170" width="35" height="35" rx="4" /><rect x="416" y="170" width="35" height="35" rx="4" /><rect x="454" y="170" width="35" height="35" rx="4" /><rect x="492" y="170" width="35" height="35" rx="4" /><rect x="530" y="170" width="35" height="35" rx="4" />
+      <rect x="568" y="170" width="35" height="35" rx="4" /><rect x="606" y="170" width="35" height="35" rx="4" /><rect x="644" y="170" width="35" height="35" rx="4" /><rect x="682" y="170" width="35" height="35" rx="4" /><rect x="720" y="170" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="208" width="35" height="35" rx="4" /><rect x="416" y="208" width="35" height="35" rx="4" /><rect x="454" y="208" width="35" height="35" rx="4" /><rect x="492" y="208" width="35" height="35" rx="4" /><rect x="530" y="208" width="35" height="35" rx="4" />
+      <rect x="568" y="208" width="35" height="35" rx="4" /><rect x="606" y="208" width="35" height="35" rx="4" /><rect x="644" y="208" width="35" height="35" rx="4" /><rect x="682" y="208" width="35" height="35" rx="4" /><rect x="720" y="208" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="246" width="35" height="35" rx="4" /><rect x="416" y="246" width="35" height="35" rx="4" /><rect x="454" y="246" width="35" height="35" rx="4" /><rect x="492" y="246" width="35" height="35" rx="4" /><rect x="530" y="246" width="35" height="35" rx="4" />
+      <rect x="568" y="246" width="35" height="35" rx="4" /><rect x="606" y="246" width="35" height="35" rx="4" /><rect x="644" y="246" width="35" height="35" rx="4" /><rect x="682" y="246" width="35" height="35" rx="4" /><rect x="720" y="246" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="284" width="35" height="35" rx="4" /><rect x="416" y="284" width="35" height="35" rx="4" /><rect x="454" y="284" width="35" height="35" rx="4" /><rect x="492" y="284" width="35" height="35" rx="4" /><rect x="530" y="284" width="35" height="35" rx="4" />
+      <rect x="568" y="284" width="35" height="35" rx="4" /><rect x="606" y="284" width="35" height="35" rx="4" /><rect x="644" y="284" width="35" height="35" rx="4" /><rect x="682" y="284" width="35" height="35" rx="4" /><rect x="720" y="284" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="322" width="35" height="35" rx="4" /><rect x="416" y="322" width="35" height="35" rx="4" /><rect x="454" y="322" width="35" height="35" rx="4" /><rect x="492" y="322" width="35" height="35" rx="4" /><rect x="530" y="322" width="35" height="35" rx="4" />
+      <rect x="568" y="322" width="35" height="35" rx="4" /><rect x="606" y="322" width="35" height="35" rx="4" /><rect x="644" y="322" width="35" height="35" rx="4" /><rect x="682" y="322" width="35" height="35" rx="4" /><rect x="720" y="322" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="360" width="35" height="35" rx="4" /><rect x="416" y="360" width="35" height="35" rx="4" /><rect x="454" y="360" width="35" height="35" rx="4" /><rect x="492" y="360" width="35" height="35" rx="4" /><rect x="530" y="360" width="35" height="35" rx="4" />
+      <rect x="568" y="360" width="35" height="35" rx="4" /><rect x="606" y="360" width="35" height="35" rx="4" /><rect x="644" y="360" width="35" height="35" rx="4" /><rect x="682" y="360" width="35" height="35" rx="4" /><rect x="720" y="360" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="398" width="35" height="35" rx="4" /><rect x="416" y="398" width="35" height="35" rx="4" /><rect x="454" y="398" width="35" height="35" rx="4" /><rect x="492" y="398" width="35" height="35" rx="4" /><rect x="530" y="398" width="35" height="35" rx="4" />
+      <rect x="568" y="398" width="35" height="35" rx="4" /><rect x="606" y="398" width="35" height="35" rx="4" /><rect x="644" y="398" width="35" height="35" rx="4" /><rect x="682" y="398" width="35" height="35" rx="4" /><rect x="720" y="398" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="436" width="35" height="35" rx="4" /><rect x="416" y="436" width="35" height="35" rx="4" /><rect x="454" y="436" width="35" height="35" rx="4" /><rect x="492" y="436" width="35" height="35" rx="4" /><rect x="530" y="436" width="35" height="35" rx="4" />
+      <rect x="568" y="436" width="35" height="35" rx="4" /><rect x="606" y="436" width="35" height="35" rx="4" /><rect x="644" y="436" width="35" height="35" rx="4" /><rect x="682" y="436" width="35" height="35" rx="4" /><rect x="720" y="436" width="35" height="35" rx="4" />
+      
+      <rect x="378" y="474" width="35" height="35" rx="4" /><rect x="416" y="474" width="35" height="35" rx="4" /><rect x="454" y="474" width="35" height="35" rx="4" /><rect x="492" y="474" width="35" height="35" rx="4" /><rect x="530" y="474" width="35" height="35" rx="4" />
+      <rect x="568" y="474" width="35" height="35" rx="4" /><rect x="606" y="474" width="35" height="35" rx="4" /><rect x="644" y="474" width="35" height="35" rx="4" /><rect x="682" y="474" width="35" height="35" rx="4" /><rect x="720" y="474" width="35" height="35" rx="4" />
+    </g>
+
+    
+    <path d="M452 434 L757 434 L757 472 L718 472 L718 511 L376 511 L376 472 L452 472 Z" fill="none" stroke="#225730" stroke-width="3.5" stroke-dasharray="8 5" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <text x="566" y="554" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">10 橫排 × 10 直行 ＝ 100 格（全部電力 100%）</text>
+  </g>
+
+  
+  <g id="callout-connectors" fill="none" stroke="#2e663b" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)">
+    <path d="M757 450 C776 435, 780 350, 796 315" />
+    <path d="M718 505 C755 500, 775 445, 796 410" />
+    
+    <polyline points="786,317 797,313 795,325" />
+    <polyline points="786,412 797,408 796,420" />
+  </g>
+
+  
+  <g id="renewables-callout">
+    <rect x="798" y="126" width="366" height="314" rx="18" fill="#eff7eb" filter="url(#crayon-fill)" />
+    <rect x="796" y="124" width="370" height="318" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <text x="816" y="162" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="900" fill="#255c33">再生能源放大看（17 格）</text>
+    <text x="816" y="198" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">再生能源合計 17%：</text>
+    <text x="816" y="226" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">水力、風力、太陽能、生質……</text>
+    <text x="816" y="256" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="900" fill="#b8432e">地熱只有 0.4%（不到半格）</text>
+
+    
+    <g transform="translate(816, 274)">
+      <g filter="url(#crayon-fill)">
+        
+        <rect x="2" y="2" width="132" height="32" rx="4" fill="#4da362" />
+        
+        <rect x="136" y="2" width="112" height="32" rx="4" fill="#66b87a" />
+        
+        <rect x="250" y="2" width="56" height="32" rx="4" fill="#85cc78" />
+        
+        <rect x="308" y="2" width="14" height="32" rx="2" fill="#72b359" />
+        
+        <rect x="323" y="2" width="8" height="32" rx="2" fill="#e06d53" />
+      </g>
+      <rect x="0" y="0" width="332" height="36" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <line x1="135" y1="0" x2="135" y2="36" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="249" y1="0" x2="249" y2="36" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="307" y1="0" x2="307" y2="36" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="322" y1="0" x2="322" y2="36" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <text x="882" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">風力</text>
+    <text x="1008" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">水力</text>
+    <text x="1093" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">太陽能</text>
+    <text x="1142" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="800" fill="#b8432e">地熱</text>
+
+    
+    <g transform="translate(816, 348)">
+      <rect x="0" y="0" width="332" height="76" rx="12" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      
+      <rect x="16" y="15" width="46" height="46" rx="6" fill="#72b359" filter="url(#crayon-fill)" />
+      <rect x="16" y="15" width="46" height="46" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="72" y="36" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">1 格</text>
+      <text x="72" y="57" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">＝ 1%</text>
+
+      
+      <rect x="148" y="15" width="18.4" height="46" rx="3" fill="#e06d53" filter="url(#crayon-fill)" />
+      <rect x="148" y="15" width="46" height="46" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6 4" filter="url(#hand-ink)" />
+      <line x1="171" y1="12" x2="171" y2="64" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="3 3" />
+      <text x="204" y="35" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="900" fill="#b8432e">地熱 0.4%</text>
+      <text x="204" y="57" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#b8432e">不到半格！</text>
+    </g>
+  </g>
+
+  
+  <g id="students">
+    
+    <g transform="translate(804, 456)" filter="url(#hand-ink)">
+      
+      <circle cx="38" cy="40" r="28" fill="#3b281e" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="20" cy="48" r="14" fill="#3b281e" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="56" cy="48" r="14" fill="#3b281e" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M12 114 C12 88, 22 76, 38 76 C54 76, 64 88, 64 114 Z" fill="#e6b84c" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <circle cx="38" cy="46" r="20" fill="#c68b59" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M20 40 C24 28, 35 27, 40 34 C45 27, 53 30, 56 40" fill="none" stroke="#3b281e" stroke-width="4" stroke-linecap="round" />
+      
+      <circle cx="32" cy="46" r="2.4" fill="#4a3b2f" />
+      <circle cx="44" cy="46" r="2.4" fill="#4a3b2f" />
+      <path d="M33 55 Q38 60 43 55" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(876, 458)" filter="url(#hand-ink)">
+      
+      <path d="M10 112 C10 86, 20 75, 36 75 C52 75, 62 86, 62 112 Z" fill="#6c9eb5" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <circle cx="36" cy="45" r="20" fill="#f2cbb0" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M16 44 C15 26, 26 20, 38 20 C50 20, 58 28, 56 44 C52 34, 44 33, 37 36 C30 32, 22 35, 16 44 Z" fill="#2f2621" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <circle cx="30" cy="46" r="2.4" fill="#4a3b2f" />
+      <circle cx="42" cy="46" r="2.4" fill="#4a3b2f" />
+      <path d="M31 54 Q36 59 41 54" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(950, 464)">
+      <path d="M18 0 L198 0 Q214 0 214 16 L214 78 Q214 94 198 94 L18 94 Q2 94 2 78 L2 56 L-12 48 L2 38 L2 16 Q2 0 18 0 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <text x="18" y="38" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">再生能源加起來 17%，</text>
+      <text x="18" y="68" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="900" fill="#b8432e">地熱連半格都不到！</text>
+    </g>
+  </g>
+</svg>

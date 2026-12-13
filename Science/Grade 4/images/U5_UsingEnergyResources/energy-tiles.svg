@@ -1,0 +1,630 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="踩一下就發電的地磚示意圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="14" result="brushNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="brushNoise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.055 0" in="paperNoise" result="tintedPaper" />
+    </filter>
+
+    
+    <radialGradient id="green-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#69db82" stop-opacity="0.85" />
+      <stop offset="65%" stop-color="#8ce99a" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#8ce99a" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="lamp-glow-grad" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffe066" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#fff3bf" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#fff3bf" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="lamp-cone-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffe066" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#fff3bf" stop-opacity="0" />
+    </linearGradient>
+
+    
+    <marker id="ink-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#4a3b2f" />
+    </marker>
+    <marker id="green-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#2f9e44" />
+    </marker>
+  </defs>
+
+  <style>
+    /* 全域字體設定（不套用抖動濾鏡以保持清晰易讀） */
+    text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+      user-select: none;
+    }
+
+    /* ================= 1. 左側放大剖面動畫（2.5 秒一循環，配合 4 次腳步） ================= */
+    @keyframes cutaway-foot {
+      0%, 15%   { transform: translateY(-6px); }
+      35%, 65%  { transform: translateY(4px); }
+      80%, 100% { transform: translateY(-6px); }
+    }
+
+    @keyframes cutaway-tile {
+      0%, 18%   { transform: translateY(-5px); }
+      35%, 65%  { transform: translateY(3px); }
+      80%, 100% { transform: translateY(-5px); }
+    }
+
+    @keyframes gear-spin-left {
+      0%, 18%   { transform: rotate(0deg); }
+      45%, 65%  { transform: rotate(120deg); }
+      85%, 100% { transform: rotate(120deg); }
+    }
+
+    @keyframes gear-spin-right {
+      0%, 18%   { transform: rotate(0deg); }
+      45%, 65%  { transform: rotate(-120deg); }
+      85%, 100% { transform: rotate(-120deg); }
+    }
+
+    @keyframes cutaway-spark {
+      0%, 25%   { opacity: 0.15; transform: scale(0.85); }
+      40%, 68%  { opacity: 1; transform: scale(1.08); }
+      85%, 100% { opacity: 0.15; transform: scale(0.85); }
+    }
+
+    .anim-cutaway-foot {
+      animation: cutaway-foot 2.5s ease-in-out infinite;
+    }
+    .anim-cutaway-tile {
+      animation: cutaway-tile 2.5s ease-in-out infinite;
+    }
+    .anim-gear-left {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gear-spin-left 2.5s ease-in-out infinite;
+    }
+    .anim-gear-right {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gear-spin-right 2.5s ease-in-out infinite;
+    }
+    .anim-cutaway-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cutaway-spark 2.5s ease-in-out infinite;
+    }
+
+    /* ================= 2. 主場景 10 秒循環動畫（行人依序踩踏 → 電流 → 電量條上升 → 路燈亮起） ================= */
+    /* 行人 1（0s - 1.8s 踩下，之後停 0.5s） */
+    @keyframes walker-1-step {
+      0%, 4%    { transform: translate(-12px, 4px); }
+      10%, 18%  { transform: translate(0px, 0px); }
+      25%, 92%  { transform: translate(10px, -2px); }
+      100%      { transform: translate(-12px, 4px); }
+    }
+    @keyframes tile-1-glow {
+      0%, 7%    { opacity: 0; }
+      10%, 20%  { opacity: 1; }
+      26%, 100% { opacity: 0; }
+    }
+
+    /* 行人 2（2.3s - 4.1s 踩下，之後停 0.5s） */
+    @keyframes walker-2-step {
+      0%, 23%   { transform: translate(-12px, 4px); }
+      31%, 41%  { transform: translate(0px, 0px); }
+      48%, 92%  { transform: translate(10px, -2px); }
+      100%      { transform: translate(-12px, 4px); }
+    }
+    @keyframes tile-2-glow {
+      0%, 28%   { opacity: 0; }
+      31%, 43%  { opacity: 1; }
+      49%, 100% { opacity: 0; }
+    }
+
+    /* 行人 3（4.6s - 6.4s 踩下，之後停 0.5s） */
+    @keyframes walker-3-step {
+      0%, 46%   { transform: translate(-12px, 4px); }
+      54%, 64%  { transform: translate(0px, 0px); }
+      71%, 92%  { transform: translate(10px, -2px); }
+      100%      { transform: translate(-12px, 4px); }
+    }
+    @keyframes tile-3-glow {
+      0%, 51%   { opacity: 0; }
+      54%, 66%  { opacity: 1; }
+      72%, 100% { opacity: 0; }
+    }
+
+    /* 行人 4（6.9s - 8.7s 踩下，滿格點亮路燈） */
+    @keyframes walker-4-step {
+      0%, 69%   { transform: translate(-12px, 4px); }
+      77%, 90%  { transform: translate(0px, 0px); }
+      100%      { transform: translate(-12px, 4px); }
+    }
+    @keyframes tile-4-glow {
+      0%, 74%   { opacity: 0; }
+      77%, 90%  { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+
+    .anim-walker-1 { animation: walker-1-step 10s ease-in-out infinite; }
+    .anim-walker-2 { animation: walker-2-step 10s ease-in-out infinite; }
+    .anim-walker-3 { animation: walker-3-step 10s ease-in-out infinite; }
+    .anim-walker-4 { animation: walker-4-step 10s ease-in-out infinite; }
+
+    .anim-tile-1 { animation: tile-1-glow 10s ease-in-out infinite; }
+    .anim-tile-2 { animation: tile-2-glow 10s ease-in-out infinite; }
+    .anim-tile-3 { animation: tile-3-glow 10s ease-in-out infinite; }
+    .anim-tile-4 { animation: tile-4-glow 10s ease-in-out infinite; }
+
+    /* 地下電線電流點移動（四波電流依序流向電量條 x=945） */
+    @keyframes pulse-1 {
+      0%, 10%   { opacity: 0; transform: translate(428px, 405px); }
+      12%       { opacity: 1; transform: translate(428px, 462px); }
+      19%       { opacity: 1; transform: translate(942px, 462px); }
+      21%, 100% { opacity: 0; transform: translate(942px, 462px); }
+    }
+    @keyframes pulse-2 {
+      0%, 31%   { opacity: 0; transform: translate(540px, 345px); }
+      33%       { opacity: 1; transform: translate(540px, 462px); }
+      41%       { opacity: 1; transform: translate(942px, 462px); }
+      43%, 100% { opacity: 0; transform: translate(942px, 462px); }
+    }
+    @keyframes pulse-3 {
+      0%, 54%   { opacity: 0; transform: translate(616px, 380px); }
+      56%       { opacity: 1; transform: translate(616px, 462px); }
+      64%       { opacity: 1; transform: translate(942px, 462px); }
+      66%, 100% { opacity: 0; transform: translate(942px, 462px); }
+    }
+    @keyframes pulse-4 {
+      0%, 77%   { opacity: 0; transform: translate(740px, 355px); }
+      79%       { opacity: 1; transform: translate(740px, 462px); }
+      85%       { opacity: 1; transform: translate(942px, 462px); }
+      87%, 100% { opacity: 0; transform: translate(942px, 462px); }
+    }
+
+    .anim-pulse-1 { animation: pulse-1 10s linear infinite; }
+    .anim-pulse-2 { animation: pulse-2 10s linear infinite; }
+    .anim-pulse-3 { animation: pulse-3 10s linear infinite; }
+    .anim-pulse-4 { animation: pulse-4 10s linear infinite; }
+
+    /* 電量條 8 格逐次上升（靜止預設：第 1~4 格亮綠、第 5~8 格空） */
+    @keyframes bar-stage-1 {
+      0%, 14%   { fill: #eadfc9; }
+      18%, 94%  { fill: #5bc472; }
+      98%, 100% { fill: #eadfc9; }
+    }
+    @keyframes bar-stage-2 {
+      0%, 37%   { fill: #eadfc9; }
+      41%, 94%  { fill: #5bc472; }
+      98%, 100% { fill: #eadfc9; }
+    }
+    @keyframes bar-stage-3 {
+      0%, 60%   { fill: #eadfc9; }
+      64%, 94%  { fill: #5bc472; }
+      98%, 100% { fill: #eadfc9; }
+    }
+    @keyframes bar-stage-4 {
+      0%, 81%   { fill: #eadfc9; }
+      85%, 94%  { fill: #5bc472; }
+      98%, 100% { fill: #eadfc9; }
+    }
+
+    .anim-bar-12 { animation: bar-stage-1 10s ease-in-out infinite; }
+    .anim-bar-34 { animation: bar-stage-2 10s ease-in-out infinite; }
+    .anim-bar-56 { animation: bar-stage-3 10s ease-in-out infinite; }
+    .anim-bar-78 { animation: bar-stage-4 10s ease-in-out infinite; }
+
+    /* 路燈在電量滿格（84%~95%）時大亮 */
+    @keyframes streetlight-on {
+      0%, 82%   { opacity: 0.12; }
+      86%, 94%  { opacity: 1; }
+      98%, 100% { opacity: 0.12; }
+    }
+    @keyframes bulb-core-on {
+      0%, 82%   { fill: #f5e6b3; }
+      86%, 94%  { fill: #ffe066; }
+      98%, 100% { fill: #f5e6b3; }
+    }
+
+    .anim-lamp-glow { animation: streetlight-on 10s ease-in-out infinite; }
+    .anim-bulb-core { animation: bulb-core-on 10s ease-in-out infinite; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#d9cbb3" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="35" y="16" width="350" height="52" rx="16" fill="#f3e6cc" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="405" y="18" width="760" height="48" rx="14" fill="#f7efe0" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="210" y="50" text-anchor="middle" font-size="27" font-weight="800">踩一下就發電的地磚</text>
+  <text x="785" y="49" text-anchor="middle" font-size="20" font-weight="700">每踩一下只產生一點點電，很多人走過，加起來就很多！</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="35" y="84" width="320" height="454" rx="18" fill="#f6ecda" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="65" y="96" width="260" height="38" rx="12" fill="#ebdcc0" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="195" y="122" text-anchor="middle" font-size="20" font-weight="800">一塊地磚放大剖面</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="52" y="148" width="122" height="32" rx="10" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+  </g>
+  <text x="113" y="170" text-anchor="middle" font-size="17" font-weight="700">1. 腳踩下壓</text>
+
+  
+  <g class="anim-cutaway-foot">
+    
+    <line x1="196" y1="158" x2="196" y2="188" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ink-arrow)" />
+    <line x1="305" y1="166" x2="305" y2="196" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ink-arrow)" />
+    
+    <path d="M 218 152 L 258 152 L 266 184 L 292 194 Q 300 202 288 212 L 208 212 Q 202 204 208 190 Z" fill="#e07a5f" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+    <path d="M 216 150 L 256 150 L 264 182 L 290 192 Q 298 200 286 210 L 206 210 Q 200 202 206 188 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+    
+    <path d="M 207 203 L 289 203" stroke="#fbf5e8" stroke-width="4" stroke-linecap="round" />
+    <path d="M 206 210 L 288 210" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 255 174 L 266 171 M 260 183 L 271 180" stroke="#fbf5e8" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <line x1="76" y1="214" x2="314" y2="214" stroke="#8c7a6b" stroke-width="2.5" stroke-dasharray="6 5" />
+
+  
+  <g class="anim-cutaway-tile">
+    <polygon points="82,220 308,220 296,250 94,250" fill="#dfd0b4" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+    <polygon points="80,218 306,218 294,248 92,248" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <text x="193" y="239" text-anchor="middle" font-size="16" font-weight="700">地磚往下壓一點</text>
+  </g>
+
+  
+  <g stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)">
+    <line x1="115" y1="250" x2="115" y2="278" />
+    <line x1="275" y1="250" x2="275" y2="278" />
+  </g>
+
+  
+  <g transform="translate(115, 302)">
+    <g class="anim-gear-left">
+      <circle cx="2" cy="2" r="23" fill="#e69d55" filter="url(#crayon-fill)" />
+      <circle cx="0" cy="0" r="23" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="0" y1="-18" x2="0" y2="18" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="0" cy="0" r="6" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+    
+    <path d="M -30 -12 A 32 32 0 0 1 -12 -30" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ink-arrow)" />
+  </g>
+
+  
+  <g transform="translate(275, 302)">
+    <g class="anim-gear-right">
+      <circle cx="2" cy="2" r="23" fill="#e69d55" filter="url(#crayon-fill)" />
+      <circle cx="0" cy="0" r="23" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="0" y1="-18" x2="0" y2="18" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="0" cy="0" r="6" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+    <path d="M 30 -12 A 32 32 0 0 0 12 -30" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ink-arrow)" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="115" y="338" width="160" height="32" rx="10" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" />
+  </g>
+  <text x="195" y="360" text-anchor="middle" font-size="17" font-weight="700">2. 角落發電機轉</text>
+
+  
+  <path d="M 115 326 L 115 418 L 165 418 M 275 326 L 275 418 L 225 418" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+  
+  <g class="anim-cutaway-spark">
+    <circle cx="195" cy="422" r="44" fill="url(#green-aura)" />
+    <polygon points="203,384 176,423 196,423 187,460 216,419 196,419" fill="#51cf66" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="95" y="482" width="200" height="34" rx="11" fill="#e6f7ea" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="195" y="505" text-anchor="middle" font-size="18" font-weight="800">3. 產生一點點電</text>
+
+  
+  
+  <g filter="url(#hand-ink)">
+    <polygon points="380,408 855,343 855,358 380,423" fill="#bfa988" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <polygon points="855,343 888,290 888,305 855,358" fill="#a89272" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" filter="url(#hand-ink)">
+    
+    <polygon points="445,246 400,296 489,284" fill="#e8dcc5" />
+    <polygon points="445,246 531,235 489,284" fill="#dfd0b4" />
+    <polygon points="531,235 489,284 578,272" fill="#e8dcc5" />
+    <polygon points="531,235 617,224 578,272" fill="#dfd0b4" />
+    <polygon points="617,224 578,272 667,260" fill="#e8dcc5" />
+    <polygon points="617,224 703,213 667,260" fill="#dfd0b4" />
+    <polygon points="703,213 667,260 756,248" fill="#e8dcc5" />
+    <polygon points="703,213 789,202 756,248" fill="#dfd0b4" />
+    <polygon points="789,202 756,248 845,236" fill="#e8dcc5" />
+    <polygon points="789,202 875,191 845,236" fill="#dfd0b4" />
+
+    
+    <polygon points="400,296 489,284 428,350" fill="#dfd0b4" />
+    <polygon points="489,284 428,350 520,338" fill="#e8dcc5" />
+    <polygon points="489,284 578,272 520,338" fill="#dfd0b4" />
+    <polygon points="578,272 520,338 612,326" fill="#e8dcc5" />
+    <polygon points="578,272 667,260 612,326" fill="#dfd0b4" />
+    <polygon points="667,260 612,326 704,314" fill="#e8dcc5" />
+    <polygon points="667,260 756,248 704,314" fill="#dfd0b4" />
+    <polygon points="756,248 704,314 796,302" fill="#e8dcc5" />
+    <polygon points="756,248 845,236 796,302" fill="#dfd0b4" />
+    <polygon points="845,236 796,302 888,290" fill="#e8dcc5" />
+
+    
+    <polygon points="428,350 380,408 475,395" fill="#e8dcc5" />
+    <polygon points="428,350 520,338 475,395" fill="#dfd0b4" />
+    <polygon points="520,338 475,395 570,382" fill="#e8dcc5" />
+    <polygon points="520,338 612,326 570,382" fill="#dfd0b4" />
+    <polygon points="612,326 570,382 665,369" fill="#e8dcc5" />
+    <polygon points="612,326 704,314 665,369" fill="#dfd0b4" />
+    <polygon points="704,314 665,369 760,356" fill="#e8dcc5" />
+    <polygon points="704,314 796,302 760,356" fill="#dfd0b4" />
+    <polygon points="796,302 760,356 855,343" fill="#e8dcc5" />
+    <polygon points="796,302 888,290 855,343" fill="#dfd0b4" />
+  </g>
+
+  
+  
+  <g class="anim-tile-1" opacity="1">
+    <polygon points="428,350 380,408 475,395" fill="#69db7c" stroke="#2f9e44" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <polygon points="434,365 418,386 429,386 424,404 441,383 430,383" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="anim-tile-2" opacity="1">
+    <polygon points="578,272 520,338 612,326" fill="#69db7c" stroke="#2f9e44" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <polygon points="579,291 563,312 574,312 569,330 586,309 575,309" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="anim-tile-3" opacity="1">
+    <polygon points="612,326 570,382 665,369" fill="#69db7c" stroke="#2f9e44" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <polygon points="622,341 606,362 617,362 612,380 629,359 618,359" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="anim-tile-4" opacity="0">
+    <polygon points="667,260 756,248 704,314" fill="#69db7c" stroke="#2f9e44" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <polygon points="714,264 699,284 709,284 705,301 721,281 710,281" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g fill="#e69d55" stroke="#4a3b2f" stroke-width="2.2">
+    
+    <circle cx="445" cy="246" r="4" /><circle cx="531" cy="235" r="4" /><circle cx="617" cy="224" r="4" />
+    <circle cx="703" cy="213" r="4" /><circle cx="789" cy="202" r="4" /><circle cx="875" cy="191" r="4" />
+    
+    <circle cx="400" cy="296" r="4.3" /><circle cx="489" cy="284" r="4.3" /><circle cx="578" cy="272" r="4.3" />
+    <circle cx="667" cy="260" r="4.3" /><circle cx="756" cy="248" r="4.3" /><circle cx="845" cy="236" r="4.3" />
+    
+    <circle cx="428" cy="350" r="4.6" /><circle cx="520" cy="338" r="4.6" /><circle cx="612" cy="326" r="4.6" />
+    <circle cx="704" cy="314" r="4.6" /><circle cx="796" cy="302" r="4.6" /><circle cx="888" cy="290" r="4.6" />
+    
+    <circle cx="380" cy="408" r="5" /><circle cx="475" cy="395" r="5" /><circle cx="570" cy="382" r="5" />
+    <circle cx="665" cy="369" r="5" /><circle cx="760" cy="356" r="5" /><circle cx="855" cy="343" r="5" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="378" y="96" width="176" height="36" rx="11" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="455" y1="132" x2="466" y2="232" stroke="#4a3b2f" stroke-width="2.5" marker-end="url(#ink-arrow)" />
+
+    <rect x="698" y="92" width="164" height="36" rx="11" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="752" y1="128" x2="708" y2="205" stroke="#4a3b2f" stroke-width="2.5" marker-end="url(#ink-arrow)" />
+  </g>
+  <text x="466" y="120" text-anchor="middle" font-size="18" font-weight="700">三角形地磚人行道</text>
+  <text x="780" y="116" text-anchor="middle" font-size="18" font-weight="700">角落小發電機</text>
+
+  
+  
+  <g class="anim-walker-1" filter="url(#hand-ink)">
+    
+    <path d="M 418 352 L 412 378 L 420 380" fill="none" stroke="#b97a56" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 432 352 L 438 382 L 447 382" fill="none" stroke="#b97a56" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="415" cy="381" rx="7" ry="4" fill="#e07a5f" stroke="#4a3b2f" stroke-width="2.5" />
+    <ellipse cx="443" cy="384" rx="7" ry="4" fill="#e07a5f" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <path d="M 411 338 L 439 338 L 442 356 L 426 356 L 425 349 L 424 356 L 408 356 Z" fill="#5b8fb9" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <path d="M 412 308 Q 425 304 438 308 L 441 340 L 409 340 Z" fill="#f2c14e" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 412 312 L 401 330 M 438 312 L 449 326" stroke="#b97a56" stroke-width="5.5" stroke-linecap="round" />
+    
+    <circle cx="411" cy="276" r="7" fill="#3a2a21" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="439" cy="276" r="7" fill="#3a2a21" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="425" cy="288" r="15" fill="#b97a56" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 410 286 Q 425 270 440 286" fill="#3a2a21" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="422" cy="289" r="1.8" fill="#4a3b2f" />
+    <circle cx="431" cy="289" r="1.8" fill="#4a3b2f" />
+    <path d="M 423 295 Q 427 298 430 295" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="anim-walker-2" filter="url(#hand-ink)">
+    
+    <path d="M 556 266 L 548 308 L 556 310" fill="none" stroke="#6c584c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 570 266 L 577 312 L 586 312" fill="none" stroke="#6c584c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="552" cy="311" rx="8" ry="4.5" fill="#4a3b2f" />
+    <ellipse cx="583" cy="314" rx="8" ry="4.5" fill="#4a3b2f" />
+    
+    <path d="M 547 216 Q 563 211 579 216 L 582 268 L 544 268 Z" fill="#52999e" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <line x1="564" y1="216" x2="564" y2="268" stroke="#4a3b2f" stroke-width="2.2" />
+    <path d="M 547 221 L 536 248 M 579 221 L 591 245" stroke="#52999e" stroke-width="7" stroke-linecap="round" />
+    <path d="M 547 221 L 536 248 M 579 221 L 591 245" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    
+    <circle cx="563" cy="194" r="16" fill="#f5cbb0" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 547 191 Q 552 173 576 178 Q 581 184 579 191 Q 566 183 547 191 Z" fill="#2f2520" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="560" cy="195" r="1.8" fill="#4a3b2f" />
+    <circle cx="570" cy="195" r="1.8" fill="#4a3b2f" />
+    <path d="M 561 202 Q 565 205 569 202" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="anim-walker-3" filter="url(#hand-ink)">
+    
+    <path d="M 610 326 L 603 356 L 611 358" fill="none" stroke="#3d5a80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 624 326 L 631 358 L 640 358" fill="none" stroke="#3d5a80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="607" cy="359" rx="7.5" ry="4" fill="#f2c14e" stroke="#4a3b2f" stroke-width="2.5" />
+    <ellipse cx="636" cy="360" rx="7.5" ry="4" fill="#f2c14e" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <path d="M 603 282 Q 617 278 631 282 L 635 328 L 599 328 Z" fill="#e76f51" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 603 286 L 592 308 M 631 286 L 642 305" stroke="#e76f51" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M 603 286 L 592 308 M 631 286 L 642 305" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    
+    <circle cx="617" cy="262" r="15" fill="#6e432c" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 602 259 Q 604 243 618 243 Q 632 243 632 259 Q 617 251 602 259 Z" fill="#231914" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="614" cy="263" r="1.8" fill="#fbf5e8" />
+    <circle cx="623" cy="263" r="1.8" fill="#fbf5e8" />
+    <path d="M 615 269 Q 619 272 622 269" fill="none" stroke="#fbf5e8" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="anim-walker-4" filter="url(#hand-ink)">
+    
+    <path d="M 702 224 L 728 224 L 734 264 L 696 264 Z" fill="#7c98b3" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <line x1="708" y1="264" x2="705" y2="278" stroke="#d9a077" stroke-width="5.5" stroke-linecap="round" />
+    <line x1="722" y1="264" x2="725" y2="280" stroke="#d9a077" stroke-width="5.5" stroke-linecap="round" />
+    <ellipse cx="707" cy="279" rx="7" ry="3.8" fill="#4a3b2f" />
+    <ellipse cx="727" cy="281" rx="7" ry="3.8" fill="#4a3b2f" />
+    
+    <path d="M 701 186 Q 715 182 729 186 L 731 224 L 699 224 Z" fill="#d96b66" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 701 190 L 691 212 M 729 190 L 739 210" stroke="#d9a077" stroke-width="5.5" stroke-linecap="round" />
+    
+    <circle cx="715" cy="147" r="8" fill="#3a2a21" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="715" cy="166" r="15" fill="#d9a077" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 700 164 Q 715 148 730 164" fill="#3a2a21" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="711" cy="167" r="1.8" fill="#4a3b2f" />
+    <circle cx="720" cy="167" r="1.8" fill="#4a3b2f" />
+    <path d="M 712 173 Q 716 176 719 173" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  
+  
+  <g fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+    
+    <path d="M 428 416 L 428 462 L 946 462" />
+    
+    <path d="M 540 398 L 540 462" />
+    <path d="M 616 392 L 616 462" />
+    <path d="M 740 374 L 740 462" />
+  </g>
+  
+  <path d="M 428 416 L 428 462 L 946 462" fill="none" stroke="#51cf66" stroke-width="2" stroke-dasharray="10 8" />
+
+  
+  <g fill="#40c057" stroke="#4a3b2f" stroke-width="2.2">
+    <circle cx="520" cy="462" r="6.5" />
+    <circle cx="690" cy="462" r="6.5" />
+    <circle cx="855" cy="462" r="6.5" />
+  </g>
+
+  
+  <circle cx="0" cy="0" r="7.5" fill="#51cf66" stroke="#4a3b2f" stroke-width="2.5" class="anim-pulse-1" />
+  <circle cx="0" cy="0" r="7.5" fill="#51cf66" stroke="#4a3b2f" stroke-width="2.5" class="anim-pulse-2" />
+  <circle cx="0" cy="0" r="7.5" fill="#51cf66" stroke="#4a3b2f" stroke-width="2.5" class="anim-pulse-3" />
+  <circle cx="0" cy="0" r="7.5" fill="#51cf66" stroke="#4a3b2f" stroke-width="2.5" class="anim-pulse-4" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="495" y="486" width="166" height="36" rx="11" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="578" y1="486" x2="578" y2="468" stroke="#4a3b2f" stroke-width="2.5" marker-end="url(#ink-arrow)" />
+  </g>
+  <text x="578" y="510" text-anchor="middle" font-size="18" font-weight="700">地下電線與電流</text>
+
+  
+  
+  <g filter="url(#hand-ink)">
+    <rect x="926" y="168" width="118" height="34" rx="10" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="985" y="191" text-anchor="middle" font-size="18" font-weight="700">累積電量條</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="968" y="214" width="34" height="14" rx="4" fill="#d9cbb3" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="948" y="228" width="74" height="248" rx="14" fill="#f7efe0" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+
+  
+  <g stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)">
+    
+    <rect x="958" y="242" width="54" height="22" rx="5" fill="#eadfc9" class="anim-bar-78" />
+    
+    <rect x="958" y="270" width="54" height="22" rx="5" fill="#eadfc9" class="anim-bar-78" />
+    
+    <rect x="958" y="298" width="54" height="22" rx="5" fill="#eadfc9" class="anim-bar-56" />
+    
+    <rect x="958" y="326" width="54" height="22" rx="5" fill="#eadfc9" class="anim-bar-56" />
+    
+    <rect x="958" y="354" width="54" height="22" rx="5" fill="#5bc472" class="anim-bar-34" />
+    
+    <rect x="958" y="382" width="54" height="22" rx="5" fill="#5bc472" class="anim-bar-34" />
+    
+    <rect x="958" y="410" width="54" height="22" rx="5" fill="#5bc472" class="anim-bar-12" />
+    
+    <rect x="958" y="438" width="54" height="22" rx="5" fill="#5bc472" class="anim-bar-12" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="815" y="492" width="350" height="44" rx="14" fill="#e6f7ea" stroke="#4a3b2f" stroke-width="3.2" />
+    <line x1="985" y1="492" x2="985" y2="480" stroke="#4a3b2f" stroke-width="3" marker-end="url(#ink-arrow)" />
+  </g>
+  <text x="990" y="521" text-anchor="middle" font-size="21" font-weight="800">很多人走過，電加起來就多</text>
+
+  
+  
+  <path d="M 1022 300 L 1066 300 L 1066 446 L 1110 446" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+  
+  <g class="anim-lamp-glow" opacity="0.22">
+    <circle cx="1062" cy="158" r="56" fill="url(#lamp-glow-grad)" />
+    <polygon points="1044,168 1080,168 1138,395 986,395" fill="url(#lamp-cone-grad)" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 1096 462 L 1126 462 L 1122 430 L 1100 430 Z" fill="#7a6a5c" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 1111 430 L 1111 132 Q 1111 112 1091 112 L 1068 112 Q 1062 112 1062 124" fill="none" stroke="#4a3b2f" stroke-width="6.5" stroke-linecap="round" />
+    
+    <path d="M 1042 136 Q 1062 120 1082 136 Z" fill="#5c4d41" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <path d="M 1048 136 L 1076 136 L 1071 162 Q 1062 170 1053 162 Z" fill="#f5e6b3" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" class="anim-bulb-core" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="1102" y="84" width="76" height="36" rx="11" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="1140" y="109" text-anchor="middle" font-size="19" font-weight="800">路燈</text>
+</svg>

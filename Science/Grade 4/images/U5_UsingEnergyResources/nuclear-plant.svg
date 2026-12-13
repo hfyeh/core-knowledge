@@ -1,0 +1,648 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="tag-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="14" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.045 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="1.8" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <radialGradient id="heat-glow-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8c42" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#e0603a" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#e0603a" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="boiler-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#6faed9" />
+      <stop offset="48%" stop-color="#98c9e8" />
+      <stop offset="56%" stop-color="#f2efe6" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+
+    
+    <linearGradient id="condenser-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eef5f8" />
+      <stop offset="62%" stop-color="#a7d2ec" />
+      <stop offset="100%" stop-color="#66add9" />
+    </linearGradient>
+
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .subtitle-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16.5px;
+        font-weight: 600;
+        fill: #6a5646;
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17.5px;
+        font-weight: 700;
+        fill: #4a3b2f;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .badge-num {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        fill: #ffffff;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .badge-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16.5px;
+        font-weight: 800;
+        dominant-baseline: central;
+      }
+      .legend-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15.5px;
+        font-weight: 700;
+        fill: #4a3b2f;
+        dominant-baseline: central;
+      }
+      .ink-thick {
+        stroke: #4a3b2f;
+        stroke-width: 4.2px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: url(#hand-wobble);
+      }
+      .ink-med {
+        stroke: #4a3b2f;
+        stroke-width: 3.2px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: url(#hand-wobble);
+      }
+      .ink-thin {
+        stroke: #4a3b2f;
+        stroke-width: 2.4px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: url(#hand-wobble);
+      }
+      .tag-box {
+        fill: #fffdf8;
+        stroke: #4a3b2f;
+        stroke-width: 2.8px;
+        filter: url(#tag-wobble);
+      }
+
+      /* 10秒一輪動畫：每段動作 1.5s (15%)，動作結束停 0.5s (5%) */
+      /* 第1段 (0%–15%)：燃料棒發光 */
+      @keyframes fuel-glow {
+        0%, 100% { opacity: 0.85; transform: scale(1); }
+        7.5% { opacity: 1; transform: scale(1.06); }
+        15%, 20% { opacity: 0.92; transform: scale(1.02); }
+        25% { opacity: 0.85; transform: scale(1); }
+      }
+      @keyframes fuel-rod-pulse {
+        0%, 100% { fill: #e0603a; }
+        7.5% { fill: #ff7a45; }
+        15%, 20% { fill: #ea683f; }
+        25% { fill: #e0603a; }
+      }
+
+      /* 第2段 (20%–35%)：蒸氣點沿管線到渦輪機 */
+      @keyframes steam-to-turbine {
+        0%, 20% { transform: translate(0px, 0px); }
+        35%, 40% { transform: translate(86px, 0px); }
+        41% { transform: translate(0px, 0px); }
+        100% { transform: translate(0px, 0px); }
+      }
+      @keyframes steam-rise-boiler {
+        0%, 20% { transform: translate(0px, 0px); }
+        35%, 40% { transform: translate(0px, -24px); }
+        41% { transform: translate(0px, 0px); }
+        100% { transform: translate(0px, 0px); }
+      }
+
+      /* 第3段 (40%–55%)：渦輪機轉動 */
+      @keyframes turbine-rotate {
+        0%, 40% { transform: rotate(0deg); }
+        55%, 100% { transform: rotate(360deg); }
+      }
+
+      /* 第4段 (60%–75%)：綠色電流點流到房子 */
+      @keyframes elec-leg1 {
+        0%, 60% { transform: translate(0px, 0px); }
+        67.5% { transform: translate(46px, -28px); }
+        75%, 80% { transform: translate(88px, -55px); }
+        81%, 100% { transform: translate(0px, 0px); }
+      }
+      @keyframes elec-leg2 {
+        0%, 60% { transform: translate(0px, 0px); }
+        75%, 80% { transform: translate(122px, 32px); }
+        81%, 100% { transform: translate(0px, 0px); }
+      }
+      @keyframes house-light {
+        0%, 66% { fill: #f5d77f; }
+        72%, 80% { fill: #ffe66d; }
+        85%, 100% { fill: #f5d77f; }
+      }
+
+      /* 第5段 (80%–95%)：冷凝器裡藍色水點流回 ＋ 冷卻塔水蒸氣上飄 */
+      @keyframes river-cold-in {
+        0%, 80% { transform: translate(0px, 0px); }
+        95%, 100% { transform: translate(-115px, -22px); }
+      }
+      @keyframes river-warm-out {
+        0%, 80% { transform: translate(0px, 0px); }
+        95%, 100% { transform: translate(115px, 22px); }
+      }
+      @keyframes condensate-return {
+        0%, 80% { transform: translate(0px, 0px); }
+        95%, 100% { transform: translate(-84px, 0px); }
+      }
+      @keyframes cooling-tower-vapor {
+        0%, 80% { transform: translate(0px, 0px); }
+        95%, 100% { transform: translate(4px, -22px); }
+      }
+
+      /* 編號徽章輪流強調 */
+      @keyframes badge1-pop {
+        0%, 15% { transform: scale(1.1); }
+        20%, 100% { transform: scale(1); }
+      }
+      @keyframes badge2-pop {
+        0%, 19% { transform: scale(1); }
+        20%, 35% { transform: scale(1.1); }
+        40%, 100% { transform: scale(1); }
+      }
+      @keyframes badge3-pop {
+        0%, 39% { transform: scale(1); }
+        40%, 55% { transform: scale(1.1); }
+        60%, 100% { transform: scale(1); }
+      }
+      @keyframes badge4-pop {
+        0%, 59% { transform: scale(1); }
+        60%, 75% { transform: scale(1.1); }
+        80%, 100% { transform: scale(1); }
+      }
+      @keyframes badge5-pop {
+        0%, 79% { transform: scale(1); }
+        80%, 95% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+      }
+
+      .anim-heat-glow {
+        transform-origin: 164px 415px;
+        animation: fuel-glow 10s ease-in-out infinite;
+      }
+      .anim-fuel-rod {
+        animation: fuel-rod-pulse 10s ease-in-out infinite;
+      }
+      .anim-steam-pipe {
+        animation: steam-to-turbine 10s linear infinite;
+      }
+      .anim-steam-boiler {
+        animation: steam-rise-boiler 10s linear infinite;
+      }
+      .anim-turbine-rotor {
+        animation: turbine-rotate 10s ease-in-out infinite;
+      }
+      .anim-elec-1 {
+        animation: elec-leg1 10s linear infinite;
+      }
+      .anim-elec-2 {
+        animation: elec-leg2 10s linear infinite;
+      }
+      .anim-house-window {
+        animation: house-light 10s ease-in-out infinite;
+      }
+      .anim-river-in {
+        animation: river-cold-in 10s linear infinite;
+      }
+      .anim-river-out {
+        animation: river-warm-out 10s linear infinite;
+      }
+      .anim-condensate {
+        animation: condensate-return 10s linear infinite;
+      }
+      .anim-vapor {
+        animation: cooling-tower-vapor 10s ease-out infinite;
+      }
+      .badge-1-wrap { transform-origin: 164px 298px; animation: badge1-pop 10s ease-in-out infinite; }
+      .badge-2-wrap { transform-origin: 465px 202px; animation: badge2-pop 10s ease-in-out infinite; }
+      .badge-3-wrap { transform-origin: 656px 198px; animation: badge3-pop 10s ease-in-out infinite; }
+      .badge-4-wrap { transform-origin: 834px 190px; animation: badge4-pop 10s ease-in-out infinite; }
+      .badge-5-wrap { transform-origin: 694px 376px; animation: badge5-pop 10s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="620" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="42" y="48" class="title-text">核電廠怎麼發電</text>
+  <text x="292" y="47" class="subtitle-text">熱把水變成蒸氣，轉動渦輪機與發電機，再用河水冷卻循環</text>
+
+  
+  <g transform="translate(892, 22)">
+    <rect x="0" y="0" width="268" height="36" rx="14" class="tag-box" />
+    <circle cx="26" cy="18" r="8" fill="#e0603a" />
+    <text x="41" y="18" class="legend-text">熱</text>
+    <circle cx="94" cy="18" r="8" fill="#2f7fc1" />
+    <text x="109" y="18" class="legend-text">運動</text>
+    <circle cx="182" cy="18" r="8" fill="#1f9e6e" />
+    <text x="197" y="18" class="legend-text">電</text>
+  </g>
+
+  
+  <g id="cooling-tower">
+    
+    <path d="M 806 386 Q 815 442 796 504 L 876 504 Q 857 442 866 386 Z" fill="#dfd5c5" filter="url(#crayon-texture)" />
+    <ellipse cx="836" cy="386" rx="30" ry="7" fill="#c7bcab" />
+    
+    <path d="M 804 385 Q 813 442 794 504 L 874 504 Q 855 442 864 385" fill="none" class="ink-thick" />
+    <ellipse cx="834" cy="385" rx="30" ry="7" fill="none" class="ink-med" />
+    
+    <path d="M 808 425 Q 834 431 860 425" fill="none" class="ink-thin" />
+    <path d="M 802 466 Q 834 473 866 466" fill="none" class="ink-thin" />
+
+    
+    <g class="anim-vapor">
+      <path d="M 818 372 C 808 372 805 359 815 356 C 818 347 833 347 837 355 C 846 353 853 363 845 371 C 841 375 824 375 818 372 Z" fill="#ffffff" stroke="#7d878d" stroke-width="2.6" filter="url(#hand-wobble)" />
+      <path d="M 836 346 C 827 346 825 335 834 332 C 837 324 850 324 854 331 C 862 330 867 339 860 345 C 856 349 841 349 836 346 Z" fill="#ffffff" stroke="#7d878d" stroke-width="2.5" filter="url(#hand-wobble)" />
+    </g>
+  </g>
+
+  
+  <g id="containment-building">
+    
+    <path d="M 56 554 L 56 272 A 184 146 0 0 1 424 272 L 424 554 Z" fill="#e6dccb" filter="url(#crayon-texture)" />
+    
+    <path d="M 78 534 L 78 276 A 162 126 0 0 1 402 276 L 402 534 Z" fill="#f7f1e3" />
+    
+    <path d="M 54 554 L 54 272 A 185 146 0 0 1 424 272 L 424 554 Z" fill="none" class="ink-thick" />
+    <path d="M 78 534 L 78 276 A 162 126 0 0 1 402 276 L 402 534 Z" fill="none" class="ink-med" />
+  </g>
+
+  
+  <g id="primary-loop">
+    
+    <path d="M 218 362 L 268 362 L 268 378 L 352 378 L 352 426 L 268 426 L 268 442 L 218 442" fill="none" stroke="#e0603a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+    <path d="M 218 356 L 274 356 L 274 372 L 358 372 L 358 432 L 274 432 L 274 448 L 218 448" fill="none" class="ink-thin" />
+    <path d="M 218 368 L 262 368 L 262 384 L 346 384 L 346 420 L 262 420 L 262 436 L 218 436" fill="none" class="ink-thin" />
+    
+    <polygon points="246,362 236,356 236,368" fill="#e0603a" />
+    <polygon points="234,442 244,436 244,448" fill="#e0603a" />
+  </g>
+
+  
+  <g id="reactor-core">
+    
+    <rect x="106" y="332" width="118" height="166" rx="46" fill="#d99a82" filter="url(#crayon-texture)" />
+    
+    <rect x="118" y="346" width="94" height="138" rx="34" fill="#f5dfd3" />
+    
+    <circle cx="165" cy="415" r="56" fill="url(#heat-glow-grad)" class="anim-heat-glow" />
+
+    
+    <g>
+      <rect x="131" y="366" width="11" height="96" rx="5" fill="#e0603a" class="anim-fuel-rod" />
+      <rect x="131" y="366" width="11" height="96" rx="5" fill="none" class="ink-thin" />
+
+      <rect x="150" y="366" width="11" height="96" rx="5" fill="#e0603a" class="anim-fuel-rod" />
+      <rect x="150" y="366" width="11" height="96" rx="5" fill="none" class="ink-thin" />
+
+      <rect x="169" y="366" width="11" height="96" rx="5" fill="#e0603a" class="anim-fuel-rod" />
+      <rect x="169" y="366" width="11" height="96" rx="5" fill="none" class="ink-thin" />
+
+      <rect x="188" y="366" width="11" height="96" rx="5" fill="#e0603a" class="anim-fuel-rod" />
+      <rect x="188" y="366" width="11" height="96" rx="5" fill="none" class="ink-thin" />
+    </g>
+
+    
+    <rect x="104" y="330" width="120" height="168" rx="46" fill="none" class="ink-thick" />
+  </g>
+
+  
+  <g id="steam-generator">
+    
+    <rect x="260" y="206" width="116" height="256" rx="44" fill="url(#boiler-grad)" filter="url(#crayon-texture)" />
+    
+    <path d="M 262 378 L 352 378 L 352 426 L 262 426" fill="none" stroke="#e0603a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 262 372 L 358 372 L 358 432 L 262 432" fill="none" class="ink-thin" />
+    <path d="M 262 384 L 346 384 L 346 420 L 262 420" fill="none" class="ink-thin" />
+    
+    <path d="M 264 338 Q 290 331 318 338 T 372 338" fill="none" stroke="#488bb8" stroke-width="2.8" stroke-linecap="round" />
+    
+    <rect x="258" y="204" width="118" height="258" rx="44" fill="none" class="ink-thick" />
+
+    
+    <g class="anim-steam-boiler">
+      <circle cx="295" cy="312" r="9" fill="#ffffff" stroke="#7d878d" stroke-width="2.4" />
+      <circle cx="338" cy="296" r="10" fill="#ffffff" stroke="#7d878d" stroke-width="2.4" />
+      <circle cx="312" cy="268" r="11" fill="#ffffff" stroke="#7d878d" stroke-width="2.4" />
+    </g>
+  </g>
+
+  
+  <g id="main-steam-pipe">
+    
+    <path d="M 368 238 L 516 238 L 516 254 L 368 254 Z" fill="#eaf1f4" />
+    
+    <rect x="398" y="232" width="30" height="28" rx="5" fill="#cbbba4" class="ink-med" />
+    
+    <line x1="368" y1="238" x2="516" y2="238" class="ink-med" />
+    <line x1="368" y1="254" x2="516" y2="254" class="ink-med" />
+
+    
+    <g class="anim-steam-pipe">
+      <circle cx="384" cy="246" r="7.5" fill="#ffffff" stroke="#6f7c82" stroke-width="2.2" />
+      <circle cx="426" cy="246" r="7.5" fill="#ffffff" stroke="#6f7c82" stroke-width="2.2" />
+    </g>
+    
+    <polygon points="498,246 485,239 485,253" fill="#6f7c82" />
+  </g>
+
+  
+  <g id="turbine-and-generator">
+    
+    <polygon points="516,216 634,198 634,312 516,294" fill="#9bc0dc" filter="url(#crayon-texture)" />
+    <polygon points="514,214 634,196 634,314 514,296" fill="none" class="ink-thick" />
+
+    
+    <circle cx="574" cy="255" r="38" fill="#e6f1f8" class="ink-med" />
+    <g transform="translate(574, 255)">
+      <g class="anim-turbine-rotor">
+        <path d="M 0 -6 L 7 -32 L -7 -32 Z" fill="#2f7fc1" />
+        <path d="M 0 6 L 7 32 L -7 32 Z" fill="#2f7fc1" />
+        <path d="M -5 -3 L -31 -12 L -24 -22 Z" fill="#2f7fc1" />
+        <path d="M 5 3 L 31 12 L 24 22 Z" fill="#2f7fc1" />
+        <path d="M 5 -3 L 24 -22 L 31 -12 Z" fill="#2f7fc1" />
+        <path d="M -5 3 L -24 22 L -31 12 Z" fill="#2f7fc1" />
+        <circle cx="0" cy="0" r="9" fill="#4a3b2f" />
+      </g>
+    </g>
+    
+    <path d="M 532 232 A 46 46 0 0 1 564 210" fill="none" stroke="#2f7fc1" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="571,210 560,204 561,216" fill="#2f7fc1" />
+
+    
+    <rect x="634" y="247" width="52" height="16" fill="#2f7fc1" />
+    <rect x="634" y="247" width="52" height="16" fill="none" class="ink-med" />
+
+    
+    <rect x="688" y="210" width="108" height="90" rx="18" fill="#89cbb1" filter="url(#crayon-texture)" />
+    <rect x="708" y="210" width="22" height="90" fill="#1f9e6e" opacity="0.8" />
+    <rect x="752" y="210" width="22" height="90" fill="#1f9e6e" opacity="0.8" />
+    <rect x="686" y="208" width="110" height="92" rx="18" fill="none" class="ink-thick" />
+  </g>
+
+  
+  <g id="power-grid">
+    
+    <g id="transmission-tower">
+      <polygon points="894,154 912,154 934,306 872,306" fill="none" class="ink-med" />
+      
+      <line x1="874" y1="184" x2="932" y2="184" class="ink-thick" />
+      <line x1="868" y1="214" x2="938" y2="214" class="ink-thick" />
+      
+      <line x1="888" y1="184" x2="922" y2="244" class="ink-thin" />
+      <line x1="918" y1="184" x2="884" y2="244" class="ink-thin" />
+      <line x1="884" y1="244" x2="932" y2="306" class="ink-thin" />
+      <line x1="922" y1="244" x2="874" y2="306" class="ink-thin" />
+    </g>
+
+    
+    <g id="house">
+      
+      <rect x="1044" y="254" width="106" height="54" rx="4" fill="#f7e6c4" filter="url(#crayon-texture)" />
+      <rect x="1042" y="252" width="108" height="56" rx="4" fill="none" class="ink-thick" />
+      
+      <polygon points="1032,254 1096,210 1160,254" fill="#df7a57" filter="url(#crayon-texture)" />
+      <polygon points="1030,254 1096,208 1162,254" fill="none" class="ink-thick" />
+      
+      <line x1="1054" y1="238" x2="1054" y2="216" class="ink-med" />
+      <circle cx="1054" cy="215" r="4" fill="#1f9e6e" />
+      
+      <rect x="1087" y="274" width="18" height="34" rx="2" fill="#a87c56" class="ink-thin" />
+      <rect x="1056" y="268" width="20" height="20" rx="3" fill="#f5d77f" class="ink-thin anim-house-window" />
+      <rect x="1116" y="268" width="20" height="20" rx="3" fill="#f5d77f" class="ink-thin anim-house-window" />
+    </g>
+
+    
+    <path d="M 796 240 Q 842 224 880 184" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 926 184 Q 992 212 1054 215" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <circle cx="804" cy="236" r="7.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" class="anim-elec-1" />
+    <circle cx="852" cy="206" r="7.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" />
+    <circle cx="934" cy="186" r="7.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" class="anim-elec-2" />
+    <circle cx="1008" cy="209" r="7.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  
+  <g id="condenser-and-loop">
+    
+    <rect x="556" y="302" width="38" height="74" fill="#eef4f7" />
+    <line x1="556" y1="302" x2="556" y2="376" class="ink-med" />
+    <line x1="594" y1="302" x2="594" y2="376" class="ink-med" />
+    
+    <polygon points="575,356 567,342 583,342" fill="#7d878d" />
+
+    
+    <rect x="504" y="376" width="154" height="114" rx="22" fill="url(#condenser-grad)" filter="url(#crayon-texture)" />
+    <rect x="502" y="374" width="156" height="116" rx="22" fill="none" class="ink-thick" />
+
+    
+    <path d="M 544 402 Q 548 412 544 416 Q 540 412 544 402 Z" fill="#4e9cd1" />
+    <path d="M 576 396 Q 580 406 576 410 Q 572 406 576 396 Z" fill="#4e9cd1" />
+    <path d="M 608 404 Q 612 414 608 418 Q 604 414 608 404 Z" fill="#4e9cd1" />
+
+    
+    <path d="M 504 470 L 368 470 L 368 446" fill="none" stroke="#66add9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 504 464 L 374 464 L 374 446" fill="none" class="ink-thin" />
+    <path d="M 504 476 L 362 476 L 362 446" fill="none" class="ink-thin" />
+    
+    <rect x="398" y="458" width="30" height="24" rx="5" fill="#cbbba4" class="ink-med" />
+
+    
+    <circle cx="472" cy="470" r="6.5" fill="#2f7fc1" stroke="#ffffff" stroke-width="1.8" class="anim-condensate" />
+    <polygon points="444,470 456,464 456,476" fill="#2f7fc1" />
+  </g>
+
+  
+  <g id="river-and-cooling-pipes">
+    
+    <path d="M 910 442 C 965 436 1055 446 1168 440 L 1168 574 C 1065 582 955 572 888 576 C 882 528 892 480 910 442 Z" fill="#6db4e0" filter="url(#crayon-texture)" />
+    <path d="M 910 442 C 965 436 1055 446 1168 440" fill="none" class="ink-thick" />
+    <path d="M 888 576 C 955 572 1065 582 1168 574" fill="none" class="ink-thick" />
+    <path d="M 910 442 C 892 480 882 528 888 576" fill="none" class="ink-med" />
+    
+    <path d="M 935 478 Q 968 470 1002 478 T 1068 478" fill="none" stroke="#3c7ca8" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 920 538 Q 955 530 990 538" fill="none" stroke="#3c7ca8" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    
+    <path d="M 912 464 L 656 416 L 534 416 L 534 446 L 656 446 L 904 494" fill="none" stroke="#4ea0d6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 914 458 L 656 410 L 528 410 L 528 452 L 656 452 L 902 500" fill="none" class="ink-thin" />
+    
+    <path d="M 910 470 L 656 422 L 540 422 L 540 440 L 656 440 L 906 488" fill="none" class="ink-thin" />
+
+    
+    <path d="M 822 476 L 822 504" fill="none" stroke="#4ea0d6" stroke-width="9" />
+    <path d="M 846 480 L 846 504" fill="none" stroke="#4ea0d6" stroke-width="9" />
+
+    
+    <circle cx="888" cy="459" r="6.5" fill="#2f7fc1" stroke="#ffffff" stroke-width="1.8" class="anim-river-in" />
+    <circle cx="745" cy="433" r="6.5" fill="#2f7fc1" stroke="#ffffff" stroke-width="1.8" />
+    <polygon points="712,427 725,422 723,434" fill="#1d5f94" />
+
+    <circle cx="715" cy="457" r="6.5" fill="#2f7fc1" stroke="#ffffff" stroke-width="1.8" class="anim-river-out" />
+    <circle cx="868" cy="487" r="6.5" fill="#2f7fc1" stroke="#ffffff" stroke-width="1.8" />
+    <polygon points="894,492 881,485 879,497" fill="#1d5f94" />
+  </g>
+
+  
+  
+  <g class="badge-1-wrap">
+    <rect x="132" y="282" width="76" height="32" rx="16" fill="#fffdf8" stroke="#e0603a" stroke-width="3" />
+    <circle cx="150" cy="298" r="12" fill="#e0603a" />
+    <text x="150" y="298" class="badge-num">1</text>
+    <text x="178" y="298" class="badge-label" fill="#e0603a" text-anchor="middle">熱</text>
+  </g>
+
+  
+  <g class="badge-2-wrap">
+    <rect x="424" y="186" width="90" height="32" rx="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    <circle cx="442" cy="202" r="12" fill="#4a3b2f" />
+    <text x="442" y="202" class="badge-num">2</text>
+    <text x="480" y="202" class="badge-label" fill="#4a3b2f" text-anchor="middle">蒸氣</text>
+  </g>
+
+  
+  <g class="badge-3-wrap">
+    <rect x="616" y="182" width="90" height="32" rx="16" fill="#fffdf8" stroke="#2f7fc1" stroke-width="3" />
+    <circle cx="634" cy="198" r="12" fill="#2f7fc1" />
+    <text x="634" y="198" class="badge-num">3</text>
+    <text x="672" y="198" class="badge-label" fill="#2f7fc1" text-anchor="middle">轉動</text>
+  </g>
+
+  
+  <g class="badge-4-wrap">
+    <rect x="794" y="174" width="90" height="32" rx="16" fill="#fffdf8" stroke="#1f9e6e" stroke-width="3" />
+    <circle cx="812" cy="190" r="12" fill="#1f9e6e" />
+    <text x="812" y="190" class="badge-num">4</text>
+    <text x="850" y="190" class="badge-label" fill="#1f9e6e" text-anchor="middle">發電</text>
+  </g>
+
+  
+  <g class="badge-5-wrap">
+    <rect x="652" y="360" width="90" height="32" rx="16" fill="#fffdf8" stroke="#2f7fc1" stroke-width="3" />
+    <circle cx="670" cy="376" r="12" fill="#2f7fc1" />
+    <text x="670" y="376" class="badge-num">5</text>
+    <text x="708" y="376" class="badge-label" fill="#2f7fc1" text-anchor="middle">冷卻</text>
+  </g>
+
+  
+  
+  <g>
+    <rect x="122" y="76" width="236" height="34" rx="16" class="tag-box" />
+    <text x="240" y="93" class="label-text">圍阻體（擋住放射性）</text>
+  </g>
+
+  
+  <g>
+    <rect x="252" y="158" width="132" height="34" rx="16" class="tag-box" />
+    <text x="318" y="175" class="label-text">蒸氣產生器</text>
+  </g>
+
+  
+  <g>
+    <line x1="138" y1="464" x2="128" y2="508" class="ink-thin" />
+    <rect x="84" y="508" width="92" height="34" rx="16" class="tag-box" />
+    <text x="130" y="525" class="label-text">燃料棒</text>
+  </g>
+
+  
+  <g>
+    <line x1="205" y1="488" x2="232" y2="508" class="ink-thin" />
+    <rect x="188" y="508" width="128" height="34" rx="16" class="tag-box" />
+    <text x="252" y="525" class="label-text">反應爐核心</text>
+  </g>
+
+  
+  <g>
+    <rect x="518" y="152" width="92" height="34" rx="16" class="tag-box" />
+    <text x="564" y="169" class="label-text">渦輪機</text>
+  </g>
+
+  
+  <g>
+    <rect x="698" y="152" width="92" height="34" rx="16" class="tag-box" />
+    <text x="744" y="169" class="label-text">發電機</text>
+  </g>
+
+  
+  <g>
+    <rect x="534" y="502" width="92" height="34" rx="16" class="tag-box" />
+    <text x="580" y="519" class="label-text">冷凝器</text>
+  </g>
+
+  
+  <g>
+    <path d="M 792 346 Q 804 352 812 356" fill="none" class="ink-thin" />
+    <rect x="696" y="314" width="166" height="34" rx="16" class="tag-box" />
+    <text x="779" y="331" class="label-text">冒出來的是水蒸氣</text>
+  </g>
+
+  
+  <g>
+    <rect x="872" y="314" width="68" height="34" rx="16" class="tag-box" />
+    <text x="906" y="331" class="label-text">電塔</text>
+  </g>
+
+  
+  <g>
+    <rect x="1062" y="314" width="68" height="34" rx="16" class="tag-box" />
+    <text x="1096" y="331" class="label-text">房子</text>
+  </g>
+
+  
+  <g>
+    <rect x="1044" y="512" width="76" height="34" rx="16" class="tag-box" />
+    <text x="1082" y="529" class="label-text">河流</text>
+  </g>
+
+  
+  <text x="42" y="598" class="subtitle-text">重點：核反應爐的熱把水變成蒸氣，蒸氣轉動渦輪機和發電機，用河水把蒸氣冷卻成水再用一次。</text>
+</svg>

@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="textured" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="textured" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="21" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="4.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <pattern id="crayon-grain" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.1" fill="#ffffff" fill-opacity="0.14" />
+      <circle cx="11" cy="3" r="0.9" fill="#4a3b2f" fill-opacity="0.06" />
+      <circle cx="7" cy="12" r="1.2" fill="#ffffff" fill-opacity="0.12" />
+      <circle cx="14" cy="13" r="0.8" fill="#4a3b2f" fill-opacity="0.07" />
+    </pattern>
+
+    
+    <linearGradient id="pressure-heat-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8d88b" />
+      <stop offset="35%" stop-color="#ef9b4f" />
+      <stop offset="70%" stop-color="#cc3f2e" />
+      <stop offset="100%" stop-color="#8b1a1f" />
+    </linearGradient>
+
+    
+    <linearGradient id="coal-scale-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e7247" />
+      <stop offset="33%" stop-color="#6e4624" />
+      <stop offset="68%" stop-color="#3b3938" />
+      <stop offset="100%" stop-color="#141417" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="600" y="44" text-anchor="middle" font-size="30" font-weight="bold" fill="#4a3b2f" letter-spacing="1">泥炭怎麼變成不同的煤</text>
+
+  
+  <g>
+    <rect x="282" y="57" width="640" height="36" rx="18" ry="18" fill="#f2e2c4" filter="url(#crayon-fill)" />
+    <rect x="280" y="56" width="640" height="36" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="600" y="80" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a3b2f">埋得越深、壓力和熱越大 → 泥炭就變成越黑、越硬、越亮的煤</text>
+  </g>
+
+  
+  <g id="left-arrow">
+    <text x="115" y="114" text-anchor="middle" font-size="15" font-weight="bold" fill="#6b533b">地表（淺）</text>
+
+    
+    <path d="M 84 126 L 148 126 L 148 486 L 178 486 L 116 558 L 54 486 L 84 486 Z" fill="url(#pressure-heat-grad)" filter="url(#crayon-fill)" />
+    <path d="M 84 126 L 148 126 L 148 486 L 178 486 L 116 558 L 54 486 L 84 486 Z" fill="url(#crayon-grain)" />
+    
+    <path d="M 82 124 L 146 124 L 146 484 L 176 484 L 114 556 L 52 484 L 82 484 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <rect x="28" y="294" width="174" height="76" rx="18" ry="18" fill="#fbf5e8" filter="url(#crayon-fill)" />
+    <rect x="26" y="292" width="174" height="76" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="113" y="324" text-anchor="middle" font-size="20" font-weight="bold" fill="#4a3b2f">越深：</text>
+    <text x="113" y="353" text-anchor="middle" font-size="20" font-weight="bold" fill="#9e2024">壓力和熱越大</text>
+
+    <text x="115" y="582" text-anchor="middle" font-size="15" font-weight="bold" fill="#8b1a1f">地底深處（高壓高熱）</text>
+  </g>
+
+  
+  <g id="strata-section">
+    
+    <g id="layer-1">
+      
+      <path d="M 224 148 Q 320 142 420 150 T 612 146 L 612 232 Q 510 238 415 230 T 224 234 Z" fill="#9c7046" filter="url(#crayon-fill)" />
+      <path d="M 224 148 Q 320 142 420 150 T 612 146 L 612 232 Q 510 238 415 230 T 224 234 Z" fill="url(#crayon-grain)" />
+      
+      <path d="M 245 148 Q 310 158 375 147 Z" fill="#8ec2c9" filter="url(#crayon-fill)" />
+      <path d="M 445 149 Q 515 160 585 147 Z" fill="#8ec2c9" filter="url(#crayon-fill)" />
+      <path d="M 245 148 Q 310 158 375 147" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <path d="M 445 149 Q 515 160 585 147" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+
+      
+      <g stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-ink)">
+        
+        <path d="M 268 148 Q 262 125 254 114" fill="none" />
+        <path d="M 274 148 Q 276 122 282 110" fill="none" />
+        <path d="M 280 148 Q 290 128 298 118" fill="none" />
+        <ellipse cx="282" cy="115" rx="3.5" ry="9" transform="rotate(12 282 115)" fill="#7d5836" />
+        
+        <path d="M 402 149 Q 394 128 386 120" fill="none" />
+        <path d="M 408 149 Q 410 124 414 112" fill="none" />
+        <path d="M 414 149 Q 424 130 432 122" fill="none" />
+        
+        <path d="M 548 148 Q 542 126 534 116" fill="none" />
+        <path d="M 555 148 Q 558 122 562 111" fill="none" />
+        <ellipse cx="561" cy="116" rx="3.5" ry="9" transform="rotate(10 561 116)" fill="#7d5836" />
+      </g>
+
+      
+      <g stroke="#5c3d22" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#hand-ink)">
+        <path d="M 255 178 L 288 172 M 272 168 L 280 184" />
+        <path d="M 335 196 Q 358 190 380 200 M 350 188 L 364 205" />
+        <path d="M 430 176 L 468 182 M 446 170 L 454 188" />
+        <path d="M 510 202 Q 536 194 564 204 M 532 192 L 542 210" />
+        <path d="M 290 214 L 325 210" />
+        <path d="M 472 216 L 502 212" />
+      </g>
+
+      
+      <rect x="234" y="198" width="126" height="24" rx="10" fill="#fbf5e8" fill-opacity="0.9" />
+      <text x="297" y="215" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a3b2f">1. 地表沼澤</text>
+    </g>
+
+    
+    <g id="layer-2">
+      <path d="M 224 232 Q 320 238 415 230 T 612 232 L 612 342 Q 515 348 418 340 T 224 344 Z" fill="#734a26" filter="url(#crayon-fill)" />
+      <path d="M 224 232 Q 320 238 415 230 T 612 232 L 612 342 Q 515 348 418 340 T 224 344 Z" fill="url(#crayon-grain)" />
+      
+      <g stroke="#4f3117" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#hand-ink)">
+        <path d="M 250 264 Q 310 258 370 266" />
+        <path d="M 410 278 Q 490 272 575 280" />
+        <path d="M 280 302 Q 360 296 445 304" />
+        <path d="M 475 318 Q 535 314 590 320" />
+      </g>
+
+      <rect x="234" y="308" width="112" height="24" rx="10" fill="#fbf5e8" fill-opacity="0.9" />
+      <text x="290" y="325" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a3b2f">2. 淺層地底</text>
+    </g>
+
+    
+    <g id="layer-3">
+      <path d="M 224 342 Q 320 348 418 340 T 612 342 L 612 452 Q 515 458 418 450 T 224 454 Z" fill="#3d3b3a" filter="url(#crayon-fill)" />
+      <path d="M 224 342 Q 320 348 418 340 T 612 342 L 612 452 Q 515 458 418 450 T 224 454 Z" fill="url(#crayon-grain)" />
+      
+      <g stroke="#292726" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#hand-ink)">
+        <path d="M 245 372 L 385 374" />
+        <path d="M 420 388 L 585 386" />
+        <path d="M 265 412 L 455 414" />
+        <path d="M 480 428 L 592 426" />
+      </g>
+
+      <rect x="234" y="418" width="112" height="24" rx="10" fill="#fbf5e8" fill-opacity="0.9" />
+      <text x="290" y="435" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a3b2f">3. 較深地底</text>
+    </g>
+
+    
+    <g id="layer-4">
+      <path d="M 224 452 Q 320 458 418 450 T 612 452 L 612 562 L 224 562 Z" fill="#1b1b1e" filter="url(#crayon-fill)" />
+      
+      <g stroke="#383840" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#hand-ink)">
+        <path d="M 255 480 L 320 476 L 350 486" />
+        <path d="M 425 482 L 510 478 L 565 488" />
+        <path d="M 380 526 L 465 522 L 520 532" />
+      </g>
+      
+      <g stroke="#f7f3e8" stroke-width="3" stroke-linecap="round" opacity="0.75" filter="url(#hand-ink)">
+        <line x1="305" y1="488" x2="338" y2="484" />
+        <line x1="485" y1="494" x2="528" y2="490" />
+        <line x1="435" y1="538" x2="472" y2="534" />
+      </g>
+
+      <rect x="234" y="528" width="112" height="24" rx="10" fill="#fbf5e8" fill-opacity="0.92" />
+      <text x="290" y="545" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a3b2f">4. 最深地底</text>
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+      
+      <path d="M 222 147 Q 320 141 420 149 T 610 145" stroke-width="3.5" />
+      
+      <path d="M 222 232 Q 320 238 415 230 T 610 232" stroke-width="3.5" />
+      
+      <path d="M 222 342 Q 320 348 418 340 T 610 342" stroke-width="3.5" />
+      
+      <path d="M 222 452 Q 320 458 418 450 T 610 452" stroke-width="3.5" />
+      
+      <path d="M 222 147 L 222 560 L 610 560 L 610 145" stroke-width="4" />
+    </g>
+  </g>
+
+  
+
+  
+  <g id="sample-row-1">
+    
+    <line x1="618" y1="184" x2="652" y2="184" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
+
+    
+    <g id="sample-peat">
+      <path d="M 666 196 C 658 178 672 156 694 152 C 714 148 738 154 750 170 C 760 184 756 204 738 212 C 716 220 676 214 666 196 Z" fill="#996b3d" filter="url(#crayon-fill)" />
+      <path d="M 666 196 C 658 178 672 156 694 152 C 714 148 738 154 750 170 C 760 184 756 204 738 212 C 716 220 676 214 666 196 Z" fill="url(#crayon-grain)" />
+      <path d="M 664 195 C 656 177 670 155 692 151 C 712 147 736 153 748 169 C 758 183 754 203 736 211 C 714 219 674 213 664 195 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-dasharray="14 3 8 2" filter="url(#hand-ink)" />
+      
+      <g stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#hand-ink)">
+        <path d="M 666 170 L 654 162" />
+        <path d="M 684 152 L 678 140" />
+        <path d="M 734 156 L 746 144" />
+        <path d="M 750 186 L 762 184" />
+        
+        <path d="M 680 176 Q 702 168 724 178" stroke="#59381a" />
+        <path d="M 676 194 Q 706 186 734 196" stroke="#c79b6b" />
+        <path d="M 692 164 L 714 202" stroke="#59381a" />
+      </g>
+    </g>
+
+    
+    <rect x="776" y="142" width="302" height="84" rx="20" ry="20" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="774" y="140" width="302" height="84" rx="20" ry="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="794" y="176" font-size="22" font-weight="bold" fill="#4a3b2f">泥炭（peat）</text>
+    <text x="794" y="206" font-size="16" font-weight="bold" fill="#735334">鬆鬆的棕色・有植物纖維</text>
+  </g>
+
+  
+  <g id="sample-row-2">
+    <line x1="618" y1="290" x2="652" y2="290" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
+
+    
+    <g id="sample-lignite">
+      <path d="M 668 302 L 664 276 L 688 258 L 728 260 L 750 278 L 746 306 L 716 318 L 682 314 Z" fill="#704723" filter="url(#crayon-fill)" />
+      <path d="M 668 302 L 664 276 L 688 258 L 728 260 L 750 278 L 746 306 L 716 318 L 682 314 Z" fill="url(#crayon-grain)" />
+      <path d="M 666 300 L 662 274 L 686 256 L 726 258 L 748 276 L 744 304 L 714 316 L 680 312 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <g stroke="#4a2e14" stroke-width="2.4" stroke-linecap="round" fill="none" filter="url(#hand-ink)">
+        <path d="M 676 280 Q 704 274 734 282" />
+        <path d="M 682 298 Q 710 294 732 300" />
+        <path d="M 702 262 L 698 276" />
+      </g>
+    </g>
+
+    
+    <rect x="776" y="248" width="302" height="84" rx="20" ry="20" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="774" y="246" width="302" height="84" rx="20" ry="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="794" y="282" font-size="22" font-weight="bold" fill="#4a3b2f">褐煤（lignite）</text>
+    <text x="794" y="312" font-size="16" font-weight="bold" fill="#704723">褐色・較鬆軟・低等級</text>
+  </g>
+
+  
+  <g id="sample-row-3">
+    <line x1="618" y1="398" x2="652" y2="398" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
+
+    
+    <g id="sample-bituminous">
+      <path d="M 666 408 L 668 378 L 696 364 L 734 368 L 750 390 L 742 416 L 708 424 L 678 418 Z" fill="#3b3938" filter="url(#crayon-fill)" />
+      <path d="M 666 408 L 668 378 L 696 364 L 734 368 L 750 390 L 742 416 L 708 424 L 678 418 Z" fill="url(#crayon-grain)" />
+      <path d="M 664 406 L 666 376 L 694 362 L 732 366 L 748 388 L 740 414 L 706 422 L 676 416 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <g stroke="#242221" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#hand-ink)">
+        <path d="M 674 388 L 738 386" />
+        <path d="M 676 404 L 734 402" />
+      </g>
+    </g>
+
+    
+    <rect x="776" y="356" width="302" height="84" rx="20" ry="20" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="774" y="354" width="302" height="84" rx="20" ry="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="794" y="390" font-size="21" font-weight="bold" fill="#4a3b2f">煙煤（bituminous coal）</text>
+    <text x="794" y="420" font-size="16" font-weight="bold" fill="#4a4644">黑色・但表面相當暗淡</text>
+  </g>
+
+  
+  <g id="sample-row-4">
+    <line x1="618" y1="506" x2="652" y2="506" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
+
+    
+    <g id="sample-anthracite">
+      
+      <polygon points="664,512 672,480 704,468 738,476 752,502 736,528 696,532" fill="#17171a" filter="url(#crayon-fill)" />
+      
+      <polygon points="704,468 738,476 752,502 718,498" fill="#2c2c32" />
+      
+      <polygon points="662,510 670,478 702,466 736,474 750,500 734,526 694,530" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <polyline points="670,478 704,494 750,500" fill="none" stroke="#3c3c44" stroke-width="2.2" filter="url(#hand-ink)" />
+
+      
+      <g stroke="#fffdf7" stroke-linecap="round" fill="none">
+        <path d="M 684 478 L 706 473" stroke-width="4" />
+        <path d="M 716 480 L 734 484" stroke-width="3.5" />
+        <path d="M 674 494 L 686 488" stroke-width="2.5" />
+      </g>
+
+      
+    </g>
+
+    
+    <rect x="776" y="464" width="302" height="84" rx="20" ry="20" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="774" y="462" width="302" height="84" rx="20" ry="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="794" y="498" font-size="22" font-weight="bold" fill="#4a3b2f">無煙煤（anthracite）</text>
+    <text x="794" y="528" font-size="16" font-weight="bold" fill="#1c1c1f">最黑・最硬・有光澤</text>
+  </g>
+
+  
+  <g id="right-scale">
+    
+    <rect x="1104" y="152" width="16" height="378" rx="8" ry="8" fill="url(#coal-scale-grad)" filter="url(#crayon-fill)" />
+    <rect x="1103" y="151" width="16" height="378" rx="8" ry="8" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+    
+    <line x1="1108" y1="482" x2="1108" y2="518" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)">
+      <line x1="1095" y1="184" x2="1127" y2="184" />
+      <line x1="1095" y1="290" x2="1127" y2="290" />
+      <line x1="1095" y1="398" x2="1127" y2="398" />
+      <line x1="1095" y1="506" x2="1127" y2="506" />
+    </g>
+
+    
+    <polyline points="1102,535 1111,548 1120,535" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <text x="1160" y="230" text-anchor="middle" font-size="22" font-weight="bold" fill="#4a3b2f">越</text><text x="1160" y="266" text-anchor="middle" font-size="22" font-weight="bold" fill="#4a3b2f">硬</text><text x="1160" y="302" text-anchor="middle" font-size="22" font-weight="bold" fill="#4a3b2f">越</text><text x="1160" y="338" text-anchor="middle" font-size="22" font-weight="bold" fill="#4a3b2f">黑</text><text x="1160" y="374" text-anchor="middle" font-size="22" font-weight="bold" fill="#4a3b2f">越</text><text x="1160" y="410" text-anchor="middle" font-size="22" font-weight="bold" fill="#4a3b2f">亮</text>
+  </g>
+</svg>

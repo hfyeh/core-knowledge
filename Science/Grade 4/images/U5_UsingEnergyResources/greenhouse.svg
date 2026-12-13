@@ -1,0 +1,496 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" role="img" aria-label="溫室氣體把熱留住比較圖：左格溫室氣體少，右格溫室氣體多">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="5" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-tex">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+    </filter>
+
+    
+    <g id="co2-dot">
+      <circle cx="1.2" cy="1.2" r="8" fill="#8b949c" filter="url(#crayon)" />
+      <circle cx="0" cy="0" r="7.5" fill="none" stroke="#4a3b2f" stroke-width="2.2" filter="url(#wobble)" />
+      <circle cx="-2.2" cy="-2.2" r="2" fill="#cfd6dc" />
+    </g>
+
+    
+    <g id="cute-sun">
+      
+      <g stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#wobble)">
+        <line x1="0" y1="-42" x2="0" y2="-33" />
+        <line x1="0" y1="33" x2="0" y2="42" />
+        <line x1="-42" y1="0" x2="-33" y2="0" />
+        <line x1="33" y1="0" x2="42" y2="0" />
+        <line x1="-30" y1="-30" x2="-23" y2="-23" />
+        <line x1="23" y1="23" x2="30" y2="30" />
+        <line x1="30" y1="-30" x2="23" y2="-23" />
+        <line x1="-23" y1="23" x2="-30" y2="30" />
+      </g>
+      
+      <circle cx="1.5" cy="1.5" r="27" fill="#ffd24c" filter="url(#crayon)" />
+      <circle cx="-1" cy="-1" r="25" fill="#ffe074" opacity="0.65" />
+      
+      <circle cx="0" cy="0" r="26" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#wobble)" />
+      
+    </g>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+    }
+
+    /* 10 秒循環動畫：每段動作後停留 0.5 秒（5%），0% 與 100% 維持完整靜止說明圖 */
+    .sunlight-anim {
+      animation: sunFlow 10s infinite ease-in-out;
+    }
+    .heat-rise-anim {
+      animation: heatRise 10s infinite ease-in-out;
+    }
+    .heat-escape-anim {
+      animation: heatEscape 10s infinite ease-in-out;
+    }
+    .heat-bounce-anim {
+      animation: heatBounce 10s infinite ease-in-out;
+    }
+    .co2-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: co2Pulse 10s infinite ease-in-out;
+    }
+    .mercury-rise {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: mercuryRise 10s infinite ease-in-out;
+    }
+    .water-drip-1 {
+      animation: waterDrip1 10s infinite ease-in;
+    }
+    .water-drip-2 {
+      animation: waterDrip2 10s infinite ease-in;
+    }
+    .smoke-drift {
+      animation: smokeDrift 10s infinite ease-in-out;
+    }
+
+    /* 階段一（2%–20%）：黃色陽光往下照，20%–25% 停頓 0.5 秒 */
+    @keyframes sunFlow {
+      0% { opacity: 1; transform: translate(0px, 0px); }
+      2% { opacity: 0.25; transform: translate(-7px, -22px); }
+      20% { opacity: 1; transform: translate(0px, 0px); }
+      25% { opacity: 1; transform: translate(0px, 0px); }
+      100% { opacity: 1; transform: translate(0px, 0px); }
+    }
+
+    /* 階段二（25%–45%）：紅色熱箭頭從地面往上，45%–50% 停頓 0.5 秒 */
+    @keyframes heatRise {
+      0% { opacity: 1; transform: translateY(0px); }
+      2% { opacity: 0.22; transform: translateY(18px); }
+      25% { opacity: 0.22; transform: translateY(18px); }
+      45% { opacity: 1; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+
+    /* 階段三A（50%–70%）：少數熱箭頭穿出大氣到太空，70%–75% 停頓 0.5 秒 */
+    @keyframes heatEscape {
+      0% { opacity: 1; transform: translateY(0px); }
+      2% { opacity: 0.18; transform: translateY(20px); }
+      50% { opacity: 0.18; transform: translateY(20px); }
+      70% { opacity: 1; transform: translateY(0px); }
+      75% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+
+    /* 階段三B（50%–70%）：在大氣層被溫室氣體彈回地面，70%–75% 停頓 0.5 秒 */
+    @keyframes heatBounce {
+      0% { opacity: 1; transform: translateY(0px); }
+      2% { opacity: 0.18; transform: translateY(-18px); }
+      50% { opacity: 0.18; transform: translateY(-18px); }
+      70% { opacity: 1; transform: translateY(0px); }
+      75% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+
+    /* 階段三同步：二氧化碳微幅脈動擋住熱 */
+    @keyframes co2Pulse {
+      0%, 48%, 76%, 100% { transform: scale(1); }
+      58%, 68% { transform: scale(1.22); }
+    }
+
+    /* 階段四A（75%–95%）：右格溫度計紅色慢慢升高，95%–100% 停頓 0.5 秒 */
+    @keyframes mercuryRise {
+      0% { transform: scaleY(1); }
+      2% { transform: scaleY(0.45); }
+      75% { transform: scaleY(0.45); }
+      95% { transform: scaleY(1); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* 階段四B（75%–95%）：右格冰山融化滴水，95%–100% 停頓 0.5 秒 */
+    @keyframes waterDrip1 {
+      0% { opacity: 1; transform: translateY(0px); }
+      2% { opacity: 0; transform: translateY(-10px); }
+      75% { opacity: 0; transform: translateY(-10px); }
+      82% { opacity: 1; transform: translateY(-4px); }
+      95% { opacity: 1; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes waterDrip2 {
+      0% { opacity: 1; transform: translateY(0px); }
+      2% { opacity: 0; transform: translateY(-8px); }
+      78% { opacity: 0; transform: translateY(-8px); }
+      86% { opacity: 1; transform: translateY(-2px); }
+      95% { opacity: 1; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+
+    /* 煙囪與汽車排氣緩慢上升 */
+    @keyframes smokeDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(4px, -7px); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" filter="url(#paper-tex)" />
+
+  
+  <text x="600" y="38" text-anchor="middle" font-size="25" font-weight="800" class="title-text">溫室氣體（greenhouse gas）把熱留住</text>
+
+  
+  <g id="panel-left">
+    
+    <rect x="34" y="54" width="548" height="476" rx="18" fill="#f6edda" filter="url(#crayon)" />
+    <rect x="32" y="52" width="550" height="478" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#wobble)" />
+
+    
+    <rect x="197" y="64" width="222" height="36" rx="14" fill="#dfeee3" filter="url(#crayon)" />
+    <rect x="196" y="63" width="222" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble)" />
+    <text x="307" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#27543c" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">溫室氣體少</text>
+
+    
+    <use href="#cute-sun" x="104" y="142" />
+
+    
+    <rect x="46" y="216" width="524" height="76" rx="16" fill="#89c8e8" fill-opacity="0.34" filter="url(#crayon)" />
+    <rect x="45" y="215" width="524" height="76" rx="16" fill="none" stroke="#5b9cc0" stroke-width="2.6" stroke-dasharray="10 6" filter="url(#wobble)" />
+
+    
+    <g class="co2-pulse">
+      <use href="#co2-dot" x="135" y="246" />
+      <use href="#co2-dot" x="218" y="272" />
+      <use href="#co2-dot" x="312" y="238" />
+      <use href="#co2-dot" x="394" y="266" />
+      <use href="#co2-dot" x="478" y="242" />
+      <use href="#co2-dot" x="526" y="272" />
+    </g>
+
+    
+    <rect x="382" y="203" width="176" height="28" rx="11" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <circle cx="398" cy="217" r="6" fill="#8b949c" stroke="#4a3b2f" stroke-width="1.8" />
+    <text x="480" y="222" text-anchor="middle" font-size="14" font-weight="700" class="label-text">二氧化碳（CO₂）</text>
+
+    
+    <path d="M 42 438 Q 180 431 315 439 T 572 436 L 572 520 Q 572 524 566 524 L 48 524 Q 42 524 42 520 Z" fill="#cfa97e" filter="url(#crayon)" />
+    <path d="M 42 438 Q 180 431 315 439 T 572 436 L 572 456 Q 315 462 42 455 Z" fill="#9ec474" filter="url(#crayon)" />
+    <path d="M 42 438 Q 180 431 315 439 T 572 436" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#wobble)" />
+
+    
+    <g id="left-thermometer">
+      <rect x="525" y="338" width="14" height="96" rx="7" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble)" />
+      <circle cx="532" cy="442" r="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble)" />
+      
+      <rect x="528.5" y="398" width="7" height="40" rx="3" fill="#e04332" />
+      <circle cx="532" cy="442" r="10.5" fill="#e04332" />
+      
+      <line x1="539" y1="356" x2="545" y2="356" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="539" y1="378" x2="545" y2="378" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="539" y1="400" x2="545" y2="400" stroke="#4a3b2f" stroke-width="2" />
+      <text x="532" y="476" text-anchor="middle" font-size="14" font-weight="700" fill="#27543c" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">溫度適中</text>
+    </g>
+
+    
+    <g class="sunlight-anim" filter="url(#wobble)">
+      
+      <path d="M 122 178 L 156 410" stroke="#4a3b2f" stroke-width="11" stroke-linecap="round" />
+      <path d="M 122 178 L 156 410" stroke="#f7be24" stroke-width="6.5" stroke-linecap="round" />
+      <polygon points="158,426 144,403 168,400" fill="#f7be24" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      
+      <path d="M 146 168 L 214 410" stroke="#4a3b2f" stroke-width="11" stroke-linecap="round" />
+      <path d="M 146 168 L 214 410" stroke="#f7be24" stroke-width="6.5" stroke-linecap="round" />
+      <polygon points="218,426 202,404 226,398" fill="#f7be24" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <rect x="46" y="299" width="146" height="30" rx="11" fill="#fff8de" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <text x="119" y="319" text-anchor="middle" font-size="15" font-weight="700" class="label-text">陽光（sunlight）</text>
+
+    
+    
+    <g filter="url(#wobble)">
+      <g class="heat-rise-anim">
+        <path d="M 272 428 Q 261 404 272 380 Q 283 356 272 332 Q 261 308 272 284" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 272 428 Q 261 404 272 380 Q 283 356 272 332 Q 261 308 272 284" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+      </g>
+      <g class="heat-escape-anim">
+        <path d="M 272 284 Q 283 258 272 232 Q 261 206 272 180 Q 282 158 272 138" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 272 284 Q 283 258 272 232 Q 261 206 272 180 Q 282 158 272 138" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+        <polygon points="272,122 261,143 283,143" fill="#e04332" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#wobble)">
+      <g class="heat-rise-anim">
+        <path d="M 346 428 Q 336 404 346 380 Q 356 356 346 332 Q 336 308 352 286" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 346 428 Q 336 404 346 380 Q 356 356 346 332 Q 336 308 352 286" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+      </g>
+      <g class="heat-bounce-anim">
+        <path d="M 352 286 Q 378 260 396 286 Q 410 310 398 336 Q 386 362 400 388 Q 410 404 404 414" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 352 286 Q 378 260 396 286 Q 410 310 398 336 Q 386 362 400 388 Q 410 404 404 414" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+        <polygon points="400,428 392,406 414,412" fill="#e04332" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#wobble)">
+      <g class="heat-rise-anim">
+        <path d="M 454 428 Q 443 404 454 380 Q 465 356 454 332 Q 443 308 454 284" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 454 428 Q 443 404 454 380 Q 465 356 454 332 Q 443 308 454 284" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+      </g>
+      <g class="heat-escape-anim">
+        <path d="M 454 284 Q 465 258 454 232 Q 443 206 454 180 Q 464 158 454 138" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 454 284 Q 465 258 454 232 Q 443 206 454 180 Q 464 158 454 138" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+        <polygon points="454,122 443,143 465,143" fill="#e04332" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <rect x="330" y="303" width="222" height="44" rx="12" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <text x="441" y="321" text-anchor="middle" font-size="13.5" font-weight="700" class="label-text">溫室氣體（greenhouse gas）</text>
+    <text x="441" y="340" text-anchor="middle" font-size="15" font-weight="800" fill="#b53324" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">把熱留住</text>
+
+    
+    <rect x="218" y="468" width="144" height="32" rx="12" fill="#ffece8" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <text x="290" y="490" text-anchor="middle" font-size="16" font-weight="800" fill="#9e2a1c" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">地面放出的熱</text>
+  </g>
+
+  
+  <g id="panel-right">
+    
+    <rect x="618" y="54" width="548" height="476" rx="18" fill="#f7e8d4" filter="url(#crayon)" />
+    <rect x="616" y="52" width="550" height="478" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#wobble)" />
+
+    
+    <rect x="719" y="64" width="346" height="36" rx="14" fill="#fbe0d8" filter="url(#crayon)" />
+    <rect x="718" y="63" width="346" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble)" />
+    <text x="891" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#8f2918" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">溫室氣體多（燒很多化石燃料）</text>
+
+    
+    <use href="#cute-sun" x="688" y="142" />
+
+    
+    <rect x="630" y="216" width="524" height="76" rx="16" fill="#89c8e8" fill-opacity="0.34" filter="url(#crayon)" />
+    <rect x="629" y="215" width="524" height="76" rx="16" fill="none" stroke="#5b9cc0" stroke-width="2.6" stroke-dasharray="10 6" filter="url(#wobble)" />
+
+    
+    <g class="co2-pulse">
+      <use href="#co2-dot" x="650" y="236" />
+      <use href="#co2-dot" x="676" y="268" />
+      <use href="#co2-dot" x="706" y="242" />
+      <use href="#co2-dot" x="734" y="274" />
+      <use href="#co2-dot" x="764" y="234" />
+      <use href="#co2-dot" x="788" y="264" />
+      <use href="#co2-dot" x="816" y="238" />
+      <use href="#co2-dot" x="840" y="272" />
+      <use href="#co2-dot" x="866" y="240" />
+      <use href="#co2-dot" x="888" y="276" />
+      <use href="#co2-dot" x="916" y="236" />
+      <use href="#co2-dot" x="938" y="268" />
+      <use href="#co2-dot" x="962" y="244" />
+      <use href="#co2-dot" x="986" y="274" />
+      <use href="#co2-dot" x="1012" y="248" />
+      <use href="#co2-dot" x="1036" y="276" />
+      <use href="#co2-dot" x="1062" y="248" />
+      <use href="#co2-dot" x="1088" y="274" />
+      <use href="#co2-dot" x="1114" y="248" />
+      <use href="#co2-dot" x="1138" y="274" />
+      <use href="#co2-dot" x="752" y="252" />
+      <use href="#co2-dot" x="828" y="254" />
+      <use href="#co2-dot" x="950" y="252" />
+      <use href="#co2-dot" x="1002" y="260" />
+    </g>
+
+    
+    <rect x="966" y="203" width="176" height="28" rx="11" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <circle cx="982" cy="217" r="6" fill="#8b949c" stroke="#4a3b2f" stroke-width="1.8" />
+    <text x="1064" y="222" text-anchor="middle" font-size="14" font-weight="700" class="label-text">二氧化碳（CO₂）</text>
+
+    
+    <path d="M 626 438 Q 765 432 900 439 T 1156 436 L 1156 520 Q 1156 524 1150 524 L 632 524 Q 626 524 626 520 Z" fill="#cfa374" filter="url(#crayon)" />
+    <path d="M 626 438 Q 765 432 900 439 T 1156 436 L 1156 454 Q 900 460 626 453 Z" fill="#c7b273" filter="url(#crayon)" />
+    <path d="M 626 438 Q 765 432 900 439 T 1156 436" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#wobble)" />
+
+    
+    <g id="factory" filter="url(#wobble)">
+      
+      <rect x="688" y="376" width="13" height="36" fill="#9c938c" stroke="#4a3b2f" stroke-width="2.6" />
+      
+      <polygon points="642,438 642,406 662,396 662,408 682,396 682,408 704,408 704,438" fill="#b8aea4" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+      <rect x="652" y="416" width="11" height="11" fill="#ffe082" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="672" y="416" width="11" height="11" fill="#ffe082" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <g class="smoke-drift" filter="url(#wobble)">
+      <circle cx="696" cy="364" r="6" fill="#9aa2a8" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="705" cy="347" r="7.5" fill="#9aa2a8" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="716" cy="328" r="8.5" fill="#9aa2a8" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g id="car" filter="url(#wobble)">
+      <path d="M 720 434 L 720 422 L 730 412 L 754 412 L 764 422 L 774 422 L 774 434 Z" fill="#6899c4" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+      <rect x="732" y="415" width="18" height="7" fill="#e6f4fa" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="732" cy="436" r="6" fill="#4a3b2f" />
+      <circle cx="762" cy="436" r="6" fill="#4a3b2f" />
+    </g>
+    
+    <g class="smoke-drift" filter="url(#wobble)">
+      <circle cx="783" cy="428" r="4.5" fill="#9aa2a8" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="792" cy="416" r="5.5" fill="#9aa2a8" stroke="#4a3b2f" stroke-width="1.8" />
+    </g>
+
+    
+    <g id="melting-iceberg">
+      
+      <ellipse cx="1062" cy="442" rx="44" ry="8" fill="#84c5e3" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+      
+      <polygon points="1028,440 1044,404 1058,414 1070,392 1086,416 1096,440" fill="#dff4fc" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" filter="url(#wobble)" />
+      <polygon points="1070,392 1086,416 1096,440 1072,440 1066,416" fill="#b4e1f5" />
+      
+      <path class="water-drip-1" d="M 1034 424 Q 1030 432 1034 435 Q 1038 432 1034 424 Z" fill="#59b4de" stroke="#4a3b2f" stroke-width="1.8" />
+      <path class="water-drip-2" d="M 1091 424 Q 1087 432 1091 435 Q 1095 432 1091 424 Z" fill="#59b4de" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="1062" y="476" text-anchor="middle" font-size="14" font-weight="700" fill="#1d5b79" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">冰山融化</text>
+    </g>
+
+    
+    <g id="right-thermometer">
+      <rect x="1125" y="338" width="14" height="96" rx="7" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble)" />
+      <circle cx="1132" cy="442" r="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble)" />
+      
+      <rect class="mercury-rise" x="1128.5" y="346" width="7" height="92" rx="3" fill="#e04332" />
+      <circle cx="1132" cy="442" r="10.5" fill="#e04332" />
+      
+      <line x1="1139" y1="356" x2="1145" y2="356" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="1139" y1="378" x2="1145" y2="378" stroke="#4a3b2f" stroke-width="2" />
+      <line x1="1139" y1="400" x2="1145" y2="400" stroke="#4a3b2f" stroke-width="2" />
+      <text x="1132" y="476" text-anchor="middle" font-size="14" font-weight="800" fill="#b53324" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">溫度升高！</text>
+    </g>
+
+    
+    <g class="sunlight-anim" filter="url(#wobble)">
+      
+      <path d="M 706 178 L 740 402" stroke="#4a3b2f" stroke-width="11" stroke-linecap="round" />
+      <path d="M 706 178 L 740 402" stroke="#f7be24" stroke-width="6.5" stroke-linecap="round" />
+      <polygon points="742,418 728,395 752,392" fill="#f7be24" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      
+      <path d="M 730 168 L 796 410" stroke="#4a3b2f" stroke-width="11" stroke-linecap="round" />
+      <path d="M 730 168 L 796 410" stroke="#f7be24" stroke-width="6.5" stroke-linecap="round" />
+      <polygon points="800,426 784,404 808,398" fill="#f7be24" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <rect x="630" y="299" width="146" height="30" rx="11" fill="#fff8de" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <text x="703" y="319" text-anchor="middle" font-size="15" font-weight="700" class="label-text">陽光（sunlight）</text>
+
+    
+    
+    <g filter="url(#wobble)">
+      <g class="heat-rise-anim">
+        <path d="M 822 428 Q 813 404 822 380 Q 831 356 822 332 Q 813 308 826 286" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 822 428 Q 813 404 822 380 Q 831 356 822 332 Q 813 308 826 286" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+      </g>
+      <g class="heat-bounce-anim">
+        <path d="M 826 286 Q 846 262 862 286 Q 874 310 862 336 Q 850 362 862 388 Q 870 404 865 414" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 826 286 Q 846 262 862 286 Q 874 310 862 336 Q 850 362 862 388 Q 870 404 865 414" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+        <polygon points="861,428 853,406 875,412" fill="#e04332" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#wobble)">
+      <g class="heat-rise-anim">
+        <path d="M 896 428 Q 886 404 896 380 Q 906 356 896 332 Q 886 308 896 284" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 896 428 Q 886 404 896 380 Q 906 356 896 332 Q 886 308 896 284" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+      </g>
+      <g class="heat-escape-anim">
+        <path d="M 896 284 Q 906 258 896 232 Q 886 206 896 180 Q 905 158 896 138" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 896 284 Q 906 258 896 232 Q 886 206 896 180 Q 905 158 896 138" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+        <polygon points="896,122 885,143 907,143" fill="#e04332" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#wobble)">
+      <g class="heat-rise-anim">
+        <path d="M 926 428 Q 917 404 926 380 Q 935 356 926 332 Q 917 308 930 286" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 926 428 Q 917 404 926 380 Q 935 356 926 332 Q 917 308 930 286" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+      </g>
+      <g class="heat-bounce-anim">
+        <path d="M 930 286 Q 950 260 966 286 Q 978 310 966 336 Q 954 362 966 388 Q 974 404 969 414" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 930 286 Q 950 260 966 286 Q 978 310 966 336 Q 954 362 966 388 Q 974 404 969 414" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+        <polygon points="965,428 957,406 979,412" fill="#e04332" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#wobble)">
+      <g class="heat-rise-anim">
+        <path d="M 988 428 Q 979 404 988 380 Q 997 356 988 332 Q 979 308 992 286" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 988 428 Q 979 404 988 380 Q 997 356 988 332 Q 979 308 992 286" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+      </g>
+      <g class="heat-bounce-anim">
+        <path d="M 992 286 Q 1014 262 1028 286 Q 1040 310 1028 336 Q 1018 360 1030 384 Q 1036 394 1033 402" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+        <path d="M 992 286 Q 1014 262 1028 286 Q 1040 310 1028 336 Q 1018 360 1030 384 Q 1036 394 1033 402" fill="none" stroke="#e04332" stroke-width="4.4" stroke-linecap="round" />
+        <polygon points="1030,416 1021,394 1043,399" fill="#e04332" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <rect x="852" y="303" width="222" height="44" rx="12" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <text x="963" y="321" text-anchor="middle" font-size="13.5" font-weight="700" class="label-text">溫室氣體（greenhouse gas）</text>
+    <text x="963" y="340" text-anchor="middle" font-size="15" font-weight="800" fill="#b53324" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">把熱留住</text>
+
+    
+    <rect x="814" y="468" width="144" height="32" rx="12" fill="#ffece8" stroke="#4a3b2f" stroke-width="2.4" filter="url(#wobble)" />
+    <text x="886" y="490" text-anchor="middle" font-size="16" font-weight="800" fill="#9e2a1c" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">地面放出的熱</text>
+  </g>
+
+  
+  <rect x="96" y="542" width="1008" height="44" rx="15" fill="#fff4d6" filter="url(#crayon)" />
+  <rect x="95" y="541" width="1010" height="45" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#wobble)" />
+  <text x="600" y="570" text-anchor="middle" font-size="19" font-weight="800" class="title-text">陽光讓地面變熱，地面放出的熱被溫室氣體（greenhouse gas）擋住；溫室氣體越多，地球越熱！</text>
+</svg>

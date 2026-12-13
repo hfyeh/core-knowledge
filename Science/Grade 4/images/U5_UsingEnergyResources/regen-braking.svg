@@ -1,0 +1,477 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="混合動力車的再生煞車動畫圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fbf5e8" surfaceScale="1.1" result="light">
+        <feDistantLight azimuth="45" elevation="62" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="12" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="19" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="road-clip">
+      <rect x="170" y="486" width="860" height="28" rx="6" />
+    </clipPath>
+
+    
+    <marker id="arrow-elec" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#1f9e6e" />
+    </marker>
+    <marker id="arrow-motion" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 L 3.5 6 Z" fill="#2f7fc1" />
+    </marker>
+  </defs>
+
+  <style>
+    .font-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+    }
+
+    /* 10秒一輪：
+       0% - 45% (0s - 4.5s) 加速動作
+       45% - 50% (4.5s - 5.0s) 停頓 0.5 秒
+       50% - 95% (5.0s - 9.5s) 煞車動作
+       95% - 100% (9.5s - 10.0s) 停頓 0.5 秒
+    */
+
+    /* 右上角電池電量條：靜止預設 86px（約65%），加速下降至 32px，煞車回升至 86px */
+    @keyframes battery-level {
+      0% { width: 86px; }
+      45% { width: 32px; }
+      50% { width: 32px; }
+      95% { width: 86px; }
+      100% { width: 86px; }
+    }
+    .anim-battery-bar {
+      animation: battery-level 10s linear infinite;
+    }
+
+    /* 輪子轉動：0-4.5s 向前快轉 2 圈，停 0.5s，5.0-9.5s 減速轉 1 圈至停止，停 0.5s */
+    @keyframes wheel-spin {
+      0% {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.35, 0.05, 0.75, 0.95);
+      }
+      45% {
+        transform: rotate(720deg);
+        animation-timing-function: linear;
+      }
+      50% {
+        transform: rotate(720deg);
+        animation-timing-function: cubic-bezier(0.12, 0.85, 0.32, 1);
+      }
+      95% {
+        transform: rotate(1080deg);
+        animation-timing-function: linear;
+      }
+      100% {
+        transform: rotate(1080deg);
+      }
+    }
+    .anim-wheel-rear {
+      transform-origin: 315px 430px;
+      animation: wheel-spin 10s infinite;
+    }
+    .anim-wheel-front {
+      transform-origin: 875px 430px;
+      animation: wheel-spin 10s infinite;
+    }
+
+    /* 車底參考刻度往後移（週期 120px，0 -&gt; -240 -&gt; -360 無縫銜接） */
+    @keyframes ground-scroll {
+      0% {
+        transform: translateX(0px);
+        animation-timing-function: cubic-bezier(0.35, 0.05, 0.75, 0.95);
+      }
+      45% {
+        transform: translateX(-240px);
+        animation-timing-function: linear;
+      }
+      50% {
+        transform: translateX(-240px);
+        animation-timing-function: cubic-bezier(0.12, 0.85, 0.32, 1);
+      }
+      95% {
+        transform: translateX(-360px);
+        animation-timing-function: linear;
+      }
+      100% {
+        transform: translateX(-360px);
+      }
+    }
+    .anim-ground-ticks {
+      animation: ground-scroll 10s infinite;
+    }
+
+    /* 上方兩個情境標籤高亮切換（兩者始終保持清楚可見） */
+    @keyframes card-accel-focus {
+      0%, 46% { stroke: #1f9e6e; stroke-width: 4.5px; }
+      50%, 100% { stroke: #4a3b2f; stroke-width: 3px; }
+    }
+    @keyframes card-brake-focus {
+      0%, 49% { stroke: #4a3b2f; stroke-width: 3px; }
+      50%, 96% { stroke: #2f7fc1; stroke-width: 4.5px; }
+      100% { stroke: #4a3b2f; stroke-width: 3px; }
+    }
+    .anim-card-accel {
+      animation: card-accel-focus 10s linear infinite;
+    }
+    .anim-card-brake {
+      animation: card-brake-focus 10s linear infinite;
+    }
+
+    /* 煞車燈在後 5 秒亮起 */
+    @keyframes brake-light-glow {
+      0%, 49% { fill: #d67a6e; }
+      50%, 95% { fill: #e63b2e; }
+      96%, 100% { fill: #d67a6e; }
+    }
+    .anim-brake-light {
+      animation: brake-light-glow 10s linear infinite;
+    }
+
+    /* 加速階段（0-4.5s）：綠色電流點從電池（x=590）流向馬達（x=690） */
+    @keyframes dot-accel-1 {
+      0% { transform: translateX(0px); opacity: 0; }
+      5% { opacity: 1; }
+      40% { opacity: 1; }
+      45% { transform: translateX(96px); opacity: 0; }
+      100% { transform: translateX(96px); opacity: 0; }
+    }
+    @keyframes dot-accel-2 {
+      0%, 12% { transform: translateX(0px); opacity: 0; }
+      17% { opacity: 1; }
+      40% { opacity: 1; }
+      45% { transform: translateX(96px); opacity: 0; }
+      100% { transform: translateX(96px); opacity: 0; }
+    }
+    @keyframes dot-accel-3 {
+      0%, 24% { transform: translateX(0px); opacity: 0; }
+      29% { opacity: 1; }
+      41% { opacity: 1; }
+      45% { transform: translateX(96px); opacity: 0; }
+      100% { transform: translateX(96px); opacity: 0; }
+    }
+    .dot-a1 { opacity: 0; animation: dot-accel-1 10s linear infinite; }
+    .dot-a2 { opacity: 0; animation: dot-accel-2 10s linear infinite; }
+    .dot-a3 { opacity: 0; animation: dot-accel-3 10s linear infinite; }
+
+    /* 煞車階段（5.0-9.5s）：藍色運動箭頭從輪子（864,424）流向馬達（796,392） */
+    @keyframes motion-brake-1 {
+      0%, 49% { transform: translate(0px, 0px); opacity: 0; }
+      53% { opacity: 1; }
+      90% { opacity: 1; }
+      95% { transform: translate(-66px, -31px); opacity: 0; }
+      100% { transform: translate(-66px, -31px); opacity: 0; }
+    }
+    @keyframes motion-brake-2 {
+      0%, 60% { transform: translate(0px, 0px); opacity: 0; }
+      64% { opacity: 1; }
+      90% { opacity: 1; }
+      95% { transform: translate(-66px, -31px); opacity: 0; }
+      100% { transform: translate(-66px, -31px); opacity: 0; }
+    }
+    .pulse-m1 { opacity: 0; animation: motion-brake-1 10s linear infinite; }
+    .pulse-m2 { opacity: 0; animation: motion-brake-2 10s linear infinite; }
+
+    /* 煞車階段（5.0-9.5s）：綠色電流點從馬達（x=686）流回電池（x=590） */
+    @keyframes dot-brake-1 {
+      0%, 49% { transform: translateX(0px); opacity: 0; }
+      54% { opacity: 1; }
+      90% { opacity: 1; }
+      95% { transform: translateX(-96px); opacity: 0; }
+      100% { transform: translateX(-96px); opacity: 0; }
+    }
+    @keyframes dot-brake-2 {
+      0%, 61% { transform: translateX(0px); opacity: 0; }
+      66% { opacity: 1; }
+      90% { opacity: 1; }
+      95% { transform: translateX(-96px); opacity: 0; }
+      100% { transform: translateX(-96px); opacity: 0; }
+    }
+    @keyframes dot-brake-3 {
+      0%, 73% { transform: translateX(0px); opacity: 0; }
+      78% { opacity: 1; }
+      91% { opacity: 1; }
+      95% { transform: translateX(-96px); opacity: 0; }
+      100% { transform: translateX(-96px); opacity: 0; }
+    }
+    .dot-b1 { opacity: 0; animation: dot-brake-1 10s linear infinite; }
+    .dot-b2 { opacity: 0; animation: dot-brake-2 10s linear infinite; }
+    .dot-b3 { opacity: 0; animation: dot-brake-3 10s linear infinite; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="40" y="52" class="font-main" font-size="30" font-weight="800">混合動力車的再生煞車</text>
+  <text x="40" y="82" class="font-main" font-size="17" font-weight="600" fill="#6b5645">踩煞車時，輪子轉動的動能讓馬達發電，把電存回電池！</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="920" y="20" width="240" height="72" rx="14" fill="#f5ebd6" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <rect x="1028" y="42" width="110" height="28" rx="6" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="1138" y="49" width="8" height="14" rx="2" fill="#4a3b2f" />
+  </g>
+  
+  <rect x="1032" y="46" width="86" height="20" rx="4" fill="#1f9e6e" class="anim-battery-bar" />
+  <text x="936" y="63" class="font-main" font-size="19" font-weight="700">電池電量</text>
+
+  
+  
+  <g filter="url(#hand-ink)">
+    <rect x="40" y="106" width="540" height="54" rx="15" fill="#eef7f2" stroke="#4a3b2f" stroke-width="3" class="anim-card-accel" />
+  </g>
+  <text x="310" y="140" text-anchor="middle" class="font-main" font-size="20" font-weight="700">
+    ① 踩油門：<tspan fill="#1f9e6e">電池 → 馬達</tspan> → <tspan fill="#2f7fc1">輪子轉</tspan>
+  </text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="620" y="106" width="540" height="54" rx="15" fill="#edf4fb" stroke="#4a3b2f" stroke-width="3" class="anim-card-brake" />
+  </g>
+  <text x="890" y="140" text-anchor="middle" class="font-main" font-size="20" font-weight="700">
+    ② 踩煞車：<tspan fill="#2f7fc1">輪子 → 馬達發電</tspan> → <tspan fill="#1f9e6e">電池充電</tspan>
+  </text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="40" y="182" width="166" height="74" rx="12" fill="#f5ebd6" stroke="#4a3b2f" stroke-width="2.8" />
+    <line x1="56" y1="205" x2="92" y2="205" stroke="#1f9e6e" stroke-width="5" stroke-linecap="round" />
+    <line x1="56" y1="236" x2="92" y2="236" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round" />
+  </g>
+  <text x="102" y="211" class="font-main" font-size="17" font-weight="700" fill="#1f9e6e">電能</text>
+  <text x="102" y="242" class="font-main" font-size="17" font-weight="700" fill="#2f7fc1">運動動能</text>
+
+  
+  <g clip-path="url(#road-clip)">
+    <g class="anim-ground-ticks" filter="url(#hand-ink)">
+      
+      <path d="M 180 506 L 196 492 M 235 506 L 251 492 M 300 506 L 316 492 M 355 506 L 371 492 M 420 506 L 436 492 M 475 506 L 491 492 M 540 506 L 556 492 M 595 506 L 611 492 M 660 506 L 676 492 M 715 506 L 731 492 M 780 506 L 796 492 M 835 506 L 851 492 M 900 506 L 916 492 M 955 506 L 971 492 M 1020 506 L 1036 492 M 1075 506 L 1091 492 M 1140 506 L 1156 492 M 1195 506 L 1211 492 M 1260 506 L 1276 492 M 1315 506 L 1331 492 M 1380 506 L 1396 492" stroke="#8c7662" stroke-width="3" stroke-linecap="round" fill="none" />
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 218 416
+             L 218 338
+             Q 222 318 250 310
+             L 336 226
+             Q 352 214 380 214
+             L 636 214
+             Q 664 214 684 232
+             L 778 308
+             L 976 322
+             Q 998 326 1002 352
+             L 1002 416
+             L 946 416
+             A 66 66 0 0 0 812 416
+             L 384 416
+             A 66 66 0 0 0 250 416
+             Z" fill="#efb47c" />
+
+    
+    <path d="M 264 322
+             L 350 236
+             L 632 236
+             L 744 322
+             L 968 336
+             L 972 404
+             L 942 404
+             A 68 68 0 0 0 808 404
+             L 382 404
+             A 68 68 0 0 0 248 404
+             L 242 404
+             L 242 340
+             Z" fill="#fffdf8" />
+
+    
+    <rect x="844" y="264" width="112" height="62" rx="10" fill="#f9df9e" />
+    
+    <rect x="692" y="358" width="104" height="60" rx="14" fill="#cde4f7" />
+    
+    <rect x="407" y="364" width="180" height="54" rx="10" fill="#c8ebd8" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 215 414
+             L 215 336
+             Q 219 316 247 308
+             L 333 224
+             Q 349 212 377 212
+             L 633 212
+             Q 661 212 681 230
+             L 775 306
+             L 973 320
+             Q 995 324 999 350
+             L 999 414
+             L 943 414
+             A 66 66 0 0 0 809 414
+             L 381 414
+             A 66 66 0 0 0 247 414
+             Z" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" />
+
+    
+    <path d="M 262 320
+             L 348 234
+             L 630 234
+             L 742 320
+             L 965 334
+             L 969 402
+             L 939 402
+             A 68 68 0 0 0 805 402
+             L 379 402
+             A 68 68 0 0 0 245 402
+             L 239 402
+             L 239 338
+             Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+
+    
+    <line x1="485" y1="234" x2="485" y2="296" stroke="#8c7662" stroke-width="3" />
+    <line x1="654" y1="322" x2="676" y2="288" stroke="#8c7662" stroke-width="3.5" stroke-linecap="round" />
+    <ellipse cx="678" cy="285" rx="6" ry="15" transform="rotate(-28 678 285)" fill="none" stroke="#8c7662" stroke-width="3" />
+
+    
+    <rect x="983" y="344" width="14" height="24" rx="5" fill="#fff2b2" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="215" y="342" width="12" height="26" rx="4" fill="#d67a6e" stroke="#4a3b2f" stroke-width="2.8" class="anim-brake-light" />
+
+    
+    <path d="M 852 324 L 852 344 L 774 344 L 774 356" fill="none" stroke="#7d6b5d" stroke-width="6" stroke-linejoin="round" />
+    <path d="M 852 324 L 852 344 L 774 344 L 774 356" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+
+    
+    <line x1="794" y1="392" x2="875" y2="430" stroke="#7d6b5d" stroke-width="7" stroke-linecap="round" />
+    <line x1="794" y1="392" x2="875" y2="430" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <rect x="585" y="370" width="105" height="38" rx="6" fill="#f7f2e7" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="842" y="262" width="112" height="62" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <line x1="864" y1="276" x2="864" y2="310" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="886" y1="276" x2="886" y2="310" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="908" y1="276" x2="908" y2="310" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="930" y1="276" x2="930" y2="310" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="690" y="356" width="104" height="60" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <line x1="712" y1="366" x2="712" y2="406" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="732" y1="366" x2="732" y2="406" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="752" y1="366" x2="752" y2="406" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="772" y1="366" x2="772" y2="406" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <rect x="405" y="362" width="180" height="54" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <line x1="450" y1="364" x2="450" y2="414" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="495" y1="364" x2="495" y2="414" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="540" y1="364" x2="540" y2="414" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <path d="M 420 389 L 434 389 M 427 382 L 427 396" stroke="#1f9e6e" stroke-width="3.2" stroke-linecap="round" />
+    <line x1="556" y1="389" x2="570" y2="389" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+
+  
+  
+  <g class="anim-wheel-rear">
+    <g filter="url(#hand-ink)">
+      <circle cx="315" cy="430" r="54" fill="#594a3e" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="315" cy="430" r="32" fill="#e8dec8" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="315" y1="398" x2="315" y2="462" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="283" y1="430" x2="347" y2="430" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="315" cy="430" r="9" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g class="anim-wheel-front">
+    <g filter="url(#hand-ink)">
+      <circle cx="875" cy="430" r="54" fill="#594a3e" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="875" cy="430" r="32" fill="#e8dec8" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="875" y1="398" x2="875" y2="462" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="843" y1="430" x2="907" y2="430" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="875" cy="430" r="9" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  
+  
+  <line x1="590" y1="379" x2="682" y2="379" stroke="#1f9e6e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-elec)" />
+  
+  <line x1="685" y1="399" x2="593" y2="399" stroke="#1f9e6e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-elec)" />
+  
+  <line x1="864" y1="422" x2="800" y2="392" stroke="#2f7fc1" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-motion)" />
+
+  
+  
+  <circle cx="590" cy="379" r="5.5" fill="#1f9e6e" stroke="#fffdf8" stroke-width="1.5" class="dot-a1" />
+  <circle cx="590" cy="379" r="5.5" fill="#1f9e6e" stroke="#fffdf8" stroke-width="1.5" class="dot-a2" />
+  <circle cx="590" cy="379" r="5.5" fill="#1f9e6e" stroke="#fffdf8" stroke-width="1.5" class="dot-a3" />
+
+  
+  <g class="pulse-m1">
+    <circle cx="864" cy="422" r="6" fill="#2f7fc1" stroke="#fffdf8" stroke-width="1.5" />
+  </g>
+  <g class="pulse-m2">
+    <circle cx="864" cy="422" r="6" fill="#2f7fc1" stroke="#fffdf8" stroke-width="1.5" />
+  </g>
+
+  
+  <circle cx="686" cy="399" r="5.5" fill="#1f9e6e" stroke="#fffdf8" stroke-width="1.5" class="dot-b1" />
+  <circle cx="686" cy="399" r="5.5" fill="#1f9e6e" stroke="#fffdf8" stroke-width="1.5" class="dot-b2" />
+  <circle cx="686" cy="399" r="5.5" fill="#1f9e6e" stroke="#fffdf8" stroke-width="1.5" class="dot-b3" />
+
+  
+  
+  <g filter="url(#hand-ink)">
+    <line x1="898" y1="224" x2="898" y2="260" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="833" y="184" width="130" height="40" rx="13" fill="#fae6b8" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="898" y="211" text-anchor="middle" class="font-main" font-size="20" font-weight="700">汽油引擎</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="734" y1="304" x2="734" y2="354" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="668" y="264" width="132" height="40" rx="13" fill="#d8ebfa" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="734" y="291" text-anchor="middle" class="font-main" font-size="20" font-weight="700">電動馬達</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="495" y1="336" x2="495" y2="360" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="445" y="296" width="100" height="40" rx="13" fill="#d5f0e0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="495" y="323" text-anchor="middle" class="font-main" font-size="20" font-weight="700">電池</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="928" y1="448" x2="954" y2="456" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="954" y="436" width="96" height="40" rx="13" fill="#f2e6d0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="1002" y="463" text-anchor="middle" class="font-main" font-size="20" font-weight="700">輪子</text>
+
+  
+  <text x="600" y="544" text-anchor="middle" class="font-main" font-size="18" font-weight="700">
+    重點：煞車時，車子往前衝的動能讓馬達變成發電機，把電存進電池；開車時，電池再把電送回馬達。
+  </text>
+</svg>

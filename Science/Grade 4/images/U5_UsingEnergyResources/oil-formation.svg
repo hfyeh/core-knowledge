@@ -1,0 +1,484 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">石油是怎麼形成的</title>
+  <desc id="svg-desc">給四年級學生的三格剖面圖：第一格很久很久以前，海洋生物死後沉到海底；第二格幾百萬年間，泥沙岩層一層層蓋上，在壓力與熱之下被埋得越來越深；第三格現在，鑽油平台伸出鑽管抽取深處的石油（oil）。</desc>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobbly-box">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="14" result="boxNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="boxNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="21" result="grain" />
+      <feColorMatrix type="saturate" values="0" in="grain" result="grayGrain" />
+      <feComponentTransfer in="grayGrain" result="softGrain">
+        <feFuncA type="linear" slope="0.065" />
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softGrain" />
+    </filter>
+
+    
+    <clipPath id="clip-panel-1">
+      <rect x="45" y="148" width="350" height="357" rx="14" />
+    </clipPath>
+    <clipPath id="clip-panel-2">
+      <rect x="425" y="148" width="350" height="357" rx="14" />
+    </clipPath>
+    <clipPath id="clip-panel-3">
+      <rect x="805" y="148" width="350" height="357" rx="14" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 2px;
+    }
+    .time-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .caption-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .heat-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      fill: #b82d1e;
+    }
+    .oil-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      fill: #2c2522;
+    }
+
+    /* 12 秒總循環（含每段結束後 0.5 秒停頓）：
+       0.0s - 3.5s (0% - 29.17%)：第一格生物慢慢沉下堆積
+       3.5s - 4.0s (29.17% - 33.33%)：停頓 0.5 秒
+       4.0s - 7.5s (33.33% - 62.50%)：第二格岩層由上往下蓋上、殘骸壓薄、壓力與熱脈動
+       7.5s - 8.0s (62.50% - 66.67%)：停頓 0.5 秒
+       8.0s - 11.5s (66.67% - 95.83%)：第三格鑽管往下伸到石油、黑點沿管子往上流
+       11.5s - 12.0s (95.83% - 100%)：停頓 0.5 秒 */
+
+    .sink-1 {
+      animation: sinkOrganismA 12s ease-in-out infinite;
+    }
+    .sink-2 {
+      animation: sinkOrganismB 12s ease-in-out infinite;
+    }
+    .sink-3 {
+      animation: sinkOrganismC 12s ease-in-out infinite;
+    }
+    .seabed-organic {
+      transform-origin: 220px 444px;
+      animation: organicPile 12s ease-out infinite;
+    }
+
+    .rock-1 {
+      animation: layerDrop1 12s ease-out infinite;
+    }
+    .rock-2 {
+      animation: layerDrop2 12s ease-out infinite;
+    }
+    .rock-3 {
+      animation: layerDrop3 12s ease-out infinite;
+    }
+    .rock-4 {
+      animation: layerDrop4 12s ease-out infinite;
+    }
+    .compressed-organic {
+      transform-origin: 600px 425px;
+      animation: squeezeLayer 12s ease-in-out infinite;
+    }
+    .pressure-group {
+      animation: pressurePulse 12s ease-in-out infinite;
+    }
+    .heat-group {
+      animation: heatPulse 12s ease-in-out infinite;
+    }
+
+    .drill-pipe {
+      transform-origin: 980px 132px;
+      animation: drillDown 12s ease-in-out infinite;
+    }
+    .oil-drop-1 {
+      animation: oilRise1 12s linear infinite;
+    }
+    .oil-drop-2 {
+      animation: oilRise2 12s linear infinite;
+    }
+    .oil-drop-3 {
+      animation: oilRise3 12s linear infinite;
+    }
+    .oil-drop-4 {
+      animation: oilRise4 12s linear infinite;
+    }
+
+    @keyframes sinkOrganismA {
+      0% { transform: translateY(-28px); }
+      29.17%, 100% { transform: translateY(0px); }
+    }
+    @keyframes sinkOrganismB {
+      0% { transform: translateY(-34px); }
+      29.17%, 100% { transform: translateY(0px); }
+    }
+    @keyframes sinkOrganismC {
+      0% { transform: translateY(-24px); }
+      29.17%, 100% { transform: translateY(0px); }
+    }
+    @keyframes organicPile {
+      0% { transform: scaleY(0.84); }
+      29.17%, 100% { transform: scaleY(1); }
+    }
+
+    @keyframes layerDrop1 {
+      0%, 33.0% { opacity: 1; transform: translateY(0px); }
+      33.33% { opacity: 0.25; transform: translateY(-18px); }
+      39.5%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes layerDrop2 {
+      0%, 38.0% { opacity: 1; transform: translateY(0px); }
+      38.5% { opacity: 0.25; transform: translateY(-18px); }
+      44.5%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes layerDrop3 {
+      0%, 43.0% { opacity: 1; transform: translateY(0px); }
+      43.5% { opacity: 0.25; transform: translateY(-18px); }
+      49.5%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes layerDrop4 {
+      0%, 48.0% { opacity: 1; transform: translateY(0px); }
+      48.5% { opacity: 0.25; transform: translateY(-18px); }
+      54.5%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes squeezeLayer {
+      0%, 45.0% { transform: scaleY(1); }
+      46.0% { transform: scaleY(1.55); }
+      55.5%, 100% { transform: scaleY(1); }
+    }
+    @keyframes pressurePulse {
+      0%, 49.0% { transform: translateY(0px); }
+      52.5% { transform: translateY(7px); }
+      55.5% { transform: translateY(0px); }
+      59.0% { transform: translateY(7px); }
+      62.5%, 100% { transform: translateY(0px); }
+    }
+    @keyframes heatPulse {
+      0%, 49.0% { transform: translateY(0px); }
+      52.5% { transform: translateY(-5px); }
+      55.5% { transform: translateY(0px); }
+      59.0% { transform: translateY(-5px); }
+      62.5%, 100% { transform: translateY(0px); }
+    }
+
+    @keyframes drillDown {
+      0%, 66.3% { transform: scaleY(1); }
+      66.67% { transform: scaleY(0.12); }
+      81.0%, 100% { transform: scaleY(1); }
+    }
+    @keyframes oilRise1 {
+      0%, 80.5% { opacity: 1; transform: translateY(0px); }
+      81.0% { opacity: 0; transform: translateY(70px); }
+      83.0% { opacity: 1; transform: translateY(60px); }
+      95.83%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes oilRise2 {
+      0%, 80.5% { opacity: 1; transform: translateY(0px); }
+      81.0% { opacity: 0; transform: translateY(130px); }
+      83.0% { opacity: 1; transform: translateY(115px); }
+      95.83%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes oilRise3 {
+      0%, 80.5% { opacity: 1; transform: translateY(0px); }
+      81.0% { opacity: 0; transform: translateY(190px); }
+      83.0% { opacity: 1; transform: translateY(170px); }
+      95.83%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes oilRise4 {
+      0%, 80.5% { opacity: 1; transform: translateY(0px); }
+      81.0% { opacity: 0; transform: translateY(250px); }
+      83.0% { opacity: 1; transform: translateY(225px); }
+      95.83%, 100% { opacity: 1; transform: translateY(0px); }
+    }
+  </style>
+
+  
+  <g filter="url(#paper-texture)">
+    <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  </g>
+
+  
+  <text x="600" y="36" text-anchor="middle" class="title-text">石油是怎麼形成的</text>
+  <g filter="url(#hand-drawn)">
+    <path d="M 465 43 Q 600 47 735 42" fill="none" stroke="#c88a4b" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#wobbly-box)">
+    <rect x="120" y="53" width="200" height="36" rx="18" fill="#f3e2c3" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="220" y="78" text-anchor="middle" class="time-text">① 很久很久以前</text>
+
+  <g clip-path="url(#clip-panel-1)">
+    
+    <rect x="42" y="146" width="356" height="270" fill="#92ced9" />
+    <path d="M 42 205 Q 130 196 220 206 T 398 202 L 398 416 L 42 416 Z" fill="#82c2cf" />
+    <path d="M 42 295 Q 140 304 235 293 T 398 298 L 398 416 L 42 416 Z" fill="#74b6c4" />
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 102 186 Q 124 170 144 186 Q 124 202 102 186 Z" fill="#e8945a" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <polygon points="103,186 90,176 92,196" fill="#e8945a" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <circle cx="133" cy="183" r="2.2" fill="#4a3b2f" />
+      <path d="M 131 190 Q 135 193 138 189" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+
+      
+      <path d="M 278 198 Q 300 183 320 198 Q 300 213 278 198 Z" fill="#e6b85c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <polygon points="319,198 332,188 330,208" fill="#e6b85c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <circle cx="289" cy="195" r="2.2" fill="#4a3b2f" />
+      <path d="M 284 201 Q 288 204 291 200" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g class="sink-1" filter="url(#hand-drawn)">
+      
+      <ellipse cx="115" cy="315" rx="12" ry="8" fill="#d97b66" stroke="#4a3b2f" stroke-width="2.8" />
+      <path d="M 107 322 L 103 332 M 115 323 L 115 334 M 123 322 L 127 332" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      
+      <circle cx="255" cy="292" r="9" fill="#90a868" stroke="#4a3b2f" stroke-width="2.8" />
+      <path d="M 244 292 L 238 290 M 266 292 L 272 290 M 255 301 L 255 309" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    <g class="sink-2" filter="url(#hand-drawn)">
+      
+      <path d="M 176 348 Q 198 335 216 352 Q 194 365 176 348 Z" fill="#d89b6c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <polygon points="177,348 165,338 166,356" fill="#d89b6c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 203 347 L 208 352 M 208 347 L 203 352" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      
+      <ellipse cx="325" cy="336" rx="10" ry="7" fill="#dfaa5b" stroke="#4a3b2f" stroke-width="2.8" />
+      <path d="M 320 343 L 318 352 M 329 343 L 331 352" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    <g class="sink-3" filter="url(#hand-drawn)">
+      
+      <ellipse cx="142" cy="388" rx="11" ry="6" fill="#a88c58" stroke="#4a3b2f" stroke-width="2.6" />
+      <ellipse cx="282" cy="384" rx="13" ry="6.5" fill="#8f8950" stroke="#4a3b2f" stroke-width="2.6" />
+      <circle cx="215" cy="392" r="7" fill="#c78363" stroke="#4a3b2f" stroke-width="2.6" />
+    </g>
+
+    
+    <path d="M 42 440 Q 130 434 220 442 T 398 438 L 398 508 L 42 508 Z" fill="#d9bc8c" />
+    <g filter="url(#hand-drawn)">
+      <path d="M 42 442 Q 135 436 225 444 T 398 440" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g class="seabed-organic" filter="url(#hand-drawn)">
+      <path d="M 42 412 Q 105 404 168 413 Q 232 405 295 414 Q 350 407 398 412 L 398 442 Q 310 446 220 443 Q 130 437 42 442 Z" fill="#7c7943" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 42 150 Q 95 144 148 150 T 254 150 T 360 150 L 398 148" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="45" y="148" width="350" height="357" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+
+  
+  <g filter="url(#wobbly-box)">
+    <rect x="85" y="522" width="270" height="48" rx="20" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="220" y="553" text-anchor="middle" class="caption-text">海洋生物沉到海底</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 401 326 L 417 326 M 411 319 L 419 326 L 411 333" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#wobbly-box)">
+    <rect x="510" y="53" width="180" height="36" rx="18" fill="#f3e2c3" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="600" y="78" text-anchor="middle" class="time-text">② 幾百萬年間</text>
+
+  <g clip-path="url(#clip-panel-2)">
+    
+    <rect x="422" y="146" width="356" height="76" fill="#92ced9" />
+    <g filter="url(#hand-drawn)">
+      <path d="M 422 150 Q 475 144 528 150 T 634 150 T 740 150 L 778 148" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <rect x="422" y="430" width="356" height="78" fill="#7d6754" />
+
+    
+    <g class="compressed-organic" filter="url(#hand-drawn)">
+      <path d="M 422 418 Q 515 415 600 419 T 778 417 L 778 432 Q 685 435 600 431 T 422 433 Z" fill="#4e472b" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    
+    <g class="rock-4" filter="url(#hand-drawn)">
+      <path d="M 422 368 Q 510 364 600 370 T 778 367 L 778 418 Q 690 421 600 418 T 422 419 Z" fill="#9e826c" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    
+    <g class="rock-3" filter="url(#hand-drawn)">
+      <path d="M 422 318 Q 515 323 600 317 T 778 320 L 778 368 Q 690 371 600 369 T 422 368 Z" fill="#c49a6c" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    
+    <g class="rock-2" filter="url(#hand-drawn)">
+      <path d="M 422 268 Q 505 263 600 269 T 778 266 L 778 319 Q 690 316 600 318 T 422 318 Z" fill="#d99b72" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    
+    <g class="rock-1" filter="url(#hand-drawn)">
+      <path d="M 422 218 Q 512 223 600 217 T 778 220 L 778 267 Q 690 270 600 268 T 422 268 Z" fill="#e3c58e" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g class="pressure-group">
+      <g filter="url(#hand-drawn)">
+        
+        <path d="M 498 232 L 522 232 L 522 346 L 536 346 L 510 386 L 484 346 L 498 346 Z" fill="#eb8f38" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+        
+        <path d="M 678 232 L 702 232 L 702 346 L 716 346 L 690 386 L 664 346 L 678 346 Z" fill="#eb8f38" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      </g>
+      <g filter="url(#wobbly-box)">
+        <rect x="562" y="294" width="76" height="34" rx="14" fill="#fff8eb" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+      <text x="600" y="318" text-anchor="middle" class="label-text">壓力</text>
+    </g>
+
+    
+    <g class="heat-group">
+      <g filter="url(#hand-drawn)">
+        <path d="M 496 495 Q 486 482 496 470 Q 506 458 496 445" fill="none" stroke="#d64535" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 530 495 Q 520 482 530 470 Q 540 458 530 445" fill="none" stroke="#d64535" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 670 495 Q 660 482 670 470 Q 680 458 670 445" fill="none" stroke="#d64535" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 704 495 Q 694 482 704 470 Q 714 458 704 445" fill="none" stroke="#d64535" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+      <g filter="url(#wobbly-box)">
+        <rect x="574" y="454" width="52" height="34" rx="14" fill="#fff4eb" stroke="#b82d1e" stroke-width="3" />
+      </g>
+      <text x="600" y="478" text-anchor="middle" class="heat-text">熱</text>
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="425" y="148" width="350" height="357" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+
+  
+  <g filter="url(#wobbly-box)">
+    <rect x="475" y="522" width="250" height="48" rx="20" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="553" text-anchor="middle" class="caption-text">被埋得越來越深</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 781 326 L 797 326 M 791 319 L 799 326 L 791 333" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#wobbly-box)">
+    <rect x="915" y="53" width="130" height="36" rx="18" fill="#f3e2c3" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="980" y="78" text-anchor="middle" class="time-text">③ 現在</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <line x1="948" y1="134" x2="942" y2="152" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    <line x1="1012" y1="134" x2="1018" y2="152" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    
+    <rect x="936" y="122" width="88" height="13" rx="4" fill="#d97b54" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="994" y="109" width="24" height="13" rx="3" fill="#f0c869" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <polygon points="966,122 976,94 984,94 994,122" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <line x1="971" y1="108" x2="989" y2="108" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+
+  <g clip-path="url(#clip-panel-3)">
+    
+    <rect x="802" y="146" width="356" height="76" fill="#92ced9" />
+    <g filter="url(#hand-drawn)">
+      <path d="M 802 150 Q 855 144 908 150 T 1014 150 T 1120 150 L 1158 148" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 802 218 Q 892 223 980 217 T 1158 220 L 1158 267 Q 1070 270 980 268 T 802 268 Z" fill="#e3c58e" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 802 268 Q 885 263 980 269 T 1158 266 L 1158 319 Q 1070 316 980 318 T 802 318 Z" fill="#d99b72" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 802 318 Q 895 323 980 317 T 1158 320 L 1158 368 Q 1070 371 980 369 T 802 368 Z" fill="#c49a6c" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 802 368 Q 890 364 980 370 T 1158 367 L 1158 418 Q 1070 421 980 418 T 802 419 Z" fill="#9e826c" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 802 418 Q 895 415 980 419 T 1158 417 L 1158 508 L 802 508 Z" fill="#7d6754" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 876 432 Q 878 408 928 406 Q 980 403 1034 407 Q 1084 410 1084 433 Q 1082 456 1030 458 Q 980 461 926 458 Q 876 455 876 432 Z" fill="#231f1e" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 906 420 Q 942 414 972 417" fill="none" stroke="#524a47" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g class="drill-pipe" filter="url(#hand-drawn)">
+      <rect x="973" y="132" width="14" height="302" rx="3" fill="#efe6d5" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <polygon points="971,432 989,432 980,445" fill="#59504a" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    </g>
+
+    
+    <g>
+      <circle class="oil-drop-1" cx="980" cy="175" r="4.8" fill="#1f1b19" />
+      <circle class="oil-drop-2" cx="980" cy="235" r="4.8" fill="#1f1b19" />
+      <circle class="oil-drop-3" cx="980" cy="295" r="4.8" fill="#1f1b19" />
+      <circle class="oil-drop-4" cx="980" cy="355" r="4.8" fill="#1f1b19" />
+    </g>
+
+    
+    <g filter="url(#wobbly-box)">
+      <rect x="912" y="465" width="136" height="33" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="980" y="488" text-anchor="middle" class="oil-text">石油（oil）</text>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="805" y="148" width="350" height="357" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4" />
+  </g>
+
+  
+  <g filter="url(#wobbly-box)">
+    <rect x="855" y="522" width="250" height="48" rx="20" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="980" y="553" text-anchor="middle" class="caption-text">鑽井把石油抽出來</text>
+</svg>

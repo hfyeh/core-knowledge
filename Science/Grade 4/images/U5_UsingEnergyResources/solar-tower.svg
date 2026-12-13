@@ -1,0 +1,632 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" role="img" aria-label="太陽能塔發電原理圖：多面會轉動的鏡子將陽光反射集中到高塔頂端的集熱器，加熱熔鹽並透過鍋爐產生蒸氣，帶動渦輪機與發電機供電給房子。">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="2" result="paper" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.78   0 0 0 0 0.71   0 0 0 0 0.58   0 0 0 0.07 0" />
+    </filter>
+
+    
+    <radialGradient id="receiver-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="40%" stop-color="#ffee58" stop-opacity="0.75" />
+      <stop offset="75%" stop-color="#ffa726" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#ffa726" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <marker id="arrow-brown" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4a3b2f" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c62828" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1565c0" />
+    </marker>
+
+    <style>
+      /* 基礎手繪文字樣式（清晰、深褐色、不套濾鏡） */
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .subtitle-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        fill: #6a5646;
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #4a3b2f;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .label-text-sm {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        fill: #4a3b2f;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+
+      /* 靜止狀態預設值：所有線條與發光完全呈現，確保拿掉動畫時為完整說明圖 */
+      .sun-ray {
+        stroke: #f6b923;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+        opacity: 0.85;
+      }
+      .reflect-ray {
+        stroke: #f9a825;
+        stroke-width: 3.4;
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      .receiver-core {
+        fill: #fffde7;
+      }
+      .receiver-glow {
+        opacity: 1;
+        transform-origin: 340px 176px;
+      }
+      .hot-liquid-flow {
+        stroke: #e53935;
+        stroke-width: 7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+      }
+      .steam-puff {
+        opacity: 0.95;
+      }
+      .turbine-rotor {
+        transform-origin: 974px 444px;
+      }
+      .current-dot {
+        fill: #ffca28;
+        stroke: #4a3b2f;
+        stroke-width: 1.8;
+        opacity: 1;
+      }
+      .house-window-glow {
+        fill: #fff176;
+      }
+
+      /* =================================================================
+         10 秒循環動畫（含每段結束後 0.5 秒停頓）
+         0.0s - 2.2s (0% - 22%): 太陽光線依序照到 12 面鏡子
+         2.2s - 2.7s (22% - 27%): 停頓 0.5 秒
+         2.7s - 5.2s (27% - 52%): 反射線一條一條匯集到塔頂，集熱器由黃轉白亮
+         5.2s - 5.7s (52% - 57%): 停頓 0.5 秒
+         5.7s - 7.4s (57% - 74%): 紅色熱熔鹽沿管線流向儲罐與鍋爐
+         7.4s - 7.9s (74% - 79%): 停頓 0.5 秒
+         7.9s - 9.5s (79% - 95%): 蒸氣推動渦輪機轉動，電流點流向房子點亮窗戶
+         9.5s - 10.0s (95% - 100%): 停頓 0.5 秒後重新循環
+         ================================================================= */
+
+      /* 1. 太陽光線依序照射 */
+      @keyframes sunRay1 { 0%, 1% { stroke-dashoffset: 100; opacity: 0; } 7%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay2 { 0%, 2.3% { stroke-dashoffset: 100; opacity: 0; } 8.3%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay3 { 0%, 3.6% { stroke-dashoffset: 100; opacity: 0; } 9.6%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay4 { 0%, 4.9% { stroke-dashoffset: 100; opacity: 0; } 10.9%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay5 { 0%, 6.2% { stroke-dashoffset: 100; opacity: 0; } 12.2%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay6 { 0%, 7.5% { stroke-dashoffset: 100; opacity: 0; } 13.5%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay7 { 0%, 8.8% { stroke-dashoffset: 100; opacity: 0; } 14.8%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay8 { 0%, 10.1% { stroke-dashoffset: 100; opacity: 0; } 16.1%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay9 { 0%, 11.4% { stroke-dashoffset: 100; opacity: 0; } 17.4%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay10 { 0%, 12.7% { stroke-dashoffset: 100; opacity: 0; } 18.7%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay11 { 0%, 14.0% { stroke-dashoffset: 100; opacity: 0; } 20.0%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes sunRay12 { 0%, 15.3% { stroke-dashoffset: 100; opacity: 0; } 22.0%, 90% { stroke-dashoffset: 0; opacity: 0.85; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+
+      .sr-1 { animation: sunRay1 10s linear infinite; }
+      .sr-2 { animation: sunRay2 10s linear infinite; }
+      .sr-3 { animation: sunRay3 10s linear infinite; }
+      .sr-4 { animation: sunRay4 10s linear infinite; }
+      .sr-5 { animation: sunRay5 10s linear infinite; }
+      .sr-6 { animation: sunRay6 10s linear infinite; }
+      .sr-7 { animation: sunRay7 10s linear infinite; }
+      .sr-8 { animation: sunRay8 10s linear infinite; }
+      .sr-9 { animation: sunRay9 10s linear infinite; }
+      .sr-10 { animation: sunRay10 10s linear infinite; }
+      .sr-11 { animation: sunRay11 10s linear infinite; }
+      .sr-12 { animation: sunRay12 10s linear infinite; }
+
+      /* 2. 反射線一條一條匯集到塔頂 */
+      @keyframes refRay1 { 0%, 27.0% { stroke-dashoffset: 100; opacity: 0; } 33.0%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay2 { 0%, 28.6% { stroke-dashoffset: 100; opacity: 0; } 34.6%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay3 { 0%, 30.2% { stroke-dashoffset: 100; opacity: 0; } 36.2%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay4 { 0%, 31.8% { stroke-dashoffset: 100; opacity: 0; } 37.8%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay5 { 0%, 33.4% { stroke-dashoffset: 100; opacity: 0; } 39.4%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay6 { 0%, 35.0% { stroke-dashoffset: 100; opacity: 0; } 41.0%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay7 { 0%, 36.6% { stroke-dashoffset: 100; opacity: 0; } 42.6%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay8 { 0%, 38.2% { stroke-dashoffset: 100; opacity: 0; } 44.2%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay9 { 0%, 39.8% { stroke-dashoffset: 100; opacity: 0; } 45.8%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay10 { 0%, 41.4% { stroke-dashoffset: 100; opacity: 0; } 47.4%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay11 { 0%, 43.0% { stroke-dashoffset: 100; opacity: 0; } 49.0%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+      @keyframes refRay12 { 0%, 44.6% { stroke-dashoffset: 100; opacity: 0; } 52.0%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 100; opacity: 0; } }
+
+      .rr-1 { animation: refRay1 10s linear infinite; }
+      .rr-2 { animation: refRay2 10s linear infinite; }
+      .rr-3 { animation: refRay3 10s linear infinite; }
+      .rr-4 { animation: refRay4 10s linear infinite; }
+      .rr-5 { animation: refRay5 10s linear infinite; }
+      .rr-6 { animation: refRay6 10s linear infinite; }
+      .rr-7 { animation: refRay7 10s linear infinite; }
+      .rr-8 { animation: refRay8 10s linear infinite; }
+      .rr-9 { animation: refRay9 10s linear infinite; }
+      .rr-10 { animation: refRay10 10s linear infinite; }
+      .rr-11 { animation: refRay11 10s linear infinite; }
+      .rr-12 { animation: refRay12 10s linear infinite; }
+
+      /* 集熱器越來越亮（由黃轉白） */
+      @keyframes receiverHeat {
+        0%, 27% { fill: #ffb300; }
+        38% { fill: #ffee58; }
+        52%, 90% { fill: #ffffff; }
+        96%, 100% { fill: #ffb300; }
+      }
+      @keyframes receiverHaloPulse {
+        0%, 27% { opacity: 0.25; transform: scale(0.75); }
+        40% { opacity: 0.7; transform: scale(0.95); }
+        52%, 90% { opacity: 1; transform: scale(1.12); }
+        96%, 100% { opacity: 0.25; transform: scale(0.75); }
+      }
+      .anim-receiver-core {
+        animation: receiverHeat 10s ease-in-out infinite;
+      }
+      .anim-receiver-glow {
+        animation: receiverHaloPulse 10s ease-in-out infinite;
+      }
+
+      /* 3. 紅色熱液體沿管線流到儲罐與鍋爐 (57% - 74%) */
+      @keyframes hotSaltFlow {
+        0%, 57% { stroke-dashoffset: 100; }
+        74%, 92% { stroke-dashoffset: 0; }
+        97%, 100% { stroke-dashoffset: 100; }
+      }
+      @keyframes hotTankPulse {
+        0%, 62% { transform: scaleY(0.92); opacity: 0.85; }
+        70%, 92% { transform: scaleY(1); opacity: 1; }
+        97%, 100% { transform: scaleY(0.92); opacity: 0.85; }
+      }
+      .anim-hot-liquid {
+        animation: hotSaltFlow 10s linear infinite;
+      }
+      .anim-hot-tank-fill {
+        transform-origin: 671px 494px;
+        animation: hotTankPulse 10s ease-in-out infinite;
+      }
+
+      /* 4. 蒸氣推動渦輪機轉動 + 電流點流向房子 (79% - 95%) */
+      @keyframes steamMove {
+        0%, 78% { opacity: 0.2; transform: translateX(-6px); }
+        83%, 94% { opacity: 1; transform: translateX(4px); }
+        98%, 100% { opacity: 0.2; transform: translateX(-6px); }
+      }
+      @keyframes turbineSpin {
+        0%, 79% { transform: rotate(0deg); }
+        95% { transform: rotate(720deg); }
+        100% { transform: rotate(720deg); }
+      }
+      @keyframes currentDot1 {
+        0%, 82% { opacity: 0.2; transform: scale(0.8); }
+        85%, 94% { opacity: 1; transform: scale(1.2); }
+        98%, 100% { opacity: 0.2; transform: scale(0.8); }
+      }
+      @keyframes currentDot2 {
+        0%, 84% { opacity: 0.2; transform: scale(0.8); }
+        87%, 94% { opacity: 1; transform: scale(1.2); }
+        98%, 100% { opacity: 0.2; transform: scale(0.8); }
+      }
+      @keyframes currentDot3 {
+        0%, 86% { opacity: 0.2; transform: scale(0.8); }
+        89%, 94% { opacity: 1; transform: scale(1.2); }
+        98%, 100% { opacity: 0.2; transform: scale(0.8); }
+      }
+      @keyframes currentDot4 {
+        0%, 88% { opacity: 0.2; transform: scale(0.8); }
+        91%, 94% { opacity: 1; transform: scale(1.2); }
+        98%, 100% { opacity: 0.2; transform: scale(0.8); }
+      }
+      @keyframes houseLight {
+        0%, 88% { fill: #d7ccc8; }
+        91%, 95% { fill: #fff176; }
+        98%, 100% { fill: #d7ccc8; }
+      }
+
+      .anim-steam {
+        animation: steamMove 10s ease-in-out infinite;
+      }
+      .anim-turbine {
+        animation: turbineSpin 10s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+      }
+      .cd-1 { transform-origin: 1082px 395px; animation: currentDot1 10s ease-in-out infinite; }
+      .cd-2 { transform-origin: 1096px 376px; animation: currentDot2 10s ease-in-out infinite; }
+      .cd-3 { transform-origin: 1112px 358px; animation: currentDot3 10s ease-in-out infinite; }
+      .cd-4 { transform-origin: 1126px 340px; animation: currentDot4 10s ease-in-out infinite; }
+      .anim-house-window {
+        animation: houseLight 10s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" filter="url(#paper-grain)" />
+
+  
+  <text x="36" y="48" class="title-text">太陽能塔：把陽光集中起來發電</text>
+  <text x="36" y="78" class="subtitle-text">幾千面鏡子把陽光集中到塔頂，熱到能把水變成蒸氣來發電；熱鹽存起來，晚一點也能發電。</text>
+
+  
+  <g id="sun-group" filter="url(#hand-ink)">
+    
+    <circle cx="1038" cy="78" r="40" fill="#ffd54f" filter="url(#crayon-texture)" />
+    
+    <line x1="1035" y1="16" x2="1035" y2="27" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="1035" y1="123" x2="1035" y2="134" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="976" y1="75" x2="987" y2="75" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="1083" y1="75" x2="1094" y2="75" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="993" y1="33" x2="1001" y2="41" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="1069" y1="109" x2="1077" y2="117" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="993" y1="117" x2="1001" y2="109" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="1069" y1="41" x2="1077" y2="33" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    
+    <circle cx="1035" cy="75" r="39" fill="#ffca28" stroke="#4a3b2f" stroke-width="3.8" />
+  </g>
+
+  
+  <g id="incoming-sun-rays">
+    <line pathLength="100" x1="995" y1="92" x2="75" y2="488" class="sun-ray sr-1" />
+    <line pathLength="100" x1="997" y1="95" x2="115" y2="480" class="sun-ray sr-2" />
+    <line pathLength="100" x1="999" y1="98" x2="155" y2="473" class="sun-ray sr-3" />
+    <line pathLength="100" x1="1001" y1="101" x2="195" y2="467" class="sun-ray sr-4" />
+    <line pathLength="100" x1="1003" y1="104" x2="235" y2="462" class="sun-ray sr-5" />
+    <line pathLength="100" x1="1005" y1="107" x2="275" y2="458" class="sun-ray sr-6" />
+    <line pathLength="100" x1="1008" y1="110" x2="405" y2="458" class="sun-ray sr-7" />
+    <line pathLength="100" x1="1011" y1="112" x2="445" y2="462" class="sun-ray sr-8" />
+    <line pathLength="100" x1="1014" y1="114" x2="485" y2="467" class="sun-ray sr-9" />
+    <line pathLength="100" x1="1017" y1="116" x2="525" y2="473" class="sun-ray sr-10" />
+    <line pathLength="100" x1="1020" y1="118" x2="565" y2="480" class="sun-ray sr-11" />
+    <line pathLength="100" x1="1023" y1="120" x2="605" y2="488" class="sun-ray sr-12" />
+  </g>
+
+  
+  <g id="reflected-rays">
+    <line pathLength="100" x1="75" y1="488" x2="322" y2="184" class="reflect-ray rr-1" />
+    <line pathLength="100" x1="115" y1="480" x2="325" y2="186" class="reflect-ray rr-2" />
+    <line pathLength="100" x1="155" y1="473" x2="328" y2="188" class="reflect-ray rr-3" />
+    <line pathLength="100" x1="195" y1="467" x2="331" y2="190" class="reflect-ray rr-4" />
+    <line pathLength="100" x1="235" y1="462" x2="334" y2="192" class="reflect-ray rr-5" />
+    <line pathLength="100" x1="275" y1="458" x2="337" y2="194" class="reflect-ray rr-6" />
+    <line pathLength="100" x1="405" y1="458" x2="343" y2="194" class="reflect-ray rr-7" />
+    <line pathLength="100" x1="445" y1="462" x2="346" y2="192" class="reflect-ray rr-8" />
+    <line pathLength="100" x1="485" y1="467" x2="349" y2="190" class="reflect-ray rr-9" />
+    <line pathLength="100" x1="525" y1="473" x2="352" y2="188" class="reflect-ray rr-10" />
+    <line pathLength="100" x1="565" y1="480" x2="355" y2="186" class="reflect-ray rr-11" />
+    <line pathLength="100" x1="605" y1="488" x2="358" y2="184" class="reflect-ray rr-12" />
+  </g>
+
+  
+  <g id="central-tower">
+    
+    <polygon points="322,212 364,212 384,504 302,504" fill="#e6d7c1" filter="url(#crayon-texture)" />
+    
+    <g filter="url(#hand-ink)">
+      <polygon points="319,210 361,210 381,502 299,502" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+      <line x1="313" y1="295" x2="367" y2="295" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="307" y1="395" x2="373" y2="395" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <rect x="288" y="498" width="104" height="10" rx="4" fill="#cbb79c" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <circle cx="340" cy="176" r="68" fill="url(#receiver-halo)" class="receiver-glow anim-receiver-glow" />
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="315" y="142" width="50" height="68" rx="8" class="receiver-core anim-receiver-core" stroke="#4a3b2f" stroke-width="4" />
+      
+      <line x1="322" y1="158" x2="358" y2="158" stroke="#e65100" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="322" y1="176" x2="358" y2="176" stroke="#e65100" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="322" y1="194" x2="358" y2="194" stroke="#e65100" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="mirrors-array" filter="url(#hand-ink)">
+    
+    <g transform="translate(75, 492)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(-34)" />
+    </g>
+    <g transform="translate(115, 484)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(-31)" />
+    </g>
+    <g transform="translate(155, 477)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(-28)" />
+    </g>
+    <g transform="translate(195, 471)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(-24)" />
+    </g>
+    <g transform="translate(235, 466)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(-20)" />
+    </g>
+    <g transform="translate(275, 462)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(-15)" />
+    </g>
+
+    
+    <g transform="translate(405, 462)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(15)" />
+    </g>
+    <g transform="translate(445, 466)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(20)" />
+    </g>
+    <g transform="translate(485, 471)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(24)" />
+    </g>
+    <g transform="translate(525, 477)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(28)" />
+    </g>
+    <g transform="translate(565, 484)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(31)" />
+    </g>
+    <g transform="translate(605, 492)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="-10" y1="14" x2="10" y2="14" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="-17" y="-7" width="34" height="9" rx="3" fill="#b3e5fc" stroke="#4a3b2f" stroke-width="3" transform="rotate(34)" />
+    </g>
+  </g>
+
+  
+  <g id="molten-salt-system">
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 349 210 L 349 522 L 664 522 L 664 494" fill="none" stroke="#4a3b2f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 349 210 L 349 522 L 664 522 L 664 494" fill="none" stroke="#ffcdd2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 684 494 L 684 514 L 838 514 L 838 474" fill="none" stroke="#4a3b2f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 684 494 L 684 514 L 838 514 L 838 474" fill="none" stroke="#ffcdd2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 854 474 L 854 536 L 764 536 L 764 494" fill="none" stroke="#4a3b2f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 854 474 L 854 536 L 764 536 L 764 494" fill="none" stroke="#64b5f6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 744 494 L 744 548 L 331 548 L 331 210" fill="none" stroke="#4a3b2f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 744 494 L 744 548 L 331 548 L 331 210" fill="none" stroke="#64b5f6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <path pathLength="100" d="M 349 210 L 349 522 L 664 522 L 664 494 M 684 494 L 684 514 L 838 514 L 838 474" class="hot-liquid-flow anim-hot-liquid" />
+
+    
+    <line x1="470" y1="522" x2="505" y2="522" stroke="#b71c1c" stroke-width="3" marker-end="url(#arrow-red)" />
+    <line x1="740" y1="514" x2="775" y2="514" stroke="#b71c1c" stroke-width="3" marker-end="url(#arrow-red)" />
+    <line x1="540" y1="548" x2="505" y2="548" stroke="#0d47a1" stroke-width="2.8" marker-end="url(#arrow-blue)" />
+
+    
+    <g id="hot-tank">
+      <rect x="644" y="400" width="58" height="94" rx="14" fill="#ef5350" class="anim-hot-tank-fill" filter="url(#crayon-texture)" />
+      <g filter="url(#hand-ink)">
+        <rect x="642" y="398" width="58" height="96" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        <line x1="644" y1="422" x2="698" y2="422" stroke="#4a3b2f" stroke-width="2.2" stroke-dasharray="6 4" />
+      </g>
+    </g>
+
+    
+    <g id="cold-tank">
+      <rect x="726" y="400" width="58" height="94" rx="14" fill="#42a5f5" filter="url(#crayon-texture)" />
+      <g filter="url(#hand-ink)">
+        <rect x="724" y="398" width="58" height="96" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        <line x1="726" y1="422" x2="780" y2="422" stroke="#4a3b2f" stroke-width="2.2" stroke-dasharray="6 4" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="power-generation-chain">
+    
+    <rect x="812" y="416" width="66" height="58" rx="10" fill="#ff8a65" filter="url(#crayon-texture)" />
+    <g filter="url(#hand-ink)">
+      <rect x="810" y="414" width="66" height="60" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <path d="M 822 456 Q 832 444 843 456 T 864 456" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <line x1="876" y1="444" x2="932" y2="444" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-brown)" />
+    </g>
+    <g class="steam-puff anim-steam" filter="url(#hand-ink)">
+      <path d="M 886 426 Q 893 414 904 420 Q 914 412 922 422 Q 928 430 918 434 L 890 434 Q 882 432 886 426 Z" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <rect x="940" y="416" width="72" height="58" rx="10" fill="#80cbc4" filter="url(#crayon-texture)" />
+    <g filter="url(#hand-ink)">
+      <rect x="938" y="414" width="72" height="60" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    </g>
+    
+    <g class="turbine-rotor anim-turbine">
+      <circle cx="974" cy="444" r="19" fill="#e0f2f1" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="974" y1="426" x2="974" y2="462" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="956" y1="444" x2="992" y2="444" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="974" cy="444" r="4.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <line x1="1010" y1="444" x2="1032" y2="444" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="1034" y="416" width="72" height="58" rx="10" fill="#ffd54f" filter="url(#crayon-texture)" />
+    <g filter="url(#hand-ink)">
+      <rect x="1032" y="414" width="72" height="60" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <polygon points="1071,425 1058,445 1068,445 1064,463 1079,442 1069,442" fill="#fff9c4" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="grid-and-house">
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 1072 414 Q 1096 372 1134 328" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    </g>
+
+    
+    <circle cx="1082" cy="395" r="5" class="current-dot cd-1" />
+    <circle cx="1096" cy="376" r="5" class="current-dot cd-2" />
+    <circle cx="1112" cy="358" r="5" class="current-dot cd-3" />
+    <circle cx="1126" cy="340" r="5" class="current-dot cd-4" />
+
+    
+    <g id="house">
+      
+      <rect x="1096" y="256" width="80" height="72" rx="4" fill="#fff8e1" filter="url(#crayon-texture)" />
+      <polygon points="1086,258 1136,216 1186,258" fill="#e57373" filter="url(#crayon-texture)" />
+      <g filter="url(#hand-ink)">
+        
+        <rect x="1094" y="254" width="80" height="72" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+        
+        <polygon points="1084,256 1134,214 1184,256" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+        
+        <rect x="1142" y="288" width="18" height="38" rx="2" fill="#bcaaa4" stroke="#4a3b2f" stroke-width="2.8" />
+        
+        <rect x="1107" y="274" width="24" height="24" rx="3" class="house-window-glow anim-house-window" stroke="#4a3b2f" stroke-width="2.8" />
+        <line x1="1119" y1="274" x2="1119" y2="298" stroke="#4a3b2f" stroke-width="2" />
+        <line x1="1107" y1="286" x2="1131" y2="286" stroke="#4a3b2f" stroke-width="2" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="labels-layer">
+    
+    <g filter="url(#hand-ink)">
+      <rect x="900" y="38" width="74" height="34" rx="17" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="937" y="55" class="label-text-sm">太陽</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="166" y="156" width="96" height="38" rx="19" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="264" y1="175" x2="305" y2="175" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-brown)" />
+    </g>
+    <text x="214" y="175" class="label-text">集熱器</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="206" y="266" width="72" height="34" rx="17" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="278" y1="285" x2="307" y2="295" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-brown)" />
+    </g>
+    <text x="242" y="283" class="label-text-sm">高塔</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="86" y="536" width="176" height="40" rx="20" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 132 536 Q 124 520 118 507" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-brown)" />
+      <path d="M 218 536 Q 228 514 233 490" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-brown)" />
+    </g>
+    <text x="174" y="556" class="label-text">會轉動的鏡子</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="618" y="346" width="102" height="36" rx="18" fill="#ffebee" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="669" y="364" class="label-text-sm">熱的熔鹽</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="726" y="346" width="102" height="36" rx="18" fill="#e3f2fd" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="777" y="364" class="label-text-sm">冷的熔鹽</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="811" y="370" width="64" height="32" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="843" y="386" class="label-text-sm">鍋爐</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="880" y="346" width="64" height="32" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="910" y1="378" x2="907" y2="408" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-brown)" />
+    </g>
+    <text x="912" y="362" class="label-text-sm">蒸氣</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="934" y="486" width="80" height="34" rx="17" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="974" y="503" class="label-text-sm">渦輪機</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="1028" y="486" width="80" height="34" rx="17" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="1068" y="503" class="label-text-sm">發電機</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="1012" y="352" width="62" height="32" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="1074" y1="368" x2="1093" y2="372" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    <text x="1043" y="368" class="label-text-sm">電線</text>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="1103" y="170" width="62" height="32" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="1134" y="186" class="label-text-sm">房子</text>
+  </g>
+</svg>
