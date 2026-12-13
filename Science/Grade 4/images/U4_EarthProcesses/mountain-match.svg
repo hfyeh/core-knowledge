@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="12" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fffdf8" surfaceScale="1.2" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="light" operator="arithmetic" k1="0.18" k2="0.88" k3="0" k4="0" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough" />
+      <feComposite in="rough" in2="grain" operator="arithmetic" k1="0.12" k2="0.95" k3="0" k4="0" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="2" seed="5" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <g id="rock-sample">
+      
+      <path d="M 4 18 L 9 6 L 23 4 L 33 12 L 30 24 L 15 27 Z" fill="#e08e45" transform="translate(1.5, 1.5)" />
+      
+      <path d="M 8 11 L 26 9 L 28 15 L 6 17 Z" fill="#faeccf" />
+      <path d="M 7 20 L 29 18 L 27 23 L 11 24 Z" fill="#b85d28" />
+      
+      <circle cx="13" cy="8" r="1.7" fill="#4a3b2f" />
+      <circle cx="21" cy="13" r="1.8" fill="#4a3b2f" />
+      <circle cx="16" cy="21" r="1.7" fill="#4a3b2f" />
+      <circle cx="24" cy="20" r="1.5" fill="#4a3b2f" />
+      
+      <path d="M 3 17 L 8 5 L 22 3 L 32 11 L 29 23 L 14 26 Z" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" filter="url(#hand-wobble)" />
+    </g>
+
+    
+    <g id="peak-mark">
+      <path d="M -8 6 L 0 -7 L 8 6" fill="#b8763e" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g>
+    <rect x="312" y="14" width="580" height="48" rx="16" fill="#f4e4c3" transform="translate(2, 2)" />
+    <rect x="310" y="12" width="580" height="48" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-wobble)" />
+    <text x="600" y="45" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="bold" fill="#4a3b2f" text-anchor="middle" letter-spacing="1">大陸拼回去，山脈也接起來</text>
+  </g>
+
+  
+  <g id="panel-now">
+    
+    <rect x="26" y="78" width="480" height="498" rx="22" fill="#dfeef4" filter="url(#crayon-fill)" />
+    <rect x="24" y="76" width="480" height="498" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-wobble)" />
+
+    
+    <rect x="42" y="90" width="108" height="40" rx="13" fill="#fff9ed" transform="translate(2, 2)" />
+    <rect x="40" y="88" width="108" height="40" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+    <text x="94" y="116" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="bold" fill="#4a3b2f" text-anchor="middle">現在</text>
+
+    
+    <g stroke="#7da8bd" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#hand-wobble)">
+      <path d="M 235 292 Q 248 286 260 292 Q 272 298 284 292" />
+      <path d="M 242 365 Q 255 359 267 365 Q 279 371 291 365" />
+      <path d="M 225 425 Q 238 419 250 425 Q 262 431 274 425" />
+    </g>
+    <text x="262" y="340" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#356278" text-anchor="middle">大西洋</text>
+
+    
+    <g id="na-now">
+      
+      <path d="M 46 205 L 118 192 L 172 206 L 214 232 L 194 265 L 176 298 L 154 342 L 138 395 L 122 452 L 106 462 L 96 420 L 68 424 L 46 392 Z" fill="#a8c98e" filter="url(#crayon-fill)" transform="translate(3, 3)" />
+      
+      <path d="M 46 205 L 118 192 L 172 206 L 214 232 L 194 265 L 176 298 L 154 342 L 138 395 L 122 452 L 106 462 L 96 420 L 68 424 L 46 392 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <text x="104" y="305" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#3b2f25" text-anchor="middle">北美洲</text>
+    </g>
+
+    
+    <g id="greenland-now">
+      <path d="M 186 112 L 248 104 L 258 144 L 228 186 L 194 176 L 182 142 Z" fill="#cce09b" filter="url(#crayon-fill)" transform="translate(2.5, 2.5)" />
+      <path d="M 186 112 L 248 104 L 258 144 L 228 186 L 194 176 L 182 142 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <text x="220" y="148" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#3b2f25" text-anchor="middle">格陵蘭</text>
+    </g>
+
+    
+    <g id="britain-now">
+      
+      <path d="M 294 330 L 310 326 L 312 354 L 295 358 Z" fill="#a8c98e" filter="url(#crayon-fill)" transform="translate(2, 2)" />
+      <path d="M 294 330 L 310 326 L 312 354 L 295 358 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      
+      <path d="M 322 288 L 344 292 L 352 332 L 348 368 L 320 370 L 324 334 L 316 312 Z" fill="#a8c98e" filter="url(#crayon-fill)" transform="translate(2.5, 2.5)" />
+      <path d="M 322 288 L 344 292 L 352 332 L 348 368 L 320 370 L 324 334 L 316 312 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <text x="336" y="395" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="bold" fill="#3b2f25" text-anchor="middle">大不列顛群島</text>
+    </g>
+
+    
+    <g id="scandi-now">
+      <path d="M 384 146 L 448 114 L 488 128 L 484 218 L 452 268 L 424 264 L 414 234 L 386 266 L 360 256 L 362 212 Z" fill="#a8c98e" filter="url(#crayon-fill)" transform="translate(3, 2.5)" />
+      <path d="M 384 146 L 448 114 L 488 128 L 484 218 L 452 268 L 424 264 L 414 234 L 386 266 L 360 256 L 362 212 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+    </g>
+
+    
+    <g id="appalachian-ridge" filter="url(#hand-wobble)">
+      <path d="M 196 232 Q 174 282 152 332 Q 134 374 122 414" fill="none" stroke="#9e6234" stroke-width="15" stroke-linecap="round" />
+      <path d="M 196 232 Q 174 282 152 332 Q 134 374 122 414" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+      <use href="#peak-mark" x="188" y="246" />
+      <use href="#peak-mark" x="172" y="284" />
+      <use href="#peak-mark" x="148" y="344" />
+      <use href="#peak-mark" x="132" y="388" />
+    </g>
+
+    
+    <g id="caledonian-ridge" filter="url(#hand-wobble)">
+      
+      <path d="M 326 334 Q 332 312 338 294" fill="none" stroke="#9e6234" stroke-width="14" stroke-linecap="round" />
+      <use href="#peak-mark" x="328" y="324" />
+      <use href="#peak-mark" x="335" y="302" />
+      
+      <path d="M 368 252 Q 388 206 414 162 Q 430 138 442 124" fill="none" stroke="#9e6234" stroke-width="15" stroke-linecap="round" />
+      <path d="M 368 252 Q 388 206 414 162 Q 430 138 442 124" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+      <use href="#peak-mark" x="374" y="240" />
+      <use href="#peak-mark" x="394" y="198" />
+      <use href="#peak-mark" x="416" y="160" />
+      <use href="#peak-mark" x="434" y="132" />
+    </g>
+
+    
+    <use href="#rock-sample" x="145" y="295" />
+    <use href="#rock-sample" x="356" y="206" />
+
+    
+    <g>
+      <path d="M 218 214 L 180 302" fill="none" stroke="#6b3410" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 322 214 L 355 222" fill="none" stroke="#6b3410" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <rect x="216" y="196" width="108" height="34" rx="12" fill="#fff2cc" transform="translate(1.5, 1.5)" />
+      <rect x="215" y="195" width="108" height="34" rx="12" fill="none" stroke="#6b3410" stroke-width="2.8" filter="url(#hand-wobble)" />
+      <text x="269" y="218" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#6b3410" text-anchor="middle">同樣的岩石</text>
+    </g>
+
+    
+    <g>
+      <path d="M 142 494 L 134 416" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <circle cx="134" cy="416" r="4" fill="#4a3b2f" />
+      <rect x="38" y="496" width="222" height="64" rx="14" fill="#fff9ed" transform="translate(2, 2)" />
+      <rect x="36" y="494" width="222" height="64" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+      <text x="147" y="522" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="bold" fill="#4a3b2f" text-anchor="middle">阿帕拉契山脈</text>
+      <text x="147" y="546" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#6e533e" text-anchor="middle">（Appalachian）</text>
+    </g>
+
+    
+    <g>
+      <path d="M 384 494 L 336 340" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <circle cx="336" cy="340" r="4" fill="#4a3b2f" />
+      <rect x="276" y="496" width="216" height="64" rx="14" fill="#fff9ed" transform="translate(2, 2)" />
+      <rect x="274" y="494" width="216" height="64" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+      <text x="382" y="522" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="bold" fill="#4a3b2f" text-anchor="middle">加里東山脈</text>
+      <text x="382" y="546" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#6e533e" text-anchor="middle">（Caledonian）</text>
+    </g>
+        <text stroke="#fbf3e2" stroke-width="5" paint-order="stroke" x="440" y="175" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#3b2f25" text-anchor="middle">斯堪地那維亞</text>
+  </g>
+
+  
+  <g id="center-arrow">
+    
+    <rect x="518" y="216" width="168" height="44" rx="14" fill="#fff9ed" transform="translate(2, 2)" />
+    <rect x="516" y="214" width="168" height="44" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-wobble)" />
+    <text x="600" y="243" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#4a3b2f" text-anchor="middle">把大陸推回去</text>
+
+    
+    <path d="M 526 298 L 626 298 L 626 276 L 678 318 L 626 360 L 626 338 L 526 338 Z" fill="#f39c42" filter="url(#crayon-fill)" transform="translate(2.5, 2.5)" />
+    <path d="M 524 296 L 624 296 L 624 274 L 676 316 L 624 358 L 624 336 L 524 336 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+
+    
+    <g transform="translate(565, 382)">
+      
+      <path d="M 22 46 L 44 46 L 48 76 L 18 76 Z" fill="#f7cb52" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      
+      <path d="M 22 76 L 14 102 M 40 76 L 50 102" stroke="#4d799e" stroke-width="7" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 22 76 L 14 102 M 40 76 L 50 102" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-wobble)" />
+      
+      <path d="M 42 54 L 66 48 M 36 60 L 64 58" stroke="#e8b892" stroke-width="6" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 42 54 L 66 48 M 36 60 L 64 58" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" filter="url(#hand-wobble)" />
+      
+      <circle cx="33" cy="26" r="18" fill="#ecc09c" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-wobble)" />
+      <path d="M 15 24 Q 16 6 35 7 Q 50 8 50 22 Q 42 15 32 16 Q 22 16 15 24 Z" fill="#4a3b2f" filter="url(#hand-wobble)" />
+      
+      <circle cx="39" cy="25" r="2.2" fill="#4a3b2f" />
+      <path d="M 35 33 Q 40 37 45 32" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="panel-past">
+    
+    <rect x="698" y="78" width="480" height="498" rx="22" fill="#dfeef4" filter="url(#crayon-fill)" />
+    <rect x="696" y="76" width="480" height="498" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-wobble)" />
+
+    
+    <rect x="714" y="90" width="142" height="40" rx="13" fill="#fff9ed" transform="translate(2, 2)" />
+    <rect x="712" y="88" width="142" height="40" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+    <text x="783" y="116" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="bold" fill="#4a3b2f" text-anchor="middle">很久以前</text>
+
+    
+    
+    <g id="na-past">
+      <path d="M 736 205 L 808 192 L 862 206 L 904 232 L 884 265 L 866 298 L 844 342 L 828 395 L 812 452 L 796 462 L 786 420 L 758 424 L 736 392 Z" fill="#a8c98e" filter="url(#crayon-fill)" transform="translate(3, 3)" />
+      <path d="M 736 205 L 808 192 L 862 206 L 904 232 L 884 265 L 866 298 L 844 342 L 828 395 L 812 452 L 796 462 L 786 420 L 758 424 L 736 392 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <text x="792" y="305" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="bold" fill="#3b2f25" text-anchor="middle">北美洲</text>
+    </g>
+
+    
+    <g id="greenland-past">
+      <path d="M 862 118 L 924 110 L 934 150 L 904 192 L 870 182 L 858 148 Z" fill="#cce09b" filter="url(#crayon-fill)" transform="translate(2.5, 2.5)" />
+      <path d="M 862 118 L 924 110 L 934 150 L 904 192 L 870 182 L 858 148 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <text x="896" y="154" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#3b2f25" text-anchor="middle">格陵蘭</text>
+    </g>
+
+    
+    <g id="britain-past">
+      <path d="M 896 232 L 924 236 L 932 276 L 926 314 L 892 316 L 896 278 L 886 262 Z" fill="#a8c98e" filter="url(#crayon-fill)" transform="translate(2.5, 2.5)" />
+      <path d="M 896 232 L 924 236 L 932 276 L 926 314 L 892 316 L 896 278 L 886 262 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <text x="908" y="338" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="bold" fill="#3b2f25" text-anchor="middle">大不列顛群島</text>
+    </g>
+
+    
+    <g id="scandi-past">
+      <path d="M 948 134 L 1012 102 L 1052 116 L 1048 206 L 1016 256 L 988 252 L 978 222 L 950 254 L 924 244 L 926 200 Z" fill="#a8c98e" filter="url(#crayon-fill)" transform="translate(3, 2.5)" />
+      <path d="M 948 134 L 1012 102 L 1052 116 L 1048 206 L 1016 256 L 988 252 L 978 222 L 950 254 L 924 244 L 926 200 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+    </g>
+
+    
+    <g id="joined-mountains" filter="url(#hand-wobble)">
+      <path d="M 812 414 Q 832 365 858 312 Q 885 262 918 228 Q 954 185 984 142 L 1006 114" fill="none" stroke="#9e6234" stroke-width="17" stroke-linecap="round" />
+      <path d="M 812 414 Q 832 365 858 312 Q 885 262 918 228 Q 954 185 984 142 L 1006 114" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+      <use href="#peak-mark" x="822" y="390" />
+      <use href="#peak-mark" x="842" y="346" />
+      <use href="#peak-mark" x="866" y="298" />
+      <use href="#peak-mark" x="894" y="256" />
+      <use href="#peak-mark" x="926" y="220" />
+      <use href="#peak-mark" x="954" y="184" />
+      <use href="#peak-mark" x="980" y="148" />
+      <use href="#peak-mark" x="1000" y="122" />
+    </g>
+
+    
+    <use href="#rock-sample" x="838" y="298" />
+    <use href="#rock-sample" x="926" y="182" />
+
+    
+    <g>
+      <path d="M 976 388 L 908 264" fill="none" stroke="#6b3410" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <polygon points="902,253 916,264 904,271" fill="#6b3410" />
+      <rect x="920" y="390" width="234" height="54" rx="15" fill="#ffe6ad" transform="translate(2, 2)" />
+      <rect x="918" y="388" width="234" height="54" rx="15" fill="none" stroke="#6b3410" stroke-width="3.5" filter="url(#hand-wobble)" />
+      <text x="1035" y="423" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="bold" fill="#5c2d0c" text-anchor="middle">原本是同一條山脈</text>
+    </g>
+
+    
+    <g>
+      <rect x="726" y="502" width="424" height="48" rx="14" fill="#fff9ed" transform="translate(2, 2)" />
+      <rect x="724" y="500" width="424" height="48" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-wobble)" />
+      <text x="936" y="531" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="bold" fill="#4a3b2f" text-anchor="middle">大西洋不見了，兩段山脈接成同一條！</text>
+    </g>
+        <text stroke="#fbf3e2" stroke-width="5" paint-order="stroke" x="1000" y="170" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="bold" fill="#3b2f25" text-anchor="middle">斯堪地那維亞</text>
+  </g>
+</svg>

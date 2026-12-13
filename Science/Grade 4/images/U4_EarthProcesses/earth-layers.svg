@@ -1,0 +1,439 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="4" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="9" result="texture" />
+      <feDisplacementMap in="SourceGraphic" in2="texture" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="label-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="17" result="boxNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="boxNoise" scale="2.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="mantle-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f27538" />
+      <stop offset="55%" stop-color="#e35b29" />
+      <stop offset="100%" stop-color="#c94518" />
+    </linearGradient>
+
+    
+    <radialGradient id="inner-core-grad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff68f" />
+      <stop offset="65%" stop-color="#ffe03d" />
+      <stop offset="100%" stop-color="#f5c418" />
+    </radialGradient>
+
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        fill: #4a3b2f;
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 16.5px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .note-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .plate-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #fbf5e8;
+      }
+      .ink-line {
+        fill: none;
+        stroke: #4a3b2f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* 兩塊板塊隨著對流慢慢往外滑動 20px，停 0.5 秒再滑回來，結束再停 0.5 秒（總長 8.5 秒） */
+      @keyframes slide-left-plate {
+        0% { transform: translateX(0px); }
+        44% { transform: translateX(-20px); }
+        50% { transform: translateX(-20px); }
+        94% { transform: translateX(0px); }
+        100% { transform: translateX(0px); }
+      }
+      @keyframes slide-right-plate {
+        0% { transform: translateX(0px); }
+        44% { transform: translateX(20px); }
+        50% { transform: translateX(20px); }
+        94% { transform: translateX(0px); }
+        100% { transform: translateX(0px); }
+      }
+      #plate-left {
+        animation: slide-left-plate 8.5s ease-in-out infinite;
+      }
+      #plate-right {
+        animation: slide-right-plate 8.5s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#d8c8ae" filter="url(#paper-grain)" />
+
+  
+  <text x="34" y="45" font-size="26" font-weight="700" class="title-text">地球內部的圈層與對流</text>
+  <text x="34" y="70" font-size="14.5" font-weight="500" fill="#6b5645" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">由外到內分為五層；地函裡的熱對流會推著板塊慢慢移動</text>
+
+  
+  <g id="earth-cutaway">
+    
+    <g filter="url(#crayon-wash)" transform="translate(1, 1)">
+      
+      <path d="M 353,305 A 165,165 0 1,1 188,140 L 188,305 Z" fill="#639fab" />
+      
+      <path d="M 78,208 C 106,188 138,198 148,222 C 158,244 134,270 108,266 C 84,262 64,228 78,208 Z" fill="#7ea35c" />
+      <path d="M 64,316 C 90,302 122,318 132,348 C 140,380 118,414 90,408 C 64,402 46,332 64,316 Z" fill="#89ab66" />
+      <path d="M 186,422 C 216,410 250,420 264,440 C 244,458 202,464 176,448 C 168,438 173,428 186,422 Z" fill="#7ea35c" />
+
+      
+      
+      <path d="M 188,305 L 188,140 A 165,165 0 0,1 353,305 Z" fill="#968370" />
+      
+      <path d="M 188,305 L 188,151 A 154,154 0 0,1 342,305 Z" fill="#ed6639" />
+      
+      <path d="M 188,305 L 188,183 A 122,122 0 0,1 310,305 Z" fill="#cc4b1e" />
+      
+      <path d="M 188,305 L 188,223 A 82,82 0 0,1 270,305 Z" fill="#f59e2d" />
+
+      
+      <polygon points="188,140 197,142 197,305 188,305" fill="#fff8e7" opacity="0.22" />
+      <polygon points="188,305 353,305 351,296 188,296" fill="#4a3b2f" opacity="0.16" />
+
+      
+      <circle cx="188" cy="305" r="36" fill="url(#inner-core-grad)" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <circle cx="188" cy="305" r="165" class="ink-line" stroke-width="4.0" />
+
+      
+      <path d="M 78,208 C 106,188 138,198 148,222 C 158,244 134,270 108,266 C 84,262 64,228 78,208 Z" class="ink-line" stroke-width="2.3" />
+      <path d="M 64,316 C 90,302 122,318 132,348 C 140,380 118,414 90,408 C 64,402 46,332 64,316 Z" class="ink-line" stroke-width="2.3" />
+      <path d="M 186,422 C 216,410 250,420 264,440 C 244,458 202,464 176,448 C 168,438 173,428 186,422 Z" class="ink-line" stroke-width="2.3" />
+
+      
+      <line x1="188" y1="140" x2="188" y2="269" class="ink-line" stroke-width="3.6" />
+      <line x1="224" y1="305" x2="353" y2="305" class="ink-line" stroke-width="3.6" />
+
+      
+      
+      <path d="M 188,151 A 154,154 0 0,1 342,305" class="ink-line" stroke-width="2.6" />
+      
+      <path d="M 188,183 A 122,122 0 0,1 310,305" class="ink-line" stroke-width="2.8" />
+      
+      <path d="M 188,223 A 82,82 0 0,1 270,305" class="ink-line" stroke-width="3.0" />
+      
+      <circle cx="188" cy="305" r="36" class="ink-line" stroke-width="3.4" />
+
+      
+      <circle cx="179" cy="299" r="2.2" fill="#4a3b2f" />
+      <circle cx="197" cy="299" r="2.2" fill="#4a3b2f" />
+      <path d="M 183,307 Q 188,312 193,307" class="ink-line" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <line x1="201" y1="244" x2="238" y2="102" class="ink-line" stroke-width="2.6" />
+      <circle cx="201" cy="244" r="3.6" fill="#4a3b2f" />
+
+      
+      <line x1="176" y1="330" x2="162" y2="494" class="ink-line" stroke-width="2.6" />
+      <circle cx="176" cy="330" r="3.6" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#label-wobble)">
+      <rect x="238" y="86" width="126" height="32" rx="15" fill="#fff5df" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="301" y="107" text-anchor="middle" class="note-text">熔融的金屬</text>
+
+    
+    <g filter="url(#label-wobble)">
+      <rect x="86" y="494" width="152" height="34" rx="16" fill="#fff8d6" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="162" y="516" text-anchor="middle" class="note-text">固體的鐵和鎳</text>
+
+    
+    <text x="325" y="564" text-anchor="middle" font-size="15.5" font-weight="700" fill="#b83b14" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">非常熱，大約和太陽表面一樣熱</text>
+  </g>
+
+  
+  <g id="layer-labels">
+    <g filter="url(#hand-ink)">
+      
+      <polyline points="263,164 378,143 408,143" class="ink-line" stroke-width="2.8" />
+      <circle cx="263" cy="164" r="3.8" fill="#4a3b2f" />
+
+      
+      <polyline points="284,206 378,201 408,201" class="ink-line" stroke-width="2.8" />
+      <circle cx="284" cy="206" r="3.8" fill="#4a3b2f" />
+
+      
+      <polyline points="278,257 378,259 408,259" class="ink-line" stroke-width="2.8" />
+      <circle cx="278" cy="257" r="3.8" fill="#4a3b2f" />
+
+      
+      <polyline points="246,293 378,317 408,317" class="ink-line" stroke-width="2.8" />
+      <circle cx="246" cy="293" r="3.8" fill="#4a3b2f" />
+
+      
+      <polyline points="206,316 378,375 408,375" class="ink-line" stroke-width="2.8" />
+      <circle cx="206" cy="316" r="3.8" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#label-wobble)">
+      <rect x="408" y="124" width="224" height="38" rx="18" fill="#f7efe0" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="408" y="182" width="224" height="38" rx="18" fill="#fde9df" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="408" y="240" width="224" height="38" rx="18" fill="#fbe2d5" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="408" y="298" width="224" height="38" rx="18" fill="#fef0d6" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="408" y="356" width="224" height="38" rx="18" fill="#fff7d1" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <text x="520" y="149" text-anchor="middle" class="label-text">地殼（crust）</text>
+    <text x="520" y="207" text-anchor="middle" class="label-text">上部地函（upper mantle）</text>
+    <text x="520" y="265" text-anchor="middle" class="label-text">下部地函（lower mantle）</text>
+    <text x="520" y="323" text-anchor="middle" class="label-text">外地核（outer core）</text>
+    <text x="520" y="381" text-anchor="middle" class="label-text">內地核（inner core）</text>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="336" y1="422" x2="668" y2="422" class="ink-line" stroke-width="2.8" stroke-dasharray="7 6" />
+    <circle cx="336" cy="422" r="4.2" fill="#e05a2e" stroke="#4a3b2f" stroke-width="2.2" />
+    <polyline points="658,415 668,422 658,429" class="ink-line" stroke-width="2.8" />
+  </g>
+
+  
+  <g id="convection-zoom-box">
+    
+    <g filter="url(#crayon-wash)">
+      <rect x="670" y="68" width="496" height="492" rx="24" fill="#fff9ee" />
+      
+      <rect x="684" y="186" width="468" height="360" rx="16" fill="url(#mantle-grad)" />
+      
+      <rect x="692" y="512" width="452" height="28" rx="10" fill="#f7a83b" opacity="0.72" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <rect x="670" y="68" width="496" height="492" rx="24" class="ink-line" stroke-width="4.2" />
+      
+      <line x1="684" y1="186" x2="1152" y2="186" class="ink-line" stroke-width="2.6" stroke-dasharray="5 5" />
+    </g>
+
+    
+    <g filter="url(#label-wobble)">
+      <rect x="803" y="45" width="230" height="44" rx="20" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.6" />
+    </g>
+    <text x="918" y="74" text-anchor="middle" font-size="21" font-weight="700" class="title-text">地函裡的對流</text>
+
+    
+    <text x="918" y="114" text-anchor="middle" font-size="15.5" font-weight="700" fill="#6b5645" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">板塊被帶著往兩邊分開</text>
+    <g filter="url(#hand-ink)">
+      
+      <line x1="825" y1="125" x2="755" y2="125" class="ink-line" stroke-width="3" />
+      <polyline points="766,118 754,125 766,132" class="ink-line" stroke-width="3" />
+      
+      <line x1="1011" y1="125" x2="1081" y2="125" class="ink-line" stroke-width="3" />
+      <polyline points="1070,118 1082,125 1070,132" class="ink-line" stroke-width="3" />
+    </g>
+
+    
+    
+    <g id="plate-left">
+      <g filter="url(#crayon-wash)">
+        <path d="M 716,142 Q 806,136 894,142 L 890,185 L 720,185 Z" fill="#8d7b68" />
+      </g>
+      <g filter="url(#hand-ink)">
+        <path d="M 716,142 Q 806,136 894,142 L 890,185 L 720,185 Z" class="ink-line" stroke-width="3.6" />
+        
+        <line x1="742" y1="156" x2="774" y2="156" class="ink-line" stroke-width="2.2" />
+        <line x1="836" y1="172" x2="870" y2="172" class="ink-line" stroke-width="2.2" />
+      </g>
+      <text x="805" y="170" text-anchor="middle" class="plate-text">板塊</text>
+    </g>
+
+    
+    <g id="plate-right">
+      <g filter="url(#crayon-wash)">
+        <path d="M 942,142 Q 1030,136 1120,142 L 1116,185 L 946,185 Z" fill="#8d7b68" />
+      </g>
+      <g filter="url(#hand-ink)">
+        <path d="M 942,142 Q 1030,136 1120,142 L 1116,185 L 946,185 Z" class="ink-line" stroke-width="3.6" />
+        
+        <line x1="964" y1="172" x2="998" y2="172" class="ink-line" stroke-width="2.2" />
+        <line x1="1060" y1="156" x2="1092" y2="156" class="ink-line" stroke-width="2.2" />
+      </g>
+      <text x="1031" y="170" text-anchor="middle" class="plate-text">板塊</text>
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 918,224 Q 912,208 918,192 Q 924,176 918,162" class="ink-line" stroke="#ffe34d" stroke-width="3.2" />
+      <polyline points="911,171 918,160 925,171" class="ink-line" stroke="#ffe34d" stroke-width="3.2" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      
+      <path d="M 808,470 A 84,115 0 0,0 808,240" fill="none" stroke="#d92626" stroke-width="7.5" stroke-linecap="round" />
+      
+      <polyline points="881,368 892,346 903,368" fill="none" stroke="#d92626" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="822,230 802,240 822,250" fill="none" stroke="#d92626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 808,240 A 84,115 0 0,0 808,470" fill="none" stroke="#2563eb" stroke-width="7.5" stroke-linecap="round" />
+      
+      <polyline points="713,342 724,364 735,342" fill="none" stroke="#2563eb" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="794,460 814,470 794,480" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      
+      <path d="M 1028,470 A 84,115 0 0,1 1028,240" fill="none" stroke="#d92626" stroke-width="7.5" stroke-linecap="round" />
+      
+      <polyline points="933,368 944,346 955,368" fill="none" stroke="#d92626" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="1014,230 1034,240 1014,250" fill="none" stroke="#d92626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 1028,240 A 84,115 0 0,1 1028,470" fill="none" stroke="#2563eb" stroke-width="7.5" stroke-linecap="round" />
+      
+      <polyline points="1101,342 1112,364 1123,342" fill="none" stroke="#2563eb" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="1042,460 1022,470 1042,480" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    
+    <g transform="translate(808, 470)">
+      <circle cx="0" cy="0" r="6.5" fill="#e63926" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 0 0,-230 A 84 115 0 0 0 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#e63926;#d92626;#7c3aed;#2563eb;#e63926" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(881, 413)">
+      <circle cx="0" cy="0" r="6.5" fill="#d92626" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 0 -146,-116 A 84 115 0 0 0 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#d92626;#7c3aed;#2563eb;#2563eb;#d92626" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(881, 297)">
+      <circle cx="0" cy="0" r="6.5" fill="#d92626" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 0 -146,116 A 84 115 0 0 0 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#d92626;#2563eb;#2563eb;#e63926;#d92626" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(808, 240)">
+      <circle cx="0" cy="0" r="6.5" fill="#7c3aed" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 0 0,230 A 84 115 0 0 0 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#7c3aed;#2563eb;#e63926;#d92626;#7c3aed" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(735, 297)">
+      <circle cx="0" cy="0" r="6.5" fill="#2563eb" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 0 146,116 A 84 115 0 0 0 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#2563eb;#e63926;#d92626;#d92626;#2563eb" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(735, 413)">
+      <circle cx="0" cy="0" r="6.5" fill="#2563eb" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 0 146,-116 A 84 115 0 0 0 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#2563eb;#d92626;#d92626;#7c3aed;#2563eb" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+
+    
+    <g transform="translate(1028, 470)">
+      <circle cx="0" cy="0" r="6.5" fill="#e63926" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 1 0,-230 A 84 115 0 0 1 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#e63926;#d92626;#7c3aed;#2563eb;#e63926" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(955, 413)">
+      <circle cx="0" cy="0" r="6.5" fill="#d92626" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 1 146,-116 A 84 115 0 0 1 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#d92626;#7c3aed;#2563eb;#2563eb;#d92626" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(955, 297)">
+      <circle cx="0" cy="0" r="6.5" fill="#d92626" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 1 146,116 A 84 115 0 0 1 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#d92626;#2563eb;#2563eb;#e63926;#d92626" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(1028, 240)">
+      <circle cx="0" cy="0" r="6.5" fill="#7c3aed" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 1 0,230 A 84 115 0 0 1 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#7c3aed;#2563eb;#e63926;#d92626;#7c3aed" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(1101, 297)">
+      <circle cx="0" cy="0" r="6.5" fill="#2563eb" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 1 -146,116 A 84 115 0 0 1 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#2563eb;#e63926;#d92626;#d92626;#2563eb" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+    <g transform="translate(1101, 413)">
+      <circle cx="0" cy="0" r="6.5" fill="#2563eb" stroke="#fbf5e8" stroke-width="2.2">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,0 A 84 115 0 0 1 -146,-116 A 84 115 0 0 1 0,0" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.44;0.50;0.94;1" calcMode="linear" />
+        <animate attributeName="fill" dur="8.5s" repeatCount="indefinite" values="#2563eb;#d92626;#d92626;#7c3aed;#2563eb" keyTimes="0;0.44;0.50;0.94;1" />
+      </circle>
+    </g>
+
+    
+    
+    <g filter="url(#label-wobble)">
+      <rect x="868" y="330" width="100" height="50" rx="14" fill="#fff5f5" stroke="#d92626" stroke-width="2.8" />
+    </g>
+    <text x="918" y="351" text-anchor="middle" font-size="15.5" font-weight="700" fill="#b91c1c" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">熱的物質</text>
+    <text x="918" y="372" text-anchor="middle" font-size="15.5" font-weight="700" fill="#b91c1c" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">往上升</text>
+
+    
+    <g filter="url(#label-wobble)">
+      <rect x="744" y="330" width="76" height="50" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.8" />
+    </g>
+    <text x="782" y="351" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d4ed8" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">冷的</text>
+    <text x="782" y="372" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d4ed8" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">往下沉</text>
+
+    
+    <g filter="url(#label-wobble)">
+      <rect x="1016" y="330" width="76" height="50" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.8" />
+    </g>
+    <text x="1054" y="351" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d4ed8" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">冷的</text>
+    <text x="1054" y="372" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d4ed8" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">往下沉</text>
+
+    
+    <text x="918" y="532" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3b2f" font-family="&quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif">來自地核的高溫加熱地函底部</text>
+  </g>
+</svg>

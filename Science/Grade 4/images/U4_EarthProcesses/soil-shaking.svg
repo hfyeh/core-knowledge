@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="鬆軟的土地搖得更厲害：比較堅硬岩石與鬆散泡水土壤在地震時的晃動幅度">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <pattern id="paper-grain" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#fbf5e8" />
+      <circle cx="18" cy="24" r="1" fill="#e8dcc4" opacity="0.55" />
+      <circle cx="74" cy="15" r="1.2" fill="#e3d5b8" opacity="0.45" />
+      <circle cx="102" cy="58" r="0.9" fill="#e8dcc4" opacity="0.5" />
+      <circle cx="42" cy="86" r="1.1" fill="#e3d5b8" opacity="0.45" />
+      <circle cx="88" cy="104" r="1" fill="#e8dcc4" opacity="0.55" />
+      <path d="M 10 60 Q 35 58 60 61" stroke="#efe4ce" stroke-width="1" fill="none" opacity="0.5" />
+      <path d="M 65 92 Q 90 94 115 90" stroke="#efe4ce" stroke-width="1" fill="none" opacity="0.5" />
+    </pattern>
+
+    
+    <clipPath id="loose-soil-clip">
+      <rect x="600" y="295" width="555" height="235" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* 9 秒一輪：慢速清楚呈現地震波傳遞、左右晃動差異、右屋下陷傾斜、停留 1.2 秒後回正 */
+    .label-text {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      fill: #4a3b2f;
+    }
+
+    /* 地震波能量脈衝從左往右傳遞 */
+    #seismic-pulse {
+      stroke-dasharray: 220 960;
+      animation: waveTravel 9s linear infinite;
+    }
+
+    /* 左邊房子：地震波經過時小幅左右晃（約 3px），之後平穩 */
+    #house-left-shake {
+      animation: leftHouseShake 9s ease-in-out infinite;
+    }
+
+    /* 右邊房子：水平大幅晃動（約 14px） */
+    #house-right-shake {
+      animation: rightHouseShake 9s ease-in-out infinite;
+    }
+
+    /* 右邊房子：慢慢下陷 12px 並傾斜 6 度，最後停留 1.2 秒後回正 */
+    #house-right-tilt {
+      transform-origin: 810px 315px;
+      animation: rightHouseSinkTilt 9s ease-in-out infinite;
+    }
+
+    /* 右側鬆散土壤表面起伏 */
+    #soil-surface-group {
+      animation: soilRipple 9s ease-in-out infinite;
+    }
+
+    /* 泡水土壤中的水滴微幅晃動 */
+    #water-droplets {
+      animation: waterJostle 9s ease-in-out infinite;
+    }
+
+    /* 晃動提示弧線隨震動顯現，靜止預設為可見 */
+    #shake-arcs-left {
+      animation: leftArcPulse 9s ease-in-out infinite;
+    }
+
+    #shake-arcs-right {
+      animation: rightArcPulse 9s ease-in-out infinite;
+    }
+
+    @keyframes waveTravel {
+      0%, 6% {
+        stroke-dashoffset: 220;
+        opacity: 0.35;
+      }
+      12% {
+        opacity: 1;
+      }
+      66% {
+        stroke-dashoffset: -1150;
+        opacity: 1;
+      }
+      72%, 100% {
+        stroke-dashoffset: -1150;
+        opacity: 0.25;
+      }
+    }
+
+    @keyframes leftHouseShake {
+      0%, 8% { transform: translateX(0px); }
+      11% { transform: translateX(-3px); }
+      14% { transform: translateX(3px); }
+      17% { transform: translateX(-3px); }
+      20% { transform: translateX(3px); }
+      23% { transform: translateX(-2px); }
+      26% { transform: translateX(2px); }
+      29% { transform: translateX(-1px); }
+      33%, 100% { transform: translateX(0px); }
+    }
+
+    @keyframes rightHouseShake {
+      0%, 26% { transform: translateX(0px); }
+      30% { transform: translateX(-13px); }
+      34% { transform: translateX(14px); }
+      38% { transform: translateX(-14px); }
+      42% { transform: translateX(14px); }
+      46% { transform: translateX(-13px); }
+      50% { transform: translateX(13px); }
+      54% { transform: translateX(-10px); }
+      58% { transform: translateX(9px); }
+      62% { transform: translateX(-5px); }
+      66% { transform: translateX(3px); }
+      70%, 100% { transform: translateX(0px); }
+    }
+
+    @keyframes rightHouseSinkTilt {
+      0%, 26% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      38% {
+        transform: translate(0px, 4px) rotate(2deg);
+      }
+      52% {
+        transform: translate(0px, 9px) rotate(4.5deg);
+      }
+      66%, 82% {
+        /* 關鍵定格：下陷 12px、傾斜 6 度，停留超過 1 秒讓學生看清楚 */
+        transform: translate(0px, 12px) rotate(6deg);
+      }
+      93%, 100% {
+        /* 回正並停頓 0.5 秒再重來 */
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+    }
+
+    @keyframes soilRipple {
+      0%, 26% { transform: translateY(0px); }
+      32% { transform: translateY(-4px); }
+      38% { transform: translateY(4px); }
+      44% { transform: translateY(-5px); }
+      50% { transform: translateY(5px); }
+      56% { transform: translateY(-3px); }
+      62% { transform: translateY(3px); }
+      68%, 82% { transform: translateY(2px); }
+      93%, 100% { transform: translateY(0px); }
+    }
+
+    @keyframes waterJostle {
+      0%, 26% { transform: translate(0px, 0px); }
+      34% { transform: translate(-4px, -3px); }
+      42% { transform: translate(4px, 2px); }
+      50% { transform: translate(-4px, 3px); }
+      58% { transform: translate(3px, -2px); }
+      66%, 82% { transform: translate(2px, 3px); }
+      93%, 100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes leftArcPulse {
+      0%, 7% { opacity: 0.2; }
+      11%, 28% { opacity: 1; }
+      35%, 100% { opacity: 0.25; }
+    }
+
+    @keyframes rightArcPulse {
+      0%, 25% { opacity: 0.2; }
+      30%, 82% { opacity: 1; }
+      92%, 100% { opacity: 0.25; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="url(#paper-grain)" />
+
+  
+  <g id="hard-rock-layer">
+    
+    <polygon points="48,317 601,316 600,527 51,526" fill="#c2bfb7" filter="url(#crayon-texture)" />
+    <polygon points="52,415 599,405 600,525 50,525" fill="#aba79e" opacity="0.65" filter="url(#crayon-texture)" />
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="50" y="315" width="550" height="210" stroke-width="4" />
+      
+      <path d="M 75 365 L 145 385 L 210 360 L 295 390 L 380 370 L 470 395 L 565 375" stroke-width="2.6" />
+      <path d="M 145 385 L 125 435 L 170 475" stroke-width="2.4" />
+      <path d="M 295 390 L 315 440 L 285 495" stroke-width="2.6" />
+      <path d="M 470 395 L 445 450 L 490 505" stroke-width="2.4" />
+      <path d="M 65 445 L 125 435" stroke-width="2.2" />
+      <path d="M 315 440 L 395 430 L 445 450" stroke-width="2.2" />
+      <path d="M 195 415 L 245 425" stroke-width="2.2" />
+      <path d="M 515 425 L 580 440" stroke-width="2.2" />
+    </g>
+  </g>
+
+  
+  <g id="loose-soil-layer" clip-path="url(#loose-soil-clip)">
+    
+    <g id="soil-surface-group">
+      <path d="M 598 315 Q 660 307, 720 316 T 810 327 T 905 314 T 1030 308 T 1152 316 L 1152 528 L 598 528 Z" fill="#e6c78e" filter="url(#crayon-texture)" />
+      <path d="M 600 395 Q 740 385, 880 400 T 1150 392 L 1150 526 L 600 526 Z" fill="#d6b16e" opacity="0.6" filter="url(#crayon-texture)" />
+      
+      <path d="M 600 315 Q 660 307, 720 316 T 810 327 T 905 314 T 1030 308 T 1150 316" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn)" />
+    </g>
+
+    
+    <path d="M 600 315 L 600 525 L 1150 525 L 1150 316" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <g id="soil-grains" filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="1.8">
+      <circle cx="635" cy="348" r="8" fill="#cfa35c" />
+      <circle cx="672" cy="378" r="10" fill="#deb878" />
+      <circle cx="640" cy="415" r="7" fill="#c49349" />
+      <circle cx="695" cy="435" r="9" fill="#e8cb96" />
+      <circle cx="735" cy="355" r="9" fill="#cfa35c" />
+      <circle cx="775" cy="390" r="11" fill="#e8cb96" />
+      <circle cx="745" cy="430" r="8" fill="#c49349" />
+      <circle cx="818" cy="362" r="9" fill="#deb878" />
+      <circle cx="855" cy="402" r="10" fill="#cfa35c" />
+      <circle cx="812" cy="438" r="8" fill="#e8cb96" />
+      <circle cx="905" cy="352" r="8" fill="#c49349" />
+      <circle cx="935" cy="398" r="10" fill="#deb878" />
+      <circle cx="895" cy="432" r="9" fill="#cfa35c" />
+      <circle cx="988" cy="415" r="9" fill="#e8cb96" />
+      <circle cx="1045" cy="398" r="10" fill="#cfa35c" />
+      <circle cx="1105" cy="418" r="8" fill="#deb878" />
+      <circle cx="1080" cy="445" r="9" fill="#c49349" />
+      <circle cx="655" cy="495" r="8" fill="#deb878" />
+      <circle cx="760" cy="500" r="9" fill="#cfa35c" />
+      <circle cx="920" cy="498" r="8" fill="#e8cb96" />
+      <circle cx="1065" cy="502" r="9" fill="#cfa35c" />
+    </g>
+
+    
+    <g id="water-droplets" filter="url(#hand-drawn)">
+      <path d="M 655 352 C 655 352, 646 365, 646 371 A 9 9 0 1 0 664 371 C 664 365, 655 352, 655 352 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 712 372 C 712 372, 703 385, 703 391 A 9 9 0 1 0 721 391 C 721 385, 712 372, 712 372 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 668 415 C 668 415, 659 428, 659 434 A 9 9 0 1 0 677 434 C 677 428, 668 415, 668 415 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 762 342 C 762 342, 753 355, 753 361 A 9 9 0 1 0 771 361 C 771 355, 762 342, 762 342 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 785 415 C 785 415, 776 428, 776 434 A 9 9 0 1 0 794 434 C 794 428, 785 415, 785 415 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 838 372 C 838 372, 829 385, 829 391 A 9 9 0 1 0 847 391 C 847 385, 838 372, 838 372 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 875 344 C 875 344, 866 357, 866 363 A 9 9 0 1 0 884 363 C 884 357, 875 344, 875 344 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 862 422 C 862 422, 853 435, 853 441 A 9 9 0 1 0 871 441 C 871 435, 862 422, 862 422 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 915 378 C 915 378, 906 391, 906 397 A 9 9 0 1 0 924 397 C 924 391, 915 378, 915 378 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 962 392 C 962 392, 953 405, 953 411 A 9 9 0 1 0 971 411 C 971 405, 962 392, 962 392 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 1018 416 C 1018 416, 1009 429, 1009 435 A 9 9 0 1 0 1027 435 C 1027 429, 1018 416, 1018 416 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 1078 394 C 1078 394, 1069 407, 1069 413 A 9 9 0 1 0 1087 413 C 1087 407, 1078 394, 1078 394 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+      <path d="M 1126 396 C 1126 396, 1117 409, 1117 415 A 9 9 0 1 0 1135 415 C 1135 409, 1126 396, 1126 396 Z" fill="#4f9be0" stroke="#2c5c8a" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <line x1="600" y1="315" x2="600" y2="525" stroke="#4a3b2f" stroke-width="4" stroke-dasharray="10 6" />
+
+  
+  <g id="seismic-wave-layer" filter="url(#hand-drawn)">
+    
+    <path id="wave-base" d="M 75 466 Q 105 454, 135 466 T 195 466 T 255 466 T 315 466 T 375 466 T 435 466 T 495 466 T 555 466 T 605 466
+             Q 635 442, 665 466 T 725 466 T 785 466 T 845 466 T 905 466 T 965 466 T 1025 466 T 1085 466 L 1118 466" fill="none" stroke="#c84b31" stroke-width="5" stroke-linecap="round" />
+    
+    <path id="seismic-pulse" d="M 75 466 Q 105 454, 135 466 T 195 466 T 255 466 T 315 466 T 375 466 T 435 466 T 495 466 T 555 466 T 605 466
+             Q 635 442, 665 466 T 725 466 T 785 466 T 845 466 T 905 466 T 965 466 T 1025 466 T 1085 466 L 1118 466" fill="none" stroke="#ff7043" stroke-width="7.5" stroke-linecap="round" />
+    
+    <path d="M 1106 455 L 1124 466 L 1106 477" fill="none" stroke="#c84b31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="house-left-shake">
+    <g filter="url(#hand-drawn)">
+      
+      <polygon points="182,175 260,127 342,175" fill="#d97a54" />
+      <rect x="193" y="172" width="134" height="143" fill="#f7edd9" />
+      
+      <rect x="213" y="184" width="30" height="24" fill="#a8cde0" />
+      <rect x="277" y="184" width="30" height="24" fill="#a8cde0" />
+      <rect x="213" y="231" width="30" height="24" fill="#a8cde0" />
+      <rect x="277" y="231" width="30" height="24" fill="#a8cde0" />
+      <rect x="214" y="276" width="28" height="39" fill="#b87e4b" />
+      <rect x="275" y="278" width="32" height="24" fill="#a8cde0" />
+
+      
+      <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <polygon points="180,174 260,126 340,174" stroke-width="3.8" />
+        
+        <rect x="195" y="174" width="130" height="141" stroke-width="3.8" />
+        
+        <line x1="195" y1="220" x2="325" y2="220" stroke-width="3" />
+        <line x1="195" y1="266" x2="325" y2="266" stroke-width="3" />
+        
+        <rect x="213" y="184" width="30" height="24" stroke-width="2.6" />
+        <line x1="228" y1="184" x2="228" y2="208" stroke-width="2" />
+        <rect x="277" y="184" width="30" height="24" stroke-width="2.6" />
+        <line x1="292" y1="184" x2="292" y2="208" stroke-width="2" />
+        
+        <rect x="213" y="231" width="30" height="24" stroke-width="2.6" />
+        <line x1="228" y1="231" x2="228" y2="255" stroke-width="2" />
+        <rect x="277" y="231" width="30" height="24" stroke-width="2.6" />
+        <line x1="292" y1="231" x2="292" y2="255" stroke-width="2" />
+        
+        <rect x="214" y="276" width="28" height="39" stroke-width="2.8" />
+        <circle cx="236" cy="296" r="2" fill="#4a3b2f" />
+        <rect x="275" y="278" width="32" height="24" stroke-width="2.6" />
+      </g>
+
+      
+      <g id="shake-arcs-left" fill="none" stroke="#c84b31" stroke-width="2.8" stroke-linecap="round">
+        <path d="M 168 185 Q 162 202, 168 219" />
+        <path d="M 352 185 Q 358 202, 352 219" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="house-right-tilt" transform="translate(0, 12) rotate(6 810 315)">
+    <g id="house-right-shake">
+      <g filter="url(#hand-drawn)">
+        
+        <polygon points="732,175 810,127 892,175" fill="#d97a54" />
+        <rect x="743" y="172" width="134" height="143" fill="#f7edd9" />
+        
+        <rect x="763" y="184" width="30" height="24" fill="#a8cde0" />
+        <rect x="827" y="184" width="30" height="24" fill="#a8cde0" />
+        <rect x="763" y="231" width="30" height="24" fill="#a8cde0" />
+        <rect x="827" y="231" width="30" height="24" fill="#a8cde0" />
+        <rect x="764" y="276" width="28" height="39" fill="#b87e4b" />
+        <rect x="825" y="278" width="32" height="24" fill="#a8cde0" />
+
+        
+        <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+          
+          <polygon points="730,174 810,126 890,174" stroke-width="3.8" />
+          
+          <rect x="745" y="174" width="130" height="141" stroke-width="3.8" />
+          
+          <line x1="745" y1="220" x2="875" y2="220" stroke-width="3" />
+          <line x1="745" y1="266" x2="875" y2="266" stroke-width="3" />
+          
+          <rect x="763" y="184" width="30" height="24" stroke-width="2.6" />
+          <line x1="778" y1="184" x2="778" y2="208" stroke-width="2" />
+          <rect x="827" y="184" width="30" height="24" stroke-width="2.6" />
+          <line x1="842" y1="184" x2="842" y2="208" stroke-width="2" />
+          
+          <rect x="763" y="231" width="30" height="24" stroke-width="2.6" />
+          <line x1="778" y1="231" x2="778" y2="255" stroke-width="2" />
+          <rect x="827" y="231" width="30" height="24" stroke-width="2.6" />
+          <line x1="842" y1="231" x2="842" y2="255" stroke-width="2" />
+          
+          <rect x="764" y="276" width="28" height="39" stroke-width="2.8" />
+          <circle cx="786" cy="296" r="2" fill="#4a3b2f" />
+          <rect x="825" y="278" width="32" height="24" stroke-width="2.6" />
+        </g>
+
+        
+        <g id="shake-arcs-right" fill="none" stroke="#c84b31" stroke-width="3.2" stroke-linecap="round">
+          <path d="M 718 168 Q 706 202, 718 236" />
+          <path d="M 704 176 Q 694 202, 704 228" />
+          <path d="M 902 168 Q 914 202, 902 236" />
+          <path d="M 916 176 Q 926 202, 916 228" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="665" y="22" width="485" height="48" rx="16" fill="#f3e6cc" stroke="#4a3b2f" stroke-width="2.6" />
+
+    
+    <line x1="365" y1="200" x2="345" y2="200" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="365" y="160" width="215" height="78" rx="18" fill="#eef1ec" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <line x1="935" y1="200" x2="914" y2="200" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="935" y="160" width="215" height="78" rx="18" fill="#fbe4dc" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="72" y="335" width="160" height="42" rx="14" fill="#f6f3eb" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="932" y="335" width="198" height="42" rx="14" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="525" y="484" width="150" height="34" rx="12" fill="#fbf5e8" stroke="#c84b31" stroke-width="2.6" />
+  </g>
+
+  
+  <g class="label-text">
+    
+    <text x="55" y="56" font-size="30" font-weight="800" letter-spacing="1">鬆軟的土地搖得更厲害</text>
+
+    
+    <text x="907" y="52" font-size="18" font-weight="700" text-anchor="middle">1989 年舊金山的濱海區就是蓋在鬆散土壤上</text>
+
+    
+    <text x="472" y="193" font-size="20" font-weight="800" text-anchor="middle">堅硬的地面：</text>
+    <text x="472" y="223" font-size="21" font-weight="800" text-anchor="middle" fill="#2f5d46">搖得比較小</text>
+
+    
+    <text x="1042" y="193" font-size="20" font-weight="800" text-anchor="middle">鬆散的土壤：</text>
+    <text x="1042" y="223" font-size="21" font-weight="800" text-anchor="middle" fill="#b83b24">搖得比較大</text>
+
+    
+    <text x="152" y="363" font-size="20" font-weight="800" text-anchor="middle">堅硬的岩石</text>
+
+    
+    <text x="1031" y="363" font-size="19" font-weight="800" text-anchor="middle">鬆散、泡水的土壤</text>
+
+    
+    <text x="586" y="507" font-size="18" font-weight="800" text-anchor="middle" fill="#b83b24">地震波</text>
+    <path d="M 624 501 L 654 501 M 646 495 L 655 501 L 646 507" fill="none" stroke="#b83b24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

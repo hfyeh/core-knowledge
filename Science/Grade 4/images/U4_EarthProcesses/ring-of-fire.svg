@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-soft">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="12" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <marker id="arrow-brown" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10 6 L 1.5 10 Q 3.5 6 1.5 2 Z" fill="#4a3b2f" />
+    </marker>
+
+    
+    <marker id="arrow-orange" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10 6 L 1.5 10 Q 3.5 6 1.5 2 Z" fill="#c94422" />
+    </marker>
+
+    
+    <g id="volcano" filter="url(#hand-drawn-soft)">
+      <polygon points="0,-9 -8.5,6.5 8.5,6.5" fill="#e03b28" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+      <line x1="-2.5" y1="-3.5" x2="2.5" y2="-3.5" stroke="#fff3e6" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    
+    <path id="ring-of-fire-path" d="M 406,604 C 424,568 432,524 422,482 C 412,446 382,428 344,424 C 304,420 264,432 232,430 C 216,428 206,420 194,408 C 180,394 170,382 164,372 C 194,372 236,368 264,352 C 272,340 272,316 272,292 C 282,276 312,262 334,242 C 350,224 356,204 364,190 C 384,174 412,154 426,134 C 464,142 516,138 564,128 C 614,118 662,114 704,126 C 736,144 760,176 778,210 C 796,244 816,280 842,310 C 874,342 912,366 940,384 C 946,422 954,474 964,524 L 972,560" />
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="700" fill="#fbf5e8" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="24" y="22" width="1152" height="656" rx="22" fill="#d3e9f6" />
+    
+    <path d="M 280,120 C 460,80 680,110 820,180 C 930,310 890,510 760,590 C 560,640 390,560 320,420 C 260,300 260,180 280,120 Z" fill="#c3e0f2" opacity="0.55" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" opacity="0.93" transform="translate(2, 2)">
+    
+    <path d="M 25,318 C 48,324 68,342 74,364 C 80,386 64,414 58,444 C 52,474 52,498 44,512 C 36,518 28,516 25,514 Z" fill="#e5d7b5" />
+    <path d="M 82,468 C 90,466 94,482 90,502 C 86,516 78,514 78,498 C 78,482 78,470 82,468 Z" fill="#e5d7b5" />
+
+    
+    <path d="M 25,54 C 140,50 280,52 385,64 C 422,68 446,74 446,84 C 446,94 422,92 406,96 C 418,112 432,134 424,158 C 418,174 406,176 400,162 C 394,146 392,126 382,120 C 368,114 352,124 348,142 C 344,160 342,178 326,188 C 312,196 300,202 298,214 C 306,222 314,236 308,248 C 302,256 292,252 288,240 C 284,228 282,222 274,224 C 264,228 274,242 276,256 C 278,274 264,294 244,306 C 232,312 224,312 220,316 C 232,326 238,344 228,358 C 220,368 208,364 202,354 C 196,358 202,374 210,384 C 214,390 206,394 198,388 C 188,378 180,360 176,344 C 172,334 162,336 156,346 C 148,358 134,354 124,338 C 114,322 96,314 74,308 C 52,302 36,294 25,288 Z" fill="#c8dfb7" />
+    
+    <path d="M 48,88 C 130,82 220,86 272,118 C 296,158 258,236 196,268 C 134,292 74,276 44,244 Z" fill="#dce5be" opacity="0.65" />
+
+    
+    <path d="M 264,280 C 270,280 273,290 269,300 C 265,307 259,305 258,295 C 257,286 260,280 264,280 Z" fill="#c8dfb7" />
+
+    
+    <path d="M 348,186 C 356,186 364,194 360,203 C 356,210 344,210 340,203 C 337,196 342,186 348,186 Z" fill="#c8dfb7" />
+    <path d="M 342,213 C 349,215 350,226 344,238 C 337,250 324,258 310,261 C 304,262 302,256 308,252 C 320,247 330,238 334,225 C 336,217 338,212 342,213 Z" fill="#c8dfb7" />
+    <path d="M 314,262 C 321,261 324,265 319,269 C 314,271 310,267 314,262 Z" fill="#c8dfb7" />
+    <path d="M 301,264 C 306,264 307,273 302,279 C 297,281 295,274 297,268 C 298,265 299,264 301,264 Z" fill="#c8dfb7" />
+
+    
+    <path d="M 262,312 C 268,312 271,322 269,332 C 267,338 260,338 258,330 C 257,322 258,312 262,312 Z" fill="#c8dfb7" />
+    <path d="M 260,342 C 265,341 267,346 263,349 C 259,350 257,345 260,342 Z" fill="#c8dfb7" />
+    <path d="M 270,343 C 275,343 277,348 273,351 C 269,352 267,346 270,343 Z" fill="#c8dfb7" />
+    <path d="M 264,352 C 269,351 271,355 267,358 C 263,358 261,354 264,352 Z" fill="#c8dfb7" />
+    <path d="M 268,359 C 275,358 280,364 276,371 C 271,376 263,373 262,366 C 262,362 264,359 268,359 Z" fill="#c8dfb7" />
+
+    
+    <path d="M 164,372 C 170,370 182,380 194,393 C 205,405 211,414 206,419 C 201,423 190,414 178,401 C 166,388 159,376 164,372 Z" fill="#c8dfb7" />
+    <path d="M 218,422 C 232,421 252,423 266,426 C 271,428 269,433 262,433 C 246,433 228,431 217,428 C 213,426 214,422 218,422 Z" fill="#c8dfb7" />
+    <path d="M 274,428 C 280,427 283,431 278,434 C 273,435 271,430 274,428 Z" fill="#c8dfb7" />
+    <path d="M 287,429 C 294,428 297,432 292,435 C 286,436 284,431 287,429 Z" fill="#c8dfb7" />
+    <path d="M 301,429 C 308,428 311,432 305,435 C 299,436 298,431 301,429 Z" fill="#c8dfb7" />
+    <path d="M 234,370 C 246,367 260,373 262,385 C 264,397 254,407 240,407 C 228,407 222,397 224,385 C 225,376 229,371 234,370 Z" fill="#e5d7b5" />
+    <path d="M 274,385 C 282,383 292,386 290,392 C 288,396 282,396 284,402 C 286,408 282,413 276,411 C 271,408 271,392 274,385 Z" fill="#c8dfb7" />
+    <path d="M 306,404 C 320,402 344,408 364,418 C 372,422 370,430 358,430 C 340,430 320,424 306,416 C 300,412 301,405 306,404 Z" fill="#c8dfb7" />
+
+    
+    <path d="M 224,484 C 238,474 256,468 270,474 C 278,478 282,486 288,484 C 294,480 298,464 304,460 C 309,464 312,478 322,488 C 336,502 346,520 340,538 C 334,554 322,566 310,566 C 298,566 292,552 278,546 C 262,540 242,552 226,550 C 212,548 208,532 212,514 C 215,498 216,490 224,484 Z" fill="#e6d6b0" />
+    <path d="M 238,496 C 266,492 296,496 316,512 C 324,528 310,542 284,538 C 258,534 236,536 232,518 Z" fill="#d6dfa9" opacity="0.55" />
+    <path d="M 316,574 C 323,573 326,580 321,586 C 316,589 312,581 316,574 Z" fill="#c8dfb7" />
+
+    
+    <path d="M 416,566 C 422,568 426,578 421,588 C 417,593 411,590 412,582 C 412,574 412,565 416,566 Z" fill="#c8dfb7" />
+    <path d="M 406,594 C 412,596 411,606 403,616 C 397,623 390,620 393,612 C 397,603 401,592 406,594 Z" fill="#c8dfb7" />
+
+    
+    <circle cx="604" cy="268" r="4.5" fill="#c8dfb7" />
+    <circle cx="616" cy="273" r="5" fill="#c8dfb7" />
+    <circle cx="629" cy="281" r="6.5" fill="#c8dfb7" />
+
+    
+    <path d="M 935,64 L 655,64 C 610,64 568,72 544,86 C 532,93 532,104 544,108 C 556,112 548,120 538,124 C 546,132 568,130 590,122 C 616,112 646,110 676,116 C 694,120 706,122 714,126 C 734,138 756,162 772,194 C 786,222 800,250 818,274 C 826,286 832,302 826,306 C 820,308 812,292 806,278 C 814,294 828,314 848,328 C 868,342 886,348 904,358 C 920,368 932,378 944,382 C 948,376 938,364 922,352 C 906,340 894,328 896,316 C 898,304 914,302 924,294 C 934,286 922,276 910,278 C 896,280 886,266 894,250 C 904,232 932,208 946,174 C 958,144 952,102 935,64 Z" fill="#c8dfb7" />
+    
+    <path d="M 744,98 C 804,90 874,94 916,116 C 926,156 896,214 854,236 C 812,246 774,196 744,98 Z" fill="#e5d7b5" opacity="0.55" />
+    
+    <ellipse cx="522" cy="131" rx="7" ry="2.8" transform="rotate(-12 522 131)" fill="#c8dfb7" />
+    <ellipse cx="502" cy="136" rx="6.5" ry="2.6" transform="rotate(-8 502 136)" fill="#c8dfb7" />
+    <ellipse cx="482" cy="139" rx="6" ry="2.5" transform="rotate(4 482 139)" fill="#c8dfb7" />
+    <ellipse cx="462" cy="137" rx="5.5" ry="2.4" transform="rotate(14 462 137)" fill="#c8dfb7" />
+
+    
+    <path d="M 944,382 C 968,382 1004,392 1038,412 C 1068,430 1082,450 1072,472 C 1062,494 1034,514 1012,534 C 994,550 982,566 974,568 C 966,568 964,544 960,514 C 954,478 944,442 938,412 C 935,396 938,386 944,382 Z" fill="#c8dfb7" />
+    <path d="M 968,408 C 1004,412 1038,432 1046,456 C 1044,482 1014,504 986,512 C 974,480 966,442 968,408 Z" fill="#dce5be" opacity="0.65" />
+
+    
+    <path d="M 1106,104 C 1118,98 1138,100 1144,108 C 1148,116 1134,122 1120,122 C 1108,122 1100,112 1106,104 Z" fill="#e5d7b5" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 25,318 C 48,324 68,342 74,364 C 80,386 64,414 58,444 C 52,474 52,498 44,512 C 36,518 28,516 25,514" />
+    <path d="M 82,468 C 90,466 94,482 90,502 C 86,516 78,514 78,498 C 78,482 78,470 82,468 Z" />
+
+    
+    <path d="M 25,54 C 140,50 280,52 385,64 C 422,68 446,74 446,84 C 446,94 422,92 406,96 C 418,112 432,134 424,158 C 418,174 406,176 400,162 C 394,146 392,126 382,120 C 368,114 352,124 348,142 C 344,160 342,178 326,188 C 312,196 300,202 298,214 C 306,222 314,236 308,248 C 302,256 292,252 288,240 C 284,228 282,222 274,224 C 264,228 274,242 276,256 C 278,274 264,294 244,306 C 232,312 224,312 220,316 C 232,326 238,344 228,358 C 220,368 208,364 202,354 C 196,358 202,374 210,384 C 214,390 206,394 198,388 C 188,378 180,360 176,344 C 172,334 162,336 156,346 C 148,358 134,354 124,338 C 114,322 96,314 74,308 C 52,302 36,294 25,288" />
+
+    
+    <path d="M 264,280 C 270,280 273,290 269,300 C 265,307 259,305 258,295 C 257,286 260,280 264,280 Z" />
+
+    
+    <path d="M 348,186 C 356,186 364,194 360,203 C 356,210 344,210 340,203 C 337,196 342,186 348,186 Z" />
+    <path d="M 342,213 C 349,215 350,226 344,238 C 337,250 324,258 310,261 C 304,262 302,256 308,252 C 320,247 330,238 334,225 C 336,217 338,212 342,213 Z" />
+    <path d="M 314,262 C 321,261 324,265 319,269 C 314,271 310,267 314,262 Z" />
+    <path d="M 301,264 C 306,264 307,273 302,279 C 297,281 295,274 297,268 C 298,265 299,264 301,264 Z" />
+
+    
+    <path d="M 262,312 C 268,312 271,322 269,332 C 267,338 260,338 258,330 C 257,322 258,312 262,312 Z" />
+    <path d="M 260,342 C 265,341 267,346 263,349 C 259,350 257,345 260,342 Z" />
+    <path d="M 270,343 C 275,343 277,348 273,351 C 269,352 267,346 270,343 Z" />
+    <path d="M 264,352 C 269,351 271,355 267,358 C 263,358 261,354 264,352 Z" />
+    <path d="M 268,359 C 275,358 280,364 276,371 C 271,376 263,373 262,366 C 262,362 264,359 268,359 Z" />
+
+    
+    <path d="M 164,372 C 170,370 182,380 194,393 C 205,405 211,414 206,419 C 201,423 190,414 178,401 C 166,388 159,376 164,372 Z" />
+    <path d="M 218,422 C 232,421 252,423 266,426 C 271,428 269,433 262,433 C 246,433 228,431 217,428 C 213,426 214,422 218,422 Z" />
+    <path d="M 274,428 C 280,427 283,431 278,434 C 273,435 271,430 274,428 Z" />
+    <path d="M 287,429 C 294,428 297,432 292,435 C 286,436 284,431 287,429 Z" />
+    <path d="M 301,429 C 308,428 311,432 305,435 C 299,436 298,431 301,429 Z" />
+    <path d="M 234,370 C 246,367 260,373 262,385 C 264,397 254,407 240,407 C 228,407 222,397 224,385 C 225,376 229,371 234,370 Z" />
+    <path d="M 274,385 C 282,383 292,386 290,392 C 288,396 282,396 284,402 C 286,408 282,413 276,411 C 271,408 271,392 274,385 Z" />
+    <path d="M 306,404 C 320,402 344,408 364,418 C 372,422 370,430 358,430 C 340,430 320,424 306,416 C 300,412 301,405 306,404 Z" />
+
+    
+    <path d="M 224,484 C 238,474 256,468 270,474 C 278,478 282,486 288,484 C 294,480 298,464 304,460 C 309,464 312,478 322,488 C 336,502 346,520 340,538 C 334,554 322,566 310,566 C 298,566 292,552 278,546 C 262,540 242,552 226,550 C 212,548 208,532 212,514 C 215,498 216,490 224,484 Z" />
+    <path d="M 316,574 C 323,573 326,580 321,586 C 316,589 312,581 316,574 Z" />
+
+    
+    <path d="M 416,566 C 422,568 426,578 421,588 C 417,593 411,590 412,582 C 412,574 412,565 416,566 Z" />
+    <path d="M 406,594 C 412,596 411,606 403,616 C 397,623 390,620 393,612 C 397,603 401,592 406,594 Z" />
+
+    
+    <circle cx="604" cy="268" r="4.5" />
+    <circle cx="616" cy="273" r="5" />
+    <circle cx="629" cy="281" r="6.5" />
+
+    
+    <path d="M 655,64 C 610,64 568,72 544,86 C 532,93 532,104 544,108 C 556,112 548,120 538,124 C 546,132 568,130 590,122 C 616,112 646,110 676,116 C 694,120 706,122 714,126 C 734,138 756,162 772,194 C 786,222 800,250 818,274 C 826,286 832,302 826,306 C 820,308 812,292 806,278 C 814,294 828,314 848,328 C 868,342 886,348 904,358 C 920,368 932,378 944,382 C 948,376 938,364 922,352 C 906,340 894,328 896,316 C 898,304 914,302 924,294 C 934,286 922,276 910,278 C 896,280 886,266 894,250 C 904,232 932,208 946,174 C 958,144 952,102 935,64" />
+    
+    <ellipse cx="522" cy="131" rx="7" ry="2.8" transform="rotate(-12 522 131)" />
+    <ellipse cx="502" cy="136" rx="6.5" ry="2.6" transform="rotate(-8 502 136)" />
+    <ellipse cx="482" cy="139" rx="6" ry="2.5" transform="rotate(4 482 139)" />
+    <ellipse cx="462" cy="137" rx="5.5" ry="2.4" transform="rotate(14 462 137)" />
+
+    
+    <path d="M 944,382 C 968,382 1004,392 1038,412 C 1068,430 1082,450 1072,472 C 1062,494 1034,514 1012,534 C 994,550 982,566 974,568 C 966,568 964,544 960,514 C 954,478 944,442 938,412 C 935,396 938,386 944,382 Z" />
+
+    
+    <path d="M 1106,104 C 1118,98 1138,100 1144,108 C 1148,116 1134,122 1120,122 C 1108,122 1100,112 1106,104 Z" />
+
+    
+    <rect x="24" y="22" width="1152" height="656" rx="22" stroke-width="4" />
+  </g>
+
+  
+  <use href="#ring-of-fire-path" fill="none" stroke="#ff5e2b" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" opacity="0.34" filter="url(#hand-drawn)" />
+
+  
+  <use href="#ring-of-fire-path" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-dasharray="11,9" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+  
+  <g id="volcanoes-on-ring">
+    
+    <use href="#volcano" x="406" y="602" />
+    <use href="#volcano" x="416" y="576" />
+    <use href="#volcano" x="424" y="546" />
+    <use href="#volcano" x="426" y="514" />
+    <use href="#volcano" x="420" y="482" />
+    <use href="#volcano" x="404" y="454" />
+    <use href="#volcano" x="378" y="434" />
+    <use href="#volcano" x="348" y="424" />
+
+    
+    <use href="#volcano" x="318" y="424" />
+    <use href="#volcano" x="288" y="428" />
+    <use href="#volcano" x="258" y="430" />
+    <use href="#volcano" x="232" y="430" />
+    
+    <use href="#volcano" x="212" y="421" />
+    <use href="#volcano" x="190" y="404" />
+    <use href="#volcano" x="172" y="384" />
+
+    
+    <use href="#volcano" x="196" y="370" />
+    <use href="#volcano" x="234" y="364" />
+    <use href="#volcano" x="264" y="352" />
+    <use href="#volcano" x="272" y="324" />
+    <use href="#volcano" x="272" y="294" />
+    <use href="#volcano" x="292" y="272" />
+    <use href="#volcano" x="318" y="254" />
+    <use href="#volcano" x="338" y="236" />
+    <use href="#volcano" x="354" y="210" />
+
+    
+    <use href="#volcano" x="370" y="184" />
+    <use href="#volcano" x="392" y="166" />
+    <use href="#volcano" x="412" y="150" />
+    <use href="#volcano" x="426" y="134" />
+
+    
+    <use href="#volcano" x="456" y="138" />
+    <use href="#volcano" x="488" y="139" />
+    <use href="#volcano" x="520" y="135" />
+    <use href="#volcano" x="552" y="130" />
+    <use href="#volcano" x="584" y="124" />
+    <use href="#volcano" x="616" y="118" />
+    <use href="#volcano" x="648" y="116" />
+    <use href="#volcano" x="678" y="120" />
+    <use href="#volcano" x="706" y="127" />
+
+    
+    <use href="#volcano" x="732" y="146" />
+    <use href="#volcano" x="754" y="170" />
+    <use href="#volcano" x="772" y="196" />
+    <use href="#volcano" x="786" y="222" />
+    <use href="#volcano" x="800" y="248" />
+    <use href="#volcano" x="816" y="274" />
+    <use href="#volcano" x="836" y="302" />
+    <use href="#volcano" x="860" y="326" />
+    <use href="#volcano" x="886" y="348" />
+    <use href="#volcano" x="914" y="366" />
+
+    
+    <use href="#volcano" x="938" y="384" />
+    <use href="#volcano" x="944" y="410" />
+    <use href="#volcano" x="949" y="438" />
+    <use href="#volcano" x="954" y="468" />
+    <use href="#volcano" x="960" y="498" />
+    <use href="#volcano" x="966" y="528" />
+    <use href="#volcano" x="972" y="556" />
+  </g>
+
+  
+  <g id="volcanoes-outside-ring">
+    
+    <use href="#volcano" x="610" y="270" />
+    <use href="#volcano" x="626" y="279" />
+    
+    <use href="#volcano" x="1116" y="110" />
+    <use href="#volcano" x="1134" y="114" />
+    
+    <use href="#volcano" x="50" y="392" />
+    <use href="#volcano" x="44" y="428" />
+  </g>
+
+  
+
+  
+  <g>
+    <rect x="40" y="34" width="490" height="46" rx="16" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="285" y="64" text-anchor="middle" font-size="22" font-weight="bold" fill="#3b2d22">火環帶（Ring of Fire）：太平洋周圍的一圈火山</text>
+  </g>
+
+  
+  <text x="550" y="388" text-anchor="middle" font-size="38" font-weight="bold" letter-spacing="4" fill="#3b2d22">太平洋板塊</text>
+
+  
+  <g>
+    <path d="M 468,186 Q 426,182 404,174" fill="none" stroke="#c94422" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-orange)" filter="url(#hand-drawn)" />
+    <path d="M 738,186 Q 752,188 762,196" fill="none" stroke="#c94422" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-orange)" filter="url(#hand-drawn)" />
+    <rect x="468" y="164" width="270" height="44" rx="18" fill="#fff2ea" stroke="#c94422" stroke-width="3.4" filter="url(#hand-drawn)" />
+    <text x="603" y="193" text-anchor="middle" font-size="21" font-weight="bold" fill="#b53616">火環帶（Ring of Fire）</text>
+  </g>
+
+  
+  <g>
+    <path d="M 244,238 Q 282,236 318,240" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-brown)" filter="url(#hand-drawn)" />
+    <rect x="166" y="218" width="78" height="40" rx="14" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="205" y="245" text-anchor="middle" font-size="20" font-weight="bold" fill="#3b2d22">日本</text>
+  </g>
+
+  
+  <g>
+    <path d="M 192,456 Q 204,444 211,432" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-brown)" filter="url(#hand-drawn)" />
+    <rect x="64" y="456" width="166" height="42" rx="15" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="147" y="484" text-anchor="middle" font-size="20" font-weight="bold" fill="#3b2d22">喀拉喀托火山</text>
+  </g>
+
+  
+  <g>
+    <path d="M 652,74 Q 652,82 652,90" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-brown)" filter="url(#hand-drawn)" />
+    <rect x="594" y="34" width="116" height="40" rx="14" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="652" y="61" text-anchor="middle" font-size="20" font-weight="bold" fill="#3b2d22">阿拉斯加</text>
+  </g>
+
+  
+  <g>
+    <path d="M 836,204 Q 812,204 786,206" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-brown)" filter="url(#hand-drawn)" />
+    <rect x="836" y="183" width="218" height="42" rx="15" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="945" y="211" text-anchor="middle" font-size="20" font-weight="bold" fill="#3b2d22">奧勒岡州和華盛頓州</text>
+  </g>
+
+  
+  <g>
+    <rect x="786" y="556" width="374" height="108" rx="16" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    
+    <use href="#volcano" x="818" y="584" />
+    <text x="836" y="591" font-size="20" font-weight="bold" fill="#3b2d22">火山</text>
+
+    
+    <line x1="904" y1="584" x2="948" y2="584" stroke="#4a3b2f" stroke-width="3.8" stroke-dasharray="9,6" stroke-linecap="round" />
+    <text x="958" y="591" font-size="18" font-weight="bold" fill="#3b2d22">太平洋板塊邊界</text>
+
+    
+    <line x1="804" y1="608" x2="1142" y2="608" stroke="#4a3b2f" stroke-width="2" opacity="0.45" />
+
+    
+    <text x="806" y="633" font-size="18.5" font-weight="bold" fill="#3b2d22">全世界約 500 座活火山，</text>
+    <text x="806" y="656" font-size="18.5" font-weight="bold" fill="#c94422">超過 450 座在火環帶上</text>
+  </g>
+
+  
+  <rect x="0" y="0" width="1200" height="700" fill="#d8cbb8" filter="url(#paper-texture)" pointer-events="none" />
+</svg>

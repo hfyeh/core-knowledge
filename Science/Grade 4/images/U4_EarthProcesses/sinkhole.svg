@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="2" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.85
+        0 0 0 0 0.80
+        0 0 0 0 0.72
+        0 0 0 0.08 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobble-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="4" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <g id="cute-house">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <rect x="60" y="-63" width="12" height="22" fill="#b8543e" />
+        
+        <rect x="10" y="-38" width="68" height="38" fill="#f7e2b2" />
+        
+        <polygon points="2,-36 44,-68 86,-36" fill="#d96b52" />
+        
+        <rect x="22" y="-23" width="15" height="23" rx="2" fill="#9e6842" />
+        
+        <rect x="47" y="-25" width="18" height="15" rx="2" fill="#aed8e6" />
+      </g>
+      
+      <g filter="url(#wobble-line)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="60,-47 60,-62 72,-62 72,-43" />
+        <rect x="10" y="-38" width="68" height="38" />
+        <polygon points="2,-36 44,-68 86,-36" />
+        <rect x="22" y="-23" width="15" height="23" rx="2" />
+        <rect x="47" y="-25" width="18" height="15" rx="2" />
+        <line x1="56" y1="-25" x2="56" y2="-10" stroke-width="2.2" />
+        <line x1="47" y1="-17.5" x2="65" y2="-17.5" stroke-width="2.2" />
+        
+        <line x1="7" y1="0" x2="81" y2="0" stroke-width="3.8" />
+      </g>
+    </g>
+
+    
+    <g id="raindrop">
+      <path d="M 0,-11 C 6,-3 9,2 9,6 A 9,9 0 1,1 -9,6 C -9,2 -6,-3 0,-11 Z" fill="#57a3d6" filter="url(#crayon-fill)" />
+      <path d="M 0,-11 C 6,-3 9,2 9,6 A 9,9 0 1,1 -9,6 C -9,2 -6,-3 0,-11 Z" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" filter="url(#wobble-line)" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="600" y="48" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="34" font-weight="800" fill="#4a3b2f" letter-spacing="2">滲穴是怎麼形成的</text>
+  <text x="600" y="80" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17.5" font-weight="600" fill="#6b5645">微酸的雨水慢慢溶掉地底的石灰岩，空洞越來越大，最後洞頂塌下來</text>
+
+  
+  
+  
+  <g id="panel-1">
+    
+    <rect x="50" y="106" width="310" height="44" rx="16" fill="#f3e5c8" filter="url(#crayon-fill)" />
+    <rect x="50" y="106" width="310" height="44" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-line)" />
+    <text x="205" y="135" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">① 微酸的雨水滲進石灰岩</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="52" y="345" width="306" height="190" rx="4" fill="#d7d4cb" />
+      
+      <rect x="52" y="268" width="306" height="77" fill="#c79263" />
+      
+      <path d="M 52,246 L 358,246 L 358,268 L 52,268 Z" fill="#88b85c" />
+    </g>
+
+    
+    <use href="#raindrop" transform="translate(92, 192) scale(0.85)" />
+    <use href="#raindrop" transform="translate(132, 178) scale(0.9)" />
+    <use href="#raindrop" transform="translate(168, 206) scale(0.85)" />
+    <use href="#raindrop" transform="translate(115, 224) scale(0.8)" />
+
+    
+    <g filter="url(#crayon-fill)" fill="#57a3d6" opacity="0.88">
+      <path d="M 112,268 Q 118,305 130,345 L 142,345 Q 130,305 122,268 Z" />
+      <path d="M 155,268 Q 150,308 162,345 L 172,345 Q 160,308 164,268 Z" />
+      
+      <path d="M 130,345 L 146,382 L 126,412 L 154,435 L 164,424 L 142,408 L 162,380 L 172,345 Z" />
+      <path d="M 162,380 L 198,395 L 194,405 L 156,390 Z" />
+    </g>
+
+    
+    <use href="#cute-house" transform="translate(215, 246)" />
+
+    
+    <g filter="url(#wobble-line)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="52" y="246" width="306" height="289" rx="6" stroke-width="4" />
+      
+      <path d="M 52,268 L 358,268" stroke-width="3.2" />
+      <path d="M 68,246 L 73,238 L 78,246 M 102,246 L 106,239 L 111,246 M 148,246 L 153,237 L 158,246 M 186,246 L 190,239 L 195,246 M 312,246 L 317,238 L 322,246 M 338,246 L 342,240 L 346,246" stroke-width="2.8" />
+      
+      <path d="M 52,345 L 358,345" stroke-width="3.5" />
+      
+      <path d="M 82,296 L 90,296 M 215,292 L 225,292 M 285,316 L 296,316 M 245,326 L 253,326" stroke-width="2.6" stroke="#7d583a" />
+      
+      <path d="M 52,392 L 128,392 M 202,392 L 358,392" stroke-width="2.2" stroke="#7d776c" />
+      <path d="M 52,440 L 358,440" stroke-width="2.2" stroke="#7d776c" />
+      <path d="M 105,345 L 105,392 M 255,345 L 255,392 M 185,392 L 185,440 M 305,392 L 305,440 M 85,440 L 85,535 M 295,440 L 295,535" stroke-width="2.2" stroke="#7d776c" />
+      
+      <path d="M 130,345 L 146,382 L 126,412 L 154,435 M 172,345 L 162,380 L 198,395" stroke-width="2.8" />
+    </g>
+
+    
+    <g filter="url(#wobble-line)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round">
+      <path d="M 118,312 L 136,356" />
+      <polyline points="127,351 136,357 139,346" />
+    </g>
+    <rect x="62" y="276" width="104" height="34" rx="12" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="62" y="276" width="104" height="34" rx="12" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble-line)" />
+    <text x="114" y="299" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">化學風化</text>
+
+    
+    <rect x="92" y="482" width="226" height="38" rx="13" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="92" y="482" width="226" height="38" rx="13" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble-line)" />
+    <text x="205" y="507" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">石灰岩（limestone）</text>
+  </g>
+
+  
+  
+  
+  <g id="arrow-1-2">
+    <text x="402.5" y="346" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">很多年</text>
+    <path d="M 368,366 L 412,366 L 412,356 L 436,373 L 412,390 L 412,380 L 368,380 Z" fill="#e39a4c" filter="url(#crayon-fill)" />
+    <path d="M 368,366 L 412,366 L 412,356 L 436,373 L 412,390 L 412,380 L 368,380 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#wobble-line)" />
+  </g>
+
+  
+  
+  
+  <g id="panel-2">
+    
+    <rect x="445" y="106" width="310" height="44" rx="16" fill="#f3e5c8" filter="url(#crayon-fill)" />
+    <rect x="445" y="106" width="310" height="44" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-line)" />
+    <text x="600" y="135" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">② 石灰岩被溶掉，空洞變大</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="447" y="345" width="306" height="190" rx="4" fill="#d7d4cb" />
+      
+      <rect x="447" y="268" width="306" height="77" fill="#c79263" />
+      
+      <rect x="447" y="246" width="306" height="22" fill="#88b85c" />
+
+      
+      <path d="M 495,432 C 490,365 540,308 602,308 C 668,308 714,362 710,432 C 708,478 665,502 602,502 C 540,502 498,478 495,432 Z" fill="#695f55" />
+      
+      <path d="M 510,468 Q 602,462 695,468 C 682,494 646,502 602,502 C 558,502 522,494 510,468 Z" fill="#57a3d6" />
+    </g>
+
+    
+    <use href="#raindrop" transform="translate(572, 342) scale(0.75)" />
+    <use href="#raindrop" transform="translate(632, 354) scale(0.75)" />
+
+    
+    <use href="#cute-house" transform="translate(610, 246)" />
+
+    
+    <g filter="url(#wobble-line)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <rect x="447" y="246" width="306" height="289" rx="6" stroke-width="4" />
+      
+      <path d="M 447,268 L 753,268" stroke-width="3.2" />
+      <path d="M 465,246 L 470,238 L 475,246 M 508,246 L 513,239 L 518,246 M 556,246 L 561,237 L 566,246 M 712,246 L 717,238 L 722,246" stroke-width="2.8" />
+      
+      <path d="M 447,345 L 514,345 M 692,345 L 753,345" stroke-width="3.5" />
+      
+      <path d="M 568,282 L 576,294 M 628,280 L 620,295" stroke-width="2.4" stroke="#6e4b30" />
+      
+      <path d="M 447,392 L 496,392 M 708,392 L 753,392" stroke-width="2.2" stroke="#7d776c" />
+      <path d="M 447,440 L 495,440 M 709,440 L 753,440" stroke-width="2.2" stroke="#7d776c" />
+      <path d="M 472,345 L 472,392 M 730,345 L 730,392 M 478,440 L 478,535 M 725,440 L 725,535" stroke-width="2.2" stroke="#7d776c" />
+      
+      <path d="M 495,432 C 490,365 540,308 602,308 C 668,308 714,362 710,432 C 708,478 665,502 602,502 C 540,502 498,478 495,432 Z" stroke-width="3.6" />
+      
+      <path d="M 512,468 Q 558,464 602,468 Q 648,472 693,468" stroke-width="2.4" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="arrow-2-3">
+    <text x="797.5" y="346" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">很多年</text>
+    <path d="M 763,366 L 807,366 L 807,356 L 831,373 L 807,390 L 807,380 L 763,380 Z" fill="#e39a4c" filter="url(#crayon-fill)" />
+    <path d="M 763,366 L 807,366 L 807,356 L 831,373 L 807,390 L 807,380 L 763,380 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#wobble-line)" />
+  </g>
+
+  
+  
+  
+  <g id="panel-3">
+    
+    <rect x="840" y="106" width="310" height="44" rx="16" fill="#f3e5c8" filter="url(#crayon-fill)" />
+    <rect x="840" y="106" width="310" height="44" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobble-line)" />
+    <text x="995" y="135" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">③ 洞頂塌下來，變成滲穴</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 842,345 L 892,345 C 884,385 885,435 895,468 C 910,498 950,506 985,506 C 1020,506 1058,496 1072,466 C 1082,435 1080,385 1068,345 L 1148,345 L 1148,535 L 842,535 Z" fill="#d7d4cb" />
+      
+      <path d="M 842,268 L 902,268 L 892,345 L 842,345 Z" fill="#c79263" />
+      <path d="M 1060,268 L 1148,268 L 1148,345 L 1068,345 Z" fill="#c79263" />
+      
+      <rect x="842" y="246" width="62" height="22" fill="#88b85c" />
+      <rect x="1058" y="246" width="90" height="22" fill="#88b85c" />
+
+      
+      <path d="M 902,248 C 888,315 882,415 895,468 C 910,498 950,506 985,506 C 1020,506 1058,496 1072,466 C 1084,415 1074,315 1060,248 Z" fill="#695f55" />
+      
+      <path d="M 904,474 Q 985,468 1066,474 C 1052,498 1020,506 985,506 C 950,506 916,498 904,474 Z" fill="#57a3d6" />
+      
+      <ellipse cx="945" cy="462" rx="28" ry="15" fill="#c79263" />
+      <ellipse cx="1018" cy="465" rx="32" ry="16" fill="#c79263" />
+      <ellipse cx="980" cy="472" rx="26" ry="14" fill="#b8b3a6" />
+      <path d="M 926,454 Q 945,444 964,454" stroke="#88b85c" stroke-width="7" fill="none" />
+      <path d="M 998,456 Q 1018,447 1038,456" stroke="#88b85c" stroke-width="7" fill="none" />
+    </g>
+
+    
+    <g transform="translate(1062, 245) rotate(-18)">
+      <use href="#cute-house" transform="translate(-34, 0)" />
+    </g>
+
+    
+    <g filter="url(#wobble-line)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 902,246 L 842,246 L 842,535 L 1148,535 L 1148,246 L 1060,246" stroke-width="4" />
+      
+      <path d="M 842,268 L 900,268 M 1062,268 L 1148,268" stroke-width="3.2" />
+      <path d="M 856,246 L 861,238 L 866,246 M 880,246 L 884,239 L 888,246 M 1118,246 L 1123,238 L 1128,246" stroke-width="2.8" />
+      
+      <path d="M 842,345 L 892,345 M 1068,345 L 1148,345" stroke-width="3.5" />
+      
+      <path d="M 842,392 L 887,392 M 1075,392 L 1148,392" stroke-width="2.2" stroke="#7d776c" />
+      <path d="M 842,440 L 890,440 M 1074,440 L 1148,440" stroke-width="2.2" stroke="#7d776c" />
+      <path d="M 866,345 L 866,392 M 1110,345 L 1110,392 M 868,440 L 868,535 M 1115,440 L 1115,535" stroke-width="2.2" stroke="#7d776c" />
+      
+      <path d="M 902,246 C 888,315 882,415 895,468 C 910,498 950,506 985,506 C 1020,506 1058,496 1072,466 C 1084,415 1074,315 1060,246" stroke-width="3.8" />
+      
+      <path d="M 902,246 Q 981,226 1060,246" stroke-width="2.8" stroke-dasharray="6,5" />
+      
+      <path d="M 918,464 C 924,448 962,448 970,464" stroke-width="2.6" />
+      <path d="M 990,466 C 998,450 1038,450 1046,466" stroke-width="2.6" />
+      <path d="M 956,474 C 964,460 1002,460 1008,474" stroke-width="2.6" />
+      
+      <circle cx="916" cy="378" r="5" fill="#c79263" stroke-width="2.4" />
+      <circle cx="1048" cy="364" r="4.5" fill="#c79263" stroke-width="2.4" />
+      <path d="M 916,352 L 916,367 M 1048,338 L 1048,353" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#wobble-line)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round">
+      <path d="M 981,322 L 981,368" />
+      <polyline points="973,359 981,369 989,359" />
+    </g>
+    <rect x="893" y="282" width="176" height="38" rx="13" fill="#fff9ed" filter="url(#crayon-fill)" />
+    <rect x="893" y="282" width="176" height="38" rx="13" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#wobble-line)" />
+    <text x="981" y="307" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">滲穴（sinkhole）</text>
+  </g>
+</svg>

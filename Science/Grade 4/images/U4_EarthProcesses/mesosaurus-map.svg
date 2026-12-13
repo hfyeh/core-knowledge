@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paperTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35   0 0 0 0 0.28   0 0 0 0 0.20  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="handDrawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="5" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolorFill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="9" result="paintNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <pattern id="orangeHatch" width="14" height="14" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#f7a04b" fill-opacity="0.72" />
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#d95d18" stroke-width="4.5" />
+    </pattern>
+
+    
+    <path id="southAmericaPath" d="M 118,52 C 146,46 186,62 214,92 C 244,116 278,138 280,168 C 282,196 256,225 245,255 C 234,284 214,305 198,325 C 182,350 172,395 162,438 C 154,446 142,442 138,426 C 132,385 130,330 124,280 C 118,240 92,208 86,178 C 80,148 96,105 104,76 C 108,62 112,54 118,52 Z" />
+    <clipPath id="clipSA">
+      <use href="#southAmericaPath" />
+    </clipPath>
+
+    
+    <path id="africaPath" d="M 548,48 C 588,42 642,48 686,58 C 702,64 708,82 716,108 C 728,138 754,164 756,184 C 758,204 732,226 718,255 C 704,285 698,325 680,364 C 664,398 648,428 632,432 C 616,434 606,404 598,368 C 590,332 592,290 586,254 C 582,232 566,222 542,222 C 516,222 496,204 496,174 C 496,142 512,96 528,68 C 534,56 540,50 548,48 Z" />
+    <clipPath id="clipAF">
+      <use href="#africaPath" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#d8c7a8" filter="url(#paperTexture)" />
+
+  
+  <g id="mapSection">
+    
+    <rect x="28" y="22" width="754" height="442" rx="22" fill="#cae3f4" filter="url(#watercolorFill)" />
+    
+    <path d="M 245,35 C 340,28 465,30 530,45 C 510,130 520,235 585,310 C 595,380 570,450 520,458 C 390,462 240,458 185,445 C 195,355 245,270 265,175 C 275,115 240,65 245,35 Z" fill="#b4d7ef" opacity="0.65" filter="url(#watercolorFill)" />
+
+    
+    <g stroke="#6fa2c7" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7" filter="url(#handDrawn)">
+      <path d="M 305,138 Q 318,131 331,138 T 357,138" />
+      <path d="M 455,148 Q 468,141 481,148 T 507,148" />
+      <path d="M 285,180 Q 298,173 311,180 T 337,180" />
+      <path d="M 510,285 Q 523,278 536,285 T 562,285" />
+      <path d="M 275,332 Q 288,325 301,332 T 327,332" />
+      <path d="M 480,348 Q 493,341 506,348 T 532,348" />
+    </g>
+
+    
+    <use href="#southAmericaPath" transform="translate(3, 3)" fill="#e7c68e" filter="url(#watercolorFill)" />
+    
+    <g clip-path="url(#clipSA)" filter="url(#handDrawn)">
+      <path d="M 182,238 C 215,232 252,240 262,262 C 266,288 238,316 204,324 C 186,320 176,275 182,238 Z" fill="url(#orangeHatch)" stroke="#c85314" stroke-width="3" />
+    </g>
+    
+    <use href="#southAmericaPath" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#handDrawn)" />
+
+    
+    <use href="#africaPath" transform="translate(-3, 3)" fill="#dfd096" filter="url(#watercolorFill)" />
+    
+    <g clip-path="url(#clipAF)" filter="url(#handDrawn)">
+      <path d="M 584,312 C 618,308 648,322 656,356 C 660,394 646,432 624,436 C 602,434 582,368 584,312 Z" fill="url(#orangeHatch)" stroke="#c85314" stroke-width="3" />
+    </g>
+    
+    <use href="#africaPath" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#handDrawn)" />
+
+    
+    <rect x="28" y="22" width="754" height="442" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#handDrawn)" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawn)">
+      <line x1="276" y1="226" x2="562" y2="226" stroke-dasharray="12 9" />
+      <polyline points="286,216 268,226 286,236" />
+      <polyline points="552,216 570,226 552,236" />
+    </g>
+
+    
+    <g id="swimmingMesosaurus">
+      
+      <g stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#handDrawn)">
+        <path d="M 326,286 Q 318,282 312,288" />
+        <path d="M 332,298 Q 322,296 316,302" />
+        <path d="M 380,308 Q 402,312 424,307" />
+      </g>
+      
+      <g filter="url(#handDrawn)">
+        
+        <path d="M 334,292 C 348,285 362,294 376,288 C 392,281 412,280 426,284 L 448,283 L 448,287 L 428,289 L 446,292 L 424,293 C 410,295 392,295 376,294 C 360,298 346,294 334,292 Z" fill="#88ab75" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+        
+        <path d="M 386,294 L 381,303 M 414,294 L 409,303" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+        
+        <circle cx="427" cy="286" r="2" fill="#4a3b2f" />
+      </g>
+      
+      <text x="466" y="294" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="34" font-weight="800" fill="#4a3b2f" text-anchor="middle">？</text>
+    </g>
+
+    
+    <g stroke="#4a3b2f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawn)">
+      
+      <path d="M 298,396 Q 254,376 226,292" />
+      <polyline points="220,305 225,288 237,300" />
+      
+      <path d="M 532,396 Q 574,386 610,368" />
+      <polyline points="597,364 613,366 604,380" />
+    </g>
+
+    
+    
+    <rect x="260" y="54" width="264" height="44" rx="16" fill="#f4faff" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawn)" />
+    <text x="392" y="83" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">大西洋（Atlantic Ocean）</text>
+
+    
+    <rect x="114" y="132" width="116" height="44" rx="15" fill="#fffcf4" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawn)" />
+    <text x="172" y="162" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">南美洲</text>
+
+    
+    <rect x="574" y="114" width="96" height="44" rx="15" fill="#fffcf4" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawn)" />
+    <text x="622" y="144" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">非洲</text>
+
+    
+    <rect x="342" y="176" width="154" height="36" rx="13" fill="#eef7fd" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawn)" />
+    <text x="419" y="201" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">約 5,000 英里</text>
+
+    
+    <rect x="298" y="382" width="234" height="46" rx="16" fill="#fffcf4" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawn)" />
+    <text x="415" y="412" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f" text-anchor="middle">發現中龍化石的地方</text>
+  </g>
+
+  
+  <g id="mesosaurusSection">
+    
+    <rect x="802" y="22" width="370" height="442" rx="22" fill="#f7eed9" stroke="#4a3b2f" stroke-width="4" filter="url(#handDrawn)" />
+
+    
+    <g id="mesosaurusIllustration">
+      
+      <g transform="translate(3, 3)" filter="url(#watercolorFill)">
+        
+        <path d="M 830,176 L 902,168 C 918,158 944,154 976,156 C 1004,158 1026,166 1048,176 C 1076,188 1106,196 1126,178 C 1138,166 1144,144 1152,126 C 1146,152 1138,180 1120,196 C 1096,214 1064,202 1036,188 C 1014,182 992,184 968,184 C 942,184 918,182 902,178 L 832,182 Z" fill="#88ab75" />
+        
+        <path d="M 902,180 L 834,193 L 836,198 L 906,186 Z" fill="#9dbc8b" />
+        
+        <path d="M 914,179 C 942,183 980,183 1014,179 C 986,186 942,186 914,179 Z" fill="#efe4c4" />
+        
+        <path d="M 924,180 L 916,204 L 906,210 M 916,204 L 915,213 M 916,204 L 924,211" stroke="#88ab75" stroke-width="6" stroke-linecap="round" />
+        <path d="M 1004,180 L 998,205 L 988,211 M 998,205 L 997,214 M 998,205 L 1006,212" stroke="#88ab75" stroke-width="6" stroke-linecap="round" />
+      </g>
+
+      
+      <g stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" filter="url(#handDrawn)">
+        
+        <line x1="838" y1="181" x2="837" y2="188" />
+        <line x1="846" y1="180" x2="845" y2="187" />
+        <line x1="854" y1="179" x2="853" y2="186" />
+        <line x1="862" y1="179" x2="861" y2="186" />
+        <line x1="870" y1="178" x2="869" y2="185" />
+        <line x1="878" y1="177" x2="877" y2="184" />
+        <line x1="886" y1="177" x2="885" y2="184" />
+        <line x1="894" y1="176" x2="893" y2="183" />
+        
+        <line x1="841" y1="192" x2="840" y2="185" />
+        <line x1="849" y1="191" x2="848" y2="184" />
+        <line x1="857" y1="190" x2="856" y2="183" />
+        <line x1="865" y1="189" x2="864" y2="182" />
+        <line x1="873" y1="188" x2="872" y2="181" />
+        <line x1="881" y1="187" x2="880" y2="180" />
+        <line x1="889" y1="186" x2="888" y2="179" />
+      </g>
+
+      
+      <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawn)">
+        
+        <path d="M 830,176 L 902,168 C 918,158 944,154 976,156 C 1004,158 1026,166 1048,176 C 1076,188 1106,196 1126,178 C 1138,166 1144,144 1152,126 C 1146,152 1138,180 1120,196 C 1096,214 1064,202 1036,188 C 1014,182 992,184 968,184 C 942,184 918,182 902,178 L 832,182 Z" />
+        
+        <path d="M 902,180 L 834,193 L 836,198 L 906,186" />
+        
+        <path d="M 924,182 L 916,204 L 906,210 M 916,204 L 915,213 M 916,204 L 924,211" />
+        
+        <path d="M 1004,182 L 998,205 L 988,211 M 998,205 L 997,214 M 998,205 L 1006,212" />
+        
+        <circle cx="910" cy="171" r="3" fill="#4a3b2f" />
+      </g>
+    </g>
+
+    
+    <g stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawn)">
+      
+      <line x1="830" y1="268" x2="830" y2="290" />
+      <line x1="1148" y1="268" x2="1148" y2="290" />
+      
+      <line x1="830" y1="279" x2="928" y2="279" />
+      <polyline points="842,272 830,279 842,286" />
+      
+      <line x1="1050" y1="279" x2="1148" y2="279" />
+      <polyline points="1136,272 1148,279 1136,286" />
+    </g>
+    <text x="989" y="286" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">約 1 公尺</text>
+
+    
+    <rect x="824" y="324" width="326" height="114" rx="18" fill="#fffcf4" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawn)" />
+    <text x="987" y="368" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f" text-anchor="middle">中龍（Mesosaurus）：</text>
+    <text x="987" y="408" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f" text-anchor="middle">生活在淡水湖裡的小爬行動物</text>
+  </g>
+
+  
+  <g id="bottomQuestion">
+    <rect x="190" y="482" width="820" height="58" rx="20" fill="#f7e2b8" stroke="#4a3b2f" stroke-width="4" filter="url(#handDrawn)" />
+    <text x="600" y="520" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="27" font-weight="800" fill="#4a3b2f" text-anchor="middle">為什麼同一種化石會在兩個大陸上？</text>
+  </g>
+</svg>

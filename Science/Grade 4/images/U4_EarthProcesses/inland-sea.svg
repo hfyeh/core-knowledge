@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="12" result="paperNoise" />
+      <feDiffuseLighting in="paperNoise" lighting-color="#fffdf8" surfaceScale="1.1" result="paperLight">
+        <feDistantLight azimuth="45" elevation="68" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="paperLight" mode="multiply" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobble-fine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="19" result="fineNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fineNoise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35
+                                           0 0 0 0 0.25
+                                           0 0 0 0 0.15
+                                           0 0 0 0.12 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+
+    
+    <path id="na-outline" d="
+      M 2,18
+      L 11,9 L 22,15 L 28,11 L 40,8 L 50,11 L 46,17
+      L 44,27 L 49,32 L 55,29 L 54,19
+      L 58,14 L 69,19 L 72,26 L 66,30 L 69,32 L 62,36
+      L 59,41 L 56,47 L 53,52
+      L 55,60 L 54,65 L 51,64 L 50,57
+      L 45,56 L 39,57 L 35,61 L 35,67 L 38,72
+      L 42,72 L 44,68 L 47,69 L 46,74
+      L 49,78 L 53,83 L 56,86 L 54,88 L 49,84 L 44,79 L 38,75
+      L 32,71 L 27,65 L 23,58 L 20,51
+      L 23,60 L 24,64 L 22,64 L 19,56 L 17,49
+      L 15,43 L 14,36 L 15,30 L 13,24 L 10,20
+      L 7,21 L 4,23
+      Z" />
+
+    
+    <clipPath id="clip-na-left">
+      <use href="#na-outline" transform="translate(42, 82) scale(5.1, 4.75)" />
+    </clipPath>
+
+    
+    <clipPath id="clip-na-right">
+      <use href="#na-outline" transform="translate(675, 120) scale(3.9, 3.65)" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#wobble)">
+    <path d="M 325,58 Q 600,63 875,57" fill="none" stroke="#d9a85b" stroke-width="6" stroke-linecap="round" opacity="0.65" />
+    <path d="M 330,60 Q 600,64 870,59" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <text x="600" y="47" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+    7,500 萬年前，北美洲中間是一片海
+  </text>
+
+  
+  
+  
+
+  
+  <g filter="url(#wobble)">
+    <rect x="44" y="74" width="188" height="42" rx="18" ry="18" fill="#e8dec8" />
+    <rect x="40" y="70" width="188" height="42" rx="18" ry="18" fill="#fffdf6" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="134" y="99" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">
+    7,500 萬年前
+  </text>
+
+  
+  <g filter="url(#wobble)">
+    
+    <use href="#na-outline" transform="translate(46, 85) scale(5.1, 4.75)" fill="#c99242" opacity="0.45" />
+
+    <g clip-path="url(#clip-na-left)" filter="url(#crayon-grain)">
+      
+      <rect x="40" y="80" width="390" height="440" fill="#dca95a" />
+      
+      <path d="M 50,125 Q 130,195 165,310 L 145,390 L 50,210 Z" fill="#cfa052" opacity="0.55" />
+      <path d="M 275,135 Q 360,175 415,220 L 330,400 L 250,285 Z" fill="#cfa052" opacity="0.55" />
+
+      
+      <path d="M 150,145 Q 160,205 174,265 Q 194,320 222,374 L 288,358 Q 268,312 248,260 Q 232,195 220,122 Z" fill="#88c9ed" opacity="0.65" />
+      <path d="M 154,148 Q 164,205 178,265 Q 198,320 226,372 L 283,354 Q 264,312 244,260 Q 228,195 216,125 Z" fill="#66b5e3" />
+
+      
+      <path d="M 154,148 Q 164,205 178,265 Q 198,320 226,372" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 216,125 Q 228,195 244,260 Q 264,312 283,354" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+      
+      <path d="M 172,158 Q 186,154 200,158 Q 212,162 222,158" fill="none" stroke="#d8f0fc" stroke-width="2" stroke-linecap="round" />
+      <path d="M 168,192 Q 180,188 192,192" fill="none" stroke="#3c89ba" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 215,244 Q 229,240 242,244" fill="none" stroke="#d8f0fc" stroke-width="2" stroke-linecap="round" />
+      <path d="M 192,312 Q 206,308 220,312" fill="none" stroke="#d8f0fc" stroke-width="2" stroke-linecap="round" />
+      <path d="M 225,356 Q 243,352 262,356" fill="none" stroke="#3c89ba" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    
+    <use href="#na-outline" transform="translate(42, 82) scale(5.1, 4.75)" fill="none" stroke="#4a3b2f" stroke-width="0.78" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#wobble-fine)">
+    
+    <g transform="translate(206, 168)">
+      <path d="M -10,0 Q -2,-7 8,0 Q -2,7 -10,0 Z" fill="#ff9f68" stroke="#4a3b2f" stroke-width="2" />
+      <polygon points="-10,0 -15,-4.5 -15,4.5" fill="#ff9f68" stroke="#4a3b2f" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="3.5" cy="-1.2" r="1.3" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(196, 206)">
+      
+      <path d="M 12,-2.5 Q 21,-5 24,-1.5" fill="none" stroke="#e07a5f" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 13,1.5 Q 22,1 25,4.5" fill="none" stroke="#e07a5f" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 11,5.5 Q 19,7.5 21,10" fill="none" stroke="#e07a5f" stroke-width="2.4" stroke-linecap="round" />
+      
+      <circle cx="0" cy="0" r="14" fill="#f2c57c" stroke="#4a3b2f" stroke-width="2.4" />
+      <path d="M 0,0 C 1.8,-3.5 6,-2.5 6,1 C 6,6 -1,8 -5,4.5 C -10.5,0 -8,-9.5 -1,-11.5 C 8,-13 14,-5 13,3.5" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      
+      <line x1="0" y1="-7" x2="0" y2="-13" stroke="#4a3b2f" stroke-width="1.4" />
+      <line x1="-7" y1="0" x2="-13" y2="0" stroke="#4a3b2f" stroke-width="1.4" />
+      <line x1="0" y1="7" x2="0" y2="13" stroke="#4a3b2f" stroke-width="1.4" />
+    </g>
+
+    
+    <g transform="translate(216, 274)">
+      
+      <path d="M -15,4 Q -22,13 -13,15 Q -9,11 -9,5" fill="#4d9078" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 8,5 Q 5,15 14,17 Q 18,12 14,5" fill="#4d9078" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 7,-4 Q 4,-12 12,-13 Q 14,-8 12,-4" fill="#4d9078" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+      
+      <path d="M -38,-5 Q -26,-12 -13,-4 Q 2,2.5 18,-4 Q 28,-8 37,-2.5 Q 30,2.5 22,2.5 Q 29,5 34,7 Q 23,9.5 15,6 Q -2,11 -15,3.5 Q -27,-3.5 -38,-5 Z" fill="#5fad92" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+      
+      <path d="M -10,-2 Q -3,0 3,-2" fill="none" stroke="#3b7a64" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 7,-2.5 Q 13,-3.5 18,-2.5" fill="none" stroke="#3b7a64" stroke-width="1.8" stroke-linecap="round" />
+      
+      <circle cx="25" cy="-3" r="2" fill="#4a3b2f" />
+      <circle cx="25.6" cy="-3.6" r="0.6" fill="#ffffff" />
+      <path d="M 28,0.5 Q 31,1.8 33.5,0" fill="none" stroke="#4a3b2f" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(208, 326)">
+      <path d="M 10,0 Q 2,-7 -8,0 Q 2,7 10,0 Z" fill="#ffd166" stroke="#4a3b2f" stroke-width="2" />
+      <polygon points="10,0 15,-4.5 15,4.5" fill="#ffd166" stroke="#4a3b2f" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="-3.5" cy="-1.2" r="1.3" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(252, 342)">
+      <path d="M -10,0 Q -2,-6.5 8,0 Q -2,6.5 -10,0 Z" fill="#ff9f68" stroke="#4a3b2f" stroke-width="2" />
+      <polygon points="-10,0 -15,-4.5 -15,4.5" fill="#ff9f68" stroke="#4a3b2f" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="3.5" cy="-1.2" r="1.3" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#wobble)">
+    
+    <rect x="92" y="232" width="60" height="32" rx="11" ry="11" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <rect x="280" y="246" width="60" height="32" rx="11" ry="11" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <rect x="26" y="454" width="276" height="40" rx="14" ry="14" fill="#e8dec8" />
+    <rect x="22" y="450" width="276" height="40" rx="14" ry="14" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 196,450 Q 214,412 226,368" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <polygon points="228,360 220,371 232,372" fill="#4a3b2f" />
+  </g>
+
+  
+  <text x="122" y="254" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+    陸地
+  </text>
+  <text x="310" y="268" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+    陸地
+  </text>
+  
+  <text x="196" y="235" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#2d2219">
+    菊石
+  </text>
+  <text x="224" y="303" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#2d2219">
+    滄龍
+  </text>
+  
+  <text x="160" y="476" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">
+    內陸海（Western Interior Seaway）
+  </text>
+
+  
+  <text x="68" y="346" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#3a6b8c">
+    太平洋
+  </text>
+  <text x="412" y="304" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#3a6b8c">
+    大西洋
+  </text>
+  <text x="262" y="394" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#3a6b8c">
+    墨西哥灣
+  </text>
+
+  
+  
+  
+  <g filter="url(#wobble)">
+    <path d="M 488,274 L 578,274 L 578,261 L 610,282 L 578,303 L 578,290 L 488,290 Z" fill="#f4c977" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+  </g>
+  <text x="548" y="248" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">
+    7,500 萬年
+  </text>
+
+  
+  
+  
+
+  
+  <g filter="url(#wobble)">
+    <rect x="692" y="74" width="120" height="42" rx="18" ry="18" fill="#e8dec8" />
+    <rect x="688" y="70" width="120" height="42" rx="18" ry="18" fill="#fffdf6" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="748" y="99" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">
+    現在
+  </text>
+
+  
+  <g filter="url(#wobble)">
+    
+    <use href="#na-outline" transform="translate(678, 123) scale(3.9, 3.65)" fill="#8ab867" opacity="0.45" />
+
+    <g clip-path="url(#clip-na-right)" filter="url(#crayon-grain)">
+      
+      <rect x="670" y="115" width="320" height="340" fill="#abd187" />
+      <path d="M 695,165 Q 815,200 945,205 L 895,365 L 745,295 Z" fill="#9bc474" opacity="0.45" />
+
+      
+      <polygon points="768,240.5 802,240.5 802,259 768,259" fill="#f38b3c" />
+      
+      <polygon points="802,254 827,254 827,268 802,268" fill="#f38b3c" />
+    </g>
+
+    
+    <g filter="url(#wobble-fine)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 731,240.5 L 834,240.5 L 848,248 L 868,250 L 902,236 L 914,242" stroke-width="1.5" />
+      
+      <path d="M 741,299 L 782,304 L 803,322 L 815,325" stroke-width="1.5" />
+
+      
+      
+      <line x1="752" y1="240.5" x2="752" y2="282" stroke-width="1.1" opacity="0.75" />
+      <line x1="768" y1="240.5" x2="768" y2="299" stroke-width="1.2" opacity="0.8" />
+      <line x1="785" y1="259" x2="785" y2="304" stroke-width="1.1" opacity="0.75" />
+      <line x1="802" y1="240.5" x2="802" y2="318" stroke-width="1.2" opacity="0.8" />
+      <line x1="827" y1="240.5" x2="827" y2="322" stroke-width="1.2" opacity="0.8" />
+      <line x1="846" y1="248" x2="846" y2="315" stroke-width="1.1" opacity="0.75" />
+      <line x1="864" y1="250" x2="864" y2="312" stroke-width="1.1" opacity="0.75" />
+      <line x1="882" y1="244" x2="882" y2="305" stroke-width="1.1" opacity="0.75" />
+
+      
+      <line x1="731" y1="254" x2="752" y2="254" stroke-width="1.1" opacity="0.75" />
+      <line x1="802" y1="254" x2="827" y2="254" stroke-width="1.2" opacity="0.8" />
+      <line x1="768" y1="259" x2="802" y2="259" stroke-width="1.2" opacity="0.8" />
+      <line x1="730" y1="268" x2="875" y2="268" stroke-width="1.1" opacity="0.75" />
+      <line x1="752" y1="281" x2="890" y2="281" stroke-width="1.1" opacity="0.75" />
+      <line x1="768" y1="294" x2="884" y2="294" stroke-width="1.1" opacity="0.75" />
+      <line x1="827" y1="308" x2="878" y2="308" stroke-width="1.1" opacity="0.75" />
+
+      
+      <polygon points="768,240.5 802,240.5 802,259 768,259" stroke-width="2" />
+      <polygon points="802,254 827,254 827,268 802,268" stroke-width="2" />
+    </g>
+
+    
+    <use href="#na-outline" transform="translate(675, 120) scale(3.9, 3.65)" fill="none" stroke="#4a3b2f" stroke-width="0.98" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#wobble-fine)">
+    
+    <g transform="translate(784, 218)">
+      <line x1="0" y1="11" x2="0" y2="23" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="11.5" fill="#e5d9c3" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 0,0 C 1.4,-2.8 4.8,-2.2 4.8,1 C 4.8,5 -1,6.5 -4.2,3.8 C -8.8,0 -6.5,-8 -1,-9.2 C 6.5,-10.5 11,-4 10.5,2.8" fill="none" stroke="#6e5d4f" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="0" y1="-5.5" x2="0" y2="-10.5" stroke="#6e5d4f" stroke-width="1.2" />
+      <line x1="-5.5" y1="0" x2="-10.5" y2="0" stroke="#6e5d4f" stroke-width="1.2" />
+    </g>
+
+    
+    <g transform="translate(848, 240)">
+      <line x1="-9" y1="8" x2="-21" y2="19" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="11.5" fill="#e5d9c3" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 0,0 C 1.4,-2.8 4.8,-2.2 4.8,1 C 4.8,5 -1,6.5 -4.2,3.8 C -8.8,0 -6.5,-8 -1,-9.2 C 6.5,-10.5 11,-4 10.5,2.8" fill="none" stroke="#6e5d4f" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="0" y1="-5.5" x2="0" y2="-10.5" stroke="#6e5d4f" stroke-width="1.2" />
+      <line x1="-5.5" y1="0" x2="-10.5" y2="0" stroke="#6e5d4f" stroke-width="1.2" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#wobble)">
+    
+    <rect x="630" y="216" width="98" height="33" rx="11" ry="11" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 728,236 L 768,249" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="769" cy="249" r="3" fill="#4a3b2f" />
+
+    
+    <rect x="944" y="214" width="118" height="33" rx="11" ry="11" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 944,235 L 827,261" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="826" cy="261" r="3" fill="#4a3b2f" />
+
+    
+    <rect x="948" y="346" width="228" height="40" rx="14" ry="14" fill="#e8dec8" />
+    <rect x="944" y="342" width="228" height="40" rx="14" ry="14" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <path d="M 962,342 Q 912,302 858,252" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+    <polygon points="853,247 864,251 856,258" fill="#4a3b2f" />
+    
+    <path d="M 944,358 Q 852,326 792,233" fill="none" stroke="#4a3b2f" stroke-width="2.1" stroke-dasharray="5,4" stroke-linecap="round" />
+    <polygon points="788,227 798,233 790,238" fill="#4a3b2f" />
+  </g>
+
+  
+  <text x="679" y="238" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17.5" font-weight="800" fill="#4a3b2f">
+    蒙大拿州
+  </text>
+  <text x="1003" y="236" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17.5" font-weight="800" fill="#4a3b2f">
+    南達科他州
+  </text>
+  <text x="1058" y="368" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17.5" font-weight="800" fill="#d95d1e">
+    在這裡找到海洋生物化石
+  </text>
+
+  
+  <text x="694" y="318" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#3a6b8c">
+    太平洋
+  </text>
+  <text x="978" y="294" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#3a6b8c">
+    大西洋
+  </text>
+  <text x="840" y="352" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="700" fill="#3a6b8c">
+    墨西哥灣
+  </text>
+
+  
+  
+  
+  <g filter="url(#wobble)">
+    <rect x="114" y="532" width="976" height="46" rx="16" ry="16" fill="#e8dec8" />
+    <rect x="110" y="528" width="976" height="46" rx="16" ry="16" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="598" y="558" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+    海裡生物死後沉入海底變成沉積岩中的化石，所以現在離海很遠的內陸州也找得到海洋化石！
+  </text>
+</svg>

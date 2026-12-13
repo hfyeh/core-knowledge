@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="海嘯檢測儀怎麼發出警報圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="4" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.045 0" in="noise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="9" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="15" result="brushNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="brushNoise" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="wobblyFill" />
+      <feColorMatrix in="brushNoise" type="matrix" values="0 0 0 0 0.98  0 0 0 0 0.96  0 0 0 0 0.91  0 0 0 0.16 0" result="paperLight" />
+      <feComposite in="paperLight" in2="wobblyFill" operator="atop" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 48 276 Q 92 269, 136 276 T 224 276 T 312 276 T 400 276 T 488 276 T 576 276 T 664 276 T 756 276 L 682 524 L 48 524 Z" fill="#9cd0e3" />
+    
+    <path d="M 50 375 Q 220 368, 390 378 T 722 374 L 682 524 L 50 524 Z" fill="#7ebad1" opacity="0.72" />
+    
+    <path d="M 48 522 L 682 522 L 758 275 L 975 268 L 1152 172 L 1152 564 L 48 564 Z" fill="#e5cfa9" />
+    
+    <path d="M 50 536 L 692 536 L 768 292 L 980 284 L 1152 192 L 1152 564 L 50 564 Z" fill="#d8bc8e" opacity="0.65" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 48 275 Q 92 267, 136 275 T 224 275 T 312 275 T 400 275 T 488 275 T 576 275 T 664 275 T 756 275" stroke-width="4" />
+    
+    <path d="M 145 302 Q 175 297, 205 302" stroke-width="2.5" opacity="0.6" />
+    <path d="M 385 306 Q 420 300, 455 306" stroke-width="2.5" opacity="0.6" />
+    <path d="M 545 298 Q 580 293, 615 298" stroke-width="2.5" opacity="0.6" />
+    
+    <path d="M 48 522 L 682 522 L 758 275 L 975 268 L 1152 172" stroke-width="4.2" />
+    
+    <path d="M 48 275 L 48 564 L 1152 564 L 1152 172" stroke-width="3.5" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="234" y="507" width="82" height="14" rx="5" fill="#7c6f64" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <path d="M 244 507 L 250 474 L 300 474 L 306 507 Z" fill="#eb8258" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 258 474 A 17 15 0 0 1 292 474 Z" fill="#f6c945" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <path d="M 222 486 Q 216 494, 222 502" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 212 480 Q 204 494, 212 508" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke-linecap="round">
+    
+    <line x1="275" y1="450" x2="275" y2="318" stroke="#fff7d6" stroke-width="3.5" stroke-dasharray="7 7" />
+    
+    <path d="M 257 444 Q 275 433, 293 444" stroke="#4a3b2f" stroke-width="5.5" />
+    <path d="M 257 444 Q 275 433, 293 444" stroke="#fff4b8" stroke-width="2.5" />
+
+    <path d="M 251 416 Q 275 402, 299 416" stroke="#4a3b2f" stroke-width="5.5" />
+    <path d="M 251 416 Q 275 402, 299 416" stroke="#fff4b8" stroke-width="2.5" />
+
+    <path d="M 245 386 Q 275 370, 305 386" stroke="#4a3b2f" stroke-width="5.5" />
+    <path d="M 245 386 Q 275 370, 305 386" stroke="#fff4b8" stroke-width="2.5" />
+
+    <path d="M 250 356 Q 275 342, 300 356" stroke="#4a3b2f" stroke-width="5.5" />
+    <path d="M 250 356 Q 275 342, 300 356" stroke="#fff4b8" stroke-width="2.5" />
+
+    <path d="M 256 328 Q 275 316, 294 328" stroke="#4a3b2f" stroke-width="5.5" />
+    <path d="M 256 328 Q 275 316, 294 328" stroke="#fff4b8" stroke-width="2.5" />
+
+    
+    <path d="M 266 322 L 275 309 L 284 322" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="266" y="294" width="18" height="13" rx="4" fill="#d97742" stroke="#4a3b2f" stroke-width="3" />
+    
+    <ellipse cx="275" cy="274" rx="31" ry="22" fill="#f7cb45" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <path d="M 246 268 Q 275 274, 304 268 L 302 279 Q 275 285, 248 279 Z" fill="#eb8258" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <path d="M 261 253 L 267 224 L 283 224 L 289 253" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <line x1="264" y1="239" x2="286" y2="239" stroke="#4a3b2f" stroke-width="3" />
+    
+    <line x1="275" y1="224" x2="275" y2="186" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    <circle cx="275" cy="183" r="5" fill="#eb8258" stroke="#4a3b2f" stroke-width="3" />
+    
+    <path d="M 234 277 Q 252 283, 275 280 Q 298 283, 316 277" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#e05a2b" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="295,192 372,148 363,166 434,124 425,142 496,105" stroke-width="4.2" />
+    <polyline points="481,102 498,104 491,119" stroke-width="4.2" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <g transform="rotate(-14 568 82)">
+      <rect x="498" y="64" width="44" height="26" rx="3" fill="#68b5e8" stroke="#4a3b2f" stroke-width="3.5" />
+      <line x1="520" y1="64" x2="520" y2="90" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="498" y1="77" x2="542" y2="77" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <rect x="594" y="64" width="44" height="26" rx="3" fill="#68b5e8" stroke="#4a3b2f" stroke-width="3.5" />
+      <line x1="616" y1="64" x2="616" y2="90" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="594" y1="77" x2="638" y2="77" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <line x1="542" y1="77" x2="550" y2="77" stroke="#4a3b2f" stroke-width="3.5" />
+      <line x1="586" y1="77" x2="594" y2="77" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <rect x="550" y="57" width="36" height="40" rx="8" fill="#f6cf57" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="561" cy="74" r="2.3" fill="#4a3b2f" />
+      <circle cx="575" cy="74" r="2.3" fill="#4a3b2f" />
+      <path d="M 563 82 Q 568 87, 573 82" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      
+      <path d="M 556 97 Q 568 111, 580 97" fill="#e2e8f0" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="568" y1="104" x2="568" y2="112" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#e05a2b" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="632,112 695,144 699,130 752,158 755,146 786,167" stroke-width="4.2" />
+    <polyline points="771,168 788,168 781,153" stroke-width="4.2" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 784 166 Q 795 178, 804 164" fill="#e2e8f0" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="795" y1="173" x2="795" y2="188" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="780" y="198" width="100" height="71" rx="3" fill="#faeddc" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <polygon points="770,198 830,164 890,198" fill="#de6e44" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+    
+    <rect x="794" y="214" width="22" height="20" rx="3" fill="#9cd0e3" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="844" y="214" width="22" height="20" rx="3" fill="#9cd0e3" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="820" y="236" width="20" height="33" rx="2" fill="#c68642" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <line x1="910" y1="268" x2="910" y2="208" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    
+    <polygon points="902,202 934,187 934,219 902,208" fill="#e05a2b" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="895" y="200" width="9" height="10" rx="2" fill="#f7cb45" stroke="#4a3b2f" stroke-width="3" />
+    
+    <path d="M 943 193 Q 951 203, 943 213" fill="none" stroke="#e05a2b" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 953 187 Q 964 203, 953 219" fill="none" stroke="#e05a2b" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 963 181 Q 977 203, 963 225" fill="none" stroke="#e05a2b" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <path d="M 1018 242 L 1114 190" fill="none" stroke="#e05a2b" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" />
+    <polyline points="1101,188 1116,189 1109,202" fill="none" stroke="#e05a2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g transform="translate(1055, 198)">
+      
+      <rect x="-17" y="-22" width="11" height="16" rx="4" fill="#eb8258" stroke="#4a3b2f" stroke-width="3" transform="rotate(-15 -12 -14)" />
+      
+      <polyline points="-3,-4 -13,8 -22,10" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="3,-4 13,3 19,-6" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M -7,-24 L 6,-26 L 9,-4 L -6,-3 Z" fill="#4aa3a1" stroke="#4a3b2f" stroke-width="3.3" stroke-linejoin="round" />
+      
+      <polyline points="-5,-20 -15,-12 -11,-4" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="6,-21 16,-25 21,-33" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <circle cx="1" cy="-36" r="10.5" fill="#d4956a" stroke="#4a3b2f" stroke-width="3.3" />
+      
+      <path d="M -9 -37 A 10.5 10.5 0 0 1 11 -39 Q 5 -43, -2 -41 Q -7 -40, -9 -37 Z" fill="#3b2f2f" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <circle cx="5" cy="-36" r="1.8" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <line x1="224" y1="176" x2="255" y2="212" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="58" y="150" width="166" height="48" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <line x1="345" y1="478" x2="313" y2="490" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="345" y="438" width="256" height="68" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="444" y="24" width="114" height="40" rx="15" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="780" y="112" width="114" height="42" rx="15" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <line x1="992" y1="118" x2="964" y2="172" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <rect x="954" y="44" width="206" height="74" rx="18" fill="#fff9db" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <circle cx="212" cy="385" r="21" fill="#f7cb45" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="382" cy="116" r="21" fill="#f7cb45" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="716" cy="116" r="21" fill="#f7cb45" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="916" cy="154" r="21" fill="#f7cb45" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f" font-weight="700">
+    
+    <text x="48" y="54" font-size="30" letter-spacing="1">海嘯檢測儀怎麼發出警報</text>
+
+    
+    <text x="68" y="260" font-size="20">海面</text>
+    <text x="74" y="398" font-size="22">深海</text>
+    <text x="74" y="508" font-size="20">海底</text>
+
+    
+    <text x="141" y="182" font-size="20" text-anchor="middle">浮標（buoy）</text>
+
+    
+    <text x="473" y="466" font-size="19" text-anchor="middle">海底感測器：</text>
+    <text x="473" y="493" font-size="19" text-anchor="middle">量海水的高低變化</text>
+
+    
+    <text x="501" y="51" font-size="20" text-anchor="middle">人造衛星</text>
+
+    
+    <text x="837" y="140" font-size="20" text-anchor="middle">預警中心</text>
+
+    
+    <text x="1057" y="75" font-size="20" text-anchor="middle">發出警報：</text>
+    <text x="1057" y="104" font-size="21" text-anchor="middle">往高處跑！</text>
+
+    
+    <text x="212" y="394" font-size="24" text-anchor="middle">①</text>
+    <text x="382" y="125" font-size="24" text-anchor="middle">②</text>
+    <text x="716" y="125" font-size="24" text-anchor="middle">③</text>
+    <text x="916" y="163" font-size="24" text-anchor="middle">④</text>
+  </g>
+</svg>

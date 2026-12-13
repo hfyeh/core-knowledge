@@ -1,0 +1,438 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" role="img" aria-label="火山口湖是怎麼形成的動畫說明圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.045 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="11" result="crayon" />
+      <feDisplacementMap in="SourceGraphic" in2="crayon" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="clip-magma-chamber">
+      <path d="M 442,442 C 434,394 502,368 600,368 C 698,368 766,394 758,442 C 750,484 688,498 600,498 C 512,498 450,484 442,442 Z" />
+    </clipPath>
+
+    
+    <clipPath id="clip-conduit">
+      <rect x="582" y="122" width="36" height="252" rx="6" />
+    </clipPath>
+
+    
+    <clipPath id="clip-caldera-basin">
+      <path d="M 435,225 L 474,292 L 726,292 L 765,225 Z" />
+    </clipPath>
+
+    
+    <clipPath id="clip-collapse-zone">
+      <path d="M 435,115 L 765,115 L 765,375 L 435,375 Z" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+      font-weight: 700;
+    }
+
+    /* 12 秒一輪循環，每一段動作結束後停留約 0.5 秒 */
+    /* 0-3s (0%-25%): 階段① 岩漿庫裝滿岩漿 */
+    /* 3-6s (25%-50%): 階段② 猛烈噴發，岩漿庫被掏空 */
+    /* 6-8s (50%-66.7%): 階段③ 山頂塌下去，形成大凹洞 */
+    /* 8-11s (66.7%-91.7%): 階段④ 積水變成火山口湖 */
+    /* 11-12s (91.7%-100%): 停住後重來 */
+
+    @keyframes title-1 {
+      0%, 24.2% { opacity: 1; }
+      25.2%, 100% { opacity: 0; }
+    }
+    @keyframes title-2 {
+      0%, 24.2% { opacity: 0; }
+      25.2%, 49.2% { opacity: 1; }
+      50.2%, 100% { opacity: 0; }
+    }
+    @keyframes title-3 {
+      0%, 49.2% { opacity: 0; }
+      50.2%, 65.8% { opacity: 1; }
+      66.8%, 100% { opacity: 0; }
+    }
+    @keyframes title-4 {
+      0%, 65.8% { opacity: 0; }
+      66.8%, 100% { opacity: 1; }
+    }
+
+    /* 岩漿庫內橘紅色岩漿高度變化 */
+    @keyframes magma-drain {
+      0%, 25% { transform: translateY(0px); }
+      45.8%, 100% { transform: translateY(108px); }
+    }
+
+    /* 岩漿在階段①的微幅滾動呼吸感 */
+    @keyframes magma-glow {
+      0%, 100% { opacity: 0.92; }
+      12.5% { opacity: 1; }
+      25% { opacity: 0.9; }
+    }
+
+    /* 火山通道岩漿噴湧與排空 */
+    @keyframes conduit-flow {
+      0%, 24% { transform: translateY(155px); opacity: 0.95; }
+      28%, 43% { transform: translateY(0px); opacity: 1; }
+      46.5%, 100% { transform: translateY(245px); opacity: 0; }
+    }
+
+    /* 火山灰雲噴發（3-6秒） */
+    @keyframes ash-erupt {
+      0%, 24.5% { opacity: 0; transform: translateY(28px) scale(0.55); }
+      29% { opacity: 1; transform: translateY(0px) scale(1); }
+      44% { opacity: 1; transform: translateY(-10px) scale(1.06); }
+      48%, 100% { opacity: 0; transform: translateY(-18px) scale(1.1); }
+    }
+
+    /* 熔岩碎塊噴飛（3-6秒） */
+    @keyframes lava-debris {
+      0%, 25% { opacity: 0; transform: translateY(22px) scale(0.6); }
+      30% { opacity: 1; transform: translateY(-6px) scale(1); }
+      38% { opacity: 1; transform: translateY(4px) scale(1.02); }
+      44% { opacity: 0.9; transform: translateY(-4px) scale(0.98); }
+      47.5%, 100% { opacity: 0; transform: translateY(16px) scale(0.7); }
+    }
+
+    /* 山頂整塊往下塌陷（6-8秒） */
+    @keyframes summit-collapse {
+      0%, 50% { transform: translateY(0px); }
+      62.5%, 100% { transform: translateY(120px); }
+    }
+
+    /* 原本山頂虛線輪廓與塌陷箭頭 */
+    @keyframes collapse-guides {
+      0%, 50% { opacity: 0; }
+      53%, 66.7% { opacity: 1; }
+      72%, 100% { opacity: 0.45; }
+    }
+
+    /* 藍色湖水慢慢升高（8-11秒） */
+    @keyframes lake-rise {
+      0%, 66.7% { transform: translateY(56px); opacity: 0; }
+      68.5% { transform: translateY(50px); opacity: 1; }
+      82%, 100% { transform: translateY(0px); opacity: 1; }
+    }
+
+    /* 湖中央巫師島冒出 */
+    @keyframes island-emerge {
+      0%, 72% { transform: translateY(62px); opacity: 0; }
+      74% { transform: translateY(52px); opacity: 1; }
+      84.5%, 100% { transform: translateY(0px); opacity: 1; }
+    }
+
+    /* 火山口周圍長出樹木 */
+    @keyframes trees-grow {
+      0%, 76.5% { transform: scale(0); opacity: 0; }
+      87.5%, 100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* 階段④專屬標籤與右上角註記 */
+    @keyframes stage4-notes {
+      0%, 80% { opacity: 0; }
+      84.5%, 100% { opacity: 1; }
+    }
+
+    .anim-title-1 { animation: title-1 12s infinite both; }
+    .anim-title-2 { animation: title-2 12s infinite both; }
+    .anim-title-3 { animation: title-3 12s infinite both; }
+    .anim-title-4 { animation: title-4 12s infinite both; }
+    .anim-magma-level { animation: magma-drain 12s ease-in-out infinite both; }
+    .anim-magma-core { animation: magma-glow 12s ease-in-out infinite both; }
+    .anim-conduit { animation: conduit-flow 12s ease-in-out infinite both; }
+    .anim-ash {
+      transform-origin: 600px 120px;
+      animation: ash-erupt 12s ease-out infinite both;
+    }
+    .anim-debris {
+      transform-origin: 600px 118px;
+      animation: lava-debris 12s ease-in-out infinite both;
+    }
+    .anim-summit { animation: summit-collapse 12s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite both; }
+    .anim-guides { animation: collapse-guides 12s ease-in-out infinite both; }
+    .anim-lake { animation: lake-rise 12s ease-out infinite both; }
+    .anim-island { animation: island-emerge 12s ease-out infinite both; }
+    .anim-tree-left {
+      transform-origin: 392px 264px;
+      animation: trees-grow 12s cubic-bezier(0.34, 1.4, 0.64, 1) infinite both;
+    }
+    .anim-tree-right {
+      transform-origin: 808px 264px;
+      animation: trees-grow 12s cubic-bezier(0.34, 1.4, 0.64, 1) infinite both;
+    }
+    .anim-stage4-notes { animation: stage4-notes 12s ease-out infinite both; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g class="anim-ash" opacity="0">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 552,118 C 516,112 500,82 526,64 C 522,38 558,22 586,34 C 606,18 644,24 654,48 C 684,54 690,88 662,106 C 652,120 622,124 600,122 C 578,124 562,122 552,118 Z" fill="#9c958e" />
+      <path d="M 544,96 C 534,76 554,58 576,64 C 590,48 622,52 630,70 C 652,74 654,98 634,108 L 558,108 Z" fill="#b8b1a9" />
+      <path d="M 488,92 C 468,86 464,64 484,56 C 492,42 516,46 520,62 C 534,70 526,90 506,92 Z" fill="#a8a19a" />
+      <path d="M 676,88 C 662,78 668,58 688,56 C 698,42 722,48 724,66 C 740,74 732,94 710,94 Z" fill="#a8a19a" />
+    </g>
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 550,116 C 514,110 498,80 524,62 C 520,36 556,20 584,32 C 604,16 642,22 652,46 C 682,52 688,86 660,104 C 650,118 620,122 598,120" />
+      <path d="M 554,84 C 566,72 586,74 594,84" />
+      <path d="M 612,76 C 624,66 642,70 646,82" />
+      <path d="M 486,90 C 466,84 462,62 482,54 C 490,40 514,44 518,60" />
+      <path d="M 678,86 C 664,76 670,56 690,54 C 700,40 724,46 726,64" />
+    </g>
+  </g>
+
+  
+  <g class="anim-debris" opacity="0">
+    <g filter="url(#crayon-fill)">
+      <ellipse cx="534" cy="48" rx="10" ry="7" transform="rotate(-25 534 48)" fill="#eb5e28" />
+      <ellipse cx="668" cy="44" rx="11" ry="7" transform="rotate(22 668 44)" fill="#eb5e28" />
+      <ellipse cx="496" cy="74" rx="8" ry="6" transform="rotate(-35 496 74)" fill="#f49d37" />
+      <ellipse cx="708" cy="70" rx="8" ry="6" transform="rotate(30 708 70)" fill="#f49d37" />
+      <circle cx="574" cy="22" r="6" fill="#eb5e28" />
+      <circle cx="628" cy="20" r="6" fill="#f49d37" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round">
+      <ellipse cx="534" cy="48" rx="10" ry="7" transform="rotate(-25 534 48)" />
+      <ellipse cx="668" cy="44" rx="11" ry="7" transform="rotate(22 668 44)" />
+      <path d="M 556,102 Q 542,74 534,54" />
+      <path d="M 642,102 Q 656,72 668,50" />
+      <path d="M 588,98 Q 580,58 574,28" />
+      <path d="M 612,98 Q 620,56 628,26" />
+    </g>
+  </g>
+
+  
+  <g id="volcano-body">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 272,346 L 928,346 C 932,410 924,485 914,516 L 286,516 C 276,485 268,410 272,346 Z" fill="#d9b382" />
+      
+      <path d="M 282,422 Q 440,414 600,424 Q 760,434 920,418 L 914,516 L 286,516 Z" fill="#c79a63" />
+
+      
+      <path d="M 435,225 L 765,225 L 726,292 L 474,292 Z" fill="#8f6244" />
+
+      
+      <path d="M 268,348 L 434,224 L 475,292 L 725,292 L 766,224 L 932,348 Z" fill="#b87d56" />
+      
+      <path d="M 600,292 L 725,292 L 766,224 L 932,348 L 600,348 Z" fill="#a36945" />
+    </g>
+
+    
+    <g clip-path="url(#clip-collapse-zone)">
+      <g class="anim-summit" transform="translate(0, 120)">
+        <g filter="url(#crayon-fill)">
+          <path d="M 433,226 L 564,117 L 600,126 L 636,117 L 767,226 Z" fill="#b87d56" />
+          <path d="M 600,126 L 636,117 L 767,226 L 600,226 Z" fill="#a36945" />
+        </g>
+        <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 435,225 L 565,118 L 600,126 L 635,118 L 765,225" />
+          
+          <path d="M 522,175 L 548,154" stroke-width="3" />
+          <path d="M 662,158 L 694,184" stroke-width="3" />
+        </g>
+      </g>
+    </g>
+
+    
+    
+    <path d="M 442,442 C 434,394 502,368 600,368 C 698,368 766,394 758,442 C 750,484 688,498 600,498 C 512,498 450,484 442,442 Z" fill="#5c4335" filter="url(#crayon-fill)" />
+
+    
+    <g clip-path="url(#clip-conduit)">
+      <g class="anim-conduit" transform="translate(0, 245)" opacity="0">
+        <rect x="580" y="120" width="40" height="260" fill="#eb5e28" filter="url(#crayon-fill)" />
+        <rect x="591" y="120" width="18" height="260" fill="#f49d37" />
+      </g>
+    </g>
+
+    
+    <g clip-path="url(#clip-magma-chamber)">
+      <g class="anim-magma-level" transform="translate(0, 92)">
+        <g class="anim-magma-core" filter="url(#crayon-fill)">
+          
+          <path d="M 430,375 Q 515,365 600,374 Q 685,383 770,372 L 770,515 L 430,515 Z" fill="#eb5e28" />
+          
+          <ellipse cx="600" cy="436" rx="115" ry="38" fill="#f49d37" />
+          <ellipse cx="555" cy="422" rx="45" ry="14" fill="#f9c74f" opacity="0.7" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g clip-path="url(#clip-caldera-basin)">
+      
+      <g class="anim-lake" transform="translate(0, 0)">
+        <g filter="url(#crayon-fill)">
+          <rect x="430" y="242" width="340" height="58" fill="#5da9c9" />
+          <rect x="430" y="264" width="340" height="36" fill="#468faf" />
+        </g>
+        
+        <g filter="url(#hand-ink)" fill="none" stroke-linecap="round">
+          <path d="M 442,243 Q 520,240 600,243 Q 680,246 758,243" stroke="#4a3b2f" stroke-width="3.5" />
+          <path d="M 476,256 Q 502,253 524,256" stroke="#bce3f2" stroke-width="3" />
+          <path d="M 632,258 Q 664,255 696,258" stroke="#bce3f2" stroke-width="3" />
+          <path d="M 594,274 Q 626,271 654,274" stroke="#bce3f2" stroke-width="2.5" />
+        </g>
+      </g>
+
+      
+      <g class="anim-island" transform="translate(0, 0)">
+        <g filter="url(#crayon-fill)">
+          <path d="M 498,292 L 538,225 L 552,225 L 592,292 Z" fill="#9c6442" />
+          
+          <path d="M 518,256 Q 534,244 546,254 Q 560,246 572,258 L 580,272 L 510,272 Z" fill="#6a994e" />
+        </g>
+        <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 514,264 L 538,225 L 552,225 L 576,264" />
+          <path d="M 538,225 Q 545,229 552,225" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 435,225 L 270,346 L 286,516 L 914,516 L 930,346 L 765,225" stroke-width="4.5" />
+      
+      <path d="M 272,346 L 445,346" stroke-width="3.5" />
+      <path d="M 755,346 L 928,346" stroke-width="3.5" />
+      
+      <path d="M 435,225 L 474,292 L 726,292 L 765,225" stroke-width="4" />
+      
+      <path d="M 442,442 C 434,394 502,368 600,368 C 698,368 766,394 758,442 C 750,484 688,498 600,498 C 512,498 450,484 442,442 Z" stroke-width="4.5" />
+      
+      <path d="M 314,392 Q 368,388 416,396" stroke-width="3" />
+      <path d="M 304,458 Q 362,464 412,454" stroke-width="3" />
+      <path d="M 786,394 Q 842,386 894,394" stroke-width="3" />
+      <path d="M 790,460 Q 846,454 896,462" stroke-width="3" />
+    </g>
+
+    
+    
+    <g class="anim-tree-left" transform="scale(1)">
+      <g filter="url(#crayon-fill)">
+        <rect x="364" y="256" width="8" height="22" fill="#6b4c35" />
+        <path d="M 348,260 L 368,224 L 388,260 Z" fill="#6a994e" />
+        <path d="M 352,242 L 368,212 L 384,242 Z" fill="#7fb060" />
+
+        <rect x="404" y="232" width="8" height="20" fill="#6b4c35" />
+        <path d="M 390,236 L 408,202 L 426,236 Z" fill="#52793c" />
+        <path d="M 394,220 L 408,192 L 422,220 Z" fill="#6a994e" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 368,260 L 368,278" />
+        <path d="M 348,260 L 368,224 L 388,260 Z" />
+        <path d="M 408,236 L 408,252" />
+        <path d="M 390,236 L 408,202 L 426,236 Z" />
+      </g>
+    </g>
+
+    
+    <g class="anim-tree-right" transform="scale(1)">
+      <g filter="url(#crayon-fill)">
+        <rect x="788" y="232" width="8" height="20" fill="#6b4c35" />
+        <path d="M 774,236 L 792,202 L 810,236 Z" fill="#6a994e" />
+        <path d="M 778,220 L 792,192 L 806,220 Z" fill="#7fb060" />
+
+        <rect x="828" y="256" width="8" height="22" fill="#6b4c35" />
+        <path d="M 812,260 L 832,224 L 852,260 Z" fill="#52793c" />
+        <path d="M 816,242 L 832,212 L 848,242 Z" fill="#6a994e" />
+      </g>
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 792,236 L 792,252" />
+        <path d="M 774,236 L 792,202 L 810,236 Z" />
+        <path d="M 832,260 L 832,278" />
+        <path d="M 812,260 L 832,224 L 852,260 Z" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g class="anim-guides" opacity="1">
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 435,225 L 565,118 L 600,126 L 635,118 L 765,225" stroke-width="3.5" stroke-dasharray="9 7" />
+      
+      <path d="M 548,158 L 548,202 M 538,192 L 548,204 L 558,192" stroke-width="3.8" />
+      <path d="M 600,150 L 600,206 M 590,196 L 600,208 L 610,196" stroke-width="4" />
+      <path d="M 652,158 L 652,202 M 642,192 L 652,204 L 662,192" stroke-width="3.8" />
+    </g>
+    
+    <text x="600" y="106" text-anchor="middle" font-size="18" class="label-text">山頂塌陷</text>
+  </g>
+
+  
+
+  
+  <g id="stage-title-box">
+    <rect x="42" y="22" width="510" height="56" rx="18" fill="#f5ead2" filter="url(#crayon-fill)" />
+    <rect x="42" y="22" width="510" height="56" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+    
+    <text x="68" y="59" font-size="26" class="label-text anim-title-1" opacity="0">① 岩漿庫裝滿岩漿</text>
+    <text x="68" y="59" font-size="26" class="label-text anim-title-2" opacity="0">② 猛烈噴發，岩漿庫被掏空</text>
+    <text x="68" y="59" font-size="26" class="label-text anim-title-3" opacity="0">③ 山頂塌下去，形成大凹洞</text>
+    <text x="68" y="59" font-size="26" class="label-text anim-title-4" opacity="1">④ 積水變成火山口湖</text>
+  </g>
+
+  
+  <g class="anim-stage4-notes" opacity="1">
+    <rect x="782" y="24" width="376" height="52" rx="16" fill="#f5ead2" filter="url(#crayon-fill)" />
+    <rect x="782" y="24" width="376" height="52" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="970" y="56" text-anchor="middle" font-size="18.5" class="label-text">奧勒岡州火山口湖：約 7,700 年前</text>
+  </g>
+
+  
+  <g id="label-magma-chamber">
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 910,440 L 764,440" />
+      <path d="M 776,431 L 762,440 L 776,449" />
+    </g>
+    <rect x="910" y="414" width="256" height="52" rx="16" fill="#f5ead2" filter="url(#crayon-fill)" />
+    <rect x="910" y="414" width="256" height="52" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="1038" y="446" text-anchor="middle" font-size="18" class="label-text">岩漿庫（magma chamber）</text>
+  </g>
+
+  
+  <g class="anim-stage4-notes" opacity="1">
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 284,186 L 474,256" />
+      <path d="M 460,259 L 476,257 L 467,244" />
+    </g>
+    <rect x="34" y="156" width="250" height="52" rx="16" fill="#f5ead2" filter="url(#crayon-fill)" />
+    <rect x="34" y="156" width="250" height="52" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="159" y="188" text-anchor="middle" font-size="18" class="label-text">火山口湖（caldera lake）</text>
+  </g>
+
+  
+  <g class="anim-stage4-notes" opacity="1">
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 910,164 L 558,226" />
+      <path d="M 569,216 L 556,226 L 572,232" />
+    </g>
+    <rect x="910" y="136" width="256" height="52" rx="16" fill="#f5ead2" filter="url(#crayon-fill)" />
+    <rect x="910" y="136" width="256" height="52" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="1038" y="168" text-anchor="middle" font-size="18" class="label-text">巫師島（Wizard Island）</text>
+  </g>
+</svg>

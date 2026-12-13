@@ -1,0 +1,560 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="4" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="9" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="17" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="gauge-clip">
+      <rect x="69" y="156" width="26" height="275" rx="13" />
+      <circle cx="82" cy="436" r="24" />
+    </clipPath>
+
+    <style>
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        fill: #4a3b2f;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      /* 9 秒完整循環：
+         0% - 50% (0.0s - 4.5s): 推擠、邊緣卡住彎曲、能量累積升高
+         50% - 55.5% (4.5s - 5.0s): 停頓 0.5 秒呈現最大張力
+         55.5% - 60% (5.0s - 5.4s): 突然滑動！道路與籬笆錯開回直、能量驟降、地面震動
+         60% - 65.5% (5.4s - 5.9s): 停頓 0.5 秒
+         63.3% - 94.4% (5.7s - 8.5s): 地震波同心圓向外擴散、電線晃動
+         94.4% - 100% (8.5s - 9.0s): 停頓 0.5 秒後回到起點
+      */
+
+      #quake-shake-group {
+        animation: groundShake 9s infinite ease-in-out;
+      }
+
+      @keyframes groundShake {
+        0%, 55% { transform: translate(0px, 0px); }
+        56% { transform: translate(-7px, 3px); }
+        57% { transform: translate(7px, -3px); }
+        58% { transform: translate(-6px, -2px); }
+        59% { transform: translate(6px, 3px); }
+        60% { transform: translate(-4px, -2px); }
+        61% { transform: translate(3px, 2px); }
+        62% { transform: translate(-2px, -1px); }
+        63%, 100% { transform: translate(0px, 0px); }
+      }
+
+      #arrow-left {
+        animation: pulseArrowLeft 9s infinite ease-in-out;
+      }
+      #arrow-right {
+        animation: pulseArrowRight 9s infinite ease-in-out;
+      }
+
+      @keyframes pulseArrowLeft {
+        0%, 55%, 100% { transform: translateY(0px); opacity: 1; }
+        25% { transform: translateY(-6px); opacity: 1; }
+        50% { transform: translateY(-9px); opacity: 1; }
+        60%, 94% { transform: translateY(0px); opacity: 0.72; }
+      }
+
+      @keyframes pulseArrowRight {
+        0%, 55%, 100% { transform: translateY(0px); opacity: 1; }
+        25% { transform: translateY(6px); opacity: 1; }
+        50% { transform: translateY(9px); opacity: 1; }
+        60%, 94% { transform: translateY(0px); opacity: 0.72; }
+      }
+
+      /* 斷層卡住應力熱區光暈 */
+      #fault-lock-glow {
+        animation: lockStressGlow 9s infinite ease-in-out;
+      }
+
+      @keyframes lockStressGlow {
+        0%, 60%, 100% { opacity: 0.12; }
+        30% { opacity: 0.55; }
+        50%, 55.5% { opacity: 0.92; }
+      }
+
+      /* 能量累積溫度計液柱 */
+      #energy-mercury {
+        animation: energyFill 9s infinite ease-in-out;
+      }
+      #energy-bulb {
+        animation: energyColor 9s infinite ease-in-out;
+      }
+
+      @keyframes energyFill {
+        0% { y: 392px; height: 48px; fill: #7fb865; }
+        25% { y: 275px; height: 165px; fill: #e8a838; }
+        50%, 55.5% { y: 164px; height: 276px; fill: #d94638; }
+        60%, 94.4% { y: 398px; height: 42px; fill: #7fb865; }
+        100% { y: 392px; height: 48px; fill: #7fb865; }
+      }
+
+      @keyframes energyColor {
+        0% { fill: #7fb865; }
+        25% { fill: #e8a838; }
+        50%, 55.5% { fill: #d94638; }
+        60%, 94.4% { fill: #7fb865; }
+        100% { fill: #7fb865; }
+      }
+
+      /* 標籤顯示時序 */
+      #label-stuck {
+        animation: labelStuckAnim 9s infinite ease-in-out;
+      }
+
+      @keyframes labelStuckAnim {
+        0%, 55.5% { opacity: 1; }
+        58%, 92% { opacity: 0.35; }
+        96%, 100% { opacity: 1; }
+      }
+
+      #label-energy {
+        animation: labelEnergyAnim 9s infinite ease-in-out;
+      }
+
+      @keyframes labelEnergyAnim {
+        0%, 55.5% { opacity: 1; }
+        59%, 93% { opacity: 0.35; }
+        96%, 100% { opacity: 1; }
+      }
+
+      #label-slip {
+        animation: labelSlipAnim 9s infinite ease-out;
+      }
+
+      @keyframes labelSlipAnim {
+        0%, 54.5% { opacity: 0; }
+        56.5%, 94% { opacity: 1; }
+        98%, 100% { opacity: 0; }
+      }
+
+      #label-wave {
+        animation: labelWaveAnim 9s infinite ease-out;
+      }
+
+      @keyframes labelWaveAnim {
+        0%, 60% { opacity: 0; }
+        63%, 94% { opacity: 1; }
+        98%, 100% { opacity: 0; }
+      }
+
+      /* 地震波同心圓擴散動畫 */
+      #wave-ring-1 {
+        animation: wavePulse1 9s infinite ease-out;
+      }
+      #wave-ring-2 {
+        animation: wavePulse2 9s infinite ease-out;
+      }
+      #wave-ring-3 {
+        animation: wavePulse3 9s infinite ease-out;
+      }
+
+      @keyframes wavePulse1 {
+        0%, 59% { rx: 22px; ry: 12px; opacity: 0; }
+        62% { rx: 45px; ry: 25px; opacity: 0.92; }
+        78% { rx: 195px; ry: 108px; opacity: 0.55; }
+        92% { rx: 310px; ry: 170px; opacity: 0; }
+        100% { rx: 22px; ry: 12px; opacity: 0; }
+      }
+
+      @keyframes wavePulse2 {
+        0%, 64% { rx: 22px; ry: 12px; opacity: 0; }
+        67% { rx: 45px; ry: 25px; opacity: 0.92; }
+        83% { rx: 195px; ry: 108px; opacity: 0.55; }
+        95% { rx: 310px; ry: 170px; opacity: 0; }
+        100% { rx: 22px; ry: 12px; opacity: 0; }
+      }
+
+      @keyframes wavePulse3 {
+        0%, 69% { rx: 22px; ry: 12px; opacity: 0; }
+        72% { rx: 45px; ry: 25px; opacity: 0.92; }
+        88% { rx: 195px; ry: 108px; opacity: 0.55; }
+        97% { rx: 310px; ry: 170px; opacity: 0; }
+        100% { rx: 22px; ry: 12px; opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="energy-gauge-panel">
+    <text x="82" y="122" text-anchor="middle" font-size="22" class="label-text">累積的能量</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="69" y="156" width="26" height="275" rx="13" fill="#efe4cf" />
+      <circle cx="82" cy="436" r="24" fill="#efe4cf" />
+    </g>
+
+    
+    <g clip-path="url(#gauge-clip)" filter="url(#crayon-fill)">
+      <rect id="energy-mercury" x="67" y="192" width="30" height="250" fill="#e2623b" />
+    </g>
+    <circle id="energy-bulb" cx="82" cy="436" r="22" fill="#e2623b" filter="url(#crayon-fill)" />
+    
+    <ellipse cx="75" cy="428" rx="5" ry="8" fill="#fbf5e8" opacity="0.55" transform="rotate(-20 75 428)" />
+
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+      <path d="M 69 415 L 69 169 A 13 13 0 0 1 95 169 L 95 415 A 24 24 0 1 1 69 415 Z" stroke-width="4" />
+      <line x1="96" y1="185" x2="108" y2="185" stroke-width="3" />
+      <line x1="96" y1="225" x2="104" y2="225" stroke-width="2.5" />
+      <line x1="96" y1="265" x2="108" y2="265" stroke-width="3" />
+      <line x1="96" y1="305" x2="104" y2="305" stroke-width="2.5" />
+      <line x1="96" y1="345" x2="108" y2="345" stroke-width="3" />
+      <line x1="96" y1="385" x2="104" y2="385" stroke-width="2.5" />
+    </g>
+
+    <text x="116" y="191" font-size="16" class="label-text">高</text>
+    <text x="116" y="351" font-size="16" class="label-text">低</text>
+  </g>
+
+  
+  <g id="quake-shake-group">
+
+    
+    <g id="left-plate-group" transform="translate(0, -36)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-36; 0,-36; 0,-36; 0,-36; 0,0" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+
+      
+      <g filter="url(#crayon-fill)">
+        
+        <polygon points="272,147 610,147 610,435 237,435" fill="#c8d69b" />
+        
+        <polygon points="237,435 610,435 610,464 237,464" fill="#c99663" />
+        
+        <polygon points="237,464 610,464 610,490 237,490" fill="#a87648" />
+        
+        <polygon points="272,147 237,435 237,490 272,202" fill="#b48252" />
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linejoin="round" stroke-linecap="round">
+        <polygon points="270,145 610,145 610,435 235,435" stroke-width="4" />
+        <polyline points="235,435 235,488 610,488 610,435" stroke-width="4" />
+        <polyline points="270,145 270,200 235,488" stroke-width="3.5" />
+        <line x1="236" y1="463" x2="609" y2="463" stroke-width="2.5" stroke-dasharray="10 6" />
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke-linecap="round">
+        <path d="M 248 310 C 370 310, 490 310, 610 310" stroke="#4a3b2f" stroke-width="40">
+          <animate attributeName="d" values="M 248 310 C 370 310, 490 310, 610 310;
+                    M 248 310 C 410 310, 520 346, 610 346;
+                    M 248 310 C 410 310, 520 346, 610 346;
+                    M 248 310 C 370 310, 490 310, 610 310;
+                    M 248 310 C 370 310, 490 310, 610 310;
+                    M 248 310 C 370 310, 490 310, 610 310" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+        <path d="M 248 310 C 370 310, 490 310, 610 310" stroke="#756e68" stroke-width="33">
+          <animate attributeName="d" values="M 248 310 C 370 310, 490 310, 610 310;
+                    M 248 310 C 410 310, 520 346, 610 346;
+                    M 248 310 C 410 310, 520 346, 610 346;
+                    M 248 310 C 370 310, 490 310, 610 310;
+                    M 248 310 C 370 310, 490 310, 610 310;
+                    M 248 310 C 370 310, 490 310, 610 310" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+        
+        <path d="M 254 310 C 370 310, 490 310, 604 310" stroke="#fbf5e8" stroke-width="4" stroke-dasharray="16 14">
+          <animate attributeName="d" values="M 254 310 C 370 310, 490 310, 604 310;
+                    M 254 310 C 410 310, 520 346, 604 346;
+                    M 254 310 C 410 310, 520 346, 604 346;
+                    M 254 310 C 370 310, 490 310, 604 310;
+                    M 254 310 C 370 310, 490 310, 604 310;
+                    M 254 310 C 370 310, 490 310, 604 310" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round">
+        
+        <path d="M 255 251 C 375 251, 495 251, 610 251" fill="none" stroke="#b67b45" stroke-width="6">
+          <animate attributeName="d" values="M 255 251 C 375 251, 495 251, 610 251;
+                    M 255 251 C 415 251, 520 287, 610 287;
+                    M 255 251 C 415 251, 520 287, 610 287;
+                    M 255 251 C 375 251, 495 251, 610 251;
+                    M 255 251 C 375 251, 495 251, 610 251;
+                    M 255 251 C 375 251, 495 251, 610 251" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+        <path d="M 255 251 C 375 251, 495 251, 610 251" fill="none" stroke="#4a3b2f" stroke-width="2.5">
+          <animate attributeName="d" values="M 255 251 C 375 251, 495 251, 610 251;
+                    M 255 251 C 415 251, 520 287, 610 287;
+                    M 255 251 C 415 251, 520 287, 610 287;
+                    M 255 251 C 375 251, 495 251, 610 251;
+                    M 255 251 C 375 251, 495 251, 610 251;
+                    M 255 251 C 375 251, 495 251, 610 251" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+
+        
+        <rect x="281" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8" />
+        <rect x="351" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 238; 238; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+        <rect x="421" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 244; 244; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+        <rect x="491" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 255; 255; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+        <rect x="561" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 268; 268; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+      </g>
+
+      
+      <g id="left-utility-pole" filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round">
+        <ellipse cx="445" cy="212" rx="10" ry="4" fill="#6b5c4c" stroke-width="2.5" />
+        <rect x="440" y="118" width="10" height="94" rx="3" fill="#8b5e3c" stroke-width="3.5" />
+        <rect x="425" y="130" width="40" height="7" rx="2" fill="#8b5e3c" stroke-width="3" />
+        <circle cx="432" cy="127" r="3.5" fill="#e8e2d5" stroke-width="2.2" />
+        <circle cx="458" cy="127" r="3.5" fill="#e8e2d5" stroke-width="2.2" />
+      </g>
+
+      
+      <g id="arrow-left" filter="url(#ink-wobble)">
+        <polygon points="335,342 365,376 348,376 348,416 322,416 322,376 305,376" fill="#e57c3c" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g id="right-plate-group" transform="translate(0, 36)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,36; 0,36; 0,36; 0,36; 0,0" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+
+      
+      <g filter="url(#crayon-fill)">
+        
+        <polygon points="610,147 948,147 983,435 610,435" fill="#bfd08e" />
+        
+        <polygon points="610,435 983,435 983,464 610,464" fill="#c28e5b" />
+        
+        <polygon points="610,464 983,464 983,490 610,490" fill="#9e6d41" />
+        
+        <polygon points="948,147 983,435 983,490 948,202" fill="#ad7b4c" />
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linejoin="round" stroke-linecap="round">
+        <polygon points="610,145 950,145 985,435 610,435" stroke-width="4" />
+        <polyline points="610,435 610,488 985,488 985,435" stroke-width="4" />
+        <polyline points="950,145 950,200 985,488" stroke-width="3.5" />
+        <line x1="611" y1="463" x2="984" y2="463" stroke-width="2.5" stroke-dasharray="10 6" />
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke-linecap="round">
+        <path d="M 610 310 C 730 310, 850 310, 972 310" stroke="#4a3b2f" stroke-width="40">
+          <animate attributeName="d" values="M 610 310 C 730 310, 850 310, 972 310;
+                    M 610 274 C 700 274, 810 310, 972 310;
+                    M 610 274 C 700 274, 810 310, 972 310;
+                    M 610 310 C 730 310, 850 310, 972 310;
+                    M 610 310 C 730 310, 850 310, 972 310;
+                    M 610 310 C 730 310, 850 310, 972 310" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+        <path d="M 610 310 C 730 310, 850 310, 972 310" stroke="#756e68" stroke-width="33">
+          <animate attributeName="d" values="M 610 310 C 730 310, 850 310, 972 310;
+                    M 610 274 C 700 274, 810 310, 972 310;
+                    M 610 274 C 700 274, 810 310, 972 310;
+                    M 610 310 C 730 310, 850 310, 972 310;
+                    M 610 310 C 730 310, 850 310, 972 310;
+                    M 610 310 C 730 310, 850 310, 972 310" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+        
+        <path d="M 616 310 C 730 310, 850 310, 966 310" stroke="#fbf5e8" stroke-width="4" stroke-dasharray="16 14">
+          <animate attributeName="d" values="M 616 310 C 730 310, 850 310, 966 310;
+                    M 616 274 C 700 274, 810 310, 966 310;
+                    M 616 274 C 700 274, 810 310, 966 310;
+                    M 616 310 C 730 310, 850 310, 966 310;
+                    M 616 310 C 730 310, 850 310, 966 310;
+                    M 616 310 C 730 310, 850 310, 966 310" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round">
+        <path d="M 610 251 C 725 251, 845 251, 965 251" fill="none" stroke="#b67b45" stroke-width="6">
+          <animate attributeName="d" values="M 610 251 C 725 251, 845 251, 965 251;
+                    M 610 215 C 700 215, 805 251, 965 251;
+                    M 610 215 C 700 215, 805 251, 965 251;
+                    M 610 251 C 725 251, 845 251, 965 251;
+                    M 610 251 C 725 251, 845 251, 965 251;
+                    M 610 251 C 725 251, 845 251, 965 251" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+        <path d="M 610 251 C 725 251, 845 251, 965 251" fill="none" stroke="#4a3b2f" stroke-width="2.5">
+          <animate attributeName="d" values="M 610 251 C 725 251, 845 251, 965 251;
+                    M 610 215 C 700 215, 805 251, 965 251;
+                    M 610 215 C 700 215, 805 251, 965 251;
+                    M 610 251 C 725 251, 845 251, 965 251;
+                    M 610 251 C 725 251, 845 251, 965 251;
+                    M 610 251 C 725 251, 845 251, 965 251" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </path>
+
+        
+        <rect x="651" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 204; 204; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+        <rect x="721" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 217; 217; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+        <rect x="791" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 228; 228; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+        <rect x="861" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8">
+          <animate attributeName="y" values="236; 234; 234; 236; 236; 236" keyTimes="0; 0.50; 0.555; 0.60; 0.944; 1" dur="9s" repeatCount="indefinite" />
+        </rect>
+        <rect x="931" y="236" width="8" height="26" rx="2" fill="#9c6234" stroke-width="2.8" />
+      </g>
+
+      
+      <g id="right-utility-pole" filter="url(#ink-wobble)" stroke="#4a3b2f" stroke-linecap="round">
+        <ellipse cx="775" cy="212" rx="10" ry="4" fill="#6b5c4c" stroke-width="2.5" />
+        <rect x="770" y="118" width="10" height="94" rx="3" fill="#8b5e3c" stroke-width="3.5" />
+        <rect x="755" y="130" width="40" height="7" rx="2" fill="#8b5e3c" stroke-width="3" />
+        <circle cx="762" cy="127" r="3.5" fill="#e8e2d5" stroke-width="2.2" />
+        <circle cx="788" cy="127" r="3.5" fill="#e8e2d5" stroke-width="2.2" />
+      </g>
+
+      
+      <g id="arrow-right" filter="url(#ink-wobble)">
+        <polygon points="895,232 925,198 908,198 908,158 882,158 882,198 865,198" fill="#4b89a6" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round">
+      
+      <path d="M 432 91 Q 597 134, 762 163">
+        <animate attributeName="d" values="M 432 127 Q 597 156, 762 127;
+                  M 432 91 Q 597 132, 762 163;
+                  M 432 91 Q 597 132, 762 163;
+                  M 432 91 Q 597 100, 762 163;
+                  M 432 91 Q 597 166, 762 163;
+                  M 432 91 Q 597 108, 762 163;
+                  M 432 91 Q 597 156, 762 163;
+                  M 432 91 Q 597 118, 762 163;
+                  M 432 91 Q 597 146, 762 163;
+                  M 432 91 Q 597 134, 762 163;
+                  M 432 127 Q 597 156, 762 127" keyTimes="0; 0.50; 0.555; 0.61; 0.66; 0.71; 0.76; 0.81; 0.86; 0.944; 1" dur="9s" repeatCount="indefinite" />
+      </path>
+      
+      <path d="M 458 91 Q 623 134, 788 163">
+        <animate attributeName="d" values="M 458 127 Q 623 156, 788 127;
+                  M 458 91 Q 623 132, 788 163;
+                  M 458 91 Q 623 132, 788 163;
+                  M 458 91 Q 623 100, 788 163;
+                  M 458 91 Q 623 166, 788 163;
+                  M 458 91 Q 623 108, 788 163;
+                  M 458 91 Q 623 156, 788 163;
+                  M 458 91 Q 623 118, 788 163;
+                  M 458 91 Q 623 146, 788 163;
+                  M 458 91 Q 623 134, 788 163;
+                  M 458 127 Q 623 156, 788 127" keyTimes="0; 0.50; 0.555; 0.61; 0.66; 0.71; 0.76; 0.81; 0.86; 0.944; 1" dur="9s" repeatCount="indefinite" />
+      </path>
+    </g>
+
+    
+    <g id="fault-overlay">
+      
+      <ellipse id="fault-lock-glow" cx="610" cy="295" rx="22" ry="62" fill="#e0533c" opacity="0.25" filter="url(#crayon-fill)" />
+      
+      <line x1="610" y1="108" x2="610" y2="492" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="seismic-waves-group" filter="url(#ink-wobble)" fill="none" stroke-linecap="round">
+      <ellipse id="wave-ring-1" cx="610" cy="310" rx="95" ry="52" stroke="#d94e34" stroke-width="4.5" opacity="0.88" />
+      <ellipse id="wave-ring-2" cx="610" cy="310" rx="165" ry="90" stroke="#e2713b" stroke-width="4" opacity="0.68" />
+      <ellipse id="wave-ring-3" cx="610" cy="310" rx="235" ry="128" stroke="#e89443" stroke-width="3.5" opacity="0.48" />
+    </g>
+
+  </g>
+
+  
+
+  
+  <g id="label-boundary">
+    <g filter="url(#crayon-fill)">
+      <rect x="528" y="24" width="234" height="44" rx="20" fill="#f4e6c8" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="526" y="22" width="234" height="44" rx="20" />
+      
+      <path d="M 632 66 Q 620 86, 613 102" />
+      <polyline points="608,93 612,104 622,98" />
+    </g>
+    <text x="643" y="51" text-anchor="middle" font-size="21" class="label-text">板塊邊界（斷層）</text>
+  </g>
+
+  
+  <g id="label-stuck">
+    <g filter="url(#crayon-fill)">
+      <rect x="492" y="502" width="236" height="44" rx="20" fill="#f6dfc4" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="490" y="500" width="236" height="44" rx="20" />
+      
+      <path d="M 608 500 L 608 456" />
+      <polyline points="601,465 608,454 615,465" />
+    </g>
+    <text x="608" y="529" text-anchor="middle" font-size="21" class="label-text">板塊邊緣卡住</text>
+  </g>
+
+  
+  <g id="label-energy">
+    <g filter="url(#crayon-fill)">
+      <rect x="118" y="232" width="114" height="42" rx="18" fill="#f9dec9" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="116" y="230" width="114" height="42" rx="18" />
+      <line x1="116" y1="251" x2="100" y2="251" />
+      <polyline points="107,245 99,251 107,257" />
+    </g>
+    <text x="173" y="258" text-anchor="middle" font-size="20" class="label-text">能量累積</text>
+  </g>
+
+  
+  <g id="label-slip">
+    <g filter="url(#crayon-fill)">
+      <polygon points="244,50 288,44 316,32 346,44 394,48 386,74 396,98 348,96 318,108 290,95 242,98 254,74" fill="#f7c9b6" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="242,48 286,42 314,30 344,42 392,46 384,72 394,96 346,94 316,106 288,93 240,96 252,72" />
+      
+      <path d="M 392 84 Q 495 112, 594 152" />
+      <polyline points="584,154 596,153 589,142" />
+    </g>
+    <text x="318" y="79" text-anchor="middle" font-size="22" class="label-text" style="fill: #b83227;">突然滑動！</text>
+  </g>
+
+  
+  <g id="label-wave">
+    <g filter="url(#crayon-fill)">
+      <rect x="912" y="502" width="264" height="44" rx="20" fill="#f7dfd0" />
+    </g>
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="910" y="500" width="264" height="44" rx="20" />
+      
+      <path d="M 940 500 Q 890 455, 835 395" />
+      <polyline points="836,406 834,394 846,398" />
+    </g>
+    <text x="1042" y="529" text-anchor="middle" font-size="20" class="label-text">地震波（seismic wave）</text>
+  </g>
+</svg>

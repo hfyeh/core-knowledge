@@ -1,0 +1,401 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="海嘯是怎麼來的？教學動圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paper" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.64  0 0 0 0 0.52  0 0 0 0.08 0" in="paper" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .sub-tag {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .ink-stroke {
+      stroke: #4a3b2f;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#sketch-line);
+    }
+    .ink-thin {
+      stroke: #4a3b2f;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#sketch-line);
+    }
+    .ink-thick {
+      stroke: #4a3b2f;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#sketch-line);
+    }
+    .crayon {
+      filter: url(#crayon-fill);
+    }
+
+    /* 9 秒循環動畫：每段動作後停頓 0.5 秒 */
+    #fault-block {
+      transform-origin: 420px 450px;
+      animation: faultMove 9s ease-in-out infinite;
+    }
+    #fault-arrows {
+      transform-origin: 225px 380px;
+      animation: faultArrowPulse 9s ease-in-out infinite;
+    }
+    #stage1-wave {
+      transform-origin: 225px 315px;
+      animation: stage1Anim 9s ease-in-out infinite;
+    }
+    #stage2-wave {
+      animation: hideStaticStage2 9s linear infinite;
+    }
+    #travel-wave {
+      transform-origin: 225px 315px;
+      animation: travelAnim 9s linear infinite;
+    }
+    #stage2-arrow {
+      animation: stage2ArrowAnim 9s ease-in-out infinite;
+    }
+    #fishing-boat {
+      transform-origin: 460px 315px;
+      animation: boatBob 9s ease-in-out infinite;
+    }
+    #stage3-wave {
+      transform-origin: 760px 315px;
+      animation: stage3Anim 9s ease-in-out infinite;
+    }
+    #stage4-wave {
+      transform-origin: 925px 315px;
+      animation: stage4Anim 9s ease-in-out infinite;
+    }
+    #tree-front {
+      transform-origin: 952px 312px;
+      animation: treeSway 9s ease-in-out infinite;
+    }
+
+    /* 0-1.0s 斷層抬升；1.0-1.5s 停 0.5s；8.0-9.0s 退回 */
+    @keyframes faultMove {
+      0% { transform: translate(0px, 26px); }
+      11.1% { transform: translate(0px, 0px); }
+      88.9% { transform: translate(0px, 0px); }
+      100% { transform: translate(0px, 26px); }
+    }
+
+    @keyframes faultArrowPulse {
+      0% { opacity: 0.25; transform: translate(0px, 12px); }
+      11.1% { opacity: 1; transform: translate(0px, 0px); }
+      16.7% { opacity: 1; transform: translate(0px, 0px); }
+      25% { opacity: 0.35; transform: translate(0px, 0px); }
+      88.9% { opacity: 0.35; transform: translate(0px, 0px); }
+      100% { opacity: 0.25; transform: translate(0px, 12px); }
+    }
+
+    /* 0-1.0s 海面鼓起矮丘；1.0-1.5s 停 0.5s；1.5-2.0s 轉移給移動波 */
+    @keyframes stage1Anim {
+      0% { opacity: 0; transform: scaleY(0.15); }
+      11.1% { opacity: 1; transform: scaleY(1); }
+      16.7% { opacity: 1; transform: scaleY(1); }
+      22.2% { opacity: 0; transform: scaleY(0.2); }
+      100% { opacity: 0; transform: scaleY(0.15); }
+    }
+
+    /* 靜態說明圖用的第②波在播放時隱藏，由移動中的 #travel-wave 取代 */
+    @keyframes hideStaticStage2 {
+      0%, 100% { opacity: 0; }
+    }
+
+    /* 1.5-3.5s 矮寬波快速右移；3.5-4.0s 停 0.5s 銜接淺海變高 */
+    @keyframes travelAnim {
+      0%, 15.5% { opacity: 0; transform: translate(0px, 0px); }
+      17.5% { opacity: 1; transform: translate(0px, 0px); }
+      38.9% { opacity: 1; transform: translate(455px, 0px); }
+      44.4% { opacity: 0; transform: translate(505px, 0px); }
+      100% { opacity: 0; transform: translate(0px, 0px); }
+    }
+
+    @keyframes stage2ArrowAnim {
+      0%, 16% { opacity: 0.3; }
+      22%, 38.9% { opacity: 1; }
+      45%, 100% { opacity: 0.3; }
+    }
+
+    /* 2.3-3.1s 波經過漁船時輕輕抬起一下 */
+    @keyframes boatBob {
+      0%, 23% { transform: translate(0px, 0px) rotate(0deg); }
+      26% { transform: translate(0px, -6px) rotate(-4deg); }
+      28.5% { transform: translate(0px, -13px) rotate(0deg); }
+      31% { transform: translate(0px, -6px) rotate(4deg); }
+      34.5% { transform: translate(0px, 0px) rotate(0deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    /* 4.0-5.5s 進淺海變窄變高；5.5-6.0s 停 0.5s */
+    @keyframes stage3Anim {
+      0%, 38.9% { opacity: 0; transform: translate(-45px, 0px) scale(1.25, 0.25); }
+      44.4% { opacity: 1; transform: translate(-35px, 0px) scale(1.2, 0.35); }
+      61.1% { opacity: 1; transform: translate(0px, 0px) scale(1, 1); }
+      66.7% { opacity: 1; transform: translate(0px, 0px) scale(1, 1); }
+      71.5% { opacity: 0; transform: translate(25px, 0px) scale(0.9, 1.05); }
+      100% { opacity: 0; transform: translate(-45px, 0px) scale(1.25, 0.25); }
+    }
+
+    /* 6.0-7.5s 高水牆衝上岸淹到房子底部；7.5-8.0s 停 0.5s；8.0-9.0s 海水退回 */
+    @keyframes stage4Anim {
+      0%, 65% { opacity: 0; transform: translate(-45px, 12px) scale(0.65, 0.4); }
+      67% { opacity: 0.5; transform: translate(-32px, 6px) scale(0.75, 0.65); }
+      83.3% { opacity: 1; transform: translate(0px, 0px) scale(1, 1); }
+      88.9% { opacity: 1; transform: translate(0px, 0px) scale(1, 1); }
+      98.5% { opacity: 0; transform: translate(-25px, 14px) scale(0.8, 0.25); }
+      100% { opacity: 0; transform: translate(-45px, 12px) scale(0.65, 0.4); }
+    }
+
+    @keyframes treeSway {
+      0%, 68% { transform: rotate(0deg); }
+      78% { transform: rotate(7deg); }
+      88.9% { transform: rotate(5deg); }
+      98.5% { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#d8c8aa" filter="url(#paper-texture)" />
+
+  
+  <text x="44" y="54" class="title-text">海嘯是怎麼來的？</text>
+
+  
+  <g id="ocean-layer">
+    
+    <path class="crayon" d="M 32 316 L 928 316 L 928 465 L 32 465 Z" fill="#84cde0" />
+    
+    <path class="crayon" d="M 32 365 C 240 362, 480 368, 760 365 L 760 465 L 32 465 Z" fill="#67b7cd" opacity="0.65" />
+    
+    <path class="ink-stroke" d="M 32 315 L 926 315" fill="none" />
+
+    
+    <g id="stage1-wave">
+      <path class="crayon" d="M 135 316 Q 225 289 315 316 Z" fill="#9be0f0" />
+      <path class="ink-stroke" d="M 135 315 Q 225 289 315 315" fill="none" />
+      
+      <path class="ink-thin" d="M 225 307 L 225 294 M 218 300 L 225 293 L 232 300" fill="none" />
+    </g>
+
+    
+    <g id="stage2-wave">
+      <path class="crayon" d="M 345 316 Q 460 299 575 316 Z" fill="#9be0f0" />
+      <path class="ink-stroke" d="M 345 315 Q 460 299 575 315" fill="none" />
+    </g>
+
+    
+    <g id="travel-wave" opacity="0">
+      <path class="crayon" d="M 120 316 Q 225 297 330 316 Z" fill="#9be0f0" />
+      <path class="ink-stroke" d="M 120 315 Q 225 297 330 315" fill="none" />
+      <path class="ink-thin" d="M 175 284 L 275 284 M 264 277 L 276 284 L 264 291" fill="none" />
+    </g>
+
+    
+    <g id="stage2-arrow">
+      <path class="ink-stroke" d="M 378 278 L 542 278 M 528 270 L 544 278 L 528 286" fill="none" />
+      <path class="ink-thin" d="M 358 278 L 368 278" fill="none" />
+    </g>
+
+    
+    <g id="stage3-wave">
+      <path class="crayon" d="M 692 316 C 722 314, 738 256, 762 256 C 786 256, 798 314, 828 316 Z" fill="#76c5da" />
+      <path class="crayon" d="M 728 302 C 742 275, 752 260, 762 260 C 772 260, 780 276, 790 302 Z" fill="#aee7f5" />
+      <path class="ink-stroke" d="M 692 315 C 722 314, 738 256, 762 256 C 786 256, 798 314, 828 315" fill="none" />
+      
+      <path class="ink-thin" d="M 762 303 L 762 268 M 755 276 L 762 267 L 769 276" fill="none" />
+      <path class="ink-thin" d="M 788 242 L 826 242 M 817 236 L 827 242 L 817 248" fill="none" />
+    </g>
+  </g>
+
+  
+  <g id="terrain-layer">
+    
+    <g id="left-plate">
+      <path class="crayon" d="M 32 453 L 222 453 L 206 534 L 32 534 Z" fill="#cba06a" />
+      <path class="crayon" d="M 32 486 L 214 486 L 206 534 L 32 534 Z" fill="#b4854e" opacity="0.7" />
+      <path class="ink-thick" d="M 32 452 L 220 452 L 205 533 L 32 533 Z" fill="none" />
+    </g>
+
+    
+    <g id="fault-block">
+      <path class="crayon" d="M 222 425 L 626 416 L 626 534 L 206 534 Z" fill="#d1a670" />
+      <path class="crayon" d="M 214 468 L 626 462 L 626 534 L 206 534 Z" fill="#b4854e" opacity="0.7" />
+      <path class="ink-thick" d="M 205 533 L 220 424 L 625 415" fill="none" />
+      <path class="ink-thick" d="M 205 533 L 625 533" fill="none" />
+    </g>
+
+    
+    <g id="fault-arrows">
+      <path class="ink-thick" d="M 244 410 L 244 358 M 234 370 L 244 356 L 254 370" fill="none" />
+      <path class="ink-stroke" d="M 274 412 L 274 370 M 266 380 L 274 369 L 282 380" fill="none" />
+    </g>
+
+    
+    <g id="coastal-land">
+      
+      <path class="crayon" d="M 622 417 C 725 408, 845 352, 926 316 C 985 312, 1035 308, 1072 303 C 1102 276, 1118 245, 1136 245 C 1152 245, 1162 258, 1170 268 L 1170 534 L 622 534 Z" fill="#d1a670" />
+      
+      <path class="crayon" d="M 622 464 L 1170 464 L 1170 534 L 622 534 Z" fill="#b4854e" opacity="0.7" />
+      
+      <path class="crayon" d="M 926 316 C 985 312, 1035 308, 1072 303 C 1102 276, 1118 245, 1136 245 C 1152 245, 1162 258, 1170 268 L 1170 284 C 1155 274, 1142 262, 1132 262 C 1114 262, 1094 294, 1068 316 L 926 324 Z" fill="#8fb369" />
+      
+      <path class="ink-thick" d="M 622 415 C 725 406, 845 350, 925 315 C 985 311, 1035 307, 1072 302 C 1102 275, 1118 244, 1136 244 C 1152 244, 1162 257, 1170 267 L 1170 533 L 622 533" fill="none" />
+    </g>
+
+    
+    <g id="tree-front">
+      <path class="crayon" d="M 949 313 L 949 282 L 956 282 L 956 313 Z" fill="#84593c" />
+      <path class="ink-thin" d="M 950 313 L 950 282 M 955 313 L 955 282" fill="none" />
+      <circle class="crayon" cx="953" cy="268" r="19" fill="#7da35c" />
+      <circle class="crayon" cx="943" cy="274" r="13" fill="#95ba72" />
+      <path class="ink-stroke" d="M 935 280 C 928 273, 932 260, 941 258 C 945 247, 962 247, 966 258 C 975 261, 976 274, 968 281 C 960 286, 943 286, 935 280 Z" fill="none" />
+    </g>
+
+    
+    <g id="tree-back">
+      <path class="crayon" d="M 1066 303 L 1066 272 L 1073 272 L 1073 303 Z" fill="#84593c" />
+      <path class="ink-thin" d="M 1067 303 L 1067 272 M 1072 303 L 1072 272" fill="none" />
+      <circle class="crayon" cx="1070" cy="257" r="20" fill="#7da35c" />
+      <circle class="crayon" cx="1079" cy="263" r="13" fill="#95ba72" />
+      <path class="ink-stroke" d="M 1052 269 C 1045 262, 1049 249, 1058 247 C 1062 236, 1079 236, 1083 247 C 1092 250, 1093 263, 1085 270 C 1077 275, 1060 275, 1052 269 Z" fill="none" />
+    </g>
+
+    
+    <g id="coastal-house">
+      
+      <rect class="crayon" x="986" y="266" width="62" height="44" rx="2" fill="#f5d68e" />
+      <rect class="ink-stroke" x="985" y="265" width="62" height="44" rx="2" fill="none" />
+      
+      <polygon class="crayon" points="977,267 1017,237 1057,267" fill="#d46340" />
+      <polygon class="ink-stroke" points="976,266 1016,236 1056,266" fill="none" />
+      
+      <rect class="crayon" x="1008" y="284" width="16" height="25" fill="#8f5a3c" />
+      <rect class="ink-thin" x="1008" y="284" width="16" height="25" fill="none" />
+      <rect class="crayon" x="992" y="274" width="11" height="11" fill="#aee7f5" />
+      <rect class="ink-thin" x="992" y="274" width="11" height="11" fill="none" />
+      <rect class="crayon" x="1029" y="274" width="11" height="11" fill="#aee7f5" />
+      <rect class="ink-thin" x="1029" y="274" width="11" height="11" fill="none" />
+    </g>
+
+    
+    <g id="hill-people">
+      
+      <circle class="crayon" cx="1123" cy="215" r="7" fill="#8d5b3c" />
+      <path class="ink-thin" d="M 1116 213 C 1116 205, 1130 205, 1130 213" fill="#3a2a1d" />
+      <circle class="ink-thin" cx="1123" cy="215" r="7" fill="none" />
+      <path class="crayon" d="M 1117 223 L 1129 223 L 1131 238 L 1115 238 Z" fill="#5c8ab8" />
+      <path class="ink-thin" d="M 1117 223 L 1129 223 L 1131 238 L 1115 238 Z" fill="none" />
+      <path class="ink-thin" d="M 1119 238 L 1119 246 M 1127 238 L 1127 246" fill="none" />
+
+      
+      <circle class="crayon" cx="1144" cy="222" r="6" fill="#f2c6a0" />
+      <path class="ink-thin" d="M 1138 220 C 1139 213, 1149 213, 1150 220 M 1150 217 L 1155 221" fill="none" />
+      <circle class="ink-thin" cx="1144" cy="222" r="6" fill="none" />
+      <path class="crayon" d="M 1139 229 L 1149 229 L 1151 241 L 1137 241 Z" fill="#e3854f" />
+      <path class="ink-thin" d="M 1139 229 L 1149 229 L 1151 241 L 1137 241 Z" fill="none" />
+      <path class="ink-thin" d="M 1141 241 L 1141 248 M 1147 241 L 1147 248" fill="none" />
+    </g>
+  </g>
+
+  
+  <g id="fishing-boat">
+    
+    <rect class="crayon" x="447" y="286" width="22" height="14" rx="2" fill="#fffaf0" />
+    <rect class="ink-thin" x="447" y="286" width="22" height="14" rx="2" fill="none" />
+    <line class="ink-thin" x1="458" y1="286" x2="458" y2="268" />
+    <polygon class="crayon" points="458,268 474,273 458,278" fill="#ebaa3b" />
+    <polygon class="ink-thin" points="458,268 474,273 458,278" fill="none" />
+    
+    <path class="crayon" d="M 426 300 L 494 300 L 483 317 L 437 317 Z" fill="#d96b43" />
+    <path class="ink-stroke" d="M 425 299 L 495 299 L 483 316 L 437 316 Z" fill="none" />
+    
+    <circle cx="481" cy="306" r="2" fill="#4a3b2f" />
+    <path class="ink-thin" d="M 474 309 Q 478 313 482 309" fill="none" />
+  </g>
+
+  
+  <g id="stage4-wave">
+    
+    <path class="crayon" d="M 848 316 C 874 312, 892 212, 922 212 C 942 212, 944 268, 976 286 C 1002 292, 1028 292, 1044 306 L 1044 313 L 925 316 Z" fill="#6ec0d6" />
+    
+    <path class="crayon" d="M 896 252 C 906 222, 916 214, 925 215 C 936 216, 940 245, 954 266 C 938 258, 926 244, 914 252 Z" fill="#bcecf7" />
+    
+    <path class="crayon" d="M 976 293 L 1043 293 L 1043 311 L 976 313 Z" fill="#84cde0" opacity="0.9" />
+    
+    <path class="ink-stroke" d="M 848 315 C 874 312, 892 211, 922 211 C 942 211, 944 268, 976 286 C 1002 291, 1028 291, 1044 305" fill="none" />
+    
+    <path class="ink-stroke" d="M 936 232 C 958 240, 974 256, 988 274 M 975 272 L 989 275 L 987 261" fill="none" />
+  </g>
+
+  
+  
+  <g id="label-1">
+    <rect class="crayon" x="45" y="146" width="308" height="68" rx="22" fill="#fffdf7" />
+    <rect class="ink-stroke" x="44" y="145" width="308" height="68" rx="22" fill="none" />
+    <text x="62" y="174" class="label-text">① 海底突然抬升，</text>
+    <text x="86" y="200" class="label-text">把海水推起來</text>
+    <path class="ink-stroke" d="M 192 215 C 194 244, 206 266, 218 282 M 207 278 L 219 283 L 220 270" fill="none" />
+  </g>
+
+  
+  <g id="label-2">
+    <rect class="crayon" x="373" y="102" width="286" height="68" rx="22" fill="#fffdf7" />
+    <rect class="ink-stroke" x="372" y="101" width="286" height="68" rx="22" fill="none" />
+    <text x="390" y="130" class="label-text">② 深海：</text>
+    <text x="414" y="156" class="label-text">波很矮、很寬、很快</text>
+    <path class="ink-stroke" d="M 498 171 C 492 204, 484 234, 478 262 M 472 251 L 478 263 L 486 254" fill="none" />
+  </g>
+
+  
+  <g id="label-3">
+    <rect class="crayon" x="679" y="102" width="246" height="68" rx="22" fill="#fffdf7" />
+    <rect class="ink-stroke" x="678" y="101" width="246" height="68" rx="22" fill="none" />
+    <text x="696" y="130" class="label-text">③ 海變淺：</text>
+    <text x="720" y="156" class="label-text">波變慢、變高</text>
+    <path class="ink-stroke" d="M 782 171 C 776 196, 770 218, 766 244 M 760 233 L 766 245 L 774 235" fill="none" />
+  </g>
+
+  
+  <g id="label-4">
+    <rect class="crayon" x="945" y="102" width="166" height="48" rx="20" fill="#fffdf7" />
+    <rect class="ink-stroke" x="944" y="101" width="166" height="48" rx="20" fill="none" />
+    <text x="966" y="132" class="label-text">④ 衝上岸</text>
+    <path class="ink-stroke" d="M 992 151 C 974 170, 956 186, 940 202 M 940 190 L 939 203 L 952 200" fill="none" />
+  </g>
+</svg>

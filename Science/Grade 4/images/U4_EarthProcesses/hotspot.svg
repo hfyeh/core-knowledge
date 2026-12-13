@@ -1,0 +1,544 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="熱點和夏威夷群島形成過程剖面動圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="label-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="14" result="boxNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="boxNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="4" seed="21" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.055 0" in="paperNoise" result="tintedGrain" />
+    </filter>
+
+    
+    <clipPath id="diagram-clip">
+      <rect x="48" y="30" width="1104" height="468" rx="18" ry="18" />
+    </clipPath>
+
+    
+    <clipPath id="ocean-clip">
+      <rect x="48" y="200" width="1104" height="72" />
+    </clipPath>
+
+    
+    <clipPath id="plate-clip">
+      <rect x="48" y="268" width="1104" height="82" />
+    </clipPath>
+
+    <style>
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #4a3b2f;
+        letter-spacing: 0.3px;
+      }
+
+      .label-text-sm {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+
+      /* 10秒一輪動畫：前0.5秒(0%-5%)與後0.5秒(95%-100%)停頓，中間慢速連貫移動與侵蝕 */
+
+      /* 1. 板塊岩石紋理同步往左（西北）移動一格間距 (-175px) */
+      @keyframes plate-drift {
+        0%, 5% {
+          transform: translateX(0px);
+        }
+        95%, 100% {
+          transform: translateX(-175px);
+        }
+      }
+
+      /* 2. 夏威夷島（大島）：從熱點正上方(900)往左移至毛伊島位置(725)，並漸漸侵蝕變小 */
+      @keyframes big-island-cycle {
+        0%, 5% {
+          transform: translateX(0px) scale(1, 1);
+        }
+        95%, 100% {
+          transform: translateX(-175px) scale(0.83, 0.815);
+        }
+      }
+
+      /* 大島上的噴發熔岩：離開熱點後停止噴發 */
+      @keyframes big-island-lava-stop {
+        0%, 5% {
+          opacity: 1;
+          transform: translateY(0px) scale(1);
+        }
+        16% {
+          opacity: 1;
+          transform: translateY(-4px) scale(1.04);
+        }
+        28%, 100% {
+          opacity: 0;
+          transform: translateY(8px) scale(0.6);
+        }
+      }
+
+      /* 3. 毛伊島：從(725)往左移至歐胡島位置(550)，侵蝕變小 */
+      @keyframes maui-cycle {
+        0%, 5% {
+          transform: translateX(0px) scale(1, 1);
+        }
+        95%, 100% {
+          transform: translateX(-175px) scale(0.83, 0.815);
+        }
+      }
+
+      /* 4. 歐胡島：從(550)往左移至考艾島位置(375)，侵蝕變小 */
+      @keyframes oahu-cycle {
+        0%, 5% {
+          transform: translateX(0px) scale(1, 1);
+        }
+        95%, 100% {
+          transform: translateX(-175px) scale(0.83, 0.82);
+        }
+      }
+
+      /* 5. 考艾島：從(375)往左移至海底山位置(200)，侵蝕沉到海面下 */
+      @keyframes kauai-cycle {
+        0%, 5% {
+          transform: translateX(0px) scale(1, 1);
+        }
+        95%, 100% {
+          transform: translateX(-175px) scale(0.85, 0.58);
+        }
+      }
+
+      /* 6. 最左側海底山：繼續往左移並淡出剖面邊界 */
+      @keyframes seamount-cycle {
+        0%, 5% {
+          opacity: 1;
+          transform: translateX(0px) scale(1, 1);
+        }
+        75% {
+          opacity: 0.7;
+        }
+        95%, 100% {
+          opacity: 0;
+          transform: translateX(-175px) scale(0.9, 0.85);
+        }
+      }
+
+      /* 7. 熱點正上方新長出的火山（靜止PDF時opacity為0不重疊，播放時慢慢長高並開始噴發） */
+      @keyframes new-volcano-grow {
+        0%, 6% {
+          opacity: 0;
+          transform: scale(0.35, 0.12);
+        }
+        14% {
+          opacity: 1;
+          transform: scale(0.45, 0.24);
+        }
+        52% {
+          opacity: 1;
+          transform: scale(0.76, 0.62);
+        }
+        95%, 100% {
+          opacity: 1;
+          transform: scale(1, 1);
+        }
+      }
+
+      /* 新火山冒出熔岩（長出海面後開始噴發） */
+      @keyframes new-volcano-lava {
+        0%, 52% {
+          opacity: 0;
+          transform: translateY(10px) scale(0.5);
+        }
+        64% {
+          opacity: 1;
+          transform: translateY(0px) scale(1);
+        }
+        80% {
+          opacity: 1;
+          transform: translateY(-4px) scale(1.05);
+        }
+        95%, 100% {
+          opacity: 1;
+          transform: translateY(0px) scale(1);
+        }
+      }
+
+      /* 8. 地函熱柱內部的上升流動光點（位置不左右移動，僅緩慢往上浮動） */
+      @keyframes plume-dot-1 {
+        0%, 5% {
+          opacity: 0.35;
+          transform: translateY(0px) scale(0.9);
+        }
+        50% {
+          opacity: 0.95;
+          transform: translateY(-42px) scale(1.1);
+        }
+        95%, 100% {
+          opacity: 0.35;
+          transform: translateY(-84px) scale(0.85);
+        }
+      }
+
+      @keyframes plume-dot-2 {
+        0%, 5% {
+          opacity: 0.85;
+          transform: translateY(0px) scale(1.05);
+        }
+        50% {
+          opacity: 0.4;
+          transform: translateY(-38px) scale(0.9);
+        }
+        95%, 100% {
+          opacity: 0.85;
+          transform: translateY(-76px) scale(1.05);
+        }
+      }
+
+      @keyframes plume-pulse {
+        0%, 5%, 95%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.025);
+        }
+      }
+
+      .anim-plate-strata {
+        animation: plate-drift 10s ease-in-out infinite;
+      }
+
+      .anim-big-island {
+        transform-origin: 900px 268px;
+        animation: big-island-cycle 10s ease-in-out infinite;
+      }
+
+      .anim-big-lava {
+        transform-origin: 900px 124px;
+        animation: big-island-lava-stop 10s ease-in-out infinite;
+      }
+
+      .anim-maui {
+        transform-origin: 725px 268px;
+        animation: maui-cycle 10s ease-in-out infinite;
+      }
+
+      .anim-oahu {
+        transform-origin: 550px 268px;
+        animation: oahu-cycle 10s ease-in-out infinite;
+      }
+
+      .anim-kauai {
+        transform-origin: 375px 268px;
+        animation: kauai-cycle 10s ease-in-out infinite;
+      }
+
+      .anim-seamount {
+        transform-origin: 200px 268px;
+        animation: seamount-cycle 10s ease-in-out infinite;
+      }
+
+      .anim-new-volcano {
+        opacity: 0;
+        transform-origin: 900px 268px;
+        animation: new-volcano-grow 10s ease-in-out infinite;
+      }
+
+      .anim-new-lava {
+        opacity: 0;
+        transform-origin: 900px 124px;
+        animation: new-volcano-lava 10s ease-in-out infinite;
+      }
+
+      .anim-plume-dot-a {
+        animation: plume-dot-1 5s ease-in-out infinite;
+      }
+
+      .anim-plume-dot-b {
+        animation: plume-dot-2 5s ease-in-out infinite;
+      }
+
+      .anim-plume-core {
+        transform-origin: 900px 420px;
+        animation: plume-pulse 5s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" filter="url(#paper-texture)" pointer-events="none" />
+
+  
+  <g clip-path="url(#diagram-clip)">
+    
+    <rect x="48" y="30" width="1104" height="468" fill="#fbf5e8" />
+
+    
+    <g id="mantle-layer">
+      
+      <rect x="44" y="348" width="1112" height="154" fill="#ecc9a4" filter="url(#crayon-fill)" />
+      <path d="M 48 395 Q 320 385, 600 398 T 1152 390 L 1152 498 L 48 498 Z" fill="#e2b487" opacity="0.65" filter="url(#crayon-fill)" />
+    </g>
+
+    
+    <g id="ocean-layer">
+      
+      <path d="M 44 203 Q 110 198, 175 205 T 310 204 T 445 205 T 580 203 T 715 205 T 850 204 T 985 205 T 1156 203 L 1156 271 L 44 271 Z" fill="#9fd2e4" opacity="0.88" filter="url(#crayon-fill)" />
+      <path d="M 44 232 Q 250 227, 480 234 T 920 230 T 1156 234 L 1156 270 L 44 270 Z" fill="#7ebed6" opacity="0.45" filter="url(#crayon-fill)" />
+      
+      <path d="M 48 205 Q 110 199, 175 205 T 310 205 T 445 205 T 580 205 T 715 205 T 850 205 T 985 205 T 1152 205" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="volcanic-chain">
+      
+      <g class="anim-seamount">
+        
+        <path d="M 164 269 Q 186 222, 202 221 Q 218 222, 238 269 Z" fill="#8b7d70" filter="url(#crayon-fill)" />
+        
+        <path d="M 166 268 Q 186 221, 200 221 Q 214 221, 234 268" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      </g>
+
+      
+      <g class="anim-kauai">
+        <path d="M 333 269 Q 356 189, 377 188 Q 398 189, 419 269 Z" fill="#8e826c" filter="url(#crayon-fill)" />
+        
+        <path d="M 357 204 Q 377 187, 395 204 Q 376 208, 357 204 Z" fill="#7fa36b" opacity="0.85" filter="url(#crayon-fill)" />
+        <path d="M 335 268 Q 356 189, 375 188 Q 394 189, 415 268" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      </g>
+
+      
+      <g class="anim-oahu">
+        <path d="M 499 269 Q 526 172, 552 171 Q 578 172, 603 269 Z" fill="#877965" filter="url(#crayon-fill)" />
+        <path d="M 524 198 Q 552 170, 578 198 Q 551 203, 524 198 Z" fill="#799e63" opacity="0.88" filter="url(#crayon-fill)" />
+        <path d="M 502 268 Q 526 172, 550 171 Q 574 172, 598 268" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      </g>
+
+      
+      <g class="anim-maui">
+        <path d="M 664 269 Q 696 151, 727 150 Q 758 151, 788 269 Z" fill="#7d6e5d" filter="url(#crayon-fill)" />
+        <path d="M 692 192 Q 727 149, 760 192 Q 725 198, 692 192 Z" fill="#74995e" opacity="0.88" filter="url(#crayon-fill)" />
+        <path d="M 667 268 Q 696 151, 725 150 Q 754 151, 783 268" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      </g>
+
+      
+      <g class="anim-big-island">
+        
+        <path d="M 827 269 Q 862 170, 886 128 L 916 128 Q 940 170, 975 269 Z" fill="#6f6052" filter="url(#crayon-fill)" />
+        
+        <path d="M 852 204 Q 872 178, 888 184 Q 906 176, 922 186 Q 938 179, 952 204 Q 902 210, 852 204 Z" fill="#6e9458" opacity="0.85" filter="url(#crayon-fill)" />
+        
+        <path d="M 893 268 L 895 129 L 907 129 L 909 268 Z" fill="#f06830" opacity="0.9" />
+        
+        <path d="M 830 268 Q 862 170, 886 128 L 914 128 Q 938 170, 970 268" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+        
+        <g class="anim-big-lava">
+          
+          <path d="M 885 114 Q 875 100, 890 92 Q 900 84, 913 92 Q 926 100, 916 114 Z" fill="#d8cfc4" opacity="0.92" filter="url(#crayon-fill)" />
+          <path d="M 885 114 Q 875 100, 890 92 Q 900 84, 913 92 Q 926 100, 916 114" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+          
+          <path d="M 898 128 Q 886 104, 874 118" fill="none" stroke="#e84a27" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 902 128 Q 914 102, 927 117" fill="none" stroke="#e84a27" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 900 128 L 900 101" fill="none" stroke="#f79b34" stroke-width="4.5" stroke-linecap="round" />
+          
+          <path d="M 891 129 Q 884 148, 877 162" fill="none" stroke="#f0642b" stroke-width="4" stroke-linecap="round" />
+          <path d="M 909 129 Q 916 146, 922 159" fill="none" stroke="#f0642b" stroke-width="4" stroke-linecap="round" />
+        </g>
+      </g>
+
+      
+      <g class="anim-new-volcano">
+        <path d="M 827 269 Q 862 170, 886 128 L 916 128 Q 940 170, 975 269 Z" fill="#6f6052" filter="url(#crayon-fill)" />
+        <path d="M 852 204 Q 872 178, 888 184 Q 906 176, 922 186 Q 938 179, 952 204 Q 902 210, 852 204 Z" fill="#6e9458" opacity="0.85" filter="url(#crayon-fill)" />
+        <path d="M 893 268 L 895 129 L 907 129 L 909 268 Z" fill="#f06830" opacity="0.9" />
+        <path d="M 830 268 Q 862 170, 886 128 L 914 128 Q 938 170, 970 268" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+        <g class="anim-new-lava">
+          <path d="M 885 114 Q 875 100, 890 92 Q 900 84, 913 92 Q 926 100, 916 114 Z" fill="#d8cfc4" opacity="0.92" filter="url(#crayon-fill)" />
+          <path d="M 885 114 Q 875 100, 890 92 Q 900 84, 913 92 Q 926 100, 916 114" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+          <path d="M 898 128 Q 886 104, 874 118" fill="none" stroke="#e84a27" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 902 128 Q 914 102, 927 117" fill="none" stroke="#e84a27" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 900 128 L 900 101" fill="none" stroke="#f79b34" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 891 129 Q 884 148, 877 162" fill="none" stroke="#f0642b" stroke-width="4" stroke-linecap="round" />
+          <path d="M 909 129 Q 916 146, 922 159" fill="none" stroke="#f0642b" stroke-width="4" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g id="pacific-plate">
+      
+      <rect x="44" y="267" width="1112" height="84" fill="#d6c2a8" filter="url(#crayon-fill)" />
+      
+      <g clip-path="url(#plate-clip)">
+        <g class="anim-plate-strata" stroke="#9e876c" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.65">
+          <path d="M 90 288 Q 130 284, 170 289" />
+          <path d="M 140 326 Q 190 331, 240 325" />
+          <path d="M 265 286 Q 315 291, 365 286" />
+          <path d="M 310 332 Q 360 327, 410 332" />
+          <path d="M 440 285 Q 490 289, 540 285" />
+          <path d="M 615 287 Q 665 283, 715 288" />
+          <path d="M 790 286 Q 840 291, 880 287" />
+          <path d="M 965 288 Q 1015 283, 1065 288" />
+          <path d="M 985 328 Q 1045 333, 1105 327" />
+          <path d="M 1140 286 Q 1190 290, 1240 286" />
+          <path d="M 1160 330 Q 1210 325, 1260 330" />
+        </g>
+      </g>
+
+      
+      <path d="M 48 268 L 1152 268" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+      <path d="M 48 350 L 872 350" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+      <path d="M 928 350 L 1152 350" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="mantle-plume">
+      
+      <path d="M 822 500
+               Q 864 468, 874 415
+               Q 878 375, 854 352
+               L 892 348
+               L 894 268
+               L 910 268
+               L 912 348
+               L 950 352
+               Q 926 375, 930 415
+               Q 940 468, 982 500 Z" fill="#ef6b32" filter="url(#crayon-fill)" />
+
+      
+      <g class="anim-plume-core">
+        <path d="M 852 500
+                 Q 878 468, 884 415
+                 Q 887 378, 872 356
+                 L 896 352
+                 L 897 268
+                 L 905 268
+                 L 906 352
+                 L 930 356
+                 Q 915 378, 918 415
+                 Q 924 468, 952 500 Z" fill="#f9a43c" opacity="0.88" filter="url(#crayon-fill)" />
+      </g>
+
+      
+      <path d="M 820 498
+               Q 862 468, 872 415
+               Q 876 375, 852 351
+               L 891 348
+               L 893 268" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <path d="M 980 498
+               Q 938 468, 928 415
+               Q 924 375, 948 351
+               L 909 348
+               L 907 268" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <circle cx="892" cy="465" r="4.5" fill="#fff0b8" class="anim-plume-dot-a" />
+      <circle cx="908" cy="445" r="4" fill="#fff0b8" class="anim-plume-dot-b" />
+      <circle cx="898" cy="482" r="3.5" fill="#ffe18c" class="anim-plume-dot-b" />
+
+      
+      <circle cx="892" cy="392" r="2.8" fill="#4a3b2f" />
+      <circle cx="908" cy="392" r="2.8" fill="#4a3b2f" />
+      <path d="M 896 399 Q 900 403, 904 399" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="plate-motion-arrow">
+      
+      <path d="M 480 309 L 255 309" stroke="#4a3b2f" stroke-width="6" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 278 293 L 248 309 L 278 325" fill="none" stroke="#4a3b2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+  </g>
+
+  
+  <rect x="48" y="30" width="1104" height="468" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-ink)" />
+
+  
+
+  
+  <g id="label-plate">
+    <rect x="492" y="287" width="236" height="42" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-wobble)" />
+    <text x="610" y="314" text-anchor="middle" class="label-text">太平洋板塊往西北移動</text>
+  </g>
+
+  
+  <g id="label-hotspot">
+    <rect x="525" y="396" width="276" height="44" rx="15" ry="15" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-wobble)" />
+    <text x="663" y="424" text-anchor="middle" class="label-text">熱點（hot spot）：位置不動</text>
+    
+    <path d="M 806 418 L 856 418" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 845 411 L 858 418 L 845 425" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="label-big-island">
+    <rect x="752" y="38" width="382" height="42" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-wobble)" />
+    <text x="943" y="65" text-anchor="middle" class="label-text">夏威夷島（大島）：最年輕，還在噴發</text>
+    
+    <path d="M 946 82 L 936 112" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="label-maui">
+    <rect x="675" y="96" width="100" height="38" rx="13" ry="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#label-wobble)" />
+    <text x="725" y="121" text-anchor="middle" class="label-text">毛伊島</text>
+    <path d="M 725 135 L 725 146" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="label-oahu">
+    <rect x="500" y="116" width="100" height="38" rx="13" ry="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#label-wobble)" />
+    <text x="550" y="141" text-anchor="middle" class="label-text">歐胡島</text>
+    <path d="M 550 155 L 550 166" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="label-kauai">
+    <rect x="303" y="130" width="144" height="38" rx="13" ry="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#label-wobble)" />
+    <text x="375" y="155" text-anchor="middle" class="label-text">考艾島：最老</text>
+    <path d="M 375 169 L 375 182" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="label-seamount">
+    <rect x="102" y="142" width="196" height="40" rx="13" ry="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#label-wobble)" />
+    <text x="200" y="168" text-anchor="middle" class="label-text">海底山（seamount）</text>
+    
+    <path d="M 200 183 L 200 216" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="5,5" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="label-sea-level">
+    <rect x="58" y="187" width="58" height="30" rx="10" ry="10" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.6" filter="url(#label-wobble)" />
+    <text x="87" y="207" text-anchor="middle" class="label-text-sm">海面</text>
+  </g>
+
+  
+  <g id="bottom-time-arrow">
+    <path d="M 1030 530 L 170 530" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 192 517 L 164 530 L 192 543" fill="none" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <rect x="515" y="510" width="170" height="38" rx="14" ry="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-wobble)" />
+    <text x="600" y="535" text-anchor="middle" class="label-text">越往西北越老</text>
+  </g>
+</svg>

@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.045 0" in="noise" result="faintNoise" />
+      <feComposite in="faintNoise" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="turbulence" baseFrequency="0.065" numOctaves="3" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#8c7355" filter="url(#paper-texture)" />
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif">
+    <text x="48" y="62" font-size="34" font-weight="800" fill="#4a3b2f" letter-spacing="1">三種岩石</text>
+    <text x="48" y="92" font-size="17" font-weight="600" fill="#78604c">岩石會隨著冷卻、堆積與高溫高壓互相轉變</text>
+  </g>
+
+  
+  
+  <rect x="387" y="20" width="426" height="200" rx="26" fill="#f7e3d4" filter="url(#crayon-fill)" />
+  
+  <rect x="385" y="18" width="430" height="204" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 438 134 C 430 112, 444 82, 474 76 C 504 70, 536 82, 546 108 C 554 128, 540 144, 512 146 C 482 148, 446 148, 438 134 Z" fill="#e4e0d8" />
+    
+    <ellipse cx="464" cy="94" rx="6" ry="4" fill="#e59592" />
+    <ellipse cx="514" cy="90" rx="7" ry="4.5" fill="#e59592" />
+    <ellipse cx="454" cy="122" rx="5.5" ry="4" fill="#e59592" />
+    <ellipse cx="528" cy="124" rx="6" ry="4" fill="#e59592" />
+    <ellipse cx="490" cy="84" rx="5" ry="3.5" fill="#e59592" />
+    
+    <circle cx="476" cy="90" r="3.5" fill="#3b322c" />
+    <circle cx="502" cy="98" r="3.2" fill="#3b322c" />
+    <circle cx="466" cy="110" r="3.5" fill="#3b322c" />
+    <circle cx="522" cy="108" r="3.5" fill="#3b322c" />
+    <circle cx="484" cy="134" r="3.2" fill="#3b322c" />
+    <circle cx="510" cy="133" r="3.5" fill="#3b322c" />
+    <circle cx="448" cy="108" r="2.8" fill="#3b322c" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 438 134 C 430 112, 444 82, 474 76 C 504 70, 536 82, 546 108 C 554 128, 540 144, 512 146 C 482 148, 446 148, 438 134 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <circle cx="481" cy="114" r="2.6" fill="#4a3b2f" />
+    <circle cx="503" cy="114" r="2.6" fill="#4a3b2f" />
+    <path d="M 487 120 Q 492 125 497 120" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 608 144 L 656 84 L 694 84 L 744 144 Z" fill="#9c785c" />
+    
+    <path d="M 654 84 C 654 72, 696 72, 696 84 C 706 94, 718 112, 722 128 C 715 130, 710 120, 704 114 C 700 122, 698 136, 690 136 C 683 136, 683 114, 676 112 C 668 112, 667 132, 660 132 C 652 132, 653 112, 646 110 C 640 116, 636 126, 629 124 C 633 108, 644 94, 654 84 Z" fill="#eb5e38" />
+    <path d="M 662 82 C 668 76, 684 76, 690 82 C 686 90, 666 90, 662 82 Z" fill="#f7a440" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 608 144 L 656 84 L 694 84 L 744 144 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M 656 84 C 656 74, 694 74, 694 84 C 704 94, 716 110, 720 126 C 714 128, 709 118, 704 113 C 699 121, 697 134, 690 134 C 683 134, 683 114, 676 112 C 669 112, 667 130, 660 130 C 653 130, 653 112, 646 110 C 640 116, 636 125, 630 123 C 634 108, 645 94, 656 84 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" text-anchor="middle">
+    <text x="600" y="52" font-size="22" font-weight="800" fill="#4a3b2f">火成岩（igneous rock）</text>
+    <text x="600" y="176" font-size="20" font-weight="700" fill="#4a3b2f">岩漿或熔岩冷卻變硬</text>
+    <text x="600" y="204" font-size="18" font-weight="600" fill="#6b5341">例子：花崗岩</text>
+  </g>
+
+  
+  
+  <rect x="47" y="360" width="416" height="212" rx="26" fill="#f5e9d0" filter="url(#crayon-fill)" />
+  
+  <rect x="45" y="358" width="420" height="216" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 164 432 C 164 418, 178 412, 255 412 C 332 412, 346 418, 346 432 L 348 474 C 348 486, 334 492, 255 492 C 176 492, 162 486, 162 474 Z" fill="#edd095" />
+    
+    <path d="M 165 432 C 165 418, 178 413, 255 413 C 332 413, 345 418, 345 432 L 345 434 Q 300 438 255 433 Q 210 429 165 434 Z" fill="#f3dcab" />
+    
+    <path d="M 165 434 Q 210 429 255 433 Q 300 438 345 434 L 346 452 Q 300 448 255 453 Q 210 457 164 452 Z" fill="#dea062" />
+    
+    <path d="M 164 452 Q 210 457 255 453 Q 300 448 346 452 L 347 470 Q 300 474 255 469 Q 210 465 163 470 Z" fill="#c77b46" />
+    
+    <path d="M 163 470 Q 210 465 255 469 Q 300 474 347 470 L 347 475 C 347 486, 334 491, 255 491 C 176 491, 163 486, 163 475 Z" fill="#e5ba73" />
+    
+    <circle cx="195" cy="424" r="2" fill="#9e6b3b" />
+    <circle cx="285" cy="423" r="2.2" fill="#9e6b3b" />
+    <circle cx="318" cy="442" r="2" fill="#824d26" />
+    <circle cx="188" cy="461" r="2.2" fill="#75411d" />
+    <circle cx="312" cy="480" r="2" fill="#9e6b3b" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 164 432 C 164 418, 178 412, 255 412 C 332 412, 346 418, 346 432 L 348 474 C 348 486, 334 492, 255 492 C 176 492, 162 486, 162 474 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 165 434 Q 210 429 255 433 Q 300 438 345 434" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 164 452 Q 210 457 255 453 Q 300 448 346 452" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 163 470 Q 210 465 255 469 Q 300 474 347 470" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <circle cx="244" cy="442" r="2.4" fill="#4a3b2f" />
+    <circle cx="266" cy="442" r="2.4" fill="#4a3b2f" />
+    <path d="M 250 447 Q 255 451 260 447" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" text-anchor="middle">
+    <text x="255" y="394" font-size="22" font-weight="800" fill="#4a3b2f">沉積岩（sedimentary rock）</text>
+    <text x="255" y="524" font-size="20" font-weight="700" fill="#4a3b2f">沉積物壓緊黏在一起</text>
+    <text x="255" y="552" font-size="18" font-weight="600" fill="#6b5341">例子：砂岩、石灰岩</text>
+  </g>
+
+  
+  
+  <rect x="737" y="360" width="416" height="212" rx="26" fill="#e6ebe2" filter="url(#crayon-fill)" />
+  
+  <rect x="735" y="358" width="420" height="216" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 786 476 C 780 452, 792 420, 824 416 C 858 412, 898 420, 908 446 C 916 468, 902 488, 868 490 C 832 492, 794 490, 786 476 Z" fill="#faf8f5" />
+    
+    <path d="M 796 436 C 818 432, 832 452, 856 446 C 878 440, 888 428, 902 436" fill="none" stroke="#c4c0b8" stroke-width="4" stroke-linecap="round" />
+    <path d="M 790 462 C 816 458, 836 476, 864 468 C 884 462, 894 456, 908 462" fill="none" stroke="#b5b1a8" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 812 482 C 834 476, 852 484, 882 478" fill="none" stroke="#d1cdc5" stroke-width="3" stroke-linecap="round" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 786 476 C 780 452, 792 420, 824 416 C 858 412, 898 420, 908 446 C 916 468, 902 488, 868 490 C 832 492, 794 490, 786 476 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 994 488 L 998 476 L 1038 476 L 1042 488 Z" fill="#e6e2da" />
+    <path d="M 988 476 C 988 460, 1002 452, 1010 450 L 1010 442 C 1002 438, 1000 426, 1004 418 C 1008 410, 1028 410, 1032 418 C 1036 426, 1034 438, 1026 442 L 1026 450 C 1034 452, 1048 460, 1048 476 Z" fill="#f7f5f0" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 992 488 L 997 476 L 1039 476 L 1044 488 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 988 476 C 988 460, 1002 452, 1010 450 L 1010 442 C 1002 438, 1000 426, 1004 418 C 1008 410, 1028 410, 1032 418 C 1036 426, 1034 438, 1026 442 L 1026 450 C 1034 452, 1048 460, 1048 476 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <path d="M 1004 422 C 1010 416, 1026 416, 1032 422" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M 1002 455 Q 1018 466 1034 455" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" text-anchor="middle">
+    <text x="945" y="394" font-size="22" font-weight="800" fill="#4a3b2f">變質岩（metamorphic rock）</text>
+    <text x="945" y="524" font-size="20" font-weight="700" fill="#4a3b2f">高溫高壓改變岩石</text>
+    <text x="945" y="552" font-size="18" font-weight="600" fill="#6b5341">例子：大理岩</text>
+  </g>
+
+  
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 372 142 Q 275 215 242 338" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+    <path d="M 232 324 L 240 344 L 255 330" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <rect x="158" y="218" width="154" height="42" rx="16" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="235" y="246" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">破碎、堆積</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 828 142 Q 925 215 958 338" fill="none" stroke="#c93829" stroke-width="4" stroke-linecap="round" />
+    <path d="M 945 330 L 960 344 L 968 324" fill="none" stroke="#c93829" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <rect x="885" y="218" width="160" height="42" rx="16" fill="#fbf5e8" stroke="#c93829" stroke-width="3.2" />
+  </g>
+  <text x="965" y="246" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#c93829" text-anchor="middle">高溫＋高壓</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="478" y1="418" x2="716" y2="418" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" />
+    <path d="M 704 409 L 720 418 L 704 427" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="600" y="401" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f" text-anchor="middle">石灰岩 → 大理岩</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="478" y1="505" x2="716" y2="505" stroke="#c93829" stroke-width="4" stroke-linecap="round" />
+    <path d="M 702 494 L 721 505 L 702 516" fill="none" stroke="#c93829" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <rect x="520" y="484" width="160" height="42" rx="16" fill="#fbf5e8" stroke="#c93829" stroke-width="3.2" />
+  </g>
+  <text x="600" y="512" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#c93829" text-anchor="middle">高溫＋高壓</text>
+</svg>

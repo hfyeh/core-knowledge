@@ -1,0 +1,429 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="地震儀把搖晃畫成線的科學原理圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35   0 0 0 0 0.27   0 0 0 0 0.20   0 0 0 0.045 0" in="grain" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="4" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="drum-paper-clip">
+      <rect x="148" y="295" width="126" height="65" />
+    </clipPath>
+
+    
+    <clipPath id="paper-belt-clip">
+      <rect x="160" y="318" width="192" height="22" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-bold-lg {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .note-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #6e5a49;
+    }
+    .alert-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      fill: #c84b31;
+    }
+
+    /* 8 秒一輪：第 2–5 秒（25%–62.5%）地面與地震儀底座、紙筒一起上下搖晃 */
+    #ground-and-frame {
+      animation: ground-shake 8s ease-in-out infinite;
+    }
+    @keyframes ground-shake {
+      0%, 24% { transform: translate(0px, 0px); }
+      26.5% { transform: translate(-2px, -10px); }
+      29.5% { transform: translate(2px, 11px); }
+      32.5% { transform: translate(-2px, -12px); }
+      35.5% { transform: translate(2px, 12px); }
+      38.5% { transform: translate(-2px, -11px); }
+      41.5% { transform: translate(2px, 11px); }
+      44.5% { transform: translate(-2px, -12px); }
+      47.5% { transform: translate(2px, 12px); }
+      50.5% { transform: translate(-2px, -10px); }
+      53.5% { transform: translate(2px, 10px); }
+      56.5% { transform: translate(-1px, -6px); }
+      59.5% { transform: translate(1px, 5px); }
+      62.5%, 100% { transform: translate(0px, 0px); }
+    }
+
+    /* 重錘與記錄筆幾乎不動（僅有極微小的慣性微晃） */
+    #weight-and-pen {
+      animation: weight-steady 8s ease-in-out infinite;
+    }
+    @keyframes weight-steady {
+      0%, 25% { transform: translate(0px, 0px); }
+      33% { transform: translate(1px, -1px); }
+      45% { transform: translate(-1px, 1px); }
+      56% { transform: translate(1px, -1px); }
+      62.5%, 100% { transform: translate(0px, 0px); }
+    }
+
+    /* 搖晃時的震動波紋提示（25%–62.5% 顯示） */
+    #quake-vibe-marks {
+      animation: vibe-flash 8s linear infinite;
+    }
+    @keyframes vibe-flash {
+      0%, 24% { opacity: 0; }
+      26%, 60% { opacity: 1; }
+      62.5%, 100% { opacity: 0; }
+    }
+
+    /* 紙捲持續往左移動 */
+    #paper-feed-ticks {
+      animation: belt-move-left 2s linear infinite;
+    }
+    @keyframes belt-move-left {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-32px); }
+    }
+
+    /* 左側滾筒紙帶上的即時筆跡往左移動 */
+    #drum-live-trace {
+      animation: drum-trace-slide 8s linear infinite;
+    }
+    @keyframes drum-trace-slide {
+      0%, 6.25% { transform: translateX(120px); }
+      25% { transform: translateX(72px); }
+      62.5% { transform: translateX(-18px); }
+      85%, 100% { transform: translateX(-72px); }
+    }
+
+    /* 右側長紙條地震圖：0–0.5s 停頓 -&gt; 0.5–2s 先平 -&gt; 2–5s 出現大波 -&gt; 5–6.8s 變小 -&gt; 6.8–8s 停頓展示 */
+    #main-seismogram-wave {
+      stroke-dasharray: 1000;
+      animation: draw-seismogram 8s linear infinite;
+    }
+    @keyframes draw-seismogram {
+      0%, 6.25% { stroke-dashoffset: 1000; }
+      25% { stroke-dashoffset: 735; }
+      62.5% { stroke-dashoffset: 315; }
+      85%, 100% { stroke-dashoffset: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="40" y="18" width="388" height="52" rx="16" fill="#f4d58d" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="234" y="52" text-anchor="middle" class="title-text">地震儀把搖晃畫成線</text>
+
+  
+  
+  
+
+  
+  <g id="ground-and-frame">
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="42" y="458" width="484" height="56" rx="10" fill="#c89d74" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <rect x="40" y="456" width="486" height="58" rx="10" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      
+      <path d="M 135 478 Q 146 473 156 479" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 188 496 Q 200 492 210 498" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 455 476 Q 468 471 478 478" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 482 498 Q 494 494 504 500" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="52" y="469" width="64" height="32" rx="10" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+    </g>
+    <text x="84" y="492" text-anchor="middle" class="label-text">地面</text>
+
+    
+    <g id="quake-vibe-marks" filter="url(#hand-drawn)">
+      <path d="M 28 466 Q 18 485 28 504" fill="none" stroke="#c84b31" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 18 472 Q 10 485 18 498" fill="none" stroke="#c84b31" stroke-width="3" stroke-linecap="round" />
+      <path d="M 538 466 Q 548 485 538 504" fill="none" stroke="#c84b31" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 548 472 Q 556 485 548 498" fill="none" stroke="#c84b31" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="68" y="432" width="406" height="24" rx="6" fill="#8c735b" />
+      
+      <rect x="84" y="108" width="32" height="324" rx="6" fill="#a88e73" />
+      
+      <rect x="84" y="108" width="222" height="28" rx="6" fill="#a88e73" />
+      
+      <polygon points="116,136 154,136 116,174" fill="#8c735b" />
+      
+      <rect x="342" y="372" width="24" height="60" rx="4" fill="#8c735b" />
+      
+      <rect x="176" y="344" width="16" height="88" rx="4" fill="#8c735b" />
+    </g>
+
+    <g filter="url(#hand-drawn)">
+      <rect x="66" y="431" width="408" height="25" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="82" y="106" width="34" height="325" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="82" y="106" width="224" height="30" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <polygon points="116,136 154,136 116,174" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <rect x="342" y="372" width="24" height="59" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <rect x="176" y="344" width="16" height="87" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <circle cx="132" cy="444" r="4.5" fill="#4a3b2f" />
+      <circle cx="245" cy="444" r="4.5" fill="#4a3b2f" />
+      <circle cx="425" cy="444" r="4.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <circle cx="354" cy="368" r="48" fill="#fffdf6" />
+      
+      <circle cx="184" cy="336" r="12" fill="#e6d7c3" />
+      
+      <path d="M 354 320 L 184 320 Q 160 321 146 338 L 146 351 Q 160 334 184 333 L 354 333 Z" fill="#fffdf6" />
+    </g>
+
+    <g filter="url(#hand-drawn)">
+      
+      <circle cx="354" cy="368" r="48" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="354" cy="368" r="33" fill="none" stroke="#b8a99a" stroke-width="2.2" stroke-dasharray="18 8" />
+      <circle cx="354" cy="368" r="12" fill="#8c735b" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 378 344 A 34 34 0 0 0 330 344" fill="none" stroke="#5c8d89" stroke-width="2.8" stroke-linecap="round" />
+      <polyline points="336,337 328,345 338,348" fill="none" stroke="#5c8d89" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <circle cx="184" cy="336" r="12" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <path d="M 354 320 L 184 320 Q 160 321 146 338 L 146 351 Q 160 334 184 333 L 354 333" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+
+      
+      <line x1="242" y1="304" x2="206" y2="304" stroke="#5c8d89" stroke-width="3" stroke-linecap="round" />
+      <polyline points="215,298 205,304 215,310" fill="none" stroke="#5c8d89" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g clip-path="url(#paper-belt-clip)">
+      <g id="paper-feed-ticks">
+        <line x1="170" y1="322" x2="170" y2="331" stroke="#c9bba8" stroke-width="2" />
+        <line x1="202" y1="322" x2="202" y2="331" stroke="#c9bba8" stroke-width="2" />
+        <line x1="234" y1="322" x2="234" y2="331" stroke="#c9bba8" stroke-width="2" />
+        <line x1="266" y1="322" x2="266" y2="331" stroke="#c9bba8" stroke-width="2" />
+        <line x1="298" y1="322" x2="298" y2="331" stroke="#c9bba8" stroke-width="2" />
+        <line x1="330" y1="322" x2="330" y2="331" stroke="#c9bba8" stroke-width="2" />
+        <line x1="362" y1="322" x2="362" y2="331" stroke="#c9bba8" stroke-width="2" />
+        <line x1="394" y1="322" x2="394" y2="331" stroke="#c9bba8" stroke-width="2" />
+      </g>
+    </g>
+
+    
+    <g clip-path="url(#drum-paper-clip)">
+      <g id="drum-live-trace">
+        <path d="M 80 326 L 145 326 L 154 326 L 160 321 L 166 331 L 173 317 L 180 335 L 188 310 L 196 341 L 204 307 L 212 343 L 220 311 L 228 339 L 236 316 L 244 334 L 252 321 L 260 329 L 268 325 L 274 326 L 360 326" fill="none" stroke="#c84b31" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="weight-and-pen">
+    
+    <g filter="url(#hand-drawn)">
+      <line x1="274" y1="136" x2="274" y2="198" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="274" cy="198" r="4" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="234" y="200" width="80" height="72" rx="18" fill="#e07a5f" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <rect x="233" y="199" width="82" height="74" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+      
+      <line x1="255" y1="232" x2="265" y2="232" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="283" y1="232" x2="293" y2="232" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 268 244 Q 274 249 280 244" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="267" y="274" width="14" height="31" rx="3" fill="#f2cc8f" />
+      <polygon points="267,305 281,305 274,320" fill="#4a3b2f" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <rect x="267" y="273" width="14" height="32" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <polygon points="267,305 281,305 274,320" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+      
+      <circle cx="274" cy="320" r="3" fill="#c84b31" />
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="332" y="148" width="206" height="42" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 332 172 Q 320 185 318 214" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <polyline points="313,206 318,216 325,208" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="435" y="176" text-anchor="middle" class="label-text">重錘（幾乎不動）</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="348" y="220" width="104" height="40" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 348 242 Q 315 252 287 288" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <polyline points="287,278 286,289 296,285" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="400" y="247" text-anchor="middle" class="label-text">記錄筆</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="424" y="348" width="76" height="36" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+    <line x1="424" y1="366" x2="407" y2="366" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <polyline points="414,361 406,366 414,371" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="462" y="373" text-anchor="middle" class="label-text">滾筒</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="218" y="469" width="218" height="36" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 354 469 L 354 422" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <polyline points="348,430 354,420 360,430" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="327" y="494" text-anchor="middle" class="label-text">紙跟著地面一起動</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 526 244 L 568 244" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+    <polyline points="556,233 570,244 556,255" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="585" y="18" width="268" height="46" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="719" y="48" text-anchor="middle" class="label-text">地震圖（seismogram）</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="872" y="16" width="286" height="50" rx="16" fill="#f6bd60" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="1015" y="49" text-anchor="middle" class="label-bold-lg">波越高，地震越強</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="587" y="80" width="570" height="206" rx="10" fill="#fffdf6" />
+  </g>
+  <g filter="url(#hand-drawn)">
+    <rect x="585" y="78" width="572" height="208" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <path d="M 600 78 L 600 286" fill="none" stroke="#d9cbb8" stroke-width="2.5" stroke-dasharray="6 6" />
+    
+    <line x1="606" y1="184" x2="1142" y2="184" stroke="#b8a99a" stroke-width="2.2" stroke-dasharray="9 7" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path id="main-seismogram-wave" pathLength="1000" d="M 608 184 L 626 183 L 642 185 L 660 183 L 678 184 L 696 183 L 714 185 L 732 184 L 746 184
+             L 754 166 L 762 204 L 771 144 L 780 228 L 790 120 L 800 250 L 811 106 L 822 264 L 833 98
+             L 845 270 L 856 102 L 867 262 L 878 112 L 889 252 L 900 124 L 911 240 L 922 134 L 933 230
+             L 944 146 L 955 220 L 966 154 L 977 212 L 988 160 L 999 206 L 1010 166 L 1021 200 L 1032 170
+             L 1044 196 L 1056 174 L 1068 192 L 1080 177 L 1092 189 L 1105 180 L 1118 187 L 1132 183 L 1142 184" fill="none" stroke="#c84b31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="833" y1="184" x2="833" y2="102" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <polyline points="827,111 833,101 839,111" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <polyline points="827,175 833,183 839,175" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <text x="676" y="156" text-anchor="middle" class="note-text">先平平的</text>
+  <text x="904" y="108" text-anchor="middle" class="alert-text">波峰越高越強</text>
+  <text x="1062" y="144" text-anchor="middle" class="note-text">慢慢變小</text>
+
+  
+  
+  
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="587" y="310" width="570" height="230" rx="16" fill="#f5ebd6" />
+  </g>
+  <g filter="url(#hand-drawn)">
+    <rect x="585" y="308" width="572" height="232" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <rect x="724" y="320" width="294" height="34" rx="10" fill="#f4d58d" />
+  </g>
+  <text x="871" y="344" text-anchor="middle" class="label-bold-lg">規模大 1，波大 10 倍</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="612" y="370" width="94" height="34" rx="11" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="612" y="412" width="232" height="96" rx="8" fill="#fffdf6" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="624" y1="460" x2="832" y2="460" stroke="#b8a99a" stroke-width="2" stroke-dasharray="7 5" />
+    
+    <path d="M 626 460 L 664 460 L 672 454 L 680 466 L 688 453 L 696 467 L 704 453 L 712 467 L 720 454 L 728 466 L 736 456 L 744 464 L 752 458 L 760 462 L 770 460 L 830 460" fill="none" stroke="#c84b31" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="659" y="394" text-anchor="middle" class="label-text">規模 2</text>
+  <text x="776" y="394" text-anchor="middle" class="note-text">一段小波</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="874" y="370" width="94" height="34" rx="11" fill="#fffdf6" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="874" y="412" width="260" height="96" rx="8" fill="#fffdf6" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="886" y1="460" x2="1122" y2="460" stroke="#b8a99a" stroke-width="2" stroke-dasharray="7 5" />
+
+    
+    <path d="M 888 460 L 924 460 L 933 434 L 943 492 L 954 396 L 966 524 L 978 390 L 990 528 L 1002 394 L 1014 520 L 1026 410 L 1038 504 L 1050 428 L 1062 486 L 1074 444 L 1086 474 L 1098 455 L 1110 463 L 1122 460" fill="none" stroke="#c84b31" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="978" y1="384" x2="978" y2="365" stroke="#c84b31" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round" />
+    <polyline points="971,372 978,363 985,372" fill="none" stroke="#c84b31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="990" y1="533" x2="990" y2="550" stroke="#c84b31" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round" />
+    <polyline points="983,543 990,552 997,543" fill="none" stroke="#c84b31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="921" y="394" text-anchor="middle" class="label-text">規模 3</text>
+  <text x="1072" y="394" text-anchor="middle" class="alert-text">波高 10 倍！</text>
+
+  
+  <rect x="0" y="0" width="1200" height="560" filter="url(#paper-grain)" pointer-events="none" />
+</svg>
