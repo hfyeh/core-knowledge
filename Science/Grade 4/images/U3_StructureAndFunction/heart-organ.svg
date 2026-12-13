@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="14" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fffdf8" surfaceScale="1.1" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend mode="multiply" in="SourceGraphic" in2="light" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="3" seed="19" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="40" y="50" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="32" font-weight="800" fill="#4a3b2f">心臟是一個器官</text>
+  <text x="40" y="78" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="600" fill="#6e5a49">由多種組織共同協同運作，把血液送到全身</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="616" y1="36" x2="616" y2="528" stroke="#cbbba4" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" />
+  </g>
+
+  
+  
+  
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 103 160 L 128 156 L 133 215 L 107 220 Z" fill="#7798b8" opacity="0.9" />
+    
+    <path d="M 134 205 C 132 142, 198 134, 206 196 L 182 204 C 178 166, 155 168, 157 206 Z" fill="#e3645b" opacity="0.92" />
+    
+    <path d="M 188 186 L 226 164 L 238 184 L 198 212 Z" fill="#848bb0" opacity="0.9" />
+
+    
+    <path d="M 135 204 C 76 198, 52 258, 72 326 C 92 392, 152 444, 186 470 C 224 434, 272 368, 266 296 C 261 238, 224 202, 178 206 C 162 208, 148 206, 135 204 Z" fill="#e35b52" opacity="0.88" />
+    
+    <path d="M 122 216 C 82 218, 68 264, 84 316 C 96 356, 122 392, 145 416 C 132 365, 132 280, 148 224 Z" fill="#f07d73" opacity="0.65" />
+
+    
+    <path d="M 155 248 C 146 302, 147 356, 154 402 C 186 406, 218 402, 236 392 C 254 358, 258 312, 246 266 C 224 252, 186 246, 155 248 Z" fill="#f8ded7" />
+
+    
+    <path d="M 152 248 C 144 304, 145 358, 153 404 C 186 408, 218 403, 237 393 L 228 374 C 208 383, 185 385, 169 382 C 164 344, 164 296, 170 250 Z" fill="#c23b34" />
+
+    
+    <path d="M 176 322 Q 212 316 244 326 L 241 342 Q 210 333 175 339 Z" fill="#e8be63" />
+    <path d="M 192 336 L 214 374 L 226 369 L 205 334 Z" fill="#e8be63" />
+
+    
+    <rect x="297" y="114" width="296" height="90" rx="22" fill="#fdf0d5" opacity="0.92" />
+    <rect x="297" y="250" width="296" height="90" rx="22" fill="#f6eedc" opacity="0.95" />
+    <rect x="297" y="386" width="296" height="90" rx="22" fill="#fae2dc" opacity="0.92" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 105 158 L 128 154 L 132 204" stroke-width="4" />
+    <path d="M 105 158 L 108 214" stroke-width="4" />
+    <path d="M 134 202 C 133 140, 198 132, 206 194" stroke-width="4" />
+    <path d="M 157 204 C 156 168, 178 166, 182 200" stroke-width="3.5" />
+    <path d="M 190 184 L 225 162 L 236 182 L 204 204" stroke-width="4" />
+
+    
+    <path d="M 132 203 C 74 198, 50 258, 70 326 C 90 392, 150 444, 185 468 C 222 432, 270 366, 264 294 C 259 236, 222 200, 176 205" stroke-width="4.5" />
+
+    
+    <path d="M 154 247 C 145 302, 146 356, 153 402 C 186 406, 218 401, 236 391 C 253 356, 256 310, 244 265 C 222 251, 185 245, 154 247 Z" stroke-width="4" />
+    <path d="M 170 250 C 164 296, 164 344, 169 382 C 186 385, 208 382, 228 373" stroke-width="3" />
+
+    
+    <path d="M 174 270 Q 192 276 212 268" stroke="#d98218" stroke-width="3.2" />
+    <path d="M 186 274 Q 198 286 218 286" stroke="#d98218" stroke-width="3" />
+    <path d="M 178 284 Q 190 292 202 298" stroke="#d98218" stroke-width="2.8" />
+
+    
+    <path d="M 176 322 Q 212 316 243 326" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 175 338 Q 210 332 240 341" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 194 337 L 214 373" stroke="#4a3b2f" stroke-width="2.8" />
+    <path d="M 206 336 L 225 369" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <path d="M 155 362 L 166 362 M 156 376 L 167 375 M 162 391 L 173 386 M 182 396 L 188 386 M 204 395 L 207 383" stroke="#7a1c17" stroke-width="3" />
+
+    
+    
+    <polyline points="198,278 256,158 295,158" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="198" cy="278" r="4.5" fill="#4a3b2f" />
+
+    
+    <polyline points="214,328 268,294 295,294" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="214" cy="328" r="4.5" fill="#4a3b2f" />
+
+    
+    <polyline points="184,392 258,430 295,430" stroke="#4a3b2f" stroke-width="3.2" />
+    <circle cx="184" cy="392" r="4.5" fill="#4a3b2f" />
+
+    
+    <rect x="295" y="112" width="300" height="94" rx="22" stroke-width="3.8" />
+    <rect x="295" y="248" width="300" height="94" rx="22" stroke-width="3.8" />
+    <rect x="295" y="384" width="300" height="94" rx="22" stroke-width="3.8" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">
+    
+    <text x="315" y="149" font-size="22" font-weight="800" fill="#a8550d">神經組織：</text>
+    <text x="315" y="183" font-size="22" font-weight="700" fill="#4a3b2f">控制心跳</text>
+
+    
+    <text x="315" y="285" font-size="22" font-weight="800" fill="#8c6311">結締組織：</text>
+    <text x="315" y="319" font-size="21" font-weight="700" fill="#4a3b2f">把各部分連在一起</text>
+
+    
+    <text x="315" y="421" font-size="22" font-weight="800" fill="#a82c25">肌肉組織：</text>
+    <text x="315" y="455" font-size="21" font-weight="700" fill="#4a3b2f">收縮，把血擠出去</text>
+  </g>
+
+
+  
+  
+  
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 648 134 C 650 86, 718 68, 796 84 C 844 94, 874 114, 898 124 L 932 96 L 922 134 L 934 168 L 896 144 C 864 166, 804 186, 732 184 C 676 182, 646 162, 648 134 Z" fill="#6f9dc4" opacity="0.9" />
+    
+    <path d="M 652 146 C 678 158, 738 160, 814 148 C 788 176, 728 186, 682 178 C 660 174, 650 160, 652 146 Z" fill="#cde0ee" />
+    
+    <path d="M 738 164 C 742 188, 762 202, 776 196 C 774 180, 762 166, 748 162 Z" fill="#5e8cb3" />
+
+    
+    <path d="M 1018 66 L 1034 64 L 1036 96 L 1019 98 Z" fill="#7798b8" />
+    <path d="M 1039 94 C 1038 56, 1078 52, 1083 90 L 1068 94 C 1066 72, 1052 74, 1053 95 Z" fill="#e3645b" />
+    <path d="M 1074 82 L 1098 68 L 1106 81 L 1080 98 Z" fill="#848bb0" />
+    <path d="M 1038 94 C 998 90, 982 130, 996 174 C 1010 216, 1048 248, 1070 264 C 1096 242, 1126 198, 1122 152 C 1118 114, 1094 92, 1065 95 Z" fill="#e35b52" opacity="0.92" />
+
+    
+    <rect x="644" y="266" width="328" height="92" rx="22" fill="#fff4d2" opacity="0.95" />
+
+    
+    <path d="M 1070 278 L 1092 302 L 1080 302 L 1080 356 L 1092 356 L 1070 380 L 1048 356 L 1060 356 L 1060 302 L 1048 302 Z" fill="#e69d55" opacity="0.92" />
+
+    
+    <circle cx="776" cy="408" r="18" fill="#b8aca0" />
+    <circle cx="776" cy="408" r="10" fill="#efb8be" />
+    <path d="M 718 456 C 728 432, 756 418, 792 422 C 824 426, 844 446, 840 468 C 836 484, 804 488, 766 486 C 736 484, 714 472, 718 456 Z" fill="#bfb3a7" opacity="0.92" />
+    <circle cx="754" cy="414" r="19" fill="#bfb3a7" />
+    <circle cx="754" cy="414" r="11" fill="#efb8be" />
+    <circle cx="717" cy="457" r="5" fill="#e88a94" />
+
+    
+    <path d="M 1060 426 C 1048 424, 1043 437, 1048 451 C 1052 464, 1064 474, 1071 479 C 1079 472, 1089 458, 1087 444 C 1086 432, 1078 425, 1069 426 Z" fill="#e35b52" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 648 134 C 650 86, 718 68, 796 84 C 844 94, 874 114, 898 124 L 932 96 L 922 134 L 934 168 L 896 144 C 864 166, 804 186, 732 184 C 676 182, 646 162, 648 134 Z" stroke-width="4" />
+    
+    <path d="M 652 146 C 682 158, 742 160, 814 148" stroke-width="2.8" />
+    <path d="M 676 162 Q 714 168 754 165" stroke="#537899" stroke-width="2.5" />
+    <path d="M 688 172 Q 724 176 762 173" stroke="#537899" stroke-width="2.5" />
+    
+    <path d="M 738 164 C 742 188, 762 202, 776 196 C 774 180, 762 166, 748 162" stroke-width="3.5" />
+    
+    <circle cx="680" cy="128" r="3.5" fill="#4a3b2f" />
+    <path d="M 653 144 Q 670 152 688 145" stroke-width="3" />
+
+    
+    <path d="M 1018 66 L 1034 64 L 1036 94" stroke-width="3.5" />
+    <path d="M 1018 66 L 1020 98" stroke-width="3.5" />
+    <path d="M 1039 94 C 1038 56, 1078 52, 1083 90" stroke-width="3.5" />
+    <path d="M 1074 82 L 1098 68 L 1106 81 L 1082 96" stroke-width="3.5" />
+    <path d="M 1038 94 C 998 90, 982 130, 996 174 C 1010 216, 1048 248, 1070 264 C 1096 242, 1126 198, 1122 152 C 1118 114, 1094 92, 1065 95" stroke-width="4" />
+
+    
+    <rect x="642" y="264" width="332" height="96" rx="22" stroke-width="3.8" />
+    
+    <line x1="974" y1="328" x2="1044" y2="328" stroke-width="3.5" />
+    
+    <path d="M 1070 276 L 1093 301 L 1080 301 L 1080 357 L 1093 357 L 1070 382 L 1047 357 L 1060 357 L 1060 301 L 1047 301 Z" stroke-width="3.5" />
+
+    
+    
+    <path d="M 764 420 A 18 18 0 1 1 792 422" stroke-width="3.5" />
+    
+    <path d="M 718 456 C 728 432, 756 418, 792 422 C 824 426, 844 446, 840 468 C 836 484, 804 488, 766 486 C 736 484, 714 472, 718 456 Z" stroke-width="3.8" />
+    
+    <circle cx="754" cy="414" r="18" fill="#bfb3a7" stroke-width="3.5" />
+    <circle cx="754" cy="414" r="9.5" fill="#efb8be" stroke="none" />
+    
+    <path d="M 839 466 C 864 472, 878 456, 868 442 C 860 430, 874 418, 888 424" stroke-width="3.5" />
+    
+    <circle cx="742" cy="446" r="3.2" fill="#4a3b2f" />
+    <circle cx="717" cy="457" r="4.5" fill="#e88a94" stroke-width="2.5" />
+    <path d="M 726 462 L 708 459 M 727 468 L 710 471" stroke-width="2.5" />
+
+    
+    <path d="M 1056 416 L 1061 415 L 1062 425" stroke-width="2.5" />
+    <path d="M 1064 425 C 1064 413, 1076 412, 1078 424" stroke-width="2.5" />
+    <path d="M 1060 426 C 1048 424, 1043 437, 1048 451 C 1052 464, 1064 474, 1071 479 C 1079 472, 1089 458, 1087 444 C 1086 432, 1078 425, 1069 426" stroke-width="3" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" text-anchor="middle">
+    
+    <text x="785" y="218" font-size="22" font-weight="800" fill="#4a3b2f">藍鯨</text>
+    <text x="1070" y="246" font-size="20" font-weight="800" fill="#a82c25">很大的心臟</text>
+
+    
+    <text x="808" y="303" font-size="22" font-weight="800" fill="#a82c25">大小不同，功能一樣：</text>
+    <text x="808" y="338" font-size="23" font-weight="800" fill="#4a3b2f">把血液送到全身</text>
+
+    
+    <text x="785" y="518" font-size="22" font-weight="800" fill="#4a3b2f">老鼠</text>
+    <text x="1070" y="518" font-size="20" font-weight="800" fill="#a82c25">很小的心臟</text>
+  </g>
+</svg>

@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="34" y="45" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">刺激和反應（Stimulus and Response）</text>
+
+  
+  <g filter="url(#hand-wobble)">
+    <rect x="526" y="16" width="640" height="38" rx="19" fill="#f7e6bd" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="846" y="41" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">刺激會引起反應：有的反應是自己決定的，有的不用想就自動發生。</text>
+
+  
+  <g id="row-1">
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="34" y="102" width="190" height="92" rx="18" fill="#e2eed9" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="129" y="142" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">1. 自己決定的反應</text>
+    <text x="129" y="170" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#5e4d3f">經過思考、選擇行動</text>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="240" y="74" width="406" height="148" rx="18" fill="#fdf8ee" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="252" y="84" width="154" height="32" rx="12" fill="#f8df9c" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="329" y="106" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">刺激（stimulus）</text>
+    <text x="256" y="207" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">兔子看見一隻狐狸</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <ellipse cx="436" cy="112" rx="7" ry="22" transform="rotate(-12 436 112)" fill="#fffdf8" />
+      <ellipse cx="450" cy="110" rx="7" ry="23" transform="rotate(8 450 110)" fill="#fffdf8" />
+      <ellipse cx="450" cy="111" rx="3.5" ry="15" transform="rotate(8 450 111)" fill="#f3c1ba" />
+      <ellipse cx="432" cy="166" rx="19" ry="16" fill="#fffdf8" />
+      <circle cx="414" cy="171" r="7" fill="#fffdf8" />
+      <circle cx="445" cy="144" r="16" fill="#fffdf8" />
+
+      
+      <path d="M 594 166 Q 624 148 618 175 Q 608 184 590 176 Z" fill="#e06d37" />
+      <path d="M 613 156 Q 623 158 618 175 Q 612 178 609 170 Z" fill="#fdf6ea" />
+      <ellipse cx="578" cy="165" rx="20" ry="17" fill="#e06d37" />
+      <polygon points="552,126 558,104 571,122" fill="#e06d37" />
+      <polygon points="577,122 590,104 595,126" fill="#e06d37" />
+      <ellipse cx="570" cy="139" rx="21" ry="17" fill="#e06d37" />
+      <path d="M 549 141 Q 560 153 585 150 Q 577 157 558 154 Z" fill="#fdf6ea" />
+    </g>
+
+    <g filter="url(#hand-wobble)">
+      
+      <ellipse cx="434" cy="111" rx="7" ry="22" transform="rotate(-12 434 111)" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <ellipse cx="448" cy="109" rx="7" ry="23" transform="rotate(8 448 109)" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="412" cy="170" r="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <ellipse cx="430" cy="165" rx="19" ry="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="444" cy="143" r="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="450" cy="140" r="3" fill="#4a3b2f" />
+      <circle cx="459" cy="145" r="2.5" fill="#d97b74" />
+      <path d="M 455 149 Q 458 152 460 149" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+      
+      <line x1="466" y1="140" x2="538" y2="138" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6,6" stroke-linecap="round" />
+      <polyline points="530,133 540,138 530,143" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 592 165 Q 623 147 617 174 Q 607 183 589 175 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <ellipse cx="576" cy="164" rx="20" ry="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <polygon points="551,125 557,103 570,121" fill="#e06d37" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <polygon points="576,121 589,103 594,125" fill="#e06d37" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <ellipse cx="569" cy="138" rx="21" ry="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <circle cx="560" cy="135" r="3" fill="#4a3b2f" />
+      <circle cx="548" cy="141" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <polygon points="663,137 702,137 702,122 732,149 702,176 702,161 663,161" fill="#ea9c53" />
+    </g>
+    <g filter="url(#hand-wobble)">
+      <polygon points="661,135 700,135 700,120 730,147 700,174 700,159 661,159" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="746" y="74" width="420" height="148" rx="18" fill="#fdf8ee" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="758" y="84" width="164" height="32" rx="12" fill="#d3ebd3" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="840" y="106" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">反應（response）</text>
+    <text x="762" y="207" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">兔子跑進洞裡躲起來</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 1038 188 Q 1054 114 1106 114 Q 1146 114 1152 188 Z" fill="#c49468" />
+      <ellipse cx="1074" cy="161" rx="22" ry="25" fill="#3b2b20" />
+      
+      <ellipse cx="1044" cy="158" rx="21" ry="15" transform="rotate(-12 1044 158)" fill="#fffdf8" />
+      <circle cx="1021" cy="157" r="8" fill="#fffdf8" />
+      <ellipse cx="1025" cy="174" rx="11" ry="6" transform="rotate(15 1025 174)" fill="#fffdf8" />
+    </g>
+
+    <g filter="url(#hand-wobble)">
+      
+      <line x1="964" y1="146" x2="1002" y2="146" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="952" y1="160" x2="998" y2="160" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="972" y1="174" x2="1005" y2="174" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+      
+      <path d="M 1036 187 Q 1052 113 1104 113 Q 1144 113 1150 187 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <ellipse cx="1072" cy="160" rx="22" ry="25" fill="#3b2b20" stroke="#4a3b2f" stroke-width="3.2" />
+
+      
+      <path d="M 1064 144 Q 1036 140 1026 154 Q 1024 168 1058 172" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="1020" cy="156" r="8" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+      <ellipse cx="1024" cy="173" rx="11" ry="6" transform="rotate(15 1024 173)" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="row-2">
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="34" y="262" width="190" height="92" rx="18" fill="#fce4c8" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="129" y="302" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">2. 不用想的反應</text>
+    <text x="129" y="330" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#5e4d3f">不經思考、自動發生</text>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="240" y="234" width="406" height="148" rx="18" fill="#fdf8ee" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="252" y="244" width="154" height="32" rx="12" fill="#f8df9c" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="329" y="266" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">刺激（stimulus）</text>
+    <text x="256" y="367" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">一顆球快速飛向狗的臉</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <circle cx="458" cy="297" r="16" fill="#e5604d" />
+      
+      <ellipse cx="585" cy="336" rx="22" ry="18" fill="#e3b168" />
+      <circle cx="566" cy="307" r="21" fill="#e3b168" />
+      <ellipse cx="545" cy="312" rx="11" ry="8" fill="#f5deb3" />
+      <ellipse cx="583" cy="311" rx="8" ry="18" transform="rotate(-12 583 311)" fill="#8d5b34" />
+    </g>
+
+    <g filter="url(#hand-wobble)">
+      
+      <line x1="398" y1="286" x2="432" y2="286" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="390" y1="297" x2="430" y2="297" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="402" y1="308" x2="433" y2="308" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="480" y1="297" x2="516" y2="301" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <polyline points="508,295 518,301 507,306" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <circle cx="456" cy="296" r="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 445 285 Q 458 296 447 308" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <ellipse cx="584" cy="335" rx="22" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="565" cy="306" r="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <ellipse cx="544" cy="311" rx="11" ry="8" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <ellipse cx="582" cy="310" rx="8" ry="18" transform="rotate(-12 582 310)" fill="#8d5b34" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <circle cx="556" cy="300" r="4.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="555" cy="300" r="2" fill="#4a3b2f" />
+      <circle cx="536" cy="309" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <polygon points="663,297 702,297 702,282 732,309 702,336 702,321 663,321" fill="#ea9c53" />
+    </g>
+    <g filter="url(#hand-wobble)">
+      <polygon points="661,295 700,295 700,280 730,307 700,334 700,319 661,319" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="746" y="234" width="420" height="148" rx="18" fill="#fdf8ee" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="758" y="244" width="164" height="32" rx="12" fill="#d3ebd3" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="840" y="266" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">反應（response）</text>
+    <text x="762" y="367" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">狗閉上眼睛、低下頭閃避</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <circle cx="1098" cy="264" r="14" fill="#e5604d" />
+      
+      <ellipse cx="1056" cy="342" rx="26" ry="15" fill="#e3b168" />
+      <circle cx="1024" cy="332" r="20" fill="#e3b168" />
+      <ellipse cx="1003" cy="339" rx="10" ry="7" fill="#f5deb3" />
+      <ellipse cx="1044" cy="328" rx="15" ry="7" transform="rotate(22 1044 328)" fill="#8d5b34" />
+    </g>
+
+    <g filter="url(#hand-wobble)">
+      
+      <line x1="974" y1="262" x2="1074" y2="262" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6,6" stroke-linecap="round" />
+      <circle cx="1096" cy="263" r="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+      
+      <line x1="984" y1="298" x2="984" y2="326" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <polyline points="978,319 984,328 990,319" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <ellipse cx="1055" cy="341" rx="26" ry="15" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="1023" cy="331" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <ellipse cx="1002" cy="338" rx="10" ry="7" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <ellipse cx="1043" cy="327" rx="15" ry="7" transform="rotate(22 1043 327)" fill="#8d5b34" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <polyline points="1012,324 1019,328 1012,332" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="994" cy="338" r="3.5" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g id="row-3">
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="34" y="422" width="190" height="92" rx="18" fill="#dcecf0" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="129" y="462" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="800" fill="#4a3b2f">3. 慢慢發生的反應</text>
+    <text x="129" y="490" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#5e4d3f">隨季節變化逐漸改變</text>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="240" y="394" width="406" height="148" rx="18" fill="#fdf8ee" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="252" y="404" width="154" height="32" rx="12" fill="#f8df9c" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="329" y="426" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">刺激（stimulus）</text>
+    <text x="256" y="527" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">日曆與越來越短的白天</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="424" y="424" width="76" height="76" rx="10" fill="#ffffff" />
+      <path d="M 424 434 Q 424 424 434 424 L 490 424 Q 500 424 500 434 L 500 445 L 424 445 Z" fill="#e5604d" />
+
+      
+      <rect x="522" y="424" width="106" height="76" rx="12" fill="#f7d694" />
+      <circle cx="575" cy="474" r="22" fill="#f29b38" />
+      <path d="M 522 476 L 628 476 L 628 488 Q 628 500 616 500 L 534 500 Q 522 500 522 488 Z" fill="#8b7d70" />
+    </g>
+
+    <g filter="url(#hand-wobble)">
+      
+      <rect x="422" y="422" width="76" height="76" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="422" y1="444" x2="498" y2="444" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="442" y1="416" x2="442" y2="428" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="478" y1="416" x2="478" y2="428" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+      
+      <rect x="520" y="422" width="106" height="76" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M 552 474 A 22 22 0 0 1 596 474" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="520" y1="474" x2="626" y2="474" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <circle cx="568" cy="465" r="2.2" fill="#4a3b2f" />
+      <circle cx="580" cy="465" r="2.2" fill="#4a3b2f" />
+      <path d="M 571 469 Q 574 472 577 469" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      
+      <line x1="609" y1="436" x2="609" y2="462" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <polyline points="604,456 609,464 614,456" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="460" y="479" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">冬天</text>
+    <text x="573" y="518" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="700" fill="#4a3b2f">太陽早早下山</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      <polygon points="663,457 702,457 702,442 732,469 702,496 702,481 663,481" fill="#ea9c53" />
+    </g>
+    <g filter="url(#hand-wobble)">
+      <polygon points="661,455 700,455 700,440 730,467 700,494 700,479 661,479" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <rect x="746" y="394" width="420" height="148" rx="18" fill="#fdf8ee" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="758" y="404" width="164" height="32" rx="12" fill="#d3ebd3" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+    <text x="840" y="426" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="800" fill="#4a3b2f">反應（response）</text>
+    <text x="762" y="527" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="700" fill="#4a3b2f">貓的毛變厚、蓬蓬的</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <ellipse cx="956" cy="482" rx="14" ry="18" fill="#eea14f" />
+      <circle cx="956" cy="454" r="14" fill="#eea14f" />
+      <polygon points="943,445 945,431 953,441" fill="#eea14f" />
+      <polygon points="959,441 967,431 969,445" fill="#eea14f" />
+
+      
+      <path d="M 1054 498
+               Q 1042 492 1048 480
+               Q 1042 468 1054 460
+               Q 1048 446 1062 438
+               L 1064 420 L 1076 432
+               Q 1086 430 1096 432
+               L 1108 420 L 1110 438
+               Q 1124 446 1118 460
+               Q 1130 468 1124 480
+               Q 1130 492 1118 498 Z" fill="#eea14f" />
+      <path d="M 1124 486 Q 1148 474 1142 496 Q 1134 504 1118 496 Z" fill="#eea14f" />
+    </g>
+
+    <g filter="url(#hand-wobble)">
+      
+      <path d="M 968 492 Q 982 486 978 498" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="955" cy="481" rx="14" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="955" cy="453" r="14" fill="#eea14f" stroke="#4a3b2f" stroke-width="3.2" />
+      <polygon points="942,444 944,430 952,440" fill="#eea14f" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <polygon points="958,440 966,430 968,444" fill="#eea14f" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      <circle cx="950" cy="451" r="2.2" fill="#4a3b2f" />
+      <circle cx="960" cy="451" r="2.2" fill="#4a3b2f" />
+      <path d="M 952 456 Q 955 459 958 456" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+      
+      <line x1="994" y1="468" x2="1024" y2="468" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <polyline points="1016,462 1026,468 1016,474" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 1122 485 Q 1146 473 1140 495 Q 1132 503 1116 495" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 1052 497
+               Q 1040 491 1046 479
+               Q 1040 467 1052 459
+               Q 1046 445 1060 437
+               L 1062 419 L 1074 431
+               Q 1084 429 1094 431
+               L 1106 419 L 1108 437
+               Q 1122 445 1116 459
+               Q 1128 467 1122 479
+               Q 1128 491 1116 497 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <circle cx="1076" cy="450" r="2.8" fill="#4a3b2f" />
+      <circle cx="1094" cy="450" r="2.8" fill="#4a3b2f" />
+      <polygon points="1082,455 1088,455 1085,459" fill="#d97b74" />
+      <path d="M 1079 461 Q 1085 465 1085 459 Q 1085 465 1091 461" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      
+      <line x1="1044" y1="454" x2="1062" y2="456" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <line x1="1044" y1="461" x2="1062" y2="460" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <line x1="1108" y1="456" x2="1126" y2="454" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <line x1="1108" y1="460" x2="1126" y2="461" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+    </g>
+    <text x="1085" y="518" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14.5" font-weight="700" fill="#4a3b2f">毛髮變厚保暖</text>
+  </g>
+</svg>

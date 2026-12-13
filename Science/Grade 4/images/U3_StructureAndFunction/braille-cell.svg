@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.07 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.014" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="title-banner">
+    
+    <rect x="433" y="17" width="340" height="52" rx="24" fill="#f3dfb9" filter="url(#crayon-texture)" />
+    
+    <rect x="430" y="14" width="340" height="52" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#ink-wobble)" />
+    
+    <text x="600" y="49" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="29" font-weight="700" fill="#4a3b2f" text-anchor="middle">點字（braille）</text>
+  </g>
+
+  
+  <g id="large-braille-cell">
+    
+    <rect x="89" y="99" width="236" height="266" rx="26" fill="#f3e3c3" filter="url(#crayon-texture)" />
+    <rect x="85" y="95" width="236" height="266" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#ink-wobble)" />
+
+    
+    <line x1="203" y1="115" x2="203" y2="341" stroke="#b59f82" stroke-width="2.5" stroke-dasharray="6 6" />
+
+    
+    
+    <circle cx="154" cy="148" r="27" fill="#f4be64" filter="url(#crayon-texture)" />
+    <circle cx="152" cy="146" r="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+    <text x="152" y="155" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" text-anchor="middle">1</text>
+
+    
+    <circle cx="154" cy="228" r="27" fill="#f4be64" filter="url(#crayon-texture)" />
+    <circle cx="152" cy="226" r="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+    <text x="152" y="235" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" text-anchor="middle">2</text>
+
+    
+    <circle cx="154" cy="308" r="27" fill="#f4be64" filter="url(#crayon-texture)" />
+    <circle cx="152" cy="306" r="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+    <text x="152" y="315" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" text-anchor="middle">3</text>
+
+    
+    
+    <circle cx="256" cy="148" r="27" fill="#eda868" filter="url(#crayon-texture)" />
+    <circle cx="254" cy="146" r="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+    <text x="254" y="155" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" text-anchor="middle">4</text>
+
+    
+    <circle cx="256" cy="228" r="27" fill="#eda868" filter="url(#crayon-texture)" />
+    <circle cx="254" cy="226" r="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+    <text x="254" y="235" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" text-anchor="middle">5</text>
+
+    
+    <circle cx="256" cy="308" r="27" fill="#eda868" filter="url(#crayon-texture)" />
+    <circle cx="254" cy="306" r="27" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#ink-wobble)" />
+    <text x="254" y="315" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" text-anchor="middle">6</text>
+
+    
+    <rect x="55" y="378" width="300" height="44" rx="20" fill="#efe0c2" filter="url(#crayon-texture)" />
+    <rect x="52" y="375" width="300" height="44" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <text x="202" y="404" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f" text-anchor="middle">點字格：六個點的位置</text>
+  </g>
+
+  
+  <g id="letters-a-to-j">
+    
+
+    
+    <g id="letter-a">
+      <rect x="403" y="98" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="400" y="95" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="447" cy="123" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="447" cy="123" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="447" cy="153" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="447" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="487" cy="123" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="487" cy="153" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="487" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="467" y="232" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">a</text>
+    </g>
+
+    
+    <g id="letter-b">
+      <rect x="553" y="98" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="550" y="95" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="597" cy="123" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="597" cy="123" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="597" cy="153" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="597" cy="153" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="597" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="637" cy="123" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="637" cy="153" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="637" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="617" y="232" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">b</text>
+    </g>
+
+    
+    <g id="letter-c">
+      <rect x="703" y="98" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="700" y="95" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="747" cy="123" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="747" cy="123" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="747" cy="153" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="747" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="787" cy="123" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="787" cy="123" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="787" cy="153" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="787" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="767" y="232" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">c</text>
+    </g>
+
+    
+    <g id="letter-d">
+      <rect x="853" y="98" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="850" y="95" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="897" cy="123" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="897" cy="123" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="897" cy="153" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="897" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="937" cy="123" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="937" cy="123" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="937" cy="153" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="937" cy="153" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="937" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="917" y="232" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">d</text>
+    </g>
+
+    
+    <g id="letter-e">
+      <rect x="1003" y="98" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="1000" y="95" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="1047" cy="123" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="1047" cy="123" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="1047" cy="153" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="1047" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="1087" cy="123" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="1087" cy="153" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="1087" cy="153" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="1087" cy="183" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="1067" y="232" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">e</text>
+    </g>
+
+    
+
+    
+    <g id="letter-f">
+      <rect x="403" y="268" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="400" y="265" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="447" cy="293" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="447" cy="293" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="447" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="447" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="447" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="487" cy="293" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="487" cy="293" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="487" cy="323" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="487" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="467" y="402" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">f</text>
+    </g>
+
+    
+    <g id="letter-g">
+      <rect x="553" y="268" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="550" y="265" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="597" cy="293" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="597" cy="293" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="597" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="597" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="597" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="637" cy="293" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="637" cy="293" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="637" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="637" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="637" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="617" y="402" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">g</text>
+    </g>
+
+    
+    <g id="letter-h">
+      <rect x="703" y="268" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="700" y="265" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="747" cy="293" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="747" cy="293" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="747" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="747" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="747" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="787" cy="293" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="787" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="787" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="787" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="767" y="402" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">h</text>
+    </g>
+
+    
+    <g id="letter-i">
+      <rect x="853" y="268" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="850" y="265" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="897" cy="293" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="897" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="897" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="897" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="937" cy="293" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="937" cy="293" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="937" cy="323" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="937" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="917" y="402" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">i</text>
+    </g>
+
+    
+    <g id="letter-j">
+      <rect x="1003" y="268" width="134" height="152" rx="18" fill="#f6ecda" filter="url(#crayon-texture)" />
+      <rect x="1000" y="265" width="134" height="152" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#ink-wobble)" />
+      
+      <circle cx="1047" cy="293" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="1047" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="1047" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="1047" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      
+      <circle cx="1087" cy="293" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="1087" cy="293" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="1087" cy="323" r="10.5" fill="#4a3b2f" filter="url(#crayon-texture)" />
+      <circle cx="1087" cy="323" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#ink-wobble)" />
+      
+      <circle cx="1087" cy="353" r="10" fill="none" stroke="#b5a28a" stroke-width="2" />
+      <text x="1067" y="402" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#4a3b2f" text-anchor="middle">j</text>
+    </g>
+  </g>
+
+  
+  <g id="tactile-finger-illustration">
+    
+    <rect x="172" y="516" width="616" height="18" rx="8" fill="#e9d5b3" filter="url(#crayon-texture)" />
+    <rect x="170" y="514" width="616" height="18" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+
+    
+    
+    <path d="M 218 514 C 218 497, 246 497, 246 514 Z" fill="#6b4e38" filter="url(#crayon-texture)" />
+    <path d="M 218 514 C 218 497, 246 497, 246 514" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <path d="M 274 514 C 274 497, 302 497, 302 514 Z" fill="#6b4e38" filter="url(#crayon-texture)" />
+    <path d="M 274 514 C 274 497, 302 497, 302 514" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <line x1="334" y1="514" x2="366" y2="514" stroke="#9e8970" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 396 514 C 396 497, 424 497, 424 514 Z" fill="#6b4e38" filter="url(#crayon-texture)" />
+    <path d="M 396 514 C 396 497, 424 497, 424 514" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <path d="M 464 514 C 464 497, 492 497, 492 514 Z" fill="#d97b43" filter="url(#crayon-texture)" />
+    <path d="M 464 514 C 464 497, 492 497, 492 514" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <line x1="526" y1="514" x2="558" y2="514" stroke="#9e8970" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 590 514 C 590 497, 618 497, 618 514 Z" fill="#6b4e38" filter="url(#crayon-texture)" />
+    <path d="M 590 514 C 590 497, 618 497, 618 514" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <path d="M 656 514 C 656 497, 684 497, 684 514 Z" fill="#6b4e38" filter="url(#crayon-texture)" />
+    <path d="M 656 514 C 656 497, 684 497, 684 514" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <g id="hand-finger">
+      
+      <path d="M 738 434 C 690 434, 622 440, 562 454 C 520 464, 484 474, 466 484 C 454 491, 456 502, 474 502 C 494 502, 534 494, 586 486 C 636 478, 692 478, 738 480 Z" fill="#e5af86" filter="url(#crayon-texture)" />
+      
+      <path d="M 738 432 C 688 432, 620 438, 560 452 C 518 462, 482 472, 464 482 C 452 489, 454 500, 472 500 C 492 500, 532 492, 584 484 C 634 476, 690 476, 738 478" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)" />
+      
+      <path d="M 465 483 C 473 479, 485 478, 490 482 C 487 487, 474 489, 464 487" fill="#f7dfd0" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+      
+      <path d="M 552 459 C 554 464, 555 468, 554 472" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+      <path d="M 622 446 C 625 452, 625 457, 624 462" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" filter="url(#ink-wobble)" />
+    </g>
+
+    
+    <path d="M 442 476 C 436 484, 436 494, 442 501" fill="none" stroke="#8c6239" stroke-width="2.8" stroke-linecap="round" filter="url(#ink-wobble)" />
+    <path d="M 508 504 C 514 498, 516 490, 513 483" fill="none" stroke="#8c6239" stroke-width="2.8" stroke-linecap="round" filter="url(#ink-wobble)" />
+
+    
+    <rect x="833" y="468" width="298" height="50" rx="22" fill="#f3dfb9" filter="url(#crayon-texture)" />
+    <rect x="830" y="465" width="298" height="50" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    <text x="979" y="498" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="700" fill="#4a3b2f" text-anchor="middle">用手指摸凸起的點</text>
+  </g>
+</svg>

@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="paper" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="paper" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="rough" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="3" result="dots" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0.09 0" in="dots" result="crayonSpecks" />
+      <feComposite operator="atop" in="crayonSpecks" in2="rough" />
+    </filter>
+
+    
+    <marker id="arrow-gold" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3 6 Z" fill="#e59a00" stroke="#4a3b2f" stroke-width="1.2" stroke-linejoin="round" />
+    </marker>
+
+    
+    <marker id="arrow-signal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3 6 Z" fill="#d96b43" />
+    </marker>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .subtitle-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-title {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-desc {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      fill: #5c493a;
+    }
+    .summary-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .ink-line {
+      stroke: #4a3b2f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .pointer-line {
+      stroke: #4a3b2f;
+      stroke-width: 2.5;
+      stroke-dasharray: 5 4;
+      stroke-linecap: round;
+      fill: none;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g transform="translate(42, 42)">
+    <rect x="-10" y="-26" width="265" height="38" rx="14" fill="#f3dfb9" filter="url(#crayon-fill)" />
+    <text x="122" y="2" text-anchor="middle" class="title-text">眼睛的構造與視覺</text>
+  </g>
+
+  
+  <path d="M 392 75 Q 395 265 390 462" stroke="#cbbba4" stroke-width="3" stroke-dasharray="10 8" fill="none" filter="url(#hand-drawn)" />
+
+  
+  <g id="left-front-view">
+    
+    <g transform="translate(198, 86)">
+      <rect x="-78" y="-22" width="156" height="36" rx="16" fill="#e6f0e4" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="0" y="3" text-anchor="middle" class="subtitle-text">從外面看</text>
+    </g>
+
+    
+    <g transform="translate(198, 222)">
+      
+      <path d="M -112 0 Q 0 -76 112 0 Q 0 74 -112 0 Z" fill="#fffdf9" filter="url(#crayon-fill)" />
+      
+      <path d="M -108 0 Q -92 -10 -84 0 Q -92 10 -108 0 Z" fill="#f2b8a8" filter="url(#crayon-fill)" />
+      
+      <circle cx="0" cy="0" r="44" fill="#8b5a36" filter="url(#crayon-fill)" />
+      
+      <g stroke="#5e391e" stroke-width="2" opacity="0.55" filter="url(#hand-drawn)">
+        <line x1="0" y1="-41" x2="0" y2="-25" />
+        <line x1="29" y1="-29" x2="18" y2="-18" />
+        <line x1="41" y1="0" x2="25" y2="0" />
+        <line x1="29" y1="29" x2="18" y2="18" />
+        <line x1="0" y1="41" x2="0" y2="25" />
+        <line x1="-29" y1="29" x2="-18" y2="18" />
+        <line x1="-41" y1="0" x2="-25" y2="0" />
+        <line x1="-29" y1="-29" x2="-18" y2="-18" />
+      </g>
+      
+      <circle cx="0" cy="0" r="20" fill="#231c18" filter="url(#crayon-fill)" />
+      
+      <ellipse cx="-11" cy="-11" rx="7" ry="5" transform="rotate(-25 -11 -11)" fill="#ffffff" opacity="0.88" />
+
+      
+      <g filter="url(#hand-drawn)">
+        
+        <path d="M -92 -24 Q 0 -72 92 -24" class="ink-line" stroke-width="2.5" opacity="0.7" />
+        
+        <path d="M -112 0 Q 0 -76 112 0 Q 0 74 -112 0 Z" class="ink-line" stroke-width="4" />
+        
+        <path d="M -78 -26 L -88 -42" class="ink-line" stroke-width="3" />
+        <path d="M -42 -43 L -48 -61" class="ink-line" stroke-width="3" />
+        <path d="M 0 -48 L 0 -67" class="ink-line" stroke-width="3" />
+        <path d="M 42 -43 L 48 -61" class="ink-line" stroke-width="3" />
+        <path d="M 78 -26 L 88 -42" class="ink-line" stroke-width="3" />
+        
+        <circle cx="0" cy="0" r="44" class="ink-line" stroke-width="3.2" />
+        
+        <circle cx="0" cy="0" r="20" class="ink-line" stroke-width="2.8" />
+      </g>
+    </g>
+
+    
+    <g id="label-iris">
+      <path d="M 164 252 L 105 316" class="pointer-line" filter="url(#hand-drawn)" />
+      <circle cx="164" cy="252" r="4.5" fill="#4a3b2f" />
+      <rect x="26" y="316" width="166" height="64" rx="16" fill="#f7e7ce" filter="url(#crayon-fill)" />
+      <rect x="26" y="316" width="166" height="64" rx="16" class="ink-line" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="109" y="343" text-anchor="middle" class="label-title">虹膜</text>
+      <text x="109" y="367" text-anchor="middle" class="label-desc">（有顏色的部分）</text>
+    </g>
+
+    
+    <g id="label-pupil-front">
+      <path d="M 206 238 L 265 376" class="pointer-line" filter="url(#hand-drawn)" />
+      <circle cx="206" cy="238" r="4.5" fill="#4a3b2f" />
+      <rect x="206" y="376" width="164" height="64" rx="16" fill="#e8edf5" filter="url(#crayon-fill)" />
+      <rect x="206" y="376" width="164" height="64" rx="16" class="ink-line" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="288" y="403" text-anchor="middle" class="label-title">瞳孔</text>
+      <text x="288" y="427" text-anchor="middle" class="label-desc">（黑色的洞）</text>
+    </g>
+  </g>
+
+  
+  <g id="right-cross-section">
+    
+    <g id="eyeball-anatomy">
+      
+      <path d="M 770 250 L 928 244 Q 945 244 965 234 L 965 292 Q 945 282 928 282 L 770 286 Z" fill="#f4ebe0" filter="url(#crayon-fill)" />
+
+      
+      <circle cx="668" cy="275" r="112" fill="#fffdf9" filter="url(#crayon-fill)" />
+
+      
+      <circle cx="668" cy="275" r="98" fill="#fff9ee" />
+
+      
+      <path d="M 674 178 A 97 97 0 0 1 764 256 L 764 282 A 97 97 0 0 1 674 372" stroke="#f09a82" stroke-width="10" stroke-linecap="round" fill="none" filter="url(#crayon-fill)" />
+
+      
+      <g fill="#d94e34" stroke="#4a3b2f" stroke-width="1.2" filter="url(#hand-drawn)">
+        <circle cx="684" cy="180" r="5" />
+        <circle cx="704" cy="185" r="5" />
+        <circle cx="722" cy="195" r="5" />
+        <circle cx="738" cy="209" r="5" />
+        <circle cx="750" cy="226" r="5" />
+        <circle cx="758" cy="245" r="5" />
+        <circle cx="761" cy="268" r="5" />
+        <circle cx="758" cy="291" r="5" />
+        <circle cx="750" cy="311" r="5" />
+        <circle cx="738" cy="329" r="5" />
+        <circle cx="722" cy="343" r="5" />
+        <circle cx="704" cy="354" r="5" />
+        <circle cx="684" cy="360" r="5" />
+      </g>
+
+      
+      <path d="M 564 226 Q 533 275 564 324 A 112 112 0 0 1 564 226 Z" fill="#eaf6fc" opacity="0.85" filter="url(#crayon-fill)" />
+
+      
+      
+      <path d="M 566 218 Q 574 234 572 250 L 558 250 Q 556 232 566 218 Z" fill="#8b5a36" filter="url(#crayon-fill)" />
+      
+      <path d="M 566 332 Q 574 316 572 300 L 558 300 Q 556 318 566 332 Z" fill="#8b5a36" filter="url(#crayon-fill)" />
+
+      
+      <path d="M 602 236 Q 624 275 602 314 Q 580 275 602 236 Z" fill="#bfe3f7" opacity="0.9" filter="url(#crayon-fill)" />
+      
+      <path d="M 596 249 Q 590 275 596 301" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.88" />
+
+      
+      <g stroke="#8c7361" stroke-width="2" filter="url(#hand-drawn)">
+        <line x1="582" y1="214" x2="602" y2="236" />
+        <line x1="592" y1="208" x2="602" y2="236" />
+        <line x1="582" y1="336" x2="602" y2="314" />
+        <line x1="592" y1="342" x2="602" y2="314" />
+      </g>
+
+      
+      <polygon points="445,255 602,255 758,268 602,295 445,295" fill="#ffd447" opacity="0.28" />
+
+      
+      <polyline points="442,256 564,256 602,256 751,267" stroke="#e59a00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arrow-gold)" filter="url(#hand-drawn)" />
+
+      
+      <polyline points="442,275 602,275 751,268" stroke="#e59a00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arrow-gold)" filter="url(#hand-drawn)" />
+
+      
+      <polyline points="442,294 564,294 602,294 751,269" stroke="#e59a00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arrow-gold)" filter="url(#hand-drawn)" />
+
+      
+      <circle cx="761" cy="268" r="8" fill="#ffbe2e" opacity="0.85" />
+      <circle cx="761" cy="268" r="4" fill="#fff6cc" />
+
+      
+      <g filter="url(#hand-drawn)">
+        
+        <path d="M 776 250 L 942 244" class="ink-line" stroke-width="4" />
+        <path d="M 776 286 L 942 280" class="ink-line" stroke-width="4" />
+
+        
+        <circle cx="668" cy="275" r="112" class="ink-line" stroke-width="4.2" />
+
+        
+        <path d="M 564 226 Q 533 275 564 324" class="ink-line" stroke-width="3.5" />
+
+        
+        <path d="M 576 212 A 98 98 0 0 1 764 254" class="ink-line" stroke-width="2.6" />
+        <path d="M 576 338 A 98 98 0 0 0 764 282" class="ink-line" stroke-width="2.6" />
+
+        
+        <path d="M 566 218 Q 574 234 572 250 L 558 250 Q 556 232 566 218 Z" class="ink-line" stroke-width="3" />
+        <path d="M 566 332 Q 574 316 572 300 L 558 300 Q 556 318 566 332 Z" class="ink-line" stroke-width="3" />
+
+        
+        <path d="M 602 236 Q 624 275 602 314 Q 580 275 602 236 Z" class="ink-line" stroke-width="3.2" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)">
+        <path d="M 786 267 L 818 267 L 824 259 L 832 275 L 840 261 L 846 267 L 880 266" stroke="#d96b43" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-signal)" />
+        <path d="M 894 265 L 942 264" stroke="#d96b43" stroke-width="3.2" fill="none" stroke-linecap="round" marker-end="url(#arrow-signal)" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(760, 86)">
+      <rect x="-78" y="-22" width="156" height="36" rx="16" fill="#fce4d6" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="0" y="3" text-anchor="middle" class="subtitle-text">切開來看</text>
+    </g>
+
+    
+    <g id="brain-icon" transform="translate(1038, 252)">
+      
+      <path d="M -82 14
+               C -92 -6, -78 -34, -52 -42
+               C -38 -56, -8 -58, 14 -48
+               C 38 -54, 66 -40, 74 -16
+               C 86 2, 82 28, 62 38
+               C 44 48, 16 44, -2 36
+               C -22 46, -54 44, -70 28
+               C -78 24, -82 20, -82 14 Z" fill="#f5c6c0" filter="url(#crayon-fill)" />
+      
+      <path d="M 10 38 C 24 54, 54 52, 62 36" fill="#eab0a8" filter="url(#crayon-fill)" />
+      <path d="M -14 40 L -18 64 L 2 64 L 4 40" fill="#f0bcb4" filter="url(#crayon-fill)" />
+
+      
+      <g filter="url(#hand-drawn)">
+        <path d="M -82 14
+                 C -92 -6, -78 -34, -52 -42
+                 C -38 -56, -8 -58, 14 -48
+                 C 38 -54, 66 -40, 74 -16
+                 C 86 2, 82 28, 62 38
+                 C 44 48, 16 44, -2 36
+                 C -22 46, -54 44, -70 28
+                 C -78 24, -82 20, -82 14 Z" class="ink-line" stroke-width="3.8" />
+        
+        <path d="M 12 38 C 24 54, 52 52, 60 38" class="ink-line" stroke-width="3.2" />
+        <path d="M -13 40 L -16 62 L 2 62 L 3 40" class="ink-line" stroke-width="3.2" />
+        
+        <path d="M -56 -16 Q -34 -26 -24 -10" class="ink-line" stroke-width="2.6" />
+        <path d="M -16 -34 Q 4 -22 18 -34" class="ink-line" stroke-width="2.6" />
+        <path d="M 24 -18 Q 46 -24 54 -6" class="ink-line" stroke-width="2.6" />
+        <path d="M -48 12 Q -24 4 -8 18" class="ink-line" stroke-width="2.6" />
+        <path d="M 6 12 Q 28 4 44 18" class="ink-line" stroke-width="2.6" />
+      </g>
+
+      
+      <text x="0" y="92" text-anchor="middle" class="label-title">大腦</text>
+    </g>
+
+    
+
+    
+    <g id="label-pupil-side">
+      <path d="M 564 268 L 498 180" class="pointer-line" filter="url(#hand-drawn)" />
+      <circle cx="564" cy="268" r="4.5" fill="#4a3b2f" />
+      <rect x="415" y="122" width="166" height="58" rx="16" fill="#e8edf5" filter="url(#crayon-fill)" />
+      <rect x="415" y="122" width="166" height="58" rx="16" class="ink-line" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="498" y="147" text-anchor="middle" class="label-title">瞳孔</text>
+      <text x="498" y="170" text-anchor="middle" class="label-desc">光的入口</text>
+    </g>
+
+    
+    <g id="label-lens">
+      <path d="M 602 314 L 542 396" class="pointer-line" filter="url(#hand-drawn)" />
+      <circle cx="602" cy="314" r="4.5" fill="#4a3b2f" />
+      <rect x="412" y="396" width="256" height="64" rx="16" fill="#dff0fa" filter="url(#crayon-fill)" />
+      <rect x="412" y="396" width="256" height="64" rx="16" class="ink-line" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="540" y="423" text-anchor="middle" class="label-title">水晶體（lens）</text>
+      <text x="540" y="447" text-anchor="middle" class="label-desc">像放大鏡，把光聚在一起</text>
+    </g>
+
+    
+    <g id="label-retina-cells">
+      <path d="M 738 209 L 792 180" class="pointer-line" filter="url(#hand-drawn)" />
+      <circle cx="738" cy="209" r="4.5" fill="#4a3b2f" />
+      <rect x="688" y="118" width="246" height="62" rx="16" fill="#fce4dc" filter="url(#crayon-fill)" />
+      <rect x="688" y="118" width="246" height="62" rx="16" class="ink-line" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="811" y="144" text-anchor="middle" class="label-title">眼球後面的特殊細胞</text>
+      <text x="811" y="168" text-anchor="middle" class="label-desc">把光變成訊號</text>
+    </g>
+
+    
+    <g id="label-optic-nerve">
+      <path d="M 852 284 L 852 396" class="pointer-line" filter="url(#hand-drawn)" />
+      <circle cx="852" cy="284" r="4.5" fill="#4a3b2f" />
+      <rect x="742" y="396" width="220" height="64" rx="16" fill="#f9ead2" filter="url(#crayon-fill)" />
+      <rect x="742" y="396" width="220" height="64" rx="16" class="ink-line" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="852" y="423" text-anchor="middle" class="label-title">視神經</text>
+      <text x="852" y="447" text-anchor="middle" class="label-desc">把訊號送到腦</text>
+    </g>
+  </g>
+
+  
+  <g id="bottom-summary" transform="translate(600, 514)">
+    <rect x="-545" y="-26" width="1090" height="44" rx="18" fill="#f2e4c9" filter="url(#crayon-fill)" />
+    <rect x="-545" y="-26" width="1090" height="44" rx="18" class="ink-line" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="0" y="3" text-anchor="middle" class="summary-text">
+      光線走的路：光從瞳孔進去 → 水晶體把光聚到眼睛後面 → 特殊細胞把光變成訊號 → 視神經送到大腦！
+    </text>
+  </g>
+</svg>

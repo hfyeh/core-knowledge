@@ -1,0 +1,522 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="你怎麼聽見聲音？小狗叫出聲波，經過小朋友後腦側方的外耳、耳道、鼓膜、三個小骨頭、內耳耳蝸、聽神經傳到大腦的科學動畫圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="19" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.045 0" in="paperNoise" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="warm-glow">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  <style>
+    /* 全域字體與深褐色設定（文字不套用濾鏡，保持清晰易讀） */
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-title {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .label-sub {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      fill: #5c493a;
+    }
+    .part-note {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .bark-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      fill: #6b2d8f;
+    }
+    .thought-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      fill: #4a3b2f;
+    }
+
+    /* 10 秒總循環時間軸分配（每段結束停 0.5 秒）：
+       0.0s - 0.8s (0% - 8%)   : 小狗張嘴、「汪！」彈出
+       0.8s - 1.3s (8% - 13%)  : 停頓 0.5 秒
+       1.3s - 3.3s (13% - 33%) : 紫色聲波弧線一圈圈傳到外耳（2 秒）
+       3.3s - 3.8s (33% - 38%) : 停頓 0.5 秒
+       3.8s - 4.8s (38% - 48%) : 鼓膜與三個小骨頭快速振動（1 秒）
+       4.8s - 5.3s (48% - 53%) : 停頓 0.5 秒
+       5.3s - 7.3s (53% - 73%) : 耳蝸亮起 + 黃色神經訊號小點沿聽神經跑到腦（2 秒）
+       7.3s - 7.8s (73% - 78%) : 停頓 0.5 秒
+       7.8s - 9.8s (78% - 98%) : 腦亮起 + 對話框「是狗在叫！」（停留 2 秒）
+       9.8s - 10.0s (98% - 100%): 淡出重來
+    */
+
+    /* 小狗張嘴動畫 */
+    .dog-jaw {
+      transform-origin: 205px 318px;
+      animation: jawBark 10s ease-in-out infinite;
+    }
+    @keyframes jawBark {
+      0%, 98%, 100% { transform: rotate(0deg); }
+      3%, 10% { transform: rotate(18deg); }
+      14%, 95% { transform: rotate(0deg); }
+    }
+
+    /* 「汪！」泡泡彈出 */
+    .bark-bubble {
+      transform-origin: 255px 235px;
+      animation: barkPop 10s ease-out infinite;
+    }
+    @keyframes barkPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      4% { opacity: 1; transform: scale(1.12); }
+      8%, 94% { opacity: 1; transform: scale(1); }
+      98%, 100% { opacity: 0; transform: scale(0.85); }
+    }
+
+    /* 紫色聲波一圈圈向右傳（1.3s - 3.3s 共 2 秒） */
+    .wave-1 { animation: wavePulse1 10s ease-out infinite; }
+    .wave-2 { animation: wavePulse2 10s ease-out infinite; }
+    .wave-3 { animation: wavePulse3 10s ease-out infinite; }
+    .wave-4 { animation: wavePulse4 10s ease-out infinite; }
+
+    @keyframes wavePulse1 {
+      0%, 12% { opacity: 0; transform: translateX(-8px) scale(0.92); }
+      16%, 94% { opacity: 1; transform: translateX(0px) scale(1); }
+      98%, 100% { opacity: 0; transform: translateX(0px) scale(1); }
+    }
+    @keyframes wavePulse2 {
+      0%, 17% { opacity: 0; transform: translateX(-8px) scale(0.92); }
+      21%, 94% { opacity: 1; transform: translateX(0px) scale(1); }
+      98%, 100% { opacity: 0; transform: translateX(0px) scale(1); }
+    }
+    @keyframes wavePulse3 {
+      0%, 22% { opacity: 0; transform: translateX(-8px) scale(0.92); }
+      26%, 94% { opacity: 1; transform: translateX(0px) scale(1); }
+      98%, 100% { opacity: 0; transform: translateX(0px) scale(1); }
+    }
+    @keyframes wavePulse4 {
+      0%, 27% { opacity: 0; transform: translateX(-8px) scale(0.92); }
+      32%, 94% { opacity: 1; transform: translateX(0px) scale(1); }
+      98%, 100% { opacity: 0; transform: translateX(0px) scale(1); }
+    }
+
+    /* 鼓膜與三個小骨頭快速振動（3.8s - 4.8s 共 1 秒） */
+    .eardrum-ossicles {
+      transform-origin: 730px 338px;
+      animation: rapidVibrate 10s linear infinite;
+    }
+    @keyframes rapidVibrate {
+      0%, 37%, 49%, 100% { transform: translate(0px, 0px); }
+      38% { transform: translate(3px, -2px); }
+      39% { transform: translate(-3px, 2px); }
+      40% { transform: translate(4px, 1px); }
+      41% { transform: translate(-4px, -1px); }
+      42% { transform: translate(3px, -2px); }
+      43% { transform: translate(-3px, 2px); }
+      44% { transform: translate(4px, 0px); }
+      45% { transform: translate(-4px, 1px); }
+      46% { transform: translate(3px, -1px); }
+      47% { transform: translate(-2px, 1px); }
+      48% { transform: translate(1px, 0px); }
+    }
+
+    /* 振動強調波紋圈 */
+    .vibe-rings {
+      animation: vibeRingShow 10s ease-in-out infinite;
+    }
+    @keyframes vibeRingShow {
+      0%, 36% { opacity: 0; }
+      39%, 48% { opacity: 1; }
+      52%, 94% { opacity: 0.45; }
+      98%, 100% { opacity: 0; }
+    }
+
+    /* 耳蝸亮起（5.3s 起亮起一圈並保持到結束） */
+    .cochlea-glow {
+      animation: cochleaLight 10s ease-in-out infinite;
+    }
+    @keyframes cochleaLight {
+      0%, 51% { opacity: 0; }
+      55%, 94% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    /* 黃色訊號小點沿神經跑到腦（5.6s - 7.3s，從耳蝸 (842, 314) 往上移至腦 (868, 224)） */
+    .signal-dot-1 { animation: signalMove1 10s ease-in-out infinite; }
+    .signal-dot-2 { animation: signalMove2 10s ease-in-out infinite; }
+    .signal-dot-3 { animation: signalMove3 10s ease-in-out infinite; }
+
+    @keyframes signalMove1 {
+      0%, 54% { opacity: 0; transform: translate(0px, 0px); }
+      56% { opacity: 1; transform: translate(0px, 0px); }
+      62% { opacity: 1; transform: translate(14px, -30px); }
+      68% { opacity: 1; transform: translate(24px, -62px); }
+      72%, 94% { opacity: 1; transform: translate(26px, -90px); }
+      98%, 100% { opacity: 0; transform: translate(26px, -90px); }
+    }
+    @keyframes signalMove2 {
+      0%, 57% { opacity: 0; transform: translate(0px, 0px); }
+      59% { opacity: 1; transform: translate(0px, 0px); }
+      65% { opacity: 1; transform: translate(14px, -30px); }
+      70% { opacity: 1; transform: translate(22px, -58px); }
+      73%, 94% { opacity: 0.95; transform: translate(20px, -56px); }
+      98%, 100% { opacity: 0; transform: translate(20px, -56px); }
+    }
+    @keyframes signalMove3 {
+      0%, 60% { opacity: 0; transform: translate(0px, 0px); }
+      62% { opacity: 1; transform: translate(0px, 0px); }
+      68% { opacity: 1; transform: translate(10px, -24px); }
+      73%, 94% { opacity: 0.95; transform: translate(11px, -26px); }
+      98%, 100% { opacity: 0; transform: translate(11px, -26px); }
+    }
+
+    /* 大腦亮起（7.8s - 9.8s 亮起 2 秒） */
+    .brain-highlight {
+      animation: brainGlow 10s ease-in-out infinite;
+    }
+    @keyframes brainGlow {
+      0%, 76% { opacity: 0.25; }
+      80%, 95% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    /* 對話框「是狗在叫！」（7.8s - 9.8s 停留 2 秒） */
+    .brain-bubble {
+      transform-origin: 960px 85px;
+      animation: bubbleAppear 10s ease-out infinite;
+    }
+    @keyframes bubbleAppear {
+      0%, 76% { opacity: 0; transform: scale(0.75); }
+      80% { opacity: 1; transform: scale(1.06); }
+      83%, 95% { opacity: 1; transform: scale(1); }
+      98%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g>
+    <text x="42" y="52" class="title-text">你怎麼聽見聲音？</text>
+    <path d="M 40 62 Q 165 67 295 60" fill="none" stroke="#d98a4e" stroke-width="4" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="barking-dog">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 88 385 C 72 395 68 448 82 475 L 182 475 C 192 442 184 392 162 378 Z" fill="#e5a96b" />
+      
+      <path d="M 142 384 C 158 395 166 425 156 452 C 142 446 135 415 142 384 Z" fill="#fffaf0" />
+      
+      <path d="M 78 430 C 48 415 44 388 60 382 C 72 378 78 405 84 422 Z" fill="#d48c46" />
+      
+      <path d="M 118 282 C 115 245 165 236 196 258 C 218 272 224 294 218 314 L 175 322 C 172 342 142 355 122 342 C 106 330 112 298 118 282 Z" fill="#e8ae72" />
+      
+      <path d="M 134 265 C 110 274 96 312 108 336 C 118 352 138 338 144 312 C 148 292 145 272 134 265 Z" fill="#b86f38" />
+      
+      <path d="M 122 365 Q 152 376 176 364 L 179 378 Q 152 390 120 378 Z" fill="#d95b43" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 80 432 C 50 416 45 388 60 382 C 72 378 78 404 83 422" />
+      
+      <path d="M 118 372 C 84 385 72 428 80 475 L 184 475 C 190 442 184 398 168 375" />
+      <path d="M 146 420 L 146 475" />
+      <path d="M 114 432 C 102 442 100 462 106 475" />
+      
+      <path d="M 122 276 C 122 244 168 238 196 258 C 218 272 232 288 230 302 C 228 312 204 314 185 312" />
+      
+      <path d="M 136 265 C 112 272 96 312 108 336 C 118 352 138 336 144 310 C 148 290 144 272 136 265 Z" />
+      
+      <path d="M 122 344 L 122 372" />
+      
+      <path d="M 121 366 Q 150 378 176 364" />
+      <path d="M 120 378 Q 150 390 179 376" />
+      
+      <ellipse cx="226" cy="292" rx="7" ry="5" fill="#4a3b2f" />
+      <circle cx="176" cy="276" r="4.5" fill="#4a3b2f" />
+      <path d="M 168 264 Q 178 258 186 264" stroke-width="3" />
+    </g>
+
+    
+    <g class="dog-jaw" filter="url(#hand-ink)">
+      <path d="M 178 313 L 222 316 C 222 332 204 342 182 340 L 172 364" fill="#e5a96b" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 192 318 C 204 318 212 325 208 332 C 202 336 190 332 186 324 Z" fill="#e87a86" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g class="bark-bubble">
+      <path d="M 225 205 C 222 182 252 168 282 174 C 312 180 326 202 314 222 C 302 240 268 242 252 234 L 234 252 L 240 228 C 228 222 226 214 225 205 Z" fill="#f3e5f8" stroke="#6b2d8f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <text x="272" y="213" text-anchor="middle" class="bark-text">汪！</text>
+    </g>
+  </g>
+
+  
+  <g id="sound-waves" filter="url(#hand-ink)" fill="none" stroke="#7e42a8" stroke-linecap="round">
+    <path class="wave-1" d="M 262 282 Q 282 316 262 350" stroke-width="4.5" />
+    <path class="wave-2" d="M 312 264 Q 340 316 312 368" stroke-width="4.5" />
+    <path class="wave-3" d="M 365 246 Q 402 316 365 386" stroke-width="4.5" />
+    <path class="wave-4" d="M 418 228 Q 464 316 418 404" stroke-width="4.5" />
+  </g>
+
+  
+  <g id="child-head-and-ear">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 655 525 C 670 480 695 458 725 448 L 915 448 C 945 458 965 482 978 525 Z" fill="#89b898" />
+      
+      <path d="M 762 415 L 762 472 Q 825 492 878 470 L 878 415 Z" fill="#f2c49b" />
+      
+      <path d="M 592 252 C 588 142 668 58 800 58 C 915 58 985 112 988 192 C 990 218 984 240 988 260 C 992 280 1012 296 1010 310 C 1008 322 990 330 976 336 C 984 344 984 354 974 360 C 982 368 982 376 972 380 C 976 398 958 420 912 428 C 875 434 855 432 840 430 L 762 430 C 675 426 602 365 592 252 Z" fill="#f5cca6" />
+      
+      <path d="M 615 352 C 588 328 576 285 582 232 C 588 158 632 95 702 68 C 742 46 815 44 862 62 C 912 64 958 92 978 134 C 992 162 994 188 986 204 C 958 154 912 114 845 110 C 768 106 698 132 662 182 C 636 218 624 252 622 284 C 602 282 592 315 615 352 Z" fill="#594333" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 986 198 C 988 222 982 242 984 260 C 988 280 1008 296 1008 308 C 1008 320 990 328 976 334 C 984 342 984 352 974 358 C 982 366 982 374 972 378 C 978 394 962 416 921 424 C 881 432 851 430 834 428 L 834 476" />
+      
+      <path d="M 956 356 Q 966 361 974 358" stroke-width="3" />
+      
+      <path d="M 944 256 Q 956 248 968 256" stroke-width="3.5" />
+      <ellipse cx="950" cy="280" rx="9" ry="5" fill="#e89482" stroke="none" opacity="0.65" />
+      
+      <path d="M 615 352 C 638 395 692 424 762 428 L 762 476" />
+      
+      <path d="M 745 470 Q 815 495 885 468" />
+      <path d="M 745 460 C 695 470 662 492 648 525" />
+      <path d="M 885 460 C 925 472 952 495 966 525" />
+      
+      <path d="M 615 352 C 588 328 576 285 582 232 C 588 158 632 95 702 68 C 742 46 815 44 862 62 C 912 64 958 92 978 134 C 992 162 994 188 986 204" />
+    </g>
+
+    
+    <g id="brain-structure">
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M 702 184 C 696 140 742 106 802 104 C 865 102 924 130 934 180 C 944 224 916 260 868 266 C 844 269 824 260 806 263 C 778 268 736 260 716 236 C 702 220 704 200 702 184 Z" fill="#f4b3b8" />
+      </g>
+
+      
+      <g class="brain-highlight" filter="url(#warm-glow)">
+        <path d="M 702 184 C 696 140 742 106 802 104 C 865 102 924 130 934 180 C 944 224 916 260 868 266 C 844 269 824 260 806 263 C 778 268 736 260 716 236 C 702 220 704 200 702 184 Z" fill="#ffd966" stroke="#f59e0b" stroke-width="5" />
+      </g>
+
+      
+      <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round">
+        <path d="M 702 184 C 696 140 742 106 802 104 C 865 102 924 130 934 180 C 944 224 916 260 868 266 C 844 269 824 260 806 263 C 778 268 736 260 716 236 C 702 220 704 200 702 184 Z" />
+        
+        <path d="M 738 140 C 758 132 776 146 768 164" />
+        <path d="M 796 122 C 818 120 832 136 822 154" />
+        <path d="M 856 132 C 878 134 888 152 876 168" />
+        <path d="M 728 194 C 752 186 770 200 762 218" />
+        <path d="M 790 184 C 814 178 832 194 824 212" />
+        <path d="M 852 190 C 876 186 894 202 884 220" />
+        <path d="M 766 234 C 790 230 810 240 806 254" />
+      </g>
+    </g>
+
+    
+    <g id="ear-cutaway">
+      
+      <path d="M 625 316 L 724 316 C 742 292 785 286 814 300 C 846 292 872 316 868 344 C 864 374 828 386 794 374 C 768 386 736 382 722 364 L 625 364 Z" fill="#fffaf0" filter="url(#crayon-fill)" />
+
+      
+      <g id="outer-ear" filter="url(#hand-ink)">
+        <path d="M 632 280 C 602 276 588 308 594 346 C 598 378 620 398 640 382 C 650 374 652 360 646 350" fill="#f5cca6" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+        
+        <path d="M 624 298 C 608 300 604 326 610 350 C 614 366 626 372 634 364" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+
+      
+      <g id="ear-canal" filter="url(#hand-ink)">
+        <path d="M 626 318 L 722 318 L 722 362 L 626 362 Z" fill="#f7d7b5" stroke="none" />
+        <path d="M 626 318 C 658 316 690 318 722 316" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+        <path d="M 630 362 C 662 364 692 362 722 364" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+        
+        <path d="M 636 340 L 696 340" fill="none" stroke="#7e42a8" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#flow-arrow)" />
+      </g>
+
+      
+      <ellipse cx="755" cy="340" rx="36" ry="34" fill="#fbe7d0" filter="url(#crayon-fill)" />
+
+      
+      <g class="eardrum-ossicles">
+        
+        <g class="vibe-rings" fill="none" stroke="#e06d3b" stroke-width="2.5" stroke-linecap="round">
+          <path d="M 712 323 Q 706 340 712 357" />
+          <path d="M 734 323 Q 740 340 734 357" />
+        </g>
+
+        
+        <g filter="url(#hand-ink)">
+          <ellipse cx="723" cy="340" rx="6.5" ry="25" transform="rotate(-12 723 340)" fill="#f29b7e" stroke="#4a3b2f" stroke-width="3.8" />
+        </g>
+
+        
+        <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round">
+          
+          <path d="M 727 334 L 741 320 L 747 325 L 731 340 Z" fill="#fff3d6" />
+          
+          <path d="M 744 319 L 761 317 L 764 332 L 755 333 L 754 325 L 746 326 Z" fill="#fff3d6" />
+          
+          <path d="M 763 325 L 779 321 L 781 337 L 763 332 Z" fill="#fff3d6" />
+          <ellipse cx="781" cy="329" rx="3.5" ry="10" fill="#f7c873" />
+        </g>
+      </g>
+
+      
+      <g id="cochlea-part">
+        
+        <g class="cochlea-glow" filter="url(#warm-glow)">
+          <circle cx="822" cy="336" r="38" fill="#ffe066" opacity="0.85" />
+        </g>
+
+        
+        <g filter="url(#crayon-fill)">
+          
+          <path d="M 795 308 C 785 286 804 272 814 295" fill="none" stroke="#7bb8c4" stroke-width="7" stroke-linecap="round" />
+          <path d="M 808 300 C 806 275 828 273 826 298" fill="none" stroke="#7bb8c4" stroke-width="7" stroke-linecap="round" />
+          
+          <circle cx="822" cy="336" r="31" fill="#7fc4cf" />
+        </g>
+
+        
+        <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round">
+          
+          <path d="M 794 309 C 783 285 805 270 816 296" />
+          <path d="M 807 300 C 805 273 830 271 827 299" />
+          
+          <path d="M 791 336 C 791 315 808 302 825 304 C 844 306 855 322 852 341 C 849 360 832 370 815 366 C 799 362 792 349 796 336 C 800 322 812 315 824 318 C 836 320 841 331 838 343 C 834 352 822 355 815 350 C 809 344 812 334 819 333" />
+        </g>
+      </g>
+
+      
+      <g id="auditory-nerve">
+        
+        <path d="M 840 316 C 854 292 864 265 868 232" fill="none" stroke="#f6d365" stroke-width="13" stroke-linecap="round" filter="url(#crayon-fill)" />
+        
+        <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round">
+          <path d="M 834 314 C 848 290 857 264 861 232" />
+          <path d="M 846 318 C 861 294 871 266 875 234" />
+        </g>
+
+        
+        <g filter="url(#warm-glow)">
+          <circle class="signal-dot-1" cx="842" cy="316" r="7.5" fill="#ffbe0b" stroke="#4a3b2f" stroke-width="2" />
+          <circle class="signal-dot-2" cx="842" cy="316" r="6.5" fill="#ffd166" stroke="#4a3b2f" stroke-width="2" />
+          <circle class="signal-dot-3" cx="842" cy="316" r="5.5" fill="#ffe66d" stroke="#4a3b2f" stroke-width="2" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 672 314 L 664 274" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    <text x="656" y="266" text-anchor="middle" class="part-note" stroke="#fbf5e8" stroke-width="5" paint-order="stroke">耳道（Ear Canal）</text>
+
+    
+    <path d="M 754 314 L 764 282" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    <text x="774" y="276" text-anchor="middle" class="part-note" stroke="#fbf5e8" stroke-width="5" paint-order="stroke">三個小骨頭（Ossicles）</text>
+  </g>
+
+  
+  <g class="brain-bubble">
+    <path d="M 895 48 C 895 24 932 14 995 14 C 1062 14 1102 26 1102 52 C 1102 78 1064 90 1002 90 C 982 90 965 88 952 85 L 928 106 L 935 81 C 908 75 895 64 895 48 Z" fill="#fff3b0" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <text x="998" y="60" text-anchor="middle" class="thought-text">是狗在叫！</text>
+  </g>
+
+  
+
+  
+  <g id="label-outer-ear">
+    <path d="M 592 312 L 538 214" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#flow-arrow)" filter="url(#hand-ink)" />
+    <rect x="382" y="136" width="224" height="72" rx="22" ry="22" fill="#f7e3c6" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="494" y="166" text-anchor="middle" class="label-title">1. 外耳（Outer Ear）</text>
+    <text x="494" y="192" text-anchor="middle" class="label-sub">收集聲波</text>
+  </g>
+
+  
+  <g id="label-eardrum">
+    <path d="M 718 370 L 635 442" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#flow-arrow)" filter="url(#hand-ink)" />
+    <rect x="492" y="448" width="224" height="72" rx="22" ry="22" fill="#fad8cc" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="604" y="478" text-anchor="middle" class="label-title">2. 鼓膜（Eardrum）</text>
+    <text x="604" y="504" text-anchor="middle" class="label-sub">跟著振動</text>
+  </g>
+
+  
+  <g id="label-inner-ear">
+    <path d="M 822 374 L 845 442" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#flow-arrow)" filter="url(#hand-ink)" />
+    <rect x="745" y="448" width="256" height="72" rx="22" ry="22" fill="#d6eef2" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="873" y="478" text-anchor="middle" class="label-title">3. 內耳（Inner Ear）</text>
+    <text x="873" y="504" text-anchor="middle" class="label-sub">把振動變成訊號</text>
+  </g>
+
+  
+  <g id="label-nerve">
+    <path d="M 862 286 L 952 344" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#flow-arrow)" filter="url(#hand-ink)" />
+    <rect x="958" y="318" width="220" height="72" rx="22" ry="22" fill="#fdf0c2" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="1068" y="348" text-anchor="middle" class="label-title">4. 神經（Nerve）</text>
+    <text x="1068" y="374" text-anchor="middle" class="label-sub">把訊號送到腦</text>
+  </g>
+
+  
+  <g id="label-brain">
+    <path d="M 936 184 L 1012 204" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#flow-arrow)" filter="url(#hand-ink)" />
+    <rect x="1018" y="176" width="164" height="72" rx="22" ry="22" fill="#fadce0" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="1100" y="206" text-anchor="middle" class="label-title">5. 腦（Brain）</text>
+    <text x="1100" y="232" text-anchor="middle" class="label-sub">是狗在叫！</text>
+  </g>
+</svg>

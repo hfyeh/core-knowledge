@@ -1,0 +1,456 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="14" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0.045 0" in="noise" result="tint" />
+      <feComposite in="tint" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="21" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="520" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="36" text-anchor="middle" font-size="25" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">動物的繁殖：生寶寶或下蛋</text>
+
+  
+  <g id="left-panel">
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="28" y="52" width="558" height="404" rx="24" fill="#f6ecda" stroke="#4a3b2f" stroke-width="4" />
+      
+      <rect x="137" y="65" width="340" height="42" rx="20" fill="#edd3ad" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <line x1="62" y1="266" x2="552" y2="266" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="8 7" stroke-linecap="round" opacity="0.65" />
+      
+      <rect x="182" y="404" width="250" height="38" rx="18" fill="#e6c391" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <text x="307" y="93" text-anchor="middle" font-size="21" font-weight="800" fill="#4a3b2f" letter-spacing="1">胎生：直接生下寶寶</text>
+
+    
+    <g id="deer-scene">
+      
+      <g filter="url(#crayon-wash)" opacity="0.94">
+        
+        <path d="M 156 196 C 160 179, 212 178, 232 184 C 240 169, 244 152, 248 140 L 264 144 C 261 159, 258 175, 257 189 C 261 203, 254 216, 243 219 L 245 253 L 235 253 L 231 221 L 185 221 L 181 253 L 171 253 L 173 218 C 160 215, 153 206, 156 196 Z" fill="#d98c4a" />
+        
+        <path d="M 156 192 C 145 186, 144 198, 156 201 Z" fill="#fcf6ea" />
+        
+        <path d="M 241 187 C 253 189, 256 203, 247 214 C 240 211, 238 198, 241 187 Z" fill="#f5dec2" />
+        
+        <path d="M 244 134 C 246 123, 263 122, 271 131 L 288 141 C 291 144, 289 149, 284 150 L 265 151 C 254 152, 243 145, 244 134 Z" fill="#d98c4a" />
+        
+        <path d="M 264 146 L 285 146 C 284 150, 273 151, 264 150 Z" fill="#f5dec2" />
+        
+        <path d="M 247 127 C 237 118, 235 111, 242 110 C 249 110, 253 118, 253 126 Z" fill="#d98c4a" />
+        <path d="M 255 125 C 252 114, 256 108, 262 110 C 266 113, 264 121, 260 127 Z" fill="#d98c4a" />
+        
+        <circle cx="176" cy="191" r="4" fill="#fffaf0" />
+        <circle cx="192" cy="188" r="4.2" fill="#fffaf0" />
+        <circle cx="209" cy="189" r="4" fill="#fffaf0" />
+        <circle cx="224" cy="193" r="3.6" fill="#fffaf0" />
+        <circle cx="184" cy="202" r="3.8" fill="#fffaf0" />
+        <circle cx="201" cy="202" r="4" fill="#fffaf0" />
+        <circle cx="217" cy="204" r="3.6" fill="#fffaf0" />
+
+        
+        <path d="M 416 213 C 413 200, 374 200, 359 206 C 353 194, 349 182, 346 172 L 333 175 C 336 187, 338 199, 339 210 C 336 221, 342 231, 350 233 L 348 255 L 356 255 L 359 235 L 393 235 L 396 255 L 404 255 L 402 232 C 413 229, 418 221, 416 213 Z" fill="#e5a462" />
+        
+        <path d="M 416 210 C 424 206, 425 215, 416 217 Z" fill="#fcf6ea" />
+        
+        <path d="M 350 168 C 348 159, 334 158, 327 166 L 313 174 C 310 177, 312 181, 316 182 L 333 183 C 342 183, 351 177, 350 168 Z" fill="#e5a462" />
+        
+        <path d="M 347 162 C 355 154, 357 148, 351 147 C 345 147, 342 154, 342 161 Z" fill="#e5a462" />
+        <path d="M 340 160 C 342 151, 339 146, 334 148 C 330 150, 332 157, 336 162 Z" fill="#e5a462" />
+        
+        <circle cx="401" cy="210" r="3.4" fill="#fffaf0" />
+        <circle cx="387" cy="208" r="3.6" fill="#fffaf0" />
+        <circle cx="373" cy="210" r="3.4" fill="#fffaf0" />
+        <circle cx="394" cy="219" r="3.2" fill="#fffaf0" />
+        <circle cx="380" cy="220" r="3.4" fill="#fffaf0" />
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 154 194 C 158 177, 210 176, 230 182 C 238 167, 242 150, 246 138" stroke-width="3.5" />
+        <path d="M 262 146 C 259 160, 256 174, 255 187 C 259 201, 252 214, 241 217 L 243 251 L 233 251 L 229 219 L 183 219 L 179 251 L 169 251 L 171 216 C 158 213, 151 204, 154 194" stroke-width="3.5" />
+        
+        <path d="M 154 190 C 143 184, 142 196, 154 199" stroke-width="3" />
+        
+        <path d="M 243 134 C 245 122, 262 121, 270 130 L 287 140 C 290 143, 288 148, 283 149 L 263 150" stroke-width="3.4" />
+        
+        <path d="M 245 126 C 235 117, 233 110, 240 109 C 247 109, 251 117, 251 124" stroke-width="3" />
+        <path d="M 254 124 C 251 113, 255 107, 261 109 C 265 112, 263 120, 259 125" stroke-width="3" />
+        
+        <ellipse cx="286" cy="142" rx="4" ry="3.2" fill="#2b2018" stroke="#2b2018" stroke-width="1.5" />
+        <circle cx="263" cy="135" r="2.7" fill="#4a3b2f" />
+        <path d="M 274 147 Q 279 149 283 147" stroke-width="2.2" />
+        
+        <line x1="170" y1="246" x2="179" y2="246" stroke-width="3" />
+        <line x1="234" y1="246" x2="243" y2="246" stroke-width="3" />
+
+        
+        <path d="M 414 211 C 411 198, 372 198, 357 204 C 351 192, 347 180, 344 170" stroke-width="3.2" />
+        <path d="M 332 177 C 335 188, 337 199, 338 209 C 335 220, 341 230, 349 232 L 347 253 L 355 253 L 358 233 L 392 233 L 395 253 L 403 253 L 401 230 C 412 227, 417 219, 414 211" stroke-width="3.2" />
+        
+        <path d="M 414 208 C 422 204, 423 213, 414 215" stroke-width="2.8" />
+        
+        <path d="M 348 167 C 346 158, 332 157, 325 165 L 311 173 C 308 176, 310 180, 314 181 L 331 182" stroke-width="3.2" />
+        
+        <path d="M 346 161 C 354 153, 356 147, 350 146 C 344 146, 341 153, 341 160" stroke-width="2.8" />
+        <path d="M 339 159 C 341 150, 338 145, 333 147 C 329 149, 331 156, 335 161" stroke-width="2.8" />
+        
+        <ellipse cx="312" cy="175" rx="3.5" ry="2.8" fill="#2b2018" stroke="#2b2018" stroke-width="1.5" />
+        <circle cx="332" cy="168" r="2.4" fill="#4a3b2f" />
+        
+        <line x1="347" y1="248" x2="355" y2="248" stroke-width="2.8" />
+        <line x1="395" y1="248" x2="403" y2="248" stroke-width="2.8" />
+      </g>
+    </g>
+
+    
+    <g id="dog-sub">
+      <g filter="url(#crayon-wash)" opacity="0.93">
+        
+        <path d="M 122 332 C 122 315, 152 315, 156 332 L 160 364 L 118 364 Z" fill="#df9f59" />
+        <circle cx="139" cy="306" r="18" fill="#df9f59" />
+        <ellipse cx="121" cy="309" rx="6" ry="13" transform="rotate(15 121 309)" fill="#b37136" />
+        <ellipse cx="157" cy="309" rx="6" ry="13" transform="rotate(-15 157 309)" fill="#b37136" />
+        
+        <path d="M 192 344 C 192 333, 214 333, 216 344 L 218 364 L 190 364 Z" fill="#edd09a" />
+        <circle cx="204" cy="326" r="13" fill="#edd09a" />
+        <ellipse cx="191" cy="328" rx="4.5" ry="9" transform="rotate(18 191 328)" fill="#c28749" />
+        <ellipse cx="217" cy="328" rx="4.5" ry="9" transform="rotate(-18 217 328)" fill="#c28749" />
+      </g>
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 120 330 C 120 313, 150 313, 154 330 L 158 362 L 116 362 Z" stroke-width="3.2" />
+        <path d="M 118 352 Q 104 342 108 332" stroke-width="3.2" />
+        <circle cx="137" cy="304" r="18" stroke-width="3.2" />
+        <ellipse cx="119" cy="307" rx="5.5" ry="12.5" transform="rotate(15 119 307)" stroke-width="3" />
+        <ellipse cx="155" cy="307" rx="5.5" ry="12.5" transform="rotate(-15 155 307)" stroke-width="3" />
+        <circle cx="132" cy="301" r="2.2" fill="#4a3b2f" />
+        <circle cx="144" cy="301" r="2.2" fill="#4a3b2f" />
+        <ellipse cx="138" cy="307" rx="3" ry="2.2" fill="#4a3b2f" />
+        <path d="M 133 312 Q 138 316 143 312" stroke-width="2.4" />
+        
+        <path d="M 190 342 C 190 331, 212 331, 214 342 L 216 362 L 188 362 Z" stroke-width="3" />
+        <path d="M 215 354 Q 225 346 223 338" stroke-width="3" />
+        <circle cx="202" cy="324" r="13" stroke-width="3" />
+        <ellipse cx="189" cy="326" rx="4.2" ry="8.5" transform="rotate(18 189 326)" stroke-width="2.8" />
+        <ellipse cx="215" cy="326" rx="4.2" ry="8.5" transform="rotate(-18 215 326)" stroke-width="2.8" />
+        <circle cx="197" cy="322" r="2" fill="#4a3b2f" />
+        <circle cx="206" cy="322" r="2" fill="#4a3b2f" />
+        <circle cx="201.5" cy="326" r="2.2" fill="#4a3b2f" />
+      </g>
+      <text x="168" y="387" text-anchor="middle" font-size="16" font-weight="700" fill="#4a3b2f">狗媽媽和小狗</text>
+    </g>
+
+    
+    <g id="monkey-sub">
+      <g filter="url(#crayon-wash)" opacity="0.93">
+        
+        <ellipse cx="436" cy="340" rx="22" ry="24" fill="#9c6844" />
+        <circle cx="436" cy="304" r="18" fill="#9c6844" />
+        <circle cx="416" cy="304" r="7" fill="#ecc9a8" />
+        <circle cx="456" cy="304" r="7" fill="#ecc9a8" />
+        <ellipse cx="436" cy="306" rx="13" ry="11" fill="#ecc9a8" />
+        
+        <circle cx="436" cy="336" r="11" fill="#b57d56" />
+        <ellipse cx="436" cy="338" rx="8" ry="7" fill="#f3d6b8" />
+      </g>
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 456 354 C 482 354, 488 326, 474 322 C 466 320, 464 330, 472 332" stroke-width="3.2" />
+        
+        <ellipse cx="434" cy="338" rx="22" ry="24" stroke-width="3.2" />
+        <circle cx="434" cy="302" r="18" stroke-width="3.2" />
+        <circle cx="414" cy="302" r="7" stroke-width="3" />
+        <circle cx="454" cy="302" r="7" stroke-width="3" />
+        <ellipse cx="434" cy="304" rx="13" ry="11" stroke-width="2.4" />
+        <circle cx="429" cy="301" r="2.2" fill="#4a3b2f" />
+        <circle cx="439" cy="301" r="2.2" fill="#4a3b2f" />
+        <path d="M 429 308 Q 434 312 439 308" stroke-width="2.4" />
+        
+        <circle cx="434" cy="334" r="10.5" stroke-width="2.8" />
+        <circle cx="430" cy="333" r="1.8" fill="#4a3b2f" />
+        <circle cx="438" cy="333" r="1.8" fill="#4a3b2f" />
+        <path d="M 414 330 Q 422 348 433 345" stroke-width="3.2" />
+        <path d="M 454 330 Q 446 348 435 345" stroke-width="3.2" />
+      </g>
+      <text x="436" y="387" text-anchor="middle" font-size="16" font-weight="700" fill="#4a3b2f">猴媽媽抱寶寶</text>
+    </g>
+
+    
+    <text x="307" y="430" text-anchor="middle" font-size="20" font-weight="800" fill="#4a3b2f" letter-spacing="1">大多數哺乳動物</text>
+  </g>
+
+  
+  <g id="right-panel">
+    
+    <g filter="url(#ink-wobble)">
+      <rect x="614" y="52" width="558" height="404" rx="24" fill="#f3efe2" stroke="#4a3b2f" stroke-width="4" />
+      
+      <rect x="698" y="65" width="390" height="42" rx="20" fill="#d9e7cb" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <line x1="648" y1="266" x2="1138" y2="266" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="8 7" stroke-linecap="round" opacity="0.65" />
+      
+      <rect x="673" y="404" width="440" height="38" rx="18" fill="#cbe0b8" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <text x="893" y="93" text-anchor="middle" font-size="21" font-weight="800" fill="#4a3b2f" letter-spacing="1">卵生：寶寶從蛋裡孵出來</text>
+
+    
+    <g id="nest-scene">
+      
+      <g filter="url(#crayon-wash)" opacity="0.94">
+        
+        <path d="M 652 238 Q 890 227 1132 235 L 1132 249 Q 890 242 652 252 Z" fill="#9c6e44" />
+        <path d="M 684 238 L 664 221 L 670 217 L 693 237 Z" fill="#9c6e44" />
+        <ellipse cx="658" cy="215" rx="11" ry="6" transform="rotate(-25 658 215)" fill="#88b35e" />
+        <ellipse cx="1124" cy="225" rx="11" ry="6" transform="rotate(-22 1124 225)" fill="#88b35e" />
+        <ellipse cx="1132" cy="236" rx="10" ry="5.5" transform="rotate(18 1132 236)" fill="#9ec474" />
+
+        
+        <ellipse cx="836" cy="190" rx="68" ry="15" fill="#78502e" />
+
+        
+        <ellipse cx="798" cy="180" rx="14" ry="19" transform="rotate(-14 798 180)" fill="#fdf8ee" />
+        <ellipse cx="826" cy="182" rx="14" ry="19" transform="rotate(8 826 182)" fill="#fdf8ee" />
+
+        
+        <circle cx="868" cy="170" r="16" fill="#f5c94c" />
+        <polygon points="879,169 888,166 882,174" fill="#ea7e35" />
+        
+        <path d="M 855 155 C 860 142, 878 144, 882 157 L 875 153 L 868 159 L 861 153 Z" fill="#fdf8ee" />
+        
+        <path d="M 849 178 L 857 173 L 865 180 L 873 173 L 881 180 L 888 174 L 889 190 C 885 202, 853 202, 849 190 Z" fill="#fdf8ee" />
+
+        
+        <path d="M 760 189 C 764 236, 908 236, 912 189 C 878 201, 794 201, 760 189 Z" fill="#b5834d" />
+        <path d="M 772 204 C 795 232, 877 232, 900 204 C 870 214, 802 214, 772 204 Z" fill="#cfa063" />
+
+        
+        
+        <path d="M 976 172 C 995 168, 1018 182, 1020 203 C 1018 218, 995 222, 978 214 C 966 207, 963 185, 976 172 Z" fill="#d97b48" />
+        
+        <path d="M 973 175 C 964 186, 966 205, 979 213 C 986 205, 984 185, 973 175 Z" fill="#f7dec0" />
+        
+        <polygon points="1016,195 1046,181 1043,195 1018,205" fill="#b85d32" />
+        
+        <circle cx="976" cy="161" r="16" fill="#d97b48" />
+        
+        <ellipse cx="996" cy="193" rx="15" ry="9" transform="rotate(-14 996 193)" fill="#bd6234" />
+        
+        <polygon points="961,160 949,164 961,168" fill="#eb8a38" />
+      </g>
+
+      
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 650 236 Q 890 225 1130 233" stroke-width="3.6" />
+        <path d="M 650 250 Q 890 240 1130 247" stroke-width="3.6" />
+        <path d="M 702 243 Q 735 240 762 242" stroke-width="2" />
+        <path d="M 1035 239 Q 1072 238 1102 240" stroke-width="2" />
+        <path d="M 682 236 L 662 219" stroke-width="3.2" />
+        <ellipse cx="656" cy="213" rx="11" ry="5.5" transform="rotate(-25 656 213)" stroke-width="2.6" />
+        <ellipse cx="1122" cy="223" rx="11" ry="5.5" transform="rotate(-22 1122 223)" stroke-width="2.6" />
+        <ellipse cx="1130" cy="234" rx="10" ry="5" transform="rotate(18 1130 234)" stroke-width="2.6" />
+
+        
+        <path d="M 760 187 C 788 176, 880 176, 908 187" stroke-width="3" />
+
+        
+        <path d="M 784 191 C 781 174, 790 160, 800 161 C 810 162, 813 176, 809 192" stroke-width="3" />
+        <circle cx="793" cy="173" r="1.4" fill="#4a3b2f" />
+        <circle cx="801" cy="179" r="1.4" fill="#4a3b2f" />
+        <path d="M 813 192 C 811 175, 819 162, 829 163 C 838 164, 841 177, 837 192" stroke-width="3" />
+        <circle cx="826" cy="174" r="1.4" fill="#4a3b2f" />
+        <circle cx="832" cy="181" r="1.4" fill="#4a3b2f" />
+
+        
+        <path d="M 852 175 C 851 157, 881 157, 880 175" stroke-width="3.2" />
+        <circle cx="871" cy="166" r="2.2" fill="#4a3b2f" />
+        <polygon points="878,167 887,164 881,172" stroke-width="2.4" />
+        
+        <path d="M 854 154 C 859 141, 877 143, 881 156 L 874 152 L 867 158 L 860 152 Z" stroke-width="2.8" />
+        
+        <path d="M 848 189 L 848 177 L 856 172 L 864 179 L 872 172 L 880 179 L 887 173 L 887 188" stroke-width="3" />
+
+        
+        <path d="M 758 187 C 762 235, 906 235, 910 187" stroke-width="3.6" />
+        <path d="M 758 187 C 792 199, 876 199, 910 187" stroke-width="3.2" />
+
+        
+        <path d="M 763 197 Q 834 212 905 196" stroke-width="2.5" />
+        <path d="M 770 207 Q 835 222 898 206" stroke-width="2.5" />
+        <path d="M 782 217 Q 835 229 886 216" stroke-width="2.4" />
+        <path d="M 774 193 L 818 223" stroke-width="2.2" />
+        <path d="M 894 193 L 848 224" stroke-width="2.2" />
+        <path d="M 806 196 L 858 222" stroke-width="2.1" />
+        <path d="M 862 196 L 812 223" stroke-width="2.1" />
+        <path d="M 790 212 L 838 197" stroke-width="2" />
+        <path d="M 878 212 L 830 197" stroke-width="2" />
+
+        
+        <path d="M 760 189 L 743 177" stroke-width="2.8" />
+        <path d="M 751 183 L 747 172" stroke-width="2.2" />
+        <path d="M 763 203 L 745 201" stroke-width="2.6" />
+        <path d="M 772 216 L 756 221" stroke-width="2.5" />
+        <path d="M 908 189 L 926 176" stroke-width="2.8" />
+        <path d="M 918 182 L 922 171" stroke-width="2.2" />
+        <path d="M 905 204 L 923 201" stroke-width="2.6" />
+        <path d="M 895 217 L 912 221" stroke-width="2.5" />
+
+        
+        <path d="M 974 170 C 993 166, 1016 180, 1018 201 C 1016 216, 993 220, 976 212 C 964 205, 961 183, 974 170 Z" stroke-width="3.4" />
+        <circle cx="974" cy="159" r="16" stroke-width="3.4" />
+        
+        <path d="M 984 185 C 998 179, 1012 186, 1009 197 C 1003 203, 987 200, 984 185 Z" stroke-width="2.8" />
+        <path d="M 1015 193 L 1045 179 L 1042 193 L 1017 203" stroke-width="3" />
+        
+        <circle cx="968" cy="156" r="2.6" fill="#4a3b2f" />
+        <polygon points="959,158 947,162 959,166" stroke-width="2.8" />
+        <path d="M 984 215 L 982 229 M 977 229 L 987 229" stroke-width="2.8" />
+        <path d="M 997 216 L 996 229 M 991 229 L 1001 229" stroke-width="2.8" />
+      </g>
+    </g>
+
+    
+    <g id="turtle-sub">
+      <g filter="url(#crayon-wash)" opacity="0.93">
+        
+        <path d="M 656 346 C 658 322, 704 322, 706 346 Z" fill="#7da35a" />
+        <circle cx="646" cy="340" r="9" fill="#a5c47c" />
+        <rect x="662" y="346" width="9" height="12" rx="4" fill="#a5c47c" />
+        <rect x="692" y="346" width="9" height="12" rx="4" fill="#a5c47c" />
+        
+        <path d="M 716 362 C 722 342, 774 342, 780 362 Z" fill="#ebd096" />
+        <circle cx="738" cy="346" r="7" fill="#fcf9f2" />
+        <circle cx="752" cy="344" r="7" fill="#fcf9f2" />
+        <circle cx="764" cy="348" r="7" fill="#fcf9f2" />
+      </g>
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 654 345 C 656 320, 702 320, 704 345 Z" stroke-width="3.2" />
+        <path d="M 667 328 L 672 344 M 689 328 L 684 344 M 660 336 L 698 336" stroke-width="2.2" />
+        <path d="M 655 341 C 646 330, 636 333, 638 342 C 640 348, 650 347, 655 345" stroke-width="3" />
+        <circle cx="643" cy="338" r="2" fill="#4a3b2f" />
+        <path d="M 661 345 L 661 356 L 669 356 L 669 345" stroke-width="2.8" />
+        <path d="M 690 345 L 690 356 L 698 356 L 698 345" stroke-width="2.8" />
+        
+        <circle cx="736" cy="345" r="7" stroke-width="2.8" />
+        <circle cx="750" cy="343" r="7" stroke-width="2.8" />
+        <circle cx="762" cy="347" r="7" stroke-width="2.8" />
+        <path d="M 715 360 C 724 347, 770 347, 779 360" stroke-width="3" />
+      </g>
+      <text x="712" y="387" text-anchor="middle" font-size="15.5" font-weight="700" fill="#4a3b2f">烏龜和沙中的蛋</text>
+    </g>
+
+    
+    <g id="frog-sub">
+      <g filter="url(#crayon-wash)" opacity="0.93">
+        
+        <ellipse cx="925" cy="350" rx="34" ry="14" fill="#bce0ec" />
+        
+        <ellipse cx="860" cy="342" rx="20" ry="16" fill="#7cb556" />
+        <circle cx="850" cy="324" r="7" fill="#7cb556" />
+        <circle cx="870" cy="324" r="7" fill="#7cb556" />
+        <ellipse cx="860" cy="346" rx="13" ry="9" fill="#d2e6b0" />
+        
+        <circle cx="916" cy="348" r="6" fill="#eaf6fa" />
+        <circle cx="927" cy="345" r="6" fill="#eaf6fa" />
+        <circle cx="937" cy="350" r="6" fill="#eaf6fa" />
+        <circle cx="923" cy="355" r="6" fill="#eaf6fa" />
+      </g>
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <ellipse cx="858" cy="340" rx="20" ry="16" stroke-width="3.2" />
+        <circle cx="848" cy="322" r="6.8" stroke-width="3" />
+        <circle cx="868" cy="322" r="6.8" stroke-width="3" />
+        <circle cx="848" cy="322" r="2.4" fill="#4a3b2f" />
+        <circle cx="868" cy="322" r="2.4" fill="#4a3b2f" />
+        <path d="M 848 338 Q 858 345 868 338" stroke-width="2.6" />
+        <path d="M 839 346 C 831 346, 831 358, 843 358" stroke-width="3" />
+        <path d="M 877 346 C 885 346, 885 358, 873 358" stroke-width="3" />
+        
+        <path d="M 891 348 C 898 336, 950 336, 957 348 C 950 362, 898 362, 891 348 Z" stroke-width="2.6" />
+        <circle cx="915" cy="346" r="5.5" stroke-width="2" />
+        <circle cx="915" cy="346" r="2" fill="#4a3b2f" />
+        <circle cx="926" cy="344" r="5.5" stroke-width="2" />
+        <circle cx="926" cy="344" r="2" fill="#4a3b2f" />
+        <circle cx="936" cy="349" r="5.5" stroke-width="2" />
+        <circle cx="936" cy="349" r="2" fill="#4a3b2f" />
+        <circle cx="922" cy="354" r="5.5" stroke-width="2" />
+        <circle cx="922" cy="354" r="2" fill="#4a3b2f" />
+      </g>
+      <text x="895" y="387" text-anchor="middle" font-size="15.5" font-weight="700" fill="#4a3b2f">青蛙和水中的卵</text>
+    </g>
+
+    
+    <g id="fish-sub">
+      <g filter="url(#crayon-wash)" opacity="0.93">
+        
+        <ellipse cx="1072" cy="338" rx="64" ry="26" fill="#c3e3ee" />
+        
+        <ellipse cx="1056" cy="336" rx="25" ry="15" fill="#eb8849" />
+        <polygon points="1032,336 1016,324 1016,348" fill="#f4b266" />
+        <polygon points="1050,321 1062,312 1066,322" fill="#f4b266" />
+        
+        <circle cx="1096" cy="342" r="4.5" fill="#f6b23e" />
+        <circle cx="1106" cy="338" r="4.5" fill="#f6b23e" />
+        <circle cx="1115" cy="344" r="4.5" fill="#f6b23e" />
+        <circle cx="1102" cy="350" r="4.5" fill="#f6b23e" />
+        <circle cx="1112" cy="353" r="4.5" fill="#f6b23e" />
+        <circle cx="1122" cy="350" r="4.5" fill="#f6b23e" />
+      </g>
+      <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <ellipse cx="1054" cy="334" rx="25" ry="15" stroke-width="3.2" />
+        <polygon points="1030,334 1014,322 1014,346" stroke-width="3" />
+        <path d="M 1048 319 L 1060 310 L 1064 320" stroke-width="2.8" />
+        <path d="M 1065 322 Q 1060 334 1065 346" stroke-width="2.4" />
+        <circle cx="1070" cy="331" r="2.3" fill="#4a3b2f" />
+        
+        <circle cx="1095" cy="341" r="4.2" stroke-width="2.2" />
+        <circle cx="1105" cy="337" r="4.2" stroke-width="2.2" />
+        <circle cx="1114" cy="343" r="4.2" stroke-width="2.2" />
+        <circle cx="1101" cy="349" r="4.2" stroke-width="2.2" />
+        <circle cx="1111" cy="352" r="4.2" stroke-width="2.2" />
+        <circle cx="1121" cy="349" r="4.2" stroke-width="2.2" />
+        
+        <path d="M 1018 358 Q 1045 353 1072 358 Q 1098 363 1126 358" stroke-width="2.4" />
+      </g>
+      <text x="1072" y="387" text-anchor="middle" font-size="15.5" font-weight="700" fill="#4a3b2f">魚和魚卵</text>
+    </g>
+
+    
+    <text x="893" y="430" text-anchor="middle" font-size="19.5" font-weight="800" fill="#4a3b2f" letter-spacing="0.5">鳥類、大多數魚類、爬蟲類、兩棲類</text>
+  </g>
+
+  
+  <g id="bottom-summary">
+    <g filter="url(#ink-wobble)">
+      <rect x="330" y="468" width="540" height="38" rx="19" fill="#f2e2c4" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="600" y="494" text-anchor="middle" font-size="20" font-weight="800" fill="#4a3b2f" letter-spacing="1.2">繁殖讓同一種動物一代一代延續下去。</text>
+  </g>
+</svg>

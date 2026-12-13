@@ -1,0 +1,522 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-soft">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="paperNoise" result="coloredPaper" />
+      <feComposite in="coloredPaper" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <clipPath id="zoom-circle-clip">
+      <circle cx="935" cy="302" r="198" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+    }
+
+    /* 一輪 10 秒：0-4s 吸氣，4-4.5s 停頓，4.8-8.8s 呼氣，8.8-9.3s 停頓，9.3-10s 平滑銜接 */
+    .card-inhale {
+      transform-origin: 177px 94px;
+      animation: card-inhale-anim 10s infinite ease-in-out;
+    }
+    .card-exhale {
+      transform-origin: 177px 152px;
+      animation: card-exhale-anim 10s infinite ease-in-out;
+    }
+
+    @keyframes card-inhale-anim {
+      0%, 45% { opacity: 1; transform: scale(1.02); }
+      48%, 93% { opacity: 0.36; transform: scale(0.99); }
+      97%, 100% { opacity: 1; transform: scale(1.02); }
+    }
+
+    @keyframes card-exhale-anim {
+      0%, 45% { opacity: 0.36; transform: scale(0.99); }
+      48%, 93% { opacity: 1; transform: scale(1.02); }
+      97%, 100% { opacity: 0.36; transform: scale(0.99); }
+    }
+
+    /* 肺部縮放（以支氣管分岔處為中心） */
+    .lungs-group {
+      transform-origin: 492px 305px;
+      animation: lungs-breathe 10s infinite ease-in-out;
+    }
+
+    @keyframes lungs-breathe {
+      0% { transform: scale(0.89); }
+      40%, 45% { transform: scale(1.10); }
+      48% { transform: scale(1.09); }
+      88%, 93% { transform: scale(0.89); }
+      100% { transform: scale(0.89); }
+    }
+
+    /* 橫膈膜上下幫浦運動 */
+    .diaphragm-group {
+      transform-origin: 493px 442px;
+      animation: diaphragm-pump 10s infinite ease-in-out;
+    }
+
+    @keyframes diaphragm-pump {
+      0% { transform: translateY(-9px) scaleY(1.14); }
+      40%, 45% { transform: translateY(15px) scaleY(0.76); }
+      48% { transform: translateY(14px) scaleY(0.78); }
+      88%, 93% { transform: translateY(-9px) scaleY(1.14); }
+      100% { transform: translateY(-9px) scaleY(1.14); }
+    }
+
+    /* 吸氣：藍色氧氣小球從鼻子沿氣管進入肺部 */
+    .o2-chimp-1 {
+      animation: o2-flow-1 10s infinite ease-in-out;
+    }
+    .o2-chimp-2 {
+      animation: o2-flow-2 10s infinite ease-in-out;
+    }
+    .o2-chimp-3 {
+      animation: o2-flow-3 10s infinite ease-in-out;
+    }
+
+    @keyframes o2-flow-1 {
+      0% { opacity: 0; transform: translate(48px, -6px); }
+      8% { opacity: 1; transform: translate(16px, -2px); }
+      26% { opacity: 1; transform: translate(-112px, 52px); }
+      40%, 45% { opacity: 1; transform: translate(-152px, 198px); }
+      48%, 96% { opacity: 0; transform: translate(-152px, 198px); }
+      100% { opacity: 0; transform: translate(48px, -6px); }
+    }
+
+    @keyframes o2-flow-2 {
+      0%, 5% { opacity: 0; transform: translate(112px, -80px); }
+      14% { opacity: 1; transform: translate(74px, -64px); }
+      30% { opacity: 1; transform: translate(0px, -16px); }
+      40%, 45% { opacity: 1; transform: translate(42px, 118px); }
+      48%, 96% { opacity: 0; transform: translate(42px, 118px); }
+      100% { opacity: 0; transform: translate(112px, -80px); }
+    }
+
+    @keyframes o2-flow-3 {
+      0%, 10% { opacity: 0; transform: translate(42px, -135px); }
+      24% { opacity: 1; transform: translate(42px, -78px); }
+      40%, 45% { opacity: 1; transform: translate(-14px, 14px); }
+      48%, 96% { opacity: 0; transform: translate(-14px, 14px); }
+      100% { opacity: 0; transform: translate(42px, -135px); }
+    }
+
+    /* 呼氣：灰色二氧化碳小球從肺部沿氣管流出鼻子與嘴巴 */
+    .co2-chimp-1 {
+      animation: co2-flow-1 10s infinite ease-in-out;
+    }
+    .co2-chimp-2 {
+      animation: co2-flow-2 10s infinite ease-in-out;
+    }
+
+    @keyframes co2-flow-1 {
+      0%, 46% { opacity: 0; transform: translate(-38px, 102px); }
+      52% { opacity: 1; transform: translate(0px, 44px); }
+      72% { opacity: 1; transform: translate(2px, -68px); }
+      88%, 93% { opacity: 1; transform: translate(114px, -76px); }
+      97%, 100% { opacity: 0; transform: translate(145px, -72px); }
+    }
+
+    @keyframes co2-flow-2 {
+      0%, 50% { opacity: 0; transform: translate(-115px, 152px); }
+      62% { opacity: 1; transform: translate(-114px, 45px); }
+      78% { opacity: 1; transform: translate(-35px, -6px); }
+      88%, 93% { opacity: 1; transform: translate(36px, 8px); }
+      97%, 100% { opacity: 0; transform: translate(62px, 14px); }
+    }
+
+    /* 放大圈同步：吸氣時藍球從肺泡進微血管 */
+    .o2-zoom-1 {
+      animation: o2-zoom-move-1 10s infinite ease-in-out;
+    }
+    .o2-zoom-2 {
+      animation: o2-zoom-move-2 10s infinite ease-in-out;
+    }
+
+    @keyframes o2-zoom-move-1 {
+      0% { opacity: 0; transform: translate(-88px, -76px); }
+      12% { opacity: 1; transform: translate(-28px, -22px); }
+      28% { opacity: 1; transform: translate(32px, 28px); }
+      40%, 45% { opacity: 1; transform: translate(92px, 76px); }
+      48%, 96% { opacity: 0; transform: translate(92px, 76px); }
+      100% { opacity: 0; transform: translate(-88px, -76px); }
+    }
+
+    @keyframes o2-zoom-move-2 {
+      0%, 8% { opacity: 0; transform: translate(-115px, -98px); }
+      24% { opacity: 1; transform: translate(-54px, -44px); }
+      40%, 45% { opacity: 1; transform: translate(16px, 14px); }
+      48%, 96% { opacity: 0; transform: translate(16px, 14px); }
+      100% { opacity: 0; transform: translate(-115px, -98px); }
+    }
+
+    /* 放大圈同步：呼氣時灰球從微血管進肺泡 */
+    .co2-zoom-1 {
+      animation: co2-zoom-move-1 10s infinite ease-in-out;
+    }
+    .co2-zoom-2 {
+      animation: co2-zoom-move-2 10s infinite ease-in-out;
+    }
+
+    @keyframes co2-zoom-move-1 {
+      0%, 46% { opacity: 0; transform: translate(-64px, 42px); }
+      54% { opacity: 1; transform: translate(-10px, 8px); }
+      72% { opacity: 1; transform: translate(2px, -68px); }
+      88%, 93% { opacity: 1; transform: translate(-78px, -148px); }
+      97%, 100% { opacity: 0; transform: translate(-115px, -182px); }
+    }
+
+    @keyframes co2-zoom-move-2 {
+      0%, 52% { opacity: 0; transform: translate(-45px, 95px); }
+      66% { opacity: 1; transform: translate(2px, 38px); }
+      88%, 93% { opacity: 1; transform: translate(-28px, -56px); }
+      97%, 100% { opacity: 0; transform: translate(-72px, -98px); }
+    }
+
+    /* 紅血球在微血管內緩慢流動 */
+    .rbc-flow {
+      animation: rbc-drift 10s infinite linear;
+    }
+
+    @keyframes rbc-drift {
+      0% { transform: translate(-18px, 12px); }
+      50% { transform: translate(12px, -10px); }
+      100% { transform: translate(-18px, 12px); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="36" y="48" class="label-text" font-size="25" font-weight="800" letter-spacing="1">呼吸系統：氣體進出</text>
+
+  
+  <g class="card-inhale">
+    <rect x="36" y="66" width="286" height="48" rx="16" fill="#d7ecfc" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+    <circle cx="64" cy="90" r="13" fill="#3b8eea" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="64" y="95" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">氧</text>
+    <text x="88" y="97" class="label-text" font-size="19" font-weight="700">吸氣：氧氣進來</text>
+  </g>
+
+  
+  <g class="card-exhale">
+    <rect x="36" y="124" width="286" height="48" rx="16" fill="#ebe5dc" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+    <circle cx="64" cy="148" r="14" fill="#7c858e" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="64" y="146" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">二氧</text>
+    <text x="64" y="156" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">化碳</text>
+    <text x="88" y="155" class="label-text" font-size="19" font-weight="700">呼氣：二氧化碳出去</text>
+  </g>
+
+  
+  <g id="chimpanzee-body">
+    
+    <g filter="url(#hand-wobble)">
+      <circle cx="422" cy="136" r="28" fill="#825b3f" />
+      <circle cx="422" cy="136" r="17" fill="#e6c09a" />
+      <circle cx="420" cy="135" r="28" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    </g>
+
+    
+    <g filter="url(#crayon-soft)">
+      <path d="M 352 595
+               C 350 430, 355 310, 386 258
+               C 406 226, 434 214, 444 202
+               C 424 176, 422 122, 456 96
+               C 492 70, 542 82, 558 118
+               C 584 128, 594 156, 582 182
+               C 574 200, 552 208, 534 208
+               C 542 222, 578 238, 604 274
+               C 634 316, 642 442, 640 595 Z" fill="#845d40" transform="translate(3, 3)" />
+      
+      <path d="M 390 266 C 430 242, 555 242, 596 274 C 620 330, 622 480, 616 595 L 372 595 C 368 480, 370 330, 390 266 Z" fill="#986f50" opacity="0.55" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <path d="M 350 595
+               C 348 430, 353 310, 384 258
+               C 404 226, 432 214, 442 202
+               C 422 176, 420 122, 454 96
+               C 490 70, 540 82, 556 118
+               C 582 128, 592 156, 580 182
+               C 572 200, 550 208, 532 208
+               C 540 222, 576 238, 602 274
+               C 632 316, 640 442, 638 595" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+
+      
+      <path d="M 488 106
+               C 514 96, 546 104, 554 124
+               C 580 132, 590 156, 578 180
+               C 568 198, 536 204, 506 196
+               C 482 190, 472 168, 478 144
+               C 474 126, 478 112, 488 106 Z" fill="#ecd0b0" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <circle cx="514" cy="126" r="5" fill="#4a3b2f" />
+      <circle cx="515.5" cy="124.5" r="1.6" fill="#ffffff" />
+      <circle cx="543" cy="124" r="5" fill="#4a3b2f" />
+      <circle cx="544.5" cy="122.5" r="1.6" fill="#ffffff" />
+
+      
+      <ellipse cx="566" cy="145" rx="4.5" ry="3.2" fill="#4a3b2f" />
+      <path d="M 550 172 Q 568 168 577 175 Q 570 185 552 181 Z" fill="#c76b63" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <path d="M 404 268
+               C 438 246, 546 246, 580 268
+               C 604 316, 606 432, 586 482
+               C 548 504, 436 504, 398 482
+               C 378 432, 380 316, 404 268 Z" fill="#fffdf8" fill-opacity="0.88" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M 398 308 Q 422 300 440 306 M 392 344 Q 418 336 436 342 M 394 380 Q 418 372 436 378" fill="none" stroke="#dccbb8" stroke-width="3" stroke-linecap="round" />
+      <path d="M 586 308 Q 562 300 544 306 M 592 344 Q 566 336 548 342 M 590 380 Q 566 372 548 378" fill="none" stroke="#dccbb8" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      
+      <path d="M 564 146 C 534 146, 502 152, 492 174
+               M 562 175 C 536 175, 508 175, 492 182" fill="none" stroke="#e89a90" stroke-width="11" stroke-linecap="round" opacity="0.65" />
+      
+      <path d="M 484 176 L 484 282 L 452 308 L 462 318 L 492 294 L 522 318 L 532 308 L 500 282 L 500 176 Z" fill="#dcecf7" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 486 196 L 498 196 M 486 212 L 498 212 M 486 228 L 498 228 M 486 244 L 498 244 M 486 260 L 498 260 M 486 276 L 498 276" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g class="lungs-group">
+      <g filter="url(#hand-wobble)">
+        
+        <path d="M 480 284
+                 C 452 284, 416 314, 410 356
+                 C 405 390, 414 416, 444 418
+                 C 466 420, 480 410, 482 392
+                 Z" fill="#f39c8f" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M 472 302 C 450 306, 426 330, 422 364 C 419 388, 428 404, 448 406" fill="none" stroke="#e3796a" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+        
+        <path d="M 462 314 L 442 338 M 452 326 L 456 356 M 446 334 L 430 358" fill="none" stroke="#c95b4d" stroke-width="2.2" stroke-linecap="round" />
+
+        
+        <path d="M 504 284
+                 C 532 284, 568 314, 574 356
+                 C 579 390, 570 416, 540 418
+                 C 518 420, 504 410, 502 392
+                 Z" fill="#f39c8f" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M 512 302 C 534 306, 558 330, 562 364 C 565 388, 556 404, 536 406" fill="none" stroke="#e3796a" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+        
+        <path d="M 522 314 L 542 338 M 532 326 L 528 356 M 538 334 L 554 358" fill="none" stroke="#c95b4d" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g class="diaphragm-group">
+      <g filter="url(#hand-wobble)">
+        <path d="M 404 446
+                 Q 492 414 580 446
+                 Q 584 456 576 462
+                 Q 492 434 408 462
+                 Q 400 456 404 446 Z" fill="#d96b52" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    
+    <path d="M 642 140 L 614 144 M 622 137 L 612 144 L 623 149" fill="none" stroke="#2b7cd3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 612 180 L 642 186 M 633 179 L 643 186 L 631 190" fill="none" stroke="#687078" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 492 465 L 492 487 M 486 471 L 492 464 L 498 471 M 486 481 L 492 488 L 498 481" fill="none" stroke="#b84a32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="o2-chimp-1">
+      <circle cx="598" cy="146" r="12" fill="#3b8eea" stroke="#4a3b2f" stroke-width="2.2" />
+      <text x="598" y="150.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">氧</text>
+    </g>
+    <g class="o2-chimp-2">
+      <circle cx="492" cy="224" r="12" fill="#3b8eea" stroke="#4a3b2f" stroke-width="2.2" />
+      <text x="492" y="228.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">氧</text>
+    </g>
+    <g class="o2-chimp-3">
+      <circle cx="450" cy="354" r="12" fill="#3b8eea" stroke="#4a3b2f" stroke-width="2.2" />
+      <text x="450" y="358.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">氧</text>
+    </g>
+
+    
+    <g class="co2-chimp-1">
+      <circle cx="492" cy="256" r="13.5" fill="#7c858e" stroke="#4a3b2f" stroke-width="2.2" />
+      <text x="492" y="254" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">二氧</text>
+      <text x="492" y="263.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">化碳</text>
+    </g>
+    <g class="co2-chimp-2">
+      <circle cx="600" cy="178" r="13.5" fill="#7c858e" stroke="#4a3b2f" stroke-width="2.2" />
+      <text x="600" y="176" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">二氧</text>
+      <text x="600" y="185.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">化碳</text>
+    </g>
+  </g>
+
+  
+  
+  <g>
+    <path d="M 632 108 L 578 138" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="578" cy="138" r="3.5" fill="#4a3b2f" />
+    <rect x="588" y="66" width="140" height="42" rx="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-wobble)" />
+    <text x="658" y="93" class="label-text" font-size="18" font-weight="700" text-anchor="middle">鼻子與嘴巴</text>
+  </g>
+
+  
+  <g>
+    <path d="M 284 242 L 480 242" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="480" cy="242" r="3.5" fill="#4a3b2f" />
+    <rect x="180" y="220" width="104" height="42" rx="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-wobble)" />
+    <text x="232" y="247" class="label-text" font-size="18" font-weight="700" text-anchor="middle">氣管</text>
+  </g>
+
+  
+  <g>
+    <path d="M 284 334 L 424 334" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="424" cy="334" r="3.5" fill="#4a3b2f" />
+    <rect x="92" y="312" width="192" height="44" rx="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-wobble)" />
+    <text x="188" y="340" class="label-text" font-size="18" font-weight="700" text-anchor="middle">肺部（左右兩片）</text>
+  </g>
+
+  
+  <g>
+    <path d="M 284 446 L 408 446" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="408" cy="446" r="3.5" fill="#4a3b2f" />
+    <rect x="44" y="424" width="240" height="46" rx="14" fill="#fde9e2" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-wobble)" />
+    <text x="164" y="453" class="label-text" font-size="18" font-weight="700" text-anchor="middle">橫膈膜：肌肉像幫浦</text>
+  </g>
+
+  
+  
+  <circle cx="546" cy="356" r="22" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="5 4" />
+  <line x1="564" y1="342" x2="742" y2="232" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+  <line x1="564" y1="370" x2="742" y2="380" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+  
+  <rect x="785" y="36" width="300" height="44" rx="15" fill="#fff3d6" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+  <text x="935" y="64" class="label-text" font-size="20" font-weight="800" text-anchor="middle">肺部放大看：氣體交換</text>
+
+  
+  <circle cx="935" cy="302" r="200" fill="#fffaf0" />
+
+  
+  <g clip-path="url(#zoom-circle-clip)">
+    
+    <g filter="url(#hand-wobble)">
+      
+      <path d="M 810 472 C 910 442, 998 378, 1085 215" fill="none" stroke="#a83324" stroke-width="58" stroke-linecap="round" />
+      
+      <path d="M 810 472 C 910 442, 998 378, 1085 215" fill="none" stroke="#f27a6a" stroke-width="48" stroke-linecap="round" />
+    </g>
+
+    
+    <g class="rbc-flow">
+      <ellipse cx="852" cy="454" rx="14" ry="8" transform="rotate(-22 852 454)" fill="#d43826" stroke="#8f2418" stroke-width="2" />
+      <ellipse cx="972" cy="372" rx="14" ry="8" transform="rotate(-42 972 372)" fill="#d43826" stroke="#8f2418" stroke-width="2" />
+      <ellipse cx="1048" cy="276" rx="14" ry="8" transform="rotate(-58 1048 276)" fill="#d43826" stroke="#8f2418" stroke-width="2" />
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <path d="M 754 142
+               L 826 196
+               C 854 176, 896 174, 932 194
+               C 976 218, 988 274, 962 318
+               C 938 358, 882 372, 838 346
+               C 796 322, 782 272, 804 226
+               L 732 172 Z" fill="#fde1d7" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M 848 196 C 884 186, 926 198, 948 228 C 968 258, 960 302, 932 328" fill="none" stroke="#f7bfb0" stroke-width="7" stroke-linecap="round" opacity="0.7" />
+    </g>
+
+    
+    
+    <path d="M 910 278 L 952 314 M 940 315 L 954 316 L 949 303" fill="none" stroke="#1d65b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 914 388 L 892 336 M 889 349 L 891 335 L 903 343" fill="none" stroke="#5c646c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="o2-zoom-1">
+      <circle cx="964" cy="326" r="15" fill="#3b8eea" stroke="#4a3b2f" stroke-width="2.4" />
+      <text x="964" y="331.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">氧</text>
+    </g>
+    <g class="o2-zoom-2">
+      <circle cx="888" cy="258" r="15" fill="#3b8eea" stroke="#4a3b2f" stroke-width="2.4" />
+      <text x="888" y="263.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">氧</text>
+    </g>
+
+    
+    <g class="co2-zoom-1">
+      <circle cx="884" cy="316" r="16.5" fill="#7c858e" stroke="#4a3b2f" stroke-width="2.4" />
+      <text x="884" y="313.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">二氧</text>
+      <text x="884" y="324.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">化碳</text>
+    </g>
+    <g class="co2-zoom-2">
+      <circle cx="922" cy="404" r="16.5" fill="#7c858e" stroke="#4a3b2f" stroke-width="2.4" />
+      <text x="922" y="401.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">二氧</text>
+      <text x="922" y="412.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">化碳</text>
+    </g>
+
+    
+    <text x="996" y="268" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="15" font-weight="800" fill="#1d5fa3" text-anchor="middle">氧氣進血液</text>
+    <text x="816" y="378" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="15" font-weight="800" fill="#4f575e" text-anchor="middle">二氧化碳進肺泡</text>
+  </g>
+
+  
+  <circle cx="935" cy="302" r="200" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-wobble)" />
+
+  
+  <g>
+    <path d="M 852 154 L 876 196" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="876" cy="196" r="3.5" fill="#4a3b2f" />
+    <rect x="766" y="116" width="166" height="38" rx="13" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+    <text x="849" y="141" class="label-text" font-size="17" font-weight="700" text-anchor="middle">肺泡（小氣球）</text>
+  </g>
+
+  <g>
+    <path d="M 1054 398 L 1016 364" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="1016" cy="364" r="3.5" fill="#4a3b2f" />
+    <rect x="1032" y="394" width="104" height="38" rx="13" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+    <text x="1084" y="419" class="label-text" font-size="17" font-weight="700" text-anchor="middle">微血管</text>
+  </g>
+
+  
+  <g>
+    <rect x="706" y="532" width="464" height="44" rx="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+
+    <circle cx="732" cy="554" r="12" fill="#3b8eea" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="732" y="558.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">氧</text>
+    <text x="752" y="560" class="label-text" font-size="15.5" font-weight="700">氧氣（Oxygen）</text>
+
+    <circle cx="912" cy="554" r="13.5" fill="#7c858e" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="912" y="552" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">二氧</text>
+    <text x="912" y="561.5" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">化碳</text>
+    <text x="933" y="560" class="label-text" font-size="15.5" font-weight="700">二氧化碳（Carbon dioxide）</text>
+  </g>
+</svg>

@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="植物的細胞：葉、莖、根圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="19" result="paintNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="warpedFill" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.14 0.86" in="grain" result="alphaGrain" />
+      <feComposite operator="in" in="warpedFill" in2="alphaGrain" />
+    </filter>
+
+    
+    <style>
+      .title-main {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .title-sub {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        fill: #6b5645;
+      }
+      .box-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .small-note {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#d8c7a8" filter="url(#paper-grain)" />
+
+  
+  <text x="36" y="46" class="title-main">植物的細胞：葉、莖、根</text>
+  <text x="36" y="73" class="title-sub">葉、莖、根都由細胞組成，各有不同的工作</text>
+
+  
+  
+  
+
+  
+  <g id="water-flow-guide">
+    
+    <path d="M 112 478 L 112 162" fill="none" stroke="#3c96d4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 8" filter="url(#hand-ink)" />
+    
+    <path d="M 99 175 L 112 153 L 125 175" fill="none" stroke="#3c96d4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    
+    <rect x="24" y="106" width="184" height="38" rx="16" fill="#e6f4fd" filter="url(#crayon-fill)" />
+    <rect x="22" y="104" width="184" height="38" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="114" y="129" text-anchor="middle" class="small-note" fill="#256799">水分：根 → 莖 → 葉</text>
+  </g>
+
+  
+  <g id="soil-cross-section">
+    
+    <rect x="168" y="354" width="242" height="170" rx="22" fill="#cfa478" filter="url(#crayon-fill)" />
+    <path d="M 168 374 Q 168 354 190 354 L 388 354 Q 410 354 410 374 L 410 382 L 168 382 Z" fill="#b08054" filter="url(#crayon-fill)" />
+    
+    <rect x="165" y="351" width="242" height="170" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    
+    <ellipse cx="198" cy="415" rx="9" ry="6" fill="#b38458" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+    <ellipse cx="378" cy="402" rx="11" ry="7" fill="#b38458" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+    <ellipse cx="366" cy="492" rx="10" ry="6" fill="#b38458" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+    <ellipse cx="212" cy="486" rx="8" ry="5" fill="#b38458" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+    <text x="184" y="510" class="small-note">土壤剖面</text>
+  </g>
+
+  
+  <g id="main-plant">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 284 350 C 282 390 278 435 282 496 L 292 496 C 294 435 292 390 292 350 Z" fill="#ebd0a4" />
+      <path d="M 285 376 C 260 398 238 418 216 446 L 223 451 C 245 426 265 406 287 386 Z" fill="#ebd0a4" />
+      <path d="M 290 388 C 316 410 338 430 360 458 L 353 464 C 331 438 310 418 288 398 Z" fill="#ebd0a4" />
+      <path d="M 284 422 C 264 442 248 462 236 486 L 243 490 C 255 468 270 449 286 431 Z" fill="#ebd0a4" />
+      <path d="M 290 434 C 308 452 322 470 332 492 L 325 495 C 315 475 302 458 288 442 Z" fill="#ebd0a4" />
+    </g>
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+      
+      <path d="M 282 351 C 280 395 277 440 282 495" />
+      <path d="M 291 351 C 293 395 291 440 289 495" />
+      
+      <path d="M 282 378 C 258 398 236 418 214 446" />
+      <path d="M 281 388 C 260 407 241 425 222 450" />
+      <path d="M 235 422 L 218 424" stroke-width="2.5" />
+      <path d="M 248 410 L 246 396" stroke-width="2.5" />
+      
+      <path d="M 291 388 C 315 408 337 428 359 456" />
+      <path d="M 290 398 C 311 417 330 435 349 460" />
+      <path d="M 332 426 L 348 422" stroke-width="2.5" />
+      <path d="M 320 440 L 336 446" stroke-width="2.5" />
+      
+      <path d="M 281 424 C 262 442 247 462 236 486" />
+      <path d="M 290 434 C 308 452 321 470 331 492" />
+    </g>
+
+    
+    <path d="M 358 408 C 358 408 351 418 351 422 A 7 7 0 1 0 365 422 C 365 418 358 408 358 408 Z" fill="#52aae6" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+    <path d="M 206 456 C 206 456 200 465 200 469 A 6 6 0 1 0 212 469 C 212 465 206 456 206 456 Z" fill="#52aae6" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+
+    
+    <rect x="279" y="166" width="16" height="188" rx="7" fill="#89be68" filter="url(#crayon-fill)" />
+    <path d="M 278 352 L 278 168 Q 278 160 286 160 Q 294 160 294 168 L 294 352" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <path d="M 295 196 C 318 158 366 150 398 164 C 386 198 344 216 295 204 Z" fill="#7eb865" filter="url(#crayon-fill)" />
+    <path d="M 293 194 C 316 156 364 148 396 162 C 384 196 342 214 293 202 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <path d="M 296 197 Q 342 182 382 168" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <path d="M 279 208 C 254 170 206 164 176 180 C 190 214 232 230 279 216 Z" fill="#8ec773" filter="url(#crayon-fill)" />
+    <path d="M 277 206 C 252 168 204 162 174 178 C 188 212 230 228 277 214 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <path d="M 274 209 Q 228 196 190 184" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <path d="M 295 266 C 320 232 365 228 392 244 C 378 276 338 288 295 274 Z" fill="#8ec773" filter="url(#crayon-fill)" />
+    <path d="M 293 264 C 318 230 363 226 390 242 C 376 274 336 286 293 272 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+    <path d="M 296 267 Q 338 256 376 246" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <path d="M 279 282 C 252 246 204 242 174 260 C 190 294 232 306 279 290 Z" fill="#7eb865" filter="url(#crayon-fill)" />
+    <path d="M 277 280 C 250 244 202 240 172 258 C 188 292 230 304 277 288 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+    
+    <circle cx="215" cy="268" r="2.6" fill="#4a3b2f" />
+    <circle cx="233" cy="271" r="2.6" fill="#4a3b2f" />
+    <path d="M 220 275 Q 224 280 228 276" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+
+    
+    <text x="155" y="218" class="small-note">葉</text>
+    <text x="253" y="330" class="small-note">莖</text>
+    <text x="253" y="376" class="small-note">根</text>
+  </g>
+
+  
+  
+  
+  <g id="leader-lines" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)">
+    
+    <circle cx="366" cy="176" r="4.5" fill="#4a3b2f" />
+    <path d="M 366 176 C 418 152 444 114 494 114" stroke-dasharray="7 6" />
+    <path d="M 484 106 L 496 114 L 484 122" />
+
+    
+    <circle cx="294" cy="296" r="4.5" fill="#4a3b2f" />
+    <path d="M 294 296 C 375 296 425 284 494 284" stroke-dasharray="7 6" />
+    <path d="M 484 276 L 496 284 L 484 292" />
+
+    
+    <circle cx="348" cy="446" r="4.5" fill="#4a3b2f" />
+    <path d="M 348 446 C 412 446 442 454 494 454" stroke-dasharray="7 6" />
+    <path d="M 484 446 L 496 454 L 484 462" />
+  </g>
+
+  
+  
+  
+  <g id="box-leaf-cells">
+    
+    <rect x="502" y="34" width="666" height="154" rx="20" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="500" y="32" width="666" height="154" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+
+    
+    <rect x="520" y="16" width="132" height="36" rx="14" fill="#d9efc9" filter="url(#crayon-fill)" />
+    <rect x="518" y="14" width="132" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="584" y="39" text-anchor="middle" class="box-title">葉的細胞</text>
+
+    
+    <g id="leaf-chloroplast-cells">
+      
+      <rect x="528" y="66" width="54" height="46" rx="6" fill="#a4d685" filter="url(#crayon-fill)" />
+      <rect x="584" y="66" width="54" height="46" rx="6" fill="#95cc74" filter="url(#crayon-fill)" />
+      <rect x="528" y="114" width="54" height="46" rx="6" fill="#95cc74" filter="url(#crayon-fill)" />
+      <rect x="584" y="114" width="54" height="46" rx="6" fill="#a4d685" filter="url(#crayon-fill)" />
+
+      
+      <g fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)">
+        <rect x="526" y="64" width="54" height="46" rx="6" />
+        <rect x="582" y="64" width="54" height="46" rx="6" />
+        <rect x="526" y="112" width="54" height="46" rx="6" />
+        <rect x="582" y="112" width="54" height="46" rx="6" />
+      </g>
+
+      
+      <g fill="#387832" stroke="#4a3b2f" stroke-width="1.8" filter="url(#hand-ink)">
+        
+        <circle cx="541" cy="78" r="4.5" />
+        <circle cx="564" cy="79" r="4.5" />
+        <circle cx="543" cy="96" r="4.5" />
+        <circle cx="565" cy="95" r="4.5" />
+        
+        <circle cx="597" cy="78" r="4.5" />
+        <circle cx="620" cy="79" r="4.5" />
+        <circle cx="598" cy="96" r="4.5" />
+        <circle cx="621" cy="95" r="4.5" />
+        
+        <circle cx="541" cy="126" r="4.5" />
+        <circle cx="564" cy="127" r="4.5" />
+        <circle cx="543" cy="144" r="4.5" />
+        <circle cx="565" cy="143" r="4.5" />
+        
+        <circle cx="597" cy="126" r="4.5" />
+        <circle cx="620" cy="127" r="4.5" />
+        <circle cx="598" cy="144" r="4.5" />
+        <circle cx="621" cy="143" r="4.5" />
+      </g>
+
+      
+      <path d="M 626 95 L 664 108" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+      <rect x="668" y="88" width="114" height="42" rx="15" fill="#eef8e4" filter="url(#crayon-fill)" />
+      <rect x="666" y="86" width="114" height="42" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="723" y="113" text-anchor="middle" class="label-text">製造養分</text>
+    </g>
+
+    
+    <line x1="804" y1="54" x2="804" y2="168" stroke="#b8a894" stroke-width="2.5" stroke-dasharray="6 6" />
+
+    
+    <g id="leaf-stoma-cells">
+      
+      <rect x="826" y="72" width="154" height="78" rx="16" fill="#c7e6b2" filter="url(#crayon-fill)" />
+      <rect x="824" y="70" width="154" height="78" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+      
+      <path d="M 856 105 C 874 82 928 82 946 105 C 924 98 878 98 856 105 Z" fill="#7bb862" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <path d="M 856 113 C 874 136 928 136 946 113 C 924 120 878 120 856 113 Z" fill="#7bb862" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+      
+      <ellipse cx="901" cy="109" rx="22" ry="7" fill="#4a3b2f" filter="url(#hand-ink)" />
+
+      
+      <g fill="none" stroke="#2f7d8a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        
+        <path d="M 891 54 L 891 96" />
+        <path d="M 885 88 L 891 97 L 897 88" />
+        
+        <path d="M 912 100 L 912 56" />
+        <path d="M 906 64 L 912 55 L 918 64" />
+      </g>
+      <text x="945" y="62" class="small-note" fill="#2f7d8a">空氣</text>
+
+      
+      <path d="M 948 109 L 998 109" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+      <rect x="1002" y="88" width="142" height="42" rx="15" fill="#e6f5f7" filter="url(#crayon-fill)" />
+      <rect x="1000" y="86" width="142" height="42" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="1071" y="113" text-anchor="middle" class="label-text">讓空氣進出</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="box-stem-cells">
+    
+    <rect x="502" y="206" width="666" height="154" rx="20" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="500" y="204" width="666" height="154" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+
+    
+    <rect x="520" y="188" width="132" height="36" rx="14" fill="#d9efc9" filter="url(#crayon-fill)" />
+    <rect x="518" y="186" width="132" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="584" y="211" text-anchor="middle" class="box-title">莖的細胞</text>
+
+    
+    <g id="stem-vessel-cells">
+      
+      <rect x="598" y="232" width="32" height="112" rx="8" fill="#b7dc9c" filter="url(#crayon-fill)" />
+      <rect x="596" y="230" width="32" height="112" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <line x1="596" y1="286" x2="628" y2="286" stroke="#4a3b2f" stroke-width="2.8" />
+
+      <rect x="698" y="232" width="32" height="112" rx="8" fill="#b7dc9c" filter="url(#crayon-fill)" />
+      <rect x="696" y="230" width="32" height="112" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <line x1="696" y1="286" x2="728" y2="286" stroke="#4a3b2f" stroke-width="2.8" />
+
+      
+      <rect x="634" y="226" width="60" height="122" rx="10" fill="#dff1fc" filter="url(#crayon-fill)" />
+      <g fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)">
+        
+        <path d="M 632 264 L 632 232 Q 632 224 642 224 L 682 224 Q 692 224 692 232 L 692 264" />
+        
+        <line x1="635" y1="264" x2="689" y2="264" stroke-dasharray="6 5" stroke-width="2.6" />
+        
+        <line x1="632" y1="264" x2="632" y2="306" />
+        <line x1="692" y1="264" x2="692" y2="306" />
+        <line x1="635" y1="306" x2="689" y2="306" stroke-dasharray="6 5" stroke-width="2.6" />
+        
+        <path d="M 632 306 L 632 338 Q 632 346 642 346 L 682 346 Q 692 346 692 338 L 692 306" />
+      </g>
+
+      
+      
+      <path d="M 652 316 C 652 316 644 328 644 333 A 8 8 0 1 0 660 333 C 660 328 652 316 652 316 Z" fill="#4fa4de" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      
+      <path d="M 668 272 C 668 272 658 286 658 292 A 10 10 0 1 0 678 292 C 678 286 668 272 668 272 Z" fill="#4fa4de" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <circle cx="665" cy="291" r="1.6" fill="#4a3b2f" />
+      <circle cx="671" cy="291" r="1.6" fill="#4a3b2f" />
+      <path d="M 666 295 Q 668 298 670 295" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+      
+      <path d="M 652 232 C 652 232 644 244 644 249 A 8 8 0 1 0 660 249 C 660 244 652 232 652 232 Z" fill="#4fa4de" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+
+      
+      <g fill="none" stroke="#2c7fb8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        <path d="M 676 336 L 676 312" />
+        <path d="M 671 319 L 676 311 L 681 319" />
+        <path d="M 676 260 L 676 236" />
+        <path d="M 671 243 L 676 235 L 681 243" />
+      </g>
+    </g>
+
+    
+    <path d="M 732 284 L 806 284" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 741 277 L 730 284 L 741 291" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    <rect x="814" y="261" width="286" height="46" rx="16" fill="#e6f4fd" filter="url(#crayon-fill)" />
+    <rect x="812" y="259" width="286" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="955" y="289" text-anchor="middle" class="label-text">細胞接成管道，運送水分</text>
+  </g>
+
+  
+  
+  
+  <g id="box-root-cells">
+    
+    <rect x="502" y="378" width="666" height="154" rx="20" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="500" y="376" width="666" height="154" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+
+    
+    <rect x="520" y="360" width="132" height="36" rx="14" fill="#f2dfc0" filter="url(#crayon-fill)" />
+    <rect x="518" y="358" width="132" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="584" y="383" text-anchor="middle" class="box-title">根的細胞</text>
+
+    
+    <g id="root-hair-cells">
+      
+      <rect x="688" y="396" width="212" height="120" rx="16" fill="#d6ae84" filter="url(#crayon-fill)" />
+      
+      <ellipse cx="755" cy="414" rx="8" ry="5" fill="#b8895c" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)" />
+      <ellipse cx="868" cy="464" rx="9" ry="6" fill="#b8895c" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)" />
+      <ellipse cx="762" cy="502" rx="8" ry="5" fill="#b8895c" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)" />
+
+      
+      <g fill="#edd3a8" filter="url(#crayon-fill)">
+        <rect x="534" y="404" width="62" height="48" rx="12" />
+        <rect x="534" y="454" width="62" height="52" rx="12" />
+        
+        <path d="M 598 404 L 664 404 Q 676 404 676 416 L 676 424 L 826 424 Q 834 424 834 431 Q 834 438 826 438 L 676 438 L 676 444 Q 676 452 664 452 L 598 452 Z" />
+        
+        <path d="M 598 456 L 664 456 Q 676 456 676 468 L 676 476 L 808 476 Q 816 476 816 483 Q 816 490 808 490 L 676 490 L 676 496 Q 676 506 664 506 L 598 506 Z" />
+      </g>
+
+      
+      <g fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)">
+        <rect x="532" y="402" width="62" height="48" rx="12" />
+        <rect x="532" y="452" width="62" height="52" rx="12" />
+        
+        <circle cx="562" cy="426" r="4" fill="#b8895c" />
+        <circle cx="562" cy="478" r="4" fill="#b8895c" />
+        <circle cx="628" cy="428" r="4" fill="#b8895c" />
+        <circle cx="628" cy="480" r="4" fill="#b8895c" />
+
+        
+        <path d="M 596 402 L 662 402 Q 674 402 674 414 L 674 422 L 824 422 Q 832 422 832 429 Q 832 436 824 436 L 674 436 L 674 442 Q 674 450 662 450 L 596 450 Z" />
+        <path d="M 596 454 L 662 454 Q 674 454 674 466 L 674 474 L 806 474 Q 814 474 814 481 Q 814 488 806 488 L 674 488 L 674 494 Q 674 504 662 504 L 596 504 Z" />
+      </g>
+
+      
+      
+      <path d="M 862 408 C 862 408 854 420 854 425 A 8 8 0 1 0 870 425 C 870 420 862 408 862 408 Z" fill="#4fa4de" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <path d="M 850 429 L 836 429" fill="none" stroke="#256799" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 842 424 L 835 429 L 842 434" fill="none" stroke="#256799" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 726 446 C 726 446 719 456 719 461 A 7 7 0 1 0 733 461 C 733 456 726 446 726 446 Z" fill="#4fa4de" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <path d="M 738 463 L 754 471" fill="none" stroke="#256799" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 750 464 L 755 472 L 746 473" fill="none" stroke="#256799" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 842 478 C 842 478 835 489 835 494 A 7.5 7.5 0 1 0 850 494 C 850 489 842 478 842 478 Z" fill="#4fa4de" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <path d="M 831 486 L 818 482" fill="none" stroke="#256799" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 824 478 L 817 482 L 822 488" fill="none" stroke="#256799" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      <text x="866" y="405" class="small-note">土裡</text>
+    </g>
+
+    
+    <path d="M 886 454 L 948 454" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 895 447 L 884 454 L 895 461" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    <rect x="956" y="431" width="144" height="46" rx="16" fill="#e6f4fd" filter="url(#crayon-fill)" />
+    <rect x="954" y="429" width="144" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="1026" y="459" text-anchor="middle" class="label-text">吸收水分</text>
+  </g>
+</svg>

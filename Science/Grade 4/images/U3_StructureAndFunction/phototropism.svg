@@ -1,0 +1,533 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">向性（tropism）：對刺激做出的生長</title>
+  <desc id="svg-desc">給四年級學生的自然科學說明動圖：陽光從左邊窗戶照進來，窗台上的幼苗慢慢彎向光線，葉片能吸收更多光；右側放大圈顯示莖的兩排細胞，向光側細胞較短，背光側細胞變長，使莖朝光線方向彎曲。</desc>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="11" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.065 0" in="paperNoise" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.017" numOctaves="2" seed="4" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="9" result="paintNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="sun-beam-grad" x1="0%" y1="0%" x2="100%" y2="35%">
+      <stop offset="0%" stop-color="#ffe169" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#ffea85" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#fff3b8" stop-opacity="0.04" />
+    </linearGradient>
+
+    
+    <clipPath id="zoom-circle-clip">
+      <circle cx="875" cy="322" r="204" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+      letter-spacing: 0.5px;
+    }
+
+    /* 一輪 10 秒無限循環：
+       0%–40% (0–4s)：幼苗慢慢彎向窗戶，同時右側背光細胞一個個拉長
+       40%–45% (4–4.5s)：停 0.5 秒
+       45%–65% (4.5–6.5s)：停 2 秒，「刺激：光 → 反應：彎向光」亮起
+       65%–70% (6.5–7s)：停 0.5 秒
+       70%–100% (7–10s)：3 秒內淡出並回到直立重來 */
+
+    #stem-seg-1 {
+      transform-origin: 365px 364px;
+      animation: bend-seg-1 10s linear infinite;
+    }
+    #stem-seg-2 {
+      transform-origin: 365px 306px;
+      animation: bend-seg-2 10s linear infinite;
+    }
+    #stem-seg-3 {
+      transform-origin: 365px 248px;
+      animation: bend-seg-3 10s linear infinite;
+    }
+
+    @keyframes bend-seg-1 {
+      0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); }
+      40%  { transform: rotate(-9deg); }
+      70%  { transform: rotate(-9deg); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes bend-seg-2 {
+      0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); }
+      40%  { transform: rotate(-11deg); }
+      70%  { transform: rotate(-11deg); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes bend-seg-3 {
+      0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); }
+      40%  { transform: rotate(-10deg); }
+      70%  { transform: rotate(-10deg); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* 葉片接到更多陽光時的高光變化 */
+    #leaf-sun-glow {
+      animation: leaf-glow-anim 10s linear infinite;
+    }
+    @keyframes leaf-glow-anim {
+      0%, 15% { opacity: 0.15; }
+      40%, 68% { opacity: 0.95; }
+      95%, 100% { opacity: 0.15; }
+    }
+
+    /* 右側背光細胞（由下而上 1 到 5 依序拉長） */
+    #cell-r1 {
+      transform-origin: 900px 0px;
+      animation: grow-cell-1 10s linear infinite;
+    }
+    #stack-above-1 {
+      animation: shift-stack-1 10s linear infinite;
+    }
+    @keyframes grow-cell-1 {
+      0%   { transform: scaleY(0.6667); animation-timing-function: ease-in-out; }
+      16%  { transform: scaleY(1); }
+      70%  { transform: scaleY(1); animation-timing-function: ease-in-out; }
+      92%  { transform: scaleY(0.6667); }
+      100% { transform: scaleY(0.6667); }
+    }
+    @keyframes shift-stack-1 {
+      0%   { transform: translate(0px, -36px); animation-timing-function: ease-in-out; }
+      16%  { transform: translate(0px, -54px); }
+      70%  { transform: translate(0px, -54px); animation-timing-function: ease-in-out; }
+      92%  { transform: translate(0px, -36px); }
+      100% { transform: translate(0px, -36px); }
+    }
+
+    #cell-r2 {
+      transform-origin: 900px 0px;
+      animation: grow-cell-2 10s linear infinite;
+    }
+    #stack-above-2 {
+      animation: shift-stack-2 10s linear infinite;
+    }
+    @keyframes grow-cell-2 {
+      0%, 6% { transform: scaleY(0.6667); animation-timing-function: ease-in-out; }
+      22%    { transform: scaleY(1); }
+      72%    { transform: scaleY(1); animation-timing-function: ease-in-out; }
+      94%    { transform: scaleY(0.6667); }
+      100%   { transform: scaleY(0.6667); }
+    }
+    @keyframes shift-stack-2 {
+      0%, 6% { transform: translate(0px, -36px); animation-timing-function: ease-in-out; }
+      22%    { transform: translate(0px, -54px); }
+      72%    { transform: translate(0px, -54px); animation-timing-function: ease-in-out; }
+      94%    { transform: translate(0px, -36px); }
+      100%   { transform: translate(0px, -36px); }
+    }
+
+    #cell-r3 {
+      transform-origin: 900px 0px;
+      animation: grow-cell-3 10s linear infinite;
+    }
+    #stack-above-3 {
+      animation: shift-stack-3 10s linear infinite;
+    }
+    @keyframes grow-cell-3 {
+      0%, 12% { transform: scaleY(0.6667); animation-timing-function: ease-in-out; }
+      28%     { transform: scaleY(1); }
+      74%     { transform: scaleY(1); animation-timing-function: ease-in-out; }
+      96%     { transform: scaleY(0.6667); }
+      100%    { transform: scaleY(0.6667); }
+    }
+    @keyframes shift-stack-3 {
+      0%, 12% { transform: translate(0px, -36px); animation-timing-function: ease-in-out; }
+      28%     { transform: translate(0px, -54px); }
+      74%     { transform: translate(0px, -54px); animation-timing-function: ease-in-out; }
+      96%     { transform: translate(0px, -36px); }
+      100%    { transform: translate(0px, -36px); }
+    }
+
+    #cell-r4 {
+      transform-origin: 900px 0px;
+      animation: grow-cell-4 10s linear infinite;
+    }
+    #stack-above-4 {
+      animation: shift-stack-4 10s linear infinite;
+    }
+    @keyframes grow-cell-4 {
+      0%, 18% { transform: scaleY(0.6667); animation-timing-function: ease-in-out; }
+      34%     { transform: scaleY(1); }
+      76%     { transform: scaleY(1); animation-timing-function: ease-in-out; }
+      98%     { transform: scaleY(0.6667); }
+      100%    { transform: scaleY(0.6667); }
+    }
+    @keyframes shift-stack-4 {
+      0%, 18% { transform: translate(0px, -36px); animation-timing-function: ease-in-out; }
+      34%     { transform: translate(0px, -54px); }
+      76%     { transform: translate(0px, -54px); animation-timing-function: ease-in-out; }
+      98%     { transform: translate(0px, -36px); }
+      100%    { transform: translate(0px, -36px); }
+    }
+
+    #cell-r5 {
+      transform-origin: 900px 0px;
+      animation: grow-cell-5 10s linear infinite;
+    }
+    @keyframes grow-cell-5 {
+      0%, 24% { transform: scaleY(0.6667); animation-timing-function: ease-in-out; }
+      40%     { transform: scaleY(1); }
+      78%     { transform: scaleY(1); animation-timing-function: ease-in-out; }
+      100%    { transform: scaleY(0.6667); }
+    }
+
+    /* 細胞變長高度差標示 */
+    #elongation-cue {
+      animation: cue-fade 10s linear infinite;
+    }
+    @keyframes cue-fade {
+      0%, 22%   { opacity: 0; }
+      38%, 68%  { opacity: 1; }
+      88%, 100% { opacity: 0; }
+    }
+
+    /* 「刺激：光 → 反應：彎向光」標示於停頓後亮起 2 秒，再 3 秒淡出 */
+    #stimulus-badge {
+      animation: badge-highlight 10s linear infinite;
+    }
+    @keyframes badge-highlight {
+      0%, 42%  { opacity: 0; }
+      46%, 65% { opacity: 1; }
+      70%      { opacity: 1; }
+      100%     { opacity: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="275" y="16" width="650" height="54" rx="22" fill="#fffaf0" filter="url(#watercolor)" />
+    <rect x="275" y="16" width="650" height="54" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="52" text-anchor="middle" font-size="30" font-weight="700" class="label-text">向性（tropism）：對刺激做出的生長</text>
+
+  
+  
+  <g filter="url(#watercolor)">
+    <polygon points="195,125 465,220 435,345 195,255" fill="url(#sun-beam-grad)" />
+    <polygon points="195,245 450,335 415,435 195,375" fill="url(#sun-beam-grad)" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" stroke="#c78520" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="222" y1="186" x2="310" y2="218" stroke-dasharray="10 7" />
+    <polyline points="301,208 312,219 296,222" />
+
+    <line x1="220" y1="242" x2="298" y2="270" stroke-dasharray="10 7" />
+    <polyline points="289,260 300,271 284,274" />
+
+    <line x1="218" y1="302" x2="292" y2="328" stroke-dasharray="10 7" />
+    <polyline points="283,318 294,329 278,332" />
+  </g>
+
+  
+  <g id="left-window">
+    
+    <g filter="url(#watercolor)">
+      <rect x="52" y="106" width="152" height="292" rx="10" fill="#e5b77c" />
+      <rect x="68" y="122" width="54" height="122" rx="4" fill="#fff2b5" />
+      <rect x="134" y="122" width="54" height="122" rx="4" fill="#fff2b5" />
+      <rect x="68" y="258" width="54" height="122" rx="4" fill="#fff2b5" />
+      <rect x="134" y="258" width="54" height="122" rx="4" fill="#fff2b5" />
+    </g>
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="50" y="104" width="152" height="294" rx="10" stroke-width="4" />
+      <rect x="66" y="120" width="54" height="122" rx="4" stroke-width="3" />
+      <rect x="134" y="120" width="54" height="122" rx="4" stroke-width="3" />
+      <rect x="66" y="258" width="54" height="122" rx="4" stroke-width="3" />
+      <rect x="134" y="258" width="54" height="122" rx="4" stroke-width="3" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="226" y="106" width="90" height="42" rx="16" fill="#fff3c4" filter="url(#watercolor)" />
+    <rect x="226" y="106" width="90" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="271" y="135" text-anchor="middle" font-size="23" font-weight="700" class="label-text">陽光</text>
+
+  
+  
+  <g id="windowsill">
+    <g filter="url(#watercolor)">
+      <rect x="44" y="443" width="446" height="24" rx="7" fill="#d4a36e" />
+      <path d="M 88 467 L 112 467 L 88 492 Z" fill="#bc8a55" />
+      <path d="M 432 467 L 408 467 L 432 492 Z" fill="#bc8a55" />
+    </g>
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="42" y="442" width="446" height="24" rx="7" />
+      <path d="M 86 466 L 112 466 L 86 492 Z" />
+      <path d="M 434 466 L 408 466 L 434 492 Z" />
+    </g>
+  </g>
+
+  
+  <g id="seedling-plant">
+    
+    <g id="stem-seg-1" transform="rotate(-9 365 364)">
+      <g filter="url(#watercolor)">
+        <rect x="357" y="302" width="16" height="66" rx="7" fill="#7cb356" />
+        
+        <path d="M 358 340 C 336 330, 326 344, 344 352 C 352 355, 358 348, 358 340 Z" fill="#8bc263" />
+        <path d="M 372 336 C 394 326, 404 340, 386 348 C 378 351, 372 344, 372 336 Z" fill="#8bc263" />
+      </g>
+      <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="358" y1="366" x2="358" y2="304" />
+        <line x1="372" y1="366" x2="372" y2="304" />
+        <path d="M 358 340 C 336 330, 326 344, 344 352 C 352 355, 358 348, 358 340 Z" />
+        <path d="M 372 336 C 394 326, 404 340, 386 348 C 378 351, 372 344, 372 336 Z" />
+      </g>
+
+      
+      <g id="stem-seg-2" transform="rotate(-11 365 306)">
+        <g filter="url(#watercolor)">
+          <rect x="358" y="244" width="14" height="66" rx="6" fill="#7cb356" />
+        </g>
+        <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round">
+          <line x1="358.5" y1="308" x2="359" y2="246" />
+          <line x1="371.5" y1="308" x2="371" y2="246" />
+        </g>
+
+        
+        <g id="stem-seg-3" transform="rotate(-10 365 248)">
+          <g filter="url(#watercolor)">
+            <rect x="359" y="198" width="12" height="54" rx="6" fill="#7cb356" />
+            
+            <path d="M 362 206 C 325 176, 282 184, 294 214 C 304 236, 344 226, 362 212 Z" fill="#7cb356" />
+            
+            <path d="M 368 206 C 405 174, 448 182, 436 212 C 426 234, 386 226, 368 212 Z" fill="#7cb356" />
+            
+            <g id="leaf-sun-glow">
+              <path d="M 356 204 C 326 182, 296 188, 302 204 C 314 212, 340 212, 356 204 Z" fill="#b7e378" />
+              <path d="M 374 204 C 402 180, 434 186, 428 202 C 414 210, 390 210, 374 204 Z" fill="#b7e378" />
+            </g>
+          </g>
+          <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="359.5" y1="250" x2="360" y2="202" stroke-width="3.5" />
+            <line x1="370.5" y1="250" x2="370" y2="202" stroke-width="3.5" />
+            
+            <path d="M 362 206 C 325 176, 282 184, 294 214 C 304 236, 344 226, 362 212 Z" stroke-width="3.8" />
+            <path d="M 358 208 Q 330 202 302 206" stroke-width="2.5" />
+            <path d="M 368 206 C 405 174, 448 182, 436 212 C 426 234, 386 226, 368 212 Z" stroke-width="3.8" />
+            <path d="M 372 208 Q 400 202 428 206" stroke-width="2.5" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="flower-pot">
+    <g filter="url(#watercolor)">
+      
+      <ellipse cx="366" cy="364" rx="44" ry="9" fill="#7a5943" />
+      
+      <polygon points="322,378 410,378 397,442 335,442" fill="#e07a5f" />
+      
+      <rect x="314" y="362" width="104" height="19" rx="7" fill="#cf674c" />
+    </g>
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 324 362 Q 365 352 406 362" />
+      <polygon points="321,379 409,379 396,442 334,442" />
+      <rect x="313" y="361" width="104" height="19" rx="7" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="424" y="386" width="84" height="40" rx="15" fill="#fffaf0" filter="url(#watercolor)" />
+    <rect x="424" y="386" width="84" height="40" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="466" y="413" text-anchor="middle" font-size="22" font-weight="700" class="label-text">幼苗</text>
+
+  
+  <g id="stimulus-badge" opacity="1">
+    <g filter="url(#hand-drawn)">
+      <rect x="115" y="492" width="380" height="50" rx="20" fill="#ffe58f" filter="url(#watercolor)" />
+      <rect x="115" y="492" width="380" height="50" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="305" y="525" text-anchor="middle" font-size="24" font-weight="700" class="label-text">刺激：光 → 反應：彎向光</text>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round">
+    <circle cx="356" cy="276" r="22" stroke-dasharray="7 6" />
+    <line x1="376" y1="264" x2="684" y2="180" stroke-dasharray="9 7" />
+    <line x1="376" y1="288" x2="684" y2="462" stroke-dasharray="9 7" />
+  </g>
+
+  
+  <g id="magnifier-section">
+    
+    <circle cx="875" cy="322" r="210" fill="#fffdf7" />
+    <circle cx="875" cy="322" r="202" fill="none" stroke="#d5e6e2" stroke-width="8" />
+
+    
+    <g clip-path="url(#zoom-circle-clip)">
+      
+      <line x1="871" y1="175" x2="871" y2="480" stroke="#c9bba8" stroke-width="2" stroke-dasharray="6 5" />
+
+      
+      <g id="lit-cells-column">
+        
+        <g transform="translate(816, 426)">
+          <rect x="2" y="2" width="50" height="34" rx="7" fill="#b8dec4" filter="url(#watercolor)" />
+          <ellipse cx="26" cy="18" rx="9" ry="6" fill="#8ec4a0" opacity="0.7" />
+          <rect x="0" y="0" width="50" height="36" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+        </g>
+        
+        <g transform="translate(816, 390)">
+          <rect x="2" y="2" width="50" height="34" rx="7" fill="#b8dec4" filter="url(#watercolor)" />
+          <ellipse cx="26" cy="18" rx="9" ry="6" fill="#8ec4a0" opacity="0.7" />
+          <rect x="0" y="0" width="50" height="36" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+        </g>
+        
+        <g transform="translate(816, 354)">
+          <rect x="2" y="2" width="50" height="34" rx="7" fill="#b8dec4" filter="url(#watercolor)" />
+          <ellipse cx="26" cy="18" rx="9" ry="6" fill="#8ec4a0" opacity="0.7" />
+          <rect x="0" y="0" width="50" height="36" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+        </g>
+        
+        <g transform="translate(816, 318)">
+          <rect x="2" y="2" width="50" height="34" rx="7" fill="#b8dec4" filter="url(#watercolor)" />
+          <ellipse cx="26" cy="18" rx="9" ry="6" fill="#8ec4a0" opacity="0.7" />
+          <rect x="0" y="0" width="50" height="36" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+        </g>
+        
+        <g transform="translate(816, 282)">
+          <rect x="2" y="2" width="50" height="34" rx="7" fill="#b8dec4" filter="url(#watercolor)" />
+          <ellipse cx="26" cy="18" rx="9" ry="6" fill="#8ec4a0" opacity="0.7" />
+          <rect x="0" y="0" width="50" height="36" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+        </g>
+      </g>
+
+      
+      <g id="shaded-cells-column" transform="translate(876, 462)">
+        
+        <g id="cell-r1">
+          <rect x="2" y="-52" width="50" height="52" rx="7" fill="#f7c46c" filter="url(#watercolor)" />
+          <ellipse cx="26" cy="-27" rx="9" ry="11" fill="#e59a34" opacity="0.65" />
+          <rect x="0" y="-54" width="50" height="54" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+        </g>
+
+        <g id="stack-above-1" transform="translate(0, -54)">
+          
+          <g id="cell-r2">
+            <rect x="2" y="-52" width="50" height="52" rx="7" fill="#f7c46c" filter="url(#watercolor)" />
+            <ellipse cx="26" cy="-27" rx="9" ry="11" fill="#e59a34" opacity="0.65" />
+            <rect x="0" y="-54" width="50" height="54" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+          </g>
+
+          <g id="stack-above-2" transform="translate(0, -54)">
+            
+            <g id="cell-r3">
+              <rect x="2" y="-52" width="50" height="52" rx="7" fill="#f7c46c" filter="url(#watercolor)" />
+              <ellipse cx="26" cy="-27" rx="9" ry="11" fill="#e59a34" opacity="0.65" />
+              <rect x="0" y="-54" width="50" height="54" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+            </g>
+
+            <g id="stack-above-3" transform="translate(0, -54)">
+              
+              <g id="cell-r4">
+                <rect x="2" y="-52" width="50" height="52" rx="7" fill="#f7c46c" filter="url(#watercolor)" />
+                <ellipse cx="26" cy="-27" rx="9" ry="11" fill="#e59a34" opacity="0.65" />
+                <rect x="0" y="-54" width="50" height="54" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+              </g>
+
+              <g id="stack-above-4" transform="translate(0, -54)">
+                
+                <g id="cell-r5">
+                  <rect x="2" y="-52" width="50" height="52" rx="7" fill="#f7c46c" filter="url(#watercolor)" />
+                  <ellipse cx="26" cy="-27" rx="9" ry="11" fill="#e59a34" opacity="0.65" />
+                  <rect x="0" y="-54" width="50" height="54" rx="7" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      
+      <g id="elongation-cue" opacity="1" filter="url(#hand-drawn)" fill="none" stroke="#c7691e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        
+        <line x1="812" y1="282" x2="948" y2="282" stroke-dasharray="5 5" />
+        <line x1="874" y1="192" x2="948" y2="192" stroke-dasharray="5 5" />
+        
+        <line x1="940" y1="276" x2="940" y2="198" />
+        <polyline points="933,207 940,196 947,207" />
+        <polyline points="933,267 940,278 947,267" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f">
+      <circle cx="875" cy="322" r="210" stroke-width="4.5" />
+      <circle cx="875" cy="322" r="201" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="795" y="92" width="160" height="42" rx="16" fill="#fffaf0" filter="url(#watercolor)" />
+      <rect x="795" y="92" width="160" height="42" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="875" y="120" text-anchor="middle" font-size="22" font-weight="700" class="label-text">莖的放大圖</text>
+
+    
+    <text x="818" y="180" text-anchor="middle" font-size="18" font-weight="700" class="label-text">向光側（左）</text>
+    <text x="948" y="180" text-anchor="middle" font-size="18" font-weight="700" class="label-text">背光側（右）</text>
+  </g>
+
+  
+  
+  <g id="label-short-cells">
+    <g filter="url(#hand-drawn)">
+      <rect x="564" y="302" width="212" height="72" rx="18" fill="#ebf6ee" filter="url(#watercolor)" />
+      <rect x="564" y="302" width="212" height="72" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <line x1="776" y1="338" x2="810" y2="338" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <polyline points="800,331 812,338 800,345" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="670" y="332" text-anchor="middle" font-size="22" font-weight="700" class="label-text">向光這一側的</text>
+    <text x="670" y="361" text-anchor="middle" font-size="22" font-weight="700" class="label-text">細胞比較短</text>
+  </g>
+
+  
+  <g id="label-long-cells">
+    <g filter="url(#hand-drawn)">
+      <rect x="968" y="218" width="212" height="72" rx="18" fill="#fff1d0" filter="url(#watercolor)" />
+      <rect x="968" y="218" width="212" height="72" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <line x1="968" y1="254" x2="932" y2="254" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <polyline points="942,247 930,254 942,261" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="1074" y="248" text-anchor="middle" font-size="22" font-weight="700" class="label-text">背光這一側的</text>
+    <text x="1074" y="277" text-anchor="middle" font-size="22" font-weight="700" class="label-text">細胞變長</text>
+  </g>
+</svg>

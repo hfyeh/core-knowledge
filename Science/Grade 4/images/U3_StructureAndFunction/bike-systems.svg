@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.09" />
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="8" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="14" result="brushNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="brushNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn-ink)">
+    <path d="M 385,55 Q 600,60 815,54" fill="none" stroke="#e5a93b" stroke-width="5" stroke-linecap="round" opacity="0.75" />
+  </g>
+  <text x="600" y="43" text-anchor="middle" font-size="29" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">
+    騎腳踏車時，哪些系統一起工作？
+  </text>
+
+  
+  
+  <g filter="url(#crayon-fill)" opacity="0.9">
+    
+    <circle cx="490" cy="414" r="65" fill="none" stroke="#6b635b" stroke-width="11" />
+    <circle cx="490" cy="414" r="55" fill="none" stroke="#d8cbb8" stroke-width="3.5" />
+    
+    <circle cx="714" cy="414" r="65" fill="none" stroke="#6b635b" stroke-width="11" />
+    <circle cx="714" cy="414" r="55" fill="none" stroke="#d8cbb8" stroke-width="3.5" />
+    
+    <path d="M 518,314 C 530,308 558,309 567,316 C 563,324 530,325 518,314 Z" fill="#8b6248" />
+    <path d="M 652,277 L 678,267" stroke="#8b6248" stroke-width="9" stroke-linecap="round" />
+    
+    <rect x="540" y="382" width="26" height="9" rx="4" fill="#7a6e65" />
+    <rect x="612" y="438" width="26" height="9" rx="4" fill="#7a6e65" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="488" cy="412" r="65" stroke-width="4.2" />
+    <circle cx="488" cy="412" r="54" stroke-width="2.2" />
+    <line x1="488" y1="358" x2="488" y2="466" stroke-width="2" />
+    <line x1="434" y1="412" x2="542" y2="412" stroke-width="2" />
+    <line x1="450" y1="374" x2="526" y2="450" stroke-width="2" />
+    <line x1="526" y1="374" x2="450" y2="450" stroke-width="2" />
+
+    
+    <circle cx="712" cy="412" r="65" stroke-width="4.2" />
+    <circle cx="712" cy="412" r="54" stroke-width="2.2" />
+    <line x1="712" y1="358" x2="712" y2="466" stroke-width="2" />
+    <line x1="658" y1="412" x2="766" y2="412" stroke-width="2" />
+    <line x1="674" y1="374" x2="750" y2="450" stroke-width="2" />
+    <line x1="750" y1="374" x2="674" y2="450" stroke-width="2" />
+
+    
+    <path d="M 488,412 L 586,415 L 546,326 Z" stroke="#5389a6" stroke-width="9" />
+    <path d="M 546,326 L 675,302 L 586,415" stroke="#5389a6" stroke-width="9" />
+    <path d="M 669,284 L 712,412" stroke="#5389a6" stroke-width="8" />
+
+    <path d="M 488,412 L 586,415 L 546,326 Z" stroke-width="3.8" />
+    <path d="M 546,326 L 675,302 L 586,415" stroke-width="3.8" />
+    <path d="M 669,284 L 712,412" stroke-width="3.8" />
+
+    
+    <line x1="546" y1="326" x2="543" y2="315" stroke-width="4.2" />
+    <path d="M 516,313 C 528,307 556,308 566,315 C 561,323 528,324 516,313 Z" stroke-width="3.8" />
+
+    
+    <path d="M 669,284 L 664,271" stroke-width="4.2" />
+    
+    <path d="M 664,271 L 678,266" stroke-width="4.5" />
+    
+    <path d="M 664,271 L 652,277" stroke-width="4.5" />
+
+    
+    <line x1="586" y1="415" x2="552" y2="386" stroke-width="3.8" />
+    <rect x="539" y="381" width="26" height="8" rx="3.5" stroke-width="3.2" />
+    
+    <circle cx="586" cy="415" r="11" fill="#d8cbb8" stroke-width="3.8" />
+    <line x1="586" y1="415" x2="624" y2="442" stroke-width="4.2" />
+    <rect x="611" y="437" width="26" height="8" rx="3.5" stroke-width="3.2" />
+  </g>
+
+  
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.92">
+    
+    <path d="M 544,312 L 584,335 L 554,380" fill="none" stroke="#cf966b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 542,380 C 544,371 563,371 571,381 L 541,382 Z" fill="#5e87a8" />
+    
+    <path d="M 594,218 L 634,244 L 676,266" fill="none" stroke="#cf966b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g filter="url(#hand-drawn-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 544,312 L 584,335 L 554,380" stroke-width="3.8" />
+    
+    <path d="M 541,380 C 543,371 563,371 571,381 L 541,382 Z" stroke-width="3.4" />
+    
+    <path d="M 594,218 L 634,244 L 676,266" stroke-width="3.6" />
+    <circle cx="677" cy="266" r="7" fill="#cf966b" stroke-width="3.2" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 642,358 L 626,434" stroke="#e4ab7e" stroke-width="19" stroke-linecap="round" />
+    <path d="M 613,435 C 617,426 638,427 646,438 L 612,439 Z" fill="#6b9ac4" />
+
+    
+    <path d="M 552,188 C 580,183 614,193 622,218 C 629,246 623,286 614,314 L 534,310 C 534,274 540,218 552,188 Z" fill="#fffdf7" fill-opacity="0.68" />
+
+    
+    <path d="M 534,310 L 614,314 L 656,348 C 662,358 653,374 638,373 C 622,372 582,357 542,340 C 531,334 530,320 534,310 Z" fill="#f7e3c6" fill-opacity="0.7" />
+
+    
+    <path d="M 555,78 C 592,72 628,90 631,126 C 633,152 615,170 592,172 L 591,188 L 560,188 L 560,170 C 541,158 536,130 544,102 Z" fill="#f2cba5" fill-opacity="0.72" />
+    
+    <circle cx="614" cy="144" r="6.5" fill="#e58878" fill-opacity="0.45" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 572,126 C 558,158 548,205 545,256 C 543,286 546,312 566,334" fill="none" stroke="#b87600" stroke-width="7" stroke-linecap="round" />
+    <path d="M 572,126 C 558,158 548,205 545,256 C 543,286 546,312 566,334" fill="none" stroke="#ffd230" stroke-width="4.2" stroke-linecap="round" />
+    
+    <path d="M 552,114 C 548,104 556,93 568,94 C 575,88 590,89 596,97 C 606,100 608,113 599,120 C 590,126 560,125 552,114 Z" fill="#ff8fb3" stroke="#b53864" stroke-width="2.8" />
+    <path d="M 562,107 Q 575,101 588,108 M 566,115 Q 578,112 587,116" fill="none" stroke="#b53864" stroke-width="2.2" stroke-linecap="round" />
+
+    
+    
+    <path d="M 584,193 L 584,212 M 584,212 L 570,224 M 584,212 L 598,224" fill="none" stroke="#2d7ea3" stroke-width="3" stroke-linecap="round" />
+    
+    <path d="M 579,208 C 564,209 551,223 551,242 C 551,254 562,258 577,253 Z" fill="#77ccf0" stroke="#2d7ea3" stroke-width="2.8" />
+    
+    <path d="M 591,208 C 606,209 618,223 617,242 C 616,254 605,258 591,253 Z" fill="#8ce0ff" stroke="#2d7ea3" stroke-width="2.8" />
+
+    
+    
+    <path d="M 584,225 C 580,213 576,203 572,197" fill="none" stroke="#e03c34" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 589,225 C 594,213 600,204 606,198" fill="none" stroke="#e03c34" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 586,253 C 586,272 586,294 594,322" fill="none" stroke="#e03c34" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 586,226 C 581,220 572,223 573,232 C 574,240 586,249 586,249 C 586,249 598,240 599,232 C 600,223 591,220 586,226 Z" fill="#f04848" stroke="#991b1b" stroke-width="2.8" />
+
+    
+    
+    <path d="M 562,262 C 574,258 593,263 592,275 C 591,285 572,288 560,281 C 555,277 556,266 562,262 Z" fill="#5ec769" stroke="#2d7533" stroke-width="2.8" />
+    
+    <path d="M 555,290 C 567,287 596,288 596,294 C 596,300 554,299 554,304 C 554,310 595,309 594,315 C 593,320 562,319 556,317" fill="none" stroke="#2d7533" stroke-width="8.5" stroke-linecap="round" />
+    <path d="M 555,290 C 567,287 596,288 596,294 C 596,300 554,299 554,304 C 554,310 595,309 594,315 C 593,320 562,319 556,317" fill="none" stroke="#7fe074" stroke-width="5.2" stroke-linecap="round" />
+
+    
+    
+    <path d="M 556,329 C 551,326 548,332 552,336 C 549,340 554,346 559,343 L 623,365 C 621,370 627,374 631,370 C 635,374 640,368 636,364 C 640,360 634,354 629,357 L 565,335 C 566,330 561,326 556,329 Z" fill="#fff3de" stroke="#c95d0c" stroke-width="2.8" />
+    
+    <path d="M 562,316 C 583,315 616,327 635,346 C 639,351 633,357 625,354 C 603,345 574,334 559,324 C 556,321 558,316 562,316 Z" fill="#ff8c24" stroke="#a84700" stroke-width="2.8" />
+    <path d="M 573,324 Q 598,332 621,344" fill="none" stroke="#ffe0b5" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <circle cx="534" cy="108" r="14" fill="#463326" />
+    <path d="M 541,118 C 538,88 562,68 593,72 C 616,75 629,88 631,103 C 618,93 601,88 581,88 C 561,88 550,100 541,118 Z" fill="#463326" />
+    
+    <path d="M 578,224 L 614,256 L 652,276" fill="none" stroke="#e4ab7e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 555,78 C 592,72 628,90 631,126 C 633,152 615,170 592,172 L 591,188" stroke-width="4" />
+    <path d="M 560,188 L 560,170 C 541,158 536,130 544,102" stroke-width="4" />
+    
+    <path d="M 540,120 C 525,118 519,104 528,95 C 535,88 543,92 543,92 C 550,75 574,67 597,72 C 617,76 629,89 631,103 C 618,93 600,88 580,88 C 560,88 549,101 540,120 Z" stroke-width="3.8" />
+    
+    <circle cx="615" cy="126" r="3.2" fill="#4a3b2f" />
+    <path d="M 613,152 Q 622,156 627,148" stroke-width="3.2" />
+
+    
+    <path d="M 552,188 C 580,183 614,193 622,218 C 629,246 623,286 614,314 L 656,348 C 662,358 653,374 638,373 C 622,372 582,357 542,340 C 531,334 530,320 534,310 C 534,274 540,218 552,188 Z" stroke-width="4" />
+    
+    <path d="M 535,310 Q 574,316 614,314" stroke-width="3.2" />
+
+    
+    <path d="M 634,373 L 620,434" stroke-width="3.8" />
+    <path d="M 650,368 L 634,433" stroke-width="3.8" />
+    <path d="M 613,435 C 617,425 638,426 646,438 L 612,439 Z" stroke-width="3.8" />
+
+    
+    <path d="M 573,228 L 609,261 L 649,278" stroke-width="3.8" />
+    <path d="M 584,220 L 619,252 L 655,273" stroke-width="3.8" />
+    <circle cx="653" cy="276" r="7.5" fill="#e4ab7e" stroke-width="3.5" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-ink)" fill="none" stroke-linecap="round">
+    
+    <path d="M 365,114 C 435,114 490,108 548,108" stroke="#d99e00" stroke-width="4.2" />
+    <circle cx="550" cy="108" r="5.5" fill="#ff8fb3" stroke="#4a3b2f" stroke-width="2.4" />
+
+    
+    <path d="M 365,240 C 435,240 490,235 548,234" stroke="#469ec4" stroke-width="4.2" />
+    <circle cx="550" cy="234" r="5.5" fill="#77ccf0" stroke="#4a3b2f" stroke-width="2.4" />
+
+    
+    <path d="M 365,367 C 445,367 485,304 550,295" stroke="#469c4a" stroke-width="4.2" />
+    <circle cx="552" cy="295" r="5.5" fill="#7fe074" stroke="#4a3b2f" stroke-width="2.4" />
+
+    
+    <path d="M 835,175 C 745,175 660,215 595,233" stroke="#d9443b" stroke-width="4.2" />
+    <circle cx="593" cy="233" r="5.5" fill="#f04848" stroke="#4a3b2f" stroke-width="2.4" />
+
+    
+    <path d="M 835,332 C 755,332 695,342 639,346" stroke="#de741b" stroke-width="4.2" />
+    <circle cx="637" cy="346" r="5.5" fill="#ff8c24" stroke="#4a3b2f" stroke-width="2.4" />
+  </g>
+
+  
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="34" y="77" width="333" height="76" rx="22" fill="#ffdf6b" fill-opacity="0.45" />
+    <rect x="47" y="89" width="12" height="52" rx="6" fill="#f5bd16" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="32" y="75" width="333" height="76" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="71" y="107" font-size="21" font-weight="800" fill="#8f6300">神經系統：</text>
+  <text x="71" y="135" font-size="20" font-weight="600" fill="#4a3b2f">腦和神經下指令</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="34" y="203" width="333" height="76" rx="22" fill="#99dcf7" fill-opacity="0.45" />
+    <rect x="47" y="215" width="12" height="52" rx="6" fill="#52b6e0" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="32" y="201" width="333" height="76" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="71" y="233" font-size="21" font-weight="800" fill="#1e6b8c">呼吸系統：</text>
+  <text x="71" y="261" font-size="20" font-weight="600" fill="#4a3b2f">肺吸進氧氣</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="34" y="330" width="333" height="76" rx="22" fill="#98de9a" fill-opacity="0.45" />
+    <rect x="47" y="342" width="12" height="52" rx="6" fill="#54b358" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="32" y="328" width="333" height="76" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="71" y="360" font-size="21" font-weight="800" fill="#256e29">消化系統：</text>
+  <text x="71" y="388" font-size="20" font-weight="600" fill="#4a3b2f">食物變成能量</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="837" y="139" width="333" height="76" rx="22" fill="#f7968f" fill-opacity="0.42" />
+    <rect x="850" y="151" width="12" height="52" rx="6" fill="#e64c43" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="835" y="137" width="333" height="76" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="874" y="169" font-size="21" font-weight="800" fill="#9c241c">循環系統：</text>
+  <text x="874" y="197" font-size="20" font-weight="600" fill="#4a3b2f">心臟送出血液</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="837" y="295" width="333" height="76" rx="22" fill="#fab77a" fill-opacity="0.45" />
+    <rect x="850" y="307" width="12" height="52" rx="6" fill="#f07e1d" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="835" y="293" width="333" height="76" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+  <text x="874" y="325" font-size="21" font-weight="800" fill="#9e4705">肌肉和骨骼：</text>
+  <text x="874" y="353" font-size="20" font-weight="600" fill="#4a3b2f">腿用力踩踏板</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="272" y="497" width="660" height="46" rx="23" fill="#f2dfc0" fill-opacity="0.85" />
+  </g>
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="270" y="495" width="660" height="46" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="600" y="526" text-anchor="middle" font-size="22" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+    每個系統都有工作，一起合作讓你騎車！
+  </text>
+</svg>

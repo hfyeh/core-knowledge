@@ -1,6 +1,6 @@
 # 生物體的構造與功能 (Structures and Functions of Living Things)
 
-<!-- figure: cover -->
+![紅眼樹蛙停在葉片上，牠的大眼睛、腳趾上的吸盤和長長的後腿都是幫助牠生存的構造](images/U3_StructureAndFunction/cover.jpg)
 
 ---
 
@@ -39,7 +39,9 @@
 
 細菌是僅由一個細胞組成的生物。單一個體稱為 bacterium（單數細菌）。
 
-<!-- figure -->
+![電子顯微鏡下的大腸桿菌（E. coli），每一根小棒子都是一個細菌](images/U3_StructureAndFunction/bacteria.jpg)
+
+*圖 1.1：電子顯微鏡下的大腸桿菌（E. coli），每一根小棒子都是一個細菌*
 
 <!-- pdf page 8 -->
 
@@ -55,7 +57,13 @@
 
 這是血液中的一種細胞。這些細胞在動物全身對抗感染。
 
-<!-- figure -->
+![電子顯微鏡下的一個白血球（T 細胞），它幫助身體對抗感染](images/U3_StructureAndFunction/white-blood-cell.jpg)
+
+*圖 1.2：電子顯微鏡下的一個白血球（T 細胞），它幫助身體對抗感染*
+
+![小狗身上的皮膚細胞、血液細胞、神經細胞和肌肉細胞放大圖](images/U3_StructureAndFunction/animal-cells.svg)
+
+*圖 1.3：動物由許多種細胞組成，每種細胞形狀不同、工作也不同。*
 
 <!-- pdf page 9 -->
 
@@ -67,7 +75,13 @@
 
 這張透過顯微鏡拍攝的照片顯示了植物葉片中的細胞。
 
-<!-- figure -->
+![透過光學顯微鏡看到的植物葉片細胞，每一格都是一個細胞，裡面的綠色小顆粒是葉綠體](images/U3_StructureAndFunction/leaf-cells.jpg)
+
+*圖 1.4：透過光學顯微鏡看到的植物葉片細胞，每一格都是一個細胞，裡面的綠色小顆粒是葉綠體*
+
+![植物葉、莖、根的細胞放大圖，水從根經莖送到葉](images/U3_StructureAndFunction/plant-cells.svg)
+
+*圖 1.5：葉、莖、根都由細胞組成，各自負責製造養分、運送水分和吸收水分。*
 
 <!-- pdf page 10 -->
 
@@ -88,7 +102,9 @@
 
 植物體內的組織形成了管狀構造。這種類型的組織將水分從根部經由莖部運送到葉子。
 
-<!-- figure -->
+![動物和植物從細胞、組織、器官、器官系統到整個生物的階梯圖](images/U3_StructureAndFunction/levels.svg)
+
+*圖 1.6：生物的組織層級：細胞組成組織，組織組成器官，器官組成器官系統。*
 
 ---
 
@@ -109,7 +125,9 @@
 
 你身體的哪些部位會共同協同運作，讓你能騎腳踏車呢？
 
-<!-- figure -->
+![騎腳踏車的小朋友，標出神經、呼吸、循環、消化、肌肉和骨骼系統](images/U3_StructureAndFunction/bike-systems.svg)
+
+*圖 2.1：騎腳踏車時，好幾個器官系統一起工作。*
 
 <!-- pdf page 12 -->
 
@@ -124,7 +142,9 @@
 
 心臟是一個器官，由一群共同協同運作的組織所組成。
 
-<!-- figure -->
+![心臟由肌肉、結締和神經組織組成；藍鯨和老鼠的心臟大小不同](images/U3_StructureAndFunction/heart-organ.svg)
+
+*圖 2.2：心臟是一個器官；不管動物大小，心臟都把血液送到全身。*
 
 <!-- pdf page 13 -->
 
@@ -139,7 +159,9 @@
 
 肺是呼吸系統的一部分。呼吸系統幫助許多生物呼吸，將空氣輸送到身體的各個部位。
 
-<!-- figure -->
+![狗用肺從空氣拿氧氣，魚用鰓從水中拿氧氣](images/U3_StructureAndFunction/lungs-gills.svg)
+
+*圖 2.3：陸上動物用肺從空氣中拿氧氣，魚用薄片狀的鰓從水中拿氧氣。*
 
 <!-- pdf page 14 -->
 
@@ -158,7 +180,9 @@
 
 消化系統由多個器官組成，幫助動物處理攝入的食物。
 
-<!-- figure -->
+![消化系統的嘴、食道、胃、小腸、大腸，以及腎臟和膀胱](images/U3_StructureAndFunction/digestive.svg)
+
+*圖 2.4：消化系統的器官一個接一個處理食物，排泄系統把廢物排出身體。*
 
 <!-- pdf page 15 -->
 
@@ -168,7 +192,9 @@
 
 黑猩猩體內有呼吸系統。你能追蹤氣體進出黑猩猩身體的路徑嗎？
 
-<!-- figure -->
+![黑猩猩吸氣時氧氣進入肺和血液，呼氣時二氧化碳排出](images/U3_StructureAndFunction/breathing.svg)
+
+*圖 2.5：呼吸系統：吸進氧氣、呼出二氧化碳。*
 
 <!-- pdf page 16 -->
 
@@ -185,7 +211,9 @@
 > **詞彙（Vocabulary）：**
 > **nerve**（名詞）：在大腦與身體其他部位之間傳送和接收訊息的一束細胞。
 
-<!-- figure -->
+![腦經神經送出訊息，手臂肌肉收縮拉動骨頭舉起蘋果](images/U3_StructureAndFunction/move-signal.svg)
+
+*圖 2.6：腦經由神經送出訊息，肌肉收縮拉動骨頭，手臂就動了。*
 
 ---
 
@@ -203,7 +231,9 @@
 
 這隻無尾熊正在睡覺。看似無尾熊什麼都沒做，但睡眠其實是生存所需的許多重要身體功能之一。
 
-<!-- figure -->
+![無尾熊抱著樹枝睡覺](images/U3_StructureAndFunction/koala-sleeping.jpg)
+
+*圖 3.1：無尾熊抱著樹枝睡覺*
 
 <!-- pdf page 18 -->
 
@@ -222,7 +252,9 @@
 
 這些幼鳥需要食物、水和空氣才能長大成鳥。就像這些鳥類一樣，許多動物在幼小時都需要依靠父母來幫助牠們生存。
 
-<!-- figure -->
+![鳥巢裡的雛鳥張大嘴巴，等待父母餵食](images/U3_StructureAndFunction/baby-birds.jpg)
+
+*圖 3.2：鳥巢裡的雛鳥張大嘴巴，等待父母餵食*
 
 <!-- pdf page 19 -->
 
@@ -239,7 +271,13 @@
 
 鋒利的牙齒是有助於獅子抓住並固定獵物的構造。
 
-<!-- figure -->
+![獅子張大嘴巴打哈欠，露出又長又尖的牙齒](images/U3_StructureAndFunction/lion-teeth.jpg)
+
+*圖 3.3：獅子張大嘴巴打哈欠，露出又長又尖的牙齒*
+
+![蜘蛛、馬、老鷹、章魚、獵豹和獅子的構造與行為](images/U3_StructureAndFunction/structure-behavior.svg)
+
+*圖 3.4：動物的構造配合牠的行為。*
 
 <!-- pdf page 20 -->
 
@@ -256,7 +294,13 @@
 
 靈長類是哺乳動物，牠們具有繁殖的構造。照片中的靈長類還具有額外的構造，有助於幼體緊緊攀附在父母身上。
 
-<!-- figure -->
+![灰葉猴媽媽抱著緊緊攀住牠的寶寶](images/U3_StructureAndFunction/primate-baby.jpg)
+
+*圖 3.5：灰葉猴媽媽抱著緊緊攀住牠的寶寶*
+
+![左邊鹿、狗、猴子直接生下寶寶，右邊鳥、烏龜、青蛙、魚下蛋](images/U3_StructureAndFunction/reproduction.svg)
+
+*圖 3.6：動物繁殖的兩種方式：直接生下寶寶，或下蛋孵出寶寶。*
 
 ---
 
@@ -272,7 +316,9 @@
 
 這些紅杉的特化構造使牠們能長成世界上最高的植物。巨大紅杉的樹幹必須支撐其沉重的重量，龐大的根系網絡則有助於防止這些巨大的樹木倒下。
 
-<!-- figure -->
+![高聳的海岸紅杉森林](images/U3_StructureAndFunction/redwoods.jpg)
+
+*圖 4.1：高聳的海岸紅杉森林*
 
 <!-- pdf page 22 -->
 
@@ -289,7 +335,13 @@
 
 不同的植物有不同種類的構造。例如，有些植物具有刺或剛毛以保護自己不被吃掉，例如仙人掌銳利的刺。大多數動物不吃仙人掌，因為牠們不想被刺扎到。另一方面，捕蠅草的外觀與仙人掌截然不同。它生長在一種非常不同的氣候環境中，並具有獨特的特徵，包括長滿刺狀邊緣的葉片，能在昆蟲進入時迅速閉合以消化昆蟲。這有助於它獲取所需的部分養分。
 
-<!-- figure -->
+![幼苗的葉、葉上小孔、莖和根各自的功能](images/U3_StructureAndFunction/seedling.svg)
+
+*圖 4.2：幼苗的葉接陽光、莖運水、根吸水，葉上的小孔讓空氣進出。*
+
+![仙人掌全身長滿銳利的刺，保護自己不被動物吃掉](images/U3_StructureAndFunction/cactus-spines.jpg)
+
+*圖 4.3：仙人掌全身長滿銳利的刺，保護自己不被動物吃掉*
 
 <!-- pdf page 23 -->
 
@@ -299,7 +351,13 @@
 
 這張顯微鏡照片顯示了細胞內部捕捉陽光能量以製造養分的構造。
 
-<!-- figure -->
+![顯微鏡下的植物細胞，綠色的小顆粒就是捕捉陽光能量來製造養分的葉綠體](images/U3_StructureAndFunction/chloroplasts.jpg)
+
+*圖 4.4：顯微鏡下的植物細胞，綠色的小顆粒就是捕捉陽光能量來製造養分的葉綠體*
+
+![葉子背面的小孔放大，二氧化碳進去，氧氣和水蒸氣出來](images/U3_StructureAndFunction/leaf-gas.svg)
+
+*圖 4.5：植物沒有肺，用葉上的小孔交換氣體。*
 
 <!-- pdf page 24 -->
 
@@ -316,8 +374,6 @@
 
 即使倒放，幼苗也能開始側向彎曲生長，感知上方和下方的方向。
 
-<!-- figure -->
-
 <!-- pdf page 25 -->
 
 ### 植物的生長與反應支持生存
@@ -328,7 +384,9 @@
 
 紅杉樹皮的這個剖面顯示了樹皮可以長得有多厚。
 
-<!-- figure -->
+![森林大火過後，巨大紅杉樹幹下半部的厚樹皮被燒黑了，但大樹仍然活著](images/U3_StructureAndFunction/redwood-bark.jpg)
+
+*圖 4.6：森林大火過後，巨大紅杉樹幹下半部的厚樹皮被燒黑了，但大樹仍然活著*
 
 <!-- pdf page 26 -->
 
@@ -342,7 +400,13 @@
 
 仔細看，你可以看到蜜蜂在花朵間穿梭時收集在腿上的黃色花粉。如果沒有像這隻蜜蜂這樣的授粉昆蟲，某些種類的植物將無法繁殖。
 
-<!-- figure -->
+![蜜蜂後腿上的黃色花粉團](images/U3_StructureAndFunction/bee-pollen.jpg)
+
+*圖 4.7：蜜蜂後腿上的黃色花粉團*
+
+![松樹的雄毬果放出花粉、雌毬果長出種子；蜜蜂把花粉帶到另一朵花](images/U3_StructureAndFunction/pine-flower.svg)
+
+*圖 4.8：松樹靠毬果、許多植物靠花繁殖，花粉送到後就長出種子。*
 
 ---
 
@@ -358,7 +422,13 @@
 
 眼睛擁有許多種構造，它們協同運作以幫助人看見事物。仔細看這張人類眼睛的圖片，你能看見眼睛的不同部位嗎？
 
-<!-- figure -->
+![人類眼睛的特寫，可以看到眼白、有顏色的虹膜和中間黑色的瞳孔](images/U3_StructureAndFunction/human-eye.jpg)
+
+*圖 5.1：人類眼睛的特寫，可以看到眼白、有顏色的虹膜和中間黑色的瞳孔*
+
+![眼睛外觀的虹膜和瞳孔，以及眼球剖面的水晶體、特殊細胞和視神經](images/U3_StructureAndFunction/eye-parts.svg)
+
+*圖 5.2：眼睛的構造：光從瞳孔進去，水晶體把光聚在眼睛後面，再由視神經送到腦。*
 
 <!-- pdf page 28 -->
 
@@ -377,7 +447,9 @@
 
 你能看見周圍的物體，是因為光線從物體上反射並進入你的眼睛。
 
-<!-- figure -->
+![光照到蘋果、反射進眼睛，變成訊號沿視神經送到腦](images/U3_StructureAndFunction/seeing.svg)
+
+*圖 5.3：你看見東西，是因為光從物體反射進眼睛，腦再把訊號認出來。*
 
 <!-- pdf page 29 -->
 
@@ -395,7 +467,7 @@
 
 眼睛長在前面的動物視野較窄，但通常能更好地感知距離。
 
-<!-- figure -->
+<ck-lab src="images/U3_StructureAndFunction/labs/L1_vision.js" poster="images/U3_StructureAndFunction/labs/L1_vision_preview.webp" title="動手做：眼睛長在哪裡？"></ck-lab>
 
 <!-- pdf page 30 -->
 
@@ -408,7 +480,9 @@
 
 讓我們仔細看看這個過程，同時記住構造與功能是相輔相成的。
 
-<!-- figure -->
+![小狗的叫聲傳進耳朵，經鼓膜、小骨頭、內耳變成訊號送到腦](images/U3_StructureAndFunction/hearing.svg)
+
+*圖 5.4：外耳收集聲波，內耳把振動變成訊號，腦認出是什麼聲音。*
 
 <!-- pdf page 31 -->
 
@@ -423,7 +497,9 @@
 
 助聽器能使聲音變得更大、更強。
 
-<!-- figure -->
+![耳掛式助聽器](images/U3_StructureAndFunction/hearing-aid.jpg)
+
+*圖 5.5：耳掛式助聽器*
 
 <!-- pdf page 32 -->
 
@@ -435,7 +511,13 @@
 
 你看見了什麼景象、聽見了什麼聲音，能告訴大腦火車正在接近呢？
 
-<!-- figure -->
+![鐵路平交道的號誌：火車接近時，紅燈會閃爍，警鈴會響](images/U3_StructureAndFunction/railroad-crossing.jpg)
+
+*圖 5.6：鐵路平交道的號誌：火車接近時，紅燈會閃爍，警鈴會響*
+
+![騎腳踏車的小朋友在平交道前看見紅燈、聽見警鈴而停下](images/U3_StructureAndFunction/crossing-safety.svg)
+
+*圖 5.7：看見閃燈、聽見警鈴，腦判斷要停下來等，你就安全了。*
 
 ---
 
@@ -457,7 +539,13 @@
 
 在冬天，許多貓的毛會長得更厚。白晝變短預示著冬天的到來，這就是刺激；毛髮變厚則是幫助動物保暖的反應。
 
-<!-- figure -->
+![冬天長出厚厚毛髮的貓坐在雪地上](images/U3_StructureAndFunction/cat-winter.jpg)
+
+*圖 6.1：冬天長出厚厚毛髮的貓坐在雪地上*
+
+![兔子看見狐狸躲起來、狗閉眼躲球、貓在冬天長出厚毛](images/U3_StructureAndFunction/stimulus-response.svg)
+
+*圖 6.2：刺激會引起反應：有的自己決定，有的不用想就發生。*
 
 <!-- pdf page 34 -->
 
@@ -469,7 +557,13 @@
 
 老鷹的體重可能只有十磅，但牠的眼睛大小卻和人類的眼睛差不多。
 
-<!-- figure -->
+![金鵰的頭部特寫，牠的眼睛又大又銳利](images/U3_StructureAndFunction/eagle.jpg)
+
+*圖 6.3：金鵰的頭部特寫，牠的眼睛又大又銳利*
+
+![夜裡蝙蝠發出叫聲，回聲從蛾身上彈回蝙蝠的耳朵](images/U3_StructureAndFunction/bat-echo.svg)
+
+*圖 6.4：蝙蝠聽回聲，就知道獵物在哪裡。*
 
 <!-- pdf page 35 -->
 
@@ -481,7 +575,9 @@
 
 看看大象巨大的耳朵。大象的耳朵有助於捕捉並匯聚聲音。
 
-<!-- figure -->
+![非洲象張開巨大的耳朵](images/U3_StructureAndFunction/elephant-ears.jpg)
+
+*圖 6.5：非洲象張開巨大的耳朵*
 
 <!-- pdf page 36 -->
 
@@ -493,7 +589,9 @@
 
 黃腹水蛇的舌頭分叉，這樣牠一次可以聞到更多氣味。
 
-<!-- figure -->
+![蛇伸出分叉的舌頭來聞氣味](images/U3_StructureAndFunction/snake-tongue.jpg)
+
+*圖 6.6：蛇伸出分叉的舌頭來聞氣味*
 
 <!-- pdf page 37 -->
 
@@ -507,7 +605,13 @@
 
 你能看見蜘蛛身體上的毛狀構造嗎？它們使蜘蛛能夠探測到振動。
 
-<!-- figure -->
+![蜘蛛的身體和腳上長滿了毛狀構造](images/U3_StructureAndFunction/spider-hairs.jpg)
+
+*圖 6.7：蜘蛛的身體和腳上長滿了毛狀構造*
+
+![蒼蠅撞上蜘蛛網，振動沿著絲傳到蜘蛛腳上的毛](images/U3_StructureAndFunction/web-vibration.svg)
+
+*圖 6.8：蜘蛛用腳上的毛感覺網的振動。*
 
 <!-- pdf page 38 -->
 
@@ -521,7 +625,9 @@
 
 看看鯰魚的鬍鬚。這就是牠大部分味蕾所在的位置。多虧了這些味蕾，即使在光線微弱的情況下，牠也能探測到水中的食物。
 
-<!-- figure -->
+![鯰魚嘴邊長著像鬍鬚一樣的觸鬚](images/U3_StructureAndFunction/catfish.jpg)
+
+*圖 6.9：鯰魚嘴邊長著像鬍鬚一樣的觸鬚*
 
 ---
 
@@ -542,7 +648,9 @@
 
 植物通常會朝向陽光生長，以更好地滿足其能量需求。
 
-<!-- figure -->
+![窗邊的幼苗彎向光，莖背光那側的細胞變長](images/U3_StructureAndFunction/phototropism.svg)
+
+*圖 7.1：莖背光那一側的細胞長得比較長，植物就彎向光。*
 
 <!-- pdf page 40 -->
 
@@ -556,7 +664,7 @@
 
 這顆種子萌發出的幼芽和根是如何對光線和重力做出反應的呢？
 
-<!-- figure -->
+<ck-lab src="images/U3_StructureAndFunction/labs/L2_tropism.js" poster="images/U3_StructureAndFunction/labs/L2_tropism_preview.webp" title="動手做：幼苗往哪裡長？"></ck-lab>
 
 <!-- pdf page 41 -->
 
@@ -570,7 +678,9 @@
 
 日照和溫度的變化會導致樹葉變色。
 
-<!-- figure -->
+![秋天，樹葉變成紅色、橙色和黃色](images/U3_StructureAndFunction/autumn-leaves.jpg)
+
+*圖 7.2：秋天，樹葉變成紅色、橙色和黃色*
 
 <!-- pdf page 42 -->
 
@@ -584,7 +694,11 @@
 
 當植物朝著光線生長時，其運動速度太慢，肉眼無法察覺。而捕蠅草的運動速度非常快，當它閉合捕捉昆蟲時，你是可以清楚看見的。
 
-<!-- figure -->
+![捕蠅草張開的捕蟲葉，邊緣長著一排刺狀的毛](images/U3_StructureAndFunction/venus-flytrap.jpg)
+
+*圖 7.3：捕蠅草張開的捕蟲葉，邊緣長著一排刺狀的毛*
+
+<ck-lab src="images/U3_StructureAndFunction/labs/L3_flytrap.js" poster="images/U3_StructureAndFunction/labs/L3_flytrap_preview.webp" title="動手做：捕蠅草的感應毛"></ck-lab>
 
 ---
 
@@ -605,7 +719,9 @@
 
 海倫．凱勒在年幼時失去了聽與看的能力。
 
-<!-- figure -->
+![年輕時的海倫．凱勒（Helen Keller），約 1904 年](images/U3_StructureAndFunction/helen-keller.jpg)
+
+*圖 8.1：年輕時的海倫．凱勒（Helen Keller），約 1904 年*
 
 <!-- pdf page 44 -->
 
@@ -620,7 +736,9 @@
 
 海倫與她的老師安妮．蘇利文。
 
-<!-- figure -->
+![海倫．凱勒（Helen Keller）與她的老師安妮．蘇利文（Anne Sullivan）](images/U3_StructureAndFunction/keller-sullivan.jpg)
+
+*圖 8.2：海倫．凱勒（Helen Keller）與她的老師安妮．蘇利文（Anne Sullivan）*
 
 <!-- pdf page 45 -->
 
@@ -632,7 +750,9 @@
 
 路易和其他孩子一樣去上學。然而，他感到很沮喪，因為他唯一能學習的方式就是透過聆聽。他也希望能閱讀。路易聽說了一種士兵在夜間戰鬥時用來通訊的密碼，這種密碼是在紙上壓出凸點製成的。他研究了這種密碼，並以此為基礎創造了他的新字母系統。在他十五歲時，路易研發出了一套全新的凸點系統。這個以他的名字命名的系統，如今被稱為**點字（braille）**。第一本以點字編寫的書於 1829 年出版。
 
-<!-- figure -->
+![路易．布萊葉（Louis Braille）的版畫肖像](images/U3_StructureAndFunction/louis-braille.jpg)
+
+*圖 8.3：路易．布萊葉（Louis Braille）的版畫肖像*
 
 <!-- pdf page 46 -->
 
@@ -642,7 +762,15 @@
 
 每個點字字元由最多六個點以不同的排列樣式組成。
 
-<!-- figure -->
+![用手指觸摸紙上凸起的點字](images/U3_StructureAndFunction/braille-reading.jpg)
+
+*圖 8.4：用手指觸摸紙上凸起的點字*
+
+![點字格六個點的位置，以及字母 a 到 j 的點字](images/U3_StructureAndFunction/braille-cell.svg)
+
+*圖 8.5：點字：每個字元由六個點的位置組成，凸起哪幾個點就代表哪個字母。*
+
+<ck-lab src="images/U3_StructureAndFunction/labs/L4_braille.js" poster="images/U3_StructureAndFunction/labs/L4_braille_preview.webp" title="動手做：摸一摸點字"></ck-lab>
 
 ---
 

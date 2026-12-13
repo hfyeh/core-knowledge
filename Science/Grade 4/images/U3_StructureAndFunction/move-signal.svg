@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="腦、神經、肌肉和骨骼一起讓身體動">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="5" result="pigmentNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="pigmentNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="roughFill" />
+      <feComposite in="roughFill" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.038 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <marker id="ink-arrow" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 2 2.5 L 11.5 7 L 2 11.5 Q 4.2 7 2 2.5 Z" fill="#4a3b2f" />
+    </marker>
+
+    
+    <radialGradient id="brain-glow-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe066" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#ffd43b" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ffd43b" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="pulse-glow-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9db" stop-opacity="1" />
+      <stop offset="45%" stop-color="#ffd43b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f59f00" stop-opacity="0" />
+    </radialGradient>
+
+    <style>
+      .diagram-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+
+      .step-num {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        fill: #fffdf8;
+      }
+
+      /* 10秒循環：腦閃一下黃光 */
+      @keyframes brainFlash {
+        0% {
+          opacity: 0.25;
+          transform: scale(0.96);
+        }
+        2.5% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+        6% {
+          opacity: 0.3;
+          transform: scale(0.98);
+        }
+        54% {
+          opacity: 0.25;
+          transform: scale(0.96);
+        }
+        56.5% {
+          opacity: 0.95;
+          transform: scale(1.1);
+        }
+        60% {
+          opacity: 0.25;
+          transform: scale(0.96);
+        }
+        100% {
+          opacity: 0.25;
+          transform: scale(0.96);
+        }
+      }
+
+      /* 10秒循環：前臂繞手肘往上彎（1.5秒），停1秒，再慢慢放下（3秒） */
+      @keyframes forearmLift {
+        0% {
+          transform: rotate(36deg);
+        }
+        30% {
+          transform: rotate(36deg);
+        }
+        45% {
+          transform: rotate(-56deg);
+        }
+        55% {
+          transform: rotate(-56deg);
+        }
+        63% {
+          transform: rotate(-56deg);
+        }
+        93% {
+          transform: rotate(36deg);
+        }
+        100% {
+          transform: rotate(36deg);
+        }
+      }
+
+      .brain-halo {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: brainFlash 10s ease-in-out infinite;
+      }
+
+      .forearm-rotator {
+        animation: forearmLift 10s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="45" text-anchor="middle" class="diagram-title">腦、神經、肌肉和骨骼一起讓身體動</text>
+  <path d="M 355 56 Q 600 62 845 55" fill="none" stroke="#d9a05b" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+
+  
+  <g id="child-body">
+    
+    <g filter="url(#crayon-texture)">
+      <path d="M 278 600 L 284 365 Q 288 308 332 288 L 388 288 Q 426 306 436 365 L 444 600 Z" fill="#92c3b5" />
+      <path d="M 284 445 Q 345 458 438 440 L 444 600 L 278 600 Z" fill="#82b5a6" opacity="0.55" />
+    </g>
+    <path d="M 278 600 L 284 365 Q 288 308 332 288 L 388 288 Q 426 306 436 365 L 444 600" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+    
+    <path d="M 326 290 Q 358 312 392 290" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+
+    
+    <g filter="url(#crayon-texture)">
+      <path d="M 332 292 L 332 248 Q 292 238 280 185 Q 272 122 325 94 Q 382 74 424 114 Q 442 132 440 158 L 453 182 Q 455 190 441 193 L 441 206 Q 446 214 438 220 L 439 234 Q 438 252 414 254 L 384 256 L 384 292 Z" fill="#f3c4a4" />
+    </g>
+    
+    <path d="M 294 168 Q 290 112 342 98 Q 395 90 416 132 Q 424 166 402 192 Q 362 204 316 194 Q 296 188 294 168 Z" fill="#fffaf0" fill-opacity="0.72" />
+
+    
+    <g filter="url(#crayon-texture)">
+      <path d="M 282 184 Q 266 136 302 98 Q 346 68 402 88 Q 434 102 440 128 Q 422 114 398 112 Q 362 84 314 102 Q 284 124 294 176 Q 308 192 324 202 Q 302 224 278 214 Q 274 198 282 184 Z" fill="#6b4c35" />
+    </g>
+    <path d="M 282 184 Q 266 136 302 98 Q 346 68 402 88 Q 434 102 440 128 Q 422 114 398 112" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+    <path d="M 294 176 Q 308 192 324 202 Q 302 224 278 214 Q 274 198 282 184" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+
+    
+    <path d="M 332 290 L 332 246 M 438 128 Q 442 145 440 158 L 453 182 Q 455 190 441 193 L 441 206 Q 446 213 438 219 L 439 233 Q 438 251 414 253 L 384 255 L 384 290" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+
+    
+    <path d="M 412 146 Q 420 142 428 147" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <path d="M 413 162 Q 421 155 429 162" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <ellipse cx="420" cy="186" rx="10" ry="6" fill="#e88d8d" opacity="0.45" />
+    <path d="M 426 215 Q 433 221 440 218" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    
+    <path d="M 346 184 Q 336 184 336 198 Q 336 212 348 210" fill="#f3c4a4" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+
+    
+    
+    <ellipse cx="355" cy="145" rx="68" ry="50" fill="url(#brain-glow-grad)" opacity="0.55" class="brain-halo" />
+
+    <g id="brain-organ" filter="url(#hand-drawn-ink)">
+      
+      <path d="M 306 154 Q 298 134 314 118 Q 330 102 358 104 Q 388 104 402 124 Q 414 144 400 162 Q 388 176 364 174 Q 344 176 326 170 Q 310 168 306 154 Z" fill="#f497a9" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M 314 166 Q 312 182 328 184 Q 342 184 344 172 Z" fill="#e67e93" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 322 134 Q 336 124 348 134 M 354 122 Q 370 116 382 128 M 326 152 Q 344 146 358 156 M 366 146 Q 382 142 392 152" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="nerve-system" filter="url(#hand-drawn-ink)">
+      
+      <path d="M 355 165 Q 336 188 326 225 T 320 315 Q 320 334 345 337 T 386 346 Q 398 355 405 372" fill="none" stroke="#4a3b2f" stroke-width="11" stroke-linecap="round" />
+      
+      <path d="M 355 165 Q 336 188 326 225 T 320 315 Q 320 334 345 337 T 386 346 Q 398 355 405 372" fill="none" stroke="#ffd43b" stroke-width="6.5" stroke-linecap="round" />
+      
+      <path d="M 320 318 L 319 420" fill="none" stroke="#4a3b2f" stroke-width="7" stroke-linecap="round" />
+      <path d="M 320 318 L 319 420" fill="none" stroke="#ffd43b" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M 401 366 L 413 363 M 404 371 L 414 376" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 401 366 L 413 363 M 404 371 L 414 376" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="nerve-pulse">
+      <circle cx="322" cy="275" r="15" fill="url(#pulse-glow-grad)" />
+      <circle cx="322" cy="275" r="6.5" fill="#fff3bf" stroke="#4a3b2f" stroke-width="2.2" />
+      <animateMotion dur="10s" repeatCount="indefinite" path="M 33 -110 Q 14 -87 4 -50 T -2 40 Q -2 59 23 62 T 64 71 Q 76 80 83 97" keyPoints="0; 0; 1; 1; 0; 0; 1; 1; 0" keyTimes="0; 0.05; 0.25; 0.28; 0.55; 0.57; 0.72; 0.75; 1" calcMode="linear" />
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0; 0; 1; 1; 0; 0; 1; 1; 0; 0" keyTimes="0; 0.04; 0.06; 0.25; 0.28; 0.56; 0.58; 0.72; 0.75; 1" />
+    </g>
+
+    
+    
+    <g filter="url(#crayon-texture)">
+      <path d="M 366 300 Q 396 296 416 320 L 420 344 Q 392 350 364 342 Z" fill="#92c3b5" />
+    </g>
+    <path d="M 366 300 Q 396 296 416 320 L 420 344 Q 392 350 364 342 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+
+    
+    <path d="M 365 338 Q 356 388 364 438 Q 378 456 408 446 Q 426 424 424 378 Q 422 346 412 338 Z" fill="#f3c4a4" fill-opacity="0.45" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+
+    
+    <g id="humerus-bone" filter="url(#hand-drawn-ink)">
+      <path d="M 378 320 Q 370 318 370 328 Q 370 336 376 340 L 378 418 Q 371 423 372 432 Q 374 440 384 438 Q 391 442 397 435 Q 402 428 395 420 L 392 340 Q 399 334 397 325 Q 395 316 386 320 Z" fill="#f7f1e1" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 382 344 L 384 416" fill="none" stroke="#dfd3b8" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(395, 430)">
+      <g class="forearm-rotator" transform="rotate(-45)">
+        
+        <path d="M -12 -18 Q 45 -24 124 -16 L 146 -22 Q 162 -22 166 -8 Q 168 8 152 14 L 124 12 Q 45 22 -10 18 Q -24 14 -24 0 Q -24 -14 -12 -18 Z" fill="#f3c4a4" fill-opacity="0.45" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+
+        
+        <g id="forearm-bones" filter="url(#hand-drawn-ink)">
+          
+          <path d="M 4 -12 Q -2 -14 -2 -7 Q -2 -1 6 -2 L 116 -3 Q 123 -1 124 -8 Q 124 -14 116 -12 Z" fill="#f7f1e1" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+          
+          <path d="M 0 4 Q -6 2 -6 10 Q -6 16 4 14 L 114 11 Q 122 13 122 6 Q 122 0 114 3 Z" fill="#f7f1e1" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+        </g>
+
+        
+        <g id="apple-prop" transform="translate(158, -14)" filter="url(#hand-drawn-ink)">
+          
+          <path d="M 0 -18 C -14 -24, -26 -12, -24 4 C -22 18, -10 24, 0 21 C 10 24, 22 18, 24 4 C 26 -12, 14 -24, 0 -18 Z" fill="#e04848" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+          
+          <path d="M -12 -8 Q -15 0 -11 7" fill="none" stroke="#ffd8d8" stroke-width="3" stroke-linecap="round" />
+          
+          <path d="M 0 -17 Q 2 -27 7 -31" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+          <path d="M 2 -24 Q 14 -32 20 -22 Q 11 -16 2 -24 Z" fill="#6ab04c" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+        </g>
+
+        
+        <path d="M 138 -14 Q 148 -20 156 -14 M 140 -4 Q 152 -8 158 -2 M 138 5 Q 150 3 155 9" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      </g>
+    </g>
+
+    
+    <g id="biceps-muscle" filter="url(#hand-drawn-ink)">
+      
+      <path d="M 382 323 L 390 323 Q 394 338 404 346 Q 428 364 422 386 Q 416 398 411 405 L 407 404 Q 406 394 396 384 Q 388 364 388 344 Q 384 334 382 323 Z" fill="#dc4c4c" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round">
+        <animate attributeName="d" dur="10s" repeatCount="indefinite" values="
+            M 382 323 L 390 323 Q 394 344 402 364 Q 413 394 416 422 Q 419 433 423 441 L 419 442 Q 413 432 405 420 Q 392 392 390 364 Q 386 344 382 323 Z;
+            M 382 323 L 390 323 Q 394 344 402 364 Q 413 394 416 422 Q 419 433 423 441 L 419 442 Q 413 432 405 420 Q 392 392 390 364 Q 386 344 382 323 Z;
+            M 382 323 L 390 323 Q 394 338 405 346 Q 430 364 423 386 Q 416 398 410 405 L 406 404 Q 405 394 395 384 Q 388 364 388 344 Q 384 334 382 323 Z;
+            M 382 323 L 390 323 Q 394 337 406 345 Q 433 363 424 386 Q 415 397 405 403 L 401 402 Q 402 392 393 382 Q 387 363 388 343 Q 384 334 382 323 Z;
+            M 382 323 L 390 323 Q 394 337 406 345 Q 433 363 424 386 Q 415 397 405 403 L 401 402 Q 402 392 393 382 Q 387 363 388 343 Q 384 334 382 323 Z;
+            M 382 323 L 390 323 Q 394 344 402 364 Q 413 394 416 422 Q 419 433 423 441 L 419 442 Q 413 432 405 420 Q 392 392 390 364 Q 386 344 382 323 Z;
+            M 382 323 L 390 323 Q 394 344 402 364 Q 413 394 416 422 Q 419 433 423 441 L 419 442 Q 413 432 405 420 Q 392 392 390 364 Q 386 344 382 323 Z" keyTimes="0; 0.24; 0.34; 0.45; 0.63; 0.93; 1" />
+      </path>
+
+      
+      <ellipse cx="386" cy="325" rx="6" ry="4.5" fill="#f5ead6" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <circle cx="409" cy="404" r="5" fill="#f5ead6" stroke="#4a3b2f" stroke-width="2.5">
+        <animate attributeName="cx" dur="10s" repeatCount="indefinite" values="422; 422; 410; 404; 404; 422; 422" keyTimes="0; 0.24; 0.34; 0.45; 0.63; 0.93; 1" />
+        <animate attributeName="cy" dur="10s" repeatCount="indefinite" values="441; 441; 405; 403; 403; 441; 441" keyTimes="0; 0.24; 0.34; 0.45; 0.63; 0.93; 1" />
+      </circle>
+    </g>
+  </g>
+
+  
+
+  
+  <g id="callout-brain">
+    <path d="M 278 128 Q 298 128 316 135" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-ink)" />
+    <rect x="28" y="96" width="248" height="64" rx="18" ry="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+    <circle cx="54" cy="128" r="14" fill="#e87a90" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-ink)" />
+    <text x="54" y="134" text-anchor="middle" class="step-num">1</text>
+    <text x="77" y="135" class="label-text">腦：送出指令</text>
+  </g>
+
+  
+  <g id="callout-nerve">
+    <path d="M 304 316 L 315 316" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-ink)" />
+    <rect x="16" y="284" width="286" height="64" rx="18" ry="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+    <circle cx="42" cy="316" r="14" fill="#f5b700" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-ink)" />
+    <text x="42" y="322" text-anchor="middle" class="step-num">2</text>
+    <text x="64" y="323" class="label-text">神經（nerve）：傳遞訊息</text>
+  </g>
+
+  
+  <g id="callout-muscle">
+    <path d="M 636 164 Q 505 174 416 352" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-ink)" />
+    <rect x="636" y="130" width="352" height="64" rx="18" ry="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+    <circle cx="662" cy="162" r="14" fill="#dc4c4c" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-ink)" />
+    <text x="662" y="168" text-anchor="middle" class="step-num">3</text>
+    <text x="685" y="169" class="label-text">肌肉：收縮變短，拉骨頭</text>
+  </g>
+
+  
+  <g id="callout-bone">
+    <path d="M 636 494 Q 515 476 392 404" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ink-arrow)" filter="url(#hand-drawn-ink)" />
+    <rect x="636" y="464" width="332" height="64" rx="18" ry="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+    <circle cx="662" cy="496" r="14" fill="#b89f7d" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-ink)" />
+    <text x="662" y="502" text-anchor="middle" class="step-num">4</text>
+    <text x="685" y="503" class="label-text">骨骼：硬硬的，被拉動</text>
+  </g>
+</svg>

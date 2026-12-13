@@ -1,0 +1,407 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-box">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.96
+                                           0 0 0 0 0.92
+                                           0 0 0 0 0.84
+                                           0 0 0 0.06 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 1
+                                           0 0 0 0 0.98
+                                           0 0 0 0 0.94
+                                           0 0 0 0.12 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="displaced" operator="atop" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-main { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 26px; font-weight: 800; fill: #4a3b2f; }
+    .title-sub { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 18px; font-weight: 700; fill: #6b5344; }
+    .panel-header { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 22px; font-weight: 800; fill: #4a3b2f; }
+    .label-bold { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16.5px; font-weight: 700; fill: #4a3b2f; }
+    .label-small { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14.5px; font-weight: 700; fill: #4a3b2f; }
+    .step-num { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16px; font-weight: 800; fill: #fbf5e8; }
+    .ink-line { stroke: #4a3b2f; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g transform="translate(24, 14)">
+    <rect x="0" y="0" width="1152" height="62" rx="16" fill="#f3e6cf" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-box)" />
+    <text x="24" y="28" class="title-main">松毬果和花：植物的繁殖構造</text>
+    <text x="24" y="51" class="title-sub">核心概念：植物靠毬果或花繁殖 —— 花粉送到另一個構造後形成種子，種子長成新植物。</text>
+  </g>
+
+  
+  
+  
+  <g id="panel-pine">
+    <rect x="24" y="90" width="656" height="448" rx="20" fill="#fcf8ef" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-box)" />
+
+    
+    <rect x="44" y="106" width="126" height="38" rx="12" fill="#d9e4c8" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-box)" />
+    <text x="107" y="132" text-anchor="middle" class="panel-header">松樹</text>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 75 215 L 48 182 M 78 212 L 62 172 M 84 210 L 82 168 M 90 212 L 104 174" stroke="#6f9458" stroke-width="4" stroke-linecap="round" />
+      <path d="M 165 195 L 145 158 M 172 192 L 166 152 M 179 193 L 188 154 M 184 196 L 208 164" stroke="#6f9458" stroke-width="4" stroke-linecap="round" />
+      <path d="M 275 182 L 260 144 M 283 180 L 284 140 M 291 182 L 308 145 M 296 186 L 325 158" stroke="#6f9458" stroke-width="4" stroke-linecap="round" />
+      <path d="M 380 188 L 372 148 M 388 188 L 395 148 M 395 190 L 418 156" stroke="#6f9458" stroke-width="4" stroke-linecap="round" />
+
+      
+      <path d="M 38 232 Q 155 205 270 192 Q 350 185 415 198 L 412 212 Q 345 200 270 207 Q 155 220 40 248 Z" fill="#9e7452" />
+      <path d="M 122 222 Q 138 250 155 268 L 144 274 Q 126 254 112 226 Z" fill="#9e7452" />
+      <path d="M 288 198 Q 305 232 315 262 L 302 266 Q 292 236 276 202 Z" fill="#9e7452" />
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 38 232 Q 155 205 270 192 Q 350 185 415 198" class="ink-line" stroke-width="4" />
+      <path d="M 40 248 Q 155 220 270 207 Q 345 200 412 212" class="ink-line" stroke-width="3.5" />
+      <path d="M 122 222 Q 138 250 155 268" class="ink-line" stroke-width="3.5" />
+      <path d="M 288 198 Q 305 232 315 262" class="ink-line" stroke-width="3.5" />
+      
+      <path d="M 65 224 L 46 196 M 74 221 L 68 186 M 84 220 L 92 186" class="ink-line" stroke-width="2.5" />
+      <path d="M 218 196 L 204 162 M 226 195 L 228 158 M 234 196 L 250 165" class="ink-line" stroke-width="2.5" />
+      <path d="M 346 190 L 342 156 M 354 191 L 364 156 M 362 193 L 382 166" class="ink-line" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="male-cone">
+      
+      <g filter="url(#crayon-fill)">
+        <ellipse cx="144" cy="285" rx="14" ry="22" transform="rotate(-18 144 285)" fill="#f2c44d" />
+        <ellipse cx="164" cy="278" rx="13" ry="20" transform="rotate(14 164 278)" fill="#f6d365" />
+        <ellipse cx="155" cy="296" rx="12" ry="18" transform="rotate(4 155 296)" fill="#eab538" />
+        
+        <circle cx="182" cy="292" r="14" fill="#fbe277" opacity="0.85" />
+        <circle cx="198" cy="282" r="11" fill="#f7d354" opacity="0.8" />
+        <circle cx="192" cy="305" r="9" fill="#fbe277" opacity="0.85" />
+      </g>
+      
+      <g filter="url(#sketch-line)">
+        <ellipse cx="144" cy="285" rx="14" ry="22" transform="rotate(-18 144 285)" class="ink-line" stroke-width="3.2" />
+        <path d="M 135 278 Q 144 282 152 276 M 134 288 Q 144 292 154 286 M 138 298 Q 146 301 153 296" class="ink-line" stroke-width="2.2" />
+        <ellipse cx="164" cy="278" rx="13" ry="20" transform="rotate(14 164 278)" class="ink-line" stroke-width="3.2" />
+        <path d="M 156 272 Q 164 276 173 272 M 155 282 Q 164 286 172 282" class="ink-line" stroke-width="2.2" />
+        <ellipse cx="155" cy="296" rx="12" ry="18" transform="rotate(4 155 296)" class="ink-line" stroke-width="3.2" />
+        
+        <circle cx="184" cy="288" r="2.8" fill="#d99b1e" />
+        <circle cx="195" cy="280" r="2.4" fill="#d99b1e" />
+        <circle cx="204" cy="291" r="2.8" fill="#d99b1e" />
+        <circle cx="192" cy="302" r="2.5" fill="#d99b1e" />
+        <circle cx="211" cy="284" r="2.2" fill="#d99b1e" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      
+      <path d="M 206 294 Q 232 274 252 292 T 282 290" stroke="#d49317" stroke-width="4" stroke-dasharray="7 6" fill="none" stroke-linecap="round" />
+      <path d="M 271 281 L 285 290 L 273 300" stroke="#d49317" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <circle cx="226" cy="276" r="2.5" fill="#e5a922" />
+      <circle cx="244" cy="303" r="2.5" fill="#e5a922" />
+      <circle cx="262" cy="278" r="2.5" fill="#e5a922" />
+    </g>
+
+    
+    <g id="female-cone">
+      
+      <g filter="url(#crayon-fill)">
+        <ellipse cx="322" cy="292" rx="34" ry="44" transform="rotate(-10 322 292)" fill="#b87a4b" />
+        <ellipse cx="320" cy="286" rx="28" ry="34" transform="rotate(-10 320 286)" fill="#c98b5b" />
+      </g>
+      
+      <g filter="url(#sketch-line)">
+        <ellipse cx="322" cy="292" rx="34" ry="44" transform="rotate(-10 322 292)" class="ink-line" stroke-width="3.8" />
+        
+        <path d="M 304 260 Q 318 272 332 258" class="ink-line" stroke-width="2.8" />
+        <path d="M 294 274 Q 308 286 320 274 Q 332 286 346 272" class="ink-line" stroke-width="2.8" />
+        <path d="M 290 290 Q 304 304 320 290 Q 336 304 352 288" class="ink-line" stroke-width="2.8" />
+        <path d="M 293 307 Q 308 320 322 307 Q 336 320 350 305" class="ink-line" stroke-width="2.8" />
+        <path d="M 302 322 Q 316 333 326 321 Q 336 332 344 320" class="ink-line" stroke-width="2.8" />
+        
+        <circle cx="296" cy="285" r="3" fill="#f2be35" />
+        <circle cx="303" cy="296" r="2.6" fill="#f2be35" />
+        <circle cx="299" cy="303" r="2.8" fill="#f2be35" />
+      </g>
+    </g>
+
+    
+    <g id="cone-scale-zoom">
+      
+      <g filter="url(#sketch-line)">
+        <path d="M 348 282 L 388 242" class="ink-line" stroke-width="2.5" stroke-dasharray="5 5" />
+        <path d="M 346 310 L 388 342" class="ink-line" stroke-width="2.5" stroke-dasharray="5 5" />
+      </g>
+
+      
+      <circle cx="445" cy="292" r="62" fill="#f6ead2" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-box)" />
+
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 412 332 Q 406 276 445 246 Q 484 276 478 332 Q 445 344 412 332 Z" fill="#c78856" />
+        
+        <path d="M 436 312 Q 422 288 430 264 Q 442 276 441 312 Z" fill="#f5deb3" />
+        <ellipse cx="437" cy="316" rx="6" ry="9" transform="rotate(-12 437 316)" fill="#6e472b" />
+        
+        <path d="M 454 312 Q 449 276 462 264 Q 470 288 456 312 Z" fill="#f5deb3" />
+        <ellipse cx="454" cy="316" rx="6" ry="9" transform="rotate(12 454 316)" fill="#6e472b" />
+      </g>
+
+      <g filter="url(#sketch-line)">
+        <path d="M 412 332 Q 406 276 445 246 Q 484 276 478 332 Q 445 344 412 332 Z" class="ink-line" stroke-width="3" />
+        
+        <path d="M 436 312 Q 422 288 430 264 Q 442 276 441 312 Z" class="ink-line" stroke-width="2.4" />
+        <path d="M 435 304 L 431 278" class="ink-line" stroke-width="1.5" />
+        <ellipse cx="437" cy="316" rx="6" ry="9" transform="rotate(-12 437 316)" class="ink-line" stroke-width="2.6" />
+
+        <path d="M 454 312 Q 449 276 462 264 Q 470 288 456 312 Z" class="ink-line" stroke-width="2.4" />
+        <path d="M 455 304 L 460 278" class="ink-line" stroke-width="1.5" />
+        <ellipse cx="454" cy="316" rx="6" ry="9" transform="rotate(12 454 316)" class="ink-line" stroke-width="2.6" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 508 312 Q 542 325 562 356" class="ink-line" stroke-width="3" stroke-dasharray="6 5" />
+      <path d="M 552 353 L 563 358 L 566 346" class="ink-line" stroke-width="3" />
+    </g>
+
+    
+    <g id="pine-seedling">
+      
+      <g filter="url(#crayon-fill)">
+        <path d="M 548 378 Q 574 358 606 358 Q 638 358 660 378 Z" fill="#a87c54" />
+        
+        <path d="M 601 362 L 601 292 L 609 292 L 609 362 Z" fill="#8c5e3c" />
+        
+        <path d="M 605 235 L 574 282 L 592 282 L 568 316 L 642 316 L 618 282 L 636 282 Z" fill="#77a856" />
+      </g>
+      <g filter="url(#sketch-line)">
+        <path d="M 548 378 Q 574 358 606 358 Q 638 358 660 378" class="ink-line" stroke-width="3.5" />
+        <path d="M 601 360 L 602 316 M 609 360 L 608 316" class="ink-line" stroke-width="3.2" />
+        <path d="M 605 235 L 574 282 L 592 282 L 568 316 L 642 316 L 618 282 L 636 282 Z" class="ink-line" stroke-width="3.5" />
+        
+        <path d="M 595 266 L 603 256 M 613 268 L 606 258 M 586 302 L 596 290 M 622 302 L 612 290" class="ink-line" stroke-width="2.2" />
+      </g>
+    </g>
+
+    
+    
+    <g transform="translate(38, 352)">
+      <rect x="0" y="0" width="184" height="38" rx="14" fill="#fff9eb" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-box)" />
+      <circle cx="20" cy="19" r="12" fill="#d98a2b" />
+      <text x="20" y="25" text-anchor="middle" class="step-num">1</text>
+      <text x="38" y="25" class="label-bold">雄毬果放出花粉</text>
+    </g>
+
+    
+    <g transform="translate(230, 352)">
+      <rect x="0" y="0" width="184" height="38" rx="14" fill="#fff9eb" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-box)" />
+      <circle cx="20" cy="19" r="12" fill="#b56538" />
+      <text x="20" y="25" text-anchor="middle" class="step-num">2</text>
+      <text x="38" y="25" class="label-bold">雌毬果接住花粉</text>
+    </g>
+
+    
+    <g transform="translate(388, 174)">
+      <rect x="0" y="0" width="138" height="36" rx="14" fill="#fff9eb" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-box)" />
+      <circle cx="20" cy="18" r="12" fill="#8c5832" />
+      <text x="20" y="24" text-anchor="middle" class="step-num">3</text>
+      <text x="38" y="24" class="label-bold">長出種子</text>
+    </g>
+
+    
+    <g transform="translate(466, 398)">
+      <rect x="0" y="0" width="196" height="38" rx="14" fill="#fff9eb" stroke="#4a3b2f" stroke-width="2.8" filter="url(#sketch-box)" />
+      <circle cx="20" cy="19" r="12" fill="#5e8c42" />
+      <text x="20" y="25" text-anchor="middle" class="step-num">4</text>
+      <text x="38" y="25" class="label-bold">種子長成新松樹</text>
+    </g>
+
+    
+    <g transform="translate(44, 464)">
+      <rect x="0" y="0" width="616" height="54" rx="14" fill="#f3e6cf" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-box)" />
+      <text x="18" y="23" class="label-bold">• 雄毬果產生花粉，雌毬果接收花粉（同一棵松樹上就有兩種毬果）。</text>
+      <text x="18" y="44" class="label-bold">• 鱗片上形成有翅種子，隨風落到地面發芽長成新松樹。</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="panel-flower">
+    <rect x="696" y="90" width="480" height="448" rx="20" fill="#fcf8ef" stroke="#4a3b2f" stroke-width="4" filter="url(#sketch-box)" />
+
+    
+    <rect x="716" y="106" width="102" height="38" rx="12" fill="#f7d9c4" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-box)" />
+    <text x="767" y="132" text-anchor="middle" class="panel-header">花</text>
+
+    
+    <g transform="translate(768, 156)">
+      <rect x="0" y="0" width="336" height="40" rx="15" fill="#fff3cf" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-box)" />
+      <text x="168" y="26" text-anchor="middle" class="label-bold">授粉者把花粉帶到另一朵花</text>
+    </g>
+
+    
+    <g id="flower-left">
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 792 345 Q 788 405 794 468" stroke="#6d9c4d" stroke-width="8" fill="none" stroke-linecap="round" />
+        <path d="M 791 415 Q 752 396 746 420 Q 768 434 791 422 Z" fill="#7aa858" />
+        <path d="M 792 435 Q 832 414 838 438 Q 816 452 792 442 Z" fill="#7aa858" />
+        
+        <circle cx="792" cy="276" r="24" fill="#f4977a" />
+        <circle cx="826" cy="302" r="24" fill="#f4977a" />
+        <circle cx="814" cy="338" r="24" fill="#f4977a" />
+        <circle cx="770" cy="338" r="24" fill="#f4977a" />
+        <circle cx="758" cy="302" r="24" fill="#f4977a" />
+        
+        <circle cx="792" cy="310" r="22" fill="#f7cf52" />
+      </g>
+      <g filter="url(#sketch-line)">
+        
+        <path d="M 792 345 Q 788 405 794 468" class="ink-line" stroke-width="4" />
+        <path d="M 791 415 Q 752 396 746 420 Q 768 434 791 422" class="ink-line" stroke-width="3.2" />
+        <path d="M 792 435 Q 832 414 838 438 Q 816 452 792 442" class="ink-line" stroke-width="3.2" />
+        
+        <path d="M 772 288 C 765 256, 819 256, 812 288 C 845 278, 856 322, 822 322 C 844 348, 804 374, 792 342 C 780 374, 740 348, 762 322 C 728 322, 739 278, 772 288 Z" class="ink-line" stroke-width="3.5" />
+        
+        <circle cx="792" cy="310" r="20" class="ink-line" stroke-width="3.2" />
+        <circle cx="785" cy="304" r="3" fill="#c97a16" />
+        <circle cx="798" cy="303" r="3" fill="#c97a16" />
+        <circle cx="792" cy="316" r="3" fill="#c97a16" />
+        <circle cx="783" cy="315" r="2.5" fill="#c97a16" />
+        <circle cx="801" cy="314" r="2.5" fill="#c97a16" />
+      </g>
+    </g>
+
+    
+    <g id="flower-right">
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 1076 345 Q 1080 405 1074 468" stroke="#6d9c4d" stroke-width="8" fill="none" stroke-linecap="round" />
+        <path d="M 1077 412 Q 1038 392 1032 416 Q 1054 430 1077 418 Z" fill="#7aa858" />
+        <path d="M 1076 432 Q 1116 412 1122 436 Q 1100 450 1076 440 Z" fill="#7aa858" />
+        
+        <circle cx="1076" cy="276" r="24" fill="#9fb6e3" />
+        <circle cx="1110" cy="302" r="24" fill="#9fb6e3" />
+        <circle cx="1098" cy="338" r="24" fill="#9fb6e3" />
+        <circle cx="1054" cy="338" r="24" fill="#9fb6e3" />
+        <circle cx="1042" cy="302" r="24" fill="#9fb6e3" />
+        
+        <circle cx="1076" cy="310" r="22" fill="#f7cf52" />
+        <ellipse cx="1076" cy="356" rx="13" ry="15" fill="#8ab364" />
+      </g>
+      <g filter="url(#sketch-line)">
+        
+        <path d="M 1076 368 Q 1080 415 1074 468" class="ink-line" stroke-width="4" />
+        <path d="M 1077 412 Q 1038 392 1032 416 Q 1054 430 1077 418" class="ink-line" stroke-width="3.2" />
+        <path d="M 1076 432 Q 1116 412 1122 436 Q 1100 450 1076 440" class="ink-line" stroke-width="3.2" />
+        
+        <path d="M 1056 288 C 1049 256, 1103 256, 1096 288 C 1129 278, 1140 322, 1106 322 C 1128 348, 1088 374, 1076 342 C 1064 374, 1024 348, 1046 322 C 1012 322, 1023 278, 1056 288 Z" class="ink-line" stroke-width="3.5" />
+        
+        <circle cx="1076" cy="310" r="20" class="ink-line" stroke-width="3.2" />
+        <circle cx="1068" cy="308" r="3" fill="#d98a1e" />
+        <circle cx="1076" cy="304" r="3" fill="#d98a1e" />
+        <circle cx="1082" cy="313" r="2.8" fill="#d98a1e" />
+        
+        <ellipse cx="1076" cy="356" rx="13" ry="15" class="ink-line" stroke-width="3.2" />
+        
+        <circle cx="1072" cy="354" r="2.5" fill="#4a3b2f" />
+        <circle cx="1080" cy="354" r="2.5" fill="#4a3b2f" />
+        <circle cx="1076" cy="361" r="2.5" fill="#4a3b2f" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 832 288 Q 885 256 908 264" class="ink-line" stroke-width="3.2" stroke-dasharray="7 6" />
+      <path d="M 968 264 Q 1005 266 1036 292" class="ink-line" stroke-width="3.2" stroke-dasharray="7 6" />
+      <path d="M 1024 293 L 1038 294 L 1034 281" class="ink-line" stroke-width="3.2" />
+    </g>
+
+    
+    <g id="pollinator-bee" transform="translate(936, 256)">
+      <g filter="url(#crayon-fill)">
+        
+        <ellipse cx="-6" cy="-18" rx="13" ry="9" transform="rotate(-24 -6 -18)" fill="#e8f3fa" />
+        <ellipse cx="6" cy="-16" rx="12" ry="8" transform="rotate(18 6 -16)" fill="#dcebf7" />
+        
+        <ellipse cx="0" cy="0" rx="22" ry="15" fill="#f7c844" />
+        
+        <circle cx="-6" cy="17" r="7" fill="#f5b822" />
+        <circle cx="6" cy="17" r="6.5" fill="#f5b822" />
+      </g>
+      <g filter="url(#sketch-line)">
+        
+        <ellipse cx="-6" cy="-18" rx="13" ry="9" transform="rotate(-24 -6 -18)" class="ink-line" stroke-width="2.6" />
+        <ellipse cx="6" cy="-16" rx="12" ry="8" transform="rotate(18 6 -16)" class="ink-line" stroke-width="2.6" />
+        
+        <ellipse cx="0" cy="0" rx="22" ry="15" class="ink-line" stroke-width="3.2" />
+        <path d="M -6 -14 L -6 14 M 3 -14 L 3 14" class="ink-line" stroke-width="3.5" />
+        
+        <path d="M 16 -10 Q 22 -20 27 -18 M 19 -7 Q 27 -14 31 -11" class="ink-line" stroke-width="2.4" />
+        
+        <circle cx="14" cy="-3" r="2" fill="#4a3b2f" />
+        <path d="M 12 3 Q 15 6 18 3" class="ink-line" stroke-width="2" />
+        
+        <path d="M -8 12 L -10 21 M 2 13 L 4 21" class="ink-line" stroke-width="2.5" />
+        <circle cx="-6" cy="17" r="6.5" class="ink-line" stroke-width="2.4" />
+        <circle cx="6" cy="17" r="6" class="ink-line" stroke-width="2.4" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(874, 294)">
+      <rect x="0" y="0" width="128" height="32" rx="12" fill="#fff9eb" stroke="#4a3b2f" stroke-width="2.4" filter="url(#sketch-box)" />
+      <text x="64" y="21" text-anchor="middle" class="label-small">腿上沾滿花粉</text>
+    </g>
+
+    
+    <g transform="translate(972, 416)">
+      <rect x="0" y="0" width="136" height="38" rx="14" fill="#e1edd2" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-box)" />
+      <text x="68" y="25" text-anchor="middle" class="label-bold">長出種子</text>
+    </g>
+    
+    <g filter="url(#sketch-line)">
+      <path d="M 1038 416 Q 1044 384 1062 365" class="ink-line" stroke-width="2.8" />
+      <path d="M 1052 365 L 1063 364 L 1062 375" class="ink-line" stroke-width="2.8" />
+    </g>
+
+    
+    <g transform="translate(716, 464)">
+      <rect x="0" y="0" width="440" height="54" rx="14" fill="#f3e6cf" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketch-box)" />
+      <text x="16" y="23" class="label-bold">• 鮮豔的花吸引蜜蜂、鳥類等授粉者前來。</text>
+      <text x="16" y="44" class="label-bold">• 花粉傳到另一朵花後，花底部就會長出種子。</text>
+    </g>
+  </g>
+</svg>

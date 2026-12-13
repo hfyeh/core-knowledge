@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="edgeNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.53  0 0 0 0 0.40  0 0 0 0.055 0" in="grain" result="paperGrain" />
+      <feComposite in="paperGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="header">
+    
+    <text x="38" y="53" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="33" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">動物的構造配合行為</text>
+
+    
+    <rect x="424" y="18" width="740" height="48" rx="22" fill="#f4e4c3" filter="url(#crayon-fill)" />
+    <rect x="422" y="16" width="740" height="48" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="792" y="48" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21.5" font-weight="700" fill="#4a3b2f">
+      核心概念：<tspan fill="#b84a27">構造是工具</tspan>，<tspan fill="#2b6e5d">行為是用工具做的事</tspan>
+    </text>
+  </g>
+
+  
+  
+  
+  <g id="card-1">
+    
+    <rect x="38" y="84" width="358" height="242" rx="18" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="36" y="82" width="360" height="244" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <line x1="52" y1="248" x2="380" y2="248" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+    
+    <rect x="50" y="95" width="98" height="32" rx="14" fill="#f3dfc1" filter="url(#crayon-fill)" />
+    <rect x="48" y="93" width="98" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="97" y="116" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">1. 蜘蛛</text>
+
+    
+    <g id="art-spider">
+      
+      <g stroke="#7c6d5f" stroke-width="2.5" fill="none" filter="url(#hand-ink)">
+        <line x1="376" y1="96" x2="292" y2="104" />
+        <line x1="376" y1="96" x2="306" y2="146" />
+        <line x1="376" y1="96" x2="338" y2="174" />
+        <line x1="376" y1="96" x2="376" y2="182" />
+        <path d="M 314 102 Q 320 122 328 134 Q 344 146 354 152 Q 366 156 376 156" />
+        <path d="M 336 100 Q 340 114 346 122 Q 356 130 364 134 Q 370 136 376 136" />
+        <path d="M 296 104 Q 302 128 312 142 Q 332 158 344 166 Q 360 172 376 172" />
+      </g>
+
+      
+      <g filter="url(#crayon-fill)">
+        
+        <ellipse cx="234" cy="176" rx="34" ry="26" transform="rotate(-10 234 176)" fill="#e39649" />
+        
+        <path d="M 218 154 Q 226 175 222 198" stroke="#c86f2d" stroke-width="6" fill="none" stroke-linecap="round" />
+        <path d="M 236 151 Q 244 174 240 198" stroke="#c86f2d" stroke-width="6" fill="none" stroke-linecap="round" />
+        
+        <circle cx="186" cy="184" r="18" fill="#8c6443" />
+        
+        <polygon points="266,166 280,168 268,178" fill="#f0c888" />
+      </g>
+
+      
+      <g stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        
+        <path d="M 176 174 L 154 146 L 132 162" />
+        <path d="M 174 182 L 146 168 L 126 190" />
+        <path d="M 176 190 L 150 196 L 136 222" />
+        <path d="M 184 196 L 168 216 L 160 236" />
+        
+        <path d="M 192 168 L 194 138 L 214 126" />
+        <path d="M 198 174 L 212 146 L 236 142" />
+        <path d="M 198 194 L 212 216 L 234 226" />
+        <path d="M 190 198 L 196 222 L 212 236" />
+        
+        <circle cx="185" cy="183" r="18" />
+        <ellipse cx="232" cy="175" rx="34" ry="26" transform="rotate(-10 232 175)" />
+        
+        <path d="M 264 166 L 278 167 L 266 177" />
+        
+        <path d="M 278 167 Q 296 154 312 142" stroke="#6f6256" stroke-width="2.5" stroke-dasharray="4 3" />
+      </g>
+
+      
+      <circle cx="174" cy="179" r="3.5" fill="#4a3b2f" />
+      <circle cx="181" cy="187" r="3.5" fill="#4a3b2f" />
+      <circle cx="173" cy="178" r="1.2" fill="#ffffff" />
+      <circle cx="180" cy="186" r="1.2" fill="#ffffff" />
+
+      
+      <circle cx="272" cy="171" r="22" fill="none" stroke="#d64527" stroke-width="3.5" stroke-dasharray="7 5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <text x="56" y="278" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#b84a27">構造：</tspan>吐絲的器官
+    </text>
+    <text x="56" y="308" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#2b6e5d">行為：</tspan>織網捕食
+    </text>
+  </g>
+
+  
+  
+  
+  <g id="card-2">
+    <rect x="422" y="84" width="358" height="242" rx="18" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="420" y="82" width="360" height="244" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <line x1="436" y1="248" x2="764" y2="248" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+    
+    <rect x="434" y="95" width="84" height="32" rx="14" fill="#f3dfc1" filter="url(#crayon-fill)" />
+    <rect x="432" y="93" width="84" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="474" y="116" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">2. 馬</text>
+
+    
+    <g id="art-horse">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 656 236 L 648 168 Q 644 128 614 122 L 560 156 Q 544 166 548 182 L 562 192 L 598 186 L 566 202 Q 560 212 574 216 L 614 208 L 616 236 Z" fill="#c98249" />
+        
+        <path d="M 624 122 Q 658 134 666 176 L 672 222 L 652 216 L 646 164 Z" fill="#633e24" />
+        
+        <polygon points="614,124 622,98 634,124" fill="#c98249" />
+        
+        <path d="M 526 178 Q 556 188 594 192" stroke="#6aa344" stroke-width="7" fill="none" stroke-linecap="round" />
+        <path d="M 522 196 Q 554 196 594 195" stroke="#85bd59" stroke-width="7" fill="none" stroke-linecap="round" />
+        <path d="M 532 212 Q 560 202 592 197" stroke="#5c9138" stroke-width="6" fill="none" stroke-linecap="round" />
+      </g>
+
+      
+      <g stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        
+        <path d="M 654 236 L 646 168 Q 642 128 612 122 L 558 156 Q 542 166 546 182 L 562 190 L 598 184" />
+        <path d="M 598 198 L 566 202 Q 558 212 574 216 L 614 206 L 616 236" />
+        
+        <path d="M 612 122 L 620 98 L 632 124" />
+        <path d="M 624 122 Q 656 134 664 176 L 670 222" />
+        
+        <rect x="568" y="177" width="11" height="9" rx="1.5" fill="#fffdf7" stroke-width="2.5" />
+        <rect x="580" y="176" width="11" height="9" rx="1.5" fill="#fffdf7" stroke-width="2.5" />
+        <rect x="592" y="175" width="11" height="9" rx="1.5" fill="#fffdf7" stroke-width="2.5" />
+        <rect x="570" y="195" width="11" height="9" rx="1.5" fill="#fffdf7" stroke-width="2.5" />
+        <rect x="582" y="194" width="11" height="9" rx="1.5" fill="#fffdf7" stroke-width="2.5" />
+        <rect x="594" y="193" width="11" height="9" rx="1.5" fill="#fffdf7" stroke-width="2.5" />
+        
+        <path d="M 526 178 Q 554 188 570 190" stroke="#4d7c2e" stroke-width="3" />
+        <path d="M 522 196 Q 550 195 570 193" stroke="#4d7c2e" stroke-width="3" />
+        <path d="M 532 212 Q 554 202 570 196" stroke="#4d7c2e" stroke-width="3" />
+      </g>
+
+      
+      <circle cx="556" cy="170" r="2.8" fill="#4a3b2f" />
+      <circle cx="604" cy="146" r="4.5" fill="#4a3b2f" />
+      <circle cx="602.5" cy="144.5" r="1.5" fill="#ffffff" />
+
+      
+      <circle cx="586" cy="190" r="26" fill="none" stroke="#d64527" stroke-width="3.5" stroke-dasharray="7 5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <text x="440" y="278" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#b84a27">構造：</tspan>平平的牙齒
+    </text>
+    <text x="440" y="308" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#2b6e5d">行為：</tspan>咬草、磨碎青草
+    </text>
+  </g>
+
+  
+  
+  
+  <g id="card-3">
+    <rect x="806" y="84" width="358" height="242" rx="18" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="804" y="82" width="360" height="244" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <line x1="820" y1="248" x2="1148" y2="248" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+    
+    <rect x="818" y="95" width="98" height="32" rx="14" fill="#f3dfc1" filter="url(#crayon-fill)" />
+    <rect x="816" y="93" width="98" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="865" y="116" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">3. 老鷹</text>
+
+    
+    <g id="art-eagle">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 992 162 Q 946 124 880 132 L 892 146 L 882 156 L 898 164 L 892 174 Q 944 176 992 182 Z" fill="#8c5c38" />
+        <path d="M 1018 162 Q 1064 124 1130 132 L 1118 146 L 1128 156 L 1112 164 L 1118 174 Q 1066 176 1018 182 Z" fill="#8c5c38" />
+        
+        <polygon points="994,192 984,224 1026,224 1016,192" fill="#f2ead9" />
+        
+        <ellipse cx="1005" cy="176" rx="18" ry="26" fill="#754929" />
+        
+        <circle cx="1005" cy="148" r="14" fill="#f7f1e3" />
+        
+        <polygon points="1000,148 1010,148 1005,160" fill="#e8a72c" />
+      </g>
+
+      
+      <g stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        
+        <path d="M 992 162 Q 944 122 878 132 L 892 145 L 880 155 L 896 163 L 890 173 Q 944 176 992 182" />
+        <path d="M 914 146 Q 946 144 976 162" stroke-width="2.5" />
+        
+        <path d="M 1018 162 Q 1066 122 1132 132 L 1118 145 L 1130 155 L 1114 163 L 1120 173 Q 1066 176 1018 182" />
+        <path d="M 1096 146 Q 1064 144 1034 162" stroke-width="2.5" />
+        
+        <path d="M 992 156 Q 984 176 994 194 L 984 224 L 1026 224 L 1016 194 Q 1026 176 1018 156" />
+        <path d="M 992 152 Q 990 134 1005 134 Q 1020 134 1018 152" />
+        
+        <path d="M 999 148 Q 1005 162 1011 148 Z" fill="#e8a72c" stroke-width="2.5" />
+        
+        <path d="M 908 192 Q 936 198 964 192" stroke="#8c7b6b" stroke-width="2.5" />
+        <path d="M 1046 192 Q 1074 198 1102 192" stroke="#8c7b6b" stroke-width="2.5" />
+      </g>
+
+      
+      <circle cx="998" cy="144" r="2.8" fill="#4a3b2f" />
+      <circle cx="1012" cy="144" r="2.8" fill="#4a3b2f" />
+
+      
+      <ellipse cx="934" cy="154" rx="64" ry="30" transform="rotate(-8 934 154)" fill="none" stroke="#d64527" stroke-width="3.5" stroke-dasharray="7 5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <text x="824" y="278" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#b84a27">構造：</tspan>又寬又長的翅膀
+    </text>
+    <text x="824" y="308" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#2b6e5d">行為：</tspan>在空中滑翔找獵物
+    </text>
+  </g>
+
+  
+  
+  
+  <g id="card-4">
+    <rect x="38" y="344" width="358" height="242" rx="18" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="36" y="342" width="360" height="244" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <line x1="52" y1="508" x2="380" y2="508" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+    
+    <rect x="50" y="355" width="98" height="32" rx="14" fill="#f3dfc1" filter="url(#crayon-fill)" />
+    <rect x="48" y="353" width="98" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="97" y="376" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">4. 章魚</text>
+
+    
+    <g id="art-octopus">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 244 358 L 368 358 L 368 412 L 240 416 Q 228 392 244 358 Z" fill="#a89882" />
+        <path d="M 240 442 L 368 438 L 368 496 L 234 496 Q 224 468 240 442 Z" fill="#998873" />
+        
+        <path d="M 196 426 Q 198 396 234 408 Q 272 418 326 422 Q 338 426 326 432 Q 272 436 234 444 Q 198 454 196 426 Z" fill="#e57c67" />
+        
+        <path d="M 200 416 Q 168 394 146 408" stroke="#e57c67" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M 196 424 Q 158 420 138 432" stroke="#e57c67" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M 198 434 Q 164 446 144 462" stroke="#e57c67" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M 204 440 Q 178 466 164 484" stroke="#e57c67" stroke-width="9" fill="none" stroke-linecap="round" />
+      </g>
+
+      
+      <g stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        
+        <path d="M 244 358 L 368 358 L 368 412 L 240 416 Q 228 392 244 358 Z" />
+        <path d="M 240 442 L 368 438 L 368 496 L 234 496 Q 224 468 240 442 Z" />
+        
+        <path d="M 200 412 Q 214 402 242 412 Q 282 420 326 422 Q 338 426 326 432 Q 282 434 242 442 Q 214 452 200 440" />
+        
+        <path d="M 200 412 Q 168 392 146 408" />
+        <path d="M 196 422 Q 158 418 138 432" />
+        <path d="M 198 432 Q 164 444 144 462" />
+        <path d="M 202 440 Q 178 464 164 484" />
+      </g>
+
+      
+      <circle cx="218" cy="420" r="4" fill="#4a3b2f" />
+      <circle cx="218" cy="433" r="4" fill="#4a3b2f" />
+      <circle cx="217" cy="419" r="1.3" fill="#ffffff" />
+      <circle cx="217" cy="432" r="1.3" fill="#ffffff" />
+
+      
+      <ellipse cx="268" cy="427" rx="58" ry="22" fill="none" stroke="#d64527" stroke-width="3.5" stroke-dasharray="7 5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <text x="56" y="538" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#b84a27">構造：</tspan>柔軟的身體
+    </text>
+    <text x="56" y="568" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#2b6e5d">行為：</tspan>鑽進小縫躲藏
+    </text>
+  </g>
+
+  
+  
+  
+  <g id="card-5">
+    <rect x="422" y="344" width="358" height="242" rx="18" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="420" y="342" width="360" height="244" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <line x1="436" y1="508" x2="764" y2="508" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+    
+    <rect x="434" y="355" width="98" height="32" rx="14" fill="#f3dfc1" filter="url(#crayon-fill)" />
+    <rect x="432" y="353" width="98" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="481" y="376" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">5. 獵豹</text>
+
+    
+    <g id="art-cheetah">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 592 436 Q 546 432 522 396 Q 512 380 494 388" stroke="#e5a94c" stroke-width="11" fill="none" stroke-linecap="round" />
+        
+        <ellipse cx="644" cy="436" rx="48" ry="20" transform="rotate(-10 644 436)" fill="#e5a94c" />
+        
+        <circle cx="702" cy="414" r="17" fill="#e5a94c" />
+        
+        <path d="M 678 446 L 714 468 L 732 464" stroke="#e5a94c" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M 668 450 L 686 486 L 704 488" stroke="#e5a94c" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M 606 446 L 574 474 L 556 472" stroke="#e5a94c" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M 616 450 L 604 488 L 588 492" stroke="#e5a94c" stroke-width="9" fill="none" stroke-linecap="round" />
+      </g>
+
+      
+      <g stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        
+        <path d="M 594 432 Q 548 428 524 394 Q 512 378 494 386" />
+        <path d="M 592 440 Q 544 436 518 400 Q 508 386 494 392" />
+        
+        <path d="M 594 432 Q 638 412 686 420" />
+        <path d="M 616 452 Q 650 456 678 448" />
+        <circle cx="702" cy="414" r="17" />
+        
+        <path d="M 692 399 Q 690 388 700 397" />
+        <path d="M 708 399 Q 714 388 716 401" />
+        
+        <path d="M 680 444 L 714 468 L 732 464" />
+        <path d="M 668 450 L 686 486 L 704 488" />
+        <path d="M 604 444 L 574 474 L 556 472" />
+        <path d="M 616 450 L 604 488 L 588 492" />
+        
+        <path d="M 548 378 Q 524 368 504 374" stroke="#8c7b6b" stroke-width="2.5" />
+        <path d="M 728 432 Q 746 446 736 462" stroke="#8c7b6b" stroke-width="2.5" />
+      </g>
+
+      
+      <g fill="#4a3b2f">
+        <circle cx="626" cy="430" r="3" />
+        <circle cx="642" cy="426" r="3" />
+        <circle cx="658" cy="432" r="3" />
+        <circle cx="634" cy="442" r="3" />
+        <circle cx="652" cy="444" r="3" />
+        <circle cx="668" cy="438" r="2.8" />
+        <circle cx="546" cy="416" r="3" />
+        <circle cx="530" cy="402" r="3" />
+        <circle cx="514" cy="388" r="3.5" />
+        <circle cx="500" cy="388" r="4" />
+        
+        <circle cx="708" cy="411" r="3" />
+        <path d="M 708 414 L 712 422" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      
+      <ellipse cx="536" cy="406" rx="54" ry="26" transform="rotate(34 536 406)" fill="none" stroke="#d64527" stroke-width="3.5" stroke-dasharray="7 5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <text x="440" y="538" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#b84a27">構造：</tspan>長尾巴
+    </text>
+    <text x="440" y="568" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#2b6e5d">行為：</tspan>急轉彎時保持平衡
+    </text>
+  </g>
+
+  
+  
+  
+  <g id="card-6">
+    <rect x="806" y="344" width="358" height="242" rx="18" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="804" y="342" width="360" height="244" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <line x1="820" y1="508" x2="1148" y2="508" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+    
+    <rect x="818" y="355" width="98" height="32" rx="14" fill="#f3dfc1" filter="url(#crayon-fill)" />
+    <rect x="816" y="353" width="98" height="32" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="865" y="376" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">6. 獅子</text>
+
+    
+    <g id="art-lion">
+      
+      <g filter="url(#crayon-fill)">
+        
+        <path d="M 1084 468 Q 1102 454 1126 462 L 1140 448 L 1146 456 L 1134 472 L 1144 488 L 1132 488 L 1122 476 L 1094 488 L 1086 482 Z" fill="#bfa688" />
+        
+        <ellipse cx="904" cy="446" rx="44" ry="26" fill="#e2a346" />
+        
+        <path d="M 868 456 L 846 486 L 866 490" stroke="#e2a346" stroke-width="11" fill="none" stroke-linecap="round" />
+        <path d="M 862 436 Q 834 416 838 398" stroke="#e2a346" stroke-width="7" fill="none" stroke-linecap="round" />
+        
+        <circle cx="954" cy="422" r="34" fill="#9e5a28" />
+        
+        <path d="M 944 402 Q 976 398 994 414 L 972 422 L 992 432 Q 974 444 946 436 Z" fill="#e8ae54" />
+        
+        <path d="M 964 446 L 1018 454" stroke="#e2a346" stroke-width="14" fill="none" stroke-linecap="round" />
+      </g>
+
+      
+      <g stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+        
+        <path d="M 866 432 Q 896 416 924 422" />
+        <path d="M 874 466 Q 906 472 938 462" />
+        <path d="M 868 456 L 846 486 L 866 490" />
+        <path d="M 862 436 Q 834 416 838 398" />
+        
+        <path d="M 936 392 Q 954 382 972 394 Q 988 400 986 412" />
+        <path d="M 936 392 Q 918 404 922 426 Q 922 448 942 454" />
+        
+        <path d="M 952 402 Q 978 398 996 414 L 968 420" />
+        <path d="M 968 428 L 994 432 Q 976 444 952 436" />
+        
+        <polygon points="984,414 992,414 988,425" fill="#ffffff" stroke-width="2.5" />
+        <polygon points="983,432 991,432 987,422" fill="#ffffff" stroke-width="2.5" />
+        
+        <path d="M 962 444 L 1016 450 Q 1024 456 1014 462 L 962 456" />
+        <path d="M 1020 448 Q 1032 446 1034 454" stroke-width="3" />
+        <path d="M 1022 454 Q 1034 454 1034 462" stroke-width="3" />
+        <path d="M 1018 460 Q 1028 462 1028 468" stroke-width="3" />
+      </g>
+
+      
+      <circle cx="838" cy="396" r="6" fill="#9e5a28" />
+      <circle cx="966" cy="408" r="3.5" fill="#4a3b2f" />
+
+      
+      <circle cx="988" cy="422" r="20" fill="none" stroke="#d64527" stroke-width="3.5" stroke-dasharray="7 5" filter="url(#hand-ink)" />
+      <circle cx="1024" cy="457" r="21" fill="none" stroke="#d64527" stroke-width="3.5" stroke-dasharray="7 5" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <text x="824" y="538" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#b84a27">構造：</tspan>尖牙、利爪
+    </text>
+    <text x="824" y="568" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+      <tspan fill="#2b6e5d">行為：</tspan>抓住獵物
+    </text>
+  </g>
+</svg>

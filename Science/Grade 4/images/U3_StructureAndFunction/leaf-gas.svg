@@ -1,0 +1,570 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" height="100%" role="img" aria-label="植物也會呼吸：葉上的小孔教學圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="tag-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="tagNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="tagNoise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <clipPath id="zoom-clip">
+      <circle cx="775" cy="272" r="201" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-small {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .bottom-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 0.8px;
+    }
+
+    /* 一輪 10 秒循環動畫：
+       0% - 5%   (0.0s - 0.5s): 初始完整說明畫面停留
+       5% - 35%  (0.5s - 3.5s): 灰色「二氧化碳」小球一個個飄進小孔（3秒）
+       35% - 40% (3.5s - 4.0s): 停 0.5 秒
+       40% - 50% (4.0s - 5.0s): 葉內綠色細胞微微發亮（1秒）
+       50% - 55% (5.0s - 5.5s): 停 0.5 秒
+       55% - 85% (5.5s - 8.5s): 藍色「氧氣」小球與白色「水蒸氣」飄出小孔散開（3秒）
+       85% - 100%(8.5s - 10.0s): 回到完整畫面並停 1 秒後重來
+    */
+
+    .sun-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sunBlink 10s ease-in-out infinite;
+    }
+
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: 112px 132px;
+      animation: raysShimmer 10s ease-in-out infinite;
+    }
+
+    .guard-left {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: guardOpenLeft 10s ease-in-out infinite;
+    }
+
+    .guard-right {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: guardOpenRight 10s ease-in-out infinite;
+    }
+
+    .green-cells-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cellsPulse 10s ease-in-out infinite;
+    }
+
+    .green-glow-aura {
+      opacity: 0;
+      animation: auraGlow 10s ease-in-out infinite;
+    }
+
+    .co2-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: co2Flow1 10s ease-in-out infinite;
+    }
+    .co2-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: co2Flow2 10s ease-in-out infinite;
+    }
+    .co2-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: co2Flow3 10s ease-in-out infinite;
+    }
+
+    .o2-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: o2Flow1 10s ease-in-out infinite;
+    }
+    .o2-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: o2Flow2 10s ease-in-out infinite;
+    }
+    .o2-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: o2Flow3 10s ease-in-out infinite;
+    }
+
+    .vapor-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vaporFlow1 10s ease-in-out infinite;
+    }
+    .vapor-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vaporFlow2 10s ease-in-out infinite;
+    }
+    .vapor-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vaporFlow3 10s ease-in-out infinite;
+    }
+    .vapor-4 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vaporFlow4 10s ease-in-out infinite;
+    }
+
+    @keyframes sunBlink {
+      0%, 100% { transform: scale(1); }
+      12% { transform: scale(1.07); }
+      25% { transform: scale(0.98); }
+      42% { transform: scale(1.09); }
+      58% { transform: scale(1.0); }
+      75% { transform: scale(1.06); }
+      90% { transform: scale(1); }
+    }
+
+    @keyframes raysShimmer {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      15% { opacity: 0.55; transform: scale(0.94); }
+      30% { opacity: 1; transform: scale(1.05); }
+      45% { opacity: 1; transform: scale(1.08); }
+      62% { opacity: 0.5; transform: scale(0.93); }
+      78% { opacity: 1; transform: scale(1.04); }
+      90% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes guardOpenLeft {
+      0%, 100% { transform: translateX(0px); }
+      10%, 33% { transform: translateX(-7px); }
+      40%, 50% { transform: translateX(3px); }
+      58%, 82% { transform: translateX(-7px); }
+      90% { transform: translateX(0px); }
+    }
+
+    @keyframes guardOpenRight {
+      0%, 100% { transform: translateX(0px); }
+      10%, 33% { transform: translateX(7px); }
+      40%, 50% { transform: translateX(-3px); }
+      58%, 82% { transform: translateX(7px); }
+      90% { transform: translateX(0px); }
+    }
+
+    @keyframes cellsPulse {
+      0%, 38%, 54%, 100% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+    }
+
+    @keyframes auraGlow {
+      0%, 37%, 54%, 100% { opacity: 0; }
+      43%, 48% { opacity: 0.92; }
+    }
+
+    /* 二氧化碳小球依序飄進小孔（5% - 35%） */
+    @keyframes co2Flow1 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      16% { transform: translate(38px, -78px); opacity: 1; }
+      24% { transform: translate(48px, -135px); opacity: 0.95; }
+      29% { transform: translate(45px, -162px); opacity: 0; }
+      84% { transform: translate(-18px, 32px); opacity: 0; }
+      90%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes co2Flow2 {
+      0%, 8% { transform: translate(0px, 0px); opacity: 1; }
+      22% { transform: translate(62px, -85px); opacity: 1; }
+      29% { transform: translate(78px, -155px); opacity: 0.95; }
+      33% { transform: translate(75px, -182px); opacity: 0; }
+      85% { transform: translate(-16px, 28px); opacity: 0; }
+      91%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes co2Flow3 {
+      0%, 12% { transform: translate(0px, 0px); opacity: 1; }
+      26% { transform: translate(88px, -92px); opacity: 1; }
+      33% { transform: translate(106px, -172px); opacity: 0.95; }
+      37% { transform: translate(102px, -200px); opacity: 0; }
+      86% { transform: translate(-14px, 24px); opacity: 0; }
+      92%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    /* 氧氣小球飄出小孔散開（55% - 85%） */
+    @keyframes o2Flow1 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      12%, 52% { transform: translate(-24px, -110px); opacity: 0.25; }
+      56% { transform: translate(-22px, -82px); opacity: 1; }
+      68% { transform: translate(0px, 0px); opacity: 1; }
+      80% { transform: translate(42px, 52px); opacity: 0.9; }
+      85% { transform: translate(58px, 68px); opacity: 0; }
+      91%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes o2Flow2 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      12%, 55% { transform: translate(-54px, -148px); opacity: 0.25; }
+      59% { transform: translate(-48px, -112px); opacity: 1; }
+      72% { transform: translate(0px, 0px); opacity: 1; }
+      82% { transform: translate(36px, 44px); opacity: 0.9; }
+      86% { transform: translate(48px, 56px); opacity: 0; }
+      91%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes o2Flow3 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      12%, 58% { transform: translate(-84px, -182px); opacity: 0.25; }
+      62% { transform: translate(-72px, -138px); opacity: 1; }
+      76% { transform: translate(0px, 0px); opacity: 1; }
+      84% { transform: translate(28px, 34px); opacity: 0.85; }
+      87% { transform: translate(38px, 44px); opacity: 0; }
+      92%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    /* 白色水蒸氣霧點飄出小孔散開（55% - 85%） */
+    @keyframes vaporFlow1 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      12%, 53% { transform: translate(-8px, -125px); opacity: 0.25; }
+      57% { transform: translate(-6px, -88px); opacity: 1; }
+      70% { transform: translate(0px, 0px); opacity: 1; }
+      81% { transform: translate(18px, 48px); opacity: 0.85; }
+      85% { transform: translate(24px, 62px); opacity: 0; }
+      91%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes vaporFlow2 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      12%, 56% { transform: translate(-34px, -162px); opacity: 0.25; }
+      60% { transform: translate(-28px, -116px); opacity: 1; }
+      73% { transform: translate(0px, 0px); opacity: 1; }
+      83% { transform: translate(26px, 38px); opacity: 0.85; }
+      86% { transform: translate(34px, 48px); opacity: 0; }
+      91%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes vaporFlow3 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      12%, 58% { transform: translate(-2px, -172px); opacity: 0.25; }
+      62% { transform: translate(-2px, -122px); opacity: 1; }
+      75% { transform: translate(0px, 0px); opacity: 1; }
+      84% { transform: translate(8px, 32px); opacity: 0.85; }
+      87% { transform: translate(12px, 42px); opacity: 0; }
+      92%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes vaporFlow4 {
+      0%, 4% { transform: translate(0px, 0px); opacity: 1; }
+      12%, 60% { transform: translate(-54px, -192px); opacity: 0.25; }
+      64% { transform: translate(-44px, -138px); opacity: 1; }
+      78% { transform: translate(0px, 0px); opacity: 1; }
+      85% { transform: translate(22px, 24px); opacity: 0.85; }
+      88% { transform: translate(28px, 32px); opacity: 0; }
+      92%, 100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g transform="translate(36, 16)">
+    <rect x="3" y="3" width="440" height="44" rx="22" fill="#f3e5c8" filter="url(#tag-wobble)" />
+    <rect x="0" y="0" width="440" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#tag-wobble)" />
+    <text x="220" y="29" text-anchor="middle" class="title-text">植物也會「呼吸」：葉上的小孔</text>
+  </g>
+
+  
+  <g id="left-scene">
+    
+    <g class="sun-rays" filter="url(#hand-wobble)">
+      <line x1="154" y1="154" x2="212" y2="205" stroke="#f2a922" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="138" y1="172" x2="176" y2="234" stroke="#f2a922" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="168" y1="132" x2="242" y2="168" stroke="#f2a922" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="112" y1="180" x2="122" y2="242" stroke="#f2a922" stroke-width="4" stroke-linecap="round" />
+      <line x1="166" y1="108" x2="225" y2="112" stroke="#f2a922" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M 204 206 L 214 207 L 211 196" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 168 231 L 177 236 L 179 225" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="sun-pulse">
+      <circle cx="115" cy="135" r="39" fill="#ffd64d" />
+      <circle cx="112" cy="132" r="39" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-wobble)" />
+      
+      <circle cx="101" cy="127" r="3.2" fill="#4a3b2f" />
+      <circle cx="123" cy="127" r="3.2" fill="#4a3b2f" />
+      <ellipse cx="94" cy="135" rx="5" ry="3" fill="#f59a6c" opacity="0.65" />
+      <ellipse cx="130" cy="135" rx="5" ry="3" fill="#f59a6c" opacity="0.65" />
+      <path d="M 105 138 Q 112 146 119 138" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(232, 114)">
+      <rect x="2" y="2" width="76" height="34" rx="17" fill="#fff0b8" filter="url(#tag-wobble)" />
+      <rect x="0" y="0" width="76" height="34" rx="17" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#tag-wobble)" />
+      <text x="38" y="24" text-anchor="middle" class="label-text">陽光</text>
+    </g>
+
+    
+    <g id="big-leaf">
+      <path d="M 112 422 C 102 315, 195 212, 386 204 C 382 355, 285 446, 120 426 Z" fill="#8cc965" />
+      <path d="M 130 398 C 132 312, 208 228, 368 214 C 325 288, 240 356, 130 398 Z" fill="#b2df84" opacity="0.7" />
+      <path d="M 108 418 C 98 310, 192 208, 382 200 C 378 352, 282 442, 116 422 Z" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      
+      <path d="M 78 452 Q 102 432 116 420" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 116 420 Q 235 322 378 204" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-wobble)" />
+      
+      <path d="M 175 370 Q 166 322 185 286" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 232 322 Q 222 275 246 242" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 195 354 Q 242 365 276 355" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 252 306 Q 298 315 332 302" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-wobble)" />
+    </g>
+
+    
+    <g transform="translate(138, 444)">
+      <rect x="2" y="2" width="176" height="36" rx="18" fill="#e5f2d6" filter="url(#tag-wobble)" />
+      <rect x="0" y="0" width="176" height="36" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#tag-wobble)" />
+      <text x="88" y="25" text-anchor="middle" class="label-text">葉片（看背面）</text>
+    </g>
+
+    
+    <g filter="url(#hand-wobble)">
+      <circle cx="295" cy="316" r="30" fill="#fffdf7" fill-opacity="0.45" stroke="#4a3b2f" stroke-width="3.5" />
+      <line x1="302" y1="286" x2="650" y2="112" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+      <line x1="304" y1="345" x2="652" y2="436" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="right-closeup">
+    
+    <circle cx="775" cy="272" r="203" fill="#fffdf6" />
+
+    
+    <g clip-path="url(#zoom-clip)">
+      
+      <rect x="565" y="65" width="420" height="228" fill="#ebf6df" />
+
+      
+      <g class="sun-rays" filter="url(#hand-wobble)">
+        <line x1="612" y1="126" x2="662" y2="152" stroke="#f2a922" stroke-width="4" stroke-linecap="round" />
+        <line x1="600" y1="154" x2="654" y2="174" stroke="#f2a922" stroke-width="4" stroke-linecap="round" />
+        <path d="M 654 154 L 664 153 L 659 144" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M 646 177 L 656 175 L 650 167" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      
+      <ellipse class="green-glow-aura" cx="775" cy="182" rx="132" ry="62" fill="#ffe869" />
+
+      
+      <g class="green-cells-group">
+        
+        <rect x="666" y="150" width="66" height="46" rx="22" fill="#82c458" />
+        <rect x="664" y="148" width="66" height="46" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+        <circle cx="686" cy="167" r="6" fill="#4b912d" />
+        <circle cx="708" cy="176" r="5.5" fill="#4b912d" />
+
+        
+        <rect x="724" y="140" width="68" height="48" rx="23" fill="#92d166" />
+        <rect x="722" y="138" width="68" height="48" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+        <circle cx="745" cy="158" r="6" fill="#4b912d" />
+        <circle cx="768" cy="166" r="6" fill="#4b912d" />
+
+        
+        <rect x="784" y="144" width="68" height="48" rx="23" fill="#82c458" />
+        <rect x="782" y="142" width="68" height="48" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+        <circle cx="806" cy="162" r="6" fill="#4b912d" />
+        <circle cx="828" cy="170" r="5.5" fill="#4b912d" />
+
+        
+        <rect x="696" y="184" width="68" height="44" rx="21" fill="#92d166" />
+        <rect x="694" y="182" width="68" height="44" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+        <circle cx="718" cy="202" r="5.5" fill="#4b912d" />
+        <circle cx="740" cy="207" r="5.5" fill="#4b912d" />
+
+        
+        <rect x="762" y="184" width="70" height="44" rx="21" fill="#7ab952" />
+        <rect x="760" y="182" width="70" height="44" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+        <circle cx="784" cy="202" r="5.5" fill="#4b912d" />
+        <circle cx="808" cy="206" r="6" fill="#4b912d" />
+      </g>
+
+      
+      <path d="M 565 286 L 704 286 L 704 304 L 565 304 Z" fill="#a8d67e" />
+      <path d="M 565 286 L 704 286 M 565 304 L 704 304" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+
+      <path d="M 846 286 L 985 286 L 985 304 L 846 304 Z" fill="#a8d67e" />
+      <path d="M 846 286 L 985 286 M 846 304 L 985 304" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+
+      
+      <g filter="url(#hand-wobble)">
+        
+        <path d="M 664 434 Q 726 382 758 248" fill="none" stroke="#6f7882" stroke-width="4.5" stroke-dasharray="9 6" stroke-linecap="round" />
+        <path d="M 745 260 L 759 243 L 767 264" fill="none" stroke="#6f7882" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        
+        <path d="M 792 248 Q 814 358 880 428" fill="none" stroke="#3698cf" stroke-width="4.5" stroke-dasharray="9 6" stroke-linecap="round" />
+        <path d="M 862 424 L 883 431 L 879 410" fill="none" stroke="#3698cf" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      
+      
+      <g class="guard-left">
+        <path d="M 754 256 C 712 252, 694 274, 694 295 C 694 316, 712 338, 754 334 C 742 316, 742 274, 754 256 Z" fill="#6ab547" />
+        <path d="M 752 255 C 710 251, 692 273, 692 295 C 692 317, 710 339, 752 335 C 740 316, 740 274, 752 255 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+        <circle cx="718" cy="295" r="5" fill="#468728" />
+      </g>
+
+      
+      <g class="guard-right">
+        <path d="M 798 256 C 840 252, 858 274, 858 295 C 858 316, 840 338, 798 334 C 810 316, 810 274, 798 256 Z" fill="#6ab547" />
+        <path d="M 798 255 C 840 251, 858 273, 858 295 C 858 317, 840 339, 798 335 C 810 316, 810 274, 798 255 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+        <circle cx="832" cy="295" r="5" fill="#468728" />
+      </g>
+
+      
+      <g class="co2-1">
+        <circle cx="735" cy="356" r="14" fill="#9ea5ad" />
+        <circle cx="733" cy="354" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+      </g>
+      <g class="co2-2">
+        <circle cx="705" cy="396" r="14" fill="#9ea5ad" />
+        <circle cx="703" cy="394" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+      </g>
+      <g class="co2-3">
+        <circle cx="672" cy="432" r="14" fill="#9ea5ad" />
+        <circle cx="670" cy="430" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+      </g>
+
+      
+      <g class="o2-1">
+        <circle cx="812" cy="352" r="14" fill="#63bee8" />
+        <circle cx="810" cy="350" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+      </g>
+      <g class="o2-2">
+        <circle cx="845" cy="392" r="14" fill="#63bee8" />
+        <circle cx="843" cy="390" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+      </g>
+      <g class="o2-3">
+        <circle cx="878" cy="428" r="14" fill="#63bee8" />
+        <circle cx="876" cy="426" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+      </g>
+
+      
+      <g class="vapor-1">
+        <circle cx="786" cy="370" r="12" fill="#e6f4fa" />
+        <circle cx="785" cy="369" r="11.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-wobble)" />
+      </g>
+      <g class="vapor-2">
+        <circle cx="818" cy="412" r="12" fill="#e6f4fa" />
+        <circle cx="817" cy="411" r="11.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-wobble)" />
+      </g>
+      <g class="vapor-3">
+        <circle cx="782" cy="426" r="11.5" fill="#e6f4fa" />
+        <circle cx="781" cy="425" r="11" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-wobble)" />
+      </g>
+      <g class="vapor-4">
+        <circle cx="842" cy="444" r="12" fill="#e6f4fa" />
+        <circle cx="841" cy="443" r="11.5" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-wobble)" />
+      </g>
+
+      
+      <g transform="translate(658, 92)">
+        <rect x="2" y="2" width="234" height="36" rx="18" fill="#fff7d6" filter="url(#tag-wobble)" />
+        <rect x="0" y="0" width="234" height="36" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#tag-wobble)" />
+        <text x="117" y="25" text-anchor="middle" class="label-text">在這裡用陽光製造養分</text>
+      </g>
+
+      
+      <g transform="translate(604, 314)">
+        <rect x="2" y="2" width="76" height="34" rx="17" fill="#fff3d6" filter="url(#tag-wobble)" />
+        <rect x="0" y="0" width="76" height="34" rx="17" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#tag-wobble)" />
+        <text x="38" y="24" text-anchor="middle" class="label-text">小孔</text>
+        
+        <path d="M 78 15 Q 130 10 166 -14" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-wobble)" />
+        <path d="M 157 -16 L 168 -15 L 164 -5" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <circle cx="775" cy="272" r="203" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-wobble)" />
+
+    
+    
+    <g id="label-co2-outside">
+      
+      <path d="M 564 398 L 686 394" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <circle cx="686" cy="394" r="4.5" fill="#4a3b2f" />
+
+      <g transform="translate(388, 378)">
+        <rect x="2" y="2" width="176" height="38" rx="19" fill="#edf0f2" filter="url(#tag-wobble)" />
+        <rect x="0" y="0" width="176" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#tag-wobble)" />
+        <text x="88" y="26" text-anchor="middle" class="label-small">二氧化碳 → 進來</text>
+      </g>
+    </g>
+
+    
+    <g id="label-o2-vapor-outside">
+      
+      <path d="M 1006 382 L 860 390" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <circle cx="860" cy="390" r="4.5" fill="#4a3b2f" />
+
+      <path d="M 1006 398 L 832 412" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <circle cx="832" cy="412" r="4.5" fill="#4a3b2f" />
+
+      <g transform="translate(998, 368)">
+        <rect x="2" y="2" width="186" height="40" rx="20" fill="#e6f5fc" filter="url(#tag-wobble)" />
+        <rect x="0" y="0" width="186" height="40" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#tag-wobble)" />
+        <text x="93" y="27" text-anchor="middle" class="label-small">氧氣、水蒸氣 → 出去</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(310, 496)">
+    <rect x="3" y="3" width="580" height="46" rx="23" fill="#f3e5c8" filter="url(#tag-wobble)" />
+    <rect x="0" y="0" width="580" height="46" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#tag-wobble)" />
+    <text x="290" y="31" text-anchor="middle" class="bottom-text">植物沒有肺，用葉上的小孔交換氣體。</text>
+  </g>
+</svg>
