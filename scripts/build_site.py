@@ -63,6 +63,7 @@ SHELVES = [
 ]
 # Annotations a Science book still waits on (an asset to add or fix); a published book may carry none.
 OPEN_ASSET_NOTE = re.compile(r'<!--\s*(?:figure\b|new-figure:|(?:lab|photo|svg)(?:-fix|-anim)?:)')
+PUBLIC_IMAGE_SUFFIXES = {'.svg','.jpg','.jpeg','.png','.webp','.gif'}
 IMAGE_REF = re.compile(r'!\[([^\]]*)\]\(<?([^)\s>]+)>?\)')
 GRADES = {'Kindergarten': ('k', '幼兒園'), **{
     'Grade '+str(n): ('g'+str(n), zh+'年級') for n, zh in enumerate('一二三四五六七八', 1)}}
@@ -285,6 +286,9 @@ def science_items(root, book):
         if urlsplit(ref).scheme:
             continue
         image=local(root,str(Path(book).parent/unquote(urlsplit(ref).path)))
+        # Only pictures inside the book's own folder are published; never other repo files.
+        if image.suffix.lower() not in PUBLIC_IMAGE_SUFFIXES or not image.is_relative_to(local(root,str(Path(book).parent))):
+            raise ValueError('Published Science book references a non-picture or a file outside its folder: '+book+': '+ref)
         if image in seen:
             continue
         if not image.is_file():

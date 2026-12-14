@@ -143,6 +143,14 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<div class="subject subject--science is-disabled" aria-disabled="true">',(out/'index.html').read_text())
         self.assertFalse((out/'science').exists())
 
+    def test_published_science_book_cannot_publish_other_repo_files(self):
+        for ref in ('../../docs/books.json','../../History%20%26%20Geography/secret.png'):
+            self.science_book(extra='\n![x]('+ref+')\n')
+            (self.root/'History & Geography').mkdir(exist_ok=True)
+            Image.new('RGB',(4,4)).save(self.root/'History & Geography/secret.png')
+            with self.assertRaises(ValueError):
+                self.builder.build(self.root,self.root/'dist')
+
     def test_published_science_book_with_open_asset_note_is_refused(self):
         self.science_book(extra='\n<!-- svg-fix: 箭頭改紅色 -->\n')
         with self.assertRaises(ValueError):
