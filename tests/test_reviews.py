@@ -288,6 +288,111 @@ class AdminServerTests(Fixture):
         self.assertEqual([s['slot_id'] for s in data['slots']], ['image-0001', 'image-0002'])
 
 
+SCI = 'Science/Grade 3/X_SR.md'
+SCI_TEXT = ('# 科學\n\n![圖解](images/X/a.svg)\n\n![照片](images/X/b.jpg)\n\n'
+            '![漫畫：凱：「好。」](images/X/comics/p01.svg)\n\n'
+            '<ck-lab src="images/X/labs/l.js" poster="images/X/labs/l.webp" title="斜坡實驗"></ck-lab>\n')
+
+
+class ScienceReviewTests(unittest.TestCase):
+    """Science books have no redraw manifest: slots come from the asset references in the Markdown."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        folder = self.root / 'Science/Grade 3/images/X'
+        (folder / 'labs').mkdir(parents=True)
+        (folder / 'comics').mkdir()
+        (folder / 'a.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+        (folder / 'comics/p01.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+        Image.new('RGB', (8, 8), 'red').save(folder / 'b.jpg')
+        Image.new('RGB', (8, 8), 'blue').save(folder / 'labs/l.webp', 'WEBP')
+        (folder / 'labs/l.js').write_text('export function mount() {}\n')
+        (self.root / SCI).write_text(SCI_TEXT)
+        (self.root / 'docs').mkdir()
+        books.save(self.root, {'schema': 1, 'books': {SCI: dict(books.describe(SCI), state='review')}})
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def state(self):
+        return books.load(self.root)['books'][SCI]['state']
+
+    def test_slots_follow_the_text_with_asset_kinds(self):
+        slots = reviews.science_slots(self.root, SCI)
+        self.assertEqual([(s['slot_id'], s['kind']) for s in slots], [
+            ('images/X/a.svg', 'svg'), ('images/X/b.jpg', 'photo'),
+            ('images/X/comics/p01.svg', 'comic'), ('images/X/labs/l.js', 'lab')])
+        self.assertEqual(slots[3]['image'], 'Science/Grade 3/images/X/labs/l.webp')
+        self.assertEqual(slots[3]['alt'], '斜坡實驗')
+
+    def test_notes_submit_done_and_finish(self):
+        self.assertTrue(reviews.can_note(self.root, SCI))
+        data = reviews.set_draft_notes(self.root, SCI, [{'slot_id': 'images/X/b.jpg', 'text': '換一張更清楚的照片'}])
+        note = data['rounds'][-1]['notes'][0]['id']
+        with self.assertRaises(ValueError):
+            reviews.set_draft_notes(self.root, SCI, [{'slot_id': 'images/X/none.jpg', 'text': 'x'}])
+        reviews.submit(self.root, SCI)
+        self.assertEqual(self.state(), 'revision')
+        self.assertEqual(reviews.next_book(self.root)['book'], SCI)
+        with self.assertRaises(ValueError):
+            reviews.finish(self.root, SCI)
+        reviews.mark_done(self.root, SCI, note, '已用 cc-photo 換成 b.jpg 的新照片')
+        result = reviews.finish(self.root, SCI)
+        self.assertEqual(self.state(), 'review')
+        self.assertNotIn(None, result['paths'])
+
+    def test_mark_done_is_only_for_books_without_a_manifest(self):
+        reviews.set_draft_notes(self.root, SCI, [{'slot_id': 'images/X/a.svg', 'text': '箭頭改紅色'}])
+        reviews.submit(self.root, SCI)
+        with self.assertRaises(ValueError):
+            reviews.mark_done(self.root, BOOK, 'n1', 'x')
+
+
+class ScienceAdminTests(ScienceReviewTests):
+    def setUp(self):
+        super().setUp()
+        spec = importlib.util.spec_from_file_location('admin_server', ROOT / 'scripts/admin_server.py')
+        admin = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(admin)
+        handler = type('H', (admin.Handler,), {'root': self.root, 'log_message': lambda *a: None})
+        self.server = admin.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.base = f'http://127.0.0.1:{self.server.server_address[1]}'
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        super().tearDown()
+
+    def test_publish_refused_while_an_asset_note_is_open(self):
+        (self.root / SCI).write_text(SCI_TEXT + '\n<!-- photo-fix: 換照片 -->\n')
+        self.assertEqual(self.post('/api/state', {'path': SCI, 'state': 'approved'})[0], 200)
+        status, body = self.post('/api/state', {'path': SCI, 'state': 'published'})
+        self.assertEqual(status, 400)
+        self.assertIn('open asset note', body['error'])
+        (self.root / SCI).write_text(SCI_TEXT)
+        self.assertEqual(self.post('/api/state', {'path': SCI, 'state': 'published'})[0], 200)
+
+    def post(self, path, body):
+        req = Request(self.base + path, json.dumps(body).encode(), {'Content-Type': 'application/json'})
+        try:
+            with urlopen(req) as res:
+                return res.status, json.loads(res.read())
+        except HTTPError as error:
+            return error.code, json.loads(error.read())
+
+    def test_book_payload_has_science_slots_and_full_transitions(self):
+        with urlopen(self.base + '/api/book?path=' + quote(SCI)) as res:
+            data = json.loads(res.read())
+        self.assertTrue(data['can_note'])
+        self.assertTrue(data['redrawn'])
+        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'revision', 'translated'})
+        self.assertEqual([s['kind'] for s in data['slots']], ['svg', 'photo', 'comic', 'lab'])
+        for slot in data['slots']:
+            with urlopen(self.base + slot['url']) as res:
+                self.assertEqual(res.status, 200)
+
 
 if __name__ == '__main__':
     unittest.main()

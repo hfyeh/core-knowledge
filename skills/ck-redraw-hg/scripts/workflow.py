@@ -280,7 +280,7 @@ def main():
             if not (root / args.book).is_file():
                 raise ValueError('Book not found: ' + args.book)
             entry = ledger_lib.load(root)['books'].get(args.book, ledger_lib.describe(args.book))
-            if not ledger_lib.redrawable(entry):
+            if not ledger_lib.manifest_tracked(entry):
                 raise ValueError('ck-redraw-hg only applies to History & Geography student readers: ' + args.book)
             known, known_manifest = ledger_lib.redraw_manifest(root, args.book)
             state = entry.get('state', 'untranslated')

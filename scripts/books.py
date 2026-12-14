@@ -12,7 +12,9 @@ State machine (per document, keyed by repo-relative Markdown path):
   重繪 sends a student reader under review back to `translated` with `redraw_requested`, so ck-redraw-hg
   re-plans and redraws the whole book.
 * History & Geography teacher guides: untranslated → review (no redraw) → approved → published.
-* Science: untranslated ─ck-trans→ translated ─ck-redraw-sci→ review (revision ↔ review supported; stops before approved/published for now).
+* Science student readers: untranslated ─ck-trans→ translated ─ck-redraw-sci→ review → approved → published, with the same
+  修改 (revision, handled by ck-revise) and 重繪 (back to `translated`; ck-redraw-sci re-plans the book's visuals).
+  Science has no redraw manifest: its assets (SVG, photos, labs, comics) are tracked in the book folder.
 * The public site shows exactly the documents in state `published`. Text and image notes may only be
   edited in untranslated/translated/review; approved and published books must be sent back to review
   (重審, after 撤回 for a published book) before they change.
@@ -43,7 +45,7 @@ TRANSITIONS = {
     ('translated', 'review'): 'ck-redraw-hg / ck-redraw-sci',
     ('review', 'approved'): 'human',
     ('review', 'revision'): 'human',
-    ('review', 'translated'): 'human',  # 重繪: ck-redraw-hg redraws the whole book
+    ('review', 'translated'): 'human',  # 重繪: ck-redraw-hg / ck-redraw-sci redraws the whole book
     ('revision', 'review'): 'ck-revise / human',  # human: 取消修改
     ('approved', 'published'): 'human',
     ('approved', 'review'): 'human',
@@ -98,8 +100,6 @@ def describe(book):
 
 def max_state(entry):
     """Highest state a document may reach under the current rules."""
-    if entry.get('subject') != HISTORY:
-        return 'review'
     return 'published'
 
 
@@ -109,6 +109,12 @@ def editable(entry):
 
 
 def redrawable(entry):
+    """Student readers whose visuals a redraw skill re-plans: ck-redraw-hg (History) or ck-redraw-sci (Science)."""
+    return entry.get('subject') in SUBJECTS and entry.get('type') == STUDENT_READER
+
+
+def manifest_tracked(entry):
+    """History student readers record their artwork in a redraw manifest; Science keeps assets in the book folder."""
     return entry.get('subject') == HISTORY and entry.get('type') == STUDENT_READER
 
 
@@ -247,7 +253,7 @@ def check(root, ledger):
             problems.append(f'{book}: legacy "published" flag; run `books.py migrate`')
         if state != 'untranslated' and not (Path(root) / book).is_file():
             problems.append(f'{book}: state {state} but Markdown is missing')
-        if redrawable(entry) and state in REVIEWED_STATES and not redraw_done(root, book):
+        if manifest_tracked(entry) and state in REVIEWED_STATES and not redraw_done(root, book):
             problems.append(f'{book}: student reader in {state} without a completed redraw record')
     return problems
 

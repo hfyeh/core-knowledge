@@ -95,14 +95,19 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             books.transition(self.ledger, SR, 'published', force=True)
 
-    def test_science_reaches_review_and_stops_before_approved(self):
+    def test_science_follows_the_full_flow_to_published(self):
         self.ledger['books'][SCI]['state'] = 'translated'
-        self.assertEqual(books.transition(self.ledger, SCI, 'review')['state'], 'review')
-        self.assertEqual(books.transition(self.ledger, SCI, 'revision')['state'], 'revision')
-        self.assertEqual(books.transition(self.ledger, SCI, 'review')['state'], 'review')
-        for target in ('approved', 'published'):
-            with self.assertRaises(ValueError):
-                books.transition(self.ledger, SCI, target)
+        for target in ('review', 'revision', 'review', 'approved', 'published', 'approved', 'review'):
+            self.assertEqual(books.transition(self.ledger, SCI, target)['state'], target)
+
+    def test_science_reader_can_be_sent_back_for_redraw(self):
+        self.ledger['books'][SCI]['state'] = 'review'
+        entry = books.transition(self.ledger, SCI, 'translated')
+        self.assertTrue(entry['redraw_requested'])
+
+    def test_science_reader_needs_no_redraw_manifest(self):
+        self.ledger['books'][SCI]['state'] = 'published'
+        self.assertEqual(books.check(self.root, self.ledger), [])
 
     def test_editable(self):
         for state, expected in (('untranslated', True), ('translated', True), ('review', True),

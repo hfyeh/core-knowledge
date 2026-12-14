@@ -1,6 +1,6 @@
 ---
 name: ck-revise
-description: Use when the user asks Codex, Claude Code, or Antigravity to process image review notes left in the local admin (books in state 待修改 / revision) for a Core Knowledge History & Geography reader, editing or redrawing the noted pictures in Gemini through BrowserOS neo.
+description: Use when the user asks Codex, Claude Code, or Antigravity to process image review notes left in the local admin (books in state 待修改 / revision) for a Core Knowledge History & Geography or Science student reader — editing or redrawing the noted pictures in Gemini through BrowserOS neo, or, for Science, changing the noted diagram, photo, lab or comic with its skill.
 ---
 
 # ck-revise：處理一本書的圖片註記
@@ -15,7 +15,7 @@ description: Use when the user asks Codex, Claude Code, or Antigravity to proces
 python3 scripts/reviews.py next
 ```
 
-回傳第一本 `revision` 的書、manifest 與未完成註記（`open` 或 `failed`）。沒有就回報並停止。`failed` 的註記代表上次做不到，**除非使用者在對話中另有指示，否則不重試**，直接回報。
+回傳第一本 `revision` 的書、manifest 與未完成註記（`open` 或 `failed`）。沒有就回報並停止。歷史與地理的書有 manifest，照下面「規則」到「套用一則註記」處理；**科學書沒有 manifest（`"manifest": null`）**，改照「科學書」一節處理。`failed` 的註記代表上次做不到，**除非使用者在對話中另有指示，否則不重試**，直接回報。
 
 ## 規則（使用者決定，不得放寬）
 
@@ -40,6 +40,30 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
 ```
 
 它會把圖放到本書插圖資料夾（`<原名>-rN`，新位置為 `new-nX-rN`）、更新 Markdown 引用與 manifest（batch、sha256、visual_review）、轉 WebP、刪除不再使用的舊檔（舊版留在 Git 歷史）、重新核對 manifest，並把註記標為 `done`。
+
+## 科學書
+
+科學書的 `slot_id` 是 Markdown 裡的素材路徑（例如 `images/ScienceInAction/comics/p35.svg`、`images/U1_Forces/ramp.jpg`、`<ck-lab>` 的 `src`）。管理頁的圖片卡片標出種類，依種類交給對應 skill，註記全文當作需求：
+
+| 素材 | 判斷 | 誰處理 |
+|---|---|---|
+| 圖解／動圖 | `.svg`，不在 `comics/` 下 | [ck-svg](../ck-svg/SKILL.md)，照 `svg-fix` 流程 |
+| 照片 | `.jpg`／`.png`／`.webp` | [cc-photo](../cc-photo/SKILL.md)，照 `photo-fix`（換掉既有照片）流程 |
+| 互動實驗 | `<ck-lab src=…>` | [ck-lab](../ck-lab/SKILL.md)，照 `lab-fix` 流程 |
+| 漫畫 | `comics/pNN.svg`（旁邊有 `pNN.json`、`pNN.webp`） | 見下 |
+| 新位置 | `<!-- new-figure: nX -->` | 依註記與上下文決定種類（照 [ck-redraw-sci](../ck-redraw-sci/SKILL.md) 的素材分類原則），交給對應 skill，做完用素材取代標記 |
+
+- `redraw: false` 只做局部修改，規則同上：做不到就 `fail`，不自行整張重做。
+- **漫畫**：圖在 `pNN.webp`，對話框是 `scripts/build_comic.py` 依 `pNN.json` 疊上去的。
+  - 只改對話框位置或尾巴：改 `pNN.json`，重跑 `python3 scripts/build_comic.py <pNN.json>`。
+  - 改圖：在 Gemini（BrowserOS neo，規則同上）上傳目前的 `pNN.webp`、同資料夾的 `characters.md` 列出的人物與場景參考圖，並逐字貼上設定；換好 `pNN.webp` 後依需要調整 `pNN.json` 並重建 SVG。
+  - 在同書 `images/<Unit>/sources.json` 記下 Gemini 對話 URL 與本機處理（`local_patch`）。
+- 每則做完、親眼檢查過渲染結果後記錄：
+  ```sh
+  python3 scripts/reviews.py done --book '<book>' --note nX --message '<改了什麼、用哪個 skill、新檔名>'
+  ```
+- 做不到就 `reviews.py fail …`，同上。
+- 科學書沒有 manifest，「完成」第 1 步改成：用管理頁或 `skills/ck-lab/scripts/mountcheck.py "<book>.md"` 檢查改過的素材正常顯示。提交時除了 `finish` 輸出的 `paths`，加上本次新增、修改、刪除的素材檔（含 `photos_manifest.json`、`CREDITS.md`、`sources.json`、漫畫的 `.json`／`.webp`／`.svg`）。
 
 ## 完成
 

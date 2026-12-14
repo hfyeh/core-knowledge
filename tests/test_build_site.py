@@ -101,6 +101,53 @@ class SiteTests(unittest.TestCase):
         (self.root/'docs/books.json').write_text(json.dumps(ledger))
         self.assertEqual(self.builder.build(self.root,self.root/'dist')['books'],0)
 
+    def science_book(self, state='published', extra=''):
+        folder=self.root/'Science/Grade 3'
+        (folder/'images/X/labs').mkdir(parents=True,exist_ok=True)
+        (folder/'images/X/a.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"/>')
+        Image.new('RGB',(8,8),'red').save(folder/'images/X/b.jpg')
+        Image.new('RGB',(8,8),'blue').save(folder/'images/X/labs/l.webp','WEBP')
+        (folder/'images/X/labs/l.js').write_text('export function mount(){return {};}\n')
+        (folder/'X_SR.md').write_text('# 科學讀本\n\n![圖解](images/X/a.svg)\n\n![照片](images/X/b.jpg)\n\n'
+                                      '<ck-lab src="images/X/labs/l.js" poster="images/X/labs/l.webp" title="實驗"></ck-lab>\n'+extra)
+        (self.root/'Science/INDEX.md').write_text('## Grade 3（三年級課程總覽）\n\n| 代號 | 單元名稱 | 學生讀本 | 教師手冊 |\n| :--- | :--- | :--- | :--- |\n'
+            '| `CKSci_G3_U1_X` | 科學單元 | [學生讀本](Grade 3/X_SR.md) | [教師手冊（未完成）](Grade 3/X_TG.md) |\n'
+            '| `CKSci_G3_U2_Y` | 製作中單元 | [學生讀本](Grade 3/Y_SR.md) | [教師手冊](Grade 3/Y_TG.md) |\n')
+        ledger=json.loads((self.root/'docs/books.json').read_text())
+        ledger['books']['Science/Grade 3/X_SR.md']={'subject':'Science','type':'Student Reader','state':state}
+        ledger['books']['Science/Grade 3/Y_SR.md']={'subject':'Science','type':'Student Reader','state':'review'}
+        (self.root/'docs/books.json').write_text(json.dumps(ledger))
+
+    def test_published_science_book_gets_its_own_shelf(self):
+        self.science_book()
+        out=self.root/'dist'
+        result=self.builder.build(self.root,out)
+        self.assertEqual(result['books'],2)
+        home=(out/'index.html').read_text()
+        self.assertIn('<a class="subject subject--science" href="/science/">',home)
+        shelf=(out/'science/index.html').read_text()
+        self.assertIn('id="g3"',shelf)
+        self.assertIn('科學單元',shelf)
+        self.assertIn('<h3>製作中單元</h3>',shelf)
+        page=(out/'books/x-sr/index.html').read_text() if (out/'books/x-sr').exists() else next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text()).read_text()
+        self.assertIn('href="/science/"',page)
+        self.assertNotIn('images/X/',page)
+        gallery=next(p for p in (out/'books').glob('*/gallery/index.html') if '科學' in p.read_text()).read_text()
+        self.assertEqual(gallery.count('<figure>'),2)
+        self.assertNotIn('Science',(out/'history-geography/index.html').read_text())
+
+    def test_science_book_not_published_keeps_the_card_disabled(self):
+        self.science_book(state='approved')
+        out=self.root/'dist'
+        self.assertEqual(self.builder.build(self.root,out)['books'],1)
+        self.assertIn('<div class="subject subject--science is-disabled" aria-disabled="true">',(out/'index.html').read_text())
+        self.assertFalse((out/'science').exists())
+
+    def test_published_science_book_with_open_asset_note_is_refused(self):
+        self.science_book(extra='\n<!-- svg-fix: 箭頭改紅色 -->\n')
+        with self.assertRaises(ValueError):
+            self.builder.build(self.root,self.root/'dist')
+
     def test_gallery_has_slideshow(self):
         out=self.root/'dist'
         self.builder.build(self.root,out)

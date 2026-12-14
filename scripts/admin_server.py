@@ -72,6 +72,10 @@ def broken_anchors(body):
 
 
 def slots(root, book):
+    if reviews.is_science(root, book):
+        return [{'slot_id': s['slot_id'], 'kind': s['kind'], 'alt': s['alt'], 'chapter': '',
+                 'url': '/file/' + quote(s['image']) if s['image'] else ''}
+                for s in reviews.science_slots(root, book)]
     manifest_rel, manifest = reviews.manifest_for(root, book)
     if not manifest:
         return []
@@ -175,7 +179,7 @@ class Handler(BaseHTTPRequestHandler):
                     'html': render(self.root, book, text) if text else '', 'transitions': transitions(self.root, book, entry),
                     'slots': slots(self.root, book), 'reviews': data,
                     'editable': ledger_lib.editable(entry), 'can_note': reviews.can_note(self.root, book),
-                    'next_note_id': reviews.next_id(data), 'redrawn': reviews.manifest_for(self.root, book)[1] is not None})
+                    'next_note_id': reviews.next_id(data), 'redrawn': reviews.is_science(self.root, book) or reviews.manifest_for(self.root, book)[1] is not None})
             return self.send(404, {'error': 'not found'})
         except (ValueError, OSError, KeyError) as error:
             return self.send(400, {'error': str(error)})
@@ -199,6 +203,8 @@ class Handler(BaseHTTPRequestHandler):
                 if ledger['books'][book].get('state') == 'revision' and body.get('state') == 'review':
                     reviews.cancel(self.root, book)
                     return self.send(200, {'entry': ledger_lib.load(self.root)['books'][book]})
+                if body.get('state') == 'published' and reviews.is_science(self.root, book):
+                    build_site.science_items(self.root, book)  # refuse open asset notes or missing pictures before CI does
                 entry = ledger_lib.transition(ledger, book, body.get('state'))
                 ledger_lib.save(self.root, ledger)
                 return self.send(200, {'entry': entry})

@@ -5,6 +5,10 @@ A note asks the agent to change one image slot (`slot_id`) or to draw a new imag
 `redraw: true` allows regenerating the whole picture. Notes are drafted in the last round until the
 human sends the book back (修改: `review` → `revision`); ck-revise then resolves every note and
 `finish` returns the book to `review`. Notes can only be written while a redrawn book is in `review`.
+
+History readers address slots from their redraw manifest and install images with `apply`. Science books have
+no manifest: a slot is an asset referenced in the Markdown (diagram SVG, photo, comic, <ck-lab>), its id the
+reference path; the agent changes the asset with the matching skill and records the note with `done`.
 """
 import argparse
 from datetime import datetime, timezone
@@ -70,10 +74,61 @@ def manifest_for(root, book):
     return manifest_rel, manifest
 
 
+IMAGE_REF = re.compile(r'!\[([^\]]*)\]\(<?([^)\s>]+)>?\)')
+LAB_TAG = re.compile(r'<ck-lab\b([^>]*)>')
+ATTR = re.compile(r'([\w-]+)="([^"]*)"')
+PHOTO_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
+
+
+def is_science(root, book):
+    entry = ledger_lib.load(root)['books'].get(book) or ledger_lib.describe(book)
+    return entry.get('subject') == 'Science' and entry.get('type') == ledger_lib.STUDENT_READER
+
+
+def science_slots(root, book):
+    """Assets a Science book shows, in text order: id = reference path; kind tells which skill changes it."""
+    text = local(Path(root), book).read_text(encoding='utf-8')
+    found = []
+    for match in IMAGE_REF.finditer(text):
+        ref = unquote(match[2])
+        if urlsplit(ref).scheme:
+            continue
+        suffix = Path(ref).suffix.lower()
+        if suffix == '.svg':
+            kind = 'comic' if '/comics/' in '/' + ref else 'svg'
+        elif suffix in PHOTO_SUFFIXES:
+            kind = 'photo'
+        else:
+            continue
+        found.append((match.start(), {'slot_id': ref, 'kind': kind, 'image': ref, 'alt': match[1]}))
+    for match in LAB_TAG.finditer(text):
+        attrs = dict(ATTR.findall(match[1]))
+        if attrs.get('src'):
+            found.append((match.start(), {'slot_id': attrs['src'], 'kind': 'lab', 'image': attrs.get('poster'),
+                                          'alt': attrs.get('title', '')}))
+    folder = Path(book).parent
+    slots, seen = [], set()
+    for _, slot in sorted(found, key=lambda pair: pair[0]):
+        if slot['slot_id'] in seen:
+            continue
+        seen.add(slot['slot_id'])
+        if slot['image']:
+            slot['image'] = (folder / slot['image']).as_posix()
+        slots.append(slot)
+    return slots
+
+
+def slot_ids(root, book):
+    if is_science(root, book):
+        return {s['slot_id'] for s in science_slots(root, book)}
+    _, manifest = manifest_for(root, book)
+    return {i['slot_id'] for i in manifest['items'] if i.get('slot_id')} if manifest else set()
+
+
 def can_note(root, book):
-    """Image notes exist only for a redrawn book under review."""
+    """Image notes exist only under review: for a redrawn History reader or a Science reader."""
     state = ledger_lib.load(root)['books'].get(book, {}).get('state')
-    return state == 'review' and manifest_for(root, book)[1] is not None
+    return state == 'review' and (is_science(root, book) or manifest_for(root, book)[1] is not None)
 
 
 def require_note_state(root, book):
@@ -86,8 +141,7 @@ def set_draft_notes(root, book, notes):
     require_note_state(root, book)
     data = load(root, book)
     rnd = draft(data)
-    _, manifest = manifest_for(root, book)
-    slots = {i['slot_id'] for i in manifest['items'] if i.get('slot_id')} if manifest else set()
+    slots = slot_ids(root, book)
     cleaned = []
     for note in notes:
         text = (note.get('text') or '').strip()
@@ -200,6 +254,15 @@ def resolve(root, book, note_id, status, message):
     return note
 
 
+def mark_done(root, book, note_id, message):
+    """Science: the agent changed the asset with ck-svg / cc-photo / ck-lab / the comic tools; record it."""
+    if manifest_for(root, book)[1] is not None or not is_science(root, book):
+        raise ValueError('done is for Science books; History readers install images with apply')
+    if ledger_lib.load(root)['books'].get(book, {}).get('state') != 'revision':
+        raise ValueError('只有待修改的書可以處理註記')
+    return resolve(root, book, note_id, DONE, message)
+
+
 def _add_batch(manifest, note, prompt, conversation, source):
     batch_id = f"revise-{note['id']}-{len(manifest.get('batches', [])) + 1}"
     manifest.setdefault('batches', []).append({'id': batch_id, 'prompt': prompt, 'conversation': conversation,
@@ -303,7 +366,7 @@ def finish(root, book):
     ledger_lib.transition(ledger, book, 'review')
     ledger_lib.save(root, ledger)
     return {'book': book, 'state': 'review', 'verify': result,
-            'paths': [book, 'docs/books.json', manifest_rel, str(review_path(root, book).relative_to(root))]}
+            'paths': [p for p in (book, 'docs/books.json', manifest_rel, str(review_path(root, book).relative_to(root))) if p]}
 
 
 def main():
@@ -325,6 +388,10 @@ def main():
     fail.add_argument('--book', required=True)
     fail.add_argument('--note', required=True)
     fail.add_argument('--message', required=True)
+    marked = sub.add_parser('done', help='Science: record a note handled by editing its asset directly')
+    marked.add_argument('--book', required=True)
+    marked.add_argument('--note', required=True)
+    marked.add_argument('--message', required=True, help='What changed and which skill did it')
     done = sub.add_parser('finish', help='All notes done: re-verify and move the book to review')
     done.add_argument('--book', required=True)
     args = parser.parse_args()
@@ -335,6 +402,8 @@ def main():
         result = load(root, args.book)
     elif args.command == 'apply':
         result = apply_image(root, args.book, args.note, args.png, args.review_notes, args.prompt, args.conversation, args.alt)
+    elif args.command == 'done':
+        result = mark_done(root, args.book, args.note, args.message)
     elif args.command == 'fail':
         result = resolve(root, args.book, args.note, FAILED, args.message)
     else:

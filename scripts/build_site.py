@@ -50,6 +50,20 @@ SLIDESHOW = ('<div class="lightbox" role="dialog" aria-modal="true" aria-label="
              'else if(e.key==="ArrowLeft")show(i-1);else if(e.key==="ArrowRight")show(i+1)})})()</script>')
 HISTORY_DIR = 'History & Geography'
 HISTORY_ROUTE = '/history-geography/'
+SCIENCE_DIR = 'Science'
+SCIENCE_ROUTE = '/science/'
+# One shelf per subject: its folder (with INDEX.md), route and home-page card text.
+SHELVES = [
+    {'subject': ledger_lib.HISTORY, 'dir': HISTORY_DIR, 'route': HISTORY_ROUTE, 'css': 'history', 'name': '歷史與地理',
+     'eyebrow': 'History &amp; Geography', 'blurb': '古文明、世界地理與美國歷史，幼兒園至八年級。',
+     'lede': '從幼兒園到八年級，依單元順序排列的學生讀本、教師手冊與重繪插圖圖庫。'},
+    {'subject': 'Science', 'dir': SCIENCE_DIR, 'route': SCIENCE_ROUTE, 'css': 'science', 'name': '科學',
+     'eyebrow': 'Science', 'blurb': '物理、生命、地球與太空科學。',
+     'lede': '從幼兒園到八年級，依單元順序排列的學生讀本，附圖解、照片與互動實驗。'},
+]
+# Annotations a Science book still waits on (an asset to add or fix); a published book may carry none.
+OPEN_ASSET_NOTE = re.compile(r'<!--\s*(?:figure\b|new-figure:|(?:lab|photo|svg)(?:-fix|-anim)?:)')
+IMAGE_REF = re.compile(r'!\[([^\]]*)\]\(<?([^)\s>]+)>?\)')
 GRADES = {'Kindergarten': ('k', '幼兒園'), **{
     'Grade '+str(n): ('g'+str(n), zh+'年級') for n, zh in enumerate('一二三四五六七八', 1)}}
 SEEDLING = (SOURCE_ROOT/'site/seedling.svg').read_text().strip()
@@ -118,9 +132,9 @@ def page(title, body, kind='read'):
             '</footer>'+TO_TOP+lab_script+'</body></html>\n')
 
 
-def catalog(root):
+def catalog(root, directory=HISTORY_DIR):
     """Read grades and unit order from the subject index; the index is the ordering authority."""
-    index = root/HISTORY_DIR/'INDEX.md'
+    index = root/directory/'INDEX.md'
     grades = []
     if not index.is_file():
         return grades
@@ -136,7 +150,7 @@ def catalog(root):
         paths = []
         for cell in cells[2:4]:
             found = link.search(cell)
-            paths.append(posixpath.normpath(HISTORY_DIR+'/'+(found[1] or unquote(found[2]))) if found else None)
+            paths.append(posixpath.normpath(directory+'/'+(found[1] or unquote(found[2]))) if found else None)
         number = re.search(r'U\s?(\d+)', cells[0])
         grades[-1]['units'].append({
             'title': cells[1], 'sr': paths[0], 'tg': paths[1],
@@ -254,9 +268,30 @@ def book_card(unit, info):
                 '<div class="book__body"><p class="book__unit">'+unit_label+'</p><h3>'+title+'</h3><p class="book__links"><span>尚未上線</span></p></div></article>')
     route=info['route']
     guide='<a href="'+route+'tg/">教師手冊</a>' if info['guide'] else '<span class="is-disabled" aria-disabled="true">教師手冊</span>'
-    return ('<article class="book"><a class="book__cover" href="'+route+'" tabindex="-1" aria-hidden="true"><img loading="lazy" src="'+info['cover']+'" alt=""></a>'
+    cover='<img loading="lazy" src="'+info['cover']+'" alt="">' if info.get('cover') else ''
+    return ('<article class="book"><a class="book__cover" href="'+route+'" tabindex="-1" aria-hidden="true">'+cover+'</a>'
             '<div class="book__body"><p class="book__unit">'+unit_label+'</p><h3><a href="'+route+'">'+title+'</a></h3>'
             '<p class="book__links"><a href="'+route+'">學生讀本</a>'+guide+'<a href="'+route+'gallery/">圖庫</a></p></div></article>')
+
+
+def science_items(root, book):
+    """A Science book's pictures in text order (labs excluded), as (file, label); refuse open asset notes."""
+    text=local(root,book).read_text()
+    note=OPEN_ASSET_NOTE.search(text)
+    if note:
+        raise ValueError('Published Science book still has an open asset note: '+book+' ('+text[note.start():note.start()+40].strip()+'…)')
+    items,seen=[],set()
+    for alt,ref in IMAGE_REF.findall(text):
+        if urlsplit(ref).scheme:
+            continue
+        image=local(root,str(Path(book).parent/unquote(urlsplit(ref).path)))
+        if image in seen:
+            continue
+        if not image.is_file():
+            raise ValueError('Published Science book has a missing picture: '+book+': '+ref)
+        seen.add(image)
+        items.append((image,alt))
+    return items
 
 
 def build(root,output,preview_manifest=None):
@@ -269,7 +304,7 @@ def build(root,output,preview_manifest=None):
     if preview_manifest:
         manifest=json.loads(local(root,preview_manifest).read_text())
         verify(root,manifest)
-        records=[(manifest['book'],manifest)]
+        records=[(manifest['book'],ledger_lib.HISTORY,manifest)]
     else:
         # Only documents in state `published` in the shared ledger (docs/books.json) reach the public site.
         ledger=ledger_lib.load(root)['books']
@@ -278,22 +313,29 @@ def build(root,output,preview_manifest=None):
         for book,state in ledger.items():
             if state.get('state')!='published' or not ledger_lib.redrawable(state):
                 continue
-            manifest=manifests.get(book,(None,None))[1]
-            if not completion_valid(root,book,manifest):
-                raise ValueError('Published book has missing/changed artwork or evidence: '+book)
-            records.append((book,manifest))
+            if ledger_lib.manifest_tracked(state):
+                manifest=manifests.get(book,(None,None))[1]
+                if not completion_valid(root,book,manifest):
+                    raise ValueError('Published book has missing/changed artwork or evidence: '+book)
+                records.append((book,state['subject'],manifest))
+            else:
+                records.append((book,state['subject'],None))
     records.sort(key=lambda r:r[0])
-    grades=catalog(root)
-    # Books missing from the index still publish, in a trailing group.
-    indexed={unit['sr'] for grade in grades for unit in grade['units']}
-    extra=[{'title':None,'sr':book,'tg':None,'number':None} for book,_ in records if book not in indexed]
-    placement={unit['sr']:(grade,unit) for grade in grades for unit in grade['units']}
-    placement.update({unit['sr']:(None,unit) for unit in extra})
-    routes={book:'/books/'+book_id(book)+'/' for book,_ in records}
+    shelves={shelf['subject']:dict(shelf,grades=catalog(root,shelf['dir']),extra=[]) for shelf in SHELVES}
+    placement={}
+    for shelf in shelves.values():
+        placement.update({unit['sr']:(shelf,grade,unit) for grade in shelf['grades'] for unit in grade['units']})
+    # Books missing from their subject index still publish, in a trailing group.
+    for book,subject,_ in records:
+        if book not in placement:
+            unit={'title':None,'sr':book,'tg':None,'number':None}
+            shelves[subject]['extra'].append(unit)
+            placement[book]=(shelves[subject],None,unit)
+    routes={book:'/books/'+book_id(book)+'/' for book,_,_ in records}
     guides={}
     published_docs=None if preview_manifest else {b for b,e in ledger_lib.load(root)['books'].items() if e.get('state')=='published'}
-    for book,_ in records:
-        guide=placement[book][1]['tg']
+    for book,_,_ in records:
+        guide=placement[book][2]['tg']
         if guide and local(root,guide).is_file() and (published_docs is None or guide in published_docs):
             guides[guide]=routes[book]+'tg/'
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -306,8 +348,8 @@ def build(root,output,preview_manifest=None):
         (out/'style.css').write_bytes((SOURCE_ROOT/'site/style.css').read_bytes())
         published={}
         count=0
-        for book,manifest in records:
-            grade,unit=placement[book]
+        for book,subject,manifest in records:
+            shelf,grade,unit=placement[book]
             source=local(root,book)
             text=source.read_text()
             heading=re.search(r'^#\s+(.+)',text,re.M)
@@ -319,14 +361,18 @@ def build(root,output,preview_manifest=None):
             folder.mkdir(parents=True)
             asset_urls={}
             cards=[]
-            for n,item in enumerate(manifest['items'],1):
-                image=local(root,str(Path(book).parent/unquote(urlsplit(item['new_url']).path)))
+            if manifest:
+                items=[(local(root,str(Path(book).parent/unquote(urlsplit(item['new_url']).path))),
+                        item.get('final_alt',item.get('alt',item.get('brief','')))) for item in manifest['items']]
+            else:
+                items=science_items(root,book)
+            for n,(image,alt) in enumerate(items,1):
                 filename=digest(image)+image.suffix.lower()
                 destination=out/'assets'/filename
                 if not destination.exists():
                     shutil.copyfile(image,destination)
                 asset_urls[image]='/assets/'+filename
-                label=html.escape(item.get('final_alt',item.get('alt',item.get('brief',f'插圖 {n}'))))
+                label=html.escape(alt or f'插圖 {n}')
                 cards.append('<figure><a href="/assets/'+filename+'"><img loading="lazy" src="/assets/'+filename+'" alt="'+label+'"></a><figcaption><b>'+str(n)+'</b>'+label+'</figcaption></figure>')
             def rewrite(url,document=book,allow_lab_asset=False):
                 parts=urlsplit(url)
@@ -348,11 +394,10 @@ def build(root,output,preview_manifest=None):
                         return urlunsplit(('', '', known[relative],parts.query,parts.fragment))
                 raise ValueError('Unpublished local link in '+document+': '+url)
             rewrite._supports_lab = True
+            crumb='<a href="'+shelf['route']+'">'+shelf['name']+'</a>'
             if grade:
                 slug,label=GRADES[grade['key']]
-                crumb='<a href="'+HISTORY_ROUTE+'">歷史與地理</a><span>›</span><a href="'+HISTORY_ROUTE+'#'+slug+'">'+label+'</a>'
-            else:
-                crumb='<a href="'+HISTORY_ROUTE+'">歷史與地理</a>'
+                crumb+='<span>›</span><a href="'+shelf['route']+'#'+slug+'">'+label+'</a>'
             guide=unit['tg'] if unit['tg'] in guides else None
             header=functools.partial(book_header,unit['title'],crumb,route,has_guide=bool(guide))
             (folder/'index.html').write_text(page(title,header(active='sr')+'<article class="prose">'+render_markdown(text,rewrite)+'</article>'))
@@ -364,44 +409,50 @@ def build(root,output,preview_manifest=None):
                 (folder/'tg/index.html').write_text(page(guide_title,header(active='tg')+'<article class="prose prose--guide">'+render_markdown(guide_text,functools.partial(rewrite,document=guide))+'</article>'))
             (folder/'gallery').mkdir()
             (folder/'gallery/index.html').write_text(page(title+'｜圖庫',header(active='gallery')+'<section class="gallery"><h1>'+html.escape(unit['title'])+'｜圖庫</h1><p class="lede">全書 '+str(len(cards))+' 個插圖位置，點擊開啟幻燈片。</p><div class="grid" data-slideshow>'+''.join(cards)+'</div></section>'+SLIDESHOW))
-            published[book]={'route':route,'guide':bool(guide),'cover':asset_urls[local(root,str(Path(book).parent/unquote(urlsplit(manifest['items'][0]['new_url']).path)))]}
-            count+=len(manifest['items'])
+            published[book]={'route':route,'guide':bool(guide),'subject':subject,'cover':asset_urls[items[0][0]] if items else None}
+            count+=len(items)
 
-        # Subject page: every indexed unit by grade; unpublished units render as inert cards.
-        sections,chips=[],[]
-        total=0
-        for grade in grades:
-            slug,label=GRADES[grade['key']]
-            live=sum(unit['sr'] in published for unit in grade['units'])
-            total+=len(grade['units'])
-            chips.append('<a href="#'+slug+'">'+label+'</a>')
-            sections.append('<section class="grade" id="'+slug+'"><header class="grade__head"><h2>'+label+'</h2>'
-                            '<p>已上線 '+str(live)+' / '+str(len(grade['units']))+' 本</p></header><div class="shelf">'
-                            +''.join(book_card(unit,published.get(unit['sr'])) for unit in grade['units'])+'</div></section>')
-        if extra:
-            total+=len(extra)
-            sections.append('<section class="grade" id="more"><header class="grade__head"><h2>其他讀本</h2></header><div class="shelf">'
-                            +''.join(book_card(unit,published[unit['sr']]) for unit in extra)+'</div></section>')
-        (out/HISTORY_ROUTE.strip('/')).mkdir()
-        (out/HISTORY_ROUTE.strip('/')/'index.html').write_text(page('歷史與地理｜'+SITE_NAME,
-            '<section class="hero hero--subject"><p class="crumbs"><a href="/">首頁</a><span>›</span><b>歷史與地理</b></p>'
-            '<p class="eyebrow">History &amp; Geography</p><h1>歷史與地理</h1>'
-            '<p class="lede">從幼兒園到八年級，依單元順序排列的學生讀本、教師手冊與重繪插圖圖庫。</p>'
-            +('<nav class="chips" aria-label="快速跳到年級"><span class="chips__label">快速跳到</span>'+''.join(chips)+'</nav>' if chips else '')+'</section>'+''.join(sections),'list'))
+        # Subject pages: every indexed unit by grade; unpublished units render as inert cards.
+        # History always has its shelf; another subject gets one once it has a published book.
+        cards=[]
+        for shelf in shelves.values():
+            live_books={b:i for b,i in published.items() if i['subject']==shelf['subject']}
+            sections,chips=[],[]
+            total=0
+            for grade in shelf['grades']:
+                slug,label=GRADES[grade['key']]
+                live=sum(unit['sr'] in live_books for unit in grade['units'])
+                total+=len(grade['units'])
+                chips.append('<a href="#'+slug+'">'+label+'</a>')
+                sections.append('<section class="grade" id="'+slug+'"><header class="grade__head"><h2>'+label+'</h2>'
+                                '<p>已上線 '+str(live)+' / '+str(len(grade['units']))+' 本</p></header><div class="shelf">'
+                                +''.join(book_card(unit,live_books.get(unit['sr'])) for unit in grade['units'])+'</div></section>')
+            if shelf['extra']:
+                total+=len(shelf['extra'])
+                sections.append('<section class="grade" id="more"><header class="grade__head"><h2>其他讀本</h2></header><div class="shelf">'
+                                +''.join(book_card(unit,live_books[unit['sr']]) for unit in shelf['extra'])+'</div></section>')
+            text=('<div class="subject__text"><p class="eyebrow">'+shelf['eyebrow']+'</p><h2>'+shelf['name']+'</h2><p>'+shelf['blurb']+'</p>')
+            if shelf['subject']!=ledger_lib.HISTORY and not live_books:
+                cards.append('<div class="subject subject--'+shelf['css']+' is-disabled" aria-disabled="true">'+text
+                             +'<p class="subject__meta">插圖重繪製作中</p><span class="subject__cta">即將推出</span></div></div>')
+                continue
+            folder=out/shelf['route'].strip('/')
+            folder.mkdir()
+            (folder/'index.html').write_text(page(shelf['name']+'｜'+SITE_NAME,
+                '<section class="hero hero--subject"><p class="crumbs"><a href="/">首頁</a><span>›</span><b>'+shelf['name']+'</b></p>'
+                '<p class="eyebrow">'+shelf['eyebrow']+'</p><h1>'+shelf['name']+'</h1>'
+                '<p class="lede">'+shelf['lede']+'</p>'
+                +('<nav class="chips" aria-label="快速跳到年級"><span class="chips__label">快速跳到</span>'+''.join(chips)+'</nav>' if chips else '')+'</section>'+''.join(sections),'list'))
+            covers=''.join('<img loading="lazy" src="'+info['cover']+'" alt="">' for _,info in sorted(live_books.items())[:8] if info['cover'])
+            cards.append('<a class="subject subject--'+shelf['css']+'" href="'+shelf['route']+'">'+text
+                         +'<p class="subject__meta">已上線 '+str(len(live_books))+' 本'+('｜共 '+str(total)+' 本' if total else '')+'</p>'
+                         '<span class="subject__cta">進入書架 →</span></div><div class="subject__art" aria-hidden="true">'+covers+'</div></a>')
 
         label=SITE_NAME+('｜本機預覽' if preview_manifest else '')
-        covers=''.join('<img loading="lazy" src="'+info['cover']+'" alt="">' for _,info in sorted(published.items())[:8])
         (out/'index.html').write_text(page(label,
             '<section class="hero hero--home"><p class="eyebrow">Core Knowledge Curriculum Series</p><h1>'+label+'</h1>'
             '<p class="lede">'+TAGLINE+'</p></section>'
-            '<section class="subjects" aria-label="學科">'
-            '<a class="subject subject--history" href="'+HISTORY_ROUTE+'"><div class="subject__text"><p class="eyebrow">History &amp; Geography</p>'
-            '<h2>歷史與地理</h2><p>古文明、世界地理與美國歷史，幼兒園至八年級。</p>'
-            '<p class="subject__meta">已上線 '+str(len(published))+' 本'+('｜共 '+str(total)+' 本' if total else '')+'</p>'
-            '<span class="subject__cta">進入書架 →</span></div><div class="subject__art" aria-hidden="true">'+covers+'</div></a>'
-            '<div class="subject subject--science is-disabled" aria-disabled="true"><div class="subject__text"><p class="eyebrow">Science</p>'
-            '<h2>科學</h2><p>物理、生命、地球與太空科學。</p><p class="subject__meta">插圖重繪製作中</p>'
-            '<span class="subject__cta">即將推出</span></div></div></section>','home'))
+            '<section class="subjects" aria-label="學科">'+''.join(cards)+'</section>','home'))
         (out/LICENSE_ROUTE.strip('/')).mkdir()
         (out/LICENSE_ROUTE.strip('/')/'index.html').write_text(page('版權宣告｜'+SITE_NAME,LICENSE_BODY,'list'))
         (out/'404.html').write_text(page('找不到頁面','<section class="hero"><h1>找不到頁面</h1><p class="lede"><a href="/">返回首頁</a></p></section>','list'))

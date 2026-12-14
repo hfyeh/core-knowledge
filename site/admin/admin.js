@@ -305,6 +305,7 @@ async function save(text, confirmDrop) {
 }
 
 // ---------- Image notes ----------
+const SLOT_KIND = {image_link: '（連結）', svg: '（圖解）', photo: '（照片）', comic: '（漫畫）', lab: '（互動實驗）'};
 function drawImages(tab) {
   const draft = draftRound();
   const draftBySlot = Object.fromEntries((draft?.notes || []).filter(n => n.slot_id).map(n => [n.slot_id, n]));
@@ -329,7 +330,7 @@ function drawImages(tab) {
       return `<div class="slot ${d ? 'has-note' : ''}" data-slot="${esc(s.slot_id)}">
         <img loading="lazy" src="${esc(s.url)}" alt="${esc(s.alt)}">
         <div class="body">
-          <div class="cap">${esc(s.slot_id)}${s.kind === 'image_link' ? '（連結）' : ''}・${esc(s.alt).slice(0, 80)}</div>
+          <div class="cap">${esc(s.slot_id)}${SLOT_KIND[s.kind] || ''}・${esc(s.alt).slice(0, 80)}</div>
           <textarea placeholder="例如：右下方的物件要移除" ${off}>${esc(d?.text || '')}</textarea>
           <label><input type="checkbox" ${d?.redraw ? 'checked' : ''} ${off}> 整張重畫</label>
           ${past.length ? `<ul class="history">${past.map(n => `<li><span class="status-${n.status}">${statusLabel[n.status]}</span> ${esc(n.text)}${n.result?.message ? '：' + esc(n.result.message) : ''}</li>`).join('')}</ul>` : ''}

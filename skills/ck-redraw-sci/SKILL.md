@@ -7,7 +7,7 @@ description: Use when the user asks to design, generate, or refine the visuals o
 
 為 `Science/` 單元規劃並整合教學素材：**SVG 圖解與動圖（ck-svg）＋ 互動實驗室（ck-lab）＋ 公有領域照片（cc-photo）**。本 skill 決定每段課文配什麼、列出素材規劃表、分派給三個 skill，最後整合進書並推進狀態；它自己不畫圖。
 
-目前 `docs/books.json` 中科學讀本最高可推進至 **`review`（待審核）**，暫不開放 `approved`／`published` 進入公開網站。試作草稿與評比頁可先放在已忽略的 `.science-pilot/<unit-slug>/`，定稿後應**整合進書本目錄並將書本狀態推進為 `review`**（但是否執行 `git commit` 視使用者指示而定，不得修改 `scripts/build_site.py` 或私自發布）。
+科學讀本的狀態流程與歷史與地理相同：本 skill 把書推進到 **`review`（待審核）**；之後由使用者在管理頁「通過」→ `approved`、「發布」→ `published`（只有 `published` 的書會上公開網站的「科學」書架），或按「修改」交給 ck-revise、按「重繪」送回本 skill。本 skill **不得**把書設為 `approved`／`published`。試作草稿與評比頁可先放在已忽略的 `.science-pilot/<unit-slug>/`，定稿後應**整合進書本目錄並將書本狀態推進為 `review`**（是否執行 `git commit` 視使用者指示而定）。發布前書中不能留有未完成的註記（`<!-- figure -->`、`<!-- svg|photo|lab…: -->`），管理頁會擋下發布。
 
 ---
 
@@ -18,6 +18,8 @@ description: Use when the user asks to design, generate, or refine the visuals o
 ```sh
 python3 scripts/books.py list --subject Science --type "Student Reader" --state translated
 ```
+
+**重繪的書優先**：狀態 `translated` 且 `docs/books.json` 中該書有 `"redraw_requested": true`，表示使用者在管理頁按了「重繪」。這種書要**依正文整本重新規劃素材**：沿用的素材逐一重新評估，不合適的換掉或刪掉（刪掉的檔案留在 Git 歷史），做完一樣推進到 `review`（轉換時會自動清掉 `redraw_requested`）。
 
 **先挑 Grade 3、Grade 4**，兩個年級都做完才輪到其他年級。同一年級內依檔名順序（`ScienceInAction` 在前，再 `U1`、`U2`…）。一次只做一本；做完回報下一本是哪本，不要接著開始。
 
