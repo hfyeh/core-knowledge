@@ -150,7 +150,7 @@ class SiteTests(unittest.TestCase):
         self.builder.build(self.root,out)
         book=next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text())
         route='/'+book.parent.relative_to(out).as_posix()+'/'
-        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師手冊<','>實驗</a>','>圖庫</a>']]
+        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師手冊<','>圖庫</a>','>實驗</a>']]
         self.assertEqual(tabs,sorted(tabs))
         labs=(book.parent/'labs/index.html').read_text()
         self.assertEqual(labs.count('<ck-lab'),2)

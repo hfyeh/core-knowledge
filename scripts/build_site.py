@@ -265,14 +265,13 @@ def render_markdown(text, rewrite):
 
 
 def book_header(title, crumb, route, active, has_guide, has_labs=None):
-    """Breadcrumb plus the per-book tabs: student reader, teacher guide, labs (Science only), gallery.
+    """Breadcrumb plus the per-book tabs: student reader, teacher guide, gallery, labs (Science only).
 
     has_labs None leaves the labs tab out (History); False shows it disabled.
     """
-    entries=[('sr','學生讀本',route,True),('tg','教師手冊',route+'tg/',has_guide)]
+    entries=[('sr','學生讀本',route,True),('tg','教師手冊',route+'tg/',has_guide),('gallery','圖庫',route+'gallery/',True)]
     if has_labs is not None:
         entries.append(('labs','實驗',route+'labs/',has_labs))
-    entries.append(('gallery','圖庫',route+'gallery/',True))
     tabs=[]
     for key,label,target,enabled in entries:
         if not enabled:
