@@ -1,4 +1,4 @@
-# 行動中的科學：珀兒、丹與肯德瑞克 (Science in Action: Pearl, Dan, & Kendrick)
+# 科學動起來：珀兒、丹與肯德瑞克 (Science in Action: Pearl, Dan, & Kendrick)
 
 ![在滿天星斗的夜空下，大家用望遠鏡觀察星星](images/ScienceInAction/cover-night-sky.jpg)
 

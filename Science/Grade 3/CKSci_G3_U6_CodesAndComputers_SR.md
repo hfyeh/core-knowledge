@@ -1,4 +1,4 @@
-# 代碼與電腦 (Codes and Computers)
+# 程式碼與電腦 (Codes and Computers)
 
 ![白色的人形機器人](images/U6_CodesAndComputers/cover-robot-toy.jpg)
 
