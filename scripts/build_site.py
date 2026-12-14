@@ -55,7 +55,7 @@ SCIENCE_ROUTE = '/science/'
 # One shelf per subject: its folder (with INDEX.md), route and home-page card text.
 SHELVES = [
     {'subject': ledger_lib.HISTORY, 'dir': HISTORY_DIR, 'route': HISTORY_ROUTE, 'css': 'history', 'name': '歷史與地理',
-     'eyebrow': 'History &amp; Geography', 'blurb': '古文明、世界地理與美國歷史，幼兒園至八年級。',
+     'eyebrow': 'History &amp; Geography', 'blurb': '古文明、世界地理與美國歷史。',
      'lede': '從幼兒園到八年級，依單元順序排列的學生讀本、教師手冊與重繪插圖圖庫。'},
     {'subject': 'Science', 'dir': SCIENCE_DIR, 'route': SCIENCE_ROUTE, 'css': 'science', 'name': '科學',
      'eyebrow': 'Science', 'blurb': '物理、生命、地球與太空科學。',
