@@ -127,8 +127,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<a class="subject subject--science" href="/science/">',home)
         shelf=(out/'science/index.html').read_text()
         self.assertIn('id="g3"',shelf)
-        self.assertIn('科學單元',shelf)
-        self.assertIn('<h3>製作中單元</h3>',shelf)
+        self.assertIn('科學讀本',shelf)
+        self.assertIn('<h3>製作中單元</h3>',shelf)  # no Markdown yet: the index title stands in
         page=(out/'books/x-sr/index.html').read_text() if (out/'books/x-sr').exists() else next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text()).read_text()
         self.assertIn('href="/science/"',page)
         self.assertNotIn('images/X/',page)
@@ -142,6 +142,20 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(self.builder.build(self.root,out)['books'],1)
         self.assertIn('<div class="subject subject--science is-disabled" aria-disabled="true">',(out/'index.html').read_text())
         self.assertFalse((out/'science').exists())
+
+    def test_titles_come_from_the_book_heading_not_the_index(self):
+        self.science_book()
+        (self.root/'Science/Grade 3/Y_SR.md').write_text('# 製作中的真正書名\n')
+        out=self.root/'dist'
+        self.builder.build(self.root,out)
+        shelf=(out/'science/index.html').read_text()
+        self.assertIn('科學讀本',shelf)
+        self.assertIn('製作中的真正書名',shelf)
+        self.assertNotIn('科學單元',shelf)
+        self.assertNotIn('製作中單元',shelf)
+        book=next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text())
+        for path in (book,book.parent/'gallery/index.html'):
+            self.assertNotIn('科學單元',path.read_text())
 
     def test_published_science_book_cannot_publish_other_repo_files(self):
         for ref in ('../../docs/books.json','../../History%20%26%20Geography/secret.png'):

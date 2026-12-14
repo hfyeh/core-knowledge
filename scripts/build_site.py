@@ -275,6 +275,20 @@ def book_card(unit, info):
             '<p class="book__links"><a href="'+route+'">學生讀本</a>'+guide+'<a href="'+route+'gallery/">圖庫</a></p></div></article>')
 
 
+def book_title(root, book):
+    """The first `# ` heading of a book's Markdown, or None when the file or heading is missing."""
+    if not book:
+        return None
+    try:
+        path=local(root,book)
+    except ValueError:
+        return None
+    if not path.is_file():
+        return None
+    heading=re.search(r'^#\s+(.+)',path.read_text(encoding='utf-8'),re.M)
+    return heading[1].strip() if heading else None
+
+
 def science_items(root, book):
     """A Science book's pictures in text order (labs excluded), as (file, label); refuse open asset notes."""
     text=local(root,book).read_text()
@@ -326,6 +340,11 @@ def build(root,output,preview_manifest=None):
                 records.append((book,state['subject'],None))
     records.sort(key=lambda r:r[0])
     shelves={shelf['subject']:dict(shelf,grades=catalog(root,shelf['dir']),extra=[]) for shelf in SHELVES}
+    # The book's own `# ` heading is its title everywhere on the site; the index title is only a fallback.
+    for shelf in shelves.values():
+        for grade in shelf['grades']:
+            for unit in grade['units']:
+                unit['title']=book_title(root,unit['sr']) or unit['title']
     placement={}
     for shelf in shelves.values():
         placement.update({unit['sr']:(shelf,grade,unit) for grade in shelf['grades'] for unit in grade['units']})
