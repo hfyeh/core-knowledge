@@ -132,8 +132,10 @@ class SiteTests(unittest.TestCase):
         page=(out/'books/x-sr/index.html').read_text() if (out/'books/x-sr').exists() else next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text()).read_text()
         self.assertIn('href="/science/"',page)
         self.assertNotIn('images/X/',page)
-        gallery=next(p for p in (out/'books').glob('*/gallery/index.html') if '科學' in p.read_text()).read_text()
-        self.assertEqual(gallery.count('<figure>'),2)
+        science_route=next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text()).parent
+        self.assertFalse((science_route/'gallery').exists())
+        self.assertNotIn('圖庫',page+shelf)
+        self.assertIn('labs/">實驗</a>',shelf)
         self.assertNotIn('Science',(out/'history-geography/index.html').read_text())
 
     def test_science_book_not_published_keeps_the_card_disabled(self):
@@ -144,16 +146,22 @@ class SiteTests(unittest.TestCase):
         self.assertFalse((out/'science').exists())
 
     def test_science_book_has_a_labs_tab_with_every_lab(self):
-        self.science_book(extra='\n## 第二章\n\n<ck-lab src="images/X/labs/l.js" poster="images/X/labs/l.webp" title="第二個實驗"></ck-lab>\n')
+        self.science_book(extra='\n## 第二章\n\n<ck-lab src="images/X/labs/l.js" poster="images/X/labs/l.webp" title="第二個實驗"></ck-lab>\n'
+                          '\n![齒輪轉動](images/X/gears.svg)\n*圖 2.1：齒輪互相帶動。*\n')
+        (self.root/'Science/Grade 3/images/X/gears.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"><style>@keyframes s{to{transform:rotate(1turn)}}</style></svg>')
         (self.root/'Science/Grade 3/X_SR.md').write_text((self.root/'Science/Grade 3/X_SR.md').read_text().replace('# 科學讀本\n','# 科學讀本\n\n## 第一章\n',1))
         out=self.root/'dist'
         self.builder.build(self.root,out)
         book=next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text())
         route='/'+book.parent.relative_to(out).as_posix()+'/'
-        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師手冊<','>圖庫</a>','>實驗</a>']]
+        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師手冊<','>實驗</a>']]
         self.assertEqual(tabs,sorted(tabs))
+        self.assertNotIn('圖庫',book.read_text())
         labs=(book.parent/'labs/index.html').read_text()
         self.assertEqual(labs.count('<ck-lab'),2)
+        self.assertEqual(labs.count('<img'),1)  # the animation, not the static diagram
+        self.assertIn('圖 2.1：齒輪互相帶動。',labs)
+        self.assertLess(labs.index('第二個實驗'),labs.index('齒輪互相帶動'))
         self.assertIn('/lab-core.js',labs)
         self.assertNotIn('images/X/',labs)
         self.assertIn('href="'+route+'#第一章"',labs)
@@ -184,7 +192,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('科學單元',shelf)
         self.assertNotIn('製作中單元',shelf)
         book=next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text())
-        for path in (book,book.parent/'gallery/index.html'):
+        for path in (book,book.parent/'labs/index.html'):
             self.assertNotIn('科學單元',path.read_text())
 
     def test_published_science_book_cannot_publish_other_repo_files(self):

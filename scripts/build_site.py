@@ -240,20 +240,35 @@ def check_site(out):
     return len(files)
 
 
-LAB_OR_HEADING = re.compile(r'<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>|<ck-lab\b[^>]*>.*?</ck-lab>', re.S)
+LAB_OR_HEADING = re.compile(r'<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>|<ck-lab\b[^>]*>.*?</ck-lab>'
+                            r'|<p><img\b[^>]*\bsrc="([^"]+)"[^>]*>(?:\s*<em>.*?</em>)?\s*</p>(?:\s*<p><em>.*?</em></p>)?', re.S)
+ANIMATED_SVG = re.compile(rb'@keyframes|<animate')
 
 
-def labs_section(book_html, route):
-    """Every <ck-lab> of a rendered book, each under the section heading it sits in, linking back to it."""
-    parts, heading = [], None
+def is_animated_svg(path):
+    return path.suffix.lower()=='.svg' and bool(ANIMATED_SVG.search(path.read_bytes()))
+
+
+def labs_section(book_html, route, animations=frozenset()):
+    """Every <ck-lab> and animated diagram (by published URL) of a rendered book, in order, grouped under the
+    section heading they sit in, each group linking back to that section."""
+    groups, heading = [], None
     for match in LAB_OR_HEADING.finditer(book_html):
         if match[1]:
             heading = (match[2], re.sub(r'<[^>]+>', '', match[3]).strip())
             continue
+        if match[4] is not None and match[4] not in animations:
+            continue
+        if groups and groups[-1][0] == heading:
+            groups[-1][1].append(match[0])
+        else:
+            groups.append((heading, [match[0]]))
+    parts = []
+    for heading, items in groups:
         title = '<h2>'+heading[1]+'</h2>' if heading else ''
         back = ('<p class="lab-back"><a href="'+route+'#'+html.escape(heading[0], quote=True)+'">在讀本中閱讀這一段 →</a></p>'
                 if heading else '')
-        parts.append('<section class="lab-entry">'+title+match[0]+back+'</section>')
+        parts.append('<section class="lab-entry">'+title+''.join('<div class="lab-item">'+item+'</div>' for item in items)+back+'</section>')
     return parts
 
 
@@ -265,12 +280,14 @@ def render_markdown(text, rewrite):
 
 
 def book_header(title, crumb, route, active, has_guide, has_labs=None):
-    """Breadcrumb plus the per-book tabs: student reader, teacher guide, gallery, labs (Science only).
+    """Breadcrumb plus the per-book tabs: student reader, teacher guide, then gallery (History) or labs (Science).
 
-    has_labs None leaves the labs tab out (History); False shows it disabled.
+    has_labs None means a History book (gallery tab); otherwise the labs tab, disabled when False.
     """
-    entries=[('sr','學生讀本',route,True),('tg','教師手冊',route+'tg/',has_guide),('gallery','圖庫',route+'gallery/',True)]
-    if has_labs is not None:
+    entries=[('sr','學生讀本',route,True),('tg','教師手冊',route+'tg/',has_guide)]
+    if has_labs is None:
+        entries.append(('gallery','圖庫',route+'gallery/',True))
+    else:
         entries.append(('labs','實驗',route+'labs/',has_labs))
     tabs=[]
     for key,label,target,enabled in entries:
@@ -293,9 +310,15 @@ def book_card(unit, info):
     route=info['route']
     guide='<a href="'+route+'tg/">教師手冊</a>' if info['guide'] else '<span class="is-disabled" aria-disabled="true">教師手冊</span>'
     cover='<img loading="lazy" src="'+info['cover']+'" alt="">' if info.get('cover') else ''
+    if info.get('labs') is None:
+        last='<a href="'+route+'gallery/">圖庫</a>'
+    elif info['labs']:
+        last='<a href="'+route+'labs/">實驗</a>'
+    else:
+        last='<span class="is-disabled" aria-disabled="true">實驗</span>'
     return ('<article class="book"><a class="book__cover" href="'+route+'" tabindex="-1" aria-hidden="true">'+cover+'</a>'
             '<div class="book__body"><p class="book__unit">'+unit_label+'</p><h3><a href="'+route+'">'+title+'</a></h3>'
-            '<p class="book__links"><a href="'+route+'">學生讀本</a>'+guide+'<a href="'+route+'gallery/">圖庫</a></p></div></article>')
+            '<p class="book__links"><a href="'+route+'">學生讀本</a>'+guide+last+'</p></div></article>')
 
 
 def book_title(root, book):
@@ -446,20 +469,26 @@ def build(root,output,preview_manifest=None):
                 crumb+='<span>›</span><a href="'+shelf['route']+'#'+slug+'">'+label+'</a>'
             guide=unit['tg'] if unit['tg'] in guides else None
             book_html=render_markdown(text,rewrite)
-            labs=labs_section(book_html,route) if subject!=ledger_lib.HISTORY else None
+            animations={url for path,url in asset_urls.items() if path.suffix.lower()=='.svg' and is_animated_svg(path)}
+            labs=labs_section(book_html,route,animations) if subject!=ledger_lib.HISTORY else None
             header=functools.partial(book_header,unit['title'],crumb,route,has_guide=bool(guide),
                                      has_labs=None if labs is None else bool(labs))
             (folder/'index.html').write_text(page(title,header(active='sr')+'<article class="prose">'+book_html+'</article>'))
             if labs:
                 (folder/'labs').mkdir()
                 (folder/'labs/index.html').write_text(page(title+'｜實驗',header(active='labs')+'<article class="prose prose--labs"><h1>'
-                    +html.escape(unit['title'])+'｜實驗</h1><p class="lede">全書 '+str(len(labs))+' 個互動實驗，動手試試看。</p>'+''.join(labs)+'</article>'))
+                    +html.escape(unit['title'])+'｜實驗</h1><p class="lede">全書的互動實驗與動態圖解，動手試試看。</p>'+''.join(labs)+'</article>'))
             if guide:
                 guide_text=local(root,guide).read_text()
                 guide_heading=re.search(r'^#\s+(.+)',guide_text,re.M)
                 guide_title=guide_heading[1].strip() if guide_heading else unit['title']+'｜教師手冊'
                 (folder/'tg').mkdir()
                 (folder/'tg/index.html').write_text(page(guide_title,header(active='tg')+'<article class="prose prose--guide">'+render_markdown(guide_text,functools.partial(rewrite,document=guide))+'</article>'))
+            if labs is not None:  # Science: the labs tab replaces the gallery
+                published[book]={'route':route,'guide':bool(guide),'subject':subject,'labs':bool(labs),
+                                 'cover':asset_urls[items[0][0]] if items else None}
+                count+=len(items)
+                continue
             (folder/'gallery').mkdir()
             (folder/'gallery/index.html').write_text(page(title+'｜圖庫',header(active='gallery')+'<section class="gallery"><h1>'+html.escape(unit['title'])+'｜圖庫</h1><p class="lede">全書 '+str(len(cards))+' 個插圖位置，點擊開啟幻燈片。</p><div class="grid" data-slideshow>'+''.join(cards)+'</div></section>'+SLIDESHOW))
             published[book]={'route':route,'guide':bool(guide),'subject':subject,'cover':asset_urls[items[0][0]] if items else None}

@@ -20,7 +20,7 @@ npm run dev        # build dist/ with scripts/build_site.py, then `wrangler dev`
 
 Python Markdown 使用 tables、footnotes、toc 與中文 slug。圖片依內容 hash 命名並去重，連結轉成網站路徑。任何缺圖、校驗不符、站內失效連結／錨點、超過 Pages 上限的資產都讓建置失敗，保留前一次成功的本機輸出。
 
-科學讀本的分頁在「圖庫」後面多一個「實驗」（`/books/<id>/labs/`）：依書中順序列出全部 `<ck-lab>`，每個放在它所屬章節的標題下，並附「在讀本中閱讀這一段」連回讀本；書中沒有 lab 時分頁顯示為不可點擊。歷史與地理沒有這個分頁。
+科學讀本沒有「圖庫」，改成「實驗」分頁（`/books/<id>/labs/`，書架卡片下方的連結也一樣）：依書中順序列出全部 `<ck-lab>` 與 SVG 動圖（含 `@keyframes` 或 `<animate` 的 SVG，連同圖說），依所屬章節分組，每組附「在讀本中閱讀這一段」連回讀本；書中沒有 lab 也沒有動圖時分頁顯示為不可點擊。歷史與地理維持「圖庫」。
 
 書名一律取自該書 Markdown 的第一個 `# ` 標題（書架卡片、麵包屑、圖庫標題都是），`INDEX.md` 的單元名稱只在書還沒有 Markdown 時代用；改書名只要改書的標題，下次建置自動一致。
 
