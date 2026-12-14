@@ -53,5 +53,22 @@ class AdminServerLabTests(unittest.TestCase):
                 server.server_close()
 
 
+class AdminServerSendTests(unittest.TestCase):
+    def test_client_hanging_up_mid_reply_is_ignored(self):
+        class Gone:
+            def write(self, _):
+                raise BrokenPipeError(32, 'Broken pipe')
+
+        handler = admin_server.Handler.__new__(admin_server.Handler)
+        handler.wfile = Gone()
+        handler.request_version = 'HTTP/1.1'
+        handler.requestline = 'GET /api/books HTTP/1.1'
+        handler.command, handler.path = 'GET', '/api/books'
+        handler.client_address = ('127.0.0.1', 0)
+        handler.log_message = lambda *a: None
+        handler.send(200, {'ok': True})  # must not raise
+        self.assertTrue(handler.close_connection)
+
+
 if __name__ == '__main__':
     unittest.main()

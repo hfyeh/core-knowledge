@@ -108,12 +108,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def send(self, status, body, kind='application/json; charset=utf-8'):
         data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
-        self.send_response(status)
-        self.send_header('Content-Type', kind)
-        self.send_header('Content-Length', str(len(data)))
-        self.send_header('Cache-Control', 'no-store')
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.send_response(status)
+            self.send_header('Content-Type', kind)
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            # The browser left (reload or navigation) before the reply was sent; nothing to answer.
+            self.close_connection = True
 
     def book_param(self, value):
         if not value or value not in ledger_lib.load(self.root)['books']:
