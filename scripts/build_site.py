@@ -240,6 +240,23 @@ def check_site(out):
     return len(files)
 
 
+LAB_OR_HEADING = re.compile(r'<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>|<ck-lab\b[^>]*>.*?</ck-lab>', re.S)
+
+
+def labs_section(book_html, route):
+    """Every <ck-lab> of a rendered book, each under the section heading it sits in, linking back to it."""
+    parts, heading = [], None
+    for match in LAB_OR_HEADING.finditer(book_html):
+        if match[1]:
+            heading = (match[2], re.sub(r'<[^>]+>', '', match[3]).strip())
+            continue
+        title = '<h2>'+heading[1]+'</h2>' if heading else ''
+        back = ('<p class="lab-back"><a href="'+route+'#'+html.escape(heading[0], quote=True)+'">在讀本中閱讀這一段 →</a></p>'
+                if heading else '')
+        parts.append('<section class="lab-entry">'+title+match[0]+back+'</section>')
+    return parts
+
+
 def render_markdown(text, rewrite):
     body=markdown.markdown(text,extensions=['tables','footnotes','toc'],extension_configs={'toc':{'slugify':slugify_unicode}})
     renderer=Rewrite(rewrite)
@@ -247,10 +264,17 @@ def render_markdown(text, rewrite):
     return ''.join(renderer.parts)
 
 
-def book_header(title, crumb, route, active, has_guide):
-    """Breadcrumb plus the per-book tabs: student reader, teacher guide, gallery."""
+def book_header(title, crumb, route, active, has_guide, has_labs=None):
+    """Breadcrumb plus the per-book tabs: student reader, teacher guide, labs (Science only), gallery.
+
+    has_labs None leaves the labs tab out (History); False shows it disabled.
+    """
+    entries=[('sr','學生讀本',route,True),('tg','教師手冊',route+'tg/',has_guide)]
+    if has_labs is not None:
+        entries.append(('labs','實驗',route+'labs/',has_labs))
+    entries.append(('gallery','圖庫',route+'gallery/',True))
     tabs=[]
-    for key,label,target,enabled in [('sr','學生讀本',route,True),('tg','教師手冊',route+'tg/',has_guide),('gallery','圖庫',route+'gallery/',True)]:
+    for key,label,target,enabled in entries:
         if not enabled:
             tabs.append('<span class="is-disabled" aria-disabled="true">'+label+'</span>')
         elif key==active:
@@ -422,8 +446,15 @@ def build(root,output,preview_manifest=None):
                 slug,label=GRADES[grade['key']]
                 crumb+='<span>›</span><a href="'+shelf['route']+'#'+slug+'">'+label+'</a>'
             guide=unit['tg'] if unit['tg'] in guides else None
-            header=functools.partial(book_header,unit['title'],crumb,route,has_guide=bool(guide))
-            (folder/'index.html').write_text(page(title,header(active='sr')+'<article class="prose">'+render_markdown(text,rewrite)+'</article>'))
+            book_html=render_markdown(text,rewrite)
+            labs=labs_section(book_html,route) if subject!=ledger_lib.HISTORY else None
+            header=functools.partial(book_header,unit['title'],crumb,route,has_guide=bool(guide),
+                                     has_labs=None if labs is None else bool(labs))
+            (folder/'index.html').write_text(page(title,header(active='sr')+'<article class="prose">'+book_html+'</article>'))
+            if labs:
+                (folder/'labs').mkdir()
+                (folder/'labs/index.html').write_text(page(title+'｜實驗',header(active='labs')+'<article class="prose prose--labs"><h1>'
+                    +html.escape(unit['title'])+'｜實驗</h1><p class="lede">全書 '+str(len(labs))+' 個互動實驗，動手試試看。</p>'+''.join(labs)+'</article>'))
             if guide:
                 guide_text=local(root,guide).read_text()
                 guide_heading=re.search(r'^#\s+(.+)',guide_text,re.M)

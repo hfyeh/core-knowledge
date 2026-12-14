@@ -277,3 +277,8 @@ figcaption b { color: var(--accent-ink); font-family: var(--serif); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Science labs tab: one entry per lab, under its section heading */
+.lab-entry { margin-top: 48px; }
+.lab-entry:first-of-type { margin-top: 24px; }
+.lab-back { margin-top: 12px; font-size: .95rem; }

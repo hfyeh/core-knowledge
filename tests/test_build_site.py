@@ -143,6 +143,36 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<div class="subject subject--science is-disabled" aria-disabled="true">',(out/'index.html').read_text())
         self.assertFalse((out/'science').exists())
 
+    def test_science_book_has_a_labs_tab_with_every_lab(self):
+        self.science_book(extra='\n## 第二章\n\n<ck-lab src="images/X/labs/l.js" poster="images/X/labs/l.webp" title="第二個實驗"></ck-lab>\n')
+        (self.root/'Science/Grade 3/X_SR.md').write_text((self.root/'Science/Grade 3/X_SR.md').read_text().replace('# 科學讀本\n','# 科學讀本\n\n## 第一章\n',1))
+        out=self.root/'dist'
+        self.builder.build(self.root,out)
+        book=next(p for p in (out/'books').glob('*/index.html') if '科學讀本' in p.read_text())
+        route='/'+book.parent.relative_to(out).as_posix()+'/'
+        tabs=[book.read_text().index(label) for label in ['>學生讀本</a>','>教師手冊<','>實驗</a>','>圖庫</a>']]
+        self.assertEqual(tabs,sorted(tabs))
+        labs=(book.parent/'labs/index.html').read_text()
+        self.assertEqual(labs.count('<ck-lab'),2)
+        self.assertIn('/lab-core.js',labs)
+        self.assertNotIn('images/X/',labs)
+        self.assertIn('href="'+route+'#第一章"',labs)
+        self.assertIn('href="'+route+'#第二章"',labs)
+        self.assertIn('aria-current="page" href="'+route+'labs/">實驗</a>',labs)
+
+    def test_labs_tab_is_disabled_without_labs_and_absent_for_history(self):
+        self.science_book()
+        path=self.root/'Science/Grade 3/X_SR.md'
+        path.write_text(path.read_text().split('<ck-lab')[0])
+        out=self.root/'dist'
+        self.builder.build(self.root,out)
+        pages={p.read_text() for p in (out/'books').glob('*/index.html')}
+        science=next(t for t in pages if '科學讀本' in t)
+        history=next(t for t in pages if '科學讀本' not in t)
+        self.assertIn('<span class="is-disabled" aria-disabled="true">實驗</span>',science)
+        self.assertNotIn('實驗',history)
+        self.assertFalse(any((out/'books').glob('*/labs')))
+
     def test_titles_come_from_the_book_heading_not_the_index(self):
         self.science_book()
         (self.root/'Science/Grade 3/Y_SR.md').write_text('# 製作中的真正書名\n')
