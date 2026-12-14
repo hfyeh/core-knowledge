@@ -44,6 +44,7 @@ description: Use when a Core Knowledge book needs a new or revised interactive <
 - **代號**：`A<n>_<英文短名>`，n 接著工作區裡最大的號碼，短名由你依內容取，同一單元內不重複。
 - **書本圖片目錄**：`<Subject>/<Grade>/images/<Unit_Slug>/`，從書中既有的 `images/…` 路徑讀出。
 - **共用規格**：`briefs/_common_lab.md` 每個工作區一份，第一次從 [共用規格](references/lab-common.md) 填好 〔…〕 後存下，之後的 lab 沿用。
+- **`sources.json`**：書本圖片目錄裡隨書提交的小檔，每個 lab 一筆 `"labs/<id>.js": {"type": "lab", "chat": "<Gemini 對話網址>", "model": "…", "rounds": N, "local_patch": "<Gemini 之後的手改，一句話；沒有就 null>"}`。lab 的原始 HTML 不進版控。修改既有 lab 時先讀這裡的 `chat`，回原對話改，拿到新版後重做 `local_patch`；網址失效或對話太長變慢，就開新對話貼上 `src/<id>.html`（沒有的話用 `labs/<id>.js` 還原）和修改要求重做，再更新 `chat`、`rounds`。修正盡量請 Gemini 做，少手改。
 - **備份編號**：`source/<id>.rN.html` 的 N 取下一個沒用過的號碼，同時把 `manifest.json` 該 lab 的 `rounds` 加 1。
 
 ## 三、流程
@@ -57,7 +58,7 @@ description: Use when a Core Knowledge book needs a new or revised interactive <
    - `briefs/<id>.md`。
    - 工作區的 `briefs/_common_lab.md`。
    
-   一次只跑一個生成。把對話網址記進 `manifest.json`。
+   一次只跑一個生成。把對話網址記進 `manifest.json`，建置放進書時也寫進書本圖片目錄的 `sources.json`（見下）。
 4. **存檔**：存成 `src/<id>.html`，同時複製一份 `source/<id>.r0.html`。檢查三個標記（`data-lab-css`、`data-lab-html`、`data-lab-js`）都在、以 `</html>` 結束、有 `window.__labs`。
 5. **驗收**（見第五節）。如果 Gemini 的輸出被截斷（沒有 `</html>`），在同一對話要求精簡重寫（約 60 KB 以內）；連續兩次截斷，就刪減 brief 裡的視覺細節後再送。物理照 [物理審核](../ck-svg/references/physics-review.md) 逐項審；不合格的照 [Gemini 委派 §4](../ck-svg/references/gemini-extraction.md) 回同一個 Gemini 對話修正，修完重新整份驗收。小而明確的修正可以手改，在 `REVIEW.md` 記「手改」。每次修改前先備份 `source/<id>.rN.html`。
 6. **建置並放進書裡**：

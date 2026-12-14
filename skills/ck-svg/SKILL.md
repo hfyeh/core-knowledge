@@ -71,6 +71,13 @@ SVG 由 Gemini 透過 BrowserOS neo 畫；本 skill 負責寫請求、委派、�
    圖號照該章順序重新編號，不用「2.6b」。
 3. 刪掉處理完的註記。書本狀態由 ck-redraw-sci（或呼叫者）決定，本 skill 不改 `books.json`。
 4. 在 `REVIEW.md` 寫這一輪的改動與驗收結果。
+5. 在同一個圖片目錄的 `sources.json`（隨書提交）加或更新這張圖：
+   ```json
+   "<name>.svg": {"type": "svg", "chat": "https://gemini.google.com/app/<id>", "model": "Hydrogen 高", "rounds": 1, "local_patch": null}
+   ```
+   `local_patch` 用一句話寫 Gemini 之後在本機做的修改（例如「拿掉凍結線的 filter」），沒有就 `null`。修正盡量請 Gemini 做，讓對話裡的版本就是定稿。
+
+**修改既有的圖**：先讀 `sources.json` 的 `chat`，回那個對話改；拿到新版後重做 `local_patch` 寫的修改。網址失效（對話被刪）或對話太長變慢時，開新對話，貼上目前的 SVG 原文和修改要求重做，再更新 `chat`、`rounds`。
 
 ## 常見錯誤
 

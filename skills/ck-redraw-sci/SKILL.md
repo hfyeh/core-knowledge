@@ -11,6 +11,18 @@ description: Use when the user asks to design, generate, or refine the visuals o
 
 ---
 
+## 選書
+
+使用者沒指定書時，從學生讀本（`_SR.md`，不做教師手冊）中挑下一本狀態 `translated` 的書：
+
+```sh
+python3 scripts/books.py list --subject Science --type "Student Reader" --state translated
+```
+
+**先挑 Grade 3、Grade 4**，兩個年級都做完才輪到其他年級。同一年級內依檔名順序（`ScienceInAction` 在前，再 `U1`、`U2`…）。一次只做一本；做完回報下一本是哪本，不要接著開始。
+
+---
+
 ## 〇、書中的註記（管理頁「插入註記」按鈕會寫入）
 
 使用者在 Science 書的內文裡用 HTML 註解標出要新增或修改的素材。處理一本書的註記時，先 `grep -nE '<!-- (svg|photo|lab)(-fix|-anim)?:' <book>.md` 列出全部，再依類型分派：
