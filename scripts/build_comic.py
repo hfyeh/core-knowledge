@@ -4,8 +4,10 @@ The site shows images through <img>, which blocks external references and web
 fonts, so the raster is embedded as a data URI and the text uses system fonts.
 
 Usage: python3 scripts/build_comic.py <spec.json>...   (writes <spec>.svg)
+       python3 scripts/build_comic.py --sync <book.md>...   (copies edited alt-text dialogue into the specs)
 """
 import base64
+import difflib
 import json
 import math
 import re
@@ -124,7 +126,88 @@ def build_svg(spec: dict, base_dir: Path) -> str:
             f'{bubbles}</svg>\n')
 
 
+COMIC_IMAGE = re.compile(r'!\[漫畫：(.*?)\]\(([^)\s]*comics/[^)\s/]+)\.svg\)')
+QUOTE = re.compile(r'([^\s：「」　]+)：「(.*?)」')
+
+
+def _runs(bubbles: list[dict]) -> list[list[int]]:
+    """Indexes of consecutive bubbles by the same speaker; the alt text writes each run as one quote."""
+    runs: list[list[int]] = []
+    for i, b in enumerate(bubbles):
+        if runs and bubbles[runs[-1][-1]]['speaker'] == b['speaker']:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+    return runs
+
+
+def _split_like(old_parts: list[str], new: str) -> list[str]:
+    """Cut `new` where the old run was cut, mapping each old boundary through the edit."""
+    old = ''.join(old_parts)
+    ops = difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
+    cuts, pos = [], 0
+    for part in old_parts[:-1]:
+        pos += len(part)
+        for tag, i1, i2, j1, j2 in ops:
+            if i1 <= pos <= i2:
+                cuts.append(j1 + (pos - i1) if tag == 'equal' else (j2 if pos == i2 else j1))
+                break
+    cuts = [0] + cuts + [len(new)]
+    return [new[a:b] for a, b in zip(cuts, cuts[1:])]
+
+
+def sync_from_book(book: Path) -> dict:
+    """Copy the dialogue wording in the book's comic alt text into the bubble specs and rebuild changed SVGs.
+
+    Only wording changes are applied. When the speakers no longer line up with the bubbles (a line added,
+    removed or reassigned) the page is skipped and reported, since that needs new bubble boxes.
+    """
+    book = Path(book)
+    updated, skipped = [], []
+    for alt, ref in COMIC_IMAGE.findall(book.read_text(encoding='utf-8')):
+        spec_path = (book.parent / ref).with_suffix('.json')
+        page = spec_path.stem
+        if not spec_path.is_file():
+            continue
+        spec = json.loads(spec_path.read_text(encoding='utf-8'))
+        bubbles = spec.get('bubbles', [])
+        quotes = QUOTE.findall(alt)
+        runs = _runs(bubbles)
+        if [s for s, _ in quotes] != [bubbles[r[0]]['speaker'] for r in runs]:
+            if quotes or bubbles:
+                skipped.append({'page': page, 'reason': '說話者或對話框數量與圖說不一致，需要調整版面'})
+            continue
+        changed = False
+        for (_, text), run in zip(quotes, runs):
+            old_parts = [bubbles[i]['text'] for i in run]
+            if ''.join(old_parts) == text:
+                continue
+            parts = [text] if len(run) == 1 else _split_like(old_parts, text)
+            if any(not p for p in parts):
+                skipped.append({'page': page, 'reason': '改寫後無法分配到原本的對話框'})
+                changed = False
+                break
+            for i, p in zip(run, parts):
+                bubbles[i]['text'] = p
+            changed = True
+        if changed:
+            spec_path.write_text(_dump_spec(spec), encoding='utf-8')
+            spec_path.with_suffix('.svg').write_text(build_svg(spec, spec_path.parent), encoding='utf-8')
+            updated.append(page)
+    return {'updated': updated, 'skipped': skipped}
+
+
+def _dump_spec(spec: dict) -> str:
+    head = {k: v for k, v in spec.items() if k != 'bubbles'}
+    lines = ',\n'.join('  ' + json.dumps(b, ensure_ascii=False) for b in spec.get('bubbles', []))
+    return json.dumps(head, ensure_ascii=False)[:-1] + ',\n "bubbles": [\n' + lines + '\n ]}\n'
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ['--sync']:
+        for book in argv[1:]:
+            print(json.dumps(sync_from_book(Path(book)), ensure_ascii=False))
+        return 0
     for arg in argv:
         path = Path(arg)
         spec = json.loads(path.read_text(encoding='utf-8'))

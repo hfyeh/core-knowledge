@@ -280,13 +280,17 @@ function draftRound() { const r = current.reviews.rounds.at(-1); return r && !r.
 async function save(text, confirmDrop) {
   const box = app.querySelector('#confirm');
   try {
-    await api('/api/save', {path: current.book, text, confirm_drop: confirmDrop});
+    const saved = await api('/api/save', {path: current.book, text, confirm_drop: confirmDrop});
     if (pendingNewFigures.length) {
       const notes = [...(draftRound()?.notes || []), ...pendingNewFigures.map(n => ({...n, text: n.text || '（請填寫要畫的內容）'}))];
       await api('/api/notes', {path: current.book, notes});
       pendingNewFigures.length = 0;
     }
-    dirty = false; flash('已儲存');
+    const comics = saved?.comics || {updated: [], skipped: []};
+    const skipped = comics.skipped.map(s => `${s.page}（${s.reason}）`);
+    dirty = false;
+    flash('已儲存' + (comics.updated.length ? `，已更新漫畫對話：${comics.updated.join('、')}` : '')
+      + (skipped.length ? `；未更新：${skipped.join('、')}，請交給 agent 調整版面` : ''), skipped.length > 0);
     showBook(current.book, true);
   } catch (err) {
     if (err.data?.needs_confirmation) {

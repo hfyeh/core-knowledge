@@ -7,7 +7,8 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_comic import FONT_STACK, build_svg  # noqa: E402
+import json  # noqa: E402
+from build_comic import FONT_STACK, build_svg, sync_from_book  # noqa: E402
 
 SVG = '{http://www.w3.org/2000/svg}'
 PUNCT = '，。、？！」』）：；'
@@ -113,3 +114,55 @@ def test_latin_words_are_not_split():
 def test_latin_letters_count_as_narrow():
     from build_comic import wrap
     assert wrap('Rube Goldberg一二', 10) == ['Rube Goldberg一二']
+
+
+class SyncFromBookTests(unittest.TestCase):
+    """The book's comic alt text is the dialogue source; sync copies its wording into the bubble specs."""
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.comics = self.root / 'images/comics'
+        self.comics.mkdir(parents=True)
+        _png(self.comics / 'p.png')
+
+    def _page(self, name, bubbles):
+        spec = {'image': 'p.png', 'width': 1200, 'height': 900,
+                'bubbles': [{'speaker': s, 'text': t, 'box': [10, 10, 400, 120], 'tail': [50, 300]} for s, t in bubbles]}
+        (self.comics / f'{name}.json').write_text(json.dumps(spec, ensure_ascii=False), encoding='utf-8')
+
+    def _book(self, *alts):
+        body = '\n\n'.join(f'![漫畫：{alt}](images/comics/{name}.svg)' for name, alt in alts)
+        book = self.root / 'book.md'
+        book.write_text(body + '\n', encoding='utf-8')
+        return book
+
+    def _texts(self, name):
+        return [b['text'] for b in json.loads((self.comics / f'{name}.json').read_text(encoding='utf-8'))['bubbles']]
+
+    def test_changed_line_updates_bubble_and_svg(self):
+        self._page('p01', [('凱', '我懂你的心情。'), ('克里斯蒂安', '那我該怎麼辦？')])
+        book = self._book(('p01', '凱：「我懂你的心情。」　克里斯蒂安：「那我該怎麼解決呢？」'))
+        result = sync_from_book(book)
+        self.assertEqual(self._texts('p01'), ['我懂你的心情。', '那我該怎麼解決呢？'])
+        self.assertEqual(result['updated'], ['p01'])
+        self.assertIn('那我該怎麼解決呢？', (self.comics / 'p01.svg').read_text(encoding='utf-8'))
+
+    def test_one_quote_spanning_two_bubbles_keeps_the_split(self):
+        # The alt text joins consecutive bubbles of one speaker into a single quote.
+        self._page('p02', [('克里斯蒂安', '對啊，這樣擱著腿才舒服。'), ('克里斯蒂安', '我們去外面看看吧。')])
+        book = self._book(('p02', '克里斯蒂安：「對啊，這樣放腿才舒服。我們去外面看看吧。」'))
+        sync_from_book(book)
+        self.assertEqual(self._texts('p02'), ['對啊，這樣放腿才舒服。', '我們去外面看看吧。'])
+
+    def test_unchanged_page_is_not_rewritten(self):
+        self._page('p03', [('凱', '好。')])
+        book = self._book(('p03', '凱：「好。」'))
+        self.assertEqual(sync_from_book(book)['updated'], [])
+        self.assertFalse((self.comics / 'p03.svg').exists())
+
+    def test_different_speakers_are_skipped_not_guessed(self):
+        self._page('p04', [('凱', '好。')])
+        book = self._book(('p04', '凱：「好。」　克里斯蒂安：「新的一句。」'))
+        result = sync_from_book(book)
+        self.assertEqual(self._texts('p04'), ['好。'])
+        self.assertEqual([s['page'] for s in result['skipped']], ['p04'])

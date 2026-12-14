@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'skills/ck-redraw-hg/scripts'))
 import books as ledger_lib  # noqa: E402
+import build_comic  # noqa: E402
 import build_site  # noqa: E402
 import reviews  # noqa: E402
 from workflow import IMAGE_SUFFIXES, inventory, local, rebaseline  # noqa: E402
@@ -231,7 +232,9 @@ class Handler(BaseHTTPRequestHandler):
                 path.write_text(previous, encoding='utf-8')
             return self.send(409, {'error': '這次修改會刪除插圖位置', 'needs_confirmation': result['needs_confirmation']})
         reviews.sync_markers(self.root, book, text)
-        return self.send(200, {'saved': True, 'redraw': result})
+        # Comic dialogue lives in the image alt text; copy edited wording into the bubble SVGs.
+        comics = build_comic.sync_from_book(path)
+        return self.send(200, {'saved': True, 'redraw': result, 'comics': comics})
 
 
 def main():
