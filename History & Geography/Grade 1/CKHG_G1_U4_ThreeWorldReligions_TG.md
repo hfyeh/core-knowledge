@@ -274,11 +274,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 在課程朗讀部分中，特定環節被指定為「同儕討論」（Turn and Talk）的契機。在這些時間裡，教師應指示學生轉向同儕夥伴討論特定的事項。這類討論機會將使學生更全面地投入學習內容，並讓所討論的主題與事件變得更加生動鮮活。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊每個朗讀小節的開頭，您都會看到一個「核心大問題」（Big Question）。每個大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀小節的結尾，系統會提示您再次正式提出該核心大問題，供學生在「理解檢核」時進行討論。教師手冊的每堂課中亦標明了關鍵詞彙、片語與慣用語。
+在教師手冊每個朗讀小節的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀小節的結尾，系統會提示您再次正式提出該核心問題，供學生在「理解檢核」時進行討論。教師手冊的每堂課中亦標明了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：什麼是宗教？**<br>（Chapter 1: What Is Religion?） | 了解他人的宗教可能有何幫助？<br>（How might learning about other people’s religions be helpful?） | 宗教（religion）、猶太教（Judaism）、敬拜／崇拜（worshipped）、中東（Middle East） |
 | **第二章：猶太教的歷史：摩西與在埃及的猶太人**<br>（Chapter 2: The History of Judaism: Moses and the Jewish People in Egypt） | 摩西是誰？為什麼猶太人想離開埃及？<br>（Who was Moses, and why did the Jewish people want to leave Egypt?） | 聖書（holy book）、奴隸（slaves）、牧羊人（shepherd）、瘟疫／災禍（plagues） |
@@ -434,7 +434,7 @@ _________ 老師班級
 
 請學生閉上眼睛，確認自己已經「繫好安全帶」，準備好穿越時空。倒數計時：「3……2……1……回到古代中東！」然後請學生睜開眼睛。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 了解他人的宗教可能有何幫助？（How might learning about other people’s religions be helpful?）
 
@@ -498,7 +498,7 @@ _________ 老師班級
 
 »» 猶太教、基督教與伊斯蘭教全都發源於中東。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 同儕討論——了解他人的宗教可能有何幫助？（TURN AND TALK）
 
@@ -621,7 +621,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，他們現在將要認識生活在三千多年前的猶太人偉大領袖——摩西的故事。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 摩西是誰？為什麼猶太人想離開埃及？（Who was Moses, and why did the Jewish people want to leave Egypt?）
 
@@ -777,7 +777,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 當法老拒絕釋放猶太人時，上帝降下了許多可怕的災禍作為懲罰。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 同儕討論——摩西是誰？為什麼猶太人想離開埃及？（TURN AND TALK）
 
@@ -835,7 +835,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，現在他們將要了解摩西如何帶領他的同胞重獲自由。他們還將了解到這個古老的故事在今天是如何被紀念與慶祝的。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 摩西和猶太人是如何逃脫的？當他們逃脫時發生了什麼事？（How did Moses and the Jewish people escape, and what happened when they did?）
 
@@ -975,7 +975,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 逾越節是慶祝出埃及記以及擺脫埃及奴役獲得自由的猶太節日。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 同儕討論——摩西和猶太人是如何逃脫的？當他們逃脫時發生了什麼事？（TURN AND TALK）
 
@@ -1123,7 +1123,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 解釋現在學生將要學習另一個宗教——基督教，它與猶太教共享某些信仰——包括摩西的故事，以及更重要的，對唯一神的信仰。然而，儘管基督徒也講述摩西的故事，但在基督教中還有另一位更為核心的重要人物。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 耶穌的故事是什麼？（What is the story of Jesus?）
 
@@ -1253,7 +1253,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 十字架是基督教的象徵符號。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 同儕討論——耶穌的故事是什麼？（TURN AND TALK）
 
@@ -1330,7 +1330,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 幫助學生回憶猶太教與基督教都共同信仰唯一的神。此外，在猶太教與基督教中，信徒都會分享其宗教過去的歷史與重要人物的故事。告訴學生，現在他們將要認識第三個同樣信仰唯一神的宗教——伊斯蘭教。他們還將了解到其重要的先知穆罕默德。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 穆罕默德的故事是什麼？（What is the story of Muhammad?）
 
@@ -1464,7 +1464,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 新月與五角星是伊斯蘭教的象徵符號。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 同儕討論——穆罕默德的故事是什麼？（TURN AND TALK）
 

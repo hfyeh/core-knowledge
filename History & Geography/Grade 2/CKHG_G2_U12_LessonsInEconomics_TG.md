@@ -160,11 +160,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 您還會注意到，在課程的朗讀環節中，有特定部分被標記為「同儕討論」（Turn and Talk）機會。在這些時刻，教師應引導學生轉身面對夥伴，就特定主題進行討論。這類討論機會能讓學生更充分地投入學習內容，並讓所討論的主題與事件更加生動鮮活。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊每個朗讀環節的開頭，您都會看到一個「核心大問題」（Big Question）。每個大問題的答案都包含在學生讀本各章的朗讀文本中。在每個朗讀環節結束時，系統會提示您正式重提該大問題，供學生在「理解檢核」期間進行討論。教師手冊各課亦列出了關鍵詞彙、片語與慣用語。
+在教師手冊每個朗讀環節的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章的朗讀文本中。在每個朗讀環節結束時，系統會提示您正式重提該核心問題，供學生在「理解檢核」期間進行討論。教師手冊各課亦列出了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | 第一章：什麼是經濟？（Chapter 1: What Is an Economy?） | 經濟的目的是什麼？（What is the purpose of an economy?） | **經濟**（economy）、**商品**（goods）、**服務**（services）、**數位**（digital）、**需要**（needs）、**想要**（wants） |
 | 第二章：我們需要資源（Chapter 2: We Need Resources） | 生產商品與服務需要什麼？（What is needed to produce goods and services?） | **資源**（resources）、**自然資源**（natural resources）、**人力資源**（human resources）、**資本資源**（capital resources）、**技能**（skills）、**生產**（produce）、**木材**（lumber） |
@@ -292,7 +292,7 @@ AP 1.1
 
 • 全球經濟
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 經濟的目的是什麼？（What is the purpose of an economy?）
 
@@ -404,7 +404,7 @@ AP 1.1
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——經濟的目的是什麼？
 
@@ -452,7 +452,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 生產商品與服務需要什麼？（What is needed to produce goods and services?）
 
@@ -566,7 +566,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 答案會有所不同，但學生可能會說，自然資源、人力資源和資本資源是相互協作的。人是人力資源。他們利用自然資源和資本資源來製造和提供其他人購買的商品與服務。
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——生產商品與服務需要什麼？
 
@@ -614,7 +614,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 經濟中的主要角色是什麼？（What are the main roles in an economy?）
 
@@ -759,7 +759,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 答案會有所不同，但學生應認識到，當生產者購買物品來製造其產品時，他們就是消費者，例如餐廳老闆購買杏仁來製作在餐廳供應的餐點時。
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——經濟中的主要角色是什麼？
 
@@ -803,7 +803,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本次朗讀中，他們將進一步了解做出經濟選擇的意義。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 人們如何決定在哪裡花費金錢？（How do people decide where to spend their money?）
 
@@ -885,7 +885,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 答案會有所不同，但學生應回答該產品的價格會下跌。
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——人們如何決定在哪裡花費金錢？
 
@@ -931,7 +931,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本次朗讀中，他們將學習什麼是市場、市場如何運作以及那裡會發生什麼事。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 人們在哪裡買賣商品與服務？（Where do people buy and sell goods and services?）
 
@@ -1077,7 +1077,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 答案會有所不同，但學生可能會說，位於人們想居住地點的房屋，其價值會高於位於人們不想居住地點的房屋。
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——人們在哪裡買賣商品與服務？
 
@@ -1113,7 +1113,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本次朗讀中，他們將學習政府為何以及如何嘗試引導經濟發展。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 政府如何影響經濟？（How can government affect the economy?）
 
@@ -1231,7 +1231,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 答案會有所不同，但學生可能會說職業培訓為人們提供了有用的技能，而擁有更多或更好技能的勞動者可以獲得更好的工作。
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——政府如何影響經濟？
 
@@ -1275,7 +1275,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 解釋就像個人是生產者與消費者一樣，國家也是生產者與消費者。當各國相互買賣時，這稱為貿易。告訴學生，在本次朗讀中，他們將進一步了解各國是如何進行貿易的。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼各國需要向彼此購買物品？（Why do countries need to buy things from each other?）
 
@@ -1361,7 +1361,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 全球貿易幫助人們獲得原本可能無法獲得的商品與服務。
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——為什麼各國需要向彼此購買物品？
 

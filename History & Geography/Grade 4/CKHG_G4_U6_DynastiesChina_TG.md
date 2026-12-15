@@ -125,7 +125,7 @@ www.coreknowledge.org/ckhg-online-resources
 • 表現任務評量：要求學生透過創作時間軸插圖，應用並分享在單元中學到的知識。
 • 學習單：旨在強化並延伸本單元特定章節所教授的內容。這些選修活動旨在為教師提供教學彈性選擇。
 
-《中國歷代王朝》時間軸圖卡（Dynasties of China Timeline Image Cards）——共 15 張獨立圖片，描繪與中國歷代王朝相關的重大事件與重要人物。除了圖片之外，每張卡片皆包含圖說、章節編號以及概括該章重點的大問題（Big Question）。您將在整個單元的學習過程中，與學生一起建構班級時間軸。教師指南將逐課提示您應將哪張（些）圖卡新增至時間軸上。時間軸將是一項強大的學習工具，讓您和學生能夠循序追蹤這段歷史時期中發生的重要主題與事件。
+《中國歷代王朝》時間軸圖卡（Dynasties of China Timeline Image Cards）——共 15 張獨立圖片，描繪與中國歷代王朝相關的重大事件與重要人物。除了圖片之外，每張卡片皆包含圖說、章節編號以及概括該章重點的核心問題。您將在整個單元的學習過程中，與學生一起建構班級時間軸。教師指南將逐課提示您應將哪張（些）圖卡新增至時間軸上。時間軸將是一項強大的學習工具，讓您和學生能夠循序追蹤這段歷史時期中發生的重要主題與事件。
 
 <!-- figure -->
 
@@ -222,18 +222,18 @@ www.coreknowledge.org/store
 
 在每一章的「引導閱讀支援」（Guided Reading Supports）部分，請為學生提供兩人一組或小組討論問題的機會。討論的機會將使學生更充分地投入內容，並使所討論的主題或話題變得「鮮活起來」。
 
-#### 大問題（Big Questions）
+#### 核心問題
 
-在教師指南各章的開頭，您會看到一個「大問題」（Big Question），該問題同樣出現在學生讀本各章的開頭。設置大問題旨在幫助建立更宏觀的概念，並提供該章的總體概述。各章的大問題如下：
+在教師指南各章的開頭，您會看到一個「核心問題」，該問題同樣出現在學生讀本各章的開頭。設置核心問題旨在幫助建立更宏觀的概念，並提供該章的總體概述。各章的核心問題如下：
 
-| 章節 | 大問題（Big Question） |
+| 章節 | 核心問題 |
 | :---: | :--- |
 | 1 | 始皇帝為了統一中國採取了哪些措施？（What were some of the things the first emperor did to unite China?） |
 | 2 | 為什麼中國人可能希望保護他們的絲綢產業？（Why might the Chinese have wanted to protect their silk industry?） |
 
 <!-- figure -->
 
-| 章節 | 大問題（Big Question） |
+| 章節 | 核心問題 |
 | :---: | :--- |
 | 3 | 為什麼可以說武曌的掌權是一項非凡的成就？（Why might it be said that Wu Zhao’s rise to power was an extraordinary achievement?） |
 | 4 | 唐朝時期出現了哪些重大進展？（What great advances happened during the Tang Dynasty?） |
@@ -379,7 +379,7 @@ ___________ 老師班級
 
 ## 第一章：始皇帝（The First Emperor）
 
-核心問題（The Big Question）：始皇帝採取了哪些作為來統一中國？
+核心問題：始皇帝採取了哪些作為來統一中國？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -722,7 +722,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第二章：漢朝（The Han Dynasty）
 
-**大問題（The Big Question）**：中國人為什麼可能想要保護他們的絲綢產業？
+**核心問題**：中國人為什麼可能想要保護他們的絲綢產業？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1001,7 +1001,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第三章：武曌（Wu Zhao）
 
-核心問題（The Big Question）：為什麼有人會說武曌掌權是一項非凡的成就？（Why might it be said that Wu Zhao’s rise to power was an extraordinary achievement?）
+核心問題：為什麼有人會說武曌掌權是一項非凡的成就？（Why might it be said that Wu Zhao’s rise to power was an extraordinary achievement?）
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1053,7 +1053,7 @@ AP 3.1
 
 #### 導入「武曌」（Introduce “Wu Zhao”） 5 分鐘
 
-與學生一起複習目前為止張貼的時間軸圖片卡（Timeline Image Cards）。複習第一章的兩張時間軸卡片並朗讀其圖說。複習第二章的兩張時間軸卡片並朗讀其圖說。向學生解釋，到目前為止，他們已經學習了中國的第一個王朝秦朝，以及第二個王朝漢朝。讓學生回想秦朝與漢朝之間的差異。（秦朝歷時較短，由一位嚴苛殘暴的皇帝統治。漢朝則長得多，其特點是社會、文化與經濟的發展，例如絲綢之路。）在本章中，學生將學習唐朝。提醒學生注意核心問題（Big Question），並說明武曌是唐朝時期中國的統治者之一。鼓勵學生在閱讀文本時尋找為什麼武曌的掌權是如此令人讚嘆的理由。
+與學生一起複習目前為止張貼的時間軸圖片卡（Timeline Image Cards）。複習第一章的兩張時間軸卡片並朗讀其圖說。複習第二章的兩張時間軸卡片並朗讀其圖說。向學生解釋，到目前為止，他們已經學習了中國的第一個王朝秦朝，以及第二個王朝漢朝。讓學生回想秦朝與漢朝之間的差異。（秦朝歷時較短，由一位嚴苛殘暴的皇帝統治。漢朝則長得多，其特點是社會、文化與經濟的發展，例如絲綢之路。）在本章中，學生將學習唐朝。提醒學生注意核心問題，並說明武曌是唐朝時期中國的統治者之一。鼓勵學生在閱讀文本時尋找為什麼武曌的掌權是如此令人讚嘆的理由。
 
 <!-- figure -->
 
@@ -1070,7 +1070,7 @@ AP 3.1
 > **外國人之城（City of Foreigners）**
 > 西元 638 年，一輛皇家馬車匆匆穿過鄉間，前往中國的首都長安。馬車一路顛簸搖晃。馬車後座坐著一位十三歲的女孩，名叫武曌（/woo/jow/）。
 
-**核心問題（The Big Question）**：為什麼有人會說武曌掌權是一項非凡的成就？
+**核心問題**：為什麼有人會說武曌掌權是一項非凡的成就？
 
 **支援**——提醒學生注意武曌（Wu Zhao）與太宗（Taizong）的發音指引。鼓勵學生正確唸出這些詞。
 
@@ -1279,7 +1279,7 @@ AP 3.2
 
 ## 第四章：唐朝盛世（The Tang Dynasty）
 
-**核心問題（The Big Question）**：唐朝時期取得了哪些重大進展？
+**核心問題**：唐朝時期取得了哪些重大進展？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1719,7 +1719,7 @@ AP 3.1
 
 ## 第六章：城鎮與鄉村（Town and Country）
 
-**核心問題（The Big Question）**：宋朝時期，中國南方的鄉村生活與城市生活有何差異？
+**核心問題**：宋朝時期，中國南方的鄉村生活與城市生活有何差異？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1788,7 +1788,7 @@ AP 3.1
 > **栽種水稻的南方（The Rice-Growing South）**
 > 由宋朝控制的中國南方，與由女真族控制的北方截然不同。南方氣候更熱、更潮濕、雨水也更充沛。這裡是栽種水稻的絕佳之地，而水稻在積水環境中生長得最好。
 > 
-> **核心問題（The Big Question）**
+> **核心問題**
 > 宋朝時期，中國南方的鄉村生活與城市生活有何差異？
 
 **支援（SUPPORT）**——引導學生注意第 42–43 頁農民插秧的插圖，並朗讀圖說。
@@ -2716,7 +2716,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十章：最後的王朝（The Last Dynasty）
 
-**核心問題（The Big Question）**：是什麼結束了中國兩千多年的帝王統治？
+**核心問題**：是什麼結束了中國兩千多年的帝王統治？
 
 ### 主要學習目標（Primary Focus Objectives）
 

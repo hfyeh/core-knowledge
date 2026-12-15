@@ -4,7 +4,7 @@
 ## 目錄
 
 - [單元總覽：人體細胞與消化系統](#單元總覽人體細胞與消化系統)
-  - [單元核心大問題（Big Question）](#單元核心大問題big-question)
+  - [單元核心問題](#單元核心問題)
   - [Core Knowledge 課程與次世代科學標準（NGSS）教學定位](#core-knowledge-課程與次世代科學標準ngss教學定位)
   - [現象驅動學習（Phenomenon-Based Learning）與單元探究主線](#現象驅動學習phenomenon-based-learning與單元探究主線)
   - [教學進度規劃表（建議授課時間：10–14 天）](#教學進度規劃表建議授課時間1014-天)
@@ -59,7 +59,7 @@
 
 ## 單元總覽：人體細胞與消化系統
 
-### 單元核心大問題（Big Question）
+### 單元核心問題
 
 > **「我們為什麼需要吃東西？食物是如何被分解、吸收並為我們全身的細胞提供能量的？（Why do our bodies need food, and how does the body get nutrients and energy from it?）」**
 

@@ -271,7 +271,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 學習單（Activity Pages）旨在鞏固與延伸整個單元特定章節所教授的內容。這些選用活動旨在為教師提供多元選擇。
 
-《美國憲法》時間軸圖像卡（The United States Constitution Timeline Image Cards）——共十四張個別圖像，描繪與美利堅合眾國憲法起草和批准相關的重大事件與人物。除圖像外，每張卡片均包含說明文字、章節編號以及概括該章重點的核心問題（Big Question）。您將在整個單元過程中與學生一起建構課堂時間軸。教師指南將逐課提示您應將哪張（些）圖像卡新增至時間軸中。時間軸將是一項強大的學習工具，使您和學生能夠追蹤在這一漫長歷史時期中發生的重要主題與事件。
+《美國憲法》時間軸圖像卡（The United States Constitution Timeline Image Cards）——共十四張個別圖像，描繪與美利堅合眾國憲法起草和批准相關的重大事件與人物。除圖像外，每張卡片均包含說明文字、章節編號以及概括該章重點的核心問題。您將在整個單元過程中與學生一起建構課堂時間軸。教師指南將逐課提示您應將哪張（些）圖像卡新增至時間軸中。時間軸將是一項強大的學習工具，使您和學生能夠追蹤在這一漫長歷史時期中發生的重要主題與事件。
 
 時間軸（Timeline）
 
@@ -373,9 +373,9 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-核心問題（Big Questions）
+核心問題
 
-在教師指南的每一章開頭，您都會看到一個核心問題（Big Question），該問題也出現在學生讀本的每一章開頭。提供核心問題有助於確立更宏觀的概念，並提供該章的總體概覽。各章的核心問題如下：
+在教師指南的每一章開頭，您都會看到一個核心問題，該問題也出現在學生讀本的每一章開頭。提供核心問題有助於確立更宏觀的概念，並提供該章的總體概覽。各章的核心問題如下：
 
 | 章節 | 核心問題 |
 | :--- | :--- |
@@ -956,7 +956,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第二章：各州的新憲法（New Constitutions for the States）
 
-大問題（The Big Question）：什麼是共和國或共和政體？
+核心問題：什麼是共和國或共和政體？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1025,7 +1025,7 @@ AP 1.1
 政府的新藍圖（New Plan of Government）
 美國人開始為他們的新州政府制定憲法。憲法是政府的總體規劃藍圖，有點像大綱。它宣告了政府將擁有與不擁有的權力。
 
-大問題（The Big Question）
+核心問題
 什麼是共和國或共和政體？
 【讀本內容結束】
 
@@ -1586,7 +1586,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 在費城等待
 
-大問題（The Big Question）：作者所說的「他們前來嘗試給那個年輕的國家一個更穩固的未來」，是什麼意思？
+核心問題：作者所說的「他們前來嘗試給那個年輕的國家一個更穩固的未來」，是什麼意思？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -1621,7 +1621,7 @@ AP 1.1
 
 AP 1.1
 
-引導學生注意大問題（The Big Question）。告訴學生在閱讀本章時，把這個問題記在心中。
+引導學生注意核心問題。告訴學生在閱讀本章時，把這個問題記在心中。
 
 「在費城等待」引導閱讀支援（Guided Reading Supports for “Waiting in Philadelphia”）30 分鐘
 
@@ -1638,7 +1638,7 @@ AP 1.1
 遲來的開端（A Late Start）
 制憲會議原定於 1787 年 5 月 14 日開始。當詹姆斯・麥迪遜於 5 月 3 日抵達費城時，他算過自己早到了十一天。結果事實證明，他其實早到了二十二天。
 
-大問題（The Big Question）
+核心問題
 作者所說的「他們前來嘗試給那個年輕的國家一個更穩固的未來」，是什麼意思？
 
 支援——在黑板或海報紙上畫一個 T 字圖表（T-chart）。一側標記為「出席會議」（At the Convention），另一側標記為「未出席會議」（Not at the Convention）。複習該小節，並請學生列出屬於各欄的名字。
@@ -1791,7 +1791,7 @@ AP 1.1
 
 請學生自主閱讀第 44–46 頁的「保密的必要性」小節。
 
-核心問題（The Big Question）
+核心問題
 什麼是維吉尼亞方案？為什麼有些代表可能會反對它？
 
 學生讀完課文後，提出下列問題：
@@ -2267,7 +2267,7 @@ AP 7.3
 
 ## 第八章：制憲會議完成工作（The Convention Completes Its Work）
 
-**核心問題（The Big Question）**：為了批准憲法，制定了哪些步驟？
+**核心問題**：為了批准憲法，制定了哪些步驟？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -2314,7 +2314,7 @@ www.coreknowledge.org/ckhg-online-resources
 > 
 > 隨著這些妥協，制憲會議穩步推進以完成其工作。但仍有幾個重要問題懸而未決。以下是其中一些問題，以及代表們所決定的答案。
 > 
-> **核心問題**（The Big Question）
+> **核心問題**
 > 為了批准憲法，制定了哪些步驟？
 > 
 > • 眾議院議員的任期應該是多久？
@@ -2514,7 +2514,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第九章：各州批准憲法（The States Ratify）
 
-**核心問題（The Big Question）**：為什麼在美國憲法中加入《權利法案》被認為是至關重要的？
+**核心問題**：為什麼在美國憲法中加入《權利法案》被認為是至關重要的？
 
 **主要學習目標（Primary Focus Objectives）**
 
@@ -2781,7 +2781,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 今日的憲法（Our Constitution Today）
 
-核心問題（The Big Question）：美國憲法得以成功並延續兩百多年的原因有哪些？
+核心問題：美國憲法得以成功並延續兩百多年的原因有哪些？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2834,7 +2834,7 @@ www.coreknowledge.org/ckhg-online-resources
 依然充滿活力（Still Going Strong）
 如果當年起草憲法的美國人今天回到這裡，他們還認得這個由他們協助創立的國家嗎？你大概可以列出一整百樣對他們而言完全陌生的事物。如果他們只看到這些，他們根本完全認不出美國。
 
-核心問題（The Big Question）
+核心問題
 憲法能獲得成功並延續兩百多年的原因有哪些？
 
 支援（SUPPORT）——提請學生注意第 81 頁美國國會大廈的圖片。

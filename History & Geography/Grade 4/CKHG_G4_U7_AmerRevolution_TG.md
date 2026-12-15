@@ -232,7 +232,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 學習單（Activity Pages）旨在鞏固並延伸本單元特定章節所教授的內容。這些選修活動旨在為教師提供教學選擇。
 
-《美國獨立革命》時間軸圖卡（The American Revolution Timeline Image Cards）包括十七張描繪與美國獨立革命相關的重要事件與人物的單獨圖片。除圖片外，每張圖卡均包含圖說、章節編號以及概述該章重點的核心問題（Big Question）。在整個單元教學過程中，您將與學生一起建構班級時間軸。教師指南將按課程提示您將哪張（些）圖卡新增至時間軸。時間軸將是一個強大的學習工具，使您和您的學生能夠追蹤此時期發生的重要主題與事件。
+《美國獨立革命》時間軸圖卡（The American Revolution Timeline Image Cards）包括十七張描繪與美國獨立革命相關的重要事件與人物的單獨圖片。除圖片外，每張圖卡均包含圖說、章節編號以及概述該章重點的核心問題。在整個單元教學過程中，您將與學生一起建構班級時間軸。教師指南將按課程提示您將哪張（些）圖卡新增至時間軸。時間軸將是一個強大的學習工具，使您和您的學生能夠追蹤此時期發生的重要主題與事件。
 
 選修：四年級 Core Knowledge Curriculum Series™ 藝術資源包（Art Resource Packet for Grade 4）——若教室內無法連上網際網路，可在第12、13和16章延伸活動中所述的跨學科藝術活動中使用這些藝術資源。這些藝術資源包括：約翰・辛格頓・科普利（John Singleton Copley）的《保羅・里維爾》（Paul Revere）、吉爾伯特・斯圖爾特（Gilbert Stuart）的《喬治・華盛頓》（George Washington），以及埃馬紐埃爾・洛伊茨（Emmanuel G. Leutze）的《華盛頓橫渡德拉瓦河》（Washington Crossing the Delaware）。您可以購買四年級藝術資源包，購買網址為：
 
@@ -405,7 +405,7 @@ www.coreknowledge.org/store
 
 <!-- figure -->
 
-核心問題（Big Questions）
+核心問題
 
 在教師指南的每一章開頭，您都會看到一個「核心問題」，這也出現在學生讀本的每一章開頭。提供核心問題有助於確立更宏觀的概念，並提供該章的總體概述。各章的核心問題如下：
 
@@ -1766,7 +1766,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第五章：法國與印第安人戰爭（The French and Indian War）
 
-核心問題（The Big Question）：英國人是如何在法國與印第安人戰爭中擊敗法國人的？
+核心問題：英國人是如何在法國與印第安人戰爭中擊敗法國人的？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -1990,7 +1990,7 @@ AP 5.1
 
 ## 第六章：與英國的爭端初起（The Quarrel with Britain Begins）
 
-核心問題（The Big Question）：喬治三世不允許殖民地居民向西遷入俄亥俄河谷的原因是什麼？
+核心問題：喬治三世不允許殖民地居民向西遷入俄亥俄河谷的原因是什麼？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2148,7 +2148,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第七章：《印花稅法》危機（The Stamp Act Crisis）
 
-核心問題（The Big Question）：為什麼《印花稅法》在殖民地引發如此巨大的憤怒？
+核心問題：為什麼《印花稅法》在殖民地引發如此巨大的憤怒？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2343,7 +2343,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第八章：英國國會再度失策（Parliament Stumbles Again）
 
-核心問題（The Big Question）：為什麼英國政府廢除了《唐森德法案》？
+核心問題：為什麼英國政府廢除了《唐森德法案》？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2566,7 +2566,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第九章：思想觀念的轉變（A Change in Thinking）
 
-核心問題（The Big Question）：通訊委員會是什麼？
+核心問題：通訊委員會是什麼？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2697,7 +2697,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十章：波士頓茶會（A Tea Party in Boston）
 
-核心問題（The Big Question）：導致波士頓茶會的事件有哪些？
+核心問題：導致波士頓茶會的事件有哪些？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2898,7 +2898,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十一章：殖民地起而抵抗（The Colonies Resist）
 
-核心問題（The Big Question）：殖民地居民的態度與自我認同是如何開始轉變的？
+核心問題：殖民地居民的態度與自我認同是如何開始轉變的？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -3064,7 +3064,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十二章：戰火燃起（The Fighting Begins）
 
-核心問題（The Big Question）：派屈克・亨利的觀點是什麼？
+核心問題：派屈克・亨利的觀點是什麼？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -3364,7 +3364,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十三章：備戰（Preparing for War）
 
-核心問題（The Big Question）：為什麼喬治・華盛頓會被選為大陸軍的領袖？
+核心問題：為什麼喬治・華盛頓會被選為大陸軍的領袖？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -3566,7 +3566,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十四章：偉大的宣言（The Great Declaration）
 
-核心問題（The Big Question）：什麼是《獨立宣言》？
+核心問題：什麼是《獨立宣言》？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -3776,7 +3776,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十五章：令人氣餒的開端（A Discouraging Start）
 
-核心問題（The Big Question）：喬治・華盛頓在組建軍隊時面臨了哪些挑戰？
+核心問題：喬治・華盛頓在組建軍隊時面臨了哪些挑戰？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -3954,7 +3954,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十六章：提振美國的士氣（Raising America's Spirits）
 
-核心問題（The Big Question）：「華盛頓贏得戰爭的計畫需要耐心」這句話是什麼意思？
+核心問題：「華盛頓贏得戰爭的計畫需要耐心」這句話是什麼意思？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -4128,7 +4128,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十七章：薩拉托加（Saratoga）
 
-核心問題（The Big Question）：英國人犯了什麼錯誤，導致法國參戰，從而使美洲人的勝利成為可能？
+核心問題：英國人犯了什麼錯誤，導致法國參戰，從而使美洲人的勝利成為可能？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -4294,7 +4294,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十八章：福吉谷（Valley Forge）
 
-核心問題（The Big Question）：大陸軍在福吉谷度過冬季期間面臨了哪些挑戰？
+核心問題：大陸軍在福吉谷度過冬季期間面臨了哪些挑戰？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -4504,7 +4504,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十九章：戰事轉向南方（Fighting Shifts to the South）
 
-核心問題（The Big Question）：為什麼英軍將戰事轉向南方？
+核心問題：為什麼英軍將戰事轉向南方？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -4727,7 +4727,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第二十章：天翻地覆（The World Turned Upside Down）
 
-核心問題（The Big Question）：本章的標題是如何解釋美國獨立革命的結果？
+核心問題：本章的標題是如何解釋美國獨立革命的結果？
 
 主要學習目標（Primary Focus Objectives）
 

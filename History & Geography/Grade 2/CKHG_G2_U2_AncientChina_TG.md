@@ -214,11 +214,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 您還會注意到，課堂朗讀部分有特定地方被標記為「同儕討論」（Turn and Talk）機會。在這些時刻，教師應指導學生轉向同伴並進行交談，討論特定的問題。這些類型的討論機會能讓學生更充分地融入內容，並使所討論的主題與事件栩栩如生。
 
-##### 大問題與核心詞彙（Big Questions and Core Vocabulary）
+##### 核心問題與核心詞彙
 
-在《教師手冊》中每個朗讀片段的開頭，您都會找到一個「大問題」（Big Question）。每個大問題的答案都包含在《學生讀本》各章的朗讀文本中。在每個朗讀片段結束時，系統會提示您正式再次提出該大問題，供學生在「理解檢核」（Check for Understanding）環節中進行討論。在《教師手冊》的每一課中也標註了關鍵詞彙、片語與慣用語。
+在《教師手冊》中每個朗讀片段的開頭，您都會找到一個「核心問題」。每個核心問題的答案都包含在《學生讀本》各章的朗讀文本中。在每個朗讀片段結束時，系統會提示您正式再次提出該核心問題，供學生在「理解檢核」（Check for Understanding）環節中進行討論。在《教師手冊》的每一課中也標註了關鍵詞彙、片語與慣用語。
 
-| 共讀章節（Read Aloud Chapters） | 大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 共讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | 第一章：中國的偉大河流（Chapter 1: China’s Great Rivers） | 中國的兩條大河如何促成了古代文明的發展？（How did two rivers in China help an ancient civilization develop?） | **平原**（plains）、**沙漠**（deserts）、**泥沙／淤泥**（silt）、**農作物**（crops）、**文明**（civilizations）、**人口**（population）、**考古學家**（archaeologists）、**王國**（kingdoms） |
 | 第二章：家族與祖先（Chapter 2: Family and Ancestors） | 古代中國人如何敬奉祖先？（How were ancestors honored in ancient China?） | **一家之主**（head）、**敬奉**（honoring）、**祖先**（ancestors）、**慶祝**（celebration）、**傳統的**（traditional） |
@@ -379,7 +379,7 @@ __________ 老師班級（’s Class）
 
 <!-- figure -->
 
-#### 大問題（Big Question）
+#### 核心問題
 
 中國的兩條大河如何促成了古代文明的發展？（How did two rivers in China help an ancient civilization develop?）
 
@@ -492,7 +492,7 @@ __________ 老師班級（’s Class）
 **直觀提問（LITERAL）**——中國的河流與大運河是如何幫助生活在古代中國的人們的？
 »» 中國的河流與大運河幫助了人們，因為它們被用來運送糧食，或將顯赫重要的人物載運到全古代中國的各個城市。
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——中國的兩條大河如何促成了古代文明的發展？（How did two rivers in China help an ancient civilization develop?）
 »» 中國的兩條大河促進了古代文明的發展，因為黃河的氾濫讓農民能夠種植糧食，而河流與運河則讓人們能夠旅行並將糧食運送到各大城市。
@@ -584,7 +584,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 向學生解釋，家族中所有生活在你之前、且如今已不在人世的人，都被稱為你的「祖先」（ancestors）。很久很久以前，在古代，中國人便會緬懷並尊敬他們的祖先，甚至在祖先去世很久之後依然如此。向學生說明，在這一章中，他們將學習古代中國人是如何敬奉他們的祖先的。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 古代中國人如何敬奉祖先？（How were ancestors honored in ancient China?）
 
@@ -648,7 +648,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——古代中國人如何敬奉祖先？（How were ancestors honored in ancient China?）
 » 在古代中國，人們透過繼續將祖先視為家庭成員來敬奉他們，即使祖先已經不在人世。人們與祖先說話、獻上禮物供品，並將他們的名字刻在木牌上。他們還透過清明節和中元節等傳統節日慶典來敬奉祖先。
@@ -743,7 +743,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 大問題（Big Question）
+#### 核心問題
 
 孔子認為人與人之間應該如何相處？（How did Confucius think people should treat one another?）
 
@@ -825,7 +825,7 @@ www.coreknowledge.org/ckhg-online-resources
 **直觀提問（LITERAL）**——在古代中國，為什麼想為政府工作的人在被錄用之前必須接受有關孔子教誨的考試？
 »» 想要進入政府工作的人在被錄用前要接受有關孔子教誨的考試，是因為古代中國的統治者相信孔子的教導會讓官員更加誠實且值得信賴。
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——孔子認為人與人之間應該如何相處？（How did Confucius think people should treat one another?）
 »» 孔子認為人們應該以仁慈愛護與美德良善彼此相待。
@@ -912,7 +912,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **學習單（Activity Page）：AP 1.3**
 
-#### 大問題（Big Question）
+#### 核心問題
 
 為什麼秦始皇想要修建萬里長城？（Why did Emperor Qin want to build a great wall?）
 
@@ -988,7 +988,7 @@ www.coreknowledge.org/ckhg-online-resources
 **直觀提問（LITERAL）**——那些後來成為中國統治者的入侵者最後發生了什麼變化？
 »» 成為中國統治者的入侵者最終都遵循並融入了中國的生活方式。
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——為什麼秦始皇想要修建萬里長城？（Why did Emperor Qin want to build a great wall?）
 »» 秦始皇想要修建萬里長城，是因為他想要保護中國人民及其國土免受外敵入侵。
@@ -1041,7 +1041,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 請學生環視教室四周，找出所有看到文字的地方。說明文字在我們周遭無處不在。如果沒有文字，就不會有書籍。如果永遠無法把事情記錄下來，你就必須把你學到的所有事情全都記在腦袋裡。告訴學生，在這一章中，他們將了解到中國人創造了一種與英文字母完全不同的獨特書寫形式。中國人書寫文字已有數千年的歷史。他們認為優美的手寫字（書法）是一種高雅的藝術。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 為什麼學習書寫漢字可能比學習書寫英文單字更困難？（Why might learning to write Chinese words be more difficult than learning to write English words?）
 
@@ -1104,7 +1104,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——為什麼學習書寫漢字可能比學習書寫英文單字更困難？（Why might learning to write Chinese words be more difficult than learning to write English words?）
 »» 學習書寫漢字可能比學習書寫英文單字更困難，因為人們不是只需要學習二十六個字母，而是必須學習成千上萬個不同的漢字字形。
@@ -1163,7 +1163,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，我們今天使用的許多物品，最初都是由古代中國人發明的。說明在接下來的教師朗讀中，他們將認識中國的一些偉大發明。確保學生理解「發明」（invention）這個詞的意思是破天荒第一次被創造或製造出來的事物。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 你認為本章提到的發明中哪一項最有用？為什麼？（Which of the inventions mentioned in this chapter do you think is the most useful, and why?）
 
@@ -1254,7 +1254,7 @@ www.coreknowledge.org/ckhg-online-resources
 **直觀提問（LITERAL）**——什麼是瓷器？
 »» 瓷器是由特殊的白色黏土（高嶺土）製成的，用於製造被稱為 china 的精緻餐具器皿。
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——你認為本章提到的發明中哪一項最有用？為什麼？（Which of the inventions mentioned in this chapter do you think is the most useful, and why?）
 »» 學生的答案會有所不同。學生應提及造紙術、印刷術、煙火或瓷器，並解釋為什麼他們所選擇的發明可能是最有用的。
@@ -1303,7 +1303,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 傳遞展示由不同種類布料製成的實物供學生觀察與觸摸，最後展示絲綢物品。告訴學生，絲綢——這種光滑、富有光澤的布料——也是由中國人發明的。由於絲綢如此美麗高貴，它曾被譽為「帝王之布」（the cloth of kings）。告訴學生，在這一章中，他們將更深入地了解這種特殊的布料。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 為什麼養蠶繅絲是一項嚴格保守的秘密？（Why was silk making such a closely guarded secret?）
 
@@ -1395,7 +1395,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——為什麼養蠶繅絲是一項嚴格保守的秘密？（Why was silk making such a closely guarded secret?）
 »» 中國人希望對絲綢的製作方法保密，因為外國人願意花費巨額金錢來購買它。
@@ -1463,7 +1463,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 詢問學生是否知道在美國及世界上大多數國家，新年是何時開始的。（1 月 1 日）說明中國的農曆新年每年都在不同的日子開始，因為中國人擁有一套特殊的曆法（農曆／陰曆），與美國所使用的陽曆不同。告訴學生，在這一章中，他們將了解中國人如何慶祝新年。提醒學生當人們慶祝時，通常會舉辦聚會並且心情十分歡樂愉悅。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 中國人如何慶祝他們的新年？（How do people in China celebrate their New Year?）
 
@@ -1524,7 +1524,7 @@ www.coreknowledge.org/ckhg-online-resources
 **直觀提問（LITERAL）**——出現在新年遊行中的中國龍是什麼樣子的？
 »» 中國龍長著駱駝頭、老虎腳掌和老鷹利爪。它噴出的是蒸氣而不是火焰。
 
-### 理解檢核：大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——中國人如何慶祝他們的新年？（How do people in China celebrate their New Year?）
 »» 中國人透過以紅色裝飾居所、享用吉祥年菜、在除夕夜全家圍爐團聚吃年夜飯、觀賞煙火、走訪親友拜年、贈送紅包壓歲錢，以及觀看熱鬧的舞龍遊行來慶祝新年。

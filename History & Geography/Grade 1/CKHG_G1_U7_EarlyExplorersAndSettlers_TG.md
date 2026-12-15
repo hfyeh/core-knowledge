@@ -172,9 +172,9 @@ www.coreknowledge.org/ckhg-online-resources
 
 ##### 核心大問題與核心詞彙
 
-在教師手冊每個朗讀段落的開頭，您都會看到一個「核心大問題（Big Question）」。每個大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落結束時，系統都會提示您在「理解檢核（Check for Understanding）」期間正式再次提出該核心大問題供學生討論。教師手冊各課中也標註了關鍵詞彙、片語與慣用語。
+在教師手冊每個朗讀段落的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落結束時，系統都會提示您在「理解檢核（Check for Understanding）」期間正式再次提出該核心問題供學生討論。教師手冊各課中也標註了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：西班牙征服者**<br>（Chapter 1: The Conquistadors） | 西班牙和葡萄牙探險家為什麼要去墨西哥、中美洲和南美洲？<br>（Why did Spanish and Portuguese explorers go to Mexico and Central and South America?） | 探險家（explorers）、航程（voyage）、美洲（the Americas）、財富（riches）、征服者（conquerors）、疾病（diseases）、殖民地（colonies） |
 | **第二章：伊麗莎白女王與失落的殖民地**<br>（Chapter 2: Queen Elizabeth and the Lost Colony） | 英格蘭的伊麗莎白女王為什麼想派英國探險家和定居者前往這個「新世界」？<br>（Why did Queen Elizabeth of England want to send English explorers and settlers to this “New World”?） | 新世界（New World）、統治者（ruler）、拓荒定居者（settlers） |
@@ -432,7 +432,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 請學生閉上眼睛，確認自己已經「繫好安全帶」，準備好穿越時空。倒數說：「3……2……1……回到很久以前的美洲！」然後請學生睜開眼睛。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 西班牙和葡萄牙探險家為什麼要去墨西哥、中美洲和南美洲？
 
@@ -525,7 +525,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——西班牙與葡萄牙在美洲還進行了什麼活動？
 »» 他們在美洲的土地上建立殖民地。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（Turn and Talk）**——西班牙和葡萄牙探險家為什麼要去墨西哥、中美洲和南美洲？
 »» 西班牙人與葡萄牙人前往中美洲與南美洲以及墨西哥的某些地方，希望找到財富。他們發現了黃金與白銀，征服了那裡的土地與人民，並建立了殖民地。
@@ -596,7 +596,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 解釋在今天的教師朗讀中，學生將聽到關於第一批來到美洲的英國探險家的故事。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 英格蘭的伊麗莎白女王為什麼想派英國探險家和定居者前往這個「新世界」？
 
@@ -675,7 +675,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——新殖民者抵達幾年後發生了什麼事？
 »» 殖民者抵達後不到三年，他們就全都消失了。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（Turn and Talk）**——英格蘭的伊麗莎白女王為什麼想派英國探險家和定居者前往這個「新世界」？
 »» 英格蘭的伊麗莎白女王希望派遣英國探險家與定居者前往新世界生活、賺錢，並為英格蘭奪取土地。
@@ -749,7 +749,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在今天的教師朗讀中，他們將學到英國人持續前往新世界的數個不同原因。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 詹姆士國王與英國商人希望在維吉尼亞找到什麼？
 
@@ -851,7 +851,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——定居者在離開英格蘭多久之後抵達維吉尼亞？
 »» 船隊在離開英格蘭四個月後抵達了維吉尼亞。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（Turn and Talk）**——詹姆士國王與英國商人希望在維吉尼亞找到什麼？
 »» 詹姆士國王與英國商人希望在維吉尼亞找到黃金與白銀。
@@ -918,7 +918,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在今天的朗讀中，他們將進一步了解這些船上的人抵達北美洲後所發生的事情。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 定居者剛抵達維吉尼亞時發生了什麼事？
 
@@ -1061,7 +1061,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——寶嘉康蒂是如何幫助定居者的？
 »» 寶嘉康蒂鼓勵父親給定居者食物來幫助他們，她甚至可能拯救了約翰・史密斯的性命。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（Turn and Talk）**——定居者剛抵達維吉尼亞時發生了什麼事？
 »» 當定居者剛抵達維吉尼亞時，他們宣讀了詹姆士國王的信，信中指示他們在一條寬闊水深的大河附近尋找好地方定居。然而，定居者卻選擇了難以耕種的沼澤地定居，而波瓦坦人對殖民者的到來很不高興。他們起初還拒絕讓名叫約翰・史密斯的人協助管理殖民地。最終他成為了他們的領袖，並與波瓦坦酋長成為朋友，促成美洲原住民與定居者進行貿易。
@@ -1195,7 +1195,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **教師注意事項**：解釋菸草直到今天仍然在使用，例如用來製造香菸。進一步解釋，我們現在知道使用菸草或吸菸對人體健康有害。這就是為什麼法律規定必須年滿十八歲（在某些州為二十一歲）才能購買香菸等菸草製品。在今天美國的大多數地方，人們也被禁止在餐館等公共場所室內吸菸。您可以向學生進一步解釋，當時的英國定居者和波瓦坦印第安原住民並不知道吸菸對健康有害。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼非洲人會被奴役並帶到十三殖民地？
 
@@ -1269,7 +1269,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **教學支援**——根據需要向學生解釋，英國船隻與水手前往非洲抓捕非洲人並將他們帶到殖民地。一旦船隻抵達殖民地，非洲人不被允許決定居住在哪裡或做什麼。相反地，船長將抓獲的非洲人賣給英國殖民者，殖民者將非洲人當作奴隸，強迫他們在自己的種植園中無償工作。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（Turn and Talk）**——為什麼非洲人會被奴役並帶到十三殖民地？
 »» 來自非洲的人遭到奴役並被帶到英國殖民地，在大型種植園中種植與收穫菸草。這些被奴役的人得不到任何報酬，對於居住地點也毫無選擇。這些種植園的主人將菸草賣到英格蘭並發了大財。
@@ -1367,7 +1367,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 史寬托是如何幫助清教徒（朝聖者）的？
 
@@ -1495,7 +1495,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——清教徒是如何慶祝重新恢復強健的？
 »» 他們透過邀請史寬托與萬帕諾亞格部落成員共享感恩盛宴來進行慶祝。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（Turn and Talk）**——史寬托是如何幫助清教徒（朝聖者）的？
 »» 史寬托透過向清教徒展示如何在陌生的土地上種植作物，以及如何狩獵和捕魚來幫助他們。他幫助清教徒生存了下來。
@@ -1575,7 +1575,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，今天他們將聆聽關於另一群稱為清教徒（Puritans）的英國人也來到美洲的朗讀。請學生仔細聆聽，找出清教徒為什麼想來美洲，以及他們抵達後發生了什麼事。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 麻薩諸塞灣殖民地是什麼樣子的？
 
@@ -1715,7 +1715,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——殖民者協助創立了哪個國家？
 »» 他們協助創立了美利堅合眾國。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（Turn and Talk）**——麻薩諸塞灣殖民地是什麼樣子的？
 »» 麻薩諸塞灣殖民地比詹姆斯敦或普利茅斯規模更大，定居當地的清教徒親自管理殖民地，而非由國王統治。它的成功在於清教徒帶來了充足的食物與工具，並建立了波士頓城以及其他城鎮。他們確保每個人都參與勞動並接受教育，他們還創辦了哈佛學院。

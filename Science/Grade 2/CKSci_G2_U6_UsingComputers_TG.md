@@ -4,7 +4,7 @@
 ## 目錄
 
 - [單元總覽：使用電腦](#單元總覽使用電腦)
-  - [單元核心大問題（Big Question）](#單元核心大問題big-question)
+  - [單元核心問題](#單元核心問題)
   - [美國電腦科學教師協會標準（CSTA K–2 Standards）教學目標對應](#美國電腦科學教師協會標準csta-k2-standards教學目標對應)
   - [運算思維（Computational Thinking）與核心教學架構](#運算思維computational-thinking與核心教學架構)
   - [教學進度規劃表（建議授課時間：14–18 天）](#教學進度規劃表建議授課時間1418-天)
@@ -57,7 +57,7 @@
 
 ## 單元總覽：使用電腦
 
-### 單元核心大問題（Big Question）
+### 單元核心問題
 
 > **「電腦是如何工作的？我們如何安全地使用電腦、編寫程式指令並運用運算思維解決現實生活中的問題？（How do computers work, and how can we use computers and the internet to solve problems?）」**
 

@@ -293,11 +293,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 課程朗讀部分的特定環節被指定為「同儕討論」機會。在這些時刻，教師應引導學生轉向同伴討論具體事項。這類討論機會將使學生更充分地參與學習內容，並讓所討論的主題和事件更加生動鮮活。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
 在教師手冊每個朗讀段落的開頭，您都會看到一個「核心大問題」。每個核心大問題的答案都包含在學生讀本各章的朗讀文本中。在每個朗讀段落結束時，系統會提示您正式重提該核心大問題，供學生在「理解檢核」期間討論。教師手冊的每堂課中也標註了關鍵詞彙、片語和慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：人們為何來到美洲**（Chapter 1: Why People Came to America） | 來自其他國家的人來到美洲有哪些原因？（What were some of the reasons that people from other countries came to America?） | 移民（immigrants）、地主（landowner）、疾病（diseases）、收成（harvests）、宗教自由（religious freedom） |
 | **第二章：抵達美洲**（Chapter 2: Arriving in America） | 移民航行進入紐約港後，看到了什麼、做了什麼？（What did immigrants see and do after they sailed into New York Harbor?） | 自由（liberty）、港灣（harbor）、雕塑家（sculptor）、碑牌（tablet）、基座（base）、擠在一起的群眾（huddled masses）、檢查員（inspectors） |
@@ -512,7 +512,7 @@ ________ 的班級（’s Class）
 
 告訴學生，您要朗讀給他們聽的第一章叫做〈人們為何來到美洲〉。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 來自其他國家的人來到美洲有哪些原因？（What were some of the reasons that people from other countries came to America?）
 
@@ -619,7 +619,7 @@ ________ 的班級（’s Class）
 
 ---
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——來自其他國家的人來到美洲有哪些原因？（What were some of the reasons that people from other countries came to America?）
 
@@ -687,7 +687,7 @@ ________ 的班級（’s Class）
 
 告訴學生，他們今天將要聆聽的章節名稱是〈抵達美洲〉。說明雖然在他們閱讀的這個歷史時期飛機剛被發明出來，但我們現在擁有的許多航空公司當時並不存在。從歐洲各國前往美洲的人必須搭船旅行。在蒸汽船出現之前，典型的乘船航行十分艱辛，大約需要六週；如果天氣惡劣，耗時還會更長。請學生想像在船上度過數週航行前往一個新國家會是什麼樣的情景。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 移民航行進入紐約港後，看到了什麼、做了什麼？（What did immigrants see and do after they sailed into New York Harbor?）
 
@@ -791,7 +791,7 @@ ________ 的班級（’s Class）
 
 ---
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——移民航行進入紐約港後，看到了什麼、做了什麼？（What did immigrants see and do after they sailed into New York Harbor?）
 
@@ -920,7 +920,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本次朗讀中，他們將了解到移民在美洲定居和生活在何處，以及他們從事哪些類型的工作。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 移民從事哪些類型的工作？（What types of jobs did immigrants do?）
 
@@ -1081,7 +1081,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ---
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——移民從事哪些類型的工作？（What types of jobs did immigrants do?）
 
@@ -1167,7 +1167,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在這一章中，他們將更深入地了解一個特殊的移民家庭，他們剛到美洲時極其貧困。然而，正如他們在本次朗讀中將聽到的，透過辛勤工作與堅定決心，這個家庭的一個兒子安德魯・卡內基長大後成為美國最成功、最富有的人之一。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 安德魯・卡內基是如何獲得成功的？我們今天為什麼依然緬懷他？（How did Andrew Carnegie become successful, and why do we still remember him today?）
 
@@ -1291,7 +1291,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ---
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——安德魯・卡內基是如何獲得成功的？我們今天為什麼依然緬懷他？（How did Andrew Carnegie become successful, and why do we still remember him today?）
 
@@ -1399,7 +1399,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 非在美國出生的人要成為美國公民，必須做哪些事情？（What are some of the things that people not born in the United States must do to become an American citizen?）
 
@@ -1532,7 +1532,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ---
 
-### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+### 理解檢核：核心問題
 
 **同儕討論**——非在美國出生的人要成為美國公民，必須做哪些事情？（What are some of the things that people not born in the United States must do to become an American citizen?）
 

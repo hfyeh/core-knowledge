@@ -236,7 +236,7 @@ www.coreknowledge.org/ckhg-online-resources
 »» **表現任務評量**要求學生透過口頭或書面報告應用並分享在單元中所學到的知識。在本單元中，該報告為書面形式。
 »» **學習單**旨在鞏固並延伸本單元特定章節中所講授的內容。這些選修活動旨在為教師提供教學選擇。
 
-**《早期總統》時間軸圖片卡（Early Presidents Timeline Image Cards）**——共十八張獨立圖片，描繪與早期總統相關的重要事件與人物。除圖片外，每張卡片均包含說明文字、章節編號以及概述該章重點的核心問題（Big Question）。您將在整個單元的教學過程中與學生一起在教室內構建時間軸。教師指南將按課程逐步提示您應將哪張（些）圖片卡添加到時間軸上。時間軸將是一個強大的學習工具，使您和您的學生能夠追蹤這一漫長歷史時期內所發生的重要主題與事件。
+**《早期總統》時間軸圖片卡（Early Presidents Timeline Image Cards）**——共十八張獨立圖片，描繪與早期總統相關的重要事件與人物。除圖片外，每張卡片均包含說明文字、章節編號以及概述該章重點的核心問題。您將在整個單元的教學過程中與學生一起在教室內構建時間軸。教師指南將按課程逐步提示您應將哪張（些）圖片卡添加到時間軸上。時間軸將是一個強大的學習工具，使您和您的學生能夠追蹤這一漫長歷史時期內所發生的重要主題與事件。
 
 **選用：四年級 Core Knowledge Curriculum Series™ 藝術資源包（Art Resource Packet for Grade 4）**——一張蒙蒂塞洛（Monticello）的照片，若課堂上無法使用網際網路，可用於第 6 章「補充活動」中所述的跨學科藝術活動。您可以購買四年級藝術資源包，網址為：
 
@@ -363,9 +363,9 @@ www.coreknowledge.org/store
 
 在每一章的「引導閱讀支援」（Guided Reading Supports）部分，為學生提供分組或成對討論問題的機會。討論機會能讓學生更充分地參與學習內容，並使所討論的主題或內容更加生動鮮活。
 
-#### 核心問題（Big Questions）
+#### 核心問題
 
-在教師指南的每一章開頭，您都會看到一個核心問題（Big Question），該問題同樣出現在學生讀本的相應章節開頭。核心問題旨在幫助確立宏觀概念，並提供該章節的總體概述。各章的核心問題如下：
+在教師指南的每一章開頭，您都會看到一個核心問題，該問題同樣出現在學生讀本的相應章節開頭。核心問題旨在幫助確立宏觀概念，並提供該章節的總體概述。各章的核心問題如下：
 
 | 章節 | 核心問題 |
 | :--- | :--- |
@@ -1445,7 +1445,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第一部分第四章：第一位亞當斯總統（The First Adams）
 
-### 核心問題（The Big Question）
+### 核心問題
 為什麼約翰・亞當斯是一位不受歡迎的總統？
 
 ### 主要學習目標（Primary Focus Objectives）
@@ -1660,7 +1660,7 @@ AP 4.1
 
 ## 第一部分第五章：新國家的全新首都（A New Capital for the New Nation）
 
-### 核心問題（The Big Question）
+### 核心問題
 華盛頓哥倫比亞特區是如何成為美國首都的？
 
 ### 主要學習目標（Primary Focus Objectives）
@@ -1925,7 +1925,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第一部分第六章：多才多藝的傑佛遜（The Many-Sided Jefferson）
 
-### 核心問題（The Big Question）
+### 核心問題
 湯瑪斯・傑佛遜在總統任期內為國家帶來了哪些重要改變？
 
 ### 主要學習目標（Primary Focus Objectives）
@@ -3886,7 +3886,7 @@ Chapter Intro  1        5     3     2     4     6
 
 <!-- figure -->
 
-#### 核心問題（Big Questions）
+#### 核心問題
 
 在教師指南每章的開頭，您都會看到一個核心問題，該問題也出現在學生讀本每章的開頭。提供核心問題是為了幫助建立更宏觀的概念，並提供該章的總體概述。各章的核心問題如下：
 
@@ -4027,7 +4027,7 @@ _________ 老師的班級
 
 ## 第二部分第一章：改革之春（Springtime of Reform）
 
-核心問題：什麼是禁酒運動？（The Big Question: What was the temperance movement?）
+核心問題：什麼是禁酒運動？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -4210,7 +4210,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第二部分第二章：心理疾病的治療與關懷（Treating Mental Illnesses）
 
-核心問題：多蘿西婭・迪克斯是如何改變對心理疾病患者的對待方式的？（The Big Question: How did Dorothea Dix change the treatment of people with mental illnesses?）
+核心問題：多蘿西婭・迪克斯是如何改變對心理疾病患者的對待方式的？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -4947,7 +4947,7 @@ AP 5.1
 
 ## 第二部分第六章：色內加瀑布會議（The Seneca Falls Convention）
 
-**核心問題（The Big Question）**：為什麼有些報紙會嘲弄婦女運動及其訴求？
+**核心問題**：為什麼有些報紙會嘲弄婦女運動及其訴求？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -5251,7 +5251,7 @@ AP 6.2
 
 ### 補充資源：約翰・路易斯的事蹟（The Case of John Lewis）
 
-**核心問題（The Big Question）**：1950 年代至 1960 年代的民權運動是什麼？它取得了哪些成就？
+**核心問題**：1950 年代至 1960 年代的民權運動是什麼？它取得了哪些成就？
 
 #### 主要學習目標（Primary Focus Objectives）
 
@@ -5407,7 +5407,7 @@ AP 6.2
 
 ### 補充資源：索妮雅・索托馬約爾（Sonia Sotomayor）
 
-**核心問題（The Big Question）**：依你看來，哪些因素促成了索妮雅・索托馬約爾的巨大成功？
+**核心問題**：依你看來，哪些因素促成了索妮雅・索托馬約爾的巨大成功？
 
 #### 主要學習目標（Primary Focus Objectives）
 

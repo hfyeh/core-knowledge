@@ -4,7 +4,7 @@
 ## 目錄
 
 - [單元總覽：物質的特性](#單元總覽物質的特性)
-  - [單元核心大問題（Big Question）](#單元核心大問題big-question)
+  - [單元核心問題](#單元核心問題)
   - [次世代科學標準（NGSS）教學目標對應](#次世代科學標準ngss教學目標對應)
   - [現象驅動學習（Phenomenon-Based Learning）與單元主線](#現象驅動學習phenomenon-based-learning與單元主線)
   - [教學進度規劃表（建議授課時間：16–20 天）](#教學進度規劃表建議授課時間1620-天)
@@ -63,7 +63,7 @@
 
 ## 單元總覽：物質的特性
 
-### 單元核心大問題（Big Question）
+### 單元核心問題
 
 > **「容器是如何與它們所盛裝的物質相匹配的？（How are containers matched to the stuff they contain?）」**
 

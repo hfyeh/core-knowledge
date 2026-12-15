@@ -50,7 +50,7 @@
 
 ### 第一章：美洲的革命浪潮（Revolutions in America）
 
-#### 核心探究問題（The Big Question）
+#### 核心問題
 為什麼美洲各地的歐洲殖民地人民渴望獲得自由與獨立？（Why did European colonies in North and South America want their freedom?）
 
 #### 教學目標
@@ -76,7 +76,7 @@
 
 ### 第二章：杜桑·盧維杜爾與海地革命（Toussaint L’Ouverture and Haiti）
 
-#### 核心探究問題（The Big Question）
+#### 核心問題
 海地奴隸起義是如何衝破重重險阻，建立歷史上首個黑人自由共和國的？（How did the Haitian slave rebellion overcome all odds to establish the first free Black republic?）
 
 #### 教學目標
@@ -102,7 +102,7 @@
 
 ### 第三章：墨西哥爭取獨立的鬥爭（Mexico’s Fight for Independence）
 
-#### 核心探究問題（The Big Question）
+#### 核心問題
 平民起義與精英保守派的妥協，是如何共同催生出獨立的墨西哥國家的？（How did popular uprising and elite compromise jointly give birth to independent Mexico?）
 
 #### 教學目標
@@ -128,7 +128,7 @@
 
 ### 第四章：獨立後的墨西哥與動盪考驗（Mexico After Independence）
 
-#### 核心探究問題（The Big Question）
+#### 核心問題
 獨立之後的墨西哥面臨了哪些深重的內憂外患？貝尼托·華雷斯如何捍衛國家主權？（What profound challenges did Mexico face after independence, and how did Benito Juárez defend national sovereignty?）
 
 #### 教學目標
@@ -154,7 +154,7 @@
 
 ### 第五章：解放者西蒙·玻利瓦（Simón Bolívar the Liberator）
 
-#### 核心探究問題（The Big Question）
+#### 核心問題
 西蒙·玻利瓦如何以非凡的意志與戰略解放南美北部？他的「大哥倫比亞」夢想為何受挫？（How did Simón Bolívar liberate northern South America, and why did his dream of Gran Colombia falter?）
 
 #### 教學目標
@@ -181,7 +181,7 @@
 
 ### 第六章：南方的革命：聖馬丁與安地斯遠征（Revolution in the South）
 
-#### 核心探究問題（The Big Question）
+#### 核心問題
 荷西·德·聖馬丁如何透過嚴密的軍事科學解放南美南部？他與玻利瓦在瓜亞基爾達成了何種默契？（How did José de San Martín liberate the South, and what occurred at the historic meeting in Guayaquil?）
 
 #### 教學目標
@@ -207,7 +207,7 @@
 
 ### 第七章：巴西的和平獨立之路（Brazil Finds Another Way）
 
-#### 核心探究問題（The Big Question）
+#### 核心問題
 巴西是如何在避免毀滅性內戰與領土分裂的前提下，和平達成國家獨立的？（How did Brazil achieve independence peacefully while avoiding civil war and fragmentation?）
 
 #### 教學目標

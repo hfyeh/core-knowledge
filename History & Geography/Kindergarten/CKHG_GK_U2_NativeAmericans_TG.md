@@ -185,7 +185,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 #### 核心大問題與核心詞彙
 
-在教師手冊中每個朗讀小節的開頭，您都會找到一個「核心大問題」（Big Question）。每個大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀小節的結尾，系統會提示您正式重提該大問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、短語與成語。
+在教師手冊中每個朗讀小節的開頭，您都會找到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀小節的結尾，系統會提示您正式重提該核心問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、短語與成語。
 
 | 共讀章節 | 核心大問題 | 核心詞彙 |
 | :--- | :--- | :--- |
@@ -378,7 +378,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 請學生閉上眼睛，確認自己「繫好了安全帶」，準備好穿越時光。倒數：「3……2……1……回到很久很久以前的東部林地！」，然後請學生睜開眼睛。
 
-#### 核心問題（Big Question）
+#### 核心問題
 「小野兔」的家人是如何獲得食物和衣服的？（How did Little Rabbit’s family get food and clothes?）
 
 #### 核心詞彙（Core Vocabulary）
@@ -497,7 +497,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ---
 
-### 理解檢核：核心問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——「小野兔」的家人是如何獲得食物和衣服的？（TURN AND TALK—How did Little Rabbit’s family get food and clothes?）  
 »» 「小野兔」的家人獵捕白尾鹿和火雞作為食物。他們使用動物毛皮製作毯子，使用獸皮製作衣服和鞋子。
@@ -613,7 +613,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，他們將在這一章中進一步了解「小野兔」和他的家人。
 
-#### 核心問題（Big Question）
+#### 核心問題
 關於「小野兔」和他的家人每天做些什麼，這個故事告訴了你什麼？（What does the story of Little Rabbit tell you about what he and his family did every day?）
 
 #### 核心詞彙（Core Vocabulary）
@@ -719,7 +719,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ---
 
-### 理解檢核：核心問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——關於「小野兔」和他的家人每天做些什麼，這個故事告訴了你什麼？（TURN AND TALK—What does the story of Little Rabbit tell you about what he and his family did every day?）  
 »» 「小野兔」和他的家人花費大量時間打獵、捕撈以及尋找供全家人食用的食物。
@@ -837,7 +837,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 烏娜的家是什麼樣子的？
 
@@ -1086,7 +1086,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 還要指出，在第 3 章結尾時，正值春天，烏娜和祖普韋布洛人居住的地方土地開始變綠。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 誰是科科佩利？為什麼他對祖普韋布洛人如此重要？
 

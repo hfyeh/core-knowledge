@@ -157,13 +157,13 @@ www.coreknowledge.org/ckhg-online-resources
 
 在每一章的「引導閱讀輔助」（Guided Reading Supports）部分，請提供機會讓學生兩人一組或分組討論問題。討論的機會能讓學生更全面地投入內容，並使所討論的主題或課題變得生動具體。
 
-#### 核心問題（Big Questions）
+#### 核心問題
 
-在教師指南每一章的開頭，您都會看到一個「核心問題」（Big Question），該問題也同樣列於學生讀本各章的開頭。提供這些核心問題的目的，在於協助建立較宏觀的概念，並為該章提供整體概覽。各章的核心問題如下：
+在教師指南每一章的開頭，您都會看到一個「核心問題」，該問題也同樣列於學生讀本各章的開頭。提供這些核心問題的目的，在於協助建立較宏觀的概念，並為該章提供整體概覽。各章的核心問題如下：
 
 <!-- figure -->
 
-| 章節 | 核心問題（Big Questions） |
+| 章節 | 核心問題 |
 | --- | --- |
 | 1 | 社區如何滿足他們的需求與慾望？（How do communities meet their needs and wants?） |
 | 2 | 資源有限的人們如何做出經濟選擇？（How do people with limited resources make economic choices?） |
@@ -265,7 +265,7 @@ TG：教師指南（Teacher Guide）；SR：學生讀本（Student Reader）；A
 
 ## 第一章：什麼是經濟？（What Is an Economy?）
 
-**核心問題（The Big Question）：**社區如何滿足他們的需求與慾望？
+**核心問題：**社區如何滿足他們的需求與慾望？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -553,7 +553,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第二章：做出經濟選擇（Making Economic Choices）
 
-**核心問題（The Big Question）：**資源有限的人們如何做出經濟選擇？
+**核心問題：**資源有限的人們如何做出經濟選擇？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -790,7 +790,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第三章：交換（Exchange）
 
-**核心問題（The Big Question）：**人們如何購買商品與服務？
+**核心問題：**人們如何購買商品與服務？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -1022,7 +1022,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第四章：市場（The Marketplace）
 
-**核心問題（The Big Question）：**人們在哪裡買東西？
+**核心問題：**人們在哪裡買東西？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -1212,7 +1212,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第五章：美國歷史上的經濟（Economies in American History）
 
-**核心問題（The Big Question）：**歷史上不同的經濟體是如何發展的？
+**核心問題：**歷史上不同的經濟體是如何發展的？
 
 #### 主要教學目標（Primary Focus Objectives）
 

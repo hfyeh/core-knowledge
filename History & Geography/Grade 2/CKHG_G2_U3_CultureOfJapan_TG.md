@@ -200,11 +200,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 在課堂朗讀環節中，有特定時刻被指定為「轉身討論」機會。在這些時刻，教師應指引學生轉身與同儕討論特定主題。這類討論機會能讓學生更充分地投入學習內容，並讓所討論的主題與事件更加生動鮮活。
 
-核心問題與核心詞彙（Big Questions and Core Vocabulary）
+核心問題與核心詞彙
 
-在教師手冊每個朗讀段落的開頭，您都會看到一個「核心問題（Big Question）」。每個核心問題的答案都包含在學生讀本各章朗讀的課文當中。在每個朗讀段落結束時，手冊會提示您正式重提該核心問題，讓學生在「理解檢核」環節中進行討論。教師手冊的每堂課中也都標註了關鍵詞彙、片語與慣用語。
+在教師手冊每個朗讀段落的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的課文當中。在每個朗讀段落結束時，手冊會提示您正式重提該核心問題，讓學生在「理解檢核」環節中進行討論。教師手冊的每堂課中也都標註了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | --- | --- | --- |
 | 第一章：島嶼之國（Chapter 1: A Nation of Islands） | 你會如何描述日本這個國家的地理特徵？ | 文化（culture）、大陸（mainland）、首都（capital）、人口（population）、國旗（national flag）、山峰（peak）、活火山（active volcano）、鶴（cranes）、象徵（symbol）、洋流（currents）、漁獲（catches）、吃草（graze）、水田（paddy fields） |
 | 第二章：現代日本（Chapter 2: Modern Japan） | 在現代日本生活是什麼樣的體驗？ | 貨幣（currency）、摩天大樓（skyscrapers）、地鐵系統（subway system）、機器人（robots）、政府部門（branches of government）、首相（prime minister）、民選（elected）、天皇（emperor）、地震（earthquakes） |
@@ -375,7 +375,7 @@ __________ 老師的班級
 
 總結說明，在本單元中，學生將學習組成日本這個國家的島嶼，以及生活在那裡的人們的生活方式。
 
-核心問題（Big Question）
+核心問題
 
 你會如何描述日本這個國家的地理特徵？
 
@@ -546,7 +546,7 @@ __________ 老師的班級
 推論問題（INFERENTIAL）——為什麼日本農民種植作物的空間很少？
 »» 日本農民種植作物的空間很少，因為與擁有大量農田的地區相比，日本島嶼面積較小，有許多森林與山脈，而且人口與城市眾多。
 
-理解檢核：核心問題（Check for Understanding: Big Question）
+理解檢核：核心問題
 
 轉身討論——你會如何描述日本這個國家的地理特徵？
 »» 日本由數千座島嶼組成，其中有四座大型或主要島嶼，大多數人都居住在這些大島上。太平洋、東海和日本海（或東海）環繞著日本群島。這裡有許多森林和山脈，除了在水田裡種植水稻外，可用於農耕的土地很少。這裡還有富士山等活火山。
@@ -637,7 +637,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 解釋雖然日本有些人種稻或捕魚，但大多數日本人生活在城市中。在這一章中，學生將了解如今在日本城市生活是什麼樣的體驗。
 
-核心問題（Big Question）
+核心問題
 
 在現代日本生活是什麼樣的體驗？
 
@@ -783,7 +783,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-理解檢核：核心問題（Check for Understanding: Big Question）
+理解檢核：核心問題
 
 轉身討論——在現代日本生活是什麼樣的體驗？
 »» 現代日本的大多數人住在大城市。因為建房土地較少，日本許多人住在公寓裡，而不是住在自己的獨立住宅中。
@@ -885,7 +885,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 提醒學生在上一章中學習了現代日本。解釋所有這些現代事物都是在過去一百年左右才出現的，但日本這個國家本身已有一千多年的歷史。在這一章中，學生將透過至今仍在延續的一些傳統來認識古老的日本。
 
-核心問題（Big Question）
+核心問題
 
 現代日本依然延續著哪些日本傳統？
 
@@ -1065,7 +1065,7 @@ www.coreknowledge.org/ckhg-online-resources
 事實問題（LITERAL）——《神奈川沖浪裏》這幅畫描繪了什麼？
 »» 這幅畫描繪了在日本海岸附近的大浪中被劇烈顛簸拋擲的船隻。
 
-理解檢核：核心問題（Check for Understanding: Big Question）
+理解檢核：核心問題
 
 轉身討論——現代日本依然延續著哪些日本傳統？
 »» 今日仍然存在的日本傳統包括：穿著和服、茶道、七五三節、摺紙藝術、插花（生花）與盆栽、創作俳句，以及在春天慶祝櫻花綻放。

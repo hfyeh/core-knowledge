@@ -308,9 +308,9 @@ www.coreknowledge.org/ckhg-online-resources
 
 課程中朗讀部分的特定時機被指定為「轉向夥伴交談」的機會。在這些時間，教師應指導學生轉向同伴並討論特定事項。這類討論機會能讓學生更充分地投入學習內容，並使所討論的主題與事件栩栩如生。
 
-#### 大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師指南中每個朗讀段落的開頭，你都會看到一個「大問題」（Big Question）。每個大問題的答案都包含在學生讀本各章朗讀的內文中。在每個朗讀段落結束時，系統會提示你正式重提該大問題，供學生在「理解檢核」時進行討論。教師指南的每課中也指出了關鍵詞彙、片語與成語。
+在教師指南中每個朗讀段落的開頭，你都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的內文中。在每個朗讀段落結束時，系統會提示你正式重提該核心問題，供學生在「理解檢核」時進行討論。教師指南的每課中也指出了關鍵詞彙、片語與成語。
 
 | 朗讀章節 | 大問題 | 核心詞彙 |
 | :--- | :--- | :--- |
@@ -535,7 +535,7 @@ ___________ 老師的班級（_______'s Class）
 
 <!-- figure -->
 
-#### 大問題（Big Question）
+#### 核心問題
 
 生活在美國的人們對奴隸制的看法有何不同？
 
@@ -663,7 +663,7 @@ ___________ 老師的班級（_______'s Class）
 
 » 廢奴主義者是反對奴隸制的人。他們希望廢除或終止奴隸制。
 
-#### 理解檢核：大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉向夥伴交談**——生活在美國的人們對奴隸制的看法有何不同？
 
@@ -737,7 +737,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，他們今天將要聆聽的章節名稱是「哈麗雅特・比徹・斯托與哈麗雅特・塔布曼」。解釋哈麗雅特・比徹・斯托和哈麗雅特・塔布曼是兩位在學生正在學習的美國歷史時期反抗奴隸制的女性。請學生仔細聆聽本次大聲朗讀，找出每位女性採取了哪些行動來對抗奴隸制。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 哈麗雅特・比徹・斯托與哈麗雅特・塔布曼採取了哪些行動來對抗奴隸制？
 
@@ -863,7 +863,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 他們利用星象，以及對苔蘚、植物和漿果的了解，來幫助自己穿越荒野。
 
-#### 理解檢核：大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉向夥伴交談**——哈麗雅特・比徹・斯托與哈麗雅特・塔布曼採取了哪些行動來對抗奴隸制？
 
@@ -993,7 +993,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **教師注意事項**：Core Knowledge 學校或使用幼稚園階段 CKHG 的學校的學生，在認識拉什莫爾山（總統山）上雕刻的總統時就已經接觸過亞伯拉罕・林肯。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 北方與南方為何走向戰爭？
 
@@ -1115,7 +1115,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 林肯總統認定，合眾國必須與那些脫離聯邦的州開戰。
 
-#### 理解檢核：大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉向夥伴交談**——北方與南方為何走向戰爭？
 
@@ -1251,7 +1251,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 大問題（Big Question）
+#### 核心問題
 
 什麼是《解放奴隸宣言》？
 
@@ -1389,7 +1389,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉向夥伴交談**——什麼是《解放奴隸宣言》？
 
@@ -1455,7 +1455,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本章中，他們將進一步了解羅伯特・E・李與尤利西斯・S・格蘭特，這兩位是南北戰爭雙方最著名且最重要的將軍。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 羅伯特・E・李與尤利西斯・S・格蘭特是誰？
 
@@ -1541,7 +1541,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 林肯任命尤利西斯・S・格蘭特擔任新將軍。
 
-#### 理解檢核：大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉向夥伴交談**——羅伯特・E・李與尤利西斯・S・格蘭特是誰？
 
@@ -1599,7 +1599,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 提醒學生，當林肯總統挑選格蘭特擔任聯邦軍領袖時，他告訴格蘭特他的任務是擊敗李、攻佔邦聯首都並贏得戰爭。告訴學生，在本次大聲朗讀中，他們將進一步了解南北戰爭是如何結束的。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 哪一方贏得了南北戰爭：美利堅合眾國還是美利堅邦聯？
 
@@ -1687,7 +1687,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉向夥伴交談**——哪一方贏得了南北戰爭：美利堅合眾國還是美利堅邦聯？
 
@@ -1757,7 +1757,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在今天的朗讀中，他們將認識一位名叫克拉拉・巴頓的女性，她在南北戰爭期間也扮演了舉足輕重的角色。
 
-#### 大問題（Big Question）
+#### 核心問題
 
 克拉拉・巴頓是誰？
 
@@ -1851,7 +1851,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉向夥伴交談**——克拉拉・巴頓是誰？
 

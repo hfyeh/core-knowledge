@@ -211,9 +211,9 @@ www.coreknowledge.org/ckhg-online-resources
 
 #### 核心大問題與核心詞彙
 
-在教師手冊每個朗讀片段的開頭，您都會看到一個「核心大問題」（Big Question）。每個大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀片段結束時，系統會提示您在「理解檢核」環節正式重提該大問題，供學生討論。教師手冊的每課中也標明了關鍵詞彙、片語與慣用語。
+在教師手冊每個朗讀片段的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀片段結束時，系統會提示您在「理解檢核」環節正式重提該核心問題，供學生討論。教師手冊的每課中也標明了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | 第一章：遠古時代（Chapter 1: Ancient Times） | 很久很久以前的人們學會了做什麼事情，從而改變了他們的生活方式？（What did people long, long ago learn how to do that changed how they lived?） | **遠古的**（ancient）、**採集**（gathering）、**農耕／耕作**（farm [farming]）、**城市**（cities）、**文明**（civilization） |
 | 第二章：兩河之間的土地（Chapter 2: The Land Between Two Rivers） | 為什麼底格里斯河與幼發拉底河對美索不達米亞人非常重要？（Why were the Tigris and Euphrates Rivers important to the Mesopotamians?） | **保護**（protect [protection]）、**敵人**（enemies）、**氾濫**（flooded）、**肥沃的土壤**（rich soil） |
@@ -348,7 +348,7 @@ Zeman, Ludmila. *Gilgamesh the King*. The Gilgamesh Trilogy. Toronto: Tundra Boo
 
 請學生閉上眼睛，確認自己已經「繫好安全帶」，準備好穿越時空。倒數計時說：「3……2……1……回到美索不達米亞！」然後請學生睜開眼睛。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 很久很久以前的人們學會了做什麼事情，從而改變了他們的生活方式？
 
@@ -424,7 +424,7 @@ Zeman, Ludmila. *Gilgamesh the King*. The Gilgamesh Trilogy. Toronto: Tundra Boo
 
 » 這座城市坐落在古美索不達米亞。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——很久很久以前的人們學會了做什麼事情，從而改變了他們的生活方式？
 
@@ -478,7 +478,7 @@ Zeman, Ludmila. *Gilgamesh the King*. The Gilgamesh Trilogy. Toronto: Tundra Boo
 
 學習單 AP 1.2
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼底格里斯河與幼發拉底河對美索不達米亞人非常重要？
 
@@ -582,7 +582,7 @@ Zeman, Ludmila. *Gilgamesh the King*. The Gilgamesh Trilogy. Toronto: Tundra Boo
 
 » 學生回答可能有所不同，但可包括以下內容：國王負責管理並為所有人提供保護；作為回報，他獲得了食物來吃；城市中的不同人群製造許多不同的物品，例如陶罐、籃子和衣服，供城裡其他人以及農民使用；作為回報，他們從農民那裡獲得食物，並從國王那裡獲得保護；農民為所有人提供糧食；作為回報，他們獲得國王的保護以及城裡人製造的各種物品。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——為什麼底格里斯河與幼發拉底河對美索不達米亞人非常重要？
 
@@ -717,7 +717,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在這一章中，他們將了解古美索不達米亞的城市生活是什麼樣貌。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 在古代美索不達米亞，書寫系統稱作什麼？它為什麼很重要？
 
@@ -801,7 +801,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 美索不達米亞的王后是一位重要人物，因為她擁有許多美索不達米亞平民可能沒有的金飾珠寶。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——在古代美索不達米亞，書寫系統稱作什麼？它為什麼很重要？
 
@@ -889,7 +889,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **教學支援（SUPPORT）**——請學生跟著您重複漢摩拉比（/hah*muh*rah*bee/），並一起拍出四個音節，幫助他們記住這位國王的名字。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 將漢摩拉比國王的法律記錄下來，可能對古美索不達米亞的人民有什麼幫助？
 
@@ -945,7 +945,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——將漢摩拉比國王的法律記錄下來，可能對古美索不達米亞的人民有什麼幫助？
 
@@ -1040,7 +1040,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在這一章中，他們將認識美索不達米亞的男神與女神。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 美索不達米亞人相信他們的男神與女神擁有什麼能力？
 
@@ -1120,7 +1120,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 他們說他非常強壯勇敢，甚至能夠打敗一頭獅子。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——美索不達米亞人相信他們的男神與女神擁有什麼能力？
 

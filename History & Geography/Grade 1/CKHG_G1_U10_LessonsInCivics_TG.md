@@ -153,7 +153,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 您還會注意到，在課堂的朗讀部分，有些特定環節被設計為「同儕討論」（Turn and Talk）機會。在這些時刻，教師應引導學生轉向同伴並就特定問題進行討論。此類討論機會能讓學生更充分地投入學習內容，並讓所討論的主題與事件更加生動鮮活。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
 在教師手冊每個朗讀環節的開頭，您都會看到一個「核心大問題」。每個核心大問題的答案都包含在學生讀本各章的朗讀內容中。在每個朗讀環節結束時，系統會提示您正式再次提出該核心大問題，供學生在「理解檢核」時進行討論。教師手冊的每一課中也標註了關鍵詞彙、片語與慣用語。
 
@@ -294,7 +294,7 @@ AP 1.1
 
 美國國旗／歷史與地理（History and Geography）／公民素養啟蒙課（Lessons in Civics）／規則（Rules）／政府（Government）／社群（Community）
 
-**核心大問題（Big Question）**
+**核心問題**
 
 身為群體的一份子意味著什麼？
 
@@ -366,7 +366,7 @@ AP 1.1
 
 »» 答案可能有所不同，但學生應指出家庭、鄰里、教會、班級以及他們參與的活動或嗜好等群體。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——身為群體的一份子意味著什麼？
 
@@ -418,7 +418,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生仔細聆聽今天的「教師朗讀」，找出規則如何幫助群體共同生活與工作。
 
-**核心大問題（Big Question）**
+**核心問題**
 
 什麼構成一條「好」規則？
 
@@ -546,7 +546,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **討論時間（TALK IT OVER）**：複習班級的規則。提醒學生，規則應當維護人們的安全並確保事情公平。基於這一點，引導學生討論以下問題：我們是否應該修改班級規則？為什麼？如何修改？確保學生理解，班級規則可能會也可能不會根據全班討論而進行修改。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——什麼構成一條「好」規則？
 
@@ -582,7 +582,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，今天您將朗讀一個關於成為良好群體成員的重要規則的故事。邀請他們跟隨進度並仔細聆聽，找出那條規則是什麼。
 
-**核心大問題（Big Question）**
+**核心問題**
 
 為什麼說實話很重要？
 
@@ -708,7 +708,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 答案可能有所不同，但學生可能會說村民的意思是，如果你撒謊，人們就會學會不再信任你或依賴你。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——為什麼說實話很重要？
 
@@ -746,7 +746,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生仔細聆聽今天「教師朗讀」中關於過去的故事，並思考我們能從中學到什麼。
 
-**核心大問題（Big Question）**
+**核心問題**
 
 為什麼人們有時會想要改變規則？
 
@@ -862,7 +862,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——為什麼人們有時會想要改變規則？
 
@@ -936,7 +936,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本章中他們將學習美國存在的幾種不同類型的群體。
 
-**核心大問題（Big Question）**
+**核心問題**
 
 人們如何凝聚成一個群體？
 
@@ -1074,7 +1074,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 答案可能有所不同，但學生可能會說，我們透過與他人生活在共同的群體中來認識其他文化並理解不同的人。因為我們屬於許多不同類型與規模的群體，我們與在許多方面與我們相似及相異的人共享群體。我們可以利用我們的相似之處來幫助我們理解彼此之間的差異。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——人們如何凝聚成一個群體？
 
@@ -1116,7 +1116,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 解釋成為良好公民的另一個面向是幫助他人。在本章中，學生將學習幫助自己社群的不同方式。
 
-**核心大問題（Big Question）**
+**核心問題**
 
 身為團體的一員意味著什麼？
 
@@ -1186,7 +1186,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 答案可能有所不同，但學生可能會說，當我們看到不公平的事情時應該挺身發聲——例如，當有人被忽視或被排除在遊戲或對話之外時。我們可以透過向其他人指出這種情況並解釋為什麼這不公平來發聲。我們可以幫助其他人理解我們的觀點。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——身為團體的一員意味著什麼？
 
@@ -1226,7 +1226,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本章中他們將學習一種被稱為法律的特殊規則。
 
-**核心大問題（Big Question）**
+**核心問題**
 
 我們為什麼需要法律？
 
@@ -1342,7 +1342,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——我們為什麼需要法律？
 
@@ -1390,7 +1390,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 提醒學生，各個群體都有自己的身分認同。國家是非常龐大的群體，每個國家也都有自己的身分認同。美國是一個擁有獨特身分認同的國家。告訴學生，在本章中他們將學習形塑美國身分認同的一些重要事物。
 
-**核心大問題（Big Question）**
+**核心問題**
 
 美國人如何描述自己的身分？
 
@@ -1540,7 +1540,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 美國國旗與白頭海鵰代表著力量與自由。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——美國人如何描述自己的身分？
 

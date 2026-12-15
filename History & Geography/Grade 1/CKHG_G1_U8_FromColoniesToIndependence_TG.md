@@ -188,11 +188,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 課堂朗讀部分的特定環節被指定為「同儕討論」的機會。在這些時刻，教師應引導學生轉向同伴，互相討論特定的內容。這類型的討論機會能讓學生更充分地投入學習內容，並讓所討論的主題與事件栩栩如生。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊每個朗讀段落的開頭，您都會找到一個「核心大問題」（Big Question）。每個核心大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落的結尾，系統會提示您再次正式提出該核心大問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、片語與慣用語。
+在教師手冊每個朗讀段落的開頭，您都會找到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落的結尾，系統會提示您再次正式提出該核心問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：十三殖民地**<br>（Chapter 1: The Thirteen Colonies） | 喬治三世國王和英國議會做了什麼讓殖民地居民憤怒的事？<br>（What did King George III and the British Parliament do that made the colonists angry?） | 殖民地（colonies）、受控制的（controlled）、茶葉（tea）、殖民地居民（colonists）、借（borrowed）、議會（Parliament）、銷貨稅（sales tax） |
 | **第二章：波士頓茶葉事件**<br>（Chapter 2: The Boston Tea Party） | 什麼是波士頓茶葉事件？它為什麼會發生？<br>（What was the Boston Tea Party, and why did it happen?） | 總督（governor）、港灣（harbor）、維持秩序（keep order） |
@@ -428,7 +428,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 教師注意事項：在上一單元《早期探險家與定居者》中，學生學到十三殖民地是由英格蘭（England）建立的。然而在本單元中，他們將會看到「大不列顛」（Great Britain）或「不列顛／英國」（Britain）的稱呼，並且國王喬治三世和議會將被稱為「不列顛的／英國的」（British）而不是「英格蘭的」（English）。這項轉變是為了反映歷史事實。當殖民地最初建立時，英格蘭是母國的正式名稱。然而，到了殖民地開始爭取獨立時，英格蘭（當時已包含威爾斯）與蘇格蘭已合併成為大不列顛。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 喬治三世國王和英國議會做了什麼讓殖民地居民憤怒的事？
 
@@ -566,7 +566,7 @@ colonies（殖民地） controlled（受控制的） tea（茶葉） colonists�
 
 »» 有些殖民地居民想要被奴役的非洲人在他們的農場上工作。由於殖民地居民不必向被奴役的勞動者支付報酬，農場主和殖民地因此變得富裕而強大。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——喬治三世國王和英國議會做了什麼讓殖民地居民憤怒的事？
 
@@ -710,7 +710,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 教師注意事項：請務必遵守學校有關食物發放與過敏的相關政策。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 什麼是波士頓茶葉事件？它為什麼會發生？
 
@@ -826,7 +826,7 @@ governor（總督） harbor（港灣） keep order（維持秩序）
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——什麼是波士頓茶葉事件？它為什麼會發生？
 
@@ -934,7 +934,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 但這首歌並沒有激怒殖民地居民，反而給了他們一個稱呼自己的名字：洋基人（Yankees）。這幫助他們感覺自己屬於一個更大的群體，幫助他們感受到自己是美洲人，不論他們來自哪一個殖民地。告訴學生，在今天的課程中，他們將聽到美洲殖民地居民開始攜手合作的其他方式。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 在波士頓茶葉事件之後，所有殖民地的領袖決定做什麼？這為什麼很重要？
 
@@ -1012,7 +1012,7 @@ unite（團結） loyal（效忠的） Patriot（愛國者）
 
 »» 給國王的信簽署之後，殖民地領袖離開了會議各自回家。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——在波士頓茶葉事件之後，所有殖民地的領袖決定做什麼？這為什麼很重要？
 
@@ -1116,7 +1116,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 保羅・里維爾的計畫是什麼？
 
@@ -1210,7 +1210,7 @@ cannonballs（砲彈） gunpowder（火藥） weapons（武器） tower（塔樓
 
 »» 保羅・里維爾大聲呼喊，讓人們知道英國士兵來了。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——保羅・里維爾的計畫是什麼？
 
@@ -1314,7 +1314,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生在本次朗讀中仔細聆聽，看看保羅・里維爾是否成功警告了萊辛頓和康科德的殖民地居民，以及接下來發生了什麼事。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 什麼是「響徹全世界的槍聲」？為什麼會這樣稱呼它？
 
@@ -1396,7 +1396,7 @@ American Revolution（美國獨立戰爭） arrested（被逮捕） stand their 
 
 »» 民兵和紅衫軍展開了戰鬥。紅衫軍不得不撤退回波士頓。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——什麼是「響徹全世界的槍聲」？為什麼會這樣稱呼它？
 
@@ -1512,7 +1512,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 請他們仔細聆聽，找出我們今天依然銘記湯瑪斯・傑佛遜的眾多原因之一。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 湯瑪斯・傑佛遜在《獨立宣言》中寫了哪些內容？
 
@@ -1660,7 +1660,7 @@ ruled（統治） nation（國家） independence（獨立） Declaration of Ind
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——湯瑪斯・傑佛遜在《獨立宣言》中寫了哪些內容？
 
@@ -1731,7 +1731,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在今天的朗讀中，他們將認識另一位生活在美洲殖民地的人物：班傑明・富蘭克林。向學生展示一副雙焦眼鏡，並描述其工作原理。解釋發明雙焦眼鏡的人就是班傑明・富蘭克林。請學生仔細聆聽，了解班傑明・富蘭克林所做的許多事情，以及我們今天為什麼依然銘記他。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 班傑明・富蘭克林發明了哪些東西？
 
@@ -1801,7 +1801,7 @@ printer（印刷工） fire department（消防隊） post office（郵局） in
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——班傑明・富蘭克林發明了哪些東西？
 
@@ -1949,7 +1949,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 喬治・華盛頓如何在德拉瓦河展現勇氣？
 
@@ -2073,7 +2073,7 @@ untrained（未經訓練的） lose hope（失去希望） surprise attack（突
 
 »» 瑪莎・華盛頓是喬治・華盛頓的妻子。當喬治・華盛頓成為總統後，瑪莎・華盛頓成為了第一夫人。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——喬治・華盛頓如何在德拉瓦河展現勇氣？
 
@@ -2191,7 +2191,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生仔細聆聽，以便能夠說出並解釋一些美國象徵。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 有哪些美國象徵的名稱？它們分別代表什麼？
 
@@ -2297,7 +2297,7 @@ symbols（象徵） capital city（首都城市） avenues（林蔭大道） Sta
 
 »» 美國鷹展示在美利堅合眾國總統印章上。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**——有哪些美國象徵的名稱？它們分別代表什麼？
 

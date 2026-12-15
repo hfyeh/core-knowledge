@@ -257,7 +257,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» **五篇簡短的虛構文學選文（Fiction Excerpts）**：選自 Core Classics 叢書的《亞瑟王》（*King Arthur*，FE 1–5），可由教師朗讀給學生聽，或由學生自行閱讀。這些選文將有助於增進對中古時代的理解，使這個充滿國王、王后、騎士與冒險傳說的時代躍然紙上。
 
-**中古歐洲時間軸圖卡（Medieval Europe Timeline Image Cards）**——十六張描繪中古時代重大事件與人物的獨立圖卡。除了圖片外，每張圖卡還包含圖說、章節編號以及傳達該章核心重點的「核心大問題」（Big Question）。在整個單元教學過程中，您將與學生一起在教室內建立一條時間軸。教師指南將在各課逐一提示您何時應將哪張（些）圖卡新增至時間軸上。時間軸將成為強大的學習工具，讓您與學生能夠追蹤這一漫長歷史時期內發生的重大主題與歷史事件。
+**中古歐洲時間軸圖卡（Medieval Europe Timeline Image Cards）**——十六張描繪中古時代重大事件與人物的獨立圖卡。除了圖片外，每張圖卡還包含圖說、章節編號以及傳達該章核心重點的「核心問題」。在整個單元教學過程中，您將與學生一起在教室內建立一條時間軸。教師指南將在各課逐一提示您何時應將哪張（些）圖卡新增至時間軸上。時間軸將成為強大的學習工具，讓您與學生能夠追蹤這一漫長歷史時期內發生的重大主題與歷史事件。
 
 **選用配套：四年級 Core Knowledge Curriculum Series™ 藝術資源包（Art Resource Packet for Grade 4）**——可用於第 3、4、8 章「延伸活動」中所描述的跨學科藝術活動。這些藝術資源包括東西方對聖母與聖嬰的描繪，以及巴黎聖母院大教堂、泥金裝飾手抄本和《被捕的獨角獸》（*The Unicorn in Captivity*）掛毯的圖像。您可以購買四年級藝術資源包，購買網址：
 
@@ -352,11 +352,11 @@ www.coreknowledge.org/store
 
 <!-- figure -->
 
-### 核心大問題（Big Questions）
+### 核心問題
 
 在教師指南每章的開頭，您都會看到一個「核心大問題」，這同樣出現在學生讀本每章的開頭。提供核心大問題是為了協助確立較宏觀的概念，並提供該章的整體概覽。各章的核心大問題如下：
 
-| 章節 | 核心大問題（Big Question） |
+| 章節 | 核心問題 |
 | :--- | :--- |
 | 第一章 | 哪些轉變導致了西羅馬帝國的衰落？（What changes led to the decline of the Western Roman Empire?） |
 | 第二章 | 沒有中央政府導致了哪些問題的產生？（What problems arose as a result of not having a central government?） |
@@ -699,7 +699,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 請學生把注意力放在西羅馬帝國，並告訴他們本章的重點正是西羅馬帝國。指出即使西羅馬帝國沒有原本的羅馬帝國那麼遼闊，它依然幅員廣大且國力強盛。提問：有什麼事物能夠威脅這樣一個龐大強盛、又有軍隊守護的帝國？你認為威脅會來自羅馬帝國的外部，還是內部？
 
-請學生注意「核心問題」（Big Question）。引導學生思考「衰落」（decline）這個概念：它是什麼意思？對羅馬而言代表什麼？這又顯示出我們應如何看待帝國的興衰？建議學生在閱讀時，尋找線索以了解究竟是哪些變化導致了西羅馬帝國的衰落。
+請學生注意「核心問題」。引導學生思考「衰落」（decline）這個概念：它是什麼意思？對羅馬而言代表什麼？這又顯示出我們應如何看待帝國的興衰？建議學生在閱讀時，尋找線索以了解究竟是哪些變化導致了西羅馬帝國的衰落。
 
 <!-- figure -->
 
@@ -1014,7 +1014,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第二章：並非那麼黑暗的黑暗時代（The Not-So-Dark Ages）
 
-**核心大問題（The Big Question）：**缺乏中央政府會帶來哪些問題？
+**核心問題：**缺乏中央政府會帶來哪些問題？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1240,7 +1240,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第三章：兩個教會（Two Churches）
 
-**核心大問題（The Big Question）**：為什麼西羅馬帝國的崩潰會使羅馬主教變得更有權勢？
+**核心問題**：為什麼西羅馬帝國的崩潰會使羅馬主教變得更有權勢？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1594,7 +1594,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第四章：祈禱與工作（Prayer and Work）
 
-**核心大問題（The Big Question）**：聖本篤（Saint Benedict）的理念如何幫助中古時代（中世紀）的歐洲人？
+**核心問題**：聖本篤（Saint Benedict）的理念如何幫助中古時代（中世紀）的歐洲人？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -1938,7 +1938,7 @@ www.coreknowledge.org/store
 
 ## 第五章：查理大帝（Charlemagne）
 
-核心大問題（The Big Question）：為什麼查理國王會贏得「查理大帝」（Charles the Great，或稱查理曼 Charlemagne）的稱號？
+核心問題：為什麼查理國王會贏得「查理大帝」（Charles the Great，或稱查理曼 Charlemagne）的稱號？
 
 ### 主要學習目標
 
@@ -2294,7 +2294,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第六章：封建社會（A Feudal Society）
 
-重要問題（The Big Question）：封建制度如何將人民、社區與王國凝聚在一起？
+核心問題：封建制度如何將人民、社區與王國凝聚在一起？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -2504,7 +2504,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第七章：生於莊園（To the Manor Born）
 
-**核心問題（The Big Question）：** 農奴在莊園領地上必須從事哪些種類的工作？
+**核心問題：** 農奴在莊園領地上必須從事哪些種類的工作？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -2760,7 +2760,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第八章：城堡生活（Life in a Castle）
 
-重要問題（The Big Question）：為什麼城堡在中古時代很重要？
+核心問題：為什麼城堡在中古時代很重要？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -2822,7 +2822,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **城堡：夢想與現實（Castles: Dream and Reality）**　你可能聽過關於國王、王后和城堡的童話故事。在童話故事裡，總是有神奇的事情發生。巫師、女巫和仙女教母很可能會在城堡裡出沒，施展和解除魔法。
 
-**重要問題（The Big Question）**
+**核心問題**
 
 為什麼城堡在中古時代很重要？
 
@@ -3136,7 +3136,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第九章：騎士的歲月（Days of a Knight）
 
-核心大哉問（The Big Question）：騎士的生活是什麼樣子？
+核心問題：騎士的生活是什麼樣子？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -3578,7 +3578,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十一章：城市生活（City Life）
 
-**核心問題（The Big Question）：**中古時代的城市生活與莊園領地上的生活有什麼不同？
+**核心問題：**中古時代的城市生活與莊園領地上的生活有什麼不同？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -4091,7 +4091,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十三章：征服者威廉（William the Conqueror）
 
-**核心問題（The Big Question）**：威廉成功入侵英格蘭，對英語產生了什麼影響？
+**核心問題**：威廉成功入侵英格蘭，對英語產生了什麼影響？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -4175,7 +4175,7 @@ www.coreknowledge.org/ckhg-online-resources
 >
 > （學生讀本第 92 頁）
 
-**核心問題（The Big Question）**：威廉成功入侵英格蘭，對英語產生了什麼影響？
+**核心問題**：威廉成功入侵英格蘭，對英語產生了什麼影響？
 
 **詞彙（Vocabulary）**：**公爵（duke）**，名詞：統治一塊小領土的男性貴族。
 
@@ -4973,7 +4973,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十六章：阿基坦的埃莉諾（Eleanor of Aquitaine）
 
-重要問題（The Big Question）：為什麼作者會形容埃莉諾「非凡（extraordinary）」？
+核心問題：為什麼作者會形容埃莉諾「非凡（extraordinary）」？
 
 ### 主要學習目標
 
@@ -5490,7 +5490,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十八章：新型態的政府（A New Kind of Government）
 
-**核心大問題（The Big Question）：**由代表組成的政府體制與由君主統治的政府體制有什麼不同？
+**核心問題：**由代表組成的政府體制與由君主統治的政府體制有什麼不同？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -5765,7 +5765,7 @@ IV. 結論（Conclusion）
 
 ## 第十九章：百年戰爭（The Hundred Years' War）
 
-重要問題（The Big Question）：封建制度的衰落如何改變了人們的忠誠對象？
+核心問題：封建制度的衰落如何改變了人們的忠誠對象？
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -6380,7 +6380,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第二十一章：黑死病（The Black Death）
 
-重要問題（The Big Question）：為什麼歐洲人口減少反而有助於改善農奴的工作條件，並削弱封建制度？
+核心問題：為什麼歐洲人口減少反而有助於改善農奴的工作條件，並削弱封建制度？
 
 ### 主要學習目標
 

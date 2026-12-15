@@ -212,7 +212,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 #### 核心大問題與核心詞彙
 
-在教師手冊中每個朗讀小節的開頭，您都會找到一個「核心大問題」（Big Question）。每個大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀小節的結尾，系統會提示您正式重提該大問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、短語與成語。
+在教師手冊中每個朗讀小節的開頭，您都會找到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀小節的結尾，系統會提示您正式重提該核心問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、短語與成語。
 
 | 共讀章節 | 核心大問題 | 核心詞彙 |
 | :--- | :--- | :--- |
@@ -1250,7 +1250,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，他們將首先認識居住在墨西哥的人。說明住在墨西哥的人被稱為墨西哥人（Mexicans）。告訴學生住在加拿大的人被稱為加拿大人（Canadians）。說明他們還將認識一座巨大的墨西哥城市、墨西哥的動物、墨西哥與加拿大的節日、加拿大所使用的語言，以及加拿大的動物。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 墨西哥和加拿大會舉行哪些慶祝活動？（What kinds of celebrations take place in Mexico and Canada?）
 
 #### 核心詞彙（Core Vocabulary）
@@ -1432,7 +1432,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ---
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——墨西哥和加拿大會舉行哪些慶祝活動？
 - »» 墨西哥人慶祝獨立紀念日和亡靈節。他們透過遊行和盛裝打扮來慶祝這些節日。加拿大人慶祝加拿大國慶日來為自己的國家慶祝。他們也會舉辦派對、遊行並觀看煙火。
@@ -1527,7 +1527,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 在地球儀上展示北美洲。與學生複習該大洲上的國家。然後在地球儀上展示南美洲。向學生指出中美洲如何連接這兩大洲。告訴學生他們將要認識南美洲一些令人驚嘆的人物、地方與動物。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 在南美洲你會遇見誰，又會看見什麼？（Whom would you meet and what would you see in South America?）
 
 #### 核心詞彙（Core Vocabulary）
@@ -1660,7 +1660,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ---
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論（TURN AND TALK）**——在南美洲你會遇見誰，又會看見什麼？
 - »» 回答會有所不同，但應包含以下內容：踢足球的人們、亞馬遜雨林、亞馬遜河、雅諾馬米人、綠咬鵑、安地斯山脈、像馬丘比丘這樣的古城、美洲駝，以及哥倫比亞的鮮花節。
@@ -1825,7 +1825,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 英國是位於歐洲大陸旁的一個島國——但它也是歐洲的一部分！解釋**島嶼**（island）是一塊四面完全被水環繞的陸地。在地球儀上展示英國與歐洲的位置，然後橫跨大西洋指出通往美國的路徑。告訴學生，在這一章中，他們將會認識歐洲，以及在歐洲大陸上發現的一些不同國家。
 
-#### 核心問題（Big Question）
+#### 核心問題
 你最想在歐洲看到什麼？為什麼？（What would you most like to see in Europe, and why?）
 
 #### 核心詞彙（Core Vocabulary）
@@ -1919,7 +1919,7 @@ www.coreknowledge.org/ckhg-online-resources
 **文本理解**（LITERAL）——在歐洲你可能會看到哪兩種動物？
 »» 在歐洲，你可能會看到歐洲刺蝟和松貂。
 
-#### 理解檢核：核心問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 **同儕討論**（TURN AND TALK）——你最想在歐洲看到什麼？為什麼？
 »» 答案會有所不同。可能的回答：我想看或參觀歐洲的城堡，因為它們很大而且看起來就像來自童話故事。很久以前，真正的國王和王后住在城堡裡，現在有些依然如此。
 
@@ -1993,7 +1993,7 @@ www.coreknowledge.org/ckhg-online-resources
 #### 導入「探索非洲」（Introduce “Let’s Explore Africa”）
 請學生回想他們學過的那些生活在北美洲、南美洲和歐洲的動物。詢問學生最喜歡哪種動物。問誰去過動物園，在那裡看到哪些動物最有趣。告訴學生，現在是時候認識非洲了，這是一個生活著許多有趣動物的大洲。在地球儀上展示非洲的位置。
 
-#### 核心問題（Big Question）
+#### 核心問題
 有哪些動物生活在非洲？（What are some of the animals that live in Africa?）
 
 #### 核心詞彙（Core Vocabulary）
@@ -2088,7 +2088,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 **同儕討論**（TURN AND TALK）——有哪些動物生活在非洲？
 »» 在非洲，你可以找到駱駝、長頸鹿、大象和獅子。
 

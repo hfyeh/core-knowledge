@@ -28,7 +28,7 @@
 
 ## 第一章：羅穆盧斯與雷穆斯（Romulus and Remus）
 
-> **核心問題（The Big Question）：** 根據傳說，羅馬城是如何誕生的？
+> **核心問題：** 根據傳說，羅馬城是如何誕生的？
 
 ### 今昔（Now and Then）
 
@@ -86,7 +86,7 @@
 
 ## 第二章：羅馬的諸神與女神（Roman Gods and Goddesses）
 
-> **核心問題（The Big Question）：** 這個故事告訴你，神祇在羅馬人的生活中具有怎樣的重要性？
+> **核心問題：** 這個故事告訴你，神祇在羅馬人的生活中具有怎樣的重要性？
 
 ### 威嚴的諸神（The Mighty Gods）
 
@@ -153,7 +153,7 @@
 
 ## 第三章：羅馬共和國（The Roman Republic）
 
-> **核心問題（The Big Question）：** 在古羅馬，貴族（patricians）與平民（plebeians）之間有何差別？
+> **核心問題：** 在古羅馬，貴族（patricians）與平民（plebeians）之間有何差別？
 
 ### 男孩造訪羅馬（A Boy Visits Rome）
 
@@ -249,7 +249,7 @@
 
 ## 第四章：布匿戰爭（The Punic Wars）
 
-> **核心問題（The Big Question）：** 漢尼拔在第二次布匿戰爭中發動了怎樣的大膽進攻？
+> **核心問題：** 漢尼拔在第二次布匿戰爭中發動了怎樣的大膽進攻？
 
 ### 羅馬軍隊（The Roman Army）
 
@@ -336,7 +336,7 @@
 
 ## 第五章：尤利烏斯・凱撒（Julius Caesar）
 
-> **核心問題（The Big Question）：** 為什麼有些羅馬人認為尤利烏斯・凱撒是英雄？
+> **核心問題：** 為什麼有些羅馬人認為尤利烏斯・凱撒是英雄？
 
 ### 羅馬軍隊（The Roman Army）
 
@@ -419,7 +419,7 @@
 
 ## 第六章：埃及女王克麗奧佩脫拉（Cleopatra, Queen of Egypt）
 
-> **核心問題（The Big Question）：** 尤利烏斯・凱撒採取了什麼舉動來保護克麗奧佩脫拉？
+> **核心問題：** 尤利烏斯・凱撒採取了什麼舉動來保護克麗奧佩脫拉？
 
 ### 抵達埃及（Arrival in Egypt）
 
@@ -471,7 +471,7 @@
 
 ## 第七章：凱撒之死（Julius Caesar Dies）
 
-> **核心問題（The Big Question）：** 針對尤利烏斯・凱撒與馬克・安東尼採取行動背後的原因是什麼？
+> **核心問題：** 針對尤利烏斯・凱撒與馬克・安東尼採取行動背後的原因是什麼？
 
 ### 更多征服（More conquests）
 
@@ -554,7 +554,7 @@
 
 ## 第八章：奧古斯都（Caesar Augustus）
 
-> **核心問題（The Big Question）：** 凱撒・奧古斯都有哪些眾多的偉大成就？
+> **核心問題：** 凱撒・奧古斯都有哪些眾多的偉大成就？
 
 ### 屋大維的回歸（Octavian’s Return）
 
@@ -642,7 +642,7 @@
 
 ## 第九章：羅馬帝國的疆域（Roman Lands）
 
-> **核心問題（The Big Question）：** 地中海與羅馬道路如何幫助羅馬人管理他們的帝國？
+> **核心問題：** 地中海與羅馬道路如何幫助羅馬人管理他們的帝國？
 
 ### 羅馬世界（The Roman World）
 
@@ -735,7 +735,7 @@
 
 ## 第十章：道路、橋樑與高架渠（Roads, Bridges, and Aqueducts）
 
-> **核心問題（The Big Question）：** 羅馬的工程技術如何幫助羅馬帝國變得如此成功？
+> **核心問題：** 羅馬的工程技術如何幫助羅馬帝國變得如此成功？
 
 ### 祖父的流動學校（Grandfather’s Traveling School）
 
@@ -831,7 +831,7 @@
 
 ## 第十一章：羅馬的宏偉建築（The Buildings of Rome）
 
-> **核心問題（The Big Question）：** 羅馬在哪些方面與現代城市相似？
+> **核心問題：** 羅馬在哪些方面與現代城市相似？
 
 ### 造訪羅馬（A Visit to Rome）
 
@@ -919,7 +919,7 @@
 
 ## 第十二章：角鬥士與戰車競賽（Gladiators and Chariot Races）
 
-> **核心問題（The Big Question）：** 羅馬競技場與馬克西穆斯競技場有哪些相似與不同之處？
+> **核心問題：** 羅馬競技場與馬克西穆斯競技場有哪些相似與不同之處？
 
 ### 萊納斯迷路了（Linus Gets Lost）
 
@@ -1006,7 +1006,7 @@
 
 ## 第十三章：龐貝（Pompeii）
 
-> **核心問題（The Big Question）：** 龐貝的廢墟向我們透露了關於古羅馬生活的哪些訊息？
+> **核心問題：** 龐貝的廢墟向我們透露了關於古羅馬生活的哪些訊息？
 
 ### 廢墟（Ruins）
 
@@ -1106,7 +1106,7 @@
 
 ## 第十四章：羅馬人與基督徒（The Romans and the Christians）
 
-> **核心問題（The Big Question）：** 為什麼基督教曾被認為對羅馬構成危險？
+> **核心問題：** 為什麼基督教曾被認為對羅馬構成危險？
 
 ### 盧西亞諾感到尷尬（Luciano Is Embarrassed）
 
@@ -1181,7 +1181,7 @@
 
 ## 第十五章：羅馬帝國的衰亡（The Decline of the Roman Empire）
 
-> **核心問題（The Big Question）：** 戴克里先採取了什麼措施來防止羅馬帝國徹底崩潰？
+> **核心問題：** 戴克里先採取了什麼措施來防止羅馬帝國徹底崩潰？
 
 ### 盧西亞諾的下一個任務（Luciano’s Next Assignment）
 
@@ -1264,7 +1264,7 @@
 
 ## 第十六章：東方與西方（East and West）
 
-> **核心問題（The Big Question）：** 為什麼西羅馬帝國崩潰了，而東羅馬帝國卻延續了更長久的時間？
+> **核心問題：** 為什麼西羅馬帝國崩潰了，而東羅馬帝國卻延續了更長久的時間？
 
 ### 盧西亞諾的最後一項任務（Luciano’s Last Assignment）
 

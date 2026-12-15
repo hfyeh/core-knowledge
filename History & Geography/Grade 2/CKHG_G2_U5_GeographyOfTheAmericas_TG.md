@@ -259,9 +259,9 @@ www.coreknowledge.org/ckhg-online-resources
 
 課堂朗讀部分中的特定情境被指定為「轉身討論」機會。在這些時間裡，教師應指導學生轉向同伴並討論特定事項。這類討論機會將使學生更充分地參與學習內容，並使討論的主題與事件變得生動活潑。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師指南中每個朗讀段落的開頭，您都會找到一個核心大問題（Big Question）。每個大問題的答案都包含在學生讀本各章的朗讀文字中。在每個朗讀段落結束時，系統會提示您在「理解檢核」期間正式重提該大問題供學生討論。每節課的教師指南中也標註了關鍵詞彙、片語與慣用語。
+在教師指南中每個朗讀段落的開頭，您都會找到一個核心問題。每個核心問題的答案都包含在學生讀本各章的朗讀文字中。在每個朗讀段落結束時，系統會提示您在「理解檢核」期間正式重提該核心問題供學生討論。每節課的教師指南中也標註了關鍵詞彙、片語與慣用語。
 
 | 朗讀章節 | 核心大問題 | 核心詞彙 |
 | :--- | :--- | :--- |
@@ -499,7 +499,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 人們如何以及為何使用地圖？
 
@@ -567,7 +567,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 通常用圓點代表城市。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉身討論**——人們如何以及為何使用地圖？
 
@@ -732,7 +732,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 然後展示「美國與加拿大旅行地圖」（AP 2.1），告訴學生在本章中，他們將進一步了解位於北美洲大陸上的兩個國家的地理——美國與加拿大。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 美國與加拿大有哪些重要的地理特徵？
 
@@ -1010,7 +1010,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉身討論**——美國與加拿大有哪些重要的地理特徵？
 
@@ -1186,7 +1186,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生飛機已在墨西哥降落，並請他們解開安全帶。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 墨西哥有哪些重要的地理特徵（如首都）？
 
@@ -1318,7 +1318,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 墨西哥的工廠生產汽車、機械、金屬、服裝與其他貨物。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉身討論**——墨西哥有哪些重要的地理特徵（如首都）？
 
@@ -1426,7 +1426,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 解釋墨西哥與南美洲之間的國家通常被稱為中美洲。指出中美洲位於美洲中部的位置及其名稱的適切性。說明中美洲實際上是北美洲大陸的一部分。告訴學生他們將遊歷整個中美洲，並將探索加勒比海中一群被稱為西印度群島的島嶼。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 中美洲與西印度群島有哪些重要的地理特徵？
 
@@ -1614,7 +1614,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 西印度群島位於加勒比海中。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉身討論**——中美洲與西印度群島有哪些重要的地理特徵？
 
@@ -1751,7 +1751,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 南美洲有哪些重要的地理特徵？
 
@@ -2025,7 +2025,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 加拿大
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **轉身討論**——南美洲有哪些重要的地理特徵？
 

@@ -163,11 +163,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 在課堂朗讀環節的特定節點被標註為「同儕討論」（Turn and Talk）的契機。在這些時刻，教師應引導學生轉向夥伴，針對特定事物展開討論。這類討論機會將能讓學生更充分地參與學習內容，並讓所討論的主題與歷史事件躍然紙上。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊每個朗讀環節的開頭，您都會看到一個「核心大問題」（Big Question）。每個核心大問題的答案都包含在學生讀本各章的朗讀內容中。在每個朗讀段落結束時，系統會提示您在「理解檢核」（Check for Understanding）環節正式再次提出這個核心大問題，供學生討論。教師手冊的每課教學中亦標註了關鍵詞彙、片語與慣用語。
+在教師手冊每個朗讀環節的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章的朗讀內容中。在每個朗讀段落結束時，系統會提示您在「理解檢核」（Check for Understanding）環節正式再次提出這個核心問題，供學生討論。教師手冊的每課教學中亦標註了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：四位偉大的總統**（Chapter 1: Four Great Presidents） | 一個人是如何成為美國總統的？ | 總統（presidents）、榮耀（honored）、雕刻（carved）、爆破（blasted）、投票（vote）、誠實的（honest）、發明家（inventor）、店員（store clerk）、牛仔（cowboy）、首都（capital） |
 | **第二章：喬治・華盛頓**（Chapter 2: George Washington） | 為什麼喬治・華盛頓被稱為「國父」？ | 手斧（hatchet）、測量員（surveyor）、英國人（British）、自由國家（free nation） |
@@ -368,7 +368,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 請學生閉上眼睛，確認自己已經「繫好安全帶」，準備搭飛機旅行。倒數計時：「3……2……1……起飛！我們正啟程前往拉什莫爾山參觀。」接著請學生睜開眼睛。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 一個人是如何成為美國總統的？
 
 #### 核心詞彙（Core Vocabulary）
@@ -503,7 +503,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 如果教室有網際網路連線且時間充裕，可播放 CKHG 線上資源中關於拉什莫爾山的 3 分鐘影片片段，為本章作總結。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**——一個人是如何成為美國總統的？
 »» 美國人民透過投票選出一個人成為總統。
@@ -577,7 +577,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 為什麼喬治・華盛頓被稱為「國父」？
 
 #### 核心詞彙（Core Vocabulary）
@@ -668,7 +668,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**——為什麼喬治・華盛頓被稱為「國父」？
 »» 喬治・華盛頓被稱為「國父」，因為他是美利堅合眾國的第一任總統。
@@ -775,7 +775,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 現在指出封面上的湯瑪斯・傑佛遜圖像，告訴學生在今天的課文朗讀中，他們將認識另一位著名的總統：湯瑪斯・傑佛遜。告訴學生湯瑪斯・傑佛遜是一位非常擅長寫作的人。請大家仔細聆聽，找出湯瑪斯・傑佛遜寫過的一封重要信件叫什麼名字。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 湯瑪斯・傑佛遜寫的那封重要信件叫什麼名字？
 
 #### 核心詞彙（Core Vocabulary）
@@ -894,7 +894,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實提問**——在 7 月 4 日，我們透過哪些方式來慶祝並榮耀美國？
 »» 我們在 7 月 4 日透過遊行、揮舞美國國旗和施放煙火來慶祝並榮耀美國。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**——湯瑪斯・傑佛遜寫的那封重要信件叫什麼名字？
 »» 湯瑪斯・傑佛遜寫的那封重要信件叫做《獨立宣言》。
@@ -988,7 +988,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 現在指著封面上拉什莫爾山圖像中亞伯拉罕・林肯的臉孔，告訴學生在今天的課文朗讀中，他們將聽到另一位著名總統的故事：亞伯拉罕・林肯。請學生仔細聆聽朗讀內容並觀察圖片，以便稍後能夠描述林肯的外貌特徵以及他是怎樣的一個人。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 亞伯拉罕・林肯小時候的生活是什麼樣子？
 
 #### 核心詞彙（Core Vocabulary）
@@ -1088,7 +1088,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實提問**——亞伯拉罕・林肯的朋友們建議他應該做什麼？
 »» 亞伯拉罕・林肯的朋友們建議他應該去競選總統。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**——亞伯拉罕・林肯小時候的生活是什麼樣子？
 »» 亞伯拉罕・林肯在原木小屋中長大，從小就非常辛苦地勞動工作。他沒能去學校上學，全靠自學學會了讀書認字。他做了許多值得信賴的誠實事蹟，例如多收了錢就走遠路退還，或是借來的書損壞了主動坦白認錯。人們因此開始稱他為「誠實的亞伯」。
@@ -1171,7 +1171,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 現在指著封面上拉什莫爾山圖片中狄奧多・羅斯福的臉孔，告訴學生在今天的課文朗讀中，他們將認識刻在拉什莫爾山上的最後一位總統：狄奧多・羅斯福。請學生仔細聆聽朗讀內容，找出狄奧多・羅斯福對什麼事物深感興趣。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 泰迪・羅斯福希望人們好好保護與照顧什麼？
 
 #### 核心詞彙（Core Vocabulary）
@@ -1251,7 +1251,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實提問**——狄奧多・羅斯福擔任總統時做了什麼？
 »» 擔任總統時，羅斯福制定了新法規，規定在特殊的保護保留土地上，人們不得傷害破壞樹木或野生動物。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**——泰迪・羅斯福希望人們好好保護與照顧什麼？
 »» 泰迪・羅斯福希望人們好好珍惜保護大地，以及生活在那裡的植物與動物。

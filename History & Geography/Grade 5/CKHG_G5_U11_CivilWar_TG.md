@@ -343,7 +343,7 @@ www.coreknowledge.org/ckhg-online-resources
 - 表現任務評量要求學生透過口頭報告或書面報告，應用並分享在本單元中所學的知識。在本單元中，報告形式為口頭報告。
 - 活動學習單旨在強化並延伸整個單元中特定章節所教授的內容。這些選用活動旨在為教師提供多樣化的選擇。
 
-《美國內戰》時間軸圖卡（*The Civil War* Timeline Image Cards）——共三十張獨立圖卡，描繪與美國內戰相關的重要事件與人物。除了圖片之外，每張圖卡還包含圖說、章節編號，以及概述該章重點的「核心問題」（Big Question）。在整個單元教學過程中，您將與學生一同建構教室時間軸。教師手冊會逐課提示您應將哪張（或哪些）圖卡加入時間軸中。時間軸將成為一項強大的學習工具，讓您與學生得以追蹤這段跨越長久時期內發生的重要主題與事件。
+《美國內戰》時間軸圖卡（*The Civil War* Timeline Image Cards）——共三十張獨立圖卡，描繪與美國內戰相關的重要事件與人物。除了圖片之外，每張圖卡還包含圖說、章節編號，以及概述該章重點的「核心問題」。在整個單元教學過程中，您將與學生一同建構教室時間軸。教師手冊會逐課提示您應將哪張（或哪些）圖卡加入時間軸中。時間軸將成為一項強大的學習工具，讓您與學生得以追蹤這段跨越長久時期內發生的重要主題與事件。
 
 選配資源：五年級《核心知識課程系列藝術資源™套組》（Core Knowledge Curriculum Series Art Resource™ Packet for Grade 5）——若教室無法連接網際網路，可使用此藝術資源進行第20章延伸活動中所述的跨領域藝術活動。您可於以下網站購買五年級藝術資源套組：
 
@@ -544,9 +544,9 @@ www.coreknowledge.org/store
 
 在每一章的「導讀指引」（Guided Reading Supports）部分，請提供學生機會，讓他們兩人一組或分組討論問題。討論的機會能讓學生更全面地投入內容，並使所討論的主題或議題更加生動鮮活。
 
-**核心問題（Big Questions）**
+**核心問題**
 
-在教師手冊每一章的開頭，您都會看到一個「核心問題」（Big Question），該問題也出現在學生讀本每一章的開頭。核心問題旨在協助建立較宏觀的概念，並提供該章的整體概覽。各章的核心問題如下：
+在教師手冊每一章的開頭，您都會看到一個「核心問題」，該問題也出現在學生讀本每一章的開頭。核心問題旨在協助建立較宏觀的概念，並提供該章的整體概覽。各章的核心問題如下：
 
 | 章節 | 核心問題 |
 | --- | --- |
@@ -835,7 +835,7 @@ TG——教師手冊（Teacher Guide）；SR——學生讀本（Student Reader�
 
 ### 第1章：奴隸制度
 
-**核心問題（The Big Question）：**為什麼南方各州對奴隸的需求會增加？
+**核心問題：**為什麼南方各州對奴隸的需求會增加？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -1066,7 +1066,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第2章：奴隸的生活
 
-**核心問題（The Big Question）：**南方的奴隸如何反抗？
+**核心問題：**南方的奴隸如何反抗？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -1326,7 +1326,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第3章：密蘇里妥協案
 
-**核心問題（The Big Question）：**《密蘇里妥協案》如何試圖解決領地內的奴隸制度問題？
+**核心問題：**《密蘇里妥協案》如何試圖解決領地內的奴隸制度問題？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -1539,7 +1539,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第4章：反奴隸制情緒的興起
 
-**核心問題（The Big Question）：**廢奴主義者與「地下鐵路」的人們如何為反抗奴隸制度而奮戰？
+**核心問題：**廢奴主義者與「地下鐵路」的人們如何為反抗奴隸制度而奮戰？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -1863,7 +1863,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第5章：漸行漸遠
 
-**核心問題（The Big Question）：**北方與南方之間的經濟差異為何？
+**核心問題：**北方與南方之間的經濟差異為何？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -2081,7 +2081,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第6章：分裂之家
 
-**核心問題（The Big Question）：**為什麼各項妥協都無法解決全國關於奴隸制度的爭論？
+**核心問題：**為什麼各項妥協都無法解決全國關於奴隸制度的爭論？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -2126,7 +2126,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 當您或學生朗讀時，請務必提醒學生跟著閱讀。透過跟讀，學生能更深入地理解內容。記得提供討論的機會。
 
-**〈重大問題〉（“The Big Question”），第42–47頁**
+**〈核心問題〉，第42–47頁**
 
 以下列方式搭建理解鷹架：
 
@@ -2323,7 +2323,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第7章：年輕的林肯先生
 
-**核心問題（The Big Question）：**什麼樣的經歷塑造了年輕時的亞伯拉罕·林肯？
+**核心問題：**什麼樣的經歷塑造了年輕時的亞伯拉罕·林肯？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -2537,7 +2537,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第8章：危機加深
 
-**核心問題（The Big Question）：**是什麼導致南方脫離聯邦？
+**核心問題：**是什麼導致南方脫離聯邦？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -2833,7 +2833,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第9章：戰爭爆發
 
-**核心問題（The Big Question）：**為什麼對薩姆特堡的攻擊引發了美國內戰？
+**核心問題：**為什麼對薩姆特堡的攻擊引發了美國內戰？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -3053,7 +3053,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第10章：優勢與劣勢
 
-**核心問題（The Big Question）：**在美國內戰開始時，雙方各自擁有什麼資源與優勢？
+**核心問題：**在美國內戰開始時，雙方各自擁有什麼資源與優勢？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -3287,7 +3287,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第11章：制定戰略
 
-**核心問題（The Big Question）：**溫菲爾德·史考特將軍贏得戰爭的計畫為何？該計畫有多成功？
+**核心問題：**溫菲爾德·史考特將軍贏得戰爭的計畫為何？該計畫有多成功？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -3510,7 +3510,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第12章：東部戰線
 
-**核心問題（The Big Question）：**是什麼促使林肯解除麥克萊倫將軍的指揮權？
+**核心問題：**是什麼促使林肯解除麥克萊倫將軍的指揮權？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -3805,7 +3805,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第13章：解放奴隸宣言
 
-**核心問題（The Big Question）：**從聯邦的角度來看，《解放奴隸宣言》如何改變了戰爭努力的焦點？
+**核心問題：**從聯邦的角度來看，《解放奴隸宣言》如何改變了戰爭努力的焦點？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -3995,7 +3995,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第14章：將領們
 
-**核心問題（The Big Question）：**美國內戰的三位偉大將領有哪些相似與相異之處？
+**核心問題：**美國內戰的三位偉大將領有哪些相似與相異之處？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -4210,7 +4210,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第15章：強尼·瑞布與比利·楊克
 
-**核心問題（The Big Question）：**美國內戰期間普通士兵的生活是什麼樣子？
+**核心問題：**美國內戰期間普通士兵的生活是什麼樣子？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -4474,7 +4474,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第16章：女性與戰爭貢獻
 
-**核心問題（The Big Question）：**女性如何協助戰爭的進行？
+**核心問題：**女性如何協助戰爭的進行？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -4649,7 +4649,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第17章：戰局逆轉
 
-**核心問題（The Big Question）：**為什麼蓋茨堡之役如此重要，至今仍被人們銘記？
+**核心問題：**為什麼蓋茨堡之役如此重要，至今仍被人們銘記？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -4914,7 +4914,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第18章：邦聯困境加劇
 
-**核心問題（The Big Question）：**美利堅邦聯在國內面臨了哪些問題？
+**核心問題：**美利堅邦聯在國內面臨了哪些問題？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -5114,7 +5114,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第19章：戰爭接近尾聲
 
-**核心問題（The Big Question）：**聯邦最終如何擊敗美利堅邦聯？
+**核心問題：**聯邦最終如何擊敗美利堅邦聯？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -5334,7 +5334,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第20章：林肯總統逝世
 
-**核心問題（The Big Question）：**為什麼約翰·威爾克斯·布斯要殺害林肯總統？
+**核心問題：**為什麼約翰·威爾克斯·布斯要殺害林肯總統？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -5623,7 +5623,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第21章：滿目瘡痍的南方
 
-**核心問題（The Big Question）：**美國內戰結束後，南方的生活是什麼樣子？
+**核心問題：**美國內戰結束後，南方的生活是什麼樣子？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -5789,7 +5789,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第22章：重建的角力
 
-**核心問題（The Big Question）：**安德魯·強森對重建的想法與激進共和黨人有何不同？
+**核心問題：**安德魯·強森對重建的想法與激進共和黨人有何不同？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -6015,7 +6015,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第23章：國會主導的重建
 
-**核心問題（The Big Question）：**為什麼塔德烏斯·史蒂文斯與激進共和黨人決定彈劾安德魯·強森？
+**核心問題：**為什麼塔德烏斯·史蒂文斯與激進共和黨人決定彈劾安德魯·強森？
 
 #### 主要教學目標（Primary Focus Objectives）
 
@@ -6220,7 +6220,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ### 第24章：重建時期的南方
 
-**核心問題（The Big Question）：**重建時期為什麼未能給予非裔美國人平等的權利？
+**核心問題：**重建時期為什麼未能給予非裔美國人平等的權利？
 
 #### 主要教學目標（Primary Focus Objectives）
 

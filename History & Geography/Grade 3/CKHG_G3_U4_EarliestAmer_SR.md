@@ -19,7 +19,7 @@
 
 ## 第一章：白令陸橋（Beringia: The Land Bridge）
 
-> **核心問題（The Big Question）：** 什麼是白令陸橋？
+> **核心問題：** 什麼是白令陸橋？
 
 ### 古代獵人（Ancient Hunters）
 
@@ -110,7 +110,7 @@
 
 ## 第二章：美洲的第一批定居者（America's First Settlers）
 
-> **核心問題（The Big Question）：** 種植糧食的能力如何改變了人們的生活方式？
+> **核心問題：** 種植糧食的能力如何改變了人們的生活方式？
 
 ### 誰先來到這裡？（Who Came First?）
 
@@ -159,7 +159,7 @@
 
 ## 第三章：極北地區的人民（People of the Far North）
 
-> **核心問題（The Big Question）：** 因紐特人在夏季與冬季的生活有何不同？
+> **核心問題：** 因紐特人在夏季與冬季的生活有何不同？
 
 ### 因紐特人的到來（The Coming of the Inuit People）
 
@@ -230,7 +230,7 @@
 
 ## 第四章：古普韋布洛人與築丘人（Ancestral Pueblo and Mound Builders）
 
-> **核心問題（The Big Question）：** 你會如何比較古普韋布洛人建造的定居點與築丘人建造的定居點？
+> **核心問題：** 你會如何比較古普韋布洛人建造的定居點與築丘人建造的定居點？
 
 ### 認識懸崖居者（Meet the Cliff Dwellers）
 
@@ -347,7 +347,7 @@
 
 ## 第五章：古普韋布洛人之後（After the Ancestral Pueblo）
 
-> **核心問題（The Big Question）：** 某些美洲原住民群體四處遷徙的原因有哪些？
+> **核心問題：** 某些美洲原住民群體四處遷徙的原因有哪些？
 
 ### 普韋布洛人（The Pueblo）
 
@@ -420,7 +420,7 @@
 
 ## 第六章：築丘人之後（After the Mound Builders）
 
-> **核心問題（The Big Question）：** 克里克族、塞米諾爾族與切羅基族的主要特徵是什麼？
+> **核心問題：** 克里克族、塞米諾爾族與切羅基族的主要特徵是什麼？
 
 ### 克里克族（The Creek Nation）
 
@@ -490,7 +490,7 @@
 
 ## 第七章：東部林地（The Eastern Woodlands）
 
-> **核心問題（The Big Question）：** 豪德諾索尼聯盟的目的是什麼？
+> **核心問題：** 豪德諾索尼聯盟的目的是什麼？
 
 ### 生活在林地中（Living in the Woodlands）
 

@@ -167,11 +167,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 您還會在課堂共讀文本中看到明確標註為「同儕討論」（Turn and Talk）的環節。在這些時段，教師應指示學生轉向同桌夥伴，互相討論特定問題。這類型的討論機會將使學生更全面地投入學習內容，並讓所討論的主題與歷史事件變得生動鮮活。
 
-#### 核心探究問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊每個共讀小節的開頭，您都會看到一個「核心探究問題」（Big Question）。每個核心問題的答案都包含在學生讀本各章的共讀文本中。在每個共讀小節的末尾，手冊會提示您正式重提該核心探究問題，讓學生在「理解檢核」（Check for Understanding）時進行討論。教師手冊的每課中亦明確標註了重點詞彙、片語與慣用語。
+在教師手冊每個共讀小節的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章的共讀文本中。在每個共讀小節的末尾，手冊會提示您正式重提該核心問題，讓學生在「理解檢核」（Check for Understanding）時進行討論。教師手冊的每課中亦明確標註了重點詞彙、片語與慣用語。
 
-| 共讀章節（Read Aloud Chapters） | 核心探究問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 共讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：尼羅河**（Chapter 1: The Nile River） | 為什麼尼羅河以及它每年的氾濫，對古埃及人如此重要？（Why was the Nile River, and the fact it flooded each year, so important to the ancient Egyptians?） | **氾濫**（flooded）、**鋤頭**（hoe）、**犁**（plow）、**文明**（civilization）、**沙漠**（desert） |
 | **第二章：法老與平民百姓**（Chapter 2: Pharaohs and Everyday People） | 誰是法老？他們的權力有多大？（Who were the pharaohs, and how powerful were they?） | **法老**（pharaohs）、**法律**（laws） |
@@ -348,7 +348,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心探究問題（Big Question）
+#### 核心問題
 
 為什麼尼羅河以及它每年的氾濫，對古埃及人如此重要？（Why was the Nile River, and the fact it flooded each year, so important to the ancient Egyptians?）
 
@@ -419,7 +419,7 @@ www.coreknowledge.org/ckhg-online-resources
 字面理解提問——遠離尼羅河的地方，環繞著古埃及的是什麼樣的土地？這片區域叫什麼名字？  
 »» 環繞著古埃及文明的是一片沙漠，稱為撒哈拉沙漠。
 
-#### 理解檢核：核心探究問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 同儕討論（TURN AND TALK）——為什麼尼羅河以及它每年的氾濫，對古埃及人如此重要？  
 »» 尼羅河對古埃及人非常重要，因為每當它氾濫時，都會使土壤變得肥沃。多虧了肥沃的土壤，他們才能種植可作為食物食用的農作物。
@@ -539,7 +539,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 如果教室可以使用網路，請讓學生觀看影片《兒童動畫歷史：埃及》（Kid’s Animated History Egypt）的 4:40–5:25 片段。這段簡短的影片向學生介紹了古埃及社會的階層結構，其中法老是最高貴且權力最大的成員。
 
-#### 核心探究問題（Big Question）
+#### 核心問題
 
 誰是法老？他們的權力有多大？（Who were pharaohs, and how powerful were they?）
 
@@ -608,7 +608,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心探究問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 同儕討論（TURN AND TALK）——誰是法老？他們的權力有多大？  
 »» 法老是古埃及的統治者。他們權力極大，因為他們制定法律並統帥軍隊。
@@ -711,7 +711,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，法老死後發生的事情被認為與他活著時的生活一樣重要。向學生解釋，在本課中，他們將了解法老去世後會經歷什麼。
 
-#### 核心探究問題（Big Question）
+#### 核心問題
 
 法老死後會發生什麼事？（What happened to pharaohs after they died?）
 
@@ -811,7 +811,7 @@ www.coreknowledge.org/ckhg-online-resources
 字面理解提問——埃及的陵墓與金字塔中埋藏了什麼？  
 »» 陵墓與金字塔中發現了許多由黃金和珠寶製成的珍寶，包括項鍊、床榻等家具，以及木乃伊。
 
-#### 理解檢核：核心探究問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 同儕討論（TURN AND TALK）——法老死後會發生什麼事？  
 »» 回答可能有所不同，但應包含以下部分要點：法老體內除心臟外的內臟會被放入卡諾卜罈中。遺體的其餘部分用布條層層包裹。被包裹好的遺體稱為木乃伊，隨後安葬在陵墓或金字塔中。金銀財寶可能會一同埋葬在陵墓或金字塔內，其牆壁上有時還繪有精美的壁畫。
@@ -846,7 +846,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本課中，他們將進一步認識古埃及人所崇拜的男神與女神。
 
-#### 核心探究問題（Big Question）
+#### 核心問題
 
 古埃及人相信神祇掌管什麼？（What did ancient Egyptians believe the gods did?）
 
@@ -910,7 +910,7 @@ www.coreknowledge.org/ckhg-online-resources
 字面理解提問——還有哪些其他埃及神祇？  
 »» 學生的回答可能有所不同，但可包括：阿努比斯是一位長著胡狼（野狗）面孔的神，拉神是太陽神，而瑪阿特通常被描繪為佩戴著一根鴕鳥羽毛的女神。
 
-#### 理解檢核：核心探究問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 同儕討論（TURN AND TALK）——古埃及人相信神祇掌管什麼？  
 »» 古埃及人相信男神與女神使世間的好事與壞事發生。
@@ -1046,7 +1046,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心探究問題（Big Question）
+#### 核心問題
 
 古埃及人如何書寫和造字？（How did ancient Egyptians write and make words?）
 
@@ -1105,7 +1105,7 @@ www.coreknowledge.org/ckhg-online-resources
 請學生觀察第 18 頁的圖片，並描述他們所看到的事物。  
 »» 回答可能有所不同，但可包括對不同圖畫、象形符號、荷魯斯之眼等的描述。
 
-#### 理解檢核：核心探究問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 同儕討論（TURN AND TALK）——古埃及人如何書寫和造字？  
 »» 他們使用稱為象形文字的小圖畫來書寫和造字。
@@ -1171,7 +1171,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心探究問題（Big Question）
+#### 核心問題
 
 誰是圖坦卡門（圖特王）？為什麼發現他的陵墓如此重要？（Who was King Tut, and why was the discovery of his tomb important?）
 
@@ -1261,7 +1261,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心探究問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 同儕討論（TURN AND TALK）——誰是圖坦卡門（圖特王）？為什麼發現他的陵墓如此重要？  
 »» 圖特王是古埃及的一位法老。透過發現他的陵墓，我們得以深入了解他本人以及古埃及的生活樣貌。
@@ -1391,7 +1391,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心探究問題（Big Question）
+#### 核心問題
 
 誰是哈特謝普蘇特？她為何聞名於世？（Who was Hatshepsut, and why is she famous?）
 
@@ -1440,7 +1440,7 @@ www.coreknowledge.org/ckhg-online-resources
 推論性提問——你認為埃及人會如何使用他們帶回來的這些材料？為什麼哈特謝普蘇特很高興？  
 »» 回答可能有所不同，但可包括以下部分要點：芳香精油可能用於化妝品或香水；黃金和象牙可能用來製作珠寶首飾、雕像或其他裝飾品；植物可能用作食物；木材可能用來製作家具。哈特謝普蘇特很高興，是因為埃及本土過去並沒有這些物品。
 
-#### 理解檢核：核心探究問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 同儕討論（TURN AND TALK）——誰是哈特謝普蘇特？她為何聞名於世？  
 »» 哈特謝普蘇特是一位身為女性的法老。她聞名於世是因為她是一位偉大的法老，而且通常只有男性才能成為法老。

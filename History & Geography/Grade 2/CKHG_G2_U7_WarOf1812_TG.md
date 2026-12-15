@@ -198,7 +198,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 #### 核心大問題與核心詞彙
 
-在教師指南中每個大聲朗讀段落的開頭，您都會看到一個「核心大問題」（Big Question）。每個核心大問題的答案都包含在學生用書各章所朗讀的課文當中。在每個大聲朗讀段落的最後，系統會提示您正式重提該核心大問題，供學生在「理解檢核」（Check for Understanding）時進行討論。教師指南中的每堂課也都會標註關鍵詞彙、片語與慣用語。
+在教師指南中每個大聲朗讀段落的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生用書各章所朗讀的課文當中。在每個大聲朗讀段落的最後，系統會提示您正式重提該核心問題，供學生在「理解檢核」（Check for Understanding）時進行討論。教師指南中的每堂課也都會標註關鍵詞彙、片語與慣用語。
 
 | 大聲朗讀章節 | 核心大問題 | 核心詞彙 |
 | :--- | :--- | :--- |
@@ -408,7 +408,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，您要大聲朗讀給他們聽的第一章叫做「海上風雲」（Trouble at Sea）。提醒學生 sea（海洋／海）這個詞是 ocean 的另一種說法。請學生預測美國人在「海上」可能遇到了什麼樣的麻煩。接受任何合理的回答。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 英國海軍為何攔截並搜查橫渡大西洋的美國船隻？
 
@@ -480,7 +480,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 美國人對強徵水手感到非常憤怒。他們認為英國人無權從他們的船上帶走水手去英國海軍的艦艇上工作。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **轉向夥伴討論**——英國海軍為何攔截並搜查橫渡大西洋的美國船隻？
 
@@ -544,7 +544,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 **核心詞彙**——解釋**墾荒者**（**settlers**）是指搬到新地方居住的人。「美國墾荒者」（American settlers）是指原本居住在早期各州的人（部分也是移民），他們遷移到美國領土之外、已有美洲原住民居住的地區生活。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 除了強徵水手之外，英國還如何企圖給美國墾荒者製造麻煩？
 
@@ -610,7 +610,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 隔年，美國與英國之間爆發了戰爭。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **轉向夥伴討論**——除了強徵水手之外，英國還如何企圖給美國墾荒者製造麻煩？
 
@@ -686,7 +686,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 提醒學生，在第二章的最後，他們聽到了 1812 年美國與英國之間爆發了戰爭。告訴他們在本章中，他們將了解戰爭期間發生的一些事情。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 英國人對華盛頓哥倫比亞特區做了什麼？
 
@@ -820,7 +820,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **轉向夥伴討論**——英國人對華盛頓哥倫比亞特區做了什麼？
 
@@ -965,7 +965,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本次大聲朗讀中，他們將聽到 1812 年戰爭中發生在馬里蘭州巴爾的摩距華盛頓哥倫比亞特區不遠處、一個名為麥克亨利堡之地的另一場戰役。請學生仔細聆聽，找出麥克亨利堡發生了什麼事。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 在馬里蘭州巴爾的摩的麥克亨利堡發生了什麼事？
 
@@ -1072,7 +1072,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 答案可能有所不同，但學生可能會指出這首歌聚焦於我們的國旗，並講述了美國一次重大勝利的故事，因此唱起這首歌會讓美國人感到自豪。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **轉向夥伴討論**——在馬里蘭州巴爾的摩的麥克亨利堡發生了什麼事？
 
@@ -1162,7 +1162,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 向學生解釋，在本次大聲朗讀中，他們將聽到 1812 年戰爭的最後一場戰役——紐奧良戰役。請他們仔細聆聽，找出這場戰役為何發生在如此奇特的時間點。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼紐奧良戰役是在結束戰爭的和平條約簽署之後才爆發的？
 
@@ -1264,7 +1264,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 » 戰役的地點表明英國選擇利用其海軍作戰，因為其海軍非常強大。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **轉向夥伴討論**——為什麼紐奧良戰役是在結束戰爭的和平條約簽署之後才爆發的？
 

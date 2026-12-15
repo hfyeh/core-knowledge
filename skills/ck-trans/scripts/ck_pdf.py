@@ -131,6 +131,18 @@ def split(a):
     print(f"{len(starts)} chapters -> {a.work}/src/ ; fill <TITLE> (and <ALT> with --images) and drop non-story pages before translating")
 
 
+BIG_QUESTION_LABEL = re.compile(
+    r'''
+    [（(]\s*(?:check\s+for\s+understanding\s*[:：]\s*)?
+    [“"]?(?:the\s+)?big\s+questions?[”"]?\s*
+    (?:[）):：]|and\s+core\s+vocabulary\s*[）)])
+    |
+    ^\s*(?:[#>*-]+\s*)*(?:the\s+)?big\s+questions?\s*\**\s*(?:[:：]|$)
+    ''',
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
 def assemble(a):
     def zh(n):  # 1 -> 一, 10 -> 十, 16 -> 十六, 20 -> 二十
         d = "零一二三四五六七八九"
@@ -138,7 +150,13 @@ def assemble(a):
     heads, body = [], []
     for f in sorted(glob.glob(os.path.join(a.work, "out", "ch*.md"))):
         k = int(re.search(r"ch(\d+)", f).group(1))
-        t = open(f).read().strip()
+        t = open(f).read()
+        for line_number, line in enumerate(t.splitlines(), start=1):
+            if BIG_QUESTION_LABEL.search(line):
+                raise SystemExit(
+                    f'{f}:{line_number}: translate the teaching label as 核心問題 and omit the English.'
+                )
+        t = t.strip()
         t = re.sub(r"^## 第\d+章", f"## 第{zh(k)}章", t)
         lines = t.split("\n")
         for i, l in enumerate(lines):  # hard breaks between consecutive italic caption lines

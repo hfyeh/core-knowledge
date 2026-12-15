@@ -28,7 +28,7 @@
 
 ## 第一章：時代的變遷（Changing Times）
 
-> **核心問題（The Big Question）**：哪些變化導致了西羅馬帝國的衰亡？（What changes led to the decline of the Western Roman Empire?）
+> **核心問題**：哪些變化導致了西羅馬帝國的衰亡？（What changes led to the decline of the Western Roman Empire?）
 
 ### 條條大路通羅馬（Roads Lead to Rome）
 
@@ -105,7 +105,7 @@
 
 ## 第二章：並非那麼黑暗的黑暗時代（The Not-So-Dark Ages）
 
-> **核心問題（The Big Question）**：失去中央政府帶來了哪些問題？（What problems arose as a result of not having a central government?）
+> **核心問題**：失去中央政府帶來了哪些問題？（What problems arose as a result of not having a central government?）
 
 ### 日常生活依舊（Life as Usual）
 
@@ -148,7 +148,7 @@
 
 ## 第三章：兩個教會（Two Churches）
 
-> **核心問題（The Big Question）**：為什麼西羅馬帝國的崩潰讓羅馬主教變得更有權力？（Why did the collapse of the Western Roman Empire make it possible for the bishop of Rome to become more powerful?）
+> **核心問題**：為什麼西羅馬帝國的崩潰讓羅馬主教變得更有權力？（Why did the collapse of the Western Roman Empire make it possible for the bishop of Rome to become more powerful?）
 
 ### 羅馬主教（The Bishop of Rome）
 
@@ -204,7 +204,7 @@
 
 ## 第四章：祈禱與工作（Prayer and Work）
 
-> **核心問題（The Big Question）**：聖本篤的理念如何在中古時代幫助歐洲人？（How did Saint Benedict’s ideas help people in Europe during the Middle Ages?）
+> **核心問題**：聖本篤的理念如何在中古時代幫助歐洲人？（How did Saint Benedict’s ideas help people in Europe during the Middle Ages?）
 
 ### 努爾西亞的聖本篤（Saint Benedict of Nursia）
 
@@ -268,7 +268,7 @@
 
 ## 第五章：查理大帝（Charlemagne）
 
-> **核心問題（The Big Question）**：查理國王為何贏得「查理大帝」（Charlemagne）的稱號？（Why did King Charles earn the title Charles the Great, or Charlemagne?）
+> **核心問題**：查理國王為何贏得「查理大帝」（Charlemagne）的稱號？（Why did King Charles earn the title Charles the Great, or Charlemagne?）
 
 ### 鶴立雞群的巨人（A Head Above the Others）
 
@@ -332,7 +332,7 @@
 
 ## 第六章：封建社會（A Feudal Society）
 
-> **核心問題（The Big Question）**：封建制度如何將人民、社區與王國緊密聯繫在一起？（How did the feudal system hold people, communities, and kingdoms together?）
+> **核心問題**：封建制度如何將人民、社區與王國緊密聯繫在一起？（How did the feudal system hold people, communities, and kingdoms together?）
 
 ### 新社會的誕生（A New Society）
 
@@ -388,7 +388,7 @@
 
 ## 第七章：生於莊園（To the Manor Born）
 
-> **核心問題（The Big Question）**：農奴在莊園領地上必須承擔哪些工作？（What kinds of jobs were serfs required to do on the manor estate?）
+> **核心問題**：農奴在莊園領地上必須承擔哪些工作？（What kinds of jobs were serfs required to do on the manor estate?）
 
 ### 自給自足的莊園聚落（A Self-Sufficient Village）
 
@@ -446,7 +446,7 @@
 
 ## 第八章：城堡生活（Life in a Castle）
 
-> **核心問題（The Big Question）**：城堡在中古時代為何如此重要？（Why were castles important in the Middle Ages?）
+> **核心問題**：城堡在中古時代為何如此重要？（Why were castles important in the Middle Ages?）
 
 ### 夢幻與現實中的城堡（Castles: Dream and Reality）
 
@@ -505,7 +505,7 @@
 
 ## 第九章：騎士的歲月（Days of a Knight）
 
-> **核心問題（The Big Question）**：騎士的生活是什麼模樣？（What was the life of a knight like?）
+> **核心問題**：騎士的生活是什麼模樣？（What was the life of a knight like?）
 
 ### 身披閃亮鎧甲的戰士（A Knight in Shining Armor）
 
@@ -578,7 +578,7 @@
 
 ## 第十章：農奴與其土地（A Serf and His Turf）
 
-> **核心問題（The Big Question）**：作者為什麼說農奴「依土地而生」？（Why does the author say that serfs lived close to the land?）
+> **核心問題**：作者為什麼說農奴「依土地而生」？（Why does the author say that serfs lived close to the land?）
 
 ### 中古時代的絕大多數人（The Medieval Majority）
 
@@ -626,7 +626,7 @@
 
 ## 第十一章：城市生活（City Life）
 
-> **核心問題（The Big Question）**：中古城市的日常生活與莊園領地有何不同？（How was life in a medieval city different from life on a manor estate?）
+> **核心問題**：中古城市的日常生活與莊園領地有何不同？（How was life in a medieval city different from life on a manor estate?）
 
 ### 農奴進城（A Serf Goes to the City）
 
@@ -679,7 +679,7 @@
 
 ## 第十二章：中古時代的女性（Women in the Middle Ages）
 
-> **核心問題（The Big Question）**：在中古時代身為女性是怎樣的經歷？（What was it like to be a woman in the Middle Ages?）
+> **核心問題**：在中古時代身為女性是怎樣的經歷？（What was it like to be a woman in the Middle Ages?）
 
 ### 女性的生活景況（How Women Lived）
 
@@ -737,7 +737,7 @@
 
 ## 第十三章：征服者威廉（William the Conqueror）
 
-> **核心問題（The Big Question）**：威廉征服英格蘭如何影響了英語？（How did William’s successful invasion of England affect the English language?）
+> **核心問題**：威廉征服英格蘭如何影響了英語？（How did William’s successful invasion of England affect the English language?）
 
 ### 諾曼第的威廉（William of Normandy）
 
@@ -809,7 +809,7 @@
 
 ## 第十四章：亨利二世（Henry II）
 
-> **核心問題（The Big Question）**：盾牌稅（盾牌錢）如何造福了亨利二世及後世的君主？（How did the shield tax benefit King Henry II and future kings?）
+> **核心問題**：盾牌稅（盾牌錢）如何造福了亨利二世及後世的君主？（How did the shield tax benefit King Henry II and future kings?）
 
 ### 弱勢君主與國家動亂（Weak Kings and Trouble in the Land）
 
@@ -867,7 +867,7 @@
 
 ## 第十五章：湯瑪斯·貝克特（Thomas Becket）
 
-> **核心問題（The Big Question）**：亨利二世為何對自己針對湯瑪斯·貝克特所說的話感到後悔？（Why did Henry II regret the words he spoke about Thomas Becket?）
+> **核心問題**：亨利二世為何對自己針對湯瑪斯·貝克特所說的話感到後悔？（Why did Henry II regret the words he spoke about Thomas Becket?）
 
 ### 精明幹練的君臣知己（A Hard-Working Man）
 
@@ -944,7 +944,7 @@
 
 ## 第十六章：阿基坦的埃莉諾（Eleanor of Aquitaine）
 
-> **核心問題（The Big Question）**：你認為作者為什麼形容阿基坦的埃莉諾為「非凡的女性」？（Why do you think the author describes Eleanor as extraordinary?）
+> **核心問題**：你認為作者為什麼形容阿基坦的埃莉諾為「非凡的女性」？（Why do you think the author describes Eleanor as extraordinary?）
 
 ### 法國王后（Queen of France）
 
@@ -1011,7 +1011,7 @@
 
 ## 第十七章：大憲章（Magna Carta）
 
-> **核心問題（The Big Question）**：為什麼《大憲章》（Magna Carta）如此重要？（Why is Magna Carta so important?）
+> **核心問題**：為什麼《大憲章》（Magna Carta）如此重要？（Why is Magna Carta so important?）
 
 ### 「無地王」約翰（The Landless Son）
 
@@ -1072,7 +1072,7 @@
 
 ## 第十八章：新型態的政府（A New Kind of Government）
 
-> **核心問題（The Big Question）**：具備代議制的政府與君主專制的政府有何差異？（What is the difference between a system of government with representatives and one with a monarch?）
+> **核心問題**：具備代議制的政府與君主專制的政府有何差異？（What is the difference between a system of government with representatives and one with a monarch?）
 
 ### 英格蘭最初的議會（England’s First Parliament）
 
@@ -1120,7 +1120,7 @@
 
 ## 第十九章：百年戰爭（The Hundred Years’ War）
 
-> **核心問題（The Big Question）**：封建制度的衰落如何改變了人們的效忠對象？（How did the decline of the feudal system change people’s loyalties?）
+> **核心問題**：封建制度的衰落如何改變了人們的效忠對象？（How did the decline of the feudal system change people’s loyalties?）
 
 ### 不穩定的封建宿怨（An Unstable Situation）
 
@@ -1163,7 +1163,7 @@
 
 ## 第二十章：聖女貞德（Joan of Arc）
 
-> **核心問題（The Big Question）**：你認為聖女貞德的故事為什麼至今仍被世人銘記？（Why do you think the story of Joan of Arc is still remembered today?）
+> **核心問題**：你認為聖女貞德的故事為什麼至今仍被世人銘記？（Why do you think the story of Joan of Arc is still remembered today?）
 
 ### 黑暗中的救星（A Hero for the Ages）
 
@@ -1242,7 +1242,7 @@
 
 ## 第二十一章：黑死病（The Black Death）
 
-> **核心問題（The Big Question）**：你認為為什麼歐洲人口的減少有助於改善農奴的工作待遇，並同時削弱了封建制度？（Why do you think having a smaller population in Europe helped improve working conditions for serfs, as well as weaken the feudal system?）
+> **核心問題**：你認為為什麼歐洲人口的減少有助於改善農奴的工作待遇，並同時削弱了封建制度？（Why do you think having a smaller population in Europe helped improve working conditions for serfs, as well as weaken the feudal system?）
 
 ### 人間地獄的浩劫（A Terrible Way to Die）
 

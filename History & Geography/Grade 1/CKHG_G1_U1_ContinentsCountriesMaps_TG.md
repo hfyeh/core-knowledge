@@ -188,11 +188,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊的每個朗讀段落開頭，您都會看到一個「核心大問題」（Big Question）。每個核心大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落結束時，系統都會提示您正式再次提出這個核心大問題，供學生在「理解檢核」環節中進行討論。教師手冊的每課教學中也標註了關鍵詞彙、片語與慣用語。
+在教師手冊的每個朗讀段落開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落結束時，系統都會提示您正式再次提出這個核心問題，供學生在「理解檢核」環節中進行討論。教師手冊的每課教學中也標註了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：認識方向與地圖**<br>（Chapter 1: Finding Your Way Around） | 有哪些不同種類的地圖？它們如何幫助我們？<br>（What are some different kinds of maps, and how can they help us?） | **州**（state）、**國家**（country）、**地圖**（maps）、**符號**（symbols）、**首都**（capital cities）、**羅盤方位圖／指南針玫瑰**（compass rose）、**島嶼**（islands）、**海**（seas）、**赤道**（equator）、**半球**（hemisphere） |
 | **第二章：北美洲：美國**<br>（Chapter 2: North America: The United States） | 關於美國的地理，你學到了什麼？<br>（What have you learned about the geography of the United States?） | **地理**（geography）、**港口**（harbors）、**半島**（peninsula） |
@@ -432,7 +432,7 @@ Sherman, Jill. *Continents: What You Need to Know*. North Mankato, MN: Capstone 
 
 告訴學生，您將朗讀給他們聽的第一章名為「認識方向與地圖」。向他們說明，在這一章中他們將認識許多不同種類的地圖。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 有哪些不同種類的地圖？它們如何幫助我們？（What are some different kinds of maps, and how can they help us?）
 
@@ -598,7 +598,7 @@ Sherman, Jill. *Continents: What You Need to Know*. North Mankato, MN: Capstone 
 
 »» 赤道是一條標示出地球表面正中心的線。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——有哪些不同種類的地圖？它們如何幫助我們？
 
@@ -754,7 +754,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 引導學生關注《北美洲地圖》（AP 2.1），並指出美國，解釋美國是北美洲二十三個國家之一。告訴學生，他們將認識北美洲一些令人驚嘆的地方，首先從美國開始。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於美國的地理，你學到了什麼？（What have you learned about the geography of the United States?）
 
@@ -920,7 +920,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 阿拉斯加與夏威夷的不同之處在於：阿拉斯加氣候寒冷，而夏威夷屬於熱帶氣候。阿拉斯加位於北美大陸上，而夏威夷則是由島嶼組成的。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於美國的地理，你學到了什麼？
 
@@ -1072,7 +1072,7 @@ www.coreknowledge.org/store
 
 最後，利用《世界地圖》（AP 1.2）與《北美洲地圖》（AP 2.1），指向從墨西哥一直延伸到南美洲哥倫比亞的狹長陸地。解釋這條狹長陸地被視為北美洲的一部分。由於它連結了北美洲與南美洲，這個陸地區域通常被稱為中美洲。被稱為中美洲的區域內包含七個國家。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於加拿大、墨西哥與中美洲的地理，你學到了什麼？（What have you learned about the geography of Canada, Mexico, and Central America?）
 
@@ -1264,7 +1264,7 @@ www.coreknowledge.org/store
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於加拿大、墨西哥與中美洲的地理，你學到了什麼？
 
@@ -1331,7 +1331,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 然後在地球儀上展示南美洲大陸。向學生指出中美洲如何連結這兩個大洲。告訴學生，他們將認識南美洲一些令人驚嘆的人物、地方與動物。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於南美洲的地理，你學到了什麼？（What have you learned about the geography of South America?）
 
@@ -1471,7 +1471,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 拉巴斯位於玻利維亞境內的安地斯山脈中。它是一座現代化城市，不像馬丘比丘那樣是古城遺跡。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於南美洲的地理，你學到了什麼？
 
@@ -1578,7 +1578,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本章中他們將認識歐洲以及歐洲大陸上的幾個不同國家。在地球儀上指出歐洲的位置，同時讓學生在《世界地圖》（AP 1.2）上找出該大洲。詢問學生是否知道歐洲位於哪一個半球（北半球）。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於歐洲的地理，你學到了什麼？（What have you learned about the geography of Europe?）
 
@@ -1696,7 +1696,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 倫敦有一座鐘樓，名叫大笨鐘。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於歐洲的地理，你學到了什麼？
 
@@ -1858,7 +1858,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本章中他們將認識兩個大洲：非洲與亞洲，以及各大洲上的不同國家。在地球儀上指出非洲的位置，同時讓學生在《世界地圖》（AP 1.2）上找出該大洲。接著找出亞洲大陸，同時讓學生在世界地圖上找出亞洲。利用《北半球與南半球地圖》（AP 4.2），向學生展示非洲與亞洲的部分地區同時跨越北半球與南半球。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於非洲與亞洲的地理，你學到了什麼？（What have you learned about the geography of Africa and Asia?）
 
@@ -2030,7 +2030,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於非洲與亞洲的地理，你學到了什麼？
 
@@ -2126,7 +2126,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 利用地球儀向學生展示澳洲與南極洲這兩個大洲如何位於我們北美洲的「世界另一端」。這些大洲位於南半球，而北美洲位於北半球。告訴學生，澳洲與南極洲與其他任何大洲都截然不同。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於澳洲與南極洲的地理，你學到了什麼？（What have you learned about the geography of Australia and Antarctica?）
 
@@ -2284,7 +2284,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» 在南極洲可以找到企鵝與海豹。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於澳洲與南極洲的地理，你學到了什麼？
 

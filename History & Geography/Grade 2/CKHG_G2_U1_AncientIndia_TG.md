@@ -185,11 +185,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 您還會注意到，在課程的朗讀部分中，有特定環節被指定為「同儕討論」（Turn and Talk）的機會。在這些時間裡，教師應指導學生轉向夥伴，針對具體問題展開討論。這種類型的討論機會將使學生更充分地參與學習內容，並使所討論的主題與事件更加生動鮮活。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊的每個朗讀段落開頭，您都會找到一個核心大問題（Big Question）。每個核心大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落的結尾，系統會提示您正式重提該核心大問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、片語與慣用語。
+在教師手冊的每個朗讀段落開頭，您都會找到一個核心問題。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落的結尾，系統會提示您正式重提該核心問題，供學生在「理解檢核」期間進行討論。教師手冊的每堂課中也標註了關鍵詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | **第一章：印度河之謎**（Chapter 1: Mystery of the Indus） | 關於古代印度河流域文明，我們知道些什麼？（What do we know about the ancient Indus valley civilization?） | **河谷／流域**（valley）、**符號**（symbols）、**文物**（artifacts） |
 | **第二章：印度教**（Chapter 2: Hinduism） | 某些重要的印度教神祇的名字是什麼？最重要的印度教聖書叫什麼？（What are the names of certain important Hindu gods, and what are the most important holy Hindu books called?） | **入侵者**（invaders）、**戰車**（chariots）、**宗教**（religion）、**聖書**（holy books）、**神**（god）、**種姓**（castes） |
@@ -347,7 +347,7 @@ Williams, Marcia. *The Elephant’s Friend and Other Tales from Ancient India*. 
 
 告訴學生，在這一章中，他們將學習印度河以及圍繞它發展起來的文明。請他們仔細聆聽，以了解古印度河流域文明。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於古代印度河流域文明，我們知道些什麼？（What do we know about the ancient Indus valley civilization?）
 
@@ -421,7 +421,7 @@ Williams, Marcia. *The Elephant’s Friend and Other Tales from Ancient India*. 
 **字面理解問題**（LITERAL）——在印度河流域發現了哪些不同的文物？  
 »» 在印度河流域發現了金銀珠寶、小型雕像以及公牛圖像。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於古代印度河流域文明，我們知道些什麼？  
 »» 我們知道古代印度河流域文明是沿著印度河發展起來的。我們知道它擁有書寫語言。我們知道它擁有磚砌建築且街道筆直整齊的城市。我們知道印度河人製作珠寶、人物與動物的小型雕像，以及公牛圖像。
@@ -541,7 +541,7 @@ Williams, Marcia. *The Elephant’s Friend and Other Tales from Ancient India*. 
 
 告訴學生，在這一章中，他們將認識進入古印度並影響了當地宗教信仰的一群新的人群。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 某些重要的印度教神祇的名字是什麼？最重要的印度教聖書叫什麼？（What are the names of certain important Hindu gods, and what are the most important holy Hindu books called?）
 
@@ -628,7 +628,7 @@ Williams, Marcia. *The Elephant’s Friend and Other Tales from Ancient India*. 
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——某些重要的印度教神祇的名字是什麼？最重要的印度教聖書叫什麼？  
 »» 重要的印度教神祇包括火神阿耆尼、創造世界的梵天、毀滅並改變事物的濕婆，以及保護者毗濕奴。最重要的印度教聖書被稱為《吠陀》。
@@ -758,7 +758,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在這一章中，他們將學習一項重要的印度教節日，以及延續了數百年的其他習俗。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 印度的人們如何慶祝排燈節？（How do people in India celebrate Diwali?）
 
@@ -833,7 +833,7 @@ www.coreknowledge.org/ckhg-online-resources
 **字面理解問題**（LITERAL）——為什麼人們在排燈節期間會去寺廟？  
 »» 人們在排燈節期間去寺廟祈禱，並為吉祥天女和其他印度教男女神祇帶來食物與花朵作為禮品。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——印度的人們如何慶祝排燈節？  
 »» 印度的人們透過打掃屋子、點燃碗燈以及購買新衣服來慶祝排燈節。他們也會前往寺廟祈禱，並向吉祥天女和其他印度教神祇獻上食物與花朵。
@@ -912,7 +912,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 向學生展示學生讀本封面上的悉達多王子圖像。解釋他們現在將學習發源於古印度的另一個重要宗教——佛教。這個宗教最早是由一位名叫悉達多的印度王子創立並傳授的，他後來被稱為佛陀。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 悉達多王子離開王宮時發現了什麼？他是如何成為佛陀的？（What did Prince Siddhartha discover when he left the royal palace, and how did he become the Buddha?）
 
@@ -986,7 +986,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——悉達多王子離開王宮時發現了什麼？他是如何成為佛陀的？  
 »» 當悉達多王子離開王宮時，他發現了悲傷與苦難。他透過坐在智慧之樹下苦思冥想，直到獲得智慧、知識、慈愛與平靜，從而成為佛陀。
@@ -1059,7 +1059,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 解釋佛陀是一位偉大的導師，就像許多老師一樣，他會講故事。有些故事僅純粹供娛樂消遣，但有些故事則旨在傳授啟發性的道理與教訓。這些就是佛陀所講的故事類型。佛陀說，這些故事是關於他在過去生世中的冒險——無論他是身為王子、神祇還是動物。這類故事總共有五百多篇，被稱為「本生經故事」（Jatakas，發音為 /jahd*uh*kuhz/）。告訴學生，本章介紹了其中一個故事。學生可能會覺得這個故事與他們聽過的故事有些相似——但請鼓勵他們仔細聆聽。佛陀的故事與他們可能聽過的類似故事有一個重大差異。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 關於受驚小兔子的故事傳達了什麼訊息？（What is the message in the story about the frightened rabbit?）
 
@@ -1137,7 +1137,7 @@ www.coreknowledge.org/ckhg-online-resources
 **字面理解問題**（LITERAL）——獅子給了其他動物什麼建議？  
 »» 獅子告訴其他動物，在採取行動之前查明事實是很重要的。
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——關於受驚小兔子的故事傳達了什麼訊息？  
 »» 受驚小兔子的故事所傳達的訊息是：在採取行動之前，弄清楚事實是非常重要的。
@@ -1206,7 +1206,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 向學生解釋，雖然佛陀在世時有許多追隨者，但如果不是因為一位生活在佛陀之後約兩百年的印度國王，他所開創的宗教可能就已經逐漸式微消失了。告訴學生，在這一章中，他們將學習阿育王如何協助使佛教成為世界其他地方的重要宗教。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 阿育王是如何成為一位更好的統治者的？（How did King Asoka become a better ruler?）
 
@@ -1283,7 +1283,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（Check for Understanding: Big Question）
+#### 理解檢核：核心問題
 
 **同儕討論**（TURN AND TALK）——阿育王是如何成為一位更好的統治者的？  
 »» 阿育王透過聽取一位僧侶的建議而成為了一位更好的統治者，那位僧侶告訴他要利用自己的權力和財富來幫助人們。阿育王運用權力與財富來關愛人民和動物、修建醫院與道路，並開鑿水井。

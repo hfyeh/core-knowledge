@@ -197,9 +197,9 @@ www.coreknowledge.org/ckhg-online-resources
 
 課堂朗讀部分的特定環節被指定為「轉向夥伴討論」（Turn and Talk）的機會。在這些時候，教師應指示學生轉向同伴討論特定事情。這種類型的討論機會將使學生能夠更充分地投入內容，並使所討論的主題和事件更加生動鮮活。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師指南的每個朗讀段落開頭，您都會找到一個「核心大問題」（Big Question）。每個核心大問題的答案都包含在學生讀本各章朗讀的文本中。在每個朗讀段落結束時，系統會提示您正式再次提出該核心大問題，供學生在「理解檢核」時進行討論。教師指南的每課中也指出了重點詞彙、片語與習語。
+在教師指南的每個朗讀段落開頭，您都會找到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本中。在每個朗讀段落結束時，系統會提示您正式再次提出該核心問題，供學生在「理解檢核」時進行討論。教師指南的每課中也指出了重點詞彙、片語與習語。
 
 | 朗讀章節 | 核心大問題 | 核心詞彙 |
 | :--- | :--- | :--- |
@@ -379,7 +379,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼美國獨立戰爭後在美國的生活很艱難？（Why was life in America difficult after the American Revolutionary War?）
 
@@ -451,7 +451,7 @@ www.coreknowledge.org/ckhg-online-resources
 **評估性問題**——為什麼需要強有力的領導人？
 » 需要強有力的領導人來表明，如果來自所有十三個州的人民共同努力，美國就能成為一個強大的國家。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **轉向夥伴討論**——為什麼美國獨立戰爭後在美國的生活很艱難？
 » 美國獨立戰爭後在美國的生活很艱難有幾個原因。許多家庭變得更窮了。生活在美國的人們還必須建立一個新政府，但他們對需要多少程度的政府治理意見不一。
@@ -527,7 +527,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 如果您在教室內可以連上網際網路，請播放費城會議的簡介短片。該連結提供於本章的 CKHG 線上資源中。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 1787 年在費城會面的各州領袖做了什麼？（What did the state leaders who met in Philadelphia in 1787 do?）
 
@@ -644,7 +644,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——誰被尊稱為「憲法之父」？
 » 詹姆斯・麥迪遜被尊稱為「憲法之父」。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **轉向夥伴討論**——1787 年在費城會面的各州領袖做了什麼？
 » 1787 年在費城會面的各州領袖為美利堅合眾國制定了憲法。
@@ -720,7 +720,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在這一章中，他們將聽到接下來發生的事情。解釋說，即使各州領袖已經簽署了憲法，他們的工作也還不是最後一步。每個州的人民都需要審查並批准憲法，並同意遵守其法律。因此，各州召開了州制憲會議，在那裡進行了更多的辯論。人們將再次試圖說服彼此，並且必須決定是否妥協。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼有些美國人想要一份權利法案？（Why did some Americans want a bill of rights?）
 
@@ -812,7 +812,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——為什麼各州團結一致很重要？
 » 各州團結一致很重要，這樣他們才能在憲法下作為一個統一的美國長存下去。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **轉向夥伴討論**——為什麼有些美國人想要一份權利法案？
 » 一些美國人想要一份權利法案，以保護憲法中未列出的權利和自由，例如宗教自由和言論自由（包括新聞自由）。
@@ -865,7 +865,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，在本次朗讀中，他們將聽到更多關於「憲法之父」詹姆斯・麥迪遜的故事，以及他與另外兩個人——約翰・傑伊和亞歷山大・漢密爾頓——為了幫助美國人理解憲法並鼓勵他們投贊成票所做的努力。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 詹姆斯・麥迪遜、約翰・傑伊與亞歷山大・漢密爾頓做了什麼來幫助美國人理解憲法？（What did James Madison, John Jay, and Alexander Hamilton do to help Americans understand the Constitution?）
 
@@ -961,7 +961,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **轉向夥伴討論**——詹姆斯・麥迪遜、約翰・傑伊與亞歷山大・漢密爾頓做了什麼來幫助美國人理解憲法？
 » 詹姆斯・麥迪遜、約翰・傑伊與亞歷山大・漢密爾頓撰寫了一系列報紙文章向美國人民解釋憲法。這些報紙文章被稱為《聯邦黨人文集》。
@@ -1013,7 +1013,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 向學生解釋，在本次朗讀中，他們將了解憲法中幾項最重要的特點與組成部分。告訴他們，美國憲法是一次實驗。請學生思考他們自己做過的實驗——也就是他們第一次嘗試做的事情。初次實驗成功的機率有多大？通常，你必須反覆做很多次才能成功。許多人曾預期這項「美國實驗」——我們憲法中建立的政府——會失敗。他們認為這太新潮、太與眾不同了。但他們錯了。兩百三十多年後的今天，我們仍然生活在同一部憲法之下。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼能夠修正或更改憲法很重要？（Why is it important to be able to amend, or change, the Constitution?）
 
@@ -1104,7 +1104,7 @@ www.coreknowledge.org/ckhg-online-resources
 **事實性問題**——透過憲法修正案對美國法律做出了哪兩項重要改變？
 » 憲法修正案廢除了奴隸制，並且允許女性投票。
 
-### 理解檢核：核心大問題（Check for Understanding: Big Question）
+### 理解檢核：核心問題
 
 **轉向夥伴討論**——為什麼能夠修正或更改憲法很重要？
 » 能夠修正或更改憲法很重要，這樣憲法才能長久延續並不斷變得更好。

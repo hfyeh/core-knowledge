@@ -237,11 +237,11 @@ www.coreknowledge.org/ckhg-online-resources
 
 課堂朗讀部分的特定情境被指定為「同儕討論」（Turn and Talk）的契機。在這些時段，教師應指導學生轉身與夥伴交談，針對特定事物進行討論。這類型的討論機會能讓學生更充分地融入學習內容，並讓所討論的主題與事件更加生動鮮活。
 
-#### 核心大問題與核心詞彙（Big Questions and Core Vocabulary）
+#### 核心問題與核心詞彙
 
-在教師手冊每個朗讀段落的開頭，您都會看到一個「核心大問題」（Big Question）。每個核心大問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落結束時，系統會提示您正式再次提出核心大問題，供學生在「理解檢核」（Check for Understanding）時進行討論。教師手冊的每堂課中亦標明了重要詞彙、片語與慣用語。
+在教師手冊每個朗讀段落的開頭，您都會看到一個「核心問題」。每個核心問題的答案都包含在學生讀本各章朗讀的文本之中。在每個朗讀段落結束時，系統會提示您正式再次提出核心問題，供學生在「理解檢核」（Check for Understanding）時進行討論。教師手冊的每堂課中亦標明了重要詞彙、片語與慣用語。
 
-| 朗讀章節（Read Aloud Chapters） | 核心大問題（Big Questions） | 核心詞彙（Core Vocabulary） |
+| 朗讀章節（Read Aloud Chapters） | 核心問題 | 核心詞彙（Core Vocabulary） |
 | :--- | :--- | :--- |
 | 第一章：蘇珊・B・安東尼（Chapter 1: Susan B. Anthony） | 蘇珊・B・安東尼為哪一項民權奮鬥？（What civil right did Susan B. Anthony fight for?） | **民權**（civil rights）、**公民**（citizens）、**平等權利**（equal rights）、**被捕**（arrested）、**律師**（lawyer）、**法官**（judge）、**罰金**（fine）、**抗議**（protesting） |
 | 第二章：瑪麗・麥克勞德・白求恩（Chapter 2: Mary McLeod Bethune） | 哪一項志業對瑪麗・麥克勞德・白求恩最為重要？（What cause was most important to Mary McLeod Bethune?） | **獎學金**（scholarship）、**種族隔離**（segregation） |
@@ -491,7 +491,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 請學生閉上眼睛，確認自己已經「繫好安全帶」，準備好穿越時空。倒數計時：「3……2……1……回到民權領袖生活的時代！」然後請學生睜開眼睛。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 蘇珊・B・安東尼為哪一項民權奮鬥？（What civil right did Susan B. Anthony fight for?）
 
@@ -621,7 +621,7 @@ www.coreknowledge.org/ckhg-online-resources
 **字面理解**——今天女性可以從事哪些在蘇珊・B・安東尼時代無法從事的工作？
 » 今天，女性可以擔任警官與軍官、市長、州長、法官和參議員。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——蘇珊・B・安東尼為哪一項民權奮鬥？
 » 蘇珊・B・安東尼為女性的投票權奮鬥。
@@ -728,7 +728,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 告訴學生，今天他們將聽到關於一位非裔女性的故事。她出生於內戰結束後不久。告訴學生她的名字是瑪麗・麥克勞德・白求恩。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 哪一項志業對瑪麗・麥克勞德・白求恩最為重要？（What cause was most important to Mary McLeod Bethune?）
 
@@ -812,7 +812,7 @@ www.coreknowledge.org/ckhg-online-resources
 **字面理解**——為什麼教育對瑪麗來說如此重要？
 » 瑪麗相信教育能幫助人們改善自己的生活。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——哪一項志業對瑪麗・麥克勞德・白求恩最為重要？
 » 教育是對瑪麗・麥克勞德・白求恩最為重要的志業。她希望教育非裔美國人，使他們能夠投票並改善生活。
@@ -896,7 +896,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 • 她還在夜間為非裔成年男性授課，教他們讀寫。在那個時代，男性只有在能夠讀寫的情況下才能投票。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 愛蓮娜・羅斯福曾做過哪些幫助他人的事情？（What were some of the things that Eleanor Roosevelt did to help others?）
 
@@ -1005,7 +1005,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——愛蓮娜・羅斯福曾做過哪些幫助他人的事情？
 » 愛蓮娜致力於確保每個人都能接受教育。她在大蕭條期間努力幫助窮人。她還致力於確保全世界的人民都能享有自己的人權。
@@ -1120,7 +1120,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 大約在七十五年前，傑基・羅賓森成為首位打進美國職棒大聯盟的非裔美國人！在此之前，非裔美國球員與白人棒球球員在職業賽場上並不隸屬於同一球隊。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 傑基・羅賓森以哪些方式展現了勇氣？（In what ways did Jackie Robinson demonstrate courage?）
 
@@ -1266,7 +1266,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——傑基・羅賓森以哪些方式展現了勇氣？
 » 傑基・羅賓森在軍隊中展現了勇氣，當他拒絕坐到公車後排時挺身對抗歧視。傑基在棒球運動中展現了勇氣，儘管球員和球迷對他態度惡劣且有些球員試圖傷害他，他依然發揮出最佳水準。
@@ -1368,7 +1368,7 @@ NAACP 當地領袖與非裔社群的其他成員制定了抵制蒙哥馬利公�
 
 告訴學生，在本章中，他們將認識一位名叫羅莎・帕克斯的非裔女性，她以另一種方式體會到了歧視。詢問學生是否曾搭乘過公車。問他們如果被告知只能坐在公車最後排的座位上會有什麼感受。在不久前的過去，當他們的祖父母還年輕時，非裔美國人必須無時無刻遵守這條規則。但是在 12 月的一天，在阿拉巴馬州的蒙哥馬利市，一位名叫羅莎・帕克斯的勇敢非裔女性打破了這項規則。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 您認為羅莎・帕克斯為什麼拒絕在公車上讓座？（Why do you think Rosa Parks refused to give up her seat on the bus?）
 
@@ -1509,7 +1509,7 @@ NAACP 當地領袖與非裔社群的其他成員制定了抵制蒙哥馬利公�
 
 <!-- figure -->
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——您認為羅莎・帕克斯為什麼拒絕在公車上讓座？
 » 羅莎・帕克斯拒絕在公車上讓座是因為種族隔離是不公正的，而強迫非裔美國人坐在公車後排並為白人讓座就是一種種族隔離。
@@ -1615,7 +1615,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 • 美國最高法院裁定強迫非裔美國人在公車上讓座是違法的。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 為什麼小馬丁・路德・金恩是一位如此重要的國家英雄？（Why is Martin Luther King Jr. such an important national hero?）
 
@@ -1785,7 +1785,7 @@ www.coreknowledge.org/ckhg-online-resources
 **字面理解**——美國做了什麼來緬懷小馬丁・路德・金恩？
 » 美國每年都有一個紀念馬丁的聯邦假日，而且在華盛頓特區還建立了一座紀念碑。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——為什麼小馬丁・路德・金恩是一位如此重要的國家英雄？
 » 小馬丁・路德・金恩是一位重要的國家英雄，因為他領導了一場和平運動，促使法律改變，廢除了種族隔離並在美國保障了公民的民權。
@@ -1949,7 +1949,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 • 今天，我們在每年一月的第三個星期一紀念金恩博士，並在華盛頓特區參觀他的紀念碑。
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 塞薩爾・查維茲為哪一項訴求奮鬥？（What cause did Cesar Chavez fight for?）
 
@@ -2078,7 +2078,7 @@ www.coreknowledge.org/ckhg-online-resources
 **字面理解**——農場主採取了什麼行動？
 » 農場主同意為農場工人改善工作條件。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——塞薩爾・查維茲為哪一項訴求奮鬥？
 » 塞薩爾・查維茲為改善農場工人的工作條件而奮鬥。
@@ -2216,7 +2216,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 <!-- figure -->
 
-#### 核心大問題（Big Question）
+#### 核心問題
 
 還有哪些非凡的人物？（Who are some other extraordinary people?）
 
@@ -2300,7 +2300,7 @@ www.coreknowledge.org/ckhg-online-resources
 **評鑑理解**——是什麼讓胡安・費利佩・埃雷拉顯得非凡？
 » 胡安・費利佩・埃雷拉之所以非凡，是因為他成為了一名著名作家，卻從未忘記移工的生活有多麼艱難。
 
-#### 理解檢核：核心大問題（CHECK FOR UNDERSTANDING: BIG QUESTION）
+#### 理解檢核：核心問題
 
 **同儕討論**——還有哪些非凡的人物？
 » 其他非凡人物包括龐卡族的立熊酋長、朵洛西・范恩、凱薩琳・強森、瑪麗・傑克森，以及胡安・費利佩・埃雷拉。

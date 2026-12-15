@@ -223,7 +223,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 »» **學習單**旨在鞏固並延伸本單元特定章節所教授的內容。這些選用活動旨在為教師提供教學選擇。
 
-《十三殖民地》時間軸圖像卡（The Thirteen Colonies Timeline Image Cards）——共二十二張獨立圖像卡，描繪了與十三殖民地建立相關的重要事件與人物。除圖像外，每張卡片還包含說明文字、章節編號以及概述該章重點的「核心問題」（Big Question）。您將在整個單元教學過程中與學生一起構建課堂時間軸。《教師指南》將逐課提示您應將哪張（些）圖像卡新增到時間軸上。時間軸將是一個強大的學習工具，使您和您的學生能夠追蹤這一漫長歷史時期內發生的重要主題與事件。
+《十三殖民地》時間軸圖像卡（The Thirteen Colonies Timeline Image Cards）——共二十二張獨立圖像卡，描繪了與十三殖民地建立相關的重要事件與人物。除圖像外，每張卡片還包含說明文字、章節編號以及概述該章重點的「核心問題」。您將在整個單元教學過程中與學生一起構建課堂時間軸。《教師指南》將逐課提示您應將哪張（些）圖像卡新增到時間軸上。時間軸將是一個強大的學習工具，使您和您的學生能夠追蹤這一漫長歷史時期內發生的重要主題與事件。
 
 <!-- figure -->
 
@@ -319,9 +319,9 @@ www.coreknowledge.org/ckhg-online-resources
 
 在每章的「引導閱讀支援」（Guided Reading Supports）部分，為學生提供成對或分組討論問題的機會。討論機會將使學生更充分地投入內容，並使正在討論的主題或話題鮮活起來。
 
-#### 核心問題（Big Questions）
+#### 核心問題
 
-在《教師指南》每章的開頭，您都會找到一個核心問題（Big Question），該問題也出現在《學生讀本》每章的開頭。提供核心問題是為了幫助建立宏觀概念並提供該章的總體概述。各章的核心問題如下：
+在《教師指南》每章的開頭，您都會找到一個核心問題，該問題也出現在《學生讀本》每章的開頭。提供核心問題是為了幫助建立宏觀概念並提供該章的總體概述。各章的核心問題如下：
 
 | 章節 | 核心問題 |
 | :--- | :--- |
@@ -1588,7 +1588,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 維吉尼亞的成功（Virginia Succeeds）
 
-核心大問題（The Big Question）：約翰・羅爾夫（John Rolfe）的到來如何影響了維吉尼亞殖民地？
+核心問題：約翰・羅爾夫（John Rolfe）的到來如何影響了維吉尼亞殖民地？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -1920,7 +1920,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 馬里蘭的故事（The Story of Maryland）
 
-核心大問題（The Big Question）：為什麼要建立馬里蘭？那裡的人們又是如何避開維吉尼亞殖民者所面臨的一些問題？
+核心問題：為什麼要建立馬里蘭？那裡的人們又是如何避開維吉尼亞殖民者所面臨的一些問題？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2165,7 +2165,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 南卡羅來納的種植園（Plantations in South Carolina）
 
-核心大問題（The Big Question）：為什麼種植園主會擁有受奴役的勞工？
+核心問題：為什麼種植園主會擁有受奴役的勞工？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2459,7 +2459,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 喬治亞的故事（The Story of Georgia）
 
-核心大問題（The Big Question）：詹姆斯・奧格爾索普（James Oglethorpe）為什麼想在北美建立殖民地？
+核心問題：詹姆斯・奧格爾索普（James Oglethorpe）為什麼想在北美建立殖民地？
 
 主要學習目標（Primary Focus Objectives）
 
@@ -2608,7 +2608,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第九章：朝聖先賢來到美洲（The Pilgrims Come to America）
 
-**核心大問題（The Big Question）：誰是朝聖先賢？他們為什麼乘船前往美洲？**
+**核心問題：誰是朝聖先賢？他們為什麼乘船前往美洲？**
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -2836,7 +2836,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十章：普利茅斯：朝聖先賢的殖民地（Plymouth: The Pilgrim Colony）
 
-**核心大問題（The Big Question）：為什麼朝聖先賢努力工作為冬天做準備至關重要？**
+**核心問題：為什麼朝聖先賢努力工作為冬天做準備至關重要？**
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -3114,7 +3114,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十一章：麻薩諸塞灣殖民地（The Massachusetts Bay Colony）
 
-**核心大問題（The Big Question）：新英格蘭殖民地有哪些工作機會？**
+**核心問題：新英格蘭殖民地有哪些工作機會？**
 
 ### 主要學習目標（Primary Focus Objectives）
 
@@ -3327,7 +3327,7 @@ www.coreknowledge.org/ckhg-online-resources
 
 ## 第十二章：生活在清教徒殖民地（Living in a Puritan Colony）
 
-**核心大問題（The Big Question）：清教徒殖民地孩子的生活是怎樣的？**
+**核心問題：清教徒殖民地孩子的生活是怎樣的？**
 
 ### 主要學習目標（Primary Focus Objectives）
 
