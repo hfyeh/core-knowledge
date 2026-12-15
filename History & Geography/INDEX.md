@@ -97,7 +97,7 @@
 
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師手冊 |
 | :--- | :--- | :--- | :--- |
-| `CKHG_G5_U1_WorldLakes` | 世界湖泊 | [學生讀本](<Grade 5/CKHG_G5_U1_WorldLakes_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U1_WorldLakes_TG.md>) |
+| `CKHG_G5_U1_WorldLakes` | 世界湖泊 | [學生讀本](<Grade 5/CKHG_G5_U1_WorldLakes_SR.md>) | [教師手冊](<Grade 5/CKHG_G5_U1_WorldLakes_TG.md>) |
 | `CKHG_G5_U2_MayaAztecInca` | 馬雅、阿茲特克與印加 | [學生讀本](<Grade 5/CKHG_G5_U2_MayaAztecInca_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U2_MayaAztecInca_TG.md>) |
 | `CKHG_G5_U3_AgeExploration` | 大航海時代 | [學生讀本](<Grade 5/CKHG_G5_U3_AgeExploration_SR.md>) | [教師手冊（未完成）](<Grade 5/CKHG_G5_U3_AgeExploration_TG.md>) |
 | `CKHG_G5_B1_RenaissanceAge` | 文藝復興與宗教改革 | [學生讀本](<Grade 5/CKHG_G5_B1_RenaissanceAge_SR.md>) | [教師手冊](<Grade 5/CKHG_G5_B1_RenaissanceAge_TG.md>) |
