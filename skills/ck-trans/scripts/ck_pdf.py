@@ -141,6 +141,11 @@ BIG_QUESTION_LABEL = re.compile(
     ''',
     re.IGNORECASE | re.VERBOSE,
 )
+VOCABULARY_LABEL = re.compile(
+    r'[（(]\s*vocabulary\s*[）)]'
+    r'|^\s*(?:[#>*-]+\s*)*vocabulary\s*\**\s*(?:[:：]|$)',
+    re.IGNORECASE,
+)
 
 
 def assemble(a):
@@ -155,6 +160,10 @@ def assemble(a):
             if BIG_QUESTION_LABEL.search(line):
                 raise SystemExit(
                     f'{f}:{line_number}: translate the teaching label as 核心問題 and omit the English.'
+                )
+            if VOCABULARY_LABEL.search(line):
+                raise SystemExit(
+                    f'{f}:{line_number}: translate the teaching label as 詞彙 and omit the English.'
                 )
         t = t.strip()
         t = re.sub(r"^## 第\d+章", f"## 第{zh(k)}章", t)
