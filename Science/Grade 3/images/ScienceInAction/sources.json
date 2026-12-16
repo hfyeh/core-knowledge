@@ -95,7 +95,16 @@
     "chat": "https://gemini.google.com/app/d54a019a0c66a518",
     "model": "Hydrogen",
     "rounds": 0,
-    "local_patch": "top two panels kept from chat 4c216c4da5b2b89f; bottom panel moved to the backyard in the new chat and composited locally (page now 1600x1343); cropped right blank strip; bubbles overlaid by scripts/build_comic.py"
+    "local_patch": "top two panels kept from chat 4c216c4da5b2b89f; bottom panel moved to the backyard in the new chat and composited locally (page now 1600x1343); cropped right blank strip; bubbles overlaid by scripts/build_comic.py",
+    "revisions": [
+      {
+        "date": "2026-12-16",
+        "note": "review n1: duplicate tape measure in top-right panel",
+        "chat": "https://gemini.google.com/app/3eb3e7c5b5fc5b55",
+        "model": "Hydrogen",
+        "local_patch": "uploaded top-right panel crop (padded white right strip); Gemini output cropped at white strip, resized to 767x710 and pasted back inside the panel border only; rest of page unchanged; bubbles rebuilt by scripts/build_comic.py"
+      }
+    ]
   },
   "comics/p10.webp": {
     "type": "comic",
