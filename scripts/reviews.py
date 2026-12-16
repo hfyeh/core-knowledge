@@ -178,6 +178,8 @@ def draft_notes(root, book, text=None):
                 actual = ('lab-fix' if ref_kind == 'lab' else
                           'image-fix' if suffix == '.svg' and '/comics/' in '/' + ref else
                           'svg-fix' if suffix == '.svg' else 'photo-fix')
+                if actual == 'image-fix' and kind == 'svg-fix':  # a comic page is an SVG too; older menus wrote svg-fix
+                    note['kind'] = kind = 'image-fix'
                 if actual != kind:
                     raise ValueError(f'註記種類和上方的圖不符（上方是 {ref}）：{_excerpt(marker)}')
                 note['slot_id'] = ref

@@ -359,7 +359,9 @@ class ScienceReviewTests(unittest.TestCase):
     def test_fix_kind_must_match_the_asset_above(self):
         self.assertEqual([n['kind'] for n in reviews.draft_notes(self.root, SCI, SCI_TEXT.replace(
             'p01.svg)\n', 'p01.svg)\n\n<!-- image-fix: 改表情 -->\n'))], ['image-fix'])
-        for kind in ('svg-fix', 'photo-fix', 'lab-fix'):
+        self.assertEqual([n['kind'] for n in reviews.draft_notes(self.root, SCI, SCI_TEXT.replace(
+            'p01.svg)\n', 'p01.svg)\n\n<!-- svg-fix: 舊選單寫的 -->\n'))], ['image-fix'])
+        for kind in ('photo-fix', 'lab-fix'):
             with self.assertRaises(ValueError, msg=kind):
                 reviews.draft_notes(self.root, SCI, SCI_TEXT.replace('p01.svg)\n', f'p01.svg)\n\n<!-- {kind}: x -->\n'))
         with self.assertRaises(ValueError):
