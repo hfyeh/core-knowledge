@@ -1,10 +1,12 @@
 """Image review notes (docs/books/reviews/<book-id>.json) shared by the local admin and the ck-revise skill.
 
-A note asks the agent to change one image slot (`slot_id`) or to draw a new image where the text has a
-`<!-- new-figure: <note-id> -->` marker. `redraw: false` means a local edit of the existing image only;
-`redraw: true` allows regenerating the whole picture. Notes are drafted in the last round until the
-human sends the book back (修改: `review` → `revision`); ck-revise then resolves every note and
-`finish` returns the book to `review`. Notes can only be written while a redrawn book is in `review`.
+The human drafts notes as HTML comments in the Markdown with the admin's 插入註記 menu (see NOTE):
+a `*-fix` marker sits after the picture or lab it changes; `image`, `svg`, `svg-anim`, `photo` and `lab`
+mark where a new one goes. `image-fix` asks for a local edit of a Gemini picture only; a new picture is drawn
+whole (to replace a picture, add a new one and delete the old reference). 修改 (`review` → `revision`) turns the
+markers into a submitted round of notes (each keeps its marker text); ck-revise resolves every note,
+removing or replacing its marker, and `finish` returns the book to `review`. 取消修改 drops the unhandled
+notes from the round; their markers are still in the text and are drafts again.
 
 History readers address slots from their redraw manifest and install images with `apply`. Science books have
 no manifest: a slot is an asset referenced in the Markdown (diagram SVG, photo, comic, <ck-lab>), its id the
@@ -26,7 +28,12 @@ import books as ledger_lib  # noqa: E402
 from workflow import browser_proof, digest, dump, local, rebaseline, verify  # noqa: E402
 
 REVIEWS = 'docs/books/reviews'
-MARKER = re.compile(r'<!--\s*new-figure:\s*([A-Za-z0-9_-]+)\s*-->')
+# image* = Gemini pictures (History readers, Science comics); svg/photo/lab = Science assets (ck-svg, cc-photo, ck-lab).
+NOTE = re.compile(r'<!--\s*(image-fix|image|svg-anim|svg-fix|svg|photo-fix|photo|lab-fix|lab):\s*([\s\S]*?)-->')
+NEW_KINDS = {'image', 'svg', 'svg-anim', 'photo', 'lab'}
+FIX_KINDS = {'image-fix', 'svg-fix', 'photo-fix', 'lab-fix'}
+HISTORY_KINDS = {'image', 'image-fix'}
+SCIENCE_KINDS = (NEW_KINDS | FIX_KINDS) - {'image'}
 OPEN, DONE, FAILED = 'open', 'done', 'failed'
 
 
@@ -51,15 +58,6 @@ def save(root, data):
 
 def all_notes(data):
     return [note for rnd in data['rounds'] for note in rnd['notes']]
-
-
-def draft(data, create=True):
-    if data['rounds'] and not data['rounds'][-1].get('submitted_at'):
-        return data['rounds'][-1]
-    if not create:
-        return None
-    data['rounds'].append({'submitted_at': None, 'notes': []})
-    return data['rounds'][-1]
 
 
 def next_id(data):
@@ -133,68 +131,82 @@ def can_note(root, book):
 
 def require_note_state(root, book):
     if not can_note(root, book):
-        raise ValueError('此狀態不可編輯圖片：只有待審核且已重繪的書可以寫圖片註記')
+        raise ValueError('此狀態不可送出圖片註記：只有待審核且已重繪的書可以按「修改」')
 
 
-def set_draft_notes(root, book, notes):
-    """Replace the draft round's notes (admin save). Empty texts are dropped; ids are kept or assigned."""
-    require_note_state(root, book)
-    data = load(root, book)
-    rnd = draft(data)
-    slots = slot_ids(root, book)
-    cleaned = []
+def _nearest_ref(text, pos):
+    """The image or lab referenced last before `pos`: (kind, ref) with kind 'image' or 'lab'."""
+    best = None
+    for match in IMAGE_REF.finditer(text, 0, pos):
+        best = (match.start(), 'image', unquote(match[2]))
+    for match in LAB_TAG.finditer(text, 0, pos):
+        src = dict(ATTR.findall(match[1])).get('src')
+        if src and (best is None or match.start() > best[0]):
+            best = (match.start(), 'lab', src)
+    return best[1:] if best else (None, None)
+
+
+def _excerpt(marker):
+    return marker if len(marker) <= 50 else marker[:47] + '…'
+
+
+def draft_notes(root, book, text=None):
+    """The note markers in the book's text, resolved to slots, in text order (no ids yet)."""
+    root = Path(root)
+    if text is None:
+        text = local(root, book).read_text(encoding='utf-8')
+    science = is_science(root, book)
+    manifest = None if science else manifest_for(root, book)[1]
+    by_url = {}
+    for item in (manifest or {}).get('items', []):
+        by_url.setdefault(unquote(urlsplit(item['new_url']).path), item.get('slot_id'))
+    notes = []
+    for match in NOTE.finditer(text):
+        kind, body, marker = match[1], match[2].strip(), match[0]
+        if kind not in (SCIENCE_KINDS if science else HISTORY_KINDS):
+            raise ValueError(f'此書不能用這種註記：{_excerpt(marker)}')
+        if not body:
+            raise ValueError(f'註記沒有內容：{_excerpt(marker)}')
+        note = {'kind': kind, 'marker': marker, 'text': body, 'slot_id': None,
+                'new_figure': kind in NEW_KINDS, 'redraw': kind in NEW_KINDS}
+        if kind in FIX_KINDS:
+            ref_kind, ref = _nearest_ref(text, match.start())
+            if ref is None:
+                raise ValueError(f'註記上方找不到要修改的圖：{_excerpt(marker)}')
+            if science:
+                suffix = Path(urlsplit(ref).path).suffix.lower()
+                actual = ('lab-fix' if ref_kind == 'lab' else
+                          'image-fix' if suffix == '.svg' and '/comics/' in '/' + ref else
+                          'svg-fix' if suffix == '.svg' else 'photo-fix')
+                if actual != kind:
+                    raise ValueError(f'註記種類和上方的圖不符（上方是 {ref}）：{_excerpt(marker)}')
+                note['slot_id'] = ref
+            else:
+                note['slot_id'] = by_url.get(urlsplit(ref).path)
+                if not note['slot_id']:
+                    raise ValueError(f'註記上方的圖不在重繪紀錄中（{ref}）：{_excerpt(marker)}')
+        notes.append(note)
+    seen = set()
     for note in notes:
-        text = (note.get('text') or '').strip()
-        if not text:
-            continue
-        if note.get('slot_id') and note['slot_id'] not in slots:
-            raise ValueError('Unknown image slot: ' + note['slot_id'])
-        if not note.get('slot_id') and not note.get('new_figure'):
-            raise ValueError('A note needs an image slot or a new-figure marker')
-        cleaned.append({'id': note.get('id') or None, 'slot_id': note.get('slot_id'),
-                        'new_figure': bool(note.get('new_figure')),
-                        'redraw': True if note.get('new_figure') else bool(note.get('redraw')),
-                        'text': text, 'status': OPEN})
-    rnd['notes'] = [n for n in cleaned if n['id']]
-    for note in cleaned:
-        if not note['id']:
-            note['id'] = next_id(data)
-            rnd['notes'].append(note)
-    if not rnd['notes']:
-        data['rounds'].pop()
-    save(root, data)
-    return data
-
-
-def sync_markers(root, book, text):
-    """Drop draft new-figure notes whose marker the edited text no longer contains."""
-    data = load(root, book)
-    rnd = draft(data, create=False)
-    if not rnd:
-        return
-    present = set(MARKER.findall(text))
-    kept = [n for n in rnd['notes'] if not n.get('new_figure') or n['id'] in present]
-    if len(kept) != len(rnd['notes']):
-        rnd['notes'] = kept
-        if not kept:
-            data['rounds'].pop()
-        save(root, data)
+        if note['marker'] in seen:
+            raise ValueError(f'有兩則一模一樣的註記，請改寫其中一則：{_excerpt(note["marker"])}')
+        seen.add(note['marker'])
+    return notes
 
 
 def submit(root, book):
-    """修改: send a reviewed book with draft notes to the agent (review → revision)."""
+    """修改: turn the note markers in a reviewed book into a round for the agent (review → revision)."""
     require_note_state(root, book)
+    notes = draft_notes(root, book)
+    if not notes:
+        raise ValueError('沒有註記可送出：先用「插入註記」在內文加註記並儲存')
     data = load(root, book)
-    rnd = draft(data, create=False)
-    if not rnd or not rnd['notes']:
-        raise ValueError('Nothing to submit: add at least one image note first')
-    text = local(Path(root), book).read_text()
-    for note in rnd['notes']:
-        if note.get('new_figure') and note['id'] not in MARKER.findall(text):
-            raise ValueError(f"New-figure note {note['id']} has no <!-- new-figure: {note['id']} --> marker in the text")
     ledger = ledger_lib.load(root)
     ledger_lib.transition(ledger, book, 'revision')
-    rnd['submitted_at'] = now()
+    rnd = {'submitted_at': now(), 'notes': []}
+    data['rounds'].append(rnd)
+    for note in notes:
+        rnd['notes'].append(dict(note, id=next_id(data), status=OPEN))
     save(root, data)
     ledger_lib.save(root, ledger)
     return data
@@ -203,21 +215,16 @@ def submit(root, book):
 def cancel(root, book):
     """取消修改: take a book back from the agent (revision → review).
 
-    Notes the agent has not handled yet return to the draft round so they can be edited or sent again;
-    done and failed notes stay in their submitted round as history.
+    Notes the agent has not handled yet leave the round; their markers are still in the text, so they are
+    drafts again. Done and failed notes stay as history.
     """
     ledger = ledger_lib.load(root)
     if ledger['books'].get(book, {}).get('state') != 'revision':
         raise ValueError('只有待修改的書可以取消修改')
     data = load(root, book)
-    returned = []
     for rnd in data['rounds']:
-        if rnd.get('submitted_at'):
-            returned += [n for n in rnd['notes'] if n['status'] == OPEN]
-            rnd['notes'] = [n for n in rnd['notes'] if n['status'] != OPEN]
-    data['rounds'] = [r for r in data['rounds'] if r['notes'] or not r.get('submitted_at')]
-    if returned:
-        draft(data)['notes'][:0] = returned
+        rnd['notes'] = [n for n in rnd['notes'] if n['status'] != OPEN]
+    data['rounds'] = [r for r in data['rounds'] if r['notes']]
     ledger_lib.transition(ledger, book, 'review')
     save(root, data)
     ledger_lib.save(root, ledger)
@@ -260,6 +267,14 @@ def mark_done(root, book, note_id, message):
         raise ValueError('done is for Science books; History readers install images with apply')
     if ledger_lib.load(root)['books'].get(book, {}).get('state') != 'revision':
         raise ValueError('只有待修改的書可以處理註記')
+    note = find_note(load(root, book), note_id)
+    marker = note.get('marker')
+    path = local(Path(root), book)
+    text = path.read_text(encoding='utf-8')
+    if marker and marker in text:
+        if note.get('new_figure'):
+            raise ValueError('The skill should have replaced this marker with the new asset: ' + marker)
+        path.write_text(_remove_marker(text, marker), encoding='utf-8')
     return resolve(root, book, note_id, DONE, message)
 
 
@@ -276,6 +291,15 @@ def _revision_name(folder, stem):
     while any((folder / f'{base}-r{n}{ext}').exists() for ext in ('.png', '.webp')):
         n += 1
     return f'{base}-r{n}'
+
+
+def _remove_marker(text, marker):
+    """Drop a handled marker together with the blank line it was given."""
+    at = text.index(marker)
+    before, after = text[:at].rstrip('\n '), text[at + len(marker):].lstrip('\n ')
+    if not before:
+        return after
+    return before + ('\n\n' + after if after else '\n')
 
 
 def _replace_url(text, old, new):
@@ -299,9 +323,10 @@ def apply_image(root, book, note_id, png, review_notes, prompt, conversation, al
     text = book_path.read_text()
     batch = _add_batch(manifest, note, prompt, conversation, str(png))
     review = {'status': 'pass', 'notes': review_notes}
+    marker = note.get('marker')
+    if not marker or text.count(marker) != 1:
+        raise ValueError('The note marker must appear exactly once in the text: ' + str(marker))
     if note.get('new_figure'):
-        if not MARKER.search(text) or note_id not in MARKER.findall(text):
-            raise ValueError('Marker for this note is missing from the text')
         sample = manifest['items'][0]['new_url']
         folder_url = sample.rsplit('/', 1)[0] if '/' in sample else ''
         folder = local(root, str(Path(book).parent / unquote(folder_url)))
@@ -311,7 +336,7 @@ def apply_image(root, book, note_id, png, review_notes, prompt, conversation, al
         shutil.copyfile(png, target)
         if not alt:
             raise ValueError('A new figure needs --alt text')
-        text = re.sub(r'<!--\s*new-figure:\s*' + re.escape(note_id) + r'\s*-->', '![' + alt + '](' + url + ')', text)
+        text = text.replace(marker, '![' + alt + '](' + url + ')')
         slot = 'image-new-' + note_id
         manifest['items'].append({'slot_id': slot, 'kind': 'image', 'old_url': 'new:' + slot, 'old_local_path': None,
                                   'context': note['text'], 'brief': note['text'], 'alt': alt, 'new_url': url,
@@ -325,7 +350,7 @@ def apply_image(root, book, note_id, png, review_notes, prompt, conversation, al
         target = old_file.parent / (name + '.png')
         shutil.copyfile(png, target)
         url = old_url[:old_url.rindex('/') + 1] + quote(name) + '.png' if '/' in old_url else quote(name) + '.png'
-        text = _replace_url(text, old_url, url)
+        text = _remove_marker(_replace_url(text, old_url, url), marker)
         slots = []
         for other in manifest['items']:
             if other.get('new_url') == old_url:

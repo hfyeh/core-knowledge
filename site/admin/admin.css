@@ -7,7 +7,7 @@ body.admin main { max-width: 1400px; padding-top: 20px; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
 .toolbar select, .toolbar input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-.toolbar input[type=search] { min-width: 220px; flex: 1; }
+.toolbar input[type=search] { min-width: 300px; flex: 1; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
 .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 12px; cursor: pointer; font: inherit; font-size: .9rem; }
 .chip[aria-pressed=true] { background: var(--brand); color: var(--brand-deep); border-color: var(--brand); font-weight: 600; }
@@ -52,28 +52,12 @@ table.books .path { display: block; font-size: .75rem; color: var(--muted); word
 .editor textarea[readonly] { background: #f5f8f8; color: var(--muted); }
 .preview.prose, .reading.prose { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 28px; font-size: 17px; line-height: 1.9; }
 .preview img, .reading img { max-width: 100%; height: auto; }
-.new-figure { border: 2px dashed var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 16px; text-align: center; margin: 12px 0; }
 .confirm { border: 1px solid var(--accent); background: #fdf0eb; border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
 
-.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-.slot { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-.slot.has-note { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.slot img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--brand-soft); cursor: zoom-in; }
-.slot .body { padding: 10px 12px; display: grid; gap: 6px; }
-.slot .cap { font-size: .82rem; color: var(--muted); }
-.slot textarea, .new-note textarea { width: 100%; min-height: 64px; font: inherit; font-size: .92rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
-.slot label { font-size: .88rem; }
-.history { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
-.history li { margin: 2px 0; }
-.status-done { color: var(--brand-ink); }
-.status-failed { color: var(--accent-ink); font-weight: 700; }
-.status-open { color: #6b5310; }
-.lightbox { position: fixed; inset: 0; padding: 0; background: rgba(18, 38, 41, .9); display: grid; place-items: center; z-index: 50; cursor: zoom-out; }
-.lightbox img { max-width: 95vw; max-height: 95vh; }
 @media (max-width: 900px) { .editor { grid-template-columns: 1fr; } }
 .asset-note { border: 2px dashed var(--accent); color: var(--accent-ink); background: #fff8f4; border-radius: 10px; padding: 10px 14px; margin: 12px 0; white-space: pre-wrap; }
 .note-menu { position: relative; display: inline-block; }
-.note-menu .menu { position: absolute; z-index: 20; top: 100%; left: 0; margin-top: 4px; display: none; flex-direction: column; min-width: 220px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(31, 85, 92, .14); }
+.note-menu .menu { position: absolute; z-index: 20; top: 100%; left: 0; margin-top: 4px; display: none; flex-direction: column; min-width: 300px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(31, 85, 92, .14); }
 .note-menu.open .menu { display: flex; }
 .note-menu .menu button { text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; cursor: pointer; font: inherit; }
 .note-menu .menu button:hover { background: var(--brand-soft, #e6f5f7); }

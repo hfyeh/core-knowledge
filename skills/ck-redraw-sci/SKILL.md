@@ -7,7 +7,7 @@ description: Use when the user asks to design, generate, or refine the visuals o
 
 為 `Science/` 單元規劃並整合教學素材：**SVG 圖解與動圖（ck-svg）＋ 互動實驗室（ck-lab）＋ 公有領域照片（cc-photo）**。本 skill 決定每段課文配什麼、列出素材規劃表、分派給三個 skill，最後整合進書並推進狀態；它自己不畫圖。
 
-科學讀本的狀態流程與歷史與地理相同：本 skill 把書推進到 **`review`（待審核）**；之後由使用者在管理頁「通過」→ `approved`、「發布」→ `published`（只有 `published` 的書會上公開網站的「科學」書架），或按「修改」交給 ck-revise、按「重繪」送回本 skill。本 skill **不得**把書設為 `approved`／`published`。試作草稿與評比頁可先放在已忽略的 `.science-pilot/<unit-slug>/`，定稿後應**整合進書本目錄並將書本狀態推進為 `review`**（是否執行 `git commit` 視使用者指示而定）。發布前書中不能留有未完成的註記（`<!-- figure -->`、`<!-- svg|photo|lab…: -->`），管理頁會擋下發布。
+科學讀本的狀態流程與歷史與地理相同：本 skill 把書推進到 **`review`（待審核）**；之後由使用者在管理頁「通過」→ `approved`、「發布」→ `published`（只有 `published` 的書會上公開網站的「科學」書架），或插入註記後「儲存並送出修改」交給 ck-revise、按「重繪」送回本 skill。本 skill **不得**把書設為 `approved`／`published`。試作草稿與評比頁可先放在已忽略的 `.science-pilot/<unit-slug>/`，定稿後應**整合進書本目錄並將書本狀態推進為 `review`**（是否執行 `git commit` 視使用者指示而定）。發布前書中不能留有未完成的註記（`<!-- figure -->`、`<!-- svg|photo|lab…: -->`），管理頁會擋下發布。
 
 ---
 

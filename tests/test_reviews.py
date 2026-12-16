@@ -77,11 +77,16 @@ class RebaselineTests(Fixture):
 
 
 class ReviewTests(Fixture):
-    def test_draft_submit_apply_edit_and_finish(self):
-        reviews.set_draft_notes(self.root, BOOK, [{'slot_id': 'image-0001', 'text': '右下方的物件移除'}])
+    def write(self, text):
+        (self.root / BOOK).write_text(text)
+
+    def test_marker_submit_apply_edit_and_finish(self):
+        marked = TEXT.replace('image-0001.webp)\n', 'image-0001.webp)\n\n<!-- image-fix: 右下方的物件移除 -->\n')
+        self.write(marked)
         reviews.submit(self.root, BOOK)
         self.assertEqual(self.state(), 'revision')
-        self.assertEqual([n['id'] for n in reviews.pending(self.root, BOOK)], ['n1'])
+        [note] = reviews.pending(self.root, BOOK)
+        self.assertEqual((note['id'], note['slot_id'], note['redraw'], note['text']), ('n1', 'image-0001', False, '右下方的物件移除'))
         with self.assertRaises(ValueError):
             reviews.finish(self.root, BOOK)
         png = self.root / 'edited.png'
@@ -90,26 +95,34 @@ class ReviewTests(Fixture):
         self.assertEqual(note['status'], 'done')
         self.assertTrue(note['result']['new_url'].endswith('image-0001-r1.webp'))
         text = (self.root / BOOK).read_text()
-        self.assertIn('image-0001-r1.webp', text)
+        self.assertEqual(text, TEXT.replace('image-0001.webp', 'image-0001-r1.webp'))
         self.assertFalse((self.root / 'History & Geography/Grade 1/images/B_redrawn/image-0001.webp').exists())
         result = reviews.finish(self.root, BOOK)
         self.assertEqual(self.state(), 'review')
         self.assertIn(BOOK, result['paths'])
         self.assertTrue(workflow.completion_valid(self.root, BOOK, self.entry()))
 
-    def test_new_figure_needs_marker_and_browser_qa(self):
-        (self.root / BOOK).write_text(TEXT + '\n<!-- new-figure: n1 -->\n')
-        reviews.set_draft_notes(self.root, BOOK, [{'id': 'n1', 'new_figure': True, 'text': '畫尼羅河'}])
+    def test_new_picture_replaces_its_marker_and_needs_browser_qa(self):
+        self.write(TEXT + '\n<!-- image: 畫尼羅河 -->\n')
         reviews.submit(self.root, BOOK)
         png = self.root / 'new.png'
         Image.new('RGB', (8, 8), 'yellow').save(png)
         reviews.apply_image(self.root, BOOK, 'n1', png, 'checked', 'prompt', 'https://gemini.example/c', alt='尼羅河')
-        self.assertIn('![尼羅河](images/B_redrawn/new-n1-r1.webp)', (self.root / BOOK).read_text())
+        text = (self.root / BOOK).read_text()
+        self.assertIn('![尼羅河](images/B_redrawn/new-n1-r1.webp)', text)
+        self.assertNotIn('<!--', text)
         with self.assertRaises(ValueError):  # browser QA still counts two slots
             reviews.finish(self.root, BOOK)
 
+    def test_bad_markers_are_refused(self):
+        for text in (TEXT + '\n<!-- svg: 科學才有 -->\n', TEXT + '\n<!-- image:   -->\n',
+                     '<!-- image-fix: 上方沒有圖 -->\n' + TEXT,
+                     TEXT + '\n<!-- image: 同一句 -->\n\n<!-- image: 同一句 -->\n'):
+            with self.assertRaises(ValueError, msg=text[-30:]):
+                reviews.draft_notes(self.root, BOOK, text)
+
     def test_failed_note_blocks_finish(self):
-        reviews.set_draft_notes(self.root, BOOK, [{'slot_id': 'image-0002', 'text': '改顏色'}])
+        self.write(TEXT + '\n<!-- image-fix: 改顏色 -->\n')
         reviews.submit(self.root, BOOK)
         reviews.resolve(self.root, BOOK, 'n1', reviews.FAILED, 'Gemini kept redrawing the whole scene')
         with self.assertRaises(ValueError):
@@ -121,25 +134,15 @@ class ReviewTests(Fixture):
         ledger['books'][BOOK]['state'] = state
         books.save(self.root, ledger)
 
-    def test_notes_only_in_review(self):
+    def test_submit_requires_review_state_and_notes(self):
+        with self.assertRaises(ValueError):
+            reviews.submit(self.root, BOOK)
+        self.write(TEXT + '\n<!-- image-fix: x -->\n')
         for state in ('approved', 'published', 'revision', 'translated'):
             self.set_state(state)
             with self.assertRaises(ValueError, msg=state):
-                reviews.set_draft_notes(self.root, BOOK, [{'slot_id': 'image-0001', 'text': 'x'}])
-
-    def test_submit_requires_review_state(self):
-        reviews.set_draft_notes(self.root, BOOK, [{'slot_id': 'image-0001', 'text': 'x'}])
-        self.set_state('approved')
-        with self.assertRaises(ValueError):
-            reviews.submit(self.root, BOOK)
-        self.assertEqual(self.state(), 'approved')
-
-    def test_removed_marker_drops_its_draft_note(self):
-        reviews.set_draft_notes(self.root, BOOK, [{'id': 'n1', 'new_figure': True, 'text': 'x'},
-                                                   {'slot_id': 'image-0001', 'text': 'y'}])
-        reviews.sync_markers(self.root, BOOK, TEXT)
-        notes = reviews.load(self.root, BOOK)['rounds'][-1]['notes']
-        self.assertEqual([n.get('slot_id') for n in notes], ['image-0001'])
+                reviews.submit(self.root, BOOK)
+            self.assertEqual(self.state(), state)
 
 
 class AdminServerTests(Fixture):
@@ -166,11 +169,10 @@ class AdminServerTests(Fixture):
         except HTTPError as error:
             return error.code, json.loads(error.read())
 
-    def test_book_payload_lists_slots_in_text_order(self):
+    def test_book_payload(self):
         with urlopen(self.base + '/api/book?path=' + quote(BOOK)) as res:
             data = json.loads(res.read())
-        self.assertEqual([s['slot_id'] for s in data['slots']], ['image-0001', 'image-0002'])
-        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'revision', 'translated'})
+        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'translated'})
         self.assertTrue(data['editable'])
         self.assertTrue(data['can_note'])
 
@@ -210,21 +212,38 @@ class AdminServerTests(Fixture):
             row = json.loads(res.read())['books'][0]
         self.assertEqual(row['state'], 'review')
         self.assertNotIn('published', row)
-        self.assertEqual({t['state'] for t in row['transitions']}, {'approved', 'revision', 'translated'})
+        self.assertEqual({t['state'] for t in row['transitions']}, {'approved', 'translated'})
 
-    def test_cancel_revision_returns_open_notes_to_draft(self):
-        self.assertEqual(self.post('/api/notes', {'path': BOOK, 'notes': [
-            {'slot_id': 'image-0001', 'text': '甲'}, {'slot_id': 'image-0002', 'text': '乙'}]})[0], 200)
-        self.assertEqual(self.post('/api/submit', {'path': BOOK})[0], 200)
+    def test_save_can_submit_notes_and_cancel_leaves_them_in_text(self):
+        marked = TEXT.replace('image-0001.webp)\n', 'image-0001.webp)\n\n<!-- image-fix: 甲 -->\n') + '\n<!-- image-fix: 乙 -->\n'
+        self.assertEqual(self.post('/api/save', {'path': BOOK, 'text': marked})[0], 200)
+        self.assertEqual(self.state(), 'review')
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'revision'})[0], 400)
+        self.assertEqual(self.post('/api/save', {'path': BOOK, 'text': marked, 'submit': True})[0], 200)
+        self.assertEqual(self.state(), 'revision')
         data = reviews.load(self.root, BOOK)
         data['rounds'][0]['notes'][0]['status'] = 'done'
         reviews.save(self.root, data)
         self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'review'})[0], 200)
         self.assertEqual(self.state(), 'review')
         data = reviews.load(self.root, BOOK)
-        self.assertEqual([[n['text'] for n in r['notes']] for r in data['rounds']], [['甲'], ['乙']])
-        self.assertIsNone(data['rounds'][-1]['submitted_at'])
+        self.assertEqual([[n['text'] for n in r['notes']] for r in data['rounds']], [['甲']])
         self.assertEqual(reviews.pending(self.root, BOOK), [])
+        self.assertIn('<!-- image-fix: 乙 -->', (self.root / BOOK).read_text())
+
+    def test_submit_with_bad_note_leaves_file_and_state(self):
+        bad = '<!-- image-fix: 上方沒有圖 -->\n' + TEXT
+        status, _ = self.post('/api/save', {'path': BOOK, 'text': bad, 'submit': True})
+        self.assertEqual(status, 400)
+        self.assertEqual((self.root / BOOK).read_text(), TEXT)
+        self.assertEqual(self.state(), 'review')
+        status, _ = self.post('/api/save', {'path': BOOK, 'text': TEXT, 'submit': True})
+        self.assertEqual(status, 400)
+
+    def test_publish_refused_while_a_note_is_in_the_text(self):
+        (self.root / BOOK).write_text(TEXT + '\n<!-- image-fix: x -->\n')
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'approved'})[0], 200)
+        self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'published'})[0], 400)
 
     def test_redraw_sends_reader_back_to_translated(self):
         self.assertEqual(self.post('/api/state', {'path': BOOK, 'state': 'translated'})[0], 200)
@@ -242,16 +261,6 @@ class AdminServerTests(Fixture):
             self.assertIn('不可編輯', body['error'])
             self.assertEqual((self.root / BOOK).read_text(), TEXT)
 
-    def test_notes_rejected_outside_review(self):
-        self.post('/api/state', {'path': BOOK, 'state': 'approved'})
-        status, _ = self.post('/api/notes', {'path': BOOK, 'notes': [{'slot_id': 'image-0001', 'text': 'x'}]})
-        self.assertEqual(status, 400)
-
-    def test_submit_requires_notes(self):
-        status, _ = self.post('/api/submit', {'path': BOOK})
-        self.assertEqual(status, 400)
-        self.assertEqual(self.state(), 'review')
-
     def test_guide_without_redraw_cannot_take_notes(self):
         guide = 'History & Geography/Grade 1/B_TG.md'
         (self.root / guide).write_text('# 指南\n')
@@ -262,7 +271,7 @@ class AdminServerTests(Fixture):
             data = json.loads(res.read())
         self.assertTrue(data['editable'])
         self.assertFalse(data['can_note'])
-        self.assertEqual(self.post('/api/submit', {'path': guide})[0], 400)
+        self.assertEqual(self.post('/api/save', {'path': guide, 'text': '# 指南\n\n<!-- image: x -->\n', 'submit': True})[0], 400)
         self.assertEqual({t['state'] for t in data['transitions']}, {'approved'})
 
     def test_seedling_icon_routes(self):
@@ -277,15 +286,14 @@ class AdminServerTests(Fixture):
         with self.assertRaises(HTTPError):
             urlopen(self.base + '/file/..%2F..%2Fetc%2Fpasswd')
 
-    def test_slots_fallback_when_manifest_items_lack_slot_id(self):
+    def test_notes_fall_back_when_manifest_items_lack_slot_id(self):
         manifest_path = self.root / self.manifest_rel
         manifest = json.loads(manifest_path.read_text())
         for item in manifest['items']:
             item.pop('slot_id', None)
         manifest_path.write_text(json.dumps(manifest))
-        with urlopen(self.base + '/api/book?path=' + quote(BOOK)) as res:
-            data = json.loads(res.read())
-        self.assertEqual([s['slot_id'] for s in data['slots']], ['image-0001', 'image-0002'])
+        with self.assertRaises(ValueError):
+            reviews.draft_notes(self.root, BOOK, TEXT + '\n<!-- image-fix: x -->\n')
 
 
 SCI = 'Science/Grade 3/X_SR.md'
@@ -328,22 +336,37 @@ class ScienceReviewTests(unittest.TestCase):
 
     def test_notes_submit_done_and_finish(self):
         self.assertTrue(reviews.can_note(self.root, SCI))
-        data = reviews.set_draft_notes(self.root, SCI, [{'slot_id': 'images/X/b.jpg', 'text': '換一張更清楚的照片'}])
-        note = data['rounds'][-1]['notes'][0]['id']
-        with self.assertRaises(ValueError):
-            reviews.set_draft_notes(self.root, SCI, [{'slot_id': 'images/X/none.jpg', 'text': 'x'}])
+        text = SCI_TEXT.replace('b.jpg)\n', 'b.jpg)\n\n<!-- photo-fix: 換一張更清楚的照片 -->\n') + '\n<!-- svg: 畫斜坡 -->\n'
+        (self.root / SCI).write_text(text)
         reviews.submit(self.root, SCI)
         self.assertEqual(self.state(), 'revision')
         self.assertEqual(reviews.next_book(self.root)['book'], SCI)
+        fix, new = reviews.pending(self.root, SCI)
+        self.assertEqual((fix['kind'], fix['slot_id']), ('photo-fix', 'images/X/b.jpg'))
+        self.assertTrue(new['new_figure'])
         with self.assertRaises(ValueError):
             reviews.finish(self.root, SCI)
-        reviews.mark_done(self.root, SCI, note, '已用 cc-photo 換成 b.jpg 的新照片')
+        reviews.mark_done(self.root, SCI, fix['id'], '已用 cc-photo 換成 b.jpg 的新照片')
+        with self.assertRaises(ValueError):  # ck-svg must replace the new-asset marker itself
+            reviews.mark_done(self.root, SCI, new['id'], 'x')
+        (self.root / SCI).write_text((self.root / SCI).read_text().replace('<!-- svg: 畫斜坡 -->', '![斜坡](images/X/a.svg)'))
+        reviews.mark_done(self.root, SCI, new['id'], '已用 ck-svg 畫斜坡')
+        self.assertNotIn('<!--', (self.root / SCI).read_text())
         result = reviews.finish(self.root, SCI)
         self.assertEqual(self.state(), 'review')
         self.assertNotIn(None, result['paths'])
 
+    def test_fix_kind_must_match_the_asset_above(self):
+        self.assertEqual([n['kind'] for n in reviews.draft_notes(self.root, SCI, SCI_TEXT.replace(
+            'p01.svg)\n', 'p01.svg)\n\n<!-- image-fix: 改表情 -->\n'))], ['image-fix'])
+        for kind in ('svg-fix', 'photo-fix', 'lab-fix'):
+            with self.assertRaises(ValueError, msg=kind):
+                reviews.draft_notes(self.root, SCI, SCI_TEXT.replace('p01.svg)\n', f'p01.svg)\n\n<!-- {kind}: x -->\n'))
+        with self.assertRaises(ValueError):
+            reviews.draft_notes(self.root, SCI, SCI_TEXT + '\n<!-- image: 科學不用 -->\n')
+
     def test_mark_done_is_only_for_books_without_a_manifest(self):
-        reviews.set_draft_notes(self.root, SCI, [{'slot_id': 'images/X/a.svg', 'text': '箭頭改紅色'}])
+        (self.root / SCI).write_text(SCI_TEXT.replace('a.svg)\n', 'a.svg)\n\n<!-- svg-fix: 箭頭改紅色 -->\n'))
         reviews.submit(self.root, SCI)
         with self.assertRaises(ValueError):
             reviews.mark_done(self.root, BOOK, 'n1', 'x')
@@ -370,7 +393,7 @@ class ScienceAdminTests(ScienceReviewTests):
         self.assertEqual(self.post('/api/state', {'path': SCI, 'state': 'approved'})[0], 200)
         status, body = self.post('/api/state', {'path': SCI, 'state': 'published'})
         self.assertEqual(status, 400)
-        self.assertIn('open asset note', body['error'])
+        self.assertIn('圖片註記', body['error'])
         (self.root / SCI).write_text(SCI_TEXT)
         self.assertEqual(self.post('/api/state', {'path': SCI, 'state': 'published'})[0], 200)
 
@@ -382,16 +405,12 @@ class ScienceAdminTests(ScienceReviewTests):
         except HTTPError as error:
             return error.code, json.loads(error.read())
 
-    def test_book_payload_has_science_slots_and_full_transitions(self):
+    def test_book_payload_for_science(self):
         with urlopen(self.base + '/api/book?path=' + quote(SCI)) as res:
             data = json.loads(res.read())
         self.assertTrue(data['can_note'])
-        self.assertTrue(data['redrawn'])
-        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'revision', 'translated'})
-        self.assertEqual([s['kind'] for s in data['slots']], ['svg', 'photo', 'comic', 'lab'])
-        for slot in data['slots']:
-            with urlopen(self.base + slot['url']) as res:
-                self.assertEqual(res.status, 200)
+        self.assertTrue(data['science'])
+        self.assertEqual({t['state'] for t in data['transitions']}, {'approved', 'translated'})
 
 
 if __name__ == '__main__':

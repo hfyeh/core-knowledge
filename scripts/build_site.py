@@ -62,7 +62,7 @@ SHELVES = [
      'lede': '從幼兒園到八年級，依單元順序排列的學生讀本，附圖解、照片與互動實驗。'},
 ]
 # Annotations a Science book still waits on (an asset to add or fix); a published book may carry none.
-OPEN_ASSET_NOTE = re.compile(r'<!--\s*(?:figure\b|new-figure:|(?:lab|photo|svg)(?:-fix|-anim)?:)')
+OPEN_ASSET_NOTE = re.compile(r'<!--\s*(?:figure\b|image(?:-fix)?:|(?:lab|photo|svg)(?:-fix|-anim)?:)')
 PUBLIC_IMAGE_SUFFIXES = {'.svg','.jpg','.jpeg','.png','.webp','.gif'}
 IMAGE_REF = re.compile(r'!\[([^\]]*)\]\(<?([^)\s>]+)>?\)')
 GRADES = {'Kindergarten': ('k', '幼兒園'), **{

@@ -1,4 +1,4 @@
-"""Local-only admin for the book ledger: browse every document, change states, edit text, annotate images.
+"""Local-only admin for the book ledger: browse every document, change states, edit text and image notes.
 
 Run `npm run admin` (or `python3 scripts/admin_server.py`) and open http://127.0.0.1:8788/.
 It binds to 127.0.0.1, is never deployed, and never commits: Git stays in the human's hands.
@@ -7,7 +7,6 @@ import argparse
 import errno
 import html
 import json
-import re
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -22,7 +21,7 @@ import books as ledger_lib  # noqa: E402
 import build_comic  # noqa: E402
 import build_site  # noqa: E402
 import reviews  # noqa: E402
-from workflow import IMAGE_SUFFIXES, inventory, local, rebaseline  # noqa: E402
+from workflow import IMAGE_SUFFIXES, local, rebaseline  # noqa: E402
 
 STATIC = ROOT / 'site/admin'
 
@@ -52,16 +51,14 @@ def render(root, book, text):
             return '/file/' + quote(target.relative_to(root).as_posix())
         return '#'
     rewrite._supports_lab = True
-    text = reviews.MARKER.sub(lambda m: '\n\n<div class="new-figure">新增插圖位置 ' + html.escape(m[1]) + '</div>\n\n', text)
-    text = ASSET_NOTE.sub(lambda m: '\n\n<div class="asset-note">' + ASSET_NOTE_LABEL[m[1] + (m[2] or '')]
-                          + '：' + html.escape(m[3].strip()) + '</div>\n\n', text)
+    text = reviews.NOTE.sub(lambda m: '\n\n<div class="asset-note">' + NOTE_LABEL[m[1]]
+                            + '：' + html.escape(m[2].strip()) + '</div>\n\n', text)
     return build_site.render_markdown(text, rewrite)
 
 
-# Science asset annotations, handled by ck-svg (svg, svg-anim), ck-lab (lab) and cc-photo (photo).
-ASSET_NOTE = re.compile(r'<!--\s*(lab|photo|svg)(-fix|-anim)?:\s*([\s\S]*?)-->')
-ASSET_NOTE_LABEL = {'lab': '🧪 新增 lab', 'lab-fix': '🧪 修改 lab', 'photo': '📷 新增照片', 'photo-fix': '📷 修改照片',
-                    'svg': '✏️ 新增圖解', 'svg-anim': '🎞️ 新增動圖', 'svg-fix': '✏️ 修改圖解／動圖'}
+NOTE_LABEL = {'image': '🖼️ 新增插圖', 'image-fix': '🖼️ 修改圖片',
+              'lab': '🧪 新增 lab', 'lab-fix': '🧪 修改 lab', 'photo': '📷 新增照片', 'photo-fix': '📷 修改照片',
+              'svg': '✏️ 新增圖解', 'svg-anim': '🎞️ 新增動圖', 'svg-fix': '✏️ 修改圖解／動圖'}
 
 
 def broken_anchors(body):
@@ -71,37 +68,13 @@ def broken_anchors(body):
                    and unquote(link[1:]) not in parser.ids})
 
 
-def slots(root, book):
-    if reviews.is_science(root, book):
-        return [{'slot_id': s['slot_id'], 'kind': s['kind'], 'alt': s['alt'], 'chapter': '',
-                 'url': '/file/' + quote(s['image']) if s['image'] else ''}
-                for s in reviews.science_slots(root, book)]
-    manifest_rel, manifest = reviews.manifest_for(root, book)
-    if not manifest:
-        return []
-    free = {}
-    for item in manifest['items']:
-        free.setdefault(item['new_url'], []).append(item)
-    ordered = []
-    for ref in inventory(root, book)['items']:
-        bucket = free.get(ref['old_url']) or []
-        if bucket:
-            item = bucket.pop(0)
-            path = (root / Path(book).parent / unquote(urlsplit(item['new_url']).path)).resolve()
-            ordered.append({'slot_id': item.get('slot_id') or ref['slot_id'], 'kind': item.get('kind', 'image'),
-                            'url': '/file/' + quote(path.relative_to(root).as_posix()),
-                            'alt': item.get('final_alt') or item.get('alt') or ref.get('alt') or item.get('brief', ''),
-                            'chapter': item.get('chapter', '')})
-    return ordered
-
-
 def transitions(root, book, entry):
-    """Legal next states; 修改 (revision) only where image notes are possible."""
+    """Legal next states a human can choose; 修改 (revision) happens only by saving with notes."""
     current = entry.get('state')
     return [{'state': target, 'label': ledger_lib.STATES[target], 'by': by}
             for (source, target), by in ledger_lib.TRANSITIONS.items()
             if source == current and ledger_lib.allowed(entry, target)
-            and (target != 'revision' or reviews.can_note(root, book))]
+            and target != 'revision']
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -160,9 +133,7 @@ class Handler(BaseHTTPRequestHandler):
                 ledger = ledger_lib.load(self.root)
                 rows = []
                 for book, entry in sorted(ledger['books'].items(), key=lambda kv: ledger_lib.sort_key(*kv)):
-                    data = reviews.load(self.root, book)
                     rows.append(dict(book=book, title=title_of(self.root, book), label=ledger_lib.STATES.get(entry.get('state')),
-                                     draft_notes=len((reviews.draft(data, create=False) or {'notes': []})['notes']),
                                      pending_notes=len(reviews.pending(self.root, book)),
                                      transitions=transitions(self.root, book, entry),
                                      **{k: entry.get(k) for k in ('subject', 'grade', 'type', 'state')}))
@@ -172,14 +143,12 @@ class Handler(BaseHTTPRequestHandler):
                 entry = ledger_lib.load(self.root)['books'][book]
                 path = self.root / book
                 text = path.read_text(encoding='utf-8') if path.is_file() else ''
-                data = reviews.load(self.root, book)
                 return self.send(200, {
                     'book': book, 'title': title_of(self.root, book), 'entry': entry,
                     'label': ledger_lib.STATES.get(entry.get('state')), 'text': text,
                     'html': render(self.root, book, text) if text else '', 'transitions': transitions(self.root, book, entry),
-                    'slots': slots(self.root, book), 'reviews': data,
                     'editable': ledger_lib.editable(entry), 'can_note': reviews.can_note(self.root, book),
-                    'next_note_id': reviews.next_id(data), 'redrawn': reviews.is_science(self.root, book) or reviews.manifest_for(self.root, book)[1] is not None})
+                    'science': reviews.is_science(self.root, book)})
             return self.send(404, {'error': 'not found'})
         except (ValueError, OSError, KeyError) as error:
             return self.send(400, {'error': str(error)})
@@ -195,34 +164,37 @@ class Handler(BaseHTTPRequestHandler):
                 rendered = render(self.root, book, body.get('text', ''))
                 return self.send(200, {'html': rendered, 'broken_anchors': broken_anchors(rendered)})
             if url.path == '/api/save':
-                return self.save_text(book, body.get('text', ''), bool(body.get('confirm_drop')))
+                return self.save_text(book, body.get('text', ''), bool(body.get('confirm_drop')), bool(body.get('submit')))
             if url.path == '/api/state':
                 ledger = ledger_lib.load(self.root)
                 if body.get('state') == 'revision':
-                    raise ValueError('修改請用 /api/submit（需要圖片註記）')
+                    raise ValueError('要送出修改，請在內文插入註記後儲存並選「儲存並送出修改」')
                 if ledger['books'][book].get('state') == 'revision' and body.get('state') == 'review':
                     reviews.cancel(self.root, book)
                     return self.send(200, {'entry': ledger_lib.load(self.root)['books'][book]})
-                if body.get('state') == 'published' and reviews.is_science(self.root, book):
-                    build_site.science_items(self.root, book)  # refuse open asset notes or missing pictures before CI does
+                if body.get('state') == 'published':
+                    if reviews.NOTE.search(local(self.root, book).read_text(encoding='utf-8')):
+                        raise ValueError('內文還有圖片註記，處理完才能發布')
+                    if reviews.is_science(self.root, book):
+                        build_site.science_items(self.root, book)  # refuse open asset notes or missing pictures before CI does
                 entry = ledger_lib.transition(ledger, book, body.get('state'))
                 ledger_lib.save(self.root, ledger)
                 return self.send(200, {'entry': entry})
-            if url.path == '/api/notes':
-                return self.send(200, {'reviews': reviews.set_draft_notes(self.root, book, body.get('notes', []))})
-            if url.path == '/api/submit':
-                return self.send(200, {'reviews': reviews.submit(self.root, book)})
             return self.send(404, {'error': 'not found'})
         except (ValueError, OSError, KeyError, json.JSONDecodeError) as error:
             return self.send(400, {'error': str(error)})
 
-    def save_text(self, book, text, confirm_drop):
+    def save_text(self, book, text, confirm_drop, submit=False):
         entry = ledger_lib.load(self.root)['books'][book]
         if not ledger_lib.editable(entry):
             raise ValueError(f'此狀態不可編輯（{ledger_lib.STATES.get(entry.get("state"))}）：已審核請先重審，已發布請先撤回')
         if not text.strip():
             raise ValueError('Refusing to save an empty document')
         text = text.replace('\r\n', '\n')
+        if submit:  # check the notes before writing anything, so a bad note leaves the file untouched
+            reviews.require_note_state(self.root, book)
+            if not reviews.draft_notes(self.root, book, text):
+                raise ValueError('內文沒有圖片註記可送出')
         path = local(self.root, book)
         previous = path.read_text(encoding='utf-8') if path.is_file() else None
         # Only anchors this edit breaks block the save; documents may already carry older broken ones.
@@ -241,10 +213,11 @@ class Handler(BaseHTTPRequestHandler):
             if previous is not None:
                 path.write_text(previous, encoding='utf-8')
             return self.send(409, {'error': '這次修改會刪除插圖位置', 'needs_confirmation': result['needs_confirmation']})
-        reviews.sync_markers(self.root, book, text)
         # Comic dialogue lives in the image alt text; copy edited wording into the bubble SVGs.
         comics = build_comic.sync_from_book(path)
-        return self.send(200, {'saved': True, 'redraw': result, 'comics': comics})
+        if submit:
+            reviews.submit(self.root, book)
+        return self.send(200, {'saved': True, 'submitted': submit, 'redraw': result, 'comics': comics})
 
 
 def main():

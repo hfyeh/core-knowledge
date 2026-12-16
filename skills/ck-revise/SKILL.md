@@ -5,7 +5,7 @@ description: Use when the user asks Codex, Claude Code, or Antigravity to proces
 
 # ck-revise：處理一本書的圖片註記
 
-使用者在本機管理頁（`npm run admin`）的「編輯圖片」對待審核的書寫註記並按「修改」後，書本狀態變成 **待修改（`revision`）**。使用者也可能在管理頁按「取消修改」把書收回待審核；開始和套用每則註記前都確認書本仍是 `revision`，不是就停止並回報，不再處理。一次呼叫處理**一本**：讀註記 → Gemini 修改／重畫 → 驗收 → 套用 → 狀態回到 **待審核（`review`）** → scoped commit。不 push。
+使用者在本機管理頁（`npm run admin`）用「插入註記」在待審核的書的內文寫圖片註記，儲存時選「儲存並送出修改」後，書本狀態變成 **待修改（`revision`）**。使用者也可能在管理頁按「取消修改」把書收回待審核；開始和套用每則註記前都確認書本仍是 `revision`，不是就停止並回報，不再處理。一次呼叫處理**一本**：讀註記 → Gemini 修改／重畫 → 驗收 → 套用（刪掉或取代內文中的註記）→ 狀態回到 **待審核（`review`）** → scoped commit。不 push。
 
 註記與狀態工具：`scripts/reviews.py`（註記檔 `docs/books/reviews/<book-id>.json`）、`scripts/books.py`（共用狀態帳本 `docs/books.json`）。
 
@@ -19,10 +19,10 @@ python3 scripts/reviews.py next
 
 ## 規則（使用者決定，不得放寬）
 
-- 每則註記只針對一張圖（`slot_id`），或文字中的 `<!-- new-figure: nX -->` 位置（`new_figure: true`，一律是新畫）。
-- `redraw: false`：**只能局部修改**。把目前的成品圖上傳到 Gemini，請它只改註記指出的部分，其餘構圖、人物、色調保持不變。修改後驗收不通過（改到其他地方、整張變樣、仍未達成註記）就執行 `reviews.py fail --book … --note … --message "<具體原因>"`，**不得自行改成整張重畫**。
-- `redraw: true` 或新位置：依正文脈絡與註記重新生成整張；沿用 ck-redraw-hg 的風格與規則。畫面中有 manifest `characters` 記錄的人物時，同時上傳其參考圖並逐字貼上設定描述（見 [ck-redraw-hg 的角色設定](../ck-redraw-hg/references/characters.md)）。
-- 只處理圖片；**不修改正文文字**（文字由使用者自己在管理頁改）。新位置的 alt 由你依註記與上下文撰寫。
+- 註記是內文中的 HTML 註解，每則 note 記著原文 `marker` 與種類 `kind`：`image-fix` 及科學的 `*-fix` 針對註記上方的那張圖（`slot_id`）；`image`（歷史與地理）及科學的 `svg`／`svg-anim`／`photo`／`lab` 是在註記位置新增（`new_figure: true`，一律是新畫）。
+- `redraw: false`（`image-fix`）：**只能局部修改**。把目前的成品圖上傳到 Gemini，請它只改註記指出的部分，其餘構圖、人物、色調保持不變。修改後驗收不通過（改到其他地方、整張變樣、仍未達成註記）就執行 `reviews.py fail --book … --note … --message "<具體原因>"`，**不得自行改成整張重畫**。
+- 新位置（`image`，`redraw: true`）：依正文脈絡與註記重新生成整張；沿用 ck-redraw-hg 的風格與規則。畫面中有 manifest `characters` 記錄的人物時，同時上傳其參考圖並逐字貼上設定描述（見 [ck-redraw-hg 的角色設定](../ck-redraw-hg/references/characters.md)）。
+- 只處理圖片；**不修改正文文字**（文字由使用者自己在管理頁改），只會刪掉或取代處理完的註記。新位置的 alt 由你依註記與上下文撰寫。
 - 使用者在管理頁對本書的未提交文字修改要保留，與本次修正一起提交；其他書的未提交修改一律不碰。
 
 ## Gemini 操作
@@ -39,7 +39,7 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
   [--alt '<新位置的 alt>']
 ```
 
-它會把圖放到本書插圖資料夾（`<原名>-rN`，新位置為 `new-nX-rN`）、更新 Markdown 引用與 manifest（batch、sha256、visual_review）、轉 WebP、刪除不再使用的舊檔（舊版留在 Git 歷史）、重新核對 manifest，並把註記標為 `done`。
+它會把圖放到本書插圖資料夾（`<原名>-rN`，新位置為 `new-nX-rN`）、更新 Markdown 引用（修改則刪掉註記，新位置則以圖取代註記）與 manifest（batch、sha256、visual_review）、轉 WebP、刪除不再使用的舊檔（舊版留在 Git 歷史）、重新核對 manifest，並把註記標為 `done`。
 
 ## 科學書
 
@@ -47,11 +47,11 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
 
 | 素材 | 判斷 | 誰處理 |
 |---|---|---|
-| 圖解／動圖 | `.svg`，不在 `comics/` 下 | [ck-svg](../ck-svg/SKILL.md)，照 `svg-fix` 流程 |
-| 照片 | `.jpg`／`.png`／`.webp` | [cc-photo](../cc-photo/SKILL.md)，照 `photo-fix`（換掉既有照片）流程 |
-| 互動實驗 | `<ck-lab src=…>` | [ck-lab](../ck-lab/SKILL.md)，照 `lab-fix` 流程 |
-| 漫畫 | `comics/pNN.svg`（旁邊有 `pNN.json`、`pNN.webp`） | 見下 |
-| 新位置 | `<!-- new-figure: nX -->` | 依註記與上下文決定種類（照 [ck-redraw-sci](../ck-redraw-sci/SKILL.md) 的素材分類原則），交給對應 skill，做完用素材取代標記 |
+| 圖解／動圖 | `svg-fix`（`.svg`，不在 `comics/` 下） | [ck-svg](../ck-svg/SKILL.md)，照 `svg-fix` 流程 |
+| 照片 | `photo-fix`（`.jpg`／`.png`／`.webp`） | [cc-photo](../cc-photo/SKILL.md)，照 `photo-fix`（換掉既有照片）流程 |
+| 互動實驗 | `lab-fix`（`<ck-lab src=…>`） | [ck-lab](../ck-lab/SKILL.md)，照 `lab-fix` 流程 |
+| 漫畫 | `image-fix`（`comics/pNN.svg`，旁邊有 `pNN.json`、`pNN.webp`） | 見下 |
+| 新素材 | `svg`／`svg-anim`／`photo`／`lab` | 對應 skill 照它的新增流程做，用素材取代註記 |
 
 - `redraw: false` 只做局部修改，規則同上：做不到就 `fail`，不自行整張重做。
 - **漫畫**：圖在 `pNN.webp`，對話框是 `scripts/build_comic.py` 依 `pNN.json` 疊上去的。
@@ -62,6 +62,7 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
   ```sh
   python3 scripts/reviews.py done --book '<book>' --note nX --message '<改了什麼、用哪個 skill、新檔名>'
   ```
+  修改類註記若還在內文中，`done` 會刪掉它；新素材的註記必須已被素材取代，否則 `done` 拒絕。
 - 做不到就 `reviews.py fail …`，同上。
 - 科學書沒有 manifest，「完成」第 1 步改成：用管理頁或 `skills/ck-lab/scripts/mountcheck.py "<book>.md"` 檢查改過的素材正常顯示。提交時除了 `finish` 輸出的 `paths`，加上本次新增、修改、刪除的素材檔（含 `photos_manifest.json`、`CREDITS.md`、`sources.json`、漫畫的 `.json`／`.webp`／`.svg`）。
 
