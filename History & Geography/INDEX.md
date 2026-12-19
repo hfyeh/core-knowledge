@@ -114,7 +114,7 @@
 
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師手冊 |
 | :--- | :--- | :--- | :--- |
-| `CKHG_G6_U1_WD` | 世界沙漠 | [學生讀本](<Grade 6/CKHG_G6_U1_WD_SR.md>) | [教師手冊（未完成）](<Grade 6/CKHG_G6_U1_WD_TG.md>) |
+| `CKHG_G6_U1_WD` | 世界沙漠 | [學生讀本](<Grade 6/CKHG_G6_U1_WD_SR.md>) | [教師手冊](<Grade 6/CKHG_G6_U1_WD_TG.md>) |
 | `CKHG_G6_U2_AGR` | 古希臘與羅馬文明 | [學生讀本](<Grade 6/CKHG_G6_U2_AGR_SR.md>) | [教師手冊（未完成）](<Grade 6/CKHG_G6_U2_AGR_TG.md>) |
 | `CKHG_G6_B1_EnlightenmentFrench` | 啟蒙運動與法國大革命 | [學生讀本](<Grade 6/CKHG_G6_B1_EnlightenmentFrench_SR.md>) | [教師手冊](<Grade 6/CKHG_G6_B1_EnlightenmentFrench_TG.md>) |
 | `CKHG_G6_U5_IndRev` | 工業革命：變革與挑戰 | [學生讀本](<Grade 6/CKHG_G6_U5_IndRev_SR.md>) | [教師手冊（未完成）](<Grade 6/CKHG_G6_U5_IndRev_TG.md>) |
