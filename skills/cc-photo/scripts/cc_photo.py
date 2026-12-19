@@ -40,7 +40,15 @@ def api(params):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.loads(r.read().decode('utf-8', 'replace'), strict=False)
+                d = json.loads(r.read().decode('utf-8', 'replace'), strict=False)
+            err = d.get('error') or {}
+            if err:
+                # CirrusSearch throttling arrives as a JSON error with HTTP 200, not as a 429.
+                if 'too-busy' in err.get('code', '') and attempt < 4:
+                    time.sleep(15 * (attempt + 1))
+                    continue
+                raise RuntimeError(f"Commons API error {err.get('code')}: {err.get('info')}")
+            return d
         except urllib.error.HTTPError as e:
             if e.code == 429 and attempt < 4:
                 time.sleep(6 * (attempt + 1))
