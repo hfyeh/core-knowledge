@@ -1,0 +1,421 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">樹葉裡的規律</title>
+  <desc id="svgDesc">幼兒園圖解：三個圓框分別展示葉子的交錯排列、蕨類一對一對排列與楓葉的魚骨狀葉脈，下方為綠黃交替的葉子顏色規律與問號。</desc>
+
+  <defs>
+    <filter id="stickerShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#263238" flood-opacity="0.16" />
+    </filter>
+    <clipPath id="clipC1">
+      <circle cx="220" cy="228" r="131" />
+    </clipPath>
+    <clipPath id="clipC2">
+      <circle cx="600" cy="228" r="131" />
+    </clipPath>
+    <clipPath id="clipC3">
+      <circle cx="980" cy="228" r="131" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Heiti TC', sans-serif;
+      font-weight: 800;
+      fill: #263238;
+    }
+    .dir-text {
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Heiti TC', sans-serif;
+      font-weight: 800;
+      fill: #455a64;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#e3f4fb" />
+  <path d="M 0,468 Q 300,420 620,464 T 1200,452 L 1200,600 L 0,600 Z" fill="#d7efc0" />
+  <path d="M 0,508 Q 280,478 600,506 T 1200,492 L 1200,600 L 0,600 Z" fill="#c3e6ae" />
+
+  
+  <g filter="url(#stickerShadow)">
+    <rect x="300" y="12" width="600" height="52" rx="26" fill="#ffd54f" stroke="#ffffff" stroke-width="14" />
+    <rect x="300" y="12" width="600" height="52" rx="26" fill="#ffd54f" stroke="#263238" stroke-width="5.5" />
+    <rect x="328" y="18" width="544" height="13" rx="6.5" fill="#ffffff" opacity="0.45" />
+    <text x="600" y="48" text-anchor="middle" font-size="30" class="label-text">規律（pattern）：一再重複</text>
+  </g>
+
+  
+  <g>
+    <g filter="url(#stickerShadow)">
+      <circle cx="220" cy="228" r="136" fill="#fff8e1" stroke="#ffffff" stroke-width="16" />
+      <circle cx="220" cy="228" r="136" fill="#fff8e1" stroke="#263238" stroke-width="6" />
+    </g>
+
+    <g clip-path="url(#clipC1)">
+      
+      <path d="M 123,160 A 118,118 0 0 1 184,116" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" opacity="0.6" />
+
+      
+      <g fill="none" stroke="#607d8b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+        
+        <line x1="166" y1="190" x2="138" y2="190" />
+        <polyline points="146,182 138,190 146,198" />
+        
+        <line x1="274" y1="235" x2="302" y2="235" />
+        <polyline points="294,227 302,235 294,243" />
+        
+        <line x1="166" y1="280" x2="138" y2="280" />
+        <polyline points="146,272 138,280 146,288" />
+        
+        <line x1="274" y1="322" x2="296" y2="322" />
+        <polyline points="288,314 296,322 288,330" />
+      </g>
+      <text x="184" y="200" text-anchor="middle" font-size="28" class="dir-text">左</text>
+      <text x="256" y="245" text-anchor="middle" font-size="28" class="dir-text">右</text>
+      <text x="184" y="290" text-anchor="middle" font-size="28" class="dir-text">左</text>
+      <text x="256" y="332" text-anchor="middle" font-size="28" class="dir-text">右</text>
+
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="220" y1="364" x2="220" y2="124" stroke-width="30" />
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" stroke-width="17" transform="translate(215,156) rotate(18) scale(-1,1)" />
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" stroke-width="17" transform="translate(225,201) rotate(-18)" />
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" stroke-width="17" transform="translate(215,246) rotate(18) scale(-1,1)" />
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" stroke-width="17" transform="translate(225,291) rotate(-18)" />
+      </g>
+
+      
+      <line x1="220" y1="364" x2="220" y2="124" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+      <line x1="220" y1="364" x2="220" y2="124" stroke="#a66f45" stroke-width="8" stroke-linecap="round" />
+      <line x1="217.5" y1="348" x2="217.5" y2="132" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.35" />
+
+      
+      <g transform="translate(215,156) rotate(18) scale(-1,1)">
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 4,0 Q 26,-1 48,0" fill="none" stroke="#2d7e43" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="26" cy="-7" rx="13" ry="4" fill="#ffffff" opacity="0.4" transform="rotate(-4 26 -7)" />
+      </g>
+
+      
+      <g transform="translate(225,201) rotate(-18)">
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 4,0 Q 26,-1 48,0" fill="none" stroke="#2d7e43" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="26" cy="-7" rx="13" ry="4" fill="#ffffff" opacity="0.4" transform="rotate(-4 26 -7)" />
+      </g>
+
+      
+      <g transform="translate(215,246) rotate(18) scale(-1,1)">
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 4,0 Q 26,-1 48,0" fill="none" stroke="#2d7e43" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="26" cy="-7" rx="13" ry="4" fill="#ffffff" opacity="0.4" transform="rotate(-4 26 -7)" />
+      </g>
+
+      
+      <g transform="translate(225,291) rotate(-18)">
+        <path d="M 0,0 C 8,-22 40,-24 58,0 C 40,24 8,22 0,0 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 4,0 Q 26,-1 48,0" fill="none" stroke="#2d7e43" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="26" cy="-7" rx="13" ry="4" fill="#ffffff" opacity="0.4" transform="rotate(-4 26 -7)" />
+      </g>
+    </g>
+
+    
+    <circle cx="220" cy="228" r="136" fill="none" stroke="#263238" stroke-width="6" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <rect x="152" y="346" width="136" height="52" rx="26" fill="#5cc4f5" stroke="#ffffff" stroke-width="14" />
+      <rect x="152" y="346" width="136" height="52" rx="26" fill="#5cc4f5" stroke="#263238" stroke-width="5.5" />
+      <rect x="174" y="352" width="92" height="12" rx="6" fill="#ffffff" opacity="0.42" />
+      <text x="220" y="382" text-anchor="middle" font-size="30" class="label-text">交錯</text>
+    </g>
+  </g>
+
+  
+  <g>
+    <g filter="url(#stickerShadow)">
+      <circle cx="600" cy="228" r="136" fill="#e8f5fa" stroke="#ffffff" stroke-width="16" />
+      <circle cx="600" cy="228" r="136" fill="#e8f5fa" stroke="#263238" stroke-width="6" />
+    </g>
+
+    <g clip-path="url(#clipC2)">
+      
+      <path d="M 503,160 A 118,118 0 0 1 564,116" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" opacity="0.6" />
+
+      
+      <g fill="#c9e5f2" opacity="0.85">
+        <rect x="526" y="286" width="148" height="32" rx="16" />
+        <rect x="518" y="248" width="164" height="32" rx="16" />
+        <rect x="518" y="210" width="164" height="32" rx="16" />
+        <rect x="526" y="172" width="148" height="32" rx="16" />
+        <rect x="538" y="136" width="124" height="32" rx="16" />
+      </g>
+
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+        <line x1="600" y1="364" x2="600" y2="146" stroke-width="28" />
+        
+        <path d="M 600,148 C 587,139 587,118 600,108 C 613,118 613,139 600,148 Z" />
+        
+        <path d="M 596,152 C 587,139 560,139 546,152 C 560,165 587,165 596,152 Z" />
+        <path d="M 604,152 C 613,139 640,139 654,152 C 640,165 613,165 604,152 Z" />
+        
+        <path d="M 596,188 C 585,174 552,174 534,188 C 552,202 585,202 596,188 Z" />
+        <path d="M 604,188 C 615,174 648,174 666,188 C 648,202 615,202 604,188 Z" />
+        
+        <path d="M 596,226 C 583,211 546,211 526,226 C 546,241 583,241 596,226 Z" />
+        <path d="M 604,226 C 617,211 654,211 674,226 C 654,241 617,241 604,226 Z" />
+        
+        <path d="M 596,264 C 583,249 546,249 526,264 C 546,279 583,279 596,264 Z" />
+        <path d="M 604,264 C 617,249 654,249 674,264 C 654,279 617,279 604,264 Z" />
+        
+        <path d="M 596,302 C 585,288 552,288 534,302 C 552,316 585,316 596,302 Z" />
+        <path d="M 604,302 C 615,288 648,288 666,302 C 648,316 615,316 604,302 Z" />
+      </g>
+
+      
+      <g>
+        
+        <path d="M 600,148 C 587,139 587,118 600,108 C 613,118 613,139 600,148 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="600" y1="143" x2="600" y2="118" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="596" cy="128" rx="3" ry="8" fill="#ffffff" opacity="0.38" />
+
+        
+        <path d="M 596,152 C 587,139 560,139 546,152 C 560,165 587,165 596,152 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="591" y1="152" x2="556" y2="152" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="573" cy="147" rx="11" ry="2.8" fill="#ffffff" opacity="0.38" />
+        <path d="M 604,152 C 613,139 640,139 654,152 C 640,165 613,165 604,152 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="609" y1="152" x2="644" y2="152" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="627" cy="147" rx="11" ry="2.8" fill="#ffffff" opacity="0.38" />
+
+        
+        <path d="M 596,188 C 585,174 552,174 534,188 C 552,202 585,202 596,188 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="590" y1="188" x2="546" y2="188" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="568" cy="183" rx="14" ry="3" fill="#ffffff" opacity="0.38" />
+        <path d="M 604,188 C 615,174 648,174 666,188 C 648,202 615,202 604,188 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="610" y1="188" x2="654" y2="188" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="632" cy="183" rx="14" ry="3" fill="#ffffff" opacity="0.38" />
+
+        
+        <path d="M 596,226 C 583,211 546,211 526,226 C 546,241 583,241 596,226 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="590" y1="226" x2="539" y2="226" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="564" cy="220.5" rx="16" ry="3.2" fill="#ffffff" opacity="0.38" />
+        <path d="M 604,226 C 617,211 654,211 674,226 C 654,241 617,241 604,226 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="610" y1="226" x2="661" y2="226" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="636" cy="220.5" rx="16" ry="3.2" fill="#ffffff" opacity="0.38" />
+
+        
+        <path d="M 596,264 C 583,249 546,249 526,264 C 546,279 583,279 596,264 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="590" y1="264" x2="539" y2="264" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="564" cy="258.5" rx="16" ry="3.2" fill="#ffffff" opacity="0.38" />
+        <path d="M 604,264 C 617,249 654,249 674,264 C 654,279 617,279 604,264 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="610" y1="264" x2="661" y2="264" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="636" cy="258.5" rx="16" ry="3.2" fill="#ffffff" opacity="0.38" />
+
+        
+        <path d="M 596,302 C 585,288 552,288 534,302 C 552,316 585,316 596,302 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="590" y1="302" x2="546" y2="302" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="568" cy="297" rx="14" ry="3" fill="#ffffff" opacity="0.38" />
+        <path d="M 604,302 C 615,288 648,288 666,302 C 648,316 615,316 604,302 Z" fill="#52c472" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <line x1="610" y1="302" x2="654" y2="302" stroke="#2d7e43" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="632" cy="297" rx="14" ry="3" fill="#ffffff" opacity="0.38" />
+      </g>
+
+      
+      <line x1="600" y1="364" x2="600" y2="146" stroke="#263238" stroke-width="16" stroke-linecap="round" />
+      <line x1="600" y1="364" x2="600" y2="146" stroke="#3aa65a" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    <circle cx="600" cy="228" r="136" fill="none" stroke="#263238" stroke-width="6" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <rect x="507" y="346" width="186" height="52" rx="26" fill="#ffab4c" stroke="#ffffff" stroke-width="14" />
+      <rect x="507" y="346" width="186" height="52" rx="26" fill="#ffab4c" stroke="#263238" stroke-width="5.5" />
+      <rect x="529" y="352" width="142" height="12" rx="6" fill="#ffffff" opacity="0.42" />
+      <text x="600" y="382" text-anchor="middle" font-size="30" class="label-text">一對一對</text>
+    </g>
+  </g>
+
+  
+  <g>
+    <g filter="url(#stickerShadow)">
+      <circle cx="980" cy="228" r="136" fill="#f1f8e9" stroke="#ffffff" stroke-width="16" />
+      <circle cx="980" cy="228" r="136" fill="#f1f8e9" stroke="#263238" stroke-width="6" />
+    </g>
+
+    <g clip-path="url(#clipC3)">
+      
+      <path d="M 883,160 A 118,118 0 0 1 944,116" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" opacity="0.6" />
+
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+        <line x1="980" y1="364" x2="980" y2="294" stroke-width="30" />
+        <path d="M 980,298 C 1004,302 1048,294 1060,268 C 1066,254 1056,240 1046,232 C 1066,216 1082,202 1078,184 C 1070,166 1048,166 1032,174 C 1022,146 1000,118 980,114 C 960,118 938,146 928,174 C 912,166 890,166 882,184 C 878,202 894,216 914,232 C 904,240 894,254 900,268 C 912,294 956,302 980,298 Z" stroke-width="19" />
+      </g>
+
+      
+      <line x1="980" y1="364" x2="980" y2="294" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+      <line x1="980" y1="364" x2="980" y2="294" stroke="#a66f45" stroke-width="8" stroke-linecap="round" />
+
+      
+      <path d="M 980,298 C 1004,302 1048,294 1060,268 C 1066,254 1056,240 1046,232 C 1066,216 1082,202 1078,184 C 1070,166 1048,166 1032,174 C 1022,146 1000,118 980,114 C 960,118 938,146 928,174 C 912,166 890,166 882,184 C 878,202 894,216 914,232 C 904,240 894,254 900,268 C 912,294 956,302 980,298 Z" fill="#ff6b4a" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+
+      
+      <ellipse cx="944" cy="182" rx="13" ry="25" fill="#ffffff" opacity="0.28" transform="rotate(28 944 182)" />
+
+      
+      <g fill="none" stroke="#fff4c8" stroke-linecap="round">
+        <line x1="980" y1="302" x2="980" y2="136" stroke-width="9" />
+        
+        <line x1="980" y1="286" x2="934" y2="255" stroke-width="6.5" />
+        <line x1="980" y1="286" x2="1026" y2="255" stroke-width="6.5" />
+        
+        <line x1="980" y1="258" x2="930" y2="224" stroke-width="6.5" />
+        <line x1="980" y1="258" x2="1030" y2="224" stroke-width="6.5" />
+        
+        <line x1="980" y1="228" x2="914" y2="183" stroke-width="6.5" />
+        <line x1="980" y1="228" x2="1046" y2="183" stroke-width="6.5" />
+        
+        <line x1="980" y1="198" x2="944" y2="173" stroke-width="6.5" />
+        <line x1="980" y1="198" x2="1016" y2="173" stroke-width="6.5" />
+        
+        <line x1="980" y1="168" x2="956" y2="152" stroke-width="6.5" />
+        <line x1="980" y1="168" x2="1004" y2="152" stroke-width="6.5" />
+      </g>
+    </g>
+
+    <circle cx="980" cy="228" r="136" fill="none" stroke="#263238" stroke-width="6" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <rect x="912" y="346" width="136" height="52" rx="26" fill="#84d16f" stroke="#ffffff" stroke-width="14" />
+      <rect x="912" y="346" width="136" height="52" rx="26" fill="#84d16f" stroke="#263238" stroke-width="5.5" />
+      <rect x="934" y="352" width="92" height="12" rx="6" fill="#ffffff" opacity="0.42" />
+      <text x="980" y="382" text-anchor="middle" font-size="30" class="label-text">葉脈</text>
+    </g>
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="36" y1="538" x2="32" y2="548" />
+      <line x1="52" y1="538" x2="52" y2="548" />
+      <line x1="68" y1="538" x2="72" y2="548" />
+      <path d="M 28,536 A 27,26 0 0 1 78,524 L 78,536 Z" />
+      <circle cx="76" cy="516" r="15" />
+      <path d="M 80,502 Q 86,491 92,491" fill="none" />
+      <path d="M 74,502 Q 76,491 81,488" fill="none" />
+      <circle cx="92" cy="491" r="3" />
+      <circle cx="81" cy="488" r="3" />
+    </g>
+    
+    <g stroke="#263238" stroke-width="5" stroke-linecap="round">
+      <line x1="36" y1="536" x2="32" y2="547" />
+      <line x1="52" y1="536" x2="52" y2="547" />
+      <line x1="68" y1="536" x2="72" y2="547" />
+    </g>
+    
+    <path d="M 80,502 Q 86,491 92,491" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 74,502 Q 76,491 81,488" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="92" cy="491" r="3" fill="#263238" />
+    <circle cx="81" cy="488" r="3" fill="#263238" />
+    
+    <path d="M 28,536 A 27,26 0 0 1 78,524 L 78,536 Z" fill="#ff5c5c" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    
+    <ellipse cx="46" cy="513" rx="10" ry="5" fill="#ffffff" opacity="0.4" transform="rotate(-24 46 513)" />
+    
+    <circle cx="38" cy="526" r="4.5" fill="#263238" />
+    <circle cx="56" cy="528" r="4.8" fill="#263238" />
+    <circle cx="62" cy="514" r="3.8" fill="#263238" />
+    
+    <circle cx="76" cy="516" r="15" fill="#263238" />
+    <circle cx="74" cy="513" r="5.5" fill="#ffffff" />
+    <circle cx="85" cy="513" r="4.8" fill="#ffffff" />
+    <circle cx="76" cy="513" r="2.8" fill="#263238" />
+    <circle cx="86.5" cy="513" r="2.5" fill="#263238" />
+    <circle cx="75" cy="511.5" r="1.1" fill="#ffffff" />
+    <circle cx="85.8" cy="511.5" r="1" fill="#ffffff" />
+    <path d="M 76,522 Q 80,526 84,522" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    <rect x="115" y="432" width="970" height="144" rx="34" fill="#fffef7" stroke="#ffffff" stroke-width="16" />
+    <rect x="115" y="432" width="970" height="144" rx="34" fill="#fffef7" stroke="#263238" stroke-width="6" />
+  </g>
+
+  
+  <g fill="none" stroke="#90a4ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="282,478 292,486 282,494" />
+    <polyline points="438,478 448,486 438,494" />
+    <polyline points="594,478 604,486 594,494" />
+    <polyline points="750,478 760,486 750,494" />
+    <polyline points="906,478 916,486 906,494" />
+  </g>
+
+  
+  <g>
+    <g transform="translate(186,502) rotate(-38)">
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#a66f45" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,0 C 12,-28 50,-30 74,0 C 50,30 12,28 0,0 Z" fill="#4ec46a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 5,0 Q 34,-1 60,0" fill="none" stroke="#2b803f" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="34" cy="-9" rx="16" ry="4.8" fill="#ffffff" opacity="0.4" transform="rotate(-4 34 -9)" />
+    </g>
+    <text x="210" y="560" text-anchor="middle" font-size="28" font-weight="800" fill="#26733b" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">綠</text>
+  </g>
+
+  
+  <g>
+    <g transform="translate(342,502) rotate(-38)">
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#a66f45" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,0 C 12,-28 50,-30 74,0 C 50,30 12,28 0,0 Z" fill="#ffd23f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 5,0 Q 34,-1 60,0" fill="none" stroke="#c28d00" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="34" cy="-9" rx="16" ry="4.8" fill="#ffffff" opacity="0.48" transform="rotate(-4 34 -9)" />
+    </g>
+    <text x="366" y="560" text-anchor="middle" font-size="28" font-weight="800" fill="#b87600" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">黃</text>
+  </g>
+
+  
+  <g>
+    <g transform="translate(498,502) rotate(-38)">
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#a66f45" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,0 C 12,-28 50,-30 74,0 C 50,30 12,28 0,0 Z" fill="#4ec46a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 5,0 Q 34,-1 60,0" fill="none" stroke="#2b803f" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="34" cy="-9" rx="16" ry="4.8" fill="#ffffff" opacity="0.4" transform="rotate(-4 34 -9)" />
+    </g>
+    <text x="522" y="560" text-anchor="middle" font-size="28" font-weight="800" fill="#26733b" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">綠</text>
+  </g>
+
+  
+  <g>
+    <g transform="translate(654,502) rotate(-38)">
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#a66f45" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,0 C 12,-28 50,-30 74,0 C 50,30 12,28 0,0 Z" fill="#ffd23f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 5,0 Q 34,-1 60,0" fill="none" stroke="#c28d00" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="34" cy="-9" rx="16" ry="4.8" fill="#ffffff" opacity="0.48" transform="rotate(-4 34 -9)" />
+    </g>
+    <text x="678" y="560" text-anchor="middle" font-size="28" font-weight="800" fill="#b87600" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">黃</text>
+  </g>
+
+  
+  <g>
+    <g transform="translate(810,502) rotate(-38)">
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+      <line x1="-12" y1="0" x2="2" y2="0" stroke="#a66f45" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,0 C 12,-28 50,-30 74,0 C 50,30 12,28 0,0 Z" fill="#4ec46a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 5,0 Q 34,-1 60,0" fill="none" stroke="#2b803f" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="34" cy="-9" rx="16" ry="4.8" fill="#ffffff" opacity="0.4" transform="rotate(-4 34 -9)" />
+    </g>
+    <text x="834" y="560" text-anchor="middle" font-size="28" font-weight="800" fill="#26733b" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">綠</text>
+  </g>
+
+  
+  <g>
+    <rect x="942" y="448" width="96" height="110" rx="24" fill="#e3f4fb" stroke="#263238" stroke-width="5" stroke-dasharray="10 8" />
+    <text x="990" y="527" text-anchor="middle" font-size="68" font-weight="900" fill="#ff6b4a" stroke="#263238" stroke-width="3" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">？</text>
+  </g>
+</svg>
