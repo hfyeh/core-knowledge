@@ -1,0 +1,569 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-label="踢上去，重力拉下來：女孩將足球踢向空中，藍箭頭標示踢：往上推，綠箭頭標示重力：往下拉，足球沿著虛線拱形飛上去變慢、到達最高點，再被重力往下拉加速掉落草地彈一小下停住。">
+  <defs>
+    <clipPath id="earth-clip">
+      <path d="M -10 648 Q 600 456 1210 648 L 1210 660 L -10 660 Z" />
+    </clipPath>
+    <clipPath id="grass-clip">
+      <path d="M -10 526 Q 600 442 1210 526 L 1210 568 Q 600 484 -10 568 Z" />
+    </clipPath>
+    <clipPath id="ball-clip">
+      <circle cx="0" cy="0" r="32" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .ink {
+      stroke: #263238;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ink-sm {
+      stroke: #263238;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sticker-edge {
+      stroke: #ffffff;
+      stroke-width: 17;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .sticker-edge-sm {
+      stroke: #ffffff;
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .sticker-shadow {
+      stroke: #263238;
+      stroke-opacity: 0.12;
+      stroke-width: 18;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .pill-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: #ffffff;
+      text-anchor: middle;
+    }
+
+    .ball-mover {
+      animation: ball-path 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .ball-spin {
+      transform-origin: 0px 0px;
+      animation: ball-rotate 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .ball-squash {
+      transform-origin: 0px 0px;
+      animation: ball-squish 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .shadow-mover {
+      animation: shadow-path 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .shadow-shape {
+      transform-origin: 0px 0px;
+      animation: shadow-scale 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .gravity-arrow-follow {
+      animation: gravity-follow-vis 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .kick-arrow-inner {
+      transform-origin: 0px 0px;
+      animation: kick-arrow-pulse 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .kick-whoosh {
+      animation: whoosh-pop 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .girl-kick-leg {
+      transform-origin: 0px 0px;
+      animation: leg-kick 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+    .girl-ponytail {
+      transform-origin: 0px 0px;
+      animation: hair-bounce 8s linear infinite;
+      animation-delay: -2.48s;
+    }
+
+    @keyframes ball-path {
+      0%     { transform: translate(280px, 462px); opacity: 1; }
+      8%     { transform: translate(280px, 462px); opacity: 1; }
+      10.3%  { transform: translate(315px, 398px); opacity: 1; }
+      12.6%  { transform: translate(350px, 341px); opacity: 1; }
+      14.9%  { transform: translate(385px, 291px); opacity: 1; }
+      17.2%  { transform: translate(420px, 247px); opacity: 1; }
+      19.5%  { transform: translate(455px, 210px); opacity: 1; }
+      21.8%  { transform: translate(490px, 180px); opacity: 1; }
+      24.1%  { transform: translate(525px, 156px); opacity: 1; }
+      26.4%  { transform: translate(560px, 139px); opacity: 1; }
+      28.7%  { transform: translate(595px, 129px); opacity: 1; }
+      31%    { transform: translate(630px, 126px); opacity: 1; }
+      33.3%  { transform: translate(665px, 129px); opacity: 1; }
+      35.6%  { transform: translate(700px, 139px); opacity: 1; }
+      37.9%  { transform: translate(735px, 156px); opacity: 1; }
+      40.2%  { transform: translate(770px, 180px); opacity: 1; }
+      42.5%  { transform: translate(805px, 210px); opacity: 1; }
+      44.8%  { transform: translate(840px, 247px); opacity: 1; }
+      47.1%  { transform: translate(875px, 291px); opacity: 1; }
+      49.4%  { transform: translate(910px, 341px); opacity: 1; }
+      51.7%  { transform: translate(945px, 398px); opacity: 1; }
+      54%    { transform: translate(980px, 469px); opacity: 1; }
+      56.25% { transform: translate(999px, 426px); opacity: 1; }
+      58.5%  { transform: translate(1018px, 412px); opacity: 1; }
+      60.75% { transform: translate(1037px, 428px); opacity: 1; }
+      63%    { transform: translate(1056px, 476px); opacity: 1; }
+      65.2%  { transform: translate(1070px, 462px); opacity: 1; }
+      67.5%  { transform: translate(1084px, 480px); opacity: 1; }
+      70%    { transform: translate(1096px, 480px); opacity: 1; }
+      92%    { transform: translate(1096px, 480px); opacity: 1; }
+      96%    { transform: translate(1096px, 480px); opacity: 0; }
+      96.5%  { transform: translate(280px, 462px); opacity: 0; }
+      100%   { transform: translate(280px, 462px); opacity: 1; }
+    }
+
+    @keyframes ball-rotate {
+      0%    { transform: rotate(-240deg); }
+      8%    { transform: rotate(-240deg); }
+      31%   { transform: rotate(0deg); }
+      54%   { transform: rotate(240deg); }
+      63%   { transform: rotate(320deg); }
+      70%   { transform: rotate(360deg); }
+      96%   { transform: rotate(360deg); }
+      96.5% { transform: rotate(-240deg); }
+      100%  { transform: rotate(-240deg); }
+    }
+
+    @keyframes ball-squish {
+      0%    { transform: scale(1, 1); }
+      7.5%  { transform: scale(1, 1); }
+      8.8%  { transform: scale(0.90, 1.12); }
+      12%   { transform: scale(1, 1); }
+      53.2% { transform: scale(1, 1); }
+      54.6% { transform: scale(1.16, 0.84); }
+      56.5% { transform: scale(0.95, 1.05); }
+      59%   { transform: scale(1, 1); }
+      62.8% { transform: scale(1, 1); }
+      63.6% { transform: scale(1.08, 0.92); }
+      65.5% { transform: scale(1, 1); }
+      100%  { transform: scale(1, 1); }
+    }
+
+    @keyframes shadow-path {
+      0%     { transform: translate(280px, 496px); opacity: 1; }
+      8%     { transform: translate(280px, 496px); opacity: 1; }
+      17.2%  { transform: translate(420px, 488px); opacity: 1; }
+      31%    { transform: translate(630px, 484px); opacity: 1; }
+      44.8%  { transform: translate(840px, 490px); opacity: 1; }
+      54%    { transform: translate(980px, 501px); opacity: 1; }
+      58.5%  { transform: translate(1018px, 504px); opacity: 1; }
+      63%    { transform: translate(1056px, 508px); opacity: 1; }
+      67.5%  { transform: translate(1084px, 511px); opacity: 1; }
+      70%    { transform: translate(1096px, 512px); opacity: 1; }
+      92%    { transform: translate(1096px, 512px); opacity: 1; }
+      96%    { transform: translate(1096px, 512px); opacity: 0; }
+      96.5%  { transform: translate(280px, 496px); opacity: 0; }
+      100%   { transform: translate(280px, 496px); opacity: 1; }
+    }
+
+    @keyframes shadow-scale {
+      0%    { transform: scale(1, 1); opacity: 0.22; }
+      8%    { transform: scale(1, 1); opacity: 0.22; }
+      19.5% { transform: scale(0.66, 0.66); opacity: 0.13; }
+      31%   { transform: scale(0.54, 0.54); opacity: 0.10; }
+      42.5% { transform: scale(0.66, 0.66); opacity: 0.13; }
+      54%   { transform: scale(1, 1); opacity: 0.22; }
+      58.5% { transform: scale(0.84, 0.84); opacity: 0.17; }
+      63%   { transform: scale(1, 1); opacity: 0.22; }
+      65.2% { transform: scale(0.92, 0.92); opacity: 0.19; }
+      67.5% { transform: scale(1, 1); opacity: 0.22; }
+      100%  { transform: scale(1, 1); opacity: 0.22; }
+    }
+
+    @keyframes gravity-follow-vis {
+      0%    { opacity: 0; }
+      8.5%  { opacity: 0; }
+      11.5% { opacity: 0.65; }
+      13.5% { opacity: 1; }
+      45%   { opacity: 1; }
+      49%   { opacity: 0.72; }
+      51.5% { opacity: 0; }
+      100%  { opacity: 0; }
+    }
+
+    @keyframes kick-arrow-pulse {
+      0%   { opacity: 0.55; transform: scale(1); }
+      6%   { opacity: 0.55; transform: scale(1); }
+      8%   { opacity: 1; transform: scale(1.10); }
+      13%  { opacity: 1; transform: scale(1.04); }
+      20%  { opacity: 1; transform: scale(1); }
+      31%  { opacity: 1; transform: scale(1); }
+      80%  { opacity: 0.92; transform: scale(1); }
+      94%  { opacity: 0.55; transform: scale(1); }
+      100% { opacity: 0.55; transform: scale(1); }
+    }
+
+    @keyframes whoosh-pop {
+      0%    { opacity: 0; }
+      7.4%  { opacity: 0; }
+      8.2%  { opacity: 1; }
+      13%   { opacity: 0.8; }
+      16.5% { opacity: 0; }
+      100%  { opacity: 0; }
+    }
+
+    @keyframes leg-kick {
+      0%   { transform: rotate(34deg); }
+      6%   { transform: rotate(32deg); }
+      8%   { transform: rotate(-46deg); }
+      18%  { transform: rotate(-56deg); }
+      31%  { transform: rotate(-48deg); }
+      54%  { transform: rotate(-22deg); }
+      68%  { transform: rotate(-12deg); }
+      92%  { transform: rotate(-12deg); }
+      98%  { transform: rotate(34deg); }
+      100% { transform: rotate(34deg); }
+    }
+
+    @keyframes hair-bounce {
+      0%   { transform: rotate(8deg); }
+      6%   { transform: rotate(10deg); }
+      9%   { transform: rotate(-12deg); }
+      18%  { transform: rotate(-6deg); }
+      31%  { transform: rotate(-4deg); }
+      54%  { transform: rotate(2deg); }
+      70%  { transform: rotate(0deg); }
+      92%  { transform: rotate(0deg); }
+      98%  { transform: rotate(8deg); }
+      100% { transform: rotate(8deg); }
+    }
+  </style>
+
+  
+  <rect width="1200" height="650" fill="#e3f4fb" />
+
+  
+  <g fill="#ffffff" fill-opacity="0.72">
+    <path d="M 86 106 Q 86 80 112 80 Q 124 58 152 60 Q 178 62 186 84 Q 208 86 208 106 Q 208 122 190 122 L 104 122 Q 86 122 86 106 Z" />
+    <path d="M 992 108 Q 992 86 1014 86 Q 1026 66 1052 68 Q 1076 70 1084 90 Q 1106 90 1106 108 Q 1106 122 1088 122 L 1008 122 Q 992 122 992 108 Z" />
+  </g>
+
+  
+  <g id="ground-layer">
+    
+    <path d="M -10 526 Q 600 442 1210 526 L 1210 660 L -10 660 Z" fill="#83d45c" />
+    
+    <g clip-path="url(#grass-clip)">
+      <path d="M -10 542 Q 600 458 1210 542 L 1210 520 L -10 520 Z" fill="#a5e87a" fill-opacity="0.75" />
+    </g>
+    
+    <path d="M -10 568 Q 600 484 1210 568 L 1210 660 L -10 660 Z" fill="#e6c89c" />
+    <path d="M -10 568 Q 600 484 1210 568" fill="none" stroke="#263238" stroke-opacity="0.14" stroke-width="4" />
+
+    
+    <g id="earth-arc">
+      <g clip-path="url(#earth-clip)">
+        <rect x="0" y="530" width="1200" height="130" fill="#a2d7f0" fill-opacity="0.78" />
+        
+        <path d="M 160 660 Q 190 598 286 594 Q 374 590 422 618 Q 448 634 438 660 Z" fill="#7bc785" fill-opacity="0.58" />
+        <path d="M 548 660 Q 560 582 628 574 Q 702 566 742 602 Q 770 628 738 660 Z" fill="#7bc785" fill-opacity="0.58" />
+        <path d="M 862 660 Q 890 612 968 606 Q 1036 600 1072 660 Z" fill="#7bc785" fill-opacity="0.58" />
+        
+        <path d="M -10 656 Q 600 464 1210 656" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="10" />
+      </g>
+      <path d="M -10 648 Q 600 456 1210 648" fill="none" stroke="#3b738c" stroke-opacity="0.30" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M -10 526 Q 600 442 1210 526" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" />
+
+    
+    <path d="M 46 518 Q 44 503 52 502 Q 58 502 59 514 Q 64 497 72 499 Q 77 501 74 516" fill="#83d45c" class="ink-sm" />
+    <path d="M 1134 520 Q 1132 506 1140 505 Q 1145 505 1146 516 Q 1152 500 1159 502 Q 1164 504 1161 518" fill="#83d45c" class="ink-sm" />
+  </g>
+
+  
+  <g id="trajectory-layer">
+    <path d="M 280 462 Q 630 -210 980 462" fill="none" stroke="#263238" stroke-opacity="0.36" stroke-width="5.5" stroke-dasharray="15 15" stroke-linecap="round" />
+    <path d="M 980 469 Q 1018 352 1056 476" fill="none" stroke="#263238" stroke-opacity="0.32" stroke-width="5" stroke-dasharray="11 12" stroke-linecap="round" />
+    <path d="M 1056 476 Q 1074 446 1094 480" fill="none" stroke="#263238" stroke-opacity="0.28" stroke-width="4.5" stroke-dasharray="8 10" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="kick-whoosh" opacity="0">
+    <path d="M 254 426 Q 272 414 294 416" fill="none" stroke="#29a3f6" stroke-width="6" stroke-linecap="round" />
+    <path d="M 244 444 Q 252 430 264 424" fill="none" stroke="#29a3f6" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M 258 492 Q 268 486 280 484" fill="none" stroke="#29a3f6" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  
+  <g transform="translate(978, 212)" opacity="0.68">
+    <g transform="translate(0, 5)">
+      <path d="M -12 0 L -12 38 L -26 38 L 0 74 L 26 38 L 12 38 L 12 0 Z" class="sticker-shadow" />
+    </g>
+    <path d="M -12 0 L -12 38 L -26 38 L 0 74 L 26 38 L 12 38 L 12 0 Z" class="sticker-edge" />
+    <path d="M -12 0 L -12 38 L -26 38 L 0 74 L 26 38 L 12 38 L 12 0 Z" fill="#38b04d" class="ink" />
+    <path d="M -6 8 L -6 38" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  
+  <g transform="translate(294, 424) rotate(27.5)">
+    <g class="kick-arrow-inner">
+      <g transform="translate(-2, 5)">
+        <path d="M -13 0 L -13 -68 L -30 -68 L 0 -116 L 30 -68 L 13 -68 L 13 0 Z" class="sticker-shadow" />
+      </g>
+      <path d="M -13 0 L -13 -68 L -30 -68 L 0 -116 L 30 -68 L 13 -68 L 13 0 Z" class="sticker-edge" />
+      <path d="M -13 0 L -13 -68 L -30 -68 L 0 -116 L 30 -68 L 13 -68 L 13 0 Z" fill="#29a3f6" class="ink" />
+      <path d="M -6 -10 L -6 -66" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M -18 -73 L -3 -98" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(496, 433)">
+    <rect x="-98" y="-23" width="196" height="56" rx="28" fill="#263238" fill-opacity="0.13" />
+    <rect x="-98" y="-28" width="196" height="56" rx="28" class="sticker-edge-sm" />
+    <rect x="-98" y="-28" width="196" height="56" rx="28" fill="#1976d2" stroke="#263238" stroke-width="5" />
+    <rect x="-80" y="-20" width="160" height="14" rx="7" fill="#ffffff" fill-opacity="0.22" />
+    <text x="0" y="10" class="pill-text">踢：往上推</text>
+  </g>
+
+  
+  <g transform="translate(630, 339)">
+    <rect x="-111" y="-23" width="222" height="56" rx="28" fill="#263238" fill-opacity="0.13" />
+    <rect x="-111" y="-28" width="222" height="56" rx="28" class="sticker-edge-sm" />
+    <rect x="-111" y="-28" width="222" height="56" rx="28" fill="#24823d" stroke="#263238" stroke-width="5" />
+    <rect x="-92" y="-20" width="184" height="14" rx="7" fill="#ffffff" fill-opacity="0.22" />
+    <text x="0" y="10" class="pill-text">重力：往下拉</text>
+  </g>
+
+  
+  <ellipse cx="164" cy="508" rx="54" ry="12" fill="#263238" fill-opacity="0.14" />
+  <g class="shadow-mover" transform="translate(630, 484)">
+    <g class="shadow-shape" transform="scale(0.54, 0.54)" opacity="0.10">
+      <ellipse cx="0" cy="0" rx="34" ry="9" fill="#263238" />
+    </g>
+  </g>
+
+  
+  <g id="girl-sticker">
+    
+    <g transform="translate(0, 6)">
+      
+      <g transform="translate(126, 282)">
+        <g class="girl-ponytail" transform="rotate(-4)">
+          <path d="M 0 0 C -26 -4, -52 14, -46 42 C -32 36, -14 38, -2 18 Z" class="sticker-shadow" />
+        </g>
+      </g>
+      
+      <path d="M 158 426 L 152 486" class="sticker-shadow" />
+      <path d="M 134 484 L 166 484 Q 186 484 186 500 Q 186 508 174 508 L 136 508 Q 126 508 128 496 Z" class="sticker-shadow" />
+      
+      <g transform="translate(176, 428)">
+        <g class="girl-kick-leg" transform="rotate(-48)">
+          <rect x="-12" y="0" width="24" height="58" rx="12" class="sticker-shadow" />
+          <path d="M -14 54 L 14 54 Q 30 56 30 68 Q 30 76 18 76 L -12 76 Q -18 76 -16 64 Z" class="sticker-shadow" />
+        </g>
+      </g>
+      
+      <path d="M 180 356 Q 204 366 214 384" class="sticker-shadow" />
+      <path d="M 148 354 Q 126 368 114 386" class="sticker-shadow" />
+      <path d="M 138 398 L 194 398 L 199 434 Q 199 440 191 440 L 142 440 Q 134 440 135 432 Z" class="sticker-shadow" />
+      <path d="M 142 334 L 194 334 L 200 404 Q 200 412 190 412 L 144 412 Q 136 412 136 404 Z" class="sticker-shadow" />
+      <ellipse cx="172" cy="284" rx="50" ry="46" class="sticker-shadow" />
+    </g>
+
+    
+    <g>
+      <g transform="translate(126, 282)">
+        <g class="girl-ponytail" transform="rotate(-4)">
+          <path d="M 0 0 C -26 -4, -52 14, -46 42 C -32 36, -14 38, -2 18 Z" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" fill="#ffffff" />
+        </g>
+      </g>
+      <path d="M 158 426 L 152 486" stroke="#ffffff" stroke-width="34" stroke-linecap="round" fill="none" />
+      <path d="M 134 484 L 166 484 Q 186 484 186 500 Q 186 508 174 508 L 136 508 Q 126 508 128 496 Z" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" fill="#ffffff" />
+      <g transform="translate(176, 428)">
+        <g class="girl-kick-leg" transform="rotate(-48)">
+          <rect x="-12" y="0" width="24" height="58" rx="12" stroke="#ffffff" stroke-width="20" fill="#ffffff" />
+          <path d="M -14 54 L 14 54 Q 30 56 30 68 Q 30 76 18 76 L -12 76 Q -18 76 -16 64 Z" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" fill="#ffffff" />
+        </g>
+      </g>
+      <path d="M 180 356 Q 204 366 214 384" stroke="#ffffff" stroke-width="30" stroke-linecap="round" fill="none" />
+      <circle cx="214" cy="386" r="19" fill="#ffffff" />
+      <path d="M 148 354 Q 126 368 114 386" stroke="#ffffff" stroke-width="30" stroke-linecap="round" fill="none" />
+      <circle cx="114" cy="386" r="19" fill="#ffffff" />
+      <path d="M 138 398 L 194 398 L 199 434 Q 199 440 191 440 L 142 440 Q 134 440 135 432 Z" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" fill="#ffffff" />
+      <path d="M 142 334 L 194 334 L 200 404 Q 200 412 190 412 L 144 412 Q 136 412 136 404 Z" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" fill="#ffffff" />
+      <ellipse cx="172" cy="284" rx="50" ry="46" stroke="#ffffff" stroke-width="22" fill="#ffffff" />
+      <circle cx="124" cy="290" r="19" fill="#ffffff" />
+    </g>
+
+    
+    <g transform="translate(126, 282)">
+      <g class="girl-ponytail" transform="rotate(-4)">
+        <path d="M 0 0 C -26 -4, -52 14, -46 42 C -32 36, -14 38, -2 18 Z" fill="#5a392e" class="ink" />
+        <path d="M -12 8 C -26 10, -34 18, -36 26" fill="none" stroke="#8b5d4d" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g>
+      <path d="M 180 356 Q 204 366 214 384" fill="none" stroke="#263238" stroke-width="25" stroke-linecap="round" />
+      <path d="M 180 356 Q 204 366 214 384" fill="none" stroke="#ffd7bd" stroke-width="14" stroke-linecap="round" />
+      <path d="M 180 354 Q 192 358 196 368" fill="none" stroke="#263238" stroke-width="27" stroke-linecap="round" />
+      <path d="M 180 354 Q 192 358 196 368" fill="none" stroke="#ffd147" stroke-width="16" stroke-linecap="round" />
+      <circle cx="214" cy="386" r="10.5" fill="#ffd7bd" class="ink-sm" />
+    </g>
+
+    
+    <g>
+      <path d="M 158 426 L 152 486" fill="none" stroke="#263238" stroke-width="26" stroke-linecap="round" />
+      <path d="M 158 426 L 152 486" fill="none" stroke="#ffd7bd" stroke-width="15" stroke-linecap="round" />
+      
+      <path d="M 154 466 L 152 486" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" />
+      <line x1="145" y1="471" x2="162" y2="471" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round" />
+      
+      <path d="M 134 484 L 166 484 Q 186 484 186 500 Q 186 508 174 508 L 136 508 Q 126 508 128 496 Z" fill="#ff6b6b" class="ink" />
+      <path d="M 131 501 L 182 501" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+      <path d="M 140 490 L 160 490" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(176, 428)">
+      <g class="girl-kick-leg" transform="rotate(-48)">
+        <rect x="-12" y="-2" width="24" height="60" rx="12" fill="#ffd7bd" class="ink" />
+        
+        <rect x="-10" y="34" width="20" height="22" rx="4" fill="#ffffff" />
+        <line x1="-10" y1="41" x2="10" y2="41" stroke="#ff6b6b" stroke-width="5" />
+        <line x1="-12" y1="34" x2="12" y2="34" stroke="#263238" stroke-width="4" />
+        
+        <path d="M -14 54 L 14 54 Q 30 56 30 68 Q 30 76 18 76 L -12 76 Q -18 76 -16 64 Z" fill="#ff6b6b" class="ink" />
+        <path d="M -13 69 L 25 69" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+        <path d="M -4 60 L 14 60" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <path d="M 138 398 L 194 398 L 199 434 Q 199 440 191 440 L 172 440 L 168 426 L 162 440 L 142 440 Q 134 440 135 432 Z" fill="#3b6ea5" class="ink" />
+    <path d="M 146 408 L 146 428" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round" />
+
+    
+    <path d="M 142 334 L 194 334 L 200 404 Q 200 412 190 412 L 144 412 Q 136 412 136 404 Z" fill="#ffd147" class="ink" />
+    <path d="M 140 368 L 196 368 L 197 380 L 139 380 Z" fill="#ff9f1c" />
+    <path d="M 150 344 L 150 360" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
+    <path d="M 156 334 Q 168 348 182 334" fill="#ffd7bd" class="ink-sm" />
+
+    
+    <rect x="159" y="320" width="20" height="16" fill="#ffd7bd" />
+    <line x1="159" y1="322" x2="159" y2="334" stroke="#263238" stroke-width="4.5" />
+    <line x1="179" y1="322" x2="179" y2="334" stroke="#263238" stroke-width="4.5" />
+
+    
+    <g id="girl-head">
+      <ellipse cx="172" cy="284" rx="50" ry="46" fill="#ffd7bd" class="ink" />
+      
+      <ellipse cx="124" cy="290" rx="10" ry="12" fill="#ffd7bd" class="ink-sm" />
+      <path d="M 122 287 Q 127 290 123 294" fill="none" stroke="#d99a7e" stroke-width="3.5" stroke-linecap="round" />
+
+      
+      <path d="M 122 286 C 118 242, 152 228, 184 234 C 216 240, 224 258, 221 272 C 208 260, 194 260, 184 270 C 174 256, 158 258, 146 270 C 138 270, 132 278, 128 292 Z" fill="#5a392e" class="ink" />
+      
+      <path d="M 148 246 Q 168 238 188 243" fill="none" stroke="#8b5d4d" stroke-opacity="0.72" stroke-width="7" stroke-linecap="round" />
+      
+      <circle cx="125" cy="282" r="10" fill="#ff6b6b" class="ink-sm" />
+
+      
+      <ellipse cx="178" cy="286" rx="7" ry="9.5" fill="#263238" />
+      <circle cx="180.5" cy="282" r="3.2" fill="#ffffff" />
+      <circle cx="176" cy="290" r="1.5" fill="#ffffff" />
+
+      <ellipse cx="203" cy="284" rx="6" ry="8.5" fill="#263238" />
+      <circle cx="205" cy="280.5" r="2.8" fill="#ffffff" />
+
+      
+      <path d="M 170 272 Q 178 266 186 271" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+      <path d="M 196 270 Q 204 264 210 269" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+
+      
+      <ellipse cx="162" cy="300" rx="9" ry="5.5" fill="#ff8fa3" fill-opacity="0.55" />
+      <ellipse cx="213" cy="297" rx="8" ry="5" fill="#ff8fa3" fill-opacity="0.55" />
+
+      
+      <path d="M 192 292 Q 196 295 192 298" fill="none" stroke="#263238" stroke-width="3.2" stroke-linecap="round" />
+
+      
+      <path d="M 183 306 Q 196 320 208 304 Z" fill="#d94f5c" stroke="#263238" stroke-width="3.8" stroke-linejoin="round" />
+      <path d="M 189 311 Q 196 316 202 310" fill="#ff9aa2" />
+    </g>
+
+    
+    <g>
+      <path d="M 148 354 Q 126 368 114 386" fill="none" stroke="#263238" stroke-width="25" stroke-linecap="round" />
+      <path d="M 148 354 Q 126 368 114 386" fill="none" stroke="#ffd7bd" stroke-width="14" stroke-linecap="round" />
+      <path d="M 148 352 Q 137 358 132 369" fill="none" stroke="#263238" stroke-width="27" stroke-linecap="round" />
+      <path d="M 148 352 Q 137 358 132 369" fill="none" stroke="#ffd147" stroke-width="16" stroke-linecap="round" />
+      <circle cx="114" cy="386" r="10.5" fill="#ffd7bd" class="ink-sm" />
+    </g>
+  </g>
+
+  
+  <g class="ball-mover" transform="translate(630, 126)">
+    
+    <g class="gravity-arrow-follow" transform="translate(0, 45)" opacity="1">
+      <g transform="translate(0, 5)">
+        <path d="M -13 0 L -13 36 L -28 36 L 0 70 L 28 36 L 13 36 L 13 0 Z" class="sticker-shadow" />
+      </g>
+      <path d="M -13 0 L -13 36 L -28 36 L 0 70 L 28 36 L 13 36 L 13 0 Z" class="sticker-edge" />
+      <path d="M -13 0 L -13 36 L -28 36 L 0 70 L 28 36 L 13 36 L 13 0 Z" fill="#38b04d" class="ink" />
+      <path d="M -6 8 L -6 36" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M -17 41 L -3 60" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <g class="ball-squash">
+      
+      <circle cx="0" cy="6" r="39" fill="#263238" fill-opacity="0.13" />
+      <circle cx="0" cy="0" r="39" fill="#ffffff" />
+
+      <g class="ball-spin">
+        <circle cx="0" cy="0" r="32" fill="#ffffff" />
+        <g clip-path="url(#ball-clip)">
+          
+          <line x1="0" y1="-12" x2="0" y2="-28" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+          <line x1="11.4" y1="-3.7" x2="26" y2="-9" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+          <line x1="7.1" y1="9.7" x2="17" y2="23" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+          <line x1="-7.1" y1="9.7" x2="-17" y2="23" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+          <line x1="-11.4" y1="-3.7" x2="-26" y2="-9" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+
+          
+          <polygon points="0,-12 11.4,-3.7 7.1,9.7 -7.1,9.7 -11.4,-3.7" fill="#263238" />
+          
+          <polygon points="-11,-32 11,-32 8,-22 -8,-22" fill="#263238" />
+          <polygon points="28,-16 34,-4 30,8 22,2 21,-11" fill="#263238" />
+          <polygon points="25,21 15,32 5,32 7,21 18,17" fill="#263238" />
+          <polygon points="-25,21 -15,32 -5,32 -7,21 -18,17" fill="#263238" />
+          <polygon points="-28,-16 -34,-4 -30,8 -22,2 -21,-11" fill="#263238" />
+        </g>
+
+        
+        <path d="M -18 -12 A 22 22 0 0 1 -2 -23" fill="none" stroke="#ffffff" stroke-opacity="0.58" stroke-width="6" stroke-linecap="round" />
+        <circle cx="0" cy="0" r="32" fill="none" stroke="#263238" stroke-width="5.5" />
+      </g>
+    </g>
+  </g>
+</svg>

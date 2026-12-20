@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">牛頓第一運動定律：靜止的會一直靜止，移動的會一直移動</title>
+  <desc id="svgDesc">幼兒園貼紙風格動畫圖解：紅球在冰面上原本靜止，可愛手套推它一下，它就等速往右滑，直到撞到右邊的雪牆才停下來。</desc>
+
+  <defs>
+    
+    <filter id="sticker-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#263238" flood-opacity="0.16" />
+    </filter>
+    
+    <clipPath id="ice-clip">
+      <rect x="60" y="385" width="1080" height="125" rx="32" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* 全域字體與外框設定 */
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      fill: #263238;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .zzz-text {
+      font-family: "Nunito", "Arial Rounded MT Bold", "Noto Sans TC", sans-serif;
+      font-weight: 900;
+      fill: #546e7a;
+      text-anchor: middle;
+    }
+    .ink {
+      stroke: #263238;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sticker-edge {
+      stroke: #ffffff;
+      stroke-width: 15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==============================
+       10 秒循環動畫時間軸：
+       0%  – 20% (0.0s – 2.0s)：紅球在左邊 (dx = -310) 靜止，Zzz 浮動
+       20% – 30% (2.0s – 3.0s)：手套伸過來推球，藍色推力箭頭出現
+       30% – 75% (3.0s – 7.5s)：紅球等速往右滑動 (dx: -310 -&gt; +370)，速度線出現，虛線逐步繪製
+       75% – 92% (7.5s – 9.2s)：撞到右邊雪牆停下，輕微擠壓回彈，雪花噴出
+       92% – 100% (9.2s – 10.0s)：淡出重置回下一輪
+       靜態預設（無動畫時）：停在中間最具代表性的一格 (dx = 0)
+       ============================== */
+
+    /* 1. 紅球本體移動 */
+    #ball-mover {
+      transform: translateX(0px);
+      animation: ballSlide 10s linear infinite;
+    }
+    @keyframes ballSlide {
+      0%, 25% {
+        transform: translateX(-310px) scale(1, 1);
+      }
+      75% {
+        transform: translateX(375px) scale(1, 1);
+      }
+      77% {
+        transform: translateX(385px) scale(0.88, 1.12);
+      }
+      80%, 93% {
+        transform: translateX(375px) scale(1, 1);
+      }
+      96%, 100% {
+        transform: translateX(-310px) scale(1, 1);
+      }
+    }
+
+    /* 靜止 / 撞擊 表情切換 */
+    #face-sleep {
+      opacity: 0;
+      animation: showSleep 10s linear infinite;
+    }
+    @keyframes showSleep {
+      0%, 24% { opacity: 1; }
+      26%, 94% { opacity: 0; }
+      97%, 100% { opacity: 1; }
+    }
+
+    #face-slide {
+      opacity: 1;
+      animation: showSlide 10s linear infinite;
+    }
+    @keyframes showSlide {
+      0%, 24% { opacity: 0; }
+      26%, 74% { opacity: 1; }
+      76%, 100% { opacity: 0; }
+    }
+
+    #face-stop {
+      opacity: 0;
+      animation: showStop 10s linear infinite;
+    }
+    @keyframes showStop {
+      0%, 74% { opacity: 0; }
+      76%, 93% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+
+    /* 2. Zzz 浮動 */
+    #zzz-group {
+      opacity: 0;
+      animation: zzzFloat 10s ease-in-out infinite;
+    }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0px, 6px); }
+      4% { opacity: 1; transform: translate(0px, 0px); }
+      10% { opacity: 1; transform: translate(4px, -12px); }
+      16% { opacity: 1; transform: translate(-2px, -22px); }
+      22%, 95% { opacity: 0; transform: translate(2px, -30px); }
+      97%, 100% { opacity: 0; transform: translate(0px, 6px); }
+    }
+
+    /* 3. 手套推球動作 */
+    #hand-group {
+      transform: translateX(0px);
+      animation: handPush 10s ease-out infinite;
+    }
+    @keyframes handPush {
+      0%, 16% {
+        opacity: 0;
+        transform: translateX(-110px);
+      }
+      21% {
+        opacity: 1;
+        transform: translateX(-45px);
+      }
+      26% {
+        opacity: 1;
+        transform: translateX(12px);
+      }
+      33% {
+        opacity: 1;
+        transform: translateX(-20px);
+      }
+      40%, 100% {
+        opacity: 0;
+        transform: translateX(-90px);
+      }
+    }
+
+    /* 4. 藍色推力箭頭 */
+    #push-arrow {
+      opacity: 1;
+      animation: arrowPop 10s ease-out infinite;
+    }
+    @keyframes arrowPop {
+      0%, 20% {
+        opacity: 0;
+        transform: translateX(-25px) scale(0.7);
+      }
+      25%, 34% {
+        opacity: 1;
+        transform: translateX(0px) scale(1);
+      }
+      42%, 100% {
+        opacity: 0;
+        transform: translateX(20px) scale(0.85);
+      }
+    }
+
+    /* 5. 速度線（跟隨紅球滑動） */
+    #speed-lines {
+      opacity: 1;
+      animation: speedFade 10s linear infinite;
+    }
+    @keyframes speedFade {
+      0%, 26% { opacity: 0; }
+      29%, 74% { opacity: 1; }
+      76%, 100% { opacity: 0; }
+    }
+
+    /* 6. 虛線路徑繪製（靜態時顯示完整虛線） */
+    #path-dash {
+      stroke-dasharray: 18 16;
+      stroke-dashoffset: 0;
+      animation: drawDash 10s linear infinite;
+    }
+    @keyframes drawDash {
+      0%, 25% {
+        opacity: 0;
+        stroke-dashoffset: 685;
+      }
+      26% {
+        opacity: 1;
+        stroke-dashoffset: 685;
+      }
+      75% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+      }
+      92% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+      }
+      96%, 100% {
+        opacity: 0;
+        stroke-dashoffset: 685;
+      }
+    }
+
+    /* 7. 雪牆撞擊微晃 */
+    #snow-wall-group {
+      transform-origin: 1030px 410px;
+      animation: wallBump 10s ease-out infinite;
+    }
+    @keyframes wallBump {
+      0%, 74% { transform: scale(1, 1); }
+      77% { transform: scale(1.06, 0.96); }
+      81% { transform: scale(0.98, 1.02); }
+      85%, 100% { transform: scale(1, 1); }
+    }
+
+    /* 8. 雪花噴濺效果 */
+    #snow-burst {
+      opacity: 0;
+      transform-origin: 960px 330px;
+      animation: burstAnim 10s ease-out infinite;
+    }
+    @keyframes burstAnim {
+      0%, 74% {
+        opacity: 0;
+        transform: scale(0.3) translateX(0px);
+      }
+      76% {
+        opacity: 1;
+        transform: scale(1) translateX(-15px);
+      }
+      84% {
+        opacity: 1;
+        transform: scale(1.25) translateX(-35px);
+      }
+      92%, 100% {
+        opacity: 0;
+        transform: scale(1.4) translateX(-45px);
+      }
+    }
+
+    /* 9. 標籤順序高亮 */
+    #label-rest {
+      animation: pillRest 10s ease-in-out infinite;
+    }
+    @keyframes pillRest {
+      0%, 22% { opacity: 1; transform: translateY(-4px); }
+      28%, 94% { opacity: 0.45; transform: translateY(0px); }
+      97%, 100% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    #label-push {
+      animation: pillPush 10s ease-in-out infinite;
+    }
+    @keyframes pillPush {
+      0%, 19% { opacity: 0.45; transform: translateY(0px); }
+      22%, 36% { opacity: 1; transform: translateY(-4px); }
+      42%, 100% { opacity: 0.45; transform: translateY(0px); }
+    }
+
+    #label-go {
+      animation: pillGo 10s ease-in-out infinite;
+    }
+    @keyframes pillGo {
+      0%, 27% { opacity: 0.45; transform: translateY(0px); }
+      31%, 74% { opacity: 1; transform: translateY(-4px); }
+      78%, 100% { opacity: 0.45; transform: translateY(0px); }
+    }
+
+    #label-stop {
+      animation: pillStop 10s ease-in-out infinite;
+    }
+    @keyframes pillStop {
+      0%, 73% { opacity: 0.45; transform: translateY(0px); }
+      76%, 94% { opacity: 1; transform: translateY(-4px); }
+      97%, 100% { opacity: 0.45; transform: translateY(0px); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#e3f4fb" />
+  <path d="M-20 430 Q180 310 420 400 T920 380 T1240 420 L1240 600 L-20 600 Z" fill="#cbe8f6" />
+  <path d="M-20 465 Q280 380 580 450 T1240 430 L1240 600 L-20 600 Z" fill="#fff6d8" />
+
+  
+  <g filter="url(#sticker-shadow)">
+    
+    <rect x="52" y="377" width="1096" height="141" rx="40" fill="#ffffff" />
+    
+    <rect x="60" y="385" width="1080" height="125" rx="32" fill="#8cd8f8" class="ink" />
+    
+    <rect x="60" y="458" width="1080" height="52" rx="22" fill="#5fc2ec" clip-path="url(#ice-clip)" />
+    
+    <polygon points="150,388 220,388 150,458 80,458" fill="#ffffff" fill-opacity="0.45" clip-path="url(#ice-clip)" />
+    <polygon points="250,388 285,388 215,458 180,458" fill="#ffffff" fill-opacity="0.45" clip-path="url(#ice-clip)" />
+    <polygon points="560,388 640,388 570,458 490,458" fill="#ffffff" fill-opacity="0.4" clip-path="url(#ice-clip)" />
+    <polygon points="840,388 890,388 820,458 770,458" fill="#ffffff" fill-opacity="0.4" clip-path="url(#ice-clip)" />
+    
+    <rect x="60" y="385" width="1080" height="125" rx="32" fill="none" class="ink" />
+  </g>
+
+  
+  <ellipse cx="265" cy="390" rx="42" ry="9" fill="#54b6e0" />
+
+  
+  <path id="path-dash" d="M 265 335 L 950 335" fill="none" stroke="#ff7043" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 16" />
+
+  
+  <g id="snow-wall-group" filter="url(#sticker-shadow)">
+    
+    <path d="M978 168 Q1038 148 1098 168 L1116 402 Q1040 418 964 402 Z" fill="#ffffff" class="sticker-edge" />
+    
+    <path d="M982 178 Q1040 162 1098 178 L1114 398 Q1040 412 968 398 Z" fill="#eef9ff" class="ink" />
+    
+    <path d="M1052 170 L1098 178 L1114 398 Q1084 404 1052 406 Z" fill="#c7e8f7" />
+    
+    <path d="M977 245 Q1040 255 1103 245" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <path d="M972 320 Q1040 332 1108 320" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <path d="M1038 172 L1038 248" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <path d="M1006 250 L1006 324" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <path d="M1070 250 L1070 322" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <path d="M1042 326 L1042 404" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    
+    <path d="M982 178 Q1040 162 1098 178 L1114 398 Q1040 412 968 398 Z" fill="none" class="ink" />
+    
+    <path d="M970 185 Q978 148 1015 152 Q1040 132 1072 152 Q1108 148 1112 186 Q1075 206 1040 192 Q1005 208 970 185 Z" fill="#ffffff" class="ink" />
+    
+    <path d="M998 164 Q1020 148 1046 154" fill="none" stroke="#8cd8f8" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="snow-burst">
+    <circle cx="945" cy="265" r="14" fill="#ffffff" class="ink" />
+    <circle cx="915" cy="295" r="10" fill="#ffffff" class="ink" />
+    <circle cx="932" cy="228" r="11" fill="#e3f4fb" class="ink" />
+    <circle cx="905" cy="348" r="12" fill="#ffffff" class="ink" />
+    <circle cx="942" cy="382" r="9" fill="#e3f4fb" class="ink" />
+  </g>
+
+  
+  <g id="push-arrow" filter="url(#sticker-shadow)">
+    <path d="M235 318 L295 318 L295 294 L350 335 L295 376 L295 352 L235 352 Z" fill="#ffffff" class="sticker-edge" />
+    <path d="M235 318 L295 318 L295 294 L350 335 L295 376 L295 352 L235 352 Z" fill="#29b6f6" class="ink" />
+    
+    <rect x="245" y="325" width="42" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.55" />
+  </g>
+
+  
+  <g id="hand-group" filter="url(#sticker-shadow)">
+    
+    <g class="sticker-edge" fill="#ffffff">
+      <rect x="65" y="303" width="66" height="68" rx="18" />
+      <path d="M126 300 Q176 286 208 308 Q226 322 220 344 Q212 368 182 372 Q146 376 126 364 Z" />
+      <ellipse cx="160" cy="296" rx="22" ry="15" />
+    </g>
+    
+    <rect x="65" y="303" width="66" height="68" rx="18" fill="#ffd54f" class="ink" />
+    <rect x="75" y="313" width="16" height="32" rx="8" fill="#ffffff" fill-opacity="0.45" />
+    
+    <path d="M126 300 Q176 286 208 308 Q226 322 220 344 Q212 368 182 372 Q146 376 126 364 Z" fill="#ff9e40" class="ink" />
+    
+    <path d="M142 308 Q144 274 174 282 Q188 286 184 304 Q180 314 156 312" fill="#ff9e40" class="ink" />
+    
+    <ellipse cx="176" cy="316" rx="20" ry="9" fill="#ffffff" fill-opacity="0.45" transform="rotate(-12 176 316)" />
+  </g>
+
+  
+  <g id="zzz-group">
+    <text x="295" y="248" font-size="34" class="zzz-text">Z</text>
+    <text x="322" y="220" font-size="27" class="zzz-text">z</text>
+    <text x="344" y="198" font-size="22" class="zzz-text">z</text>
+  </g>
+
+  
+  <g id="ball-mover">
+    
+    <g id="speed-lines">
+      <line x1="410" y1="298" x2="495" y2="298" stroke="#29b6f6" stroke-width="8" stroke-linecap="round" />
+      <line x1="382" y1="335" x2="482" y2="335" stroke="#29b6f6" stroke-width="9" stroke-linecap="round" />
+      <line x1="425" y1="370" x2="495" y2="370" stroke="#29b6f6" stroke-width="8" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#sticker-shadow)">
+      
+      <circle cx="575" cy="335" r="61" fill="#ffffff" />
+      
+      <circle cx="575" cy="335" r="52" fill="#ef5350" class="ink" />
+      
+      <ellipse cx="556" cy="306" rx="18" ry="11" fill="#ffffff" fill-opacity="0.55" transform="rotate(-28 556 306)" />
+      <circle cx="539" cy="324" r="5" fill="#ffffff" fill-opacity="0.55" />
+
+      
+      <g id="face-sleep">
+        <path d="M553 336 Q560 344 567 336" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M583 336 Q590 344 597 336" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="575" cy="353" r="4.5" fill="#263238" />
+        
+        <ellipse cx="546" cy="347" rx="7" ry="4.5" fill="#ff8a80" />
+        <ellipse cx="604" cy="347" rx="7" ry="4.5" fill="#ff8a80" />
+      </g>
+
+      
+      <g id="face-slide">
+        
+        <circle cx="563" cy="332" r="7" fill="#263238" />
+        <circle cx="565" cy="330" r="2.6" fill="#ffffff" />
+        <circle cx="595" cy="332" r="7" fill="#263238" />
+        <circle cx="597" cy="330" r="2.6" fill="#ffffff" />
+        
+        <path d="M570 348 Q580 360 590 348" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+        
+        <ellipse cx="550" cy="346" rx="7" ry="4.5" fill="#ff8a80" />
+        <ellipse cx="608" cy="346" rx="7" ry="4.5" fill="#ff8a80" />
+      </g>
+
+      
+      <g id="face-stop">
+        <path d="M554 328 L566 336 L554 342" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M594 328 L582 336 L594 342" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="574" cy="353" rx="6" ry="7.5" fill="#263238" />
+      </g>
+    </g>
+  </g>
+
+  
+  
+  <g id="label-rest" filter="url(#sticker-shadow)">
+    <rect x="82" y="64" width="150" height="66" rx="33" fill="#ffffff" class="sticker-edge" />
+    <rect x="82" y="64" width="150" height="66" rx="33" fill="#ffe082" class="ink" />
+    <text x="157" y="97" class="label-text">靜止</text>
+  </g>
+
+  
+  <g id="label-push" filter="url(#sticker-shadow)">
+    <rect x="278" y="64" width="124" height="66" rx="33" fill="#ffffff" class="sticker-edge" />
+    <rect x="278" y="64" width="124" height="66" rx="33" fill="#81d4fa" class="ink" />
+    <text x="340" y="97" class="label-text">推</text>
+  </g>
+
+  
+  <g id="label-go" filter="url(#sticker-shadow)">
+    <rect x="498" y="64" width="214" height="66" rx="33" fill="#ffffff" class="sticker-edge" />
+    <rect x="498" y="64" width="214" height="66" rx="33" fill="#a5d6a7" class="ink" />
+    <text x="605" y="97" class="label-text">一直往前</text>
+  </g>
+
+  
+  <g id="label-stop" filter="url(#sticker-shadow)">
+    <rect x="928" y="64" width="184" height="66" rx="33" fill="#ffffff" class="sticker-edge" />
+    <rect x="928" y="64" width="184" height="66" rx="33" fill="#ffab91" class="ink" />
+    <text x="1020" y="97" class="label-text">擋住了</text>
+  </g>
+</svg>

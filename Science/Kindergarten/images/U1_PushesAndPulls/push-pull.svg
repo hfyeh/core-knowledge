@@ -1,0 +1,621 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="推和拉教學插畫：左格爺爺推鞦韆讓小孩往離開自己的方向盪遠，右格哈士奇用繩子拉雪橇讓小孩朝狗狗移動">
+  <defs>
+    <clipPath id="clip-left">
+      <rect x="24" y="24" width="564" height="552" rx="34" />
+    </clipPath>
+    <clipPath id="clip-right">
+      <rect x="612" y="24" width="564" height="552" rx="34" />
+    </clipPath>
+
+    <filter id="sticker-shadow" x="-18%" y="-18%" width="136%" height="146%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur" />
+      <feOffset in="blur" dx="0" dy="5" result="offsetBlur" />
+      <feColorMatrix in="offsetBlur" type="matrix" values="0 0 0 0 0.149
+                0 0 0 0 0.196
+                0 0 0 0 0.220
+                0 0 0 0.17 0" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <style>
+      .sticker-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", "Heiti TC", sans-serif;
+        font-weight: 900;
+        font-size: 34px;
+        fill: #263238;
+        text-anchor: middle;
+        letter-spacing: 2px;
+      }
+
+      .pull-ensemble {
+        animation: pullJourney 10s linear infinite;
+      }
+
+      .husky-bob {
+        animation: huskyBob 0.625s ease-in-out infinite;
+      }
+
+      .pull-arrow-pulse {
+        animation: pullArrowPulse 1.25s ease-in-out infinite;
+      }
+
+      @keyframes pullJourney {
+        0% {
+          transform: translateX(0px);
+          opacity: 1;
+        }
+        44% {
+          transform: translateX(106px);
+          opacity: 1;
+        }
+        54% {
+          transform: translateX(132px);
+          opacity: 0;
+        }
+        55% {
+          transform: translateX(-118px);
+          opacity: 0;
+        }
+        65% {
+          transform: translateX(-92px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(0px);
+          opacity: 1;
+        }
+      }
+
+      @keyframes huskyBob {
+        0%, 100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+
+      @keyframes pullArrowPulse {
+        0%, 100% {
+          transform: translateX(0px) scale(1);
+          opacity: 0.92;
+        }
+        50% {
+          transform: translateX(11px) scale(1.06);
+          opacity: 1;
+        }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#f6f9fb" />
+
+  
+  <g clip-path="url(#clip-left)">
+    
+    <rect x="24" y="24" width="564" height="552" fill="#fff6d8" />
+
+    
+    <g fill="#fffdf4">
+      <circle cx="76" cy="176" r="24" />
+      <circle cx="104" cy="166" r="28" />
+      <circle cx="132" cy="178" r="21" />
+      <rect x="74" y="176" width="60" height="23" rx="11" />
+
+      <circle cx="484" cy="158" r="22" />
+      <circle cx="510" cy="148" r="26" />
+      <circle cx="536" cy="160" r="19" />
+      <rect x="482" y="158" width="56" height="21" rx="10" />
+    </g>
+
+    
+    <path d="M24 448 Q166 402 318 442 T588 424 L588 576 L24 576 Z" fill="#dcf0b4" />
+    <g fill="#bce394">
+      <circle cx="64" cy="480" r="30" />
+      <circle cx="96" cy="462" r="36" />
+      <circle cx="132" cy="478" r="26" />
+      <circle cx="504" cy="474" r="30" />
+      <circle cx="538" cy="454" r="36" />
+      <circle cx="570" cy="476" r="28" />
+    </g>
+
+    
+    <path d="M24 494 Q306 482 588 494 L588 576 L24 576 Z" fill="#92d871" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M36 508 Q306 497 576 508" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="6" stroke-linecap="round" />
+
+    
+    <ellipse cx="134" cy="500" rx="48" ry="10" fill="#263238" fill-opacity="0.14" />
+    <ellipse cx="255" cy="498" rx="18" ry="6" fill="#263238" fill-opacity="0.14" />
+    <ellipse cx="435" cy="498" rx="18" ry="6" fill="#263238" fill-opacity="0.14" />
+    <ellipse id="swing-shadow" cx="475" cy="510" rx="46" ry="9" fill="#263238" fill-opacity="0.14">
+      <animate attributeName="cx" values="475; 250; 258; 390; 488; 475; 250; 258; 390; 488; 475" keyTimes="0; 0.15; 0.22; 0.30; 0.42; 0.50; 0.65; 0.72; 0.80; 0.92; 1" keySplines="0.42 0 0.58 1; 0.3 0 0.7 1; 0.25 0.1 0.25 1; 0.35 0 0.65 1; 0.4 0 0.6 1; 0.42 0 0.58 1; 0.3 0 0.7 1; 0.25 0.1 0.25 1; 0.35 0 0.65 1; 0.4 0 0.6 1" calcMode="spline" dur="10s" repeatCount="indefinite" />
+    </ellipse>
+
+    
+    <path d="M 251 372 A 232 232 0 0 0 481 348" fill="none" stroke="#1e88e5" stroke-width="5" stroke-dasharray="10 12" stroke-linecap="round" stroke-opacity="0.38" />
+
+    
+    <g filter="url(#sticker-shadow)">
+      
+      <g stroke="#ffffff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+        <line x1="345" y1="160" x2="255" y2="494" />
+        <line x1="345" y1="160" x2="435" y2="494" />
+        <circle cx="345" cy="160" r="24" />
+      </g>
+      
+      <g stroke="#263238" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="345" y1="160" x2="255" y2="494" />
+        <line x1="345" y1="160" x2="435" y2="494" />
+      </g>
+      
+      <g stroke="#cf965c" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="345" y1="160" x2="255" y2="494" />
+        <line x1="345" y1="160" x2="435" y2="494" />
+      </g>
+      
+      <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" fill="none">
+        <line x1="337" y1="176" x2="254" y2="482" />
+        <line x1="349" y1="176" x2="433" y2="482" />
+      </g>
+      
+      <rect x="237" y="484" width="36" height="14" rx="7" fill="#607d8b" stroke="#263238" stroke-width="5" />
+      <rect x="417" y="484" width="36" height="14" rx="7" fill="#607d8b" stroke="#263238" stroke-width="5" />
+      
+      <circle cx="345" cy="160" r="23" fill="#607d8b" stroke="#263238" stroke-width="5.5" />
+      <path d="M 332 149 A 16 16 0 0 1 356 147" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round" />
+      <circle cx="345" cy="160" r="8" fill="#cfd8dc" stroke="#263238" stroke-width="4" />
+    </g>
+
+    
+    <g filter="url(#sticker-shadow)">
+      
+      <g id="grandpa-legs">
+        
+        <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="106" y="408" width="28" height="78" rx="14" />
+          <rect x="134" y="408" width="28" height="78" rx="14" />
+          <ellipse cx="122" cy="486" rx="22" ry="11" />
+          <ellipse cx="152" cy="486" rx="22" ry="11" />
+        </g>
+        
+        <rect x="134" y="408" width="28" height="76" rx="14" fill="#685449" stroke="#263238" stroke-width="5.5" />
+        <ellipse cx="152" cy="486" rx="22" ry="11" fill="#7a4c2a" stroke="#263238" stroke-width="5.5" />
+        
+        <rect x="106" y="408" width="28" height="76" rx="14" fill="#7d675a" stroke="#263238" stroke-width="5.5" />
+        <ellipse cx="122" cy="486" rx="22" ry="11" fill="#8f5b34" stroke="#263238" stroke-width="5.5" />
+        <ellipse cx="118" cy="481" rx="8" ry="3" fill="#ffffff" fill-opacity="0.38" />
+      </g>
+
+      
+      <g id="grandpa-upper" transform="rotate(3 136 422)">
+        <animateTransform attributeName="transform" type="rotate" values="3 136 422; -6 136 422; 10 136 422; 8 136 422; 4 136 422; 3 136 422; -6 136 422; 10 136 422; 8 136 422; 4 136 422; 3 136 422" keyTimes="0; 0.15; 0.22; 0.30; 0.42; 0.50; 0.65; 0.72; 0.80; 0.92; 1" keySplines="0.42 0 0.58 1; 0.25 0.1 0.25 1; 0.3 0 0.7 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0.42 0 0.58 1; 0.25 0.1 0.25 1; 0.3 0 0.7 1; 0.4 0 0.6 1; 0.4 0 0.6 1" calcMode="spline" dur="10s" repeatCount="indefinite" />
+
+        
+        <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M150 330 L214 324" />
+          <circle cx="222" cy="324" r="14" />
+          <rect x="96" y="314" width="76" height="106" rx="36" />
+          <path d="M138 342 L212 332" />
+          <circle cx="220" cy="332" r="14" />
+          <circle cx="138" cy="274" r="44" />
+          <circle cx="96" cy="280" r="10" />
+          <path d="M94 274 Q90 222 140 224 Q176 226 178 248 Q148 236 122 254 Q112 264 114 282 Z" />
+        </g>
+
+        
+        <path d="M150 330 L214 324" fill="none" stroke="#263238" stroke-width="28" stroke-linecap="round" />
+        <path d="M150 330 L214 324" fill="none" stroke="#855eb8" stroke-width="17" stroke-linecap="round" />
+        <circle cx="222" cy="324" r="13" fill="#f5ccb0" stroke="#263238" stroke-width="5" />
+
+        
+        <rect x="96" y="314" width="76" height="106" rx="36" fill="#9b72cf" stroke="#263238" stroke-width="5.5" />
+        
+        <path d="M148 318 L165 322 Q170 356 164 410 L149 412 Z" fill="#fffdf5" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+        <circle cx="156" cy="348" r="4" fill="#263238" />
+        <circle cx="156" cy="374" r="4" fill="#263238" />
+        
+        <path d="M110 342 Q112 328 124 325" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round" />
+
+        
+        <path d="M138 342 L212 332" fill="none" stroke="#263238" stroke-width="30" stroke-linecap="round" />
+        <path d="M138 342 L212 332" fill="none" stroke="#9b72cf" stroke-width="19" stroke-linecap="round" />
+        <path d="M148 335 L200 328" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+        <circle cx="220" cy="332" r="13.5" fill="#ffdcc2" stroke="#263238" stroke-width="5" />
+        <path d="M219 321 Q224 316 229 323" fill="#ffdcc2" stroke="#263238" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        
+        <circle cx="138" cy="274" r="43" fill="#ffdcc2" stroke="#263238" stroke-width="5.5" />
+        
+        <path d="M94 274 Q90 222 140 224 Q176 226 178 248 Q148 236 122 254 Q112 264 114 282 Z" fill="#e3eaef" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M114 240 Q134 229 156 234" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round" />
+        
+        <circle cx="96" cy="280" r="10" fill="#ffdcc2" stroke="#263238" stroke-width="5" />
+        
+        <path d="M148 253 Q160 247 171 253" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+        
+        <line x1="106" y1="276" x2="145" y2="272" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="158" cy="272" r="13.5" fill="#ffffff" fill-opacity="0.52" stroke="#263238" stroke-width="4.5" />
+        
+        <circle cx="162" cy="272" r="5.5" fill="#263238" />
+        <circle cx="164" cy="270" r="2.2" fill="#ffffff" />
+        
+        <ellipse cx="154" cy="291" rx="8.5" ry="5" fill="#ffa3a3" fill-opacity="0.65" />
+        
+        <path d="M178 279 Q187 283 179 289" fill="#ffdcc2" stroke="#263238" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        
+        <path d="M152 296 Q166 286 180 293 Q178 304 166 301 Q158 305 152 296 Z" fill="#f2f6f8" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        <path d="M158 305 Q166 312 174 305" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow)">
+      <g id="swing-moving" transform="rotate(-36 345 160)">
+        <animateTransform attributeName="transform" type="rotate" values="-36 345 160; 24 345 160; 22 345 160; -14 345 160; -38 345 160; -36 345 160; 24 345 160; 22 345 160; -14 345 160; -38 345 160; -36 345 160" keyTimes="0; 0.15; 0.22; 0.30; 0.42; 0.50; 0.65; 0.72; 0.80; 0.92; 1" keySplines="0.42 0 0.58 1; 0.3 0 0.7 1; 0.25 0.1 0.25 1; 0.35 0 0.65 1; 0.4 0 0.6 1; 0.42 0 0.58 1; 0.3 0 0.7 1; 0.25 0.1 0.25 1; 0.35 0 0.65 1; 0.4 0 0.6 1" calcMode="spline" dur="10s" repeatCount="indefinite" />
+
+        
+        <g fill="#ffffff" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+          <line x1="341" y1="160" x2="326" y2="390" stroke-width="18" />
+          <line x1="349" y1="160" x2="362" y2="390" stroke-width="18" />
+          <rect x="312" y="384" width="68" height="22" rx="9" stroke-width="20" />
+          <path d="M352 380 L402 372" stroke-width="34" />
+          <ellipse cx="412" cy="370" rx="19" ry="12" stroke-width="18" />
+          <rect x="318" y="320" width="54" height="68" rx="26" stroke-width="20" />
+          <circle cx="305" cy="276" r="14" stroke-width="18" />
+          <circle cx="346" cy="286" r="39" stroke-width="20" />
+        </g>
+
+        
+        <line x1="341" y1="160" x2="326" y2="390" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+        <line x1="341" y1="160" x2="326" y2="390" stroke="#d8ae76" stroke-width="5" stroke-linecap="round" />
+
+        
+        <path d="M336 336 L332 342" stroke="#263238" stroke-width="24" stroke-linecap="round" />
+        <path d="M336 336 L332 342" stroke="#d85454" stroke-width="14" stroke-linecap="round" />
+
+        
+        <path d="M352 380 L402 372" fill="none" stroke="#263238" stroke-width="30" stroke-linecap="round" />
+        <path d="M352 380 L402 372" fill="none" stroke="#6d5c54" stroke-width="19" stroke-linecap="round" />
+        <g transform="rotate(-14 412 370)">
+          <ellipse cx="412" cy="370" rx="19" ry="11.5" fill="#f26464" stroke="#263238" stroke-width="5" />
+          <path d="M420 361 Q430 366 426 376" fill="#ffffff" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        </g>
+
+        
+        <rect x="312" y="384" width="68" height="22" rx="9" fill="#cf965c" stroke="#263238" stroke-width="5.5" />
+        <rect x="322" y="389" width="46" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.38" />
+
+        
+        <rect x="318" y="320" width="54" height="68" rx="26" fill="#f26464" stroke="#263238" stroke-width="5.5" />
+        <path d="M330 335 Q336 326 346 327" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="7" stroke-linecap="round" />
+
+        
+        <circle cx="305" cy="276" r="14" fill="#4e3b31" stroke="#263238" stroke-width="5" />
+        <circle cx="302" cy="271" r="4" fill="#ffffff" fill-opacity="0.28" />
+
+        
+        <circle cx="346" cy="286" r="39" fill="#ffdcc2" stroke="#263238" stroke-width="5.5" />
+        
+        <path d="M307 288 C306 246 342 238 368 250 C380 256 385 268 383 274 C368 263 352 260 338 268 C328 274 326 290 328 302 C314 302 308 296 307 288 Z" fill="#4e3b31" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M326 256 Q344 248 360 253" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="6" stroke-linecap="round" />
+
+        
+        <circle cx="364" cy="286" r="6" fill="#263238" />
+        <circle cx="366" cy="283.5" r="2.3" fill="#ffffff" />
+        <ellipse cx="354" cy="301" rx="7.5" ry="4.5" fill="#ffa3a3" fill-opacity="0.72" />
+        <path d="M366 301 Q374 311 381 300 Z" fill="#d95f5f" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+
+        
+        <line x1="349" y1="160" x2="362" y2="390" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+        <line x1="349" y1="160" x2="362" y2="390" stroke="#e5bd82" stroke-width="5" stroke-linecap="round" />
+
+        
+        <path d="M338 342 L357 340" stroke="#263238" stroke-width="24" stroke-linecap="round" />
+        <path d="M338 342 L357 340" stroke="#f26464" stroke-width="14" stroke-linecap="round" />
+        <circle cx="360" cy="340" r="10.5" fill="#ffdcc2" stroke="#263238" stroke-width="4.5" />
+      </g>
+    </g>
+
+    
+    <g transform="translate(248 328)" filter="url(#sticker-shadow)">
+      <g id="push-arrow-anim" transform="scale(1)" opacity="1">
+        <animateTransform attributeName="transform" type="scale" values="1; 0.72; 0.62; 1.16; 1.06; 1; 0.72; 0.62; 1.16; 1.06; 1" keyTimes="0; 0.15; 0.22; 0.30; 0.42; 0.50; 0.65; 0.72; 0.80; 0.92; 1" keySplines="0.42 0 0.58 1; 0.3 0 0.7 1; 0.2 0.8 0.2 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0.42 0 0.58 1; 0.3 0 0.7 1; 0.2 0.8 0.2 1; 0.4 0 0.6 1; 0.4 0 0.6 1" calcMode="spline" dur="10s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1; 0.15; 0.82; 1; 1; 1; 0.15; 0.82; 1; 1; 1" keyTimes="0; 0.15; 0.22; 0.30; 0.42; 0.50; 0.65; 0.72; 0.80; 0.92; 1" dur="10s" repeatCount="indefinite" />
+
+        
+        <path d="M10 -17 L98 -17 L98 -38 L154 0 L98 38 L98 17 L10 17 Z" fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+        
+        <path d="M10 -17 L98 -17 L98 -38 L154 0 L98 38 L98 17 L10 17 Z" fill="#1e88e5" stroke="#263238" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+        
+        <rect x="20" y="-11" width="66" height="8" rx="4" fill="#ffffff" fill-opacity="0.45" />
+        <path d="M104 -25 L136 -3" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="160" y="44" width="292" height="68" rx="34" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+      <rect x="160" y="44" width="292" height="68" rx="34" fill="#75c4ff" stroke="#263238" stroke-width="5.5" />
+      <rect x="186" y="51" width="240" height="12" rx="6" fill="#ffffff" fill-opacity="0.42" />
+      <text x="306" y="90" class="sticker-text">推：離開你</text>
+    </g>
+  </g>
+  
+  <rect x="24" y="24" width="564" height="552" rx="34" fill="none" stroke="#263238" stroke-width="6" />
+
+
+  
+  <g clip-path="url(#clip-right)">
+    
+    <rect x="612" y="24" width="564" height="552" fill="#e3f4fb" />
+
+    
+    <g fill="#ffffff" fill-opacity="0.88">
+      <circle cx="672" cy="156" r="22" />
+      <circle cx="698" cy="146" r="26" />
+      <circle cx="724" cy="158" r="20" />
+      <rect x="670" y="156" width="56" height="22" rx="10" />
+
+      <circle cx="1072" cy="174" r="20" />
+      <circle cx="1096" cy="164" r="24" />
+      <circle cx="1120" cy="176" r="18" />
+      <rect x="1070" y="174" width="52" height="20" rx="10" />
+    </g>
+
+    
+    <path d="M612 442 Q746 392 894 432 T1176 410 L1176 576 L612 576 Z" fill="#cde8f5" />
+
+    
+    <g>
+      
+      <rect x="692" y="454" width="20" height="36" rx="5" fill="#9c7a61" />
+      <path d="M664 460 Q702 396 740 460 Z" fill="#77b39f" />
+      <path d="M672 426 Q702 370 732 426 Z" fill="#82bda9" />
+      <path d="M684 398 Q702 368 720 398 Q702 406 684 398 Z" fill="#f7fcff" />
+      
+      <rect x="1084" y="450" width="22" height="40" rx="5" fill="#9c7a61" />
+      <path d="M1050 456 Q1095 384 1140 456 Z" fill="#77b39f" />
+      <path d="M1060 416 Q1095 352 1130 416 Z" fill="#82bda9" />
+      <path d="M1074 384 Q1095 350 1116 384 Q1095 393 1074 384 Z" fill="#f7fcff" />
+    </g>
+
+    
+    <path d="M612 486 Q894 476 1176 486 L1176 576 L612 576 Z" fill="#ffffff" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M612 530 Q894 522 1176 530 L1176 576 L612 576 Z" fill="#e2f1fa" />
+
+    
+    <g class="pull-ensemble" filter="url(#sticker-shadow)">
+      
+      <line x1="630" y1="490" x2="666" y2="490" stroke="#b6d8ec" stroke-width="5.5" stroke-linecap="round" />
+      <line x1="646" y1="500" x2="674" y2="500" stroke="#cde6f4" stroke-width="5" stroke-linecap="round" />
+
+      
+      <ellipse cx="744" cy="494" rx="74" ry="9.5" fill="#263238" fill-opacity="0.12" />
+      <ellipse cx="1028" cy="494" rx="68" ry="9.5" fill="#263238" fill-opacity="0.12" />
+
+      
+      <g>
+        <line x1="810" y1="434" x2="962" y2="412" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
+        <line x1="810" y1="434" x2="962" y2="412" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+        <line x1="810" y1="434" x2="962" y2="412" stroke="#e3c08d" stroke-width="5" stroke-linecap="round" />
+        <line x1="816" y1="433" x2="956" y2="413" stroke="#a67c46" stroke-width="2.8" stroke-dasharray="1 10" stroke-linecap="round" />
+      </g>
+
+      
+      <g id="sled-and-kid">
+        
+        <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M668 485 L796 485 Q824 485 824 456 Q824 437 804 437" />
+          <rect x="676" y="438" width="128" height="22" rx="9" />
+          <path d="M680 442 L672 396" />
+          <circle cx="810" cy="434" r="7.5" />
+          <path d="M744 430 L792 430" />
+          <circle cx="798" cy="424" r="14" />
+          <circle cx="734" cy="404" r="30" />
+          <path d="M748 398 L784 406" />
+          <circle cx="786" cy="406" r="11" />
+          <circle cx="738" cy="344" r="39" />
+          <path d="M698 338 Q704 294 740 296 Q778 298 778 336 Z" />
+          <rect x="695" y="322" width="86" height="18" rx="9" />
+          <circle cx="712" cy="292" r="14" />
+        </g>
+
+        
+        <path d="M676 478 L800 478 Q824 478 824 454" fill="none" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+        <path d="M676 478 L800 478 Q824 478 824 454" fill="none" stroke="#c94b4b" stroke-width="8" stroke-linecap="round" />
+
+        
+        <line x1="706" y1="454" x2="706" y2="482" stroke="#263238" stroke-width="17" stroke-linecap="round" />
+        <line x1="706" y1="454" x2="706" y2="482" stroke="#b37a45" stroke-width="7.5" stroke-linecap="round" />
+        <line x1="782" y1="454" x2="782" y2="482" stroke="#263238" stroke-width="17" stroke-linecap="round" />
+        <line x1="782" y1="454" x2="782" y2="482" stroke="#b37a45" stroke-width="7.5" stroke-linecap="round" />
+
+        
+        <line x1="680" y1="442" x2="672" y2="396" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+        <line x1="680" y1="442" x2="672" y2="396" stroke="#f26464" stroke-width="8" stroke-linecap="round" />
+
+        
+        <rect x="676" y="438" width="128" height="22" rx="9" fill="#d49a5d" stroke="#263238" stroke-width="5.5" />
+        <rect x="690" y="443" width="98" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.38" />
+
+        
+        <path d="M668 485 L796 485 Q824 485 824 456 Q824 437 804 437" fill="none" stroke="#263238" stroke-width="19" stroke-linecap="round" />
+        <path d="M668 485 L796 485 Q824 485 824 456 Q824 437 804 437" fill="none" stroke="#f26464" stroke-width="9" stroke-linecap="round" />
+        <path d="M678 482 L788 482" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3.5" stroke-linecap="round" />
+
+        
+        <circle cx="810" cy="434" r="7.5" fill="#ffd54f" stroke="#263238" stroke-width="4.5" />
+
+        
+        <g transform="rotate(-4 716 384)">
+          <animateTransform attributeName="transform" type="rotate" values="-6 716 384; 10 716 384; -6 716 384" dur="1.25s" repeatCount="indefinite" />
+          <path d="M716 384 Q692 376 680 392 Q692 403 716 394 Z" fill="#ffffff" stroke="#ffffff" stroke-width="16" stroke-linejoin="round" />
+          <path d="M716 384 Q692 376 680 392 Q692 403 716 394 Z" fill="#f26464" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        </g>
+
+        
+        <path d="M744 430 L792 430" fill="none" stroke="#263238" stroke-width="30" stroke-linecap="round" />
+        <path d="M744 430 L792 430" fill="none" stroke="#6d5c54" stroke-width="19" stroke-linecap="round" />
+        <ellipse cx="798" cy="424" rx="15" ry="11.5" transform="rotate(-12 798 424)" fill="#f26464" stroke="#263238" stroke-width="5" />
+        <path d="M792 432 Q804 434 812 426" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+
+        
+        <ellipse cx="734" cy="404" rx="31" ry="29" fill="#4ebfb5" stroke="#263238" stroke-width="5.5" />
+        <path d="M708 408 Q734 416 761 408" fill="none" stroke="#263238" stroke-width="3.5" stroke-opacity="0.35" />
+        <path d="M716 388 Q726 381 738 381" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="6.5" stroke-linecap="round" />
+
+        
+        <rect x="708" y="374" width="56" height="18" rx="9" fill="#f26464" stroke="#263238" stroke-width="5" />
+        <rect x="718" y="378" width="32" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.35" />
+
+        
+        <path d="M748 398 L784 406" fill="none" stroke="#263238" stroke-width="23" stroke-linecap="round" />
+        <path d="M748 398 L784 406" fill="none" stroke="#4ebfb5" stroke-width="13" stroke-linecap="round" />
+        <circle cx="786" cy="406" r="10.5" fill="#f26464" stroke="#263238" stroke-width="4.5" />
+
+        
+        <circle cx="738" cy="344" r="38" fill="#ffdcc2" stroke="#263238" stroke-width="5.5" />
+        
+        <path d="M702 338 Q701 358 712 365 Q719 354 716 338 Z" fill="#4e3b31" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+        
+        <circle cx="757" cy="346" r="6" fill="#263238" />
+        <circle cx="759.5" cy="343.5" r="2.3" fill="#ffffff" />
+        <ellipse cx="748" cy="360" rx="7.5" ry="4.5" fill="#ffa3a3" fill-opacity="0.7" />
+        <path d="M758 361 Q766 370 773 360 Z" fill="#d95f5f" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+
+        
+        <circle cx="712" cy="292" r="14" fill="#ffffff" stroke="#263238" stroke-width="5" />
+        <path d="M698 338 Q704 294 740 296 Q778 298 778 336 Z" fill="#ffd54f" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M718 308 Q736 301 756 308" fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="6.5" stroke-linecap="round" />
+        <rect x="695" y="322" width="86" height="18" rx="9" fill="#ffca28" stroke="#263238" stroke-width="5" />
+      </g>
+
+      
+      <g id="husky-dog" class="husky-bob">
+        
+        <g transform="rotate(-3 962 414)">
+          <animateTransform attributeName="transform" type="rotate" values="-6 962 414; 7 962 414; -6 962 414" dur="1.25s" repeatCount="indefinite" />
+          <path d="M962 414 C934 398 924 358 952 342 C966 334 976 346 968 358 C956 374 962 396 976 408 Z" fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" />
+          <path d="M962 414 C934 398 924 358 952 342 C966 334 976 346 968 358 C956 374 962 396 976 408 Z" fill="#78909c" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M936 356 C944 338 968 335 968 354 C962 362 946 364 936 356 Z" fill="#ffffff" />
+          <path d="M962 414 C934 398 924 358 952 342 C966 334 976 346 968 358 C956 374 962 396 976 408 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        </g>
+
+        
+        <g transform="rotate(-14 976 436)">
+          <animateTransform attributeName="transform" type="rotate" values="-14 976 436; 14 976 436; -14 976 436" dur="1.25s" repeatCount="indefinite" />
+          <rect x="965" y="428" width="22" height="54" rx="11" fill="#ffffff" stroke="#ffffff" stroke-width="18" />
+          <rect x="965" y="428" width="22" height="54" rx="11" fill="#b0bec5" stroke="#263238" stroke-width="5.5" />
+          <ellipse cx="979" cy="480" rx="14" ry="8.5" fill="#eceff1" stroke="#263238" stroke-width="5" />
+        </g>
+
+        <g transform="rotate(14 1044 436)">
+          <animateTransform attributeName="transform" type="rotate" values="14 1044 436; -14 1044 436; 14 1044 436" dur="1.25s" repeatCount="indefinite" />
+          <rect x="1033" y="428" width="22" height="54" rx="11" fill="#ffffff" stroke="#ffffff" stroke-width="18" />
+          <rect x="1033" y="428" width="22" height="54" rx="11" fill="#b0bec5" stroke="#263238" stroke-width="5.5" />
+          <ellipse cx="1047" cy="480" rx="14" ry="8.5" fill="#eceff1" stroke="#263238" stroke-width="5" />
+        </g>
+
+        
+        <ellipse cx="1014" cy="418" rx="56" ry="35" fill="#ffffff" stroke="#ffffff" stroke-width="20" />
+
+        
+        <ellipse cx="1014" cy="418" rx="56" ry="35" fill="#78909c" />
+        <path d="M962 426 Q1010 442 1068 412 L1068 430 Q1052 453 1014 453 Q974 453 960 434 Z" fill="#ffffff" />
+        <path d="M982 397 Q1012 387 1040 397" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="7" stroke-linecap="round" />
+        <ellipse cx="1014" cy="418" rx="56" ry="35" fill="none" stroke="#263238" stroke-width="5.5" />
+
+        
+        <g transform="rotate(14 988 436)">
+          <animateTransform attributeName="transform" type="rotate" values="14 988 436; -14 988 436; 14 988 436" dur="1.25s" repeatCount="indefinite" />
+          <rect x="977" y="428" width="22" height="54" rx="11" fill="#ffffff" stroke="#ffffff" stroke-width="18" />
+          <rect x="977" y="428" width="22" height="54" rx="11" fill="#ffffff" stroke="#263238" stroke-width="5.5" />
+          <ellipse cx="991" cy="480" rx="14" ry="8.5" fill="#ffffff" stroke="#263238" stroke-width="5" />
+        </g>
+
+        <g transform="rotate(-14 1054 436)">
+          <animateTransform attributeName="transform" type="rotate" values="-14 1054 436; 14 1054 436; -14 1054 436" dur="1.25s" repeatCount="indefinite" />
+          <rect x="1043" y="428" width="22" height="54" rx="11" fill="#ffffff" stroke="#ffffff" stroke-width="18" />
+          <rect x="1043" y="428" width="22" height="54" rx="11" fill="#ffffff" stroke="#263238" stroke-width="5.5" />
+          <ellipse cx="1057" cy="480" rx="14" ry="8.5" fill="#ffffff" stroke="#263238" stroke-width="5" />
+        </g>
+
+        
+        <path d="M1030 386 Q1054 410 1056 444" fill="none" stroke="#263238" stroke-width="20" stroke-linecap="round" />
+        <path d="M1030 386 Q1054 410 1056 444" fill="none" stroke="#f26464" stroke-width="10" stroke-linecap="round" />
+        <line x1="1046" y1="408" x2="962" y2="412" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+        <line x1="1046" y1="408" x2="962" y2="412" stroke="#f26464" stroke-width="9" stroke-linecap="round" />
+        <circle cx="962" cy="412" r="7.5" fill="#ffd54f" stroke="#263238" stroke-width="4.5" />
+
+        
+        <g id="husky-head">
+          
+          <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M1034 334 L1030 296 Q1032 288 1040 292 L1060 322 Z" />
+            <path d="M1054 328 L1064 290 Q1068 282 1076 289 L1084 326 Z" />
+            <path d="M1024 360 C1024 326 1050 318 1074 320 C1094 321 1106 336 1108 352 C1122 354 1126 364 1122 376 C1118 388 1106 393 1092 396 C1076 402 1044 402 1030 384 C1025 376 1024 368 1024 360 Z" />
+          </g>
+
+          
+          <path d="M1034 334 L1030 296 Q1032 288 1040 292 L1060 322 Z" fill="#607d8b" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M1039 324 L1038 302 L1052 321 Z" fill="#f6b0b0" />
+
+          
+          <path d="M1024 360 C1024 326 1050 318 1074 320 C1094 321 1106 336 1108 352 C1122 354 1126 364 1122 376 C1118 388 1106 393 1092 396 C1076 402 1044 402 1030 384 C1025 376 1024 368 1024 360 Z" fill="#607d8b" />
+
+          
+          <path d="M1050 398 C1050 374 1058 344 1086 340 C1098 338 1106 346 1108 352 C1122 354 1126 364 1122 376 C1118 388 1106 393 1092 396 C1080 400 1064 401 1050 398 Z" fill="#ffffff" />
+          <path d="M1044 332 Q1064 324 1082 330" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="6" stroke-linecap="round" />
+
+          
+          <path d="M1024 360 C1024 326 1050 318 1074 320 C1094 321 1106 336 1108 352 C1122 354 1126 364 1122 376 C1118 388 1106 393 1092 396 C1076 402 1044 402 1030 384 C1025 376 1024 368 1024 360 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+          
+          <path d="M1054 328 L1064 290 Q1068 282 1076 289 L1084 326 Z" fill="#607d8b" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M1062 322 L1068 299 L1076 322 Z" fill="#f6b0b0" />
+
+          
+          <ellipse cx="1077" cy="336" rx="5.5" ry="3.5" transform="rotate(-12 1077 336)" fill="#ffffff" />
+          <circle cx="1082" cy="354" r="7.5" fill="#263238" />
+          <circle cx="1084.5" cy="351.5" r="2.8" fill="#ffffff" />
+          <ellipse cx="1072" cy="373" rx="8" ry="4.8" fill="#ffb0b0" fill-opacity="0.58" />
+
+          
+          <path d="M1104 377 C1108 390 1119 388 1117 375 Z" fill="#ff8a9e" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M1094 376 Q1108 383 1120 373" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+
+          
+          <ellipse cx="1119" cy="364" rx="7.5" ry="5.5" fill="#263238" />
+          <ellipse cx="1117" cy="362" rx="2.5" ry="1.5" fill="#ffffff" />
+        </g>
+      </g>
+
+      
+      <g transform="translate(880 372) rotate(-8.2)">
+        <g class="pull-arrow-pulse">
+          
+          <path d="M-66 -15 L18 -15 L18 -34 L70 0 L18 34 L18 15 L-66 15 Z" fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+          
+          <path d="M-66 -15 L18 -15 L18 -34 L70 0 L18 34 L18 15 L-66 15 Z" fill="#ff7b1a" stroke="#263238" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+          
+          <rect x="-54" y="-9" width="60" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.45" />
+          <path d="M24 -22 L52 -3" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="5.5" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="748" y="44" width="292" height="68" rx="34" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+      <rect x="748" y="44" width="292" height="68" rx="34" fill="#ffb24d" stroke="#263238" stroke-width="5.5" />
+      <rect x="774" y="51" width="240" height="12" rx="6" fill="#ffffff" fill-opacity="0.42" />
+      <text x="894" y="90" class="sticker-text">拉：朝向你</text>
+    </g>
+  </g>
+  
+  <rect x="612" y="24" width="564" height="552" rx="34" fill="none" stroke="#263238" stroke-width="6" />
+</svg>
