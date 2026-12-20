@@ -64,7 +64,7 @@
 | `CKSci_G2_U5_HumanCellsAndDigestion` | 人體細胞與消化系統 (Human Cells and Digestion) | [學生讀本](Grade%202/CKSci_G2_U5_HumanCellsAndDigestion_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_U5_HumanCellsAndDigestion_TG.md) |
 | `CKSci_G2_U6_UsingComputers` | 使用電腦 (Using Computers) | [學生讀本](Grade%202/CKSci_G2_U6_UsingComputers_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_U6_UsingComputers_TG.md) |
 | `CKSci_G2_U7_LearningAboutScience` | 學習科學 (Learning About Science) | [學生讀本](Grade%202/CKSci_G2_U7_LearningAboutScience_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_U7_LearningAboutScience_TG.md) |
-| `CKSci_G2_ScienceInAction` | 行動中的科學：蘿拉與珊卓 (Science in Action: Laura and Sandra) | [學生讀本](Grade%202/CKSci_G2_ScienceInAction_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_ScienceInAction_TG.md) |
+| `CKSci_G2_ScienceInAction` | 行動中的科學：蘿拉與珊卓 (Science in Action: Laura and Sandra) | [學生讀本](Grade%202/CKSci_G2_ScienceInAction_SR.md) | [教師手冊](Grade%202/CKSci_G2_ScienceInAction_TG.md) |
 
 
 ## Grade 3（三年級課程總覽）
