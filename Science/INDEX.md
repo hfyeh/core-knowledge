@@ -40,7 +40,7 @@
 
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師手冊 |
 | :--- | :--- | :--- | :--- |
-| `CKSci_G1_U1_SunMoonAndStars` | 太陽、月亮與星星 (Sun, Moon, and Stars) | [學生讀本](Grade%201/CKSci_G1_U1_SunMoonAndStars_SR.md) | [教師手冊（未完成）](Grade%201/CKSci_G1_U1_SunMoonAndStars_TG.md) |
+| `CKSci_G1_U1_SunMoonAndStars` | 太陽、月亮與星星 (Sun, Moon, and Stars) | [學生讀本](Grade%201/CKSci_G1_U1_SunMoonAndStars_SR.md) | [教師手冊](Grade%201/CKSci_G1_U1_SunMoonAndStars_TG.md) |
 | `CKSci_G1_U2_PlantAndAnimalSurvival` | 植物與動物的生存 (Plant and Animal Survival) | [學生讀本](Grade%201/CKSci_G1_U2_PlantAndAnimalSurvival_SR.md) | [教師手冊（未完成）](Grade%201/CKSci_G1_U2_PlantAndAnimalSurvival_TG.md) |
 | `CKSci_G1_U3_ExploringLightAndSound` | 探索光與聲音 (Exploring Light and Sound) | [學生讀本](Grade%201/CKSci_G1_U3_ExploringLightAndSound_SR.md) | [教師手冊（未完成）](Grade%201/CKSci_G1_U3_ExploringLightAndSound_TG.md) |
 | `CKSci_G1_U4_SimpleMachines` | 簡單機械 (Simple Machines) | [學生讀本](Grade%201/CKSci_G1_U4_SimpleMachines_SR.md) | [教師手冊（未完成）](Grade%201/CKSci_G1_U4_SimpleMachines_TG.md) |
