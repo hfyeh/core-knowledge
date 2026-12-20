@@ -1,0 +1,550 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="河狸的水壩和巢屋側面剖面圖">
+  <defs>
+    
+    <filter id="sticker-shadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+      <feOffset in="blur" dx="0" dy="5" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadow">
+        <feFuncA type="linear" slope="0.16" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <filter id="sticker-shadow-sm" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="blur" />
+      <feOffset in="blur" dx="0" dy="3.5" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadow">
+        <feFuncA type="linear" slope="0.15" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <path id="lodge-outer-shape" d="M 368 570 C 366 542, 372 524, 388 510 L 360 426 C 368 394, 374 366, 382 330 C 396 244, 460 166, 558 166 C 656 166, 718 244, 730 330 C 742 415, 744 495, 738 570 Z" />
+
+    
+    <path id="lodge-cavity-shape" d="M 360 426 L 468 276 L 468 256 C 468 220, 510 204, 560 204 C 610 204, 652 220, 652 256 L 652 286 Q 652 302, 636 302 L 532 302 Q 520 302, 514 314 L 388 510 Z" />
+
+    
+    <path id="dam-outer-shape" d="M 790 570 L 834 286 Q 842 276, 862 280 Q 880 272, 898 282 Q 914 278, 920 290 L 966 570 Z" />
+
+    
+    <clipPath id="clip-pond">
+      <path d="M 165 330 L 830 330 L 792 570 L 204 570 Z" />
+    </clipPath>
+
+    <clipPath id="clip-stream">
+      <rect x="945" y="490" width="260" height="86" />
+    </clipPath>
+
+    <clipPath id="clip-earth">
+      <path d="M 0 310 L 162 310 L 206 570 L 966 570 L 1200 572 L 1200 700 L 0 700 Z" />
+    </clipPath>
+
+    <clipPath id="clip-lodge-outer">
+      <use href="#lodge-outer-shape" />
+    </clipPath>
+
+    <clipPath id="clip-lodge-cavity">
+      <use href="#lodge-cavity-shape" />
+    </clipPath>
+
+    <clipPath id="clip-dam">
+      <use href="#dam-outer-shape" />
+    </clipPath>
+
+    <clipPath id="clip-tunnel-water">
+      <rect x="350" y="330" width="175" height="200" />
+    </clipPath>
+
+    <clipPath id="clip-room-dry">
+      <rect x="420" y="195" width="250" height="135" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="layer-background">
+    <rect x="0" y="0" width="1200" height="700" fill="#fff6d8" />
+
+    
+    <path d="M 0 288 Q 160 228, 340 278 Q 520 212, 740 272 Q 940 224, 1200 266 L 1200 520 L 0 520 Z" fill="#e6eed4" />
+    <path d="M 0 320 Q 220 268, 450 310 Q 720 258, 980 312 Q 1100 292, 1200 306 L 1200 540 L 0 540 Z" fill="#d8e6c2" />
+
+    
+    <g fill="#fffdf6">
+      <path d="M 142 154 C 134 154, 128 148, 128 140 C 128 132, 134 126, 142 126 C 145 112, 158 102, 173 102 C 186 102, 198 110, 202 122 C 206 120, 211 119, 216 119 C 228 119, 238 128, 238 140 C 238 148, 232 154, 224 154 Z" />
+      <path d="M 976 130 C 966 130, 958 122, 958 112 C 958 103, 965 95, 974 94 C 978 78, 993 66, 1012 66 C 1029 66, 1044 76, 1049 91 C 1054 89, 1059 88, 1065 88 C 1080 88, 1092 100, 1092 114 C 1092 123, 1084 130, 1074 130 Z" />
+    </g>
+    <g fill="#f3ebd2">
+      <rect x="132" y="146" width="102" height="8" rx="4" />
+      <rect x="962" y="122" width="126" height="8" rx="4" />
+    </g>
+  </g>
+
+  
+  <g id="layer-water">
+    
+    <g clip-path="url(#clip-pond)">
+      <rect x="160" y="330" width="675" height="245" fill="#3bbcf7" />
+      
+      <rect x="160" y="452" width="675" height="126" fill="#21a5e8" />
+      
+      <rect x="160" y="330" width="675" height="17" fill="#ffffff" fill-opacity="0.45" />
+      
+      <path d="M 192 434 Q 214 426, 236 434 Q 258 442, 280 434" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="5" stroke-linecap="round" />
+      <path d="M 744 396 Q 762 388, 780 396" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" />
+      <path d="M 752 496 Q 770 488, 788 496" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+      
+      <path d="M 224 574 Q 216 544, 228 524 Q 238 544, 232 574 Z" fill="#43a047" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 238 574 Q 248 548, 240 532 Q 228 548, 234 574 Z" fill="#66bb6a" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 756 574 Q 748 542, 760 518 Q 772 542, 764 574 Z" fill="#43a047" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 770 574 Q 782 548, 774 528 Q 760 546, 766 574 Z" fill="#66bb6a" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    </g>
+
+    
+    <g clip-path="url(#clip-stream)">
+      <rect x="945" y="490" width="260" height="86" fill="#56ccf9" />
+      <rect x="945" y="490" width="260" height="14" fill="#ffffff" fill-opacity="0.48" />
+      
+      <path d="M 1018 530 Q 1044 522, 1070 530" fill="none" stroke="#ffffff" stroke-opacity="0.58" stroke-width="5" stroke-linecap="round" />
+      <path d="M 1104 528 L 1146 528 M 1136 518 L 1148 528 L 1136 538" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <path d="M 165 330 L 382 330" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <path d="M 730 330 L 827 330" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <path d="M 953 490 Q 985 486, 1018 490 Q 1052 494, 1086 490 Q 1120 486, 1154 490 Q 1178 493, 1200 490" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="layer-ground">
+    
+    <g clip-path="url(#clip-earth)">
+      <rect x="0" y="305" width="1200" height="400" fill="#a16c49" />
+      
+      <rect x="0" y="616" width="1200" height="90" fill="#87583a" />
+      
+      <rect x="180" y="556" width="1025" height="22" fill="#c99c6b" />
+      
+      <path d="M 0 326 L 164 326 L 166 340 L 0 340 Z" fill="#87583a" />
+      
+      <ellipse cx="90" cy="436" rx="22" ry="14" fill="#b0bec5" stroke="#263238" stroke-width="4" />
+      <ellipse cx="83" cy="431" rx="8" ry="4" fill="#ffffff" fill-opacity="0.45" />
+      <ellipse cx="144" cy="524" rx="18" ry="12" fill="#90a4ae" stroke="#263238" stroke-width="4" />
+      <ellipse cx="139" cy="520" rx="6" ry="3.5" fill="#ffffff" fill-opacity="0.45" />
+      <ellipse cx="708" cy="642" rx="24" ry="14" fill="#b0bec5" stroke="#263238" stroke-width="4" />
+      <ellipse cx="700" cy="637" rx="9" ry="4" fill="#ffffff" fill-opacity="0.45" />
+      <ellipse cx="916" cy="632" rx="20" ry="12" fill="#d7ccc8" stroke="#263238" stroke-width="4" />
+      <ellipse cx="1090" cy="646" rx="26" ry="15" fill="#90a4ae" stroke="#263238" stroke-width="4" />
+      <ellipse cx="1082" cy="641" rx="9" ry="4" fill="#ffffff" fill-opacity="0.45" />
+      <ellipse cx="1142" cy="628" rx="14" ry="9" fill="#cfd8dc" stroke="#263238" stroke-width="4" />
+    </g>
+
+    
+    <g stroke="#263238" stroke-width="4">
+      <ellipse cx="268" cy="568" rx="18" ry="10" fill="#cfd8dc" />
+      <ellipse cx="308" cy="571" rx="14" ry="8" fill="#90a4ae" />
+      <ellipse cx="342" cy="569" rx="12" ry="7" fill="#d7ccc8" />
+      <ellipse cx="1012" cy="568" rx="19" ry="10" fill="#b0bec5" />
+      <ellipse cx="1050" cy="571" rx="14" ry="8" fill="#cfd8dc" />
+      <ellipse cx="1092" cy="568" rx="21" ry="10" fill="#90a4ae" />
+      <ellipse cx="1146" cy="570" rx="16" ry="9" fill="#d7ccc8" />
+      <ellipse cx="1180" cy="571" rx="12" ry="7" fill="#b0bec5" />
+    </g>
+
+    
+    <path d="M 0 310 L 162 310 L 206 570 L 966 570 L 1200 572" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M -6 296 L 164 296 Q 178 296, 178 310 Q 178 324, 162 324 Q 148 324, 140 318 Q 128 328, 114 318 Q 98 328, 84 318 Q 68 328, 52 318 Q 36 328, 20 318 Q 6 326, -6 318 Z" fill="#66bb6a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <rect x="6" y="301" width="152" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.38" />
+
+    
+    <g stroke="#263238" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 14 296 C 10 280, 22 268, 30 280 C 38 264, 54 274, 50 296 Z" fill="#52b358" />
+      <path d="M 148 296 C 146 284, 154 278, 159 286 C 164 278, 173 284, 169 296 Z" fill="#66bb6a" />
+    </g>
+  </g>
+
+  
+  <g id="layer-stump" filter="url(#sticker-shadow)">
+    
+    <path d="M 88 184 L 116 250 L 118 282 C 128 290, 134 298, 130 308 C 126 312, 114 312, 108 310 L 68 310 C 62 312, 50 312, 46 308 C 42 298, 48 290, 58 282 L 60 250 Z" fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" />
+    
+    <path d="M 59 246 L 117 246 L 118 282 C 128 290, 134 298, 130 308 C 126 312, 114 312, 108 310 L 68 310 C 62 312, 50 312, 46 308 C 42 298, 48 290, 58 282 Z" fill="#8b5a3c" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    
+    <path d="M 74 260 L 72 302" stroke="#5d3a24" stroke-width="4" stroke-linecap="round" />
+    <path d="M 102 258 L 105 300" stroke="#5d3a24" stroke-width="4" stroke-linecap="round" />
+    <path d="M 65 256 L 64 282" stroke="#ffffff" stroke-opacity="0.32" stroke-width="6" stroke-linecap="round" />
+
+    
+    <path d="M 59 250 L 84 188 Q 88 180, 92 188 L 117 250 Q 108 260, 98 252 Q 88 264, 78 252 Q 68 260, 59 250 Z" fill="#f7d8a8" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    
+    <path d="M 66 244 L 84 196 L 86 244 Z" fill="#ffffff" fill-opacity="0.45" />
+    
+    <path d="M 74 226 Q 82 232, 90 226" fill="none" stroke="#c99357" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 86 240 Q 95 245, 104 239" fill="none" stroke="#c99357" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 80 210 Q 87 215, 94 210" fill="none" stroke="#c99357" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="layer-woodchips" filter="url(#sticker-shadow-sm)">
+    <g stroke="#263238" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M 30 304 L 46 298 L 44 309 Z" fill="#f7d8a8" />
+      <path d="M 134 300 L 149 294 L 144 307 Z" fill="#f7d8a8" />
+      <ellipse cx="136" cy="312" rx="7" ry="4" fill="#e6be86" />
+    </g>
+  </g>
+
+  
+  <g id="layer-lodge" filter="url(#sticker-shadow)">
+    
+    <use href="#lodge-outer-shape" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" />
+
+    
+    <g clip-path="url(#clip-lodge-outer)">
+      
+      <rect x="350" y="158" width="405" height="420" fill="#7c4e32" />
+      
+      <ellipse cx="420" cy="480" rx="56" ry="38" fill="#5d3822" />
+      <ellipse cx="678" cy="410" rx="48" ry="42" fill="#5d3822" />
+      <ellipse cx="585" cy="522" rx="95" ry="36" fill="#5d3822" />
+      <ellipse cx="458" cy="212" rx="40" ry="24" fill="#5d3822" />
+
+      
+      <g stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="448" y="170" width="136" height="22" rx="11" fill="#a86d45" transform="rotate(-6 516 181)" />
+        <rect x="562" y="176" width="124" height="22" rx="11" fill="#b87e52" transform="rotate(14 624 187)" />
+        <rect x="382" y="206" width="108" height="20" rx="10" fill="#925a36" transform="rotate(-24 436 216)" />
+        <rect x="630" y="220" width="110" height="21" rx="10.5" fill="#9b633c" transform="rotate(28 685 230)" />
+        <rect x="358" y="274" width="112" height="21" rx="10.5" fill="#b3784d" transform="rotate(-12 414 284)" />
+        <rect x="646" y="286" width="116" height="22" rx="11" fill="#a66b43" transform="rotate(10 704 297)" />
+        <rect x="546" y="318" width="174" height="22" rx="11" fill="#9d643d" transform="rotate(-3 633 329)" />
+        <rect x="506" y="352" width="160" height="22" rx="11" fill="#b87e52" transform="rotate(4 586 363)" />
+        <rect x="580" y="388" width="166" height="22" rx="11" fill="#8f5835" transform="rotate(-5 663 399)" />
+        <rect x="478" y="424" width="166" height="22" rx="11" fill="#a86d45" transform="rotate(3 561 435)" />
+        <rect x="568" y="458" width="176" height="22" rx="11" fill="#b87e52" transform="rotate(-4 656 469)" />
+        <rect x="442" y="492" width="168" height="22" rx="11" fill="#925a36" transform="rotate(5 526 503)" />
+        <rect x="544" y="530" width="194" height="24" rx="12" fill="#a66b43" transform="rotate(-2 641 542)" />
+        <rect x="364" y="534" width="174" height="22" rx="11" fill="#b3784d" transform="rotate(4 451 545)" />
+      </g>
+
+      
+      <g stroke="#263238" stroke-width="3.5">
+        <circle cx="512" cy="186" r="10" fill="#ecc48d" />
+        <circle cx="628" cy="196" r="9" fill="#d9a56e" />
+        <circle cx="408" cy="252" r="10" fill="#ecc48d" />
+        <circle cx="678" cy="264" r="11" fill="#d9a56e" />
+        <circle cx="410" cy="316" r="9" fill="#ecc48d" />
+        <circle cx="696" cy="348" r="11" fill="#ecc48d" />
+        <circle cx="536" cy="382" r="10" fill="#d9a56e" />
+        <circle cx="662" cy="436" r="10" fill="#ecc48d" />
+        <circle cx="486" cy="462" r="11" fill="#d9a56e" />
+        <circle cx="614" cy="500" r="10" fill="#ecc48d" />
+        <circle cx="426" cy="526" r="10" fill="#ecc48d" />
+        <circle cx="710" cy="512" r="10" fill="#d9a56e" />
+        <circle cx="496" cy="554" r="9" fill="#ecc48d" />
+        <circle cx="668" cy="556" r="10" fill="#d9a56e" />
+      </g>
+
+      
+      <path d="M 412 292 C 424 226, 478 178, 558 174 C 520 184, 456 218, 428 292 Z" fill="#ffffff" fill-opacity="0.22" />
+    </g>
+
+    
+    <g clip-path="url(#clip-lodge-cavity)">
+      
+      <rect x="350" y="195" width="320" height="325" fill="#ffefd2" />
+      
+      <path d="M 468 204 L 652 204 L 652 238 C 600 220, 520 220, 468 238 Z" fill="#f7dca8" />
+
+      
+      <g clip-path="url(#clip-tunnel-water)">
+        <rect x="350" y="330" width="175" height="200" fill="#3bbcf7" />
+        <rect x="350" y="452" width="175" height="80" fill="#21a5e8" />
+        
+        <rect x="350" y="330" width="175" height="14" fill="#ffffff" fill-opacity="0.48" />
+      </g>
+
+      
+      <path d="M 410 434 L 456 364" fill="none" stroke="#ffffff" stroke-opacity="0.78" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 12" />
+      <path d="M 442 366 L 458 360 L 458 378" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 480 302 Q 486 286, 504 290 Q 518 280, 536 288 Q 554 278, 574 288 Q 594 280, 612 289 Q 630 284, 638 302 Z" fill="#ffd86b" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <rect x="498" y="292" width="118" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.45" />
+
+      
+      <line x1="422" y1="330" x2="514" y2="330" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="baby-beaver-1" transform="translate(534, 278)">
+      
+      <ellipse cx="-30" cy="8" rx="14" ry="8" fill="#6f4327" stroke="#263238" stroke-width="4" transform="rotate(-14 -30 8)" />
+      
+      <ellipse cx="-6" cy="4" rx="24" ry="17" fill="#b87344" stroke="#263238" stroke-width="4" />
+      <ellipse cx="-10" cy="-5" rx="11" ry="5" fill="#ffffff" fill-opacity="0.32" />
+      
+      <circle cx="15" cy="-4" r="16" fill="#b87344" stroke="#263238" stroke-width="4" />
+      <ellipse cx="11" cy="-12" rx="6" ry="3.5" fill="#ffffff" fill-opacity="0.3" />
+      
+      <circle cx="7" cy="-18" r="6" fill="#b87344" stroke="#263238" stroke-width="3.5" />
+      <circle cx="7" cy="-18" r="2.8" fill="#f5bfa0" />
+      
+      <path d="M 14 -5 Q 19 0, 24 -5" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+      
+      <circle cx="17" cy="3" r="3.8" fill="#ff9e9e" fill-opacity="0.8" />
+      <ellipse cx="28" cy="-1" rx="3.8" ry="2.8" fill="#263238" />
+    </g>
+
+    <g id="baby-beaver-2" transform="translate(598, 281)">
+      
+      <ellipse cx="28" cy="8" rx="13" ry="7.5" fill="#784a2d" stroke="#263238" stroke-width="4" transform="rotate(14 28 8)" />
+      
+      <ellipse cx="5" cy="4" rx="22" ry="15.5" fill="#c98552" stroke="#263238" stroke-width="4" />
+      <ellipse cx="9" cy="-4" rx="10" ry="4.5" fill="#ffffff" fill-opacity="0.32" />
+      
+      <circle cx="-13" cy="-3" r="14.5" fill="#c98552" stroke="#263238" stroke-width="4" />
+      <ellipse cx="-10" cy="-10" rx="5.5" ry="3" fill="#ffffff" fill-opacity="0.3" />
+      
+      <circle cx="-5" cy="-16" r="5.5" fill="#c98552" stroke="#263238" stroke-width="3.5" />
+      <circle cx="-5" cy="-16" r="2.6" fill="#f5bfa0" />
+      
+      <path d="M -22 -4 Q -17 1, -12 -4" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+      
+      <circle cx="-16" cy="3" r="3.4" fill="#ff9e9e" fill-opacity="0.8" />
+      <ellipse cx="-25" cy="0" rx="3.4" ry="2.6" fill="#263238" />
+    </g>
+
+    
+    <g fill="#7c5338" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-weight="800">
+      <text x="556" y="246" font-size="18">z</text>
+      <text x="572" y="232" font-size="24">Z</text>
+    </g>
+
+    
+    <path d="M 388 510 C 372 524, 366 542, 368 570 L 738 570 C 744 495, 742 415, 730 330 C 718 244, 656 166, 558 166 C 460 166, 396 244, 382 330 C 374 366, 368 394, 360 426" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 360 426 L 468 276 L 468 256 C 468 220, 510 204, 560 204 C 610 204, 652 220, 652 256 L 652 286 Q 652 302, 636 302 L 532 302 Q 520 302, 514 314 L 388 510" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="layer-adult-beaver">
+    
+    <path d="M 226 530 Q 238 542, 248 544" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round" />
+    <path d="M 218 514 Q 232 524, 242 526" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <g transform="translate(310, 492) rotate(-32)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="-50" cy="4" rx="25" ry="11" />
+        <ellipse cx="-2" cy="4" rx="34" ry="25" />
+        <ellipse cx="29" cy="-6" rx="22" ry="20" />
+        <circle cx="19" cy="-24" r="7" />
+        <ellipse cx="-22" cy="24" rx="10" ry="7" />
+        <ellipse cx="22" cy="20" rx="8" ry="6" />
+      </g>
+
+      
+      <ellipse cx="-50" cy="4" rx="25" ry="11" fill="#5d3820" stroke="#263238" stroke-width="4.5" />
+      <g stroke="#3d2313" stroke-width="2.5" stroke-linecap="round">
+        <line x1="-65" y1="-2" x2="-53" y2="10" />
+        <line x1="-55" y1="-5" x2="-41" y2="11" />
+        <line x1="-43" y1="-5" x2="-31" y2="9" />
+        <line x1="-64" y1="8" x2="-50" y2="-4" />
+        <line x1="-52" y1="11" x2="-37" y2="-4" />
+      </g>
+
+      
+      <ellipse cx="-22" cy="24" rx="10" ry="7" fill="#6b3e22" stroke="#263238" stroke-width="4" transform="rotate(-16 -22 24)" />
+
+      
+      <ellipse cx="-2" cy="4" rx="34" ry="25" fill="#a66336" stroke="#263238" stroke-width="5" />
+      <ellipse cx="0" cy="18" rx="21" ry="9" fill="#d9a47a" />
+      <ellipse cx="-8" cy="-10" rx="16" ry="6" fill="#ffffff" fill-opacity="0.32" />
+
+      
+      <ellipse cx="22" cy="20" rx="8.5" ry="6" fill="#6b3e22" stroke="#263238" stroke-width="4" transform="rotate(20 22 20)" />
+
+      
+      <circle cx="19" cy="-24" r="7" fill="#a66336" stroke="#263238" stroke-width="4" />
+      <circle cx="19" cy="-24" r="3.2" fill="#f5bfa0" />
+      <ellipse cx="29" cy="-6" rx="22" ry="20" fill="#a66336" stroke="#263238" stroke-width="5" />
+      <ellipse cx="24" cy="-18" rx="9" ry="4.5" fill="#ffffff" fill-opacity="0.32" />
+
+      
+      <circle cx="34" cy="-10" r="6.8" fill="#ffffff" stroke="#263238" stroke-width="3" />
+      <circle cx="36" cy="-10" r="4" fill="#263238" />
+      <circle cx="37.4" cy="-11.6" r="1.7" fill="#ffffff" />
+
+      
+      <ellipse cx="45" cy="-1" rx="8" ry="6.5" fill="#ebd0b2" />
+      <rect x="40" y="3" width="4.5" height="6" rx="1.5" fill="#ffffff" stroke="#263238" stroke-width="2.2" />
+      <rect x="44.5" y="3" width="4.5" height="6" rx="1.5" fill="#ffffff" stroke="#263238" stroke-width="2.2" />
+      <ellipse cx="49" cy="-4" rx="4.5" ry="3.2" fill="#263238" />
+      <circle cx="32" cy="1" r="4" fill="#ff9e9e" fill-opacity="0.82" />
+    </g>
+
+    
+    <g stroke="#263238" stroke-width="3">
+      <circle cx="348" cy="430" r="5" fill="#e1f5fe" fill-opacity="0.9" />
+      <circle cx="341" cy="404" r="7" fill="#e1f5fe" fill-opacity="0.9" />
+      <circle cx="352" cy="374" r="4.8" fill="#e1f5fe" fill-opacity="0.9" />
+    </g>
+  </g>
+
+  
+  <g id="layer-dam" filter="url(#sticker-shadow)">
+    
+    <g stroke="#ffffff" stroke-width="14" stroke-linecap="round">
+      <line x1="856" y1="282" x2="844" y2="262" />
+      <line x1="900" y1="286" x2="914" y2="266" />
+    </g>
+    
+    <use href="#dam-outer-shape" fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" />
+
+    
+    <g stroke="#263238" stroke-width="4.5" stroke-linecap="round">
+      <line x1="856" y1="284" x2="844" y2="262" />
+      <line x1="856" y1="284" x2="844" y2="262" stroke="#b3784d" stroke-width="1.5" />
+      <line x1="900" y1="288" x2="914" y2="266" />
+      <line x1="900" y1="288" x2="914" y2="266" stroke="#b3784d" stroke-width="1.5" />
+    </g>
+
+    
+    <g clip-path="url(#clip-dam)">
+      <rect x="780" y="268" width="196" height="310" fill="#6b442b" />
+      
+      <ellipse cx="836" cy="368" rx="34" ry="26" fill="#52331f" />
+      <ellipse cx="906" cy="456" rx="40" ry="28" fill="#52331f" />
+      <ellipse cx="826" cy="522" rx="42" ry="30" fill="#52331f" />
+
+      
+      <g stroke="#263238" stroke-width="4.2" stroke-linejoin="round">
+        <rect x="822" y="286" width="106" height="22" rx="11" fill="#b3784d" transform="rotate(-4 875 297)" />
+        <rect x="814" y="314" width="118" height="24" rx="12" fill="#9a613b" transform="rotate(6 873 326)" />
+        <rect x="810" y="346" width="132" height="24" rx="12" fill="#b87e52" transform="rotate(-3 876 358)" />
+        <rect x="802" y="382" width="142" height="24" rx="12" fill="#8d5634" transform="rotate(5 873 394)" />
+        <rect x="798" y="416" width="150" height="24" rx="12" fill="#b3784d" transform="rotate(-4 873 428)" />
+        <rect x="792" y="452" width="160" height="26" rx="13" fill="#a16740" transform="rotate(3 872 465)" />
+        <rect x="786" y="488" width="174" height="26" rx="13" fill="#b87e52" transform="rotate(-3 873 501)" />
+        <rect x="782" y="528" width="186" height="28" rx="14" fill="#915a37" transform="rotate(2 875 542)" />
+      </g>
+
+      
+      <g stroke="#263238" stroke-width="3.8">
+        <circle cx="852" cy="306" r="10" fill="#f0cb95" />
+        <circle cx="898" cy="336" r="11" fill="#e0b075" />
+        <circle cx="834" cy="364" r="10" fill="#f0cb95" />
+        <circle cx="888" cy="396" r="11" fill="#f0cb95" />
+        <circle cx="826" cy="436" r="11" fill="#e0b075" />
+        <circle cx="914" cy="442" r="10" fill="#f0cb95" />
+        <circle cx="868" cy="472" r="12" fill="#f0cb95" />
+        <circle cx="820" cy="512" r="11" fill="#f0cb95" />
+        <circle cx="922" cy="510" r="12" fill="#e0b075" />
+        <circle cx="876" cy="548" r="12" fill="#f0cb95" />
+      </g>
+      
+      <g fill="none" stroke="#b37b45" stroke-width="2">
+        <circle cx="852" cy="306" r="4" />
+        <circle cx="898" cy="336" r="4.5" />
+        <circle cx="888" cy="396" r="4.5" />
+        <circle cx="868" cy="472" r="5" />
+        <circle cx="922" cy="510" r="5" />
+        <circle cx="876" cy="548" r="5" />
+      </g>
+
+      
+      <path d="M 834 290 L 856 290 L 818 552 L 798 552 Z" fill="#ffffff" fill-opacity="0.16" />
+    </g>
+
+    
+    <use href="#dam-outer-shape" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+
+    
+    <g>
+      <path d="M 936 392 Q 958 408, 962 490" fill="none" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+      <path d="M 936 392 Q 958 408, 962 490" fill="none" stroke="#56ccf9" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 946 436 Q 970 448, 980 490" fill="none" stroke="#263238" stroke-width="9" stroke-linecap="round" />
+      <path d="M 946 436 Q 970 448, 980 490" fill="none" stroke="#81d4fa" stroke-width="4.5" stroke-linecap="round" />
+      
+      <circle cx="962" cy="488" r="6" fill="#e1f5fe" stroke="#263238" stroke-width="3" />
+      <circle cx="982" cy="489" r="4.5" fill="#e1f5fe" stroke="#263238" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g id="layer-labels" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-weight="800">
+    
+    <g filter="url(#sticker-shadow-sm)">
+      <rect x="30" y="22" width="356" height="60" rx="30" fill="#ffffff" stroke="#ffffff" stroke-width="12" />
+      <rect x="30" y="22" width="356" height="60" rx="30" fill="#fffdf5" stroke="#263238" stroke-width="5" />
+      <rect x="48" y="29" width="320" height="10" rx="5" fill="#ffffff" fill-opacity="0.7" />
+      <text x="208" y="52" font-size="34" fill="#263238" text-anchor="middle" dy="0.35em">河狸的水壩和巢屋</text>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow-sm)">
+      <line x1="558" y1="136" x2="558" y2="162" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+      <circle cx="558" cy="162" r="9.5" fill="#ffffff" />
+      <rect x="435" y="80" width="246" height="56" rx="28" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+      <line x1="558" y1="136" x2="558" y2="162" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+      <circle cx="558" cy="162" r="5.5" fill="#263238" />
+      <rect x="435" y="80" width="246" height="56" rx="28" fill="#ffb366" stroke="#263238" stroke-width="5" />
+      <rect x="454" y="87" width="208" height="10" rx="5" fill="#ffffff" fill-opacity="0.4" />
+      <text x="558" y="108" font-size="29" fill="#263238" text-anchor="middle" dy="0.35em">巢屋（lodge）</text>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow-sm)">
+      <line x1="877" y1="230" x2="877" y2="270" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+      <circle cx="877" cy="270" r="9.5" fill="#ffffff" />
+      <rect x="763" y="174" width="228" height="56" rx="28" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+      <line x1="877" y1="230" x2="877" y2="270" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+      <circle cx="877" cy="270" r="5.5" fill="#263238" />
+      <rect x="763" y="174" width="228" height="56" rx="28" fill="#8ce09e" stroke="#263238" stroke-width="5" />
+      <rect x="782" y="181" width="190" height="10" rx="5" fill="#ffffff" fill-opacity="0.4" />
+      <text x="877" y="202" font-size="29" fill="#263238" text-anchor="middle" dy="0.35em">水壩（dam）</text>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow-sm)">
+      <rect x="207" y="353" width="114" height="54" rx="27" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+      <rect x="207" y="353" width="114" height="54" rx="27" fill="#ffe066" stroke="#263238" stroke-width="5" />
+      <rect x="225" y="360" width="78" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.45" />
+      <text x="264" y="380" font-size="30" fill="#263238" text-anchor="middle" dy="0.35em">池塘</text>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow-sm)">
+      <line x1="412" y1="611" x2="394" y2="516" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+      <circle cx="394" cy="516" r="9.5" fill="#ffffff" />
+      <rect x="326" y="611" width="172" height="54" rx="27" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+      <line x1="412" y1="611" x2="394" y2="516" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+      <circle cx="394" cy="516" r="5.5" fill="#263238" />
+      <rect x="326" y="611" width="172" height="54" rx="27" fill="#ffa6c1" stroke="#263238" stroke-width="5" />
+      <rect x="344" y="618" width="136" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.4" />
+      <text x="412" y="638" font-size="30" fill="#263238" text-anchor="middle" dy="0.35em">水下入口</text>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow-sm)">
+      <line x1="1084" y1="451" x2="1084" y2="486" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+      <circle cx="1084" cy="486" r="9.5" fill="#ffffff" />
+      <rect x="1027" y="397" width="114" height="54" rx="27" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+      <line x1="1084" y1="451" x2="1084" y2="486" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+      <circle cx="1084" cy="486" r="5.5" fill="#263238" />
+      <rect x="1027" y="397" width="114" height="54" rx="27" fill="#81d4fa" stroke="#263238" stroke-width="5" />
+      <rect x="1045" y="404" width="78" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.42" />
+      <text x="1084" y="424" font-size="30" fill="#263238" text-anchor="middle" dy="0.35em">小溪</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,461 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <defs>
+    
+    <filter id="stickerShadow" x="-18%" y="-18%" width="140%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+      <feOffset in="blur" dx="0" dy="6" result="offsetBlur" />
+      <feFlood flood-color="#263238" flood-opacity="0.16" result="shadowColor" />
+      <feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <clipPath id="jarBodyClip">
+      <rect x="32" y="274" width="128" height="238" rx="34" />
+    </clipPath>
+    <clipPath id="lensClip">
+      <circle cx="170" cy="336" r="32" />
+    </clipPath>
+    <clipPath id="barClip1">
+      <rect x="396" y="292" width="332" height="50" rx="25" />
+    </clipPath>
+    <clipPath id="barClip2">
+      <rect x="396" y="428" width="332" height="50" rx="25" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#e3f4fb" />
+
+  
+  <g fill="#f5fcff" opacity="0.9">
+    <circle cx="96" cy="96" r="28" />
+    <circle cx="132" cy="86" r="36" />
+    <circle cx="174" cy="98" r="26" />
+    <rect x="96" y="94" width="78" height="30" rx="15" />
+
+    <circle cx="852" cy="92" r="24" />
+    <circle cx="886" cy="82" r="32" />
+    <circle cx="924" cy="94" r="22" />
+    <rect x="852" y="90" width="72" height="26" rx="13" />
+
+    <circle cx="1096" cy="128" r="20" />
+    <circle cx="1126" cy="120" r="26" />
+    <circle cx="1156" cy="130" r="18" />
+    <rect x="1096" y="128" width="60" height="20" rx="10" />
+  </g>
+
+  
+  <path d="M 0,468 Q 310,420 620,468 T 1200,446 L 1200,640 L 0,640 Z" fill="#d8f0be" />
+  <path d="M 0,504 Q 360,478 720,510 T 1200,488 L 1200,640 L 0,640 Z" fill="#c2e49d" />
+
+  
+  <g fill="#9dc078" opacity="0.65">
+    <ellipse cx="96" cy="518" rx="68" ry="14" />
+    <ellipse cx="519" cy="522" rx="200" ry="13" />
+    <ellipse cx="850" cy="520" rx="54" ry="11" />
+    <ellipse cx="962" cy="518" rx="44" ry="10" />
+    <ellipse cx="1100" cy="520" rx="62" ry="12" />
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    <rect x="444" y="20" width="312" height="66" rx="33" fill="#ffffff" stroke="#ffffff" stroke-width="16" />
+    <rect x="444" y="20" width="312" height="66" rx="33" fill="#ffe082" stroke="#263238" stroke-width="5.5" />
+    <rect x="466" y="28" width="268" height="12" rx="6" fill="#ffffff" fill-opacity="0.45" />
+    <text x="600" y="65" text-anchor="middle" font-family="&#39;PingFang TC&#39;,&#39;Noto Sans TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-size="34" font-weight="800" fill="#263238" letter-spacing="3">土壤檢查表</text>
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="38" y="216" width="116" height="38" rx="15" />
+      <rect x="48" y="248" width="96" height="34" rx="10" />
+      <rect x="32" y="274" width="128" height="238" rx="34" />
+      <line x1="186" y1="375" x2="206" y2="434" stroke-width="40" />
+      <circle cx="170" cy="336" r="42" />
+    </g>
+
+    
+    <rect x="32" y="274" width="128" height="238" rx="34" fill="#e1f5fe" />
+    <g clip-path="url(#jarBodyClip)">
+      
+      <path d="M 24,352 Q 60,336 96,348 T 168,342 L 168,520 L 24,520 Z" fill="#915e3d" />
+      <path d="M 24,436 Q 66,422 104,438 T 168,430 L 168,520 L 24,520 Z" fill="#6e432a" />
+      <path d="M 24,352 Q 60,336 96,348 T 168,342" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+
+      
+      <path d="M 48,358 Q 70,350 92,356" fill="none" stroke="#b58360" stroke-width="6" stroke-linecap="round" />
+      <circle cx="58" cy="468" r="7" fill="#bcaaa4" stroke="#263238" stroke-width="4" />
+      <circle cx="128" cy="476" r="6" fill="#a1887f" stroke="#263238" stroke-width="4" />
+      <circle cx="94" cy="488" r="5.5" fill="#d7ccc8" stroke="#263238" stroke-width="4" />
+
+      
+      <circle cx="78" cy="402" r="6.5" fill="#263238" />
+      <circle cx="75.8" cy="399.5" r="2.4" fill="#ffffff" />
+      <circle cx="114" cy="402" r="6.5" fill="#263238" />
+      <circle cx="111.8" cy="399.5" r="2.4" fill="#ffffff" />
+      <ellipse cx="62" cy="416" rx="8" ry="5" fill="#f48fb1" fill-opacity="0.75" />
+      <ellipse cx="130" cy="416" rx="8" ry="5" fill="#f48fb1" fill-opacity="0.75" />
+      <path d="M 88,412 Q 96,421 104,412" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+
+      
+      <rect x="46" y="294" width="13" height="128" rx="6.5" fill="#ffffff" fill-opacity="0.48" />
+    </g>
+    <rect x="32" y="274" width="128" height="238" rx="34" fill="none" stroke="#263238" stroke-width="5.5" />
+
+    
+    <rect x="48" y="248" width="96" height="32" rx="10" fill="#b3e5fc" stroke="#263238" stroke-width="5.5" />
+    <rect x="58" y="254" width="18" height="16" rx="5" fill="#ffffff" fill-opacity="0.5" />
+
+    <rect x="38" y="216" width="116" height="38" rx="15" fill="#e0a46d" stroke="#263238" stroke-width="5.5" />
+    <rect x="54" y="224" width="84" height="10" rx="5" fill="#ffffff" fill-opacity="0.4" />
+    <line x1="68" y1="242" x2="68" y2="251" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="124" y1="242" x2="124" y2="251" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <line x1="186" y1="375" x2="206" y2="434" stroke="#263238" stroke-width="26" stroke-linecap="round" />
+    <line x1="186" y1="375" x2="206" y2="434" stroke="#546e7a" stroke-width="15" stroke-linecap="round" />
+    <line x1="183" y1="382" x2="198" y2="426" stroke="#ffffff" stroke-opacity="0.38" stroke-width="5" stroke-linecap="round" />
+
+    
+    <circle cx="170" cy="336" r="42" fill="#ff8a65" stroke="#263238" stroke-width="5.5" />
+    <path d="M 142,312 A 36,36 0 0,1 168,298" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5.5" stroke-linecap="round" />
+
+    <circle cx="170" cy="336" r="32" fill="#e8f8ff" />
+    <g clip-path="url(#lensClip)">
+      <path d="M 134,348 Q 154,338 172,346 T 208,342 L 208,376 L 134,376 Z" fill="#915e3d" stroke="#263238" stroke-width="4" />
+      <circle cx="152" cy="358" r="5" fill="#6e432a" />
+      <circle cx="188" cy="358" r="6" fill="#6e432a" />
+      
+      <path d="M 157,313 Q 149,325 149,330 A 8,8 0 0,0 165,330 Q 165,325 157,313 Z" fill="#29b6f6" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <circle cx="182" cy="324" r="6.5" fill="#8bc34a" stroke="#263238" stroke-width="3.5" />
+      <circle cx="175" cy="341" r="5.5" fill="#ffd54f" stroke="#263238" stroke-width="3.5" />
+      
+      <path d="M 146,321 Q 152,310 166,309" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" />
+    </g>
+    <circle cx="170" cy="336" r="32" fill="none" stroke="#263238" stroke-width="5" />
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    <path d="M 242,344 L 258,344 L 258,334 L 278,354 L 258,374 L 258,364 L 242,364 Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+    <path d="M 242,344 L 258,344 L 258,334 L 278,354 L 258,374 L 258,364 L 242,364 Z" fill="#ffd54f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round">
+      <rect x="296" y="142" width="446" height="374" rx="32" />
+      <rect x="460" y="122" width="118" height="38" rx="16" />
+    </g>
+
+    
+    <rect x="296" y="142" width="446" height="374" rx="32" fill="#fffdf7" stroke="#263238" stroke-width="5.5" />
+
+    
+    <rect x="400" y="212" width="94" height="284" rx="16" fill="#ffebee" />
+    <rect x="502" y="212" width="120" height="284" rx="16" fill="#e8f5e9" />
+    <rect x="630" y="212" width="94" height="284" rx="16" fill="#fff3e0" />
+
+    
+    <rect x="460" y="122" width="118" height="38" rx="16" fill="#90a4ae" stroke="#263238" stroke-width="5.5" />
+    <rect x="478" y="130" width="82" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.45" />
+    <circle cx="519" cy="142" r="5" fill="#263238" />
+
+    
+    <g>
+      <rect x="399" y="176" width="96" height="52" rx="26" fill="#ff9e9e" stroke="#263238" stroke-width="5" />
+      <rect x="415" y="183" width="64" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.42" />
+      <text x="447" y="212" text-anchor="middle" font-family="&#39;PingFang TC&#39;,&#39;Noto Sans TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-size="28" font-weight="800" fill="#263238">太少</text>
+
+      <rect x="503" y="176" width="118" height="52" rx="26" fill="#78d66b" stroke="#263238" stroke-width="5" />
+      <rect x="521" y="183" width="82" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.42" />
+      <text x="562" y="212" text-anchor="middle" font-family="&#39;PingFang TC&#39;,&#39;Noto Sans TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-size="28" font-weight="800" fill="#263238">剛剛好</text>
+
+      <rect x="629" y="176" width="96" height="52" rx="26" fill="#ffbe76" stroke="#263238" stroke-width="5" />
+      <rect x="645" y="183" width="64" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.42" />
+      <text x="677" y="212" text-anchor="middle" font-family="&#39;PingFang TC&#39;,&#39;Noto Sans TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-size="28" font-weight="800" fill="#263238">太多</text>
+    </g>
+
+    
+    <g>
+      
+      <path d="M 349,296 L 349,278" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 349,282 Q 332,276 333,262 Q 348,262 349,282 Z" fill="#8bc34a" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <path d="M 349,282 Q 366,276 365,262 Q 350,262 349,282 Z" fill="#66bb6a" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <circle cx="349" cy="297" r="9.5" fill="#ffb74d" stroke="#263238" stroke-width="4.5" />
+      <text x="349" y="342" text-anchor="middle" font-family="&#39;PingFang TC&#39;,&#39;Noto Sans TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-size="28" font-weight="800" fill="#263238">養分</text>
+
+      
+      <g clip-path="url(#barClip1)">
+        <rect x="396" y="292" width="102" height="50" fill="#ff9e9e" />
+        <rect x="498" y="292" width="128" height="50" fill="#78d66b" />
+        <rect x="626" y="292" width="102" height="50" fill="#ffbe76" />
+        <rect x="406" y="299" width="312" height="10" rx="5" fill="#ffffff" fill-opacity="0.42" />
+        <line x1="498" y1="292" x2="498" y2="342" stroke="#263238" stroke-width="5" />
+        <line x1="626" y1="292" x2="626" y2="342" stroke="#263238" stroke-width="5" />
+      </g>
+      <rect x="396" y="292" width="332" height="50" rx="25" fill="none" stroke="#263238" stroke-width="5.5" />
+
+      
+      <path d="M 432,246 L 462,246 Q 469,246 469,253 L 469,263 Q 469,269 462,269 L 457,269 L 447,286 L 437,269 L 432,269 Q 425,269 425,263 L 425,253 Q 425,246 432,246 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
+      <path d="M 432,246 L 462,246 Q 469,246 469,253 L 469,263 Q 469,269 462,269 L 457,269 L 447,286 L 437,269 L 432,269 Q 425,269 425,263 L 425,253 Q 425,246 432,246 Z" fill="#ef5350" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <rect x="434" y="252" width="26" height="6" rx="3" fill="#ffffff" fill-opacity="0.45" />
+      <circle cx="447" cy="317" r="12" fill="#ffffff" stroke="#263238" stroke-width="5" />
+      <circle cx="447" cy="317" r="5.5" fill="#ef5350" />
+    </g>
+
+    
+    <line x1="318" y1="368" x2="722" y2="368" stroke="#cfd8dc" stroke-width="4.5" stroke-dasharray="10 10" stroke-linecap="round" />
+
+    
+    <g>
+      
+      <path d="M 349,396 Q 331,419 331,428 A 18,18 0 0,0 367,428 Q 367,419 349,396 Z" fill="#4fc3f7" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <path d="M 342,418 Q 338,425 341,431" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="4.5" stroke-linecap="round" />
+      <text x="349" y="478" text-anchor="middle" font-family="&#39;PingFang TC&#39;,&#39;Noto Sans TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-size="28" font-weight="800" fill="#263238">水</text>
+
+      
+      <g clip-path="url(#barClip2)">
+        <rect x="396" y="428" width="102" height="50" fill="#ff9e9e" />
+        <rect x="498" y="428" width="128" height="50" fill="#78d66b" />
+        <rect x="626" y="428" width="102" height="50" fill="#ffbe76" />
+        <rect x="406" y="435" width="312" height="10" rx="5" fill="#ffffff" fill-opacity="0.42" />
+        <line x1="498" y1="428" x2="498" y2="478" stroke="#263238" stroke-width="5" />
+        <line x1="626" y1="428" x2="626" y2="478" stroke="#263238" stroke-width="5" />
+      </g>
+      <rect x="396" y="428" width="332" height="50" rx="25" fill="none" stroke="#263238" stroke-width="5.5" />
+
+      
+      <path d="M 547,382 L 577,382 Q 584,382 584,389 L 584,399 Q 584,405 577,405 L 572,405 L 562,422 L 552,405 L 547,405 Q 540,405 540,399 L 540,389 Q 540,382 547,382 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
+      <path d="M 547,382 L 577,382 Q 584,382 584,389 L 584,399 Q 584,405 577,405 L 572,405 L 562,422 L 552,405 L 547,405 Q 540,405 540,399 L 540,389 Q 540,382 547,382 Z" fill="#43a047" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <rect x="549" y="388" width="26" height="6" rx="3" fill="#ffffff" fill-opacity="0.45" />
+      <circle cx="562" cy="453" r="12" fill="#ffffff" stroke="#263238" stroke-width="5" />
+      <circle cx="562" cy="453" r="5.5" fill="#43a047" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    <path d="M 756,334 L 770,334 L 770,324 L 788,344 L 770,364 L 770,354 L 756,354 Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+    <path d="M 756,334 L 770,334 L 770,324 L 788,344 L 770,364 L 770,354 L 756,354 Z" fill="#ffd54f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    <path d="M 845,305 C 883,186 968,174 1021,226 L 1032,215 L 1039,260 L 994,253 L 1005,242 C 960,198 896,214 863,317 Z" fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" />
+    <path d="M 845,305 C 883,186 968,174 1021,226 L 1032,215 L 1039,260 L 994,253 L 1005,242 C 960,198 896,214 863,317 Z" fill="#ffab40" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 858,285 C 890,202 958,191 1005,227" fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 798,518 Q 806,480 850,480 Q 894,480 902,518 Z" />
+      <path d="M 842,492 Q 839,432 848,370 Q 854,362 862,370 Q 855,432 858,492 Z" />
+      <path d="M 844,442 Q 816,422 806,456 Q 822,448 846,456 Z" />
+      <path d="M 854,446 Q 880,428 892,458 Q 874,452 854,462 Z" />
+      <path d="M 847,406 Q 826,388 814,414 Q 830,410 848,418 Z" />
+      <path d="M 851,368 Q 838,348 830,356 Q 836,368 852,374 Z" />
+      <path d="M 856,368 Q 862,344 876,352 Q 872,366 856,374 Z" />
+      <ellipse cx="858" cy="406" rx="18" ry="26" transform="rotate(12 858 406)" />
+    </g>
+
+    
+    <path d="M 851,368 Q 838,348 830,356 Q 836,368 852,374 Z" fill="#cfa348" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 856,368 Q 862,344 876,352 Q 872,366 856,374 Z" fill="#cfa348" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+    
+    <path d="M 844,442 Q 816,422 806,456 Q 822,448 846,456 Z" fill="#e4c44f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 854,446 Q 880,428 892,458 Q 874,452 854,462 Z" fill="#e4c44f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 847,406 Q 826,388 814,414 Q 830,410 848,418 Z" fill="#ebd06b" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+    
+    <path d="M 842,492 Q 839,432 848,370 Q 854,362 862,370 Q 855,432 858,492 Z" fill="#d9b543" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+    
+    <g transform="rotate(12 858 406)">
+      <ellipse cx="858" cy="406" rx="18" ry="26" fill="#f6e28b" stroke="#263238" stroke-width="5" />
+      <path d="M 846,392 Q 849,384 855,384" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4.5" stroke-linecap="round" />
+      <circle cx="851" cy="402" r="4.2" fill="#263238" />
+      <circle cx="865" cy="402" r="4.2" fill="#263238" />
+      <path d="M 852,416 Q 858,410 864,416" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 798,518 Q 806,480 850,480 Q 894,480 902,518 Z" fill="#9e6c45" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 822,490 Q 842,485 860,488" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round" />
+
+    
+    <circle cx="828" cy="495" r="5.5" fill="#ffd54f" stroke="#263238" stroke-width="3.5" />
+    <circle cx="848" cy="500" r="6" fill="#a5d6a7" stroke="#263238" stroke-width="3.5" />
+    <circle cx="868" cy="494" r="5.5" fill="#fff59d" stroke="#263238" stroke-width="3.5" />
+    <circle cx="882" cy="502" r="5.5" fill="#ffd54f" stroke="#263238" stroke-width="3.5" />
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="962" cy="336" rx="34" ry="28" />
+      <ellipse cx="962" cy="352" rx="52" ry="13" />
+      <ellipse cx="962" cy="378" rx="37" ry="33" />
+      <rect x="932" y="410" width="60" height="78" rx="22" />
+      <rect x="930" y="486" width="28" height="32" rx="12" />
+      <rect x="966" y="486" width="28" height="32" rx="12" />
+      <path d="M 988,426 Q 1008,434 1004,458" fill="none" stroke-width="34" />
+      <path d="M 936,428 Q 920,446 910,452" fill="none" stroke-width="34" />
+      <rect x="901" y="428" width="34" height="40" rx="8" transform="rotate(-52 918 448)" />
+    </g>
+
+    
+    <rect x="932" y="484" width="26" height="32" rx="11" fill="#6d4c41" stroke="#263238" stroke-width="5" />
+    <rect x="966" y="484" width="26" height="32" rx="11" fill="#6d4c41" stroke="#263238" stroke-width="5" />
+
+    
+    <path d="M 988,426 Q 1007,434 1004,456" fill="none" stroke="#263238" stroke-width="26" stroke-linecap="round" />
+    <path d="M 988,426 Q 1007,434 1004,456" fill="none" stroke="#fff3e0" stroke-width="16" stroke-linecap="round" />
+    <circle cx="1003" cy="458" r="10" fill="#ffe0bd" stroke="#263238" stroke-width="5" />
+
+    
+    <rect x="932" y="410" width="60" height="78" rx="22" fill="#fff3e0" stroke="#263238" stroke-width="5.5" />
+    <path d="M 932,442 Q 932,488 954,488 L 970,488 Q 992,488 992,442 Z" fill="#5c8ab8" stroke="#263238" stroke-width="5" />
+    <rect x="942" y="414" width="12" height="34" rx="4" fill="#5c8ab8" stroke="#263238" stroke-width="4.5" />
+    <rect x="970" y="414" width="12" height="34" rx="4" fill="#5c8ab8" stroke="#263238" stroke-width="4.5" />
+    <circle cx="948" cy="442" r="5" fill="#ffd54f" stroke="#263238" stroke-width="3.5" />
+    <circle cx="976" cy="442" r="5" fill="#ffd54f" stroke="#263238" stroke-width="3.5" />
+    <path d="M 942,462 L 942,478" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+    
+    <path d="M 944,412 L 980,412 L 962,432 Z" fill="#ef5350" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+
+    
+    <circle cx="998" cy="380" r="10" fill="#ffe0bd" stroke="#263238" stroke-width="5" />
+    <ellipse cx="962" cy="378" rx="37" ry="33" fill="#ffe0bd" stroke="#263238" stroke-width="5.5" />
+    
+    <path d="M 929,362 Q 946,356 958,366 Q 974,354 994,364 L 990,348 L 932,348 Z" fill="#6d4c41" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <circle cx="945" cy="379" r="6.5" fill="#263238" />
+    <circle cx="943" cy="376.5" r="2.3" fill="#ffffff" />
+    <circle cx="973" cy="379" r="6.5" fill="#263238" />
+    <circle cx="971" cy="376.5" r="2.3" fill="#ffffff" />
+    <ellipse cx="933" cy="390" rx="7.5" ry="4.5" fill="#f48fb1" fill-opacity="0.75" />
+    <ellipse cx="984" cy="390" rx="7.5" ry="4.5" fill="#f48fb1" fill-opacity="0.75" />
+    <path d="M 951,391 Q 958,399 966,391" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <ellipse cx="962" cy="352" rx="52" ry="13" fill="#f7cb5d" stroke="#263238" stroke-width="5.5" />
+    <path d="M 928,350 A 34,34 0 0,1 996,350 Z" fill="#f7cb5d" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 930,342 Q 962,334 994,342 L 996,350 Q 962,342 928,350 Z" fill="#ef5350" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 940,330 Q 952,320 968,320" fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="5.5" stroke-linecap="round" />
+
+    
+    <g transform="rotate(-52 918 448)">
+      <rect x="901" y="428" width="34" height="40" rx="8" fill="#d99a6c" stroke="#263238" stroke-width="5" />
+      <ellipse cx="918" cy="431" rx="13" ry="5" fill="#6d4c41" stroke="#263238" stroke-width="4" />
+      <path d="M 918,458 Q 910,450 912,442 Q 924,444 923,454 Z" fill="#66bb6a" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      <line x1="907" y1="440" x2="907" y2="458" stroke="#ffffff" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 936,428 Q 925,442 918,450" fill="none" stroke="#263238" stroke-width="24" stroke-linecap="round" />
+    <path d="M 936,428 Q 925,442 918,450" fill="none" stroke="#fff3e0" stroke-width="14" stroke-linecap="round" />
+    <circle cx="917" cy="452" r="9.5" fill="#ffe0bd" stroke="#263238" stroke-width="5" />
+
+    
+    <g stroke="#263238" stroke-width="3.5">
+      <circle cx="890" cy="444" r="5.5" fill="#ffd54f" />
+      <circle cx="878" cy="456" r="6" fill="#a5d6a7" />
+      <circle cx="888" cy="466" r="5.5" fill="#fff59d" />
+      <circle cx="866" cy="472" r="5.5" fill="#ffd54f" />
+      <circle cx="876" cy="480" r="5.5" fill="#a5d6a7" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    <line x1="916" y1="548" x2="884" y2="492" stroke="#263238" stroke-width="4.5" stroke-dasharray="6 8" stroke-linecap="round" />
+    <rect x="878" y="549" width="108" height="50" rx="25" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+    <rect x="878" y="549" width="108" height="50" rx="25" fill="#f5d093" stroke="#263238" stroke-width="5" />
+    <rect x="896" y="556" width="72" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.45" />
+    <text x="932" y="584" text-anchor="middle" font-family="&#39;PingFang TC&#39;,&#39;Noto Sans TC&#39;,&#39;Microsoft JhengHei&#39;,&#39;Heiti TC&#39;,sans-serif" font-size="28" font-weight="800" fill="#263238">肥料</text>
+  </g>
+
+  
+  <g filter="url(#stickerShadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 1040,518 Q 1048,478 1100,478 Q 1152,478 1160,518 Z" />
+      <path d="M 1086,492 L 1090,264 Q 1100,252 1110,264 L 1114,492 Z" />
+      <path d="M 1094,264 Q 1074,234 1082,226 Q 1090,224 1098,256 Z" />
+      <path d="M 1094,258 Q 1094,212 1100,212 Q 1106,212 1106,258 Z" />
+      <path d="M 1102,256 Q 1110,224 1118,226 Q 1126,234 1106,264 Z" />
+      <path d="M 1088,452 Q 1046,434 1028,386 Q 1058,402 1089,432 Z" />
+      <path d="M 1112,450 Q 1154,432 1172,384 Q 1142,400 1111,430 Z" />
+      <path d="M 1089,374 Q 1046,356 1034,308 Q 1064,324 1090,352 Z" />
+      <path d="M 1111,372 Q 1154,354 1166,306 Q 1136,322 1110,350 Z" />
+      <path d="M 1091,308 Q 1072,296 1066,274 Q 1082,282 1092,296 Z" />
+      <path d="M 1109,306 Q 1128,294 1134,272 Q 1118,280 1108,294 Z" />
+      <ellipse cx="1100" cy="368" rx="30" ry="48" />
+    </g>
+
+    
+    <path d="M 1094,264 Q 1074,234 1082,226 Q 1090,224 1098,256 Z" fill="#ffd54f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 1094,258 Q 1094,212 1100,212 Q 1106,212 1106,258 Z" fill="#ffd54f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 1102,256 Q 1110,224 1118,226 Q 1126,234 1106,264 Z" fill="#ffd54f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+    
+    <path d="M 1088,452 Q 1046,434 1028,386 Q 1058,402 1089,432 Z" fill="#4caf50" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 1082,438 Q 1054,424 1040,400" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+
+    <path d="M 1112,450 Q 1154,432 1172,384 Q 1142,400 1111,430 Z" fill="#4caf50" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 1118,436 Q 1146,422 1160,398" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+
+    <path d="M 1089,374 Q 1046,356 1034,308 Q 1064,324 1090,352 Z" fill="#66bb6a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 1111,372 Q 1154,354 1166,306 Q 1136,322 1110,350 Z" fill="#66bb6a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+    <path d="M 1091,308 Q 1072,296 1066,274 Q 1082,282 1092,296 Z" fill="#66bb6a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 1109,306 Q 1128,294 1134,272 Q 1118,280 1108,294 Z" fill="#66bb6a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+    
+    <path d="M 1086,492 L 1090,264 Q 1100,252 1110,264 L 1114,492 Z" fill="#43a047" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <ellipse cx="1100" cy="368" rx="30" ry="48" fill="#ffd54f" stroke="#263238" stroke-width="5.5" />
+    
+    <g fill="#f5a623">
+      <circle cx="1084" cy="338" r="3.5" />
+      <circle cx="1096" cy="333" r="3.5" />
+      <circle cx="1108" cy="333" r="3.5" />
+      <circle cx="1118" cy="340" r="3.5" />
+      <circle cx="1080" cy="390" r="3.5" />
+      <circle cx="1120" cy="390" r="3.5" />
+    </g>
+    
+    <path d="M 1081,354 Q 1080,336 1091,329" fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="5.5" stroke-linecap="round" />
+
+    
+    <circle cx="1089" cy="358" r="6" fill="#263238" />
+    <circle cx="1087" cy="355.8" r="2.2" fill="#ffffff" />
+    <circle cx="1111" cy="358" r="6" fill="#263238" />
+    <circle cx="1109" cy="355.8" r="2.2" fill="#ffffff" />
+    <ellipse cx="1078" cy="370" rx="7" ry="4.5" fill="#f48fb1" fill-opacity="0.78" />
+    <ellipse cx="1122" cy="370" rx="7" ry="4.5" fill="#f48fb1" fill-opacity="0.78" />
+    <path d="M 1089,372 Q 1100,386 1111,372" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <path d="M 1070,388 Q 1080,418 1100,420 Q 1094,398 1074,380 Z" fill="#66bb6a" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 1130,388 Q 1120,418 1100,420 Q 1106,398 1126,380 Z" fill="#4caf50" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+    
+    <path d="M 1040,518 Q 1048,478 1100,478 Q 1152,478 1160,518 Z" fill="#8d5b3c" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 1068,489 Q 1090,484 1112,487" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round" />
+  </g>
+</svg>

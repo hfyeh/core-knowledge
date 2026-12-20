@@ -1,0 +1,571 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-label="大樹和藤蔓改變了陽光：左半邊高大的樹冠擋住陽光形成陰影，草黃下垂，照到陽光的小花盛開；右半邊藤蔓爬上木樁並朝向太陽展開大葉子，下方灌木照不到光變暗。">
+  <defs>
+    
+    <filter id="drop-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+      <feOffset in="blur" dx="0" dy="5" result="offset" />
+      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.15
+                0 0 0 0 0.20
+                0 0 0 0 0.22
+                0 0 0 0.22 0" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="drop-shadow-sm" x="-30%" y="-45%" width="160%" height="205%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur" />
+      <feOffset in="blur" dx="0" dy="4" result="offset" />
+      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.15
+                0 0 0 0 0.20
+                0 0 0 0 0.22
+                0 0 0 0.22 0" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <marker id="ray-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="2.8" markerHeight="2.8" orient="auto">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#e3a600" stroke="#e3a600" stroke-width="1" stroke-linejoin="round" />
+    </marker>
+
+    
+    <circle id="sun-body" cx="600" cy="86" r="44" />
+
+    <path id="tree-trunk-shape" d="M 248 310 L 246 472 Q 244 498 220 512 Q 206 520 218 525 L 322 525 Q 334 520 320 512 Q 296 498 294 472 L 292 310 Z" />
+
+    <path id="tree-crown-shape" d="M 206 178 Q 268 96 332 162 Q 418 138 402 224 Q 454 278 388 326 Q 336 376 272 342 Q 210 374 162 328 Q 98 290 132 224 Q 118 146 206 178 Z" />
+
+    <clipPath id="crown-clip">
+      <use href="#tree-crown-shape" />
+    </clipPath>
+
+    <path id="shrub-shape" d="M 868 520 Q 842 460 886 426 Q 916 376 968 398 Q 1018 370 1048 424 Q 1096 456 1070 520 Q 968 532 868 520 Z" />
+
+    <clipPath id="shrub-clip">
+      <use href="#shrub-shape" />
+    </clipPath>
+
+    <rect id="stake-shape" x="741" y="218" width="28" height="306" rx="14" ry="14" />
+
+    
+    <path id="vine-front-1" d="M 732 520 Q 758 492 780 468" />
+    <path id="vine-back-1" d="M 780 468 Q 756 446 732 426" />
+    <path id="vine-front-2" d="M 732 426 Q 758 398 780 374" />
+    <path id="vine-back-2" d="M 780 374 Q 756 352 732 332" />
+    <path id="vine-front-3" d="M 732 332 Q 758 302 778 274" />
+    <path id="vine-back-3" d="M 778 274 Q 758 256 734 238" />
+    <path id="vine-front-4" d="M 734 238 Q 740 222 750 212" />
+
+    
+    <path id="vine-arch-stem" d="M 750 212 C 792 198 860 220 940 236 C 990 246 1040 260 1072 288" />
+    <path id="vine-tip-stem" d="M 750 212 Q 730 192 710 176" />
+    <path id="vine-tendril" d="M 728 190 C 718 164 692 178 699 194 C 703 202 712 198 710 190" />
+
+    
+    <path id="big-leaf" d="M -48 0 C -44 -34 10 -40 50 0 C 10 40 -44 34 -48 0 Z" />
+    <clipPath id="leaf-clip">
+      <use href="#big-leaf" />
+    </clipPath>
+
+    
+    <g id="vine-leaf-sun">
+      <use href="#big-leaf" fill="#52c946" />
+      <g clip-path="url(#leaf-clip)">
+        <ellipse cx="-2" cy="-22" rx="48" ry="20" fill="#82eb57" />
+      </g>
+      <ellipse cx="-14" cy="-14" rx="16" ry="6" transform="rotate(-12 -14 -14)" fill="#ffffff" fill-opacity="0.34" />
+      <path d="M -38 0 Q 2 -5 36 0" fill="none" stroke="#2c7a2d" stroke-width="4" stroke-linecap="round" />
+      <use href="#big-leaf" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="vine-leaf-mid">
+      <use href="#big-leaf" fill="#3da838" />
+      <g clip-path="url(#leaf-clip)">
+        <ellipse cx="-2" cy="-22" rx="48" ry="18" fill="#57c44b" />
+      </g>
+      <path d="M -38 0 Q 2 -5 36 0" fill="none" stroke="#236124" stroke-width="4" stroke-linecap="round" />
+      <use href="#big-leaf" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+
+    
+    <rect id="pill-shadow" x="145" y="565" width="140" height="54" rx="27" ry="27" />
+    <rect id="pill-vine" x="852" y="80" width="256" height="56" rx="28" ry="28" />
+    <rect id="pill-dark" x="874" y="565" width="188" height="54" rx="27" ry="27" />
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="650" fill="#e3f4fb" />
+
+  
+  <circle cx="600" cy="86" r="88" fill="#fff6d8" />
+  <circle cx="600" cy="86" r="68" fill="#ffeca3" />
+
+  
+  <path d="M 0 442 Q 180 398 370 438 Q 520 468 680 432 Q 920 385 1200 440 L 1200 500 L 0 500 Z" fill="#c7eaa6" />
+
+  
+  <path d="M 0 472 Q 300 456 600 470 Q 900 482 1200 468 L 1200 650 L 0 650 Z" fill="#a5dc6e" />
+  
+  <rect x="0" y="556" width="1200" height="94" fill="#92ce5a" />
+
+  
+  <line x1="600" y1="168" x2="600" y2="626" stroke="#8ab4c7" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round" />
+
+  
+  
+  <polygon points="122,300 400,310 386,526 52,526" fill="#263238" fill-opacity="0.13" />
+  
+  <ellipse cx="218" cy="526" rx="174" ry="44" fill="#2e4b42" fill-opacity="0.78" />
+  
+  <ellipse cx="494" cy="525" rx="90" ry="27" fill="#d3f296" />
+
+  
+  <polygon points="712,324 1084,312 1134,524 816,524" fill="#263238" fill-opacity="0.15" />
+  
+  <ellipse cx="975" cy="522" rx="160" ry="42" fill="#2e4b42" fill-opacity="0.78" />
+
+  
+  
+  <polygon points="562,126 594,132 582,524 404,524" fill="#ffe680" fill-opacity="0.28" />
+  <polygon points="642,102 664,88 1068,256 710,188" fill="#ffe680" fill-opacity="0.24" />
+
+  
+  <g stroke="#e3a600" stroke-width="7" stroke-linecap="round" fill="none">
+    <line x1="543" y1="110" x2="380" y2="178" marker-end="url(#ray-arrow)" />
+    <line x1="551" y1="124" x2="412" y2="232" marker-end="url(#ray-arrow)" />
+    <line x1="561" y1="134" x2="424" y2="298" marker-end="url(#ray-arrow)" />
+
+    
+    <line x1="573" y1="142" x2="438" y2="412" marker-end="url(#ray-arrow)" />
+    <line x1="580" y1="145" x2="500" y2="378" marker-end="url(#ray-arrow)" />
+    <line x1="591" y1="147" x2="552" y2="418" marker-end="url(#ray-arrow)" />
+
+    
+    <line x1="646" y1="126" x2="700" y2="170" marker-end="url(#ray-arrow)" />
+    <line x1="652" y1="120" x2="786" y2="206" marker-end="url(#ray-arrow)" />
+    <line x1="656" y1="112" x2="866" y2="212" marker-end="url(#ray-arrow)" />
+    <line x1="657" y1="108" x2="950" y2="222" marker-end="url(#ray-arrow)" />
+    <line x1="658" y1="106" x2="1032" y2="244" marker-end="url(#ray-arrow)" />
+  </g>
+
+  
+  <g filter="url(#drop-shadow)">
+    
+    <g stroke="#ffffff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff">
+      <rect x="530" y="79" width="16" height="14" rx="7" />
+      <rect x="654" y="79" width="16" height="14" rx="7" />
+      <rect x="593" y="18" width="14" height="16" rx="7" />
+      <rect x="546" y="34" width="14" height="16" rx="7" transform="rotate(-45 553 42)" />
+      <rect x="640" y="34" width="14" height="16" rx="7" transform="rotate(45 647 42)" />
+      <use href="#sun-body" />
+    </g>
+
+    
+    <g fill="#ffca28" stroke="#263238" stroke-width="5" stroke-linejoin="round">
+      <rect x="530" y="79" width="16" height="14" rx="7" />
+      <rect x="654" y="79" width="16" height="14" rx="7" />
+      <rect x="593" y="18" width="14" height="16" rx="7" />
+      <rect x="546" y="34" width="14" height="16" rx="7" transform="rotate(-45 553 42)" />
+      <rect x="640" y="34" width="14" height="16" rx="7" transform="rotate(45 647 42)" />
+    </g>
+
+    
+    <use href="#sun-body" fill="#ffd426" />
+    <path d="M 568 72 A 34 34 0 0 1 604 49" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-opacity="0.48" />
+    <use href="#sun-body" fill="none" stroke="#263238" stroke-width="6" />
+
+    
+    <circle cx="582" cy="80" r="6" fill="#263238" />
+    <circle cx="618" cy="80" r="6" fill="#263238" />
+    <circle cx="584" cy="78" r="2.2" fill="#ffffff" />
+    <circle cx="620" cy="78" r="2.2" fill="#ffffff" />
+    <ellipse cx="568" cy="92" rx="7.5" ry="4.5" fill="#ff9985" fill-opacity="0.72" />
+    <ellipse cx="632" cy="92" rx="7.5" ry="4.5" fill="#ff9985" fill-opacity="0.72" />
+    <path d="M 588 96 Q 600 109 612 96" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#drop-shadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#tree-trunk-shape" />
+      <use href="#tree-crown-shape" />
+    </g>
+
+    
+    <use href="#tree-trunk-shape" fill="#9b6b43" />
+    <path d="M 262 332 Q 258 415 256 490" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-opacity="0.18" />
+    <path d="M 282 370 Q 286 435 284 495" fill="none" stroke="#754c2a" stroke-width="4.5" stroke-linecap="round" />
+    <ellipse cx="268" cy="436" rx="9" ry="12" fill="#704827" stroke="#263238" stroke-width="4" />
+    <use href="#tree-trunk-shape" fill="none" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+
+    
+    <use href="#tree-crown-shape" fill="#3b9c4e" />
+    <g clip-path="url(#crown-clip)">
+      
+      <path d="M 85 245 Q 150 328 270 318 Q 368 310 422 270 L 460 390 L 85 390 Z" fill="#2d7d3d" />
+      
+      <ellipse cx="322" cy="176" rx="112" ry="72" fill="#64c856" />
+      
+      <ellipse cx="328" cy="164" rx="44" ry="16" transform="rotate(14 328 164)" fill="#ffffff" fill-opacity="0.30" />
+      
+      <path d="M 185 268 Q 214 294 248 274" fill="none" stroke="#246631" stroke-width="5" stroke-linecap="round" />
+      <path d="M 294 260 Q 326 286 356 266" fill="none" stroke="#246631" stroke-width="5" stroke-linecap="round" />
+      <path d="M 228 214 Q 254 234 282 216" fill="none" stroke="#318a43" stroke-width="5" stroke-linecap="round" />
+    </g>
+    <use href="#tree-crown-shape" fill="none" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  <g filter="url(#drop-shadow-sm)">
+    <g stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 102 524 Q 90 478 68 498" />
+      <path d="M 102 524 Q 108 468 134 494" />
+      <path d="M 102 524 Q 118 492 128 514" />
+    </g>
+    <g stroke="#263238" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 102 524 Q 90 478 68 498" />
+      <path d="M 102 524 Q 108 468 134 494" />
+      <path d="M 102 524 Q 118 492 128 514" />
+    </g>
+    <g stroke="#cbb840" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 102 524 Q 90 478 68 498" />
+      <path d="M 102 524 Q 108 468 134 494" />
+      <path d="M 102 524 Q 118 492 128 514" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#drop-shadow-sm)">
+    <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+      <path d="M 174 536 Q 172 512 172 494" />
+      <path d="M 172 486 C 148 476 132 504 142 522 C 154 514 162 500 172 492 Z" />
+      <path d="M 172 486 C 196 476 212 504 202 522 C 190 514 182 500 172 492 Z" />
+      <ellipse cx="172" cy="488" rx="16" ry="15" />
+    </g>
+    
+    <path d="M 174 536 Q 172 512 172 494" fill="none" stroke="#263238" stroke-width="14" stroke-linecap="round" />
+    <path d="M 174 536 Q 172 512 172 494" fill="none" stroke="#c7b53c" stroke-width="6" stroke-linecap="round" />
+    
+    <path d="M 172 486 C 148 476 132 504 142 522 C 154 514 162 500 172 492 Z" fill="#d8c647" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 172 486 C 196 476 212 504 202 522 C 190 514 182 500 172 492 Z" fill="#cbb83f" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <ellipse cx="172" cy="488" rx="16" ry="15" fill="#d8c647" />
+    <ellipse cx="166" cy="480" rx="6" ry="3" fill="#ffffff" fill-opacity="0.32" />
+    <ellipse cx="172" cy="488" rx="16" ry="15" fill="none" stroke="#263238" stroke-width="4.5" />
+    
+    <circle cx="166" cy="486" r="3.6" fill="#edf2df" stroke="#263238" stroke-width="1.8" />
+    <circle cx="178" cy="486" r="3.6" fill="#edf2df" stroke="#263238" stroke-width="1.8" />
+    <circle cx="166" cy="487" r="1.7" fill="#263238" />
+    <circle cx="178" cy="487" r="1.7" fill="#263238" />
+    <path d="M 162 484 Q 166 482 170 485" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round" />
+    <path d="M 182 484 Q 178 482 174 485" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round" />
+    <path d="M 168 496 Q 172 492 176 496" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#drop-shadow-sm)">
+    <g stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 342 526 Q 332 484 316 502" />
+      <path d="M 342 526 Q 350 472 372 496" />
+      <path d="M 342 526 Q 358 498 366 516" />
+    </g>
+    <g stroke="#263238" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 342 526 Q 332 484 316 502" />
+      <path d="M 342 526 Q 350 472 372 496" />
+      <path d="M 342 526 Q 358 498 366 516" />
+    </g>
+    <g stroke="#c4b23c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 342 526 Q 332 484 316 502" />
+      <path d="M 342 526 Q 350 472 372 496" />
+      <path d="M 342 526 Q 358 498 366 516" />
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#drop-shadow-sm)">
+    <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+      <line x1="438" y1="524" x2="438" y2="466" />
+      <path d="M 438 510 C 424 504 416 492 422 486 C 430 486 436 498 438 510 Z" />
+      <path d="M 438 504 C 452 498 460 486 454 480 C 446 480 440 492 438 504 Z" />
+      <circle cx="438" cy="445" r="13" />
+      <circle cx="454" cy="457" r="13" />
+      <circle cx="448" cy="476" r="13" />
+      <circle cx="428" cy="476" r="13" />
+      <circle cx="422" cy="457" r="13" />
+    </g>
+    <line x1="438" y1="524" x2="438" y2="466" stroke="#263238" stroke-width="14" stroke-linecap="round" />
+    <line x1="438" y1="524" x2="438" y2="466" stroke="#47bd51" stroke-width="6" stroke-linecap="round" />
+    <path d="M 438 510 C 424 504 416 492 422 486 C 430 486 436 498 438 510 Z" fill="#52c946" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 438 504 C 452 498 460 486 454 480 C 446 480 440 492 438 504 Z" fill="#52c946" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <g fill="#ff6b8b" stroke="#263238" stroke-width="4.5">
+      <circle cx="438" cy="445" r="13" />
+      <circle cx="454" cy="457" r="13" />
+      <circle cx="448" cy="476" r="13" />
+      <circle cx="428" cy="476" r="13" />
+      <circle cx="422" cy="457" r="13" />
+    </g>
+    
+    <circle cx="438" cy="462" r="18" fill="#ff6b8b" />
+    <ellipse cx="436" cy="439" rx="5" ry="2.5" fill="#ffffff" fill-opacity="0.4" />
+    <circle cx="438" cy="462" r="14" fill="#ffd426" stroke="#263238" stroke-width="4" />
+    <circle cx="433" cy="459" r="2.4" fill="#263238" />
+    <circle cx="443" cy="459" r="2.4" fill="#263238" />
+    <circle cx="434" cy="458" r="0.9" fill="#ffffff" />
+    <circle cx="444" cy="458" r="0.9" fill="#ffffff" />
+    <path d="M 434 466 Q 438 470 442 466" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#drop-shadow-sm)">
+    <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+      <line x1="495" y1="528" x2="495" y2="438" />
+      <path d="M 495 504 C 478 496 468 480 476 472 C 486 474 492 488 495 504 Z" />
+      <path d="M 495 496 C 512 488 522 472 514 464 C 504 466 498 480 495 496 Z" />
+      <circle cx="495" cy="412" r="15" />
+      <circle cx="514" cy="426" r="15" />
+      <circle cx="507" cy="448" r="15" />
+      <circle cx="483" cy="448" r="15" />
+      <circle cx="476" cy="426" r="15" />
+    </g>
+    <line x1="495" y1="528" x2="495" y2="438" stroke="#263238" stroke-width="15" stroke-linecap="round" />
+    <line x1="495" y1="528" x2="495" y2="438" stroke="#47bd51" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M 495 504 C 478 496 468 480 476 472 C 486 474 492 488 495 504 Z" fill="#52c946" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 495 496 C 512 488 522 472 514 464 C 504 466 498 480 495 496 Z" fill="#52c946" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <g fill="#ff9f38" stroke="#263238" stroke-width="4.5">
+      <circle cx="495" cy="412" r="15" />
+      <circle cx="514" cy="426" r="15" />
+      <circle cx="507" cy="448" r="15" />
+      <circle cx="483" cy="448" r="15" />
+      <circle cx="476" cy="426" r="15" />
+    </g>
+    <circle cx="495" cy="432" r="20" fill="#ff9f38" />
+    <ellipse cx="492" cy="405" rx="6" ry="3" fill="#ffffff" fill-opacity="0.4" />
+    <circle cx="495" cy="432" r="16" fill="#ffe055" stroke="#263238" stroke-width="4.5" />
+    <circle cx="489" cy="429" r="2.9" fill="#263238" />
+    <circle cx="501" cy="429" r="2.9" fill="#263238" />
+    <circle cx="490" cy="428" r="1.1" fill="#ffffff" />
+    <circle cx="502" cy="428" r="1.1" fill="#ffffff" />
+    <circle cx="485" cy="436" r="2.6" fill="#ff8877" fill-opacity="0.65" />
+    <circle cx="505" cy="436" r="2.6" fill="#ff8877" fill-opacity="0.65" />
+    <path d="M 490 436 Q 495 441 500 436" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#drop-shadow-sm)">
+    <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+      <line x1="550" y1="524" x2="550" y2="472" />
+      <path d="M 550 510 C 538 504 530 494 536 488 C 542 488 548 498 550 510 Z" />
+      <path d="M 550 506 C 562 500 570 490 564 484 C 558 484 552 494 550 506 Z" />
+      <circle cx="550" cy="452" r="12" />
+      <circle cx="565" cy="463" r="12" />
+      <circle cx="559" cy="480" r="12" />
+      <circle cx="541" cy="480" r="12" />
+      <circle cx="535" cy="463" r="12" />
+    </g>
+    <line x1="550" y1="524" x2="550" y2="472" stroke="#263238" stroke-width="13" stroke-linecap="round" />
+    <line x1="550" y1="524" x2="550" y2="472" stroke="#47bd51" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M 550 510 C 538 504 530 494 536 488 C 542 488 548 498 550 510 Z" fill="#52c946" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 550 506 C 562 500 570 490 564 484 C 558 484 552 494 550 506 Z" fill="#52c946" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <g fill="#ff7b6b" stroke="#263238" stroke-width="4.5">
+      <circle cx="550" cy="452" r="12" />
+      <circle cx="565" cy="463" r="12" />
+      <circle cx="559" cy="480" r="12" />
+      <circle cx="541" cy="480" r="12" />
+      <circle cx="535" cy="463" r="12" />
+    </g>
+    <circle cx="550" cy="468" r="16" fill="#ff7b6b" />
+    <ellipse cx="548" cy="446" rx="4.5" ry="2.2" fill="#ffffff" fill-opacity="0.38" />
+    <circle cx="550" cy="468" r="13" fill="#ffd426" stroke="#263238" stroke-width="4" />
+    <circle cx="545" cy="466" r="2.2" fill="#263238" />
+    <circle cx="555" cy="466" r="2.2" fill="#263238" />
+    <circle cx="546" cy="465" r="0.8" fill="#ffffff" />
+    <circle cx="556" cy="465" r="0.8" fill="#ffffff" />
+    <path d="M 546 472 Q 550 476 554 472" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#drop-shadow)">
+    
+    <use href="#shrub-shape" fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+    
+    <use href="#shrub-shape" fill="#3a574a" />
+    <g clip-path="url(#shrub-clip)">
+      <path d="M 835 466 Q 940 500 1105 452 L 1105 545 L 835 545 Z" fill="#283e34" />
+      <ellipse cx="928" cy="410" rx="46" ry="20" fill="#4e7060" />
+      <ellipse cx="916" cy="408" rx="18" ry="7" fill="#ffffff" fill-opacity="0.12" />
+      
+      <rect x="835" y="365" width="275" height="180" fill="#1e2d28" fill-opacity="0.18" />
+    </g>
+    <use href="#shrub-shape" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <circle cx="950" cy="460" r="9.5" fill="#dfe9e3" stroke="#263238" stroke-width="3.5" />
+    <circle cx="986" cy="460" r="9.5" fill="#dfe9e3" stroke="#263238" stroke-width="3.5" />
+    <circle cx="950" cy="463" r="4.6" fill="#263238" />
+    <circle cx="986" cy="463" r="4.6" fill="#263238" />
+    <circle cx="951.5" cy="461.5" r="1.4" fill="#ffffff" fill-opacity="0.8" />
+    <circle cx="987.5" cy="461.5" r="1.4" fill="#ffffff" fill-opacity="0.8" />
+    
+    <path d="M 938 455 Q 950 448 961 458 L 961 446 L 938 446 Z" fill="#2d453b" />
+    <path d="M 998 455 Q 986 448 975 458 L 975 446 L 998 446 Z" fill="#2d453b" />
+    <path d="M 940 456 Q 950 451 960 458" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 996 456 Q 986 451 976 458" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 957 485 Q 968 475 979 485" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#drop-shadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#stake-shape" stroke-width="22" />
+      <g fill="none" stroke-width="39">
+        <use href="#vine-front-1" />
+        <use href="#vine-back-1" />
+        <use href="#vine-front-2" />
+        <use href="#vine-back-2" />
+        <use href="#vine-front-3" />
+        <use href="#vine-back-3" />
+        <use href="#vine-front-4" />
+        <use href="#vine-arch-stem" />
+        <use href="#vine-tip-stem" />
+      </g>
+      <use href="#vine-tendril" fill="none" stroke-width="26" />
+      
+      <use href="#big-leaf" transform="translate(710,424) scale(-0.55,0.55) rotate(-18)" stroke-width="40" />
+      <use href="#big-leaf" transform="translate(806,378) scale(0.55,0.55) rotate(-14)" stroke-width="40" />
+      
+      <use href="#big-leaf" transform="translate(722,158) scale(-0.42,0.42) rotate(42)" stroke-width="48" />
+      <use href="#big-leaf" transform="translate(692,162) scale(-0.40,0.40) rotate(12)" stroke-width="48" />
+      <circle cx="710" cy="176" r="14" stroke-width="22" />
+      
+      <use href="#big-leaf" transform="translate(748,304) scale(-1.02,1.02) rotate(18)" stroke-width="22" />
+      <use href="#big-leaf" transform="translate(842,290) scale(1.10,1.10) rotate(16)" stroke-width="21" />
+      <use href="#big-leaf" transform="translate(938,298) scale(1.14,1.14) rotate(12)" stroke-width="20" />
+      <use href="#big-leaf" transform="translate(804,244) scale(-1.08,1.08) rotate(-20)" stroke-width="21" />
+      <use href="#big-leaf" transform="translate(888,246) scale(-1.12,1.12) rotate(-10)" stroke-width="20" />
+      <use href="#big-leaf" transform="translate(972,256) scale(1.12,1.12) rotate(-14)" stroke-width="20" />
+      <use href="#big-leaf" transform="translate(1046,282) scale(1.06,1.06) rotate(18)" stroke-width="21" />
+    </g>
+
+    
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#vine-back-1" stroke="#263238" stroke-width="23" />
+      <use href="#vine-back-1" stroke="#3da838" stroke-width="12" />
+      <use href="#vine-back-2" stroke="#263238" stroke-width="23" />
+      <use href="#vine-back-2" stroke="#3da838" stroke-width="12" />
+      <use href="#vine-back-3" stroke="#263238" stroke-width="23" />
+      <use href="#vine-back-3" stroke="#3da838" stroke-width="12" />
+    </g>
+
+    
+    <use href="#stake-shape" fill="#b37a47" />
+    <line x1="749" y1="234" x2="749" y2="508" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-opacity="0.22" />
+    <path d="M 761 254 L 761 360 M 761 388 L 761 482" stroke="#8a582d" stroke-width="3.5" stroke-linecap="round" />
+    <use href="#stake-shape" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <g transform="translate(710,424) scale(-0.55,0.55) rotate(-18)">
+      <use href="#vine-leaf-sun" />
+    </g>
+    <g transform="translate(806,378) scale(0.55,0.55) rotate(-14)">
+      <use href="#vine-leaf-sun" />
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#vine-front-1" stroke="#263238" stroke-width="23" />
+      <use href="#vine-front-1" stroke="#56c443" stroke-width="12" />
+      <use href="#vine-front-2" stroke="#263238" stroke-width="23" />
+      <use href="#vine-front-2" stroke="#56c443" stroke-width="12" />
+      <use href="#vine-front-3" stroke="#263238" stroke-width="23" />
+      <use href="#vine-front-3" stroke="#56c443" stroke-width="12" />
+      <use href="#vine-front-4" stroke="#263238" stroke-width="23" />
+      <use href="#vine-front-4" stroke="#56c443" stroke-width="12" />
+    </g>
+
+    
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#vine-arch-stem" stroke="#263238" stroke-width="23" />
+      <use href="#vine-arch-stem" stroke="#56c443" stroke-width="12" />
+      <use href="#vine-tendril" stroke="#263238" stroke-width="12" />
+      <use href="#vine-tendril" stroke="#7de348" stroke-width="5" />
+      <use href="#vine-tip-stem" stroke="#263238" stroke-width="21" />
+      <use href="#vine-tip-stem" stroke="#7be046" stroke-width="11" />
+    </g>
+
+    
+    <g transform="translate(722,158) scale(-0.42,0.42) rotate(42)">
+      <use href="#vine-leaf-sun" />
+    </g>
+    <g transform="translate(692,162) scale(-0.40,0.40) rotate(12)">
+      <use href="#vine-leaf-sun" />
+    </g>
+    
+    <circle cx="710" cy="176" r="14" fill="#8ce34c" stroke="#263238" stroke-width="5" />
+    <ellipse cx="705" cy="168" rx="4.5" ry="2.2" transform="rotate(-25 705 168)" fill="#ffffff" fill-opacity="0.38" />
+    <circle cx="703" cy="172" r="2.8" fill="#263238" />
+    <circle cx="712" cy="168" r="2.8" fill="#263238" />
+    <circle cx="702" cy="171" r="1" fill="#ffffff" />
+    <circle cx="711" cy="167" r="1" fill="#ffffff" />
+    <path d="M 705 180 Q 711 184 716 177" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <g transform="translate(748,304) scale(-1.02,1.02) rotate(18)">
+      <use href="#vine-leaf-mid" />
+    </g>
+    <g transform="translate(842,290) scale(1.10,1.10) rotate(16)">
+      <use href="#vine-leaf-mid" />
+    </g>
+    <g transform="translate(938,298) scale(1.14,1.14) rotate(12)">
+      <use href="#vine-leaf-mid" />
+    </g>
+
+    
+    <g transform="translate(804,244) scale(-1.08,1.08) rotate(-20)">
+      <use href="#vine-leaf-sun" />
+    </g>
+    <g transform="translate(888,246) scale(-1.12,1.12) rotate(-10)">
+      <use href="#vine-leaf-sun" />
+    </g>
+    <g transform="translate(972,256) scale(1.12,1.12) rotate(-14)">
+      <use href="#vine-leaf-sun" />
+    </g>
+    <g transform="translate(1046,282) scale(1.06,1.06) rotate(18)">
+      <use href="#vine-leaf-sun" />
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#drop-shadow-sm)">
+    <use href="#pill-shadow" fill="#ffffff" stroke="#ffffff" stroke-width="18" />
+    <use href="#pill-shadow" fill="#455a64" />
+    <rect x="159" y="571" width="112" height="14" rx="7" fill="#ffffff" fill-opacity="0.16" />
+    <use href="#pill-shadow" fill="none" stroke="#263238" stroke-width="5" />
+    <text x="215" y="603" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="32" font-weight="700" fill="#ffffff">陰影</text>
+  </g>
+
+  
+  <g filter="url(#drop-shadow-sm)">
+    <use href="#pill-vine" fill="#ffffff" stroke="#ffffff" stroke-width="18" />
+    <use href="#pill-vine" fill="#ffd426" />
+    <rect x="866" y="86" width="228" height="15" rx="7.5" fill="#ffffff" fill-opacity="0.34" />
+    <use href="#pill-vine" fill="none" stroke="#263238" stroke-width="5" />
+    <text x="980" y="119" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">藤蔓爬向陽光</text>
+  </g>
+
+  
+  <g filter="url(#drop-shadow-sm)">
+    <use href="#pill-dark" fill="#ffffff" stroke="#ffffff" stroke-width="18" />
+    <use href="#pill-dark" fill="#455a64" />
+    <rect x="888" y="571" width="160" height="14" rx="7" fill="#ffffff" fill-opacity="0.16" />
+    <use href="#pill-dark" fill="none" stroke="#263238" stroke-width="5" />
+    <text x="968" y="603" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#ffffff">照不到光</text>
+  </g>
+</svg>
