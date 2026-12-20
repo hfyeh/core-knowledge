@@ -57,7 +57,7 @@
 
 | 書籍 / 單元代號 | 單元名稱 | 學生讀本 | 教師手冊 |
 | :--- | :--- | :--- | :--- |
-| `CKSci_G2_U1_PropertiesOfMatter` | 物質的特性 (Properties of Matter) | [學生讀本](Grade%202/CKSci_G2_U1_PropertiesOfMatter_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_U1_PropertiesOfMatter_TG.md) |
+| `CKSci_G2_U1_PropertiesOfMatter` | 物質的特性 (Properties of Matter) | [學生讀本](Grade%202/CKSci_G2_U1_PropertiesOfMatter_SR.md) | [教師手冊](Grade%202/CKSci_G2_U1_PropertiesOfMatter_TG.md) |
 | `CKSci_G2_U2_OrganismsAndTheirHabitats` | 生物及其棲息地 (Organisms and Their Habitats) | [學生讀本](Grade%202/CKSci_G2_U2_OrganismsAndTheirHabitats_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_U2_OrganismsAndTheirHabitats_TG.md) |
 | `CKSci_G2_U3_ExploringLandAndWater` | 探索陸地與水 (Exploring Land and Water) | [學生讀本](Grade%202/CKSci_G2_U3_ExploringLandAndWater_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_U3_ExploringLandAndWater_TG.md) |
 | `CKSci_G2_U4_ElectricityAndMagnetism` | 電與磁 (Electricity and Magnetism) | [學生讀本](Grade%202/CKSci_G2_U4_ElectricityAndMagnetism_SR.md) | [教師手冊（未完成）](Grade%202/CKSci_G2_U4_ElectricityAndMagnetism_TG.md) |
