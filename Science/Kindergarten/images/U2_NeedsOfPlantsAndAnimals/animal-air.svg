@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="動物從哪裡得到空氣：空中的小鳥、水裡的魚、土裡的蚯蚓">
+  <defs>
+    <filter id="sticker-shadow" x="-18%" y="-18%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#263238" flood-opacity="0.18" />
+    </filter>
+
+    <clipPath id="scene-clip">
+      <rect x="0" y="0" width="1200" height="560" />
+    </clipPath>
+
+    <clipPath id="water-clip">
+      <path d="M 120,196 Q 150,188 180,196 T 240,196 T 300,196 T 360,196 T 420,196 T 480,196 T 540,196 T 600,196 T 660,196 T 720,196 T 780,196 T 840,196 T 900,196 T 960,196 T 1020,196 T 1080,196 T 1140,196 T 1200,196 L 1200,395 L 120,395 Z" />
+    </clipPath>
+
+    <clipPath id="soil-clip">
+      <path d="M -10,164 C 40,162 85,163 125,172 C 155,180 168,210 182,258 C 198,315 218,358 265,365 C 360,376 470,358 600,367 C 750,376 920,358 1060,367 C 1130,371 1175,365 1210,364 L 1210,570 L -10,570 Z" />
+    </clipPath>
+
+    <clipPath id="bird-body-clip">
+      <path d="M 348,112 C 348,80 398,55 446,55 C 476,55 492,72 490,98 C 488,130 456,149 415,149 C 378,149 348,135 348,112 Z" />
+    </clipPath>
+
+    <clipPath id="fish-body-clip">
+      <path d="M 361,284 C 361,252 413,236 471,236 C 517,236 553,256 573,274 L 573,296 C 553,314 517,334 471,334 C 413,334 361,318 361,284 Z" />
+    </clipPath>
+
+    <clipPath id="tunnel-clip">
+      <path d="M 192,466 C 192,432 222,418 265,418 C 310,418 338,412 385,416 C 435,420 482,410 538,414 C 588,418 628,415 662,422 C 696,429 712,446 712,466 C 712,488 694,507 658,512 C 618,518 575,511 525,514 C 470,517 422,509 370,513 C 320,517 282,510 242,512 C 210,513 192,496 192,466 Z" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#scene-clip)">
+    
+    <rect x="0" y="0" width="1200" height="560" fill="#e3f4fb" />
+
+    
+    <g id="clouds" stroke="#263238" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <g>
+        <path d="M 78,94 C 55,94 46,74 62,62 C 64,44 86,36 102,46 C 114,28 148,30 158,50 C 176,46 194,58 192,74 C 206,78 206,94 188,94 Z" fill="#ffffff" />
+        <path d="M 74,89 L 188,89 C 194,89 197,85 196,81 C 185,84 82,84 68,81 C 66,85 69,89 74,89 Z" fill="#d8eff9" stroke="none" />
+      </g>
+      <g>
+        <path d="M 688,78 C 670,78 666,62 680,54 C 684,38 704,34 716,44 C 728,28 756,32 762,50 C 778,50 788,62 782,74 C 778,78 770,78 764,78 Z" fill="#ffffff" />
+        <path d="M 686,74 L 774,74 C 778,74 780,71 778,68 C 760,70 698,70 680,68 C 679,71 681,74 686,74 Z" fill="#d8eff9" stroke="none" />
+      </g>
+    </g>
+
+    
+    <g id="water">
+      <g clip-path="url(#water-clip)">
+        <rect x="120" y="180" width="1080" height="220" fill="#4ebde8" />
+        <path d="M 120,208 Q 150,200 180,208 T 240,208 T 300,208 T 360,208 T 420,208 T 480,208 T 540,208 T 600,208 T 660,208 T 720,208 T 780,208 T 840,208 T 900,208 T 960,208 T 1020,208 T 1080,208 T 1140,208 T 1200,208 L 1200,180 L 120,180 Z" fill="#82dbf7" />
+        <rect x="305" y="218" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.55" />
+        <rect x="650" y="216" width="64" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.55" />
+        <rect x="920" y="220" width="58" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.55" />
+        <rect x="1085" y="215" width="38" height="6" rx="3" fill="#ffffff" fill-opacity="0.45" />
+        <path d="M 120,342 C 320,334 520,350 740,340 C 940,332 1080,346 1200,338 L 1200,395 L 120,395 Z" fill="#3da8d4" />
+      </g>
+      <path d="M 148,196 Q 150,188 180,196 T 240,196 T 300,196 T 360,196 T 420,196 T 480,196 T 540,196 T 600,196 T 660,196 T 720,196 T 780,196 T 840,196 T 900,196 T 960,196 T 1020,196 T 1080,196 T 1140,196 T 1200,196" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="river-props" stroke="#263238" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 244,368 C 232,338 250,316 236,286 C 228,268 206,272 212,292 C 218,312 224,334 224,368 Z" fill="#4caf50" />
+      <path d="M 262,368 C 254,344 274,324 268,298 C 264,282 284,278 288,296 C 292,318 278,342 276,368 Z" fill="#66bb6a" />
+      <path d="M 268,346 C 272,330 278,314 276,298" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" />
+      
+      <path d="M 768,368 C 760,348 776,332 768,314 C 764,302 746,304 748,318 C 750,334 756,350 754,368 Z" fill="#66bb6a" />
+      <path d="M 786,368 C 782,352 798,340 794,326 C 790,316 806,316 808,328 C 810,344 798,354 796,368 Z" fill="#4caf50" />
+      
+      <ellipse cx="298" cy="364" rx="22" ry="12" fill="#b0bec5" />
+      <ellipse cx="292" cy="359" rx="9" ry="3.5" fill="#ffffff" fill-opacity="0.6" stroke="none" />
+      <ellipse cx="328" cy="367" rx="14" ry="9" fill="#cfd8dc" />
+      <ellipse cx="732" cy="365" rx="18" ry="10" fill="#90a4ae" />
+      <ellipse cx="727" cy="361" rx="7" ry="2.8" fill="#ffffff" fill-opacity="0.5" stroke="none" />
+    </g>
+
+    
+    <g id="soil-layer">
+      <g clip-path="url(#soil-clip)">
+        <rect x="0" y="140" width="1200" height="430" fill="#a0643f" />
+        
+        <path d="M -10,378 C 220,388 450,368 680,380 C 900,392 1080,372 1210,378 L 1210,350 L -10,350 Z" fill="#b5744a" />
+        <path d="M -10,522 C 240,512 480,534 740,520 C 950,510 1100,528 1210,518 L 1210,570 L -10,570 Z" fill="#89512f" />
+      </g>
+      <path d="M -10,164 C 40,162 85,163 125,172 C 155,180 168,210 182,258 C 198,315 218,358 265,365 C 360,376 470,358 600,367 C 750,376 920,358 1060,367 C 1130,371 1175,365 1210,364" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <g stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 38,148 C 30,130 22,124 28,118 C 36,112 46,128 50,142 C 54,122 64,116 70,122 C 74,128 66,140 66,148 Z" fill="#66bb6a" />
+        <path d="M 96,154 C 92,138 86,132 94,128 C 102,124 108,136 110,148 C 116,136 124,132 128,138 C 132,144 122,154 118,158 Z" fill="#66bb6a" />
+        <path d="M -8,144 C 34,140 88,142 132,152 C 152,157 162,170 156,180 C 148,190 132,178 118,184 C 104,190 92,176 74,182 C 56,188 44,174 26,180 C 10,186 -2,176 -8,176 Z" fill="#66bb6a" />
+        <path d="M 4,154 C 42,150 88,152 128,161" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="6" />
+      </g>
+    </g>
+
+    
+    <g id="soil-tunnel-and-gaps">
+      
+      <path d="M 234,424 C 234,386 260,378 282,378 C 306,378 320,390 318,424 Z" fill="#edd5b6" />
+      <path d="M 476,422 C 476,384 504,376 534,376 C 566,376 584,388 582,422 Z" fill="#edd5b6" />
+      <path d="M 358,506 C 358,540 384,552 414,552 C 446,552 466,540 464,506 Z" fill="#edd5b6" />
+      <path d="M 702,444 C 734,444 756,454 756,468 C 756,484 734,492 702,492 Z" fill="#edd5b6" />
+
+      
+      <g clip-path="url(#tunnel-clip)">
+        <path d="M 192,466 C 192,432 222,418 265,418 C 310,418 338,412 385,416 C 435,420 482,410 538,414 C 588,418 628,415 662,422 C 696,429 712,446 712,466 C 712,488 694,507 658,512 C 618,518 575,511 525,514 C 470,517 422,509 370,513 C 320,517 282,510 242,512 C 210,513 192,496 192,466 Z" fill="#edd5b6" />
+        <path d="M 180,434 C 240,424 310,426 385,428 C 460,430 535,422 615,428 C 665,432 702,438 722,448 L 722,400 L 180,400 Z" fill="#dbb88f" />
+      </g>
+      <path d="M 192,466 C 192,432 222,418 265,418 C 310,418 338,412 385,416 C 435,420 482,410 538,414 C 588,418 628,415 662,422 C 696,429 712,446 712,466 C 712,488 694,507 658,512 C 618,518 575,511 525,514 C 470,517 422,509 370,513 C 320,517 282,510 242,512 C 210,513 192,496 192,466 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <rect x="252" y="408" width="52" height="18" rx="8" fill="#edd5b6" />
+      <rect x="496" y="406" width="68" height="18" rx="8" fill="#edd5b6" />
+      <rect x="378" y="502" width="68" height="18" rx="8" fill="#edd5b6" />
+
+      
+      <g stroke="#263238" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 194,394 C 194,380 218,376 232,384 C 242,390 238,408 220,410 C 202,412 194,404 194,394 Z" fill="#784628" />
+        <path d="M 320,392 C 322,378 352,374 368,382 C 380,388 378,406 356,408 C 334,410 318,404 320,392 Z" fill="#bc7e51" />
+        <path d="M 412,394 C 414,380 444,376 462,384 C 474,390 472,408 448,410 C 424,412 410,404 412,394 Z" fill="#784628" />
+        <path d="M 588,392 C 590,378 618,374 636,384 C 646,390 644,408 622,409 C 600,410 586,404 588,392 Z" fill="#bc7e51" />
+        <path d="M 678,396 C 680,382 708,380 722,388 C 734,396 728,412 708,412 C 688,412 676,406 678,396 Z" fill="#784628" />
+
+        
+        <path d="M 294,536 C 296,522 326,518 344,526 C 356,532 354,548 330,550 C 306,552 292,546 294,536 Z" fill="#bc7e51" />
+        <path d="M 472,538 C 474,522 504,518 524,528 C 536,534 532,550 508,552 C 484,554 470,548 472,538 Z" fill="#784628" />
+        <path d="M 578,536 C 580,522 612,520 628,528 C 640,536 634,550 612,552 C 588,552 576,546 578,536 Z" fill="#bc7e51" />
+        <path d="M 674,534 C 676,520 704,518 718,528 C 728,536 722,550 702,550 C 682,550 672,544 674,534 Z" fill="#784628" />
+
+        
+        <ellipse cx="62" cy="248" rx="26" ry="15" fill="#784628" />
+        <ellipse cx="118" cy="306" rx="22" ry="13" fill="#bc7e51" />
+        <ellipse cx="78" cy="396" rx="28" ry="15" fill="#bc7e51" />
+        <ellipse cx="136" cy="458" rx="24" ry="16" fill="#784628" />
+        <ellipse cx="88" cy="512" rx="26" ry="14" fill="#784628" />
+        <ellipse cx="218" cy="534" rx="22" ry="13" fill="#784628" />
+        <ellipse cx="766" cy="422" rx="24" ry="14" fill="#bc7e51" />
+        <ellipse cx="776" cy="508" rx="26" ry="14" fill="#bc7e51" />
+        <ellipse cx="942" cy="534" rx="28" ry="13" fill="#784628" />
+        <ellipse cx="1076" cy="530" rx="24" ry="13" fill="#bc7e51" />
+        <ellipse cx="1142" cy="398" rx="22" ry="12" fill="#784628" />
+
+        
+        <ellipse cx="208" cy="388" rx="7" ry="2.8" fill="#ffffff" fill-opacity="0.3" stroke="none" />
+        <ellipse cx="338" cy="386" rx="9" ry="3" fill="#ffffff" fill-opacity="0.35" stroke="none" />
+        <ellipse cx="430" cy="388" rx="9" ry="2.8" fill="#ffffff" fill-opacity="0.3" stroke="none" />
+        <ellipse cx="606" cy="386" rx="8" ry="3" fill="#ffffff" fill-opacity="0.35" stroke="none" />
+        <ellipse cx="314" cy="530" rx="8" ry="2.8" fill="#ffffff" fill-opacity="0.35" stroke="none" />
+        <ellipse cx="494" cy="532" rx="9" ry="2.8" fill="#ffffff" fill-opacity="0.3" stroke="none" />
+      </g>
+    </g>
+
+    
+    <g id="hero-bird">
+      
+      <g filter="url(#sticker-shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 424,62 C 420,38 408,24 392,28 C 382,31 384,46 394,58 C 385,55 379,64 388,73 Z" />
+        <path d="M 358,116 L 306,120 C 296,121 296,134 307,136 L 325,137 L 310,144 C 302,148 308,159 319,155 L 366,136 Z" />
+        <path d="M 402,146 L 392,162 M 392,162 L 383,160 M 392,162 L 388,169" fill="none" />
+        <path d="M 420,147 L 412,164 M 412,164 L 403,162 M 412,164 L 408,171" fill="none" />
+        <path d="M 484,84 Q 508,82 518,92 Q 500,98 485,96 Z" />
+        <path d="M 485,97 Q 503,99 514,107 Q 496,112 482,106 Z" />
+        <path d="M 348,112 C 348,80 398,55 446,55 C 476,55 492,72 490,98 C 488,130 456,149 415,149 C 378,149 348,135 348,112 Z" />
+        <path d="M 422,95 C 402,60 364,34 328,40 C 314,43 316,60 332,70 C 312,72 312,90 330,96 C 318,104 326,118 345,114 C 368,110 398,112 422,95 Z" />
+      </g>
+
+      
+      <path d="M 424,62 C 420,38 408,24 392,28 C 382,31 384,46 394,58 C 385,55 379,64 388,73 Z" fill="#f4511e" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+      
+      <path d="M 358,116 L 306,120 C 296,121 296,134 307,136 L 325,137 L 310,144 C 302,148 308,159 319,155 L 366,136 Z" fill="#ff7043" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+      
+      <path d="M 402,146 L 392,162 M 392,162 L 383,160 M 392,162 L 388,169" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 420,147 L 412,164 M 412,164 L 403,162 M 412,164 L 408,171" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 482,91 L 508,96 L 482,104 Z" fill="#bf360c" />
+      <path d="M 484,84 Q 508,82 518,92 Q 500,98 485,96 Z" fill="#ffd54f" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 485,97 Q 503,99 514,107 Q 496,112 482,106 Z" fill="#ffb300" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+      
+      <path d="M 348,112 C 348,80 398,55 446,55 C 476,55 492,72 490,98 C 488,130 456,149 415,149 C 378,149 348,135 348,112 Z" fill="#ff7043" />
+      <g clip-path="url(#bird-body-clip)">
+        <ellipse cx="454" cy="134" rx="46" ry="30" fill="#fff3e0" />
+        <ellipse cx="446" cy="67" rx="22" ry="8" fill="#ffffff" fill-opacity="0.45" />
+      </g>
+      <path d="M 348,112 C 348,80 398,55 446,55 C 476,55 492,72 490,98 C 488,130 456,149 415,149 C 378,149 348,135 348,112 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+      
+      <path d="M 422,95 C 402,60 364,34 328,40 C 314,43 316,60 332,70 C 312,72 312,90 330,96 C 318,104 326,118 345,114 C 368,110 398,112 422,95 Z" fill="#ffca28" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M 396,74 C 378,56 356,46 336,50" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" />
+
+      
+      <ellipse cx="444" cy="103" rx="9" ry="5.8" fill="#ffab91" fill-opacity="0.85" />
+      <circle cx="458" cy="86" r="10.5" fill="#263238" />
+      <circle cx="454" cy="82" r="4" fill="#ffffff" />
+      <circle cx="462" cy="90" r="1.8" fill="#ffffff" />
+    </g>
+
+    
+    <g id="hero-fish">
+      
+      <g filter="url(#sticker-shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 569,276 C 587,256 617,234 637,246 C 649,254 643,274 625,285 C 643,296 649,316 637,324 C 617,336 587,314 569,294 Z" />
+        <path d="M 488,238 C 498,218 530,214 544,232 C 547,236 544,244 538,247 Z" />
+        <path d="M 490,331 C 500,348 526,350 532,333 Z" />
+        <path d="M 361,284 C 361,252 413,236 471,236 C 517,236 553,256 573,274 L 573,296 C 553,314 517,334 471,334 C 413,334 361,318 361,284 Z" />
+      </g>
+
+      
+      <path d="M 569,276 C 587,256 617,234 637,246 C 649,254 643,274 625,285 C 643,296 649,316 637,324 C 617,336 587,314 569,294 Z" fill="#ff7043" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M 594,268 Q 612,254 624,256" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
+
+      
+      <path d="M 488,238 C 498,218 530,214 544,232 C 547,236 544,244 538,247 Z" fill="#ff7043" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M 490,331 C 500,348 526,350 532,333 Z" fill="#ff7043" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+      
+      <path d="M 361,284 C 361,252 413,236 471,236 C 517,236 553,256 573,274 L 573,296 C 553,314 517,334 471,334 C 413,334 361,318 361,284 Z" fill="#ffca28" />
+      <g clip-path="url(#fish-body-clip)">
+        <path d="M 502,226 C 514,250 514,282 496,304 C 490,312 504,316 512,306 C 530,284 530,250 518,226 Z" fill="#ff7043" />
+        <path d="M 538,234 C 546,252 548,274 534,292 C 528,300 542,304 548,296 C 562,278 560,252 552,234 Z" fill="#ff7043" />
+        <path d="M 388,256 Q 422,243 456,248" fill="none" stroke="#ffffff" fill-opacity="0.55" stroke-width="9" stroke-linecap="round" />
+        <path d="M 388,256 Q 422,243 456,248" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="9" stroke-linecap="round" />
+      </g>
+      <path d="M 361,284 C 361,252 413,236 471,236 C 517,236 553,256 573,274 L 573,296 C 553,314 517,334 471,334 C 413,334 361,318 361,284 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+      
+      <path d="M 444,252 C 458,270 458,298 444,318" fill="none" stroke="#f57c00" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round" />
+      <path d="M 449,248 C 465,268 465,302 449,322" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" />
+
+      
+      <path d="M 476,298 C 492,286 518,290 512,306 C 508,318 486,320 476,298 Z" fill="#ff8a65" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+
+      
+      <ellipse cx="418" cy="293" rx="9.5" ry="5.8" fill="#ff8a65" fill-opacity="0.7" />
+      <circle cx="403" cy="274" r="11.5" fill="#263238" />
+      <circle cx="399" cy="270" r="4.2" fill="#ffffff" />
+      <circle cx="407" cy="278" r="2" fill="#ffffff" />
+      <path d="M 363,288 Q 373,294 383,287" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="hero-worm">
+      
+      <g filter="url(#sticker-shadow)">
+        <path d="M 278,468 Q 330,448 382,468 T 486,468 Q 538,448 578,466" fill="none" stroke="#ffffff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="580" cy="465" r="31" fill="#ffffff" />
+      </g>
+
+      
+      <path d="M 278,468 Q 330,448 382,468 T 486,468 Q 538,448 578,466" fill="none" stroke="#263238" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="580" cy="465" r="25.5" fill="#263238" />
+
+      
+      <path d="M 278,468 Q 330,448 382,468 T 486,468 Q 538,448 578,466" fill="none" stroke="#ff8fab" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 486,468 Q 509,459 530,458" fill="none" stroke="#ff5c8a" stroke-width="34" stroke-linecap="butt" />
+      
+      <circle cx="580" cy="465" r="20" fill="#ff8fab" />
+
+      
+      <path d="M 288,456 Q 330,441 376,456" fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 492,456 Q 518,446 544,451" fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="6.5" stroke-linecap="round" />
+      <ellipse cx="574" cy="451" rx="6" ry="3.2" fill="#ffffff" fill-opacity="0.55" transform="rotate(-14 574 451)" />
+
+      
+      <g fill="none" stroke="#263238" stroke-width="3.8" stroke-linecap="round">
+        <path d="M 303,448 Q 311,460 307,474" />
+        <path d="M 330,445 Q 336,458 330,471" />
+        <path d="M 358,448 Q 361,461 352,473" />
+        <path d="M 386,456 Q 387,469 376,480" />
+        <path d="M 413,463 Q 413,476 403,487" />
+        <path d="M 437,465 Q 441,478 435,491" />
+        <path d="M 461,462 Q 466,474 462,487" />
+        <path d="M 482,456 Q 490,468 489,481" />
+        <path d="M 530,444 Q 535,457 531,471" />
+        <path d="M 552,447 Q 554,460 548,473" />
+      </g>
+
+      
+      <ellipse cx="573" cy="471" rx="5.5" ry="3.4" fill="#ff4f81" fill-opacity="0.55" />
+      <circle cx="574" cy="460" r="4.3" fill="#263238" />
+      <circle cx="572.5" cy="458.5" r="1.6" fill="#ffffff" />
+      <circle cx="586" cy="458" r="4.9" fill="#263238" />
+      <circle cx="584.5" cy="456.4" r="1.8" fill="#ffffff" />
+      <path d="M 580,471 Q 587,476 593,470" fill="none" stroke="#263238" stroke-width="3.6" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="air-bubbles">
+      
+      <g fill="#f0fbff" fill-opacity="0.9" stroke="#2b9ec9" stroke-width="3">
+        <circle cx="534" cy="96" r="7" />
+        <circle cx="558" cy="84" r="10.5" />
+        <circle cx="569" cy="113" r="8" />
+        <circle cx="598" cy="97" r="13" />
+        <circle cx="631" cy="82" r="8.5" />
+        <circle cx="628" cy="119" r="6.5" />
+        
+        <circle cx="242" cy="116" r="7.5" fill-opacity="0.72" />
+        <circle cx="748" cy="112" r="8.5" fill-opacity="0.72" />
+      </g>
+      <g fill="#ffffff">
+        <circle cx="531.5" cy="93.5" r="2" />
+        <circle cx="554" cy="80" r="3" />
+        <circle cx="566" cy="110" r="2.2" />
+        <circle cx="593" cy="92" r="3.6" />
+        <circle cx="628" cy="79" r="2.4" />
+        <circle cx="625.5" cy="117" r="1.8" />
+        <circle cx="239.5" cy="113.5" r="2" />
+        <circle cx="745" cy="109" r="2.4" />
+      </g>
+
+      
+      <g fill="#f0fbff" fill-opacity="0.92" stroke="#1f85ad" stroke-width="3">
+        
+        <circle cx="447" cy="224" r="8.5" />
+        <circle cx="465" cy="213" r="5.5" />
+        <circle cx="429" cy="220" r="5" />
+        
+        <circle cx="449" cy="341" r="8" />
+        <circle cx="467" cy="346" r="5" />
+        <circle cx="430" cy="346" r="4.5" />
+        
+        <circle cx="232" cy="236" r="6.5" fill-opacity="0.82" />
+        <circle cx="248" cy="218" r="4.5" fill-opacity="0.82" />
+        <circle cx="712" cy="256" r="7.5" fill-opacity="0.82" />
+        <circle cx="732" cy="238" r="5" fill-opacity="0.82" />
+      </g>
+      <g fill="#ffffff">
+        <circle cx="444" cy="221" r="2.5" />
+        <circle cx="463" cy="211" r="1.6" />
+        <circle cx="427" cy="218.5" r="1.5" />
+        <circle cx="446" cy="338" r="2.3" />
+        <circle cx="465" cy="344.2" r="1.5" />
+        <circle cx="428.5" cy="344.5" r="1.3" />
+        <circle cx="229.8" cy="233.8" r="1.8" />
+        <circle cx="246.4" cy="216.6" r="1.3" />
+        <circle cx="709.5" cy="253.5" r="2.1" />
+        <circle cx="730.2" cy="236.4" r="1.5" />
+      </g>
+
+      
+      <g fill="#f0fbff" fill-opacity="0.94" stroke="#2492bd" stroke-width="3">
+        
+        <circle cx="258" cy="402" r="6.5" />
+        <circle cx="278" cy="392" r="8.5" />
+        <circle cx="295" cy="405" r="5.5" />
+        
+        <circle cx="508" cy="396" r="8" />
+        <circle cx="530" cy="389" r="5.5" />
+        <circle cx="550" cy="402" r="6.5" />
+        
+        <circle cx="392" cy="530" r="8" />
+        <circle cx="416" cy="538" r="5.5" />
+        <circle cx="436" cy="526" r="6" />
+        
+        <circle cx="628" cy="466" r="7.5" />
+        <circle cx="650" cy="450" r="10" />
+        <circle cx="666" cy="480" r="7" />
+        <circle cx="688" cy="464" r="5.5" />
+        
+        <circle cx="218" cy="468" r="7.5" />
+        <circle cx="236" cy="454" r="5.5" />
+        
+        <circle cx="732" cy="466" r="6" />
+      </g>
+      <g fill="#ffffff">
+        <circle cx="255.8" cy="399.8" r="1.8" />
+        <circle cx="275" cy="389" r="2.5" />
+        <circle cx="293" cy="403" r="1.6" />
+        <circle cx="505.2" cy="393.2" r="2.3" />
+        <circle cx="528" cy="387.2" r="1.6" />
+        <circle cx="548" cy="400" r="1.8" />
+        <circle cx="389.2" cy="527.2" r="2.3" />
+        <circle cx="414" cy="536.2" r="1.6" />
+        <circle cx="434" cy="524" r="1.7" />
+        <circle cx="625.5" cy="463.5" r="2.1" />
+        <circle cx="646.5" cy="446.5" r="2.8" />
+        <circle cx="663.5" cy="477.5" r="2" />
+        <circle cx="686" cy="462.2" r="1.6" />
+        <circle cx="215.5" cy="465.5" r="2.1" />
+        <circle cx="234" cy="452.2" r="1.6" />
+        <circle cx="730" cy="464" r="1.7" />
+      </g>
+    </g>
+
+    
+    <g id="labels" font-family="&#39;PingFang TC&#39;, &#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="32" font-weight="800">
+      
+      <g>
+        <rect x="855" y="62" width="298" height="72" rx="36" fill="#ffffff" stroke="#ffffff" stroke-width="16" filter="url(#sticker-shadow)" />
+        <rect x="855" y="62" width="298" height="72" rx="36" fill="#ffe066" stroke="#263238" stroke-width="5.5" />
+        <rect x="896" y="70" width="216" height="12" rx="6" fill="#ffffff" fill-opacity="0.55" />
+        <circle cx="898" cy="98" r="13.5" fill="#f0fbff" stroke="#2492bd" stroke-width="3.5" />
+        <circle cx="893.5" cy="93.5" r="3.8" fill="#ffffff" />
+        <text x="1030" y="109" text-anchor="middle" fill="#263238">空中的空氣</text>
+      </g>
+
+      
+      <g>
+        <rect x="855" y="245" width="298" height="72" rx="36" fill="#ffffff" stroke="#ffffff" stroke-width="16" filter="url(#sticker-shadow)" />
+        <rect x="855" y="245" width="298" height="72" rx="36" fill="#c8f7ff" stroke="#263238" stroke-width="5.5" />
+        <rect x="896" y="253" width="216" height="12" rx="6" fill="#ffffff" fill-opacity="0.6" />
+        <circle cx="898" cy="281" r="13.5" fill="#f0fbff" stroke="#1f85ad" stroke-width="3.5" />
+        <circle cx="893.5" cy="276.5" r="3.8" fill="#ffffff" />
+        <text x="1030" y="292" text-anchor="middle" fill="#263238">水裡的空氣</text>
+      </g>
+
+      
+      <g>
+        <rect x="855" y="427" width="298" height="72" rx="36" fill="#ffffff" stroke="#ffffff" stroke-width="16" filter="url(#sticker-shadow)" />
+        <rect x="855" y="427" width="298" height="72" rx="36" fill="#ffd08a" stroke="#263238" stroke-width="5.5" />
+        <rect x="896" y="435" width="216" height="12" rx="6" fill="#ffffff" fill-opacity="0.5" />
+        <circle cx="898" cy="463" r="13.5" fill="#f0fbff" stroke="#2492bd" stroke-width="3.5" />
+        <circle cx="893.5" cy="458.5" r="3.8" fill="#ffffff" />
+        <text x="1030" y="474" text-anchor="middle" fill="#263238">土裡的空氣</text>
+      </g>
+    </g>
+  </g>
+</svg>

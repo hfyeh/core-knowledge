@@ -1,0 +1,509 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">動物吃什麼？</title>
+  <desc id="svgDesc">三張並排圓潤貼紙風格卡片，分別呈現吃植物的兔子（胡蘿蔔與青草）、吃動物的青蛙（伸出舌頭抓小蒼蠅），以及植物與動物兩種都吃的棕熊（拿著莓果，旁邊溪水跳起一條魚）。</desc>
+
+  <defs>
+    <style>
+      .font-main {
+        font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Heiti TC', 'Hiragino Sans', sans-serif;
+        font-weight: 900;
+        fill: #263238;
+        text-anchor: middle;
+      }
+      .title-text {
+        font-size: 38px;
+        letter-spacing: 3px;
+      }
+      .label-text {
+        font-size: 32px;
+        letter-spacing: 1.5px;
+      }
+      .ink-card {
+        stroke: #263238;
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ink {
+        stroke: #263238;
+        stroke-width: 5.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ink-sm {
+        stroke: #263238;
+        stroke-width: 4.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ink-xs {
+        stroke: #263238;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .rim {
+        fill: #ffffff;
+        stroke: #ffffff;
+        stroke-width: 19;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .rim-sm {
+        fill: #ffffff;
+        stroke: #ffffff;
+        stroke-width: 15;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .rim-line {
+        fill: none;
+        stroke: #ffffff;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .shine {
+        fill: #ffffff;
+        fill-opacity: 0.42;
+      }
+      .shine-strong {
+        fill: #ffffff;
+        fill-opacity: 0.62;
+      }
+    </style>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur" />
+      <feOffset in="blur" dx="0" dy="6" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadow">
+        <feFuncA type="linear" slope="0.12" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="stickerShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+      <feOffset in="blur" dx="0" dy="5" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadow">
+        <feFuncA type="linear" slope="0.14" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="clipCard1">
+      <rect x="39" y="115" width="354" height="414" rx="33" />
+    </clipPath>
+    <clipPath id="clipCard2">
+      <rect x="423" y="115" width="354" height="414" rx="33" />
+    </clipPath>
+    <clipPath id="clipCard3">
+      <rect x="807" y="115" width="354" height="414" rx="33" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fff6d8" />
+
+  
+  <text x="600" y="57" class="font-main title-text">動物吃什麼？</text>
+
+  
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="112" width="360" height="420" rx="36" fill="#e1f4d7" />
+    <rect x="420" y="112" width="360" height="420" rx="36" fill="#ffe8cf" />
+    <rect x="804" y="112" width="360" height="420" rx="36" fill="#ece2fb" />
+  </g>
+
+  
+  <g clip-path="url(#clipCard1)">
+    
+    <path d="M 36 420 Q 150 368 250 398 Q 330 370 396 408 L 396 532 L 36 532 Z" fill="#ccebc0" />
+    <path d="M 36 442 Q 216 406 396 440 L 396 532 L 36 532 Z" fill="#a4db82" />
+
+    
+    <ellipse cx="98" cy="466" rx="34" ry="8" fill="#7eb95e" fill-opacity="0.45" />
+    <ellipse cx="176" cy="466" rx="76" ry="13" fill="#7eb95e" fill-opacity="0.45" />
+    <ellipse cx="324" cy="466" rx="48" ry="11" fill="#7eb95e" fill-opacity="0.45" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <g class="rim-sm">
+        <path d="M 94 464 Q 72 440 70 412 Q 92 426 102 464 Z" />
+        <path d="M 88 464 Q 90 426 98 398 Q 112 424 110 464 Z" />
+        <path d="M 98 464 Q 108 434 124 414 Q 124 440 112 464 Z" />
+      </g>
+    </g>
+    <g class="ink-sm" fill="#4fc24c">
+      <path d="M 94 464 Q 72 440 70 412 Q 92 426 102 464 Z" />
+      <path d="M 98 464 Q 108 434 124 414 Q 124 440 112 464 Z" />
+      <path d="M 88 464 Q 90 426 98 398 Q 112 424 110 464 Z" />
+    </g>
+    <path d="M 95 450 Q 95 426 100 410 Q 103 426 101 450 Z" class="shine" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <g class="rim-sm">
+        <path d="M 314 466 Q 288 446 286 418 Q 310 426 322 466 Z" />
+        <path d="M 312 466 Q 302 426 308 394 Q 326 420 326 466 Z" />
+        <path d="M 318 466 Q 324 416 334 384 Q 344 420 334 466 Z" />
+        <path d="M 326 466 Q 342 428 358 402 Q 356 436 336 466 Z" />
+        <path d="M 332 466 Q 352 446 368 426 Q 364 452 342 466 Z" />
+      </g>
+    </g>
+    <g class="ink-sm" fill="#4fc24c">
+      <path d="M 314 466 Q 288 446 286 418 Q 310 426 322 466 Z" />
+      <path d="M 332 466 Q 352 446 368 426 Q 364 452 342 466 Z" />
+      <path d="M 312 466 Q 302 426 308 394 Q 326 420 326 466 Z" />
+      <path d="M 326 466 Q 342 428 358 402 Q 356 436 336 466 Z" />
+      <path d="M 318 466 Q 324 416 334 384 Q 344 420 334 466 Z" />
+    </g>
+    <path d="M 324 452 Q 328 422 333 398 Q 337 420 330 452 Z" class="shine" />
+    <path d="M 315 446 Q 309 426 312 408 Q 318 422 320 446 Z" class="shine" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <g class="rim">
+        <circle cx="104" cy="426" r="21" />
+        <path d="M 148 250 C 122 222 104 182 124 170 C 144 158 168 198 172 242 Z" />
+        <path d="M 178 242 C 176 202 184 162 206 164 C 228 166 226 212 212 246 Z" />
+        <path d="M 116 446 C 102 414 112 346 168 342 C 216 338 238 386 232 436 C 228 456 208 466 176 466 C 138 466 122 460 116 446 Z" />
+        <ellipse cx="144" cy="456" rx="26" ry="15" />
+        <ellipse cx="204" cy="456" rx="24" ry="14" />
+        <path d="M 114 300 C 110 258 144 230 186 230 C 228 230 258 258 256 296 C 254 334 226 356 184 356 C 142 356 116 334 114 300 Z" />
+        <path d="M 278 334 C 264 304 268 274 282 272 C 296 270 296 302 286 332 Z" />
+        <path d="M 284 334 C 294 300 318 276 332 286 C 344 294 322 324 292 336 Z" />
+        <path d="M 290 340 C 312 322 342 316 346 330 C 348 344 318 352 292 346 Z" />
+        <path d="M 254 342 C 266 322 302 328 302 356 C 302 384 274 424 256 440 C 244 450 232 442 234 428 C 238 400 242 362 254 342 Z" />
+      </g>
+    </g>
+
+    
+    <circle cx="104" cy="426" r="21" fill="#fff8ee" class="ink" />
+    <ellipse cx="98" cy="418" rx="8" ry="5" transform="rotate(-28 98 418)" class="shine-strong" />
+
+    <path d="M 148 250 C 122 222 104 182 124 170 C 144 158 168 198 172 242 Z" fill="#fff8ee" class="ink" />
+    <path d="M 148 238 C 132 218 122 190 132 184 C 142 178 158 206 160 234 Z" fill="#ffb5c8" />
+
+    <path d="M 178 242 C 176 202 184 162 206 164 C 228 166 226 212 212 246 Z" fill="#fff8ee" class="ink" />
+    <path d="M 188 236 C 186 206 192 180 204 181 C 216 182 214 210 205 236 Z" fill="#ffb5c8" />
+
+    
+    <ellipse cx="144" cy="456" rx="26" ry="15" fill="#fff8ee" class="ink" />
+    <path d="M 116 446 C 102 414 112 346 168 342 C 216 338 238 386 232 436 C 228 456 208 466 176 466 C 138 466 122 460 116 446 Z" fill="#fff8ee" class="ink" />
+    <ellipse cx="186" cy="414" rx="33" ry="38" fill="#f3e9db" />
+    <path d="M 134 368 Q 144 352 162 350 Q 150 364 140 384 Z" class="shine-strong" />
+    <ellipse cx="204" cy="456" rx="24" ry="14" fill="#fff8ee" class="ink" />
+    <line x1="133" y1="451" x2="133" y2="462" class="ink-xs" />
+    <line x1="198" y1="452" x2="198" y2="462" class="ink-xs" />
+
+    
+    <path d="M 114 300 C 110 258 144 230 186 230 C 228 230 258 258 256 296 C 254 334 226 356 184 356 C 142 356 116 334 114 300 Z" fill="#fff8ee" class="ink" />
+    <path d="M 136 254 Q 162 238 192 242 Q 164 248 142 268 Z" class="shine-strong" />
+
+    
+    <ellipse cx="144" cy="314" rx="13" ry="8" fill="#ffafc2" fill-opacity="0.72" />
+    <ellipse cx="236" cy="310" rx="12" ry="7.5" fill="#ffafc2" fill-opacity="0.72" />
+    <ellipse cx="166" cy="292" rx="9.5" ry="11.5" fill="#263238" />
+    <circle cx="163" cy="287" r="3.8" fill="#ffffff" />
+    <ellipse cx="218" cy="290" rx="9.5" ry="11.5" fill="#263238" />
+    <circle cx="215" cy="285" r="3.8" fill="#ffffff" />
+    <rect x="192" y="321" width="12" height="10" rx="3" fill="#ffffff" stroke="#263238" stroke-width="3.5" />
+    <line x1="198" y1="322" x2="198" y2="331" stroke="#263238" stroke-width="2.5" />
+    <path d="M 198 313 L 198 320 M 198 320 Q 191 327 184 322 M 198 320 Q 205 327 212 322" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 190 304 Q 198 300 206 304 Q 204 313 198 315 Q 192 313 190 304 Z" fill="#ff8fa3" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <g class="ink" fill="#4cb848">
+      <path d="M 278 334 C 264 304 268 274 282 272 C 296 270 296 302 286 332 Z" />
+      <path d="M 290 340 C 312 322 342 316 346 330 C 348 344 318 352 292 346 Z" />
+      <path d="M 284 334 C 294 300 318 276 332 286 C 344 294 322 324 292 336 Z" />
+    </g>
+    <path d="M 296 322 Q 308 298 324 292 Q 314 310 300 326 Z" class="shine" />
+
+    
+    <path d="M 254 342 C 266 322 302 328 302 356 C 302 384 274 424 256 440 C 244 450 232 442 234 428 C 238 400 242 362 254 342 Z" fill="#ff7f2a" class="ink" />
+    <path d="M 262 346 Q 272 338 282 344 L 266 382 Q 258 386 254 378 Z" class="shine" />
+    <path d="M 256 368 Q 270 372 282 369" fill="none" class="ink-sm" />
+    <path d="M 248 398 Q 260 401 270 398" fill="none" class="ink-sm" />
+
+    
+    <ellipse cx="192" cy="396" rx="16" ry="12" transform="rotate(14 192 396)" fill="#fff8ee" class="ink" />
+    <ellipse cx="232" cy="382" rx="19" ry="13" transform="rotate(-16 232 382)" fill="#fff8ee" class="ink" />
+  </g>
+
+  
+  <g clip-path="url(#clipCard2)">
+    
+    <path d="M 420 412 Q 600 400 780 412 L 780 532 L 420 532 Z" fill="#9adcf5" />
+    <path d="M 420 480 Q 520 472 620 484 Q 700 492 780 478 L 780 532 L 420 532 Z" fill="#7ecae9" />
+    <g fill="#ffffff" fill-opacity="0.6">
+      <rect x="448" y="428" width="44" height="7" rx="3.5" />
+      <rect x="654" y="438" width="66" height="8" rx="4" />
+      <rect x="614" y="468" width="42" height="7" rx="3.5" />
+      <rect x="462" y="498" width="54" height="7" rx="3.5" />
+    </g>
+
+    
+    <path d="M 630 446 C 620 426 582 416 538 416 C 484 416 448 434 448 456 C 448 478 486 492 542 492 C 588 492 626 478 632 460 L 594 454 Z" fill="#5fc44e" class="ink" />
+    <path d="M 468 448 Q 494 430 538 428 Q 504 436 478 454 Z" class="shine" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <g class="rim">
+        <path d="M 476 436 C 460 418 468 386 498 386 C 516 386 524 412 522 438 Z" />
+        <path d="M 472 444 C 458 444 456 454 468 454 L 502 454 C 510 454 508 442 496 442 Z" />
+        <circle cx="510" cy="296" r="32" />
+        <circle cx="570" cy="294" r="34" />
+        <path d="M 478 368 C 474 330 504 310 542 310 C 582 310 612 332 614 368 C 616 404 606 436 588 448 C 570 458 512 458 492 446 C 476 436 478 402 478 368 Z" />
+        <ellipse cx="524" cy="454" rx="18" ry="10" />
+        <ellipse cx="574" cy="454" rx="18" ry="10" />
+        <circle cx="684" cy="260" r="12" />
+        <path d="M 702 220 C 676 206 662 178 680 172 C 698 166 710 198 706 218 Z" />
+        <path d="M 710 220 C 712 192 728 168 744 176 C 758 184 738 214 714 222 Z" />
+        <ellipse cx="714" cy="230" rx="18" ry="13" transform="rotate(-14 714 230)" />
+        <circle cx="696" cy="230" r="11" />
+      </g>
+      <path d="M 588 368 C 632 356, 650 314, 684 260" class="rim-line" stroke-width="36" />
+    </g>
+
+    
+    <path d="M 738 228 C 756 242, 756 268, 732 284" fill="none" stroke="#b08b70" stroke-width="4" stroke-dasharray="5 9" stroke-linecap="round" />
+
+    
+    <path d="M 476 436 C 460 418 468 386 498 386 C 516 386 524 412 522 438 Z" fill="#5ec947" class="ink" />
+    <path d="M 472 444 C 458 444 456 454 468 454 L 502 454 C 510 454 508 442 496 442 Z" fill="#5ec947" class="ink" />
+
+    
+    <circle cx="510" cy="296" r="32" fill="#5ec947" class="ink" />
+    <circle cx="570" cy="294" r="34" fill="#5ec947" class="ink" />
+
+    
+    <path d="M 478 368 C 474 330 504 310 542 310 C 582 310 612 332 614 368 C 616 404 606 436 588 448 C 570 458 512 458 492 446 C 476 436 478 402 478 368 Z" fill="#5ec947" class="ink" />
+    <ellipse cx="548" cy="422" rx="40" ry="30" fill="#fbf3a6" />
+    <path d="M 492 346 Q 506 322 536 318 Q 512 328 498 352 Z" class="shine" />
+    <path d="M 488 282 Q 496 268 512 268 Q 502 276 494 286 Z" class="shine" />
+    <path d="M 546 280 Q 554 265 572 264 Q 560 273 552 284 Z" class="shine" />
+
+    
+    <circle cx="510" cy="296" r="22" fill="#ffffff" class="ink-sm" />
+    <circle cx="518" cy="288" r="11" fill="#263238" />
+    <circle cx="514" cy="283" r="4" fill="#ffffff" />
+
+    <circle cx="570" cy="294" r="23" fill="#ffffff" class="ink-sm" />
+    <circle cx="579" cy="286" r="11.5" fill="#263238" />
+    <circle cx="575" cy="281" r="4.2" fill="#ffffff" />
+
+    <circle cx="542" cy="336" r="3.2" fill="#263238" />
+    <circle cx="562" cy="336" r="3.2" fill="#263238" />
+    <ellipse cx="496" cy="358" rx="12" ry="7" fill="#ff9eb5" fill-opacity="0.72" />
+    <ellipse cx="596" cy="352" rx="11" ry="6.5" fill="#ff9eb5" fill-opacity="0.72" />
+
+    
+    <rect x="512" y="402" width="18" height="48" rx="9" fill="#5ec947" class="ink-sm" />
+    <ellipse cx="524" cy="454" rx="18" ry="10" fill="#5ec947" class="ink-sm" />
+    <rect x="568" y="402" width="18" height="48" rx="9" fill="#5ec947" class="ink-sm" />
+    <ellipse cx="574" cy="454" rx="18" ry="10" fill="#5ec947" class="ink-sm" />
+
+    
+    <path d="M 550 362 Q 578 350 604 358 Q 602 384 578 386 Q 554 386 550 362 Z" fill="#733a45" class="ink-sm" />
+
+    
+    <path d="M 588 368 C 632 356, 650 314, 684 260" fill="none" stroke="#263238" stroke-width="23" stroke-linecap="round" />
+    <circle cx="684" cy="260" r="12" fill="#ff7ba3" class="ink" />
+    <path d="M 578 370 C 626 360, 648 318, 684 260" fill="none" stroke="#ff7ba3" stroke-width="12" stroke-linecap="round" />
+    <path d="M 594 362 C 632 350, 650 312, 678 266" fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="4" stroke-linecap="round" />
+    <circle cx="681" cy="256" r="4" class="shine-strong" />
+
+    
+    <g>
+      <path d="M 702 220 C 676 206 662 178 680 172 C 698 166 710 198 706 218 Z" fill="#dcf4ff" class="ink-sm" />
+      <path d="M 710 220 C 712 192 728 168 744 176 C 758 184 738 214 714 222 Z" fill="#dcf4ff" class="ink-sm" />
+      <ellipse cx="686" cy="186" rx="6" ry="10" transform="rotate(-24 686 186)" class="shine-strong" />
+      <ellipse cx="734" cy="190" rx="6" ry="10" transform="rotate(24 734 190)" class="shine-strong" />
+      <path d="M 706 240 L 702 249 M 718 238 L 718 248" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="714" cy="230" rx="18" ry="13" transform="rotate(-14 714 230)" fill="#546e7a" class="ink-sm" />
+      <path d="M 708 220 L 713 242 M 718 218 L 723 239" fill="none" stroke="#37474f" stroke-width="4" />
+      <ellipse cx="714" cy="222" rx="10" ry="4" transform="rotate(-14 714 222)" class="shine" />
+      <circle cx="696" cy="230" r="11" fill="#37474f" class="ink-sm" />
+      <circle cx="693" cy="227" r="6" fill="#ffffff" stroke="#263238" stroke-width="2.5" />
+      <circle cx="691" cy="229" r="2.8" fill="#263238" />
+    </g>
+  </g>
+
+  
+  <g clip-path="url(#clipCard3)">
+    
+    <path d="M 804 388 Q 920 356 1054 402 L 1054 460 L 804 460 Z" fill="#cce5c7" />
+    <path d="M 804 404 Q 960 388 1030 416 Q 1002 456 978 532 L 804 532 Z" fill="#9fd782" />
+    <path d="M 1020 404 Q 1094 388 1164 402 L 1164 532 L 970 532 Q 992 452 1020 404 Z" fill="#78c7eb" />
+    <path d="M 1022 414 Q 1096 398 1164 412 L 1164 532 L 980 532 Q 1002 460 1022 414 Z" fill="#9dddf6" />
+    <g fill="#ffffff" fill-opacity="0.62">
+      <rect x="1028" y="454" width="46" height="7" rx="3.5" />
+      <rect x="1084" y="478" width="52" height="8" rx="4" />
+      <rect x="1014" y="498" width="40" height="7" rx="3.5" />
+    </g>
+
+    
+    <ellipse cx="944" cy="466" rx="70" ry="12" fill="#77b25a" fill-opacity="0.45" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <g class="rim">
+        <circle cx="892" cy="214" r="24" />
+        <circle cx="996" cy="214" r="24" />
+        <ellipse cx="944" cy="264" rx="64" ry="54" />
+        <ellipse cx="944" cy="388" rx="64" ry="72" />
+        <ellipse cx="912" cy="456" rx="25" ry="16" />
+        <ellipse cx="976" cy="456" rx="25" ry="16" />
+        <path d="M 992 336 C 1018 338 1030 356 1022 378 C 1014 396 994 392 988 372 Z" />
+        <path d="M 896 346 C 874 342 862 326 868 310 C 874 294 894 300 906 322 Z" />
+        <circle cx="868" cy="322" r="15" />
+        <path d="M 854 342 C 834 334 824 316 832 308 C 842 300 854 322 858 338 Z" />
+        <path d="M 862 342 C 874 326 888 316 892 326 C 896 336 878 344 866 346 Z" />
+        <circle cx="838" cy="354" r="12" />
+        <circle cx="856" cy="350" r="12" />
+        <circle cx="874" cy="354" r="12" />
+        <circle cx="847" cy="372" r="12" />
+        <circle cx="865" cy="372" r="12" />
+        <circle cx="856" cy="390" r="12" />
+      </g>
+    </g>
+
+    
+    <path d="M 992 336 C 1018 338 1030 356 1022 378 C 1014 396 994 392 988 372 Z" fill="#9c603d" class="ink" />
+    <ellipse cx="912" cy="456" rx="25" ry="16" fill="#9c603d" class="ink" />
+    <ellipse cx="976" cy="456" rx="25" ry="16" fill="#9c603d" class="ink" />
+    <line x1="904" y1="452" x2="904" y2="462" class="ink-xs" />
+    <line x1="918" y1="452" x2="918" y2="462" class="ink-xs" />
+    <line x1="970" y1="452" x2="970" y2="462" class="ink-xs" />
+    <line x1="984" y1="452" x2="984" y2="462" class="ink-xs" />
+
+    
+    <ellipse cx="944" cy="388" rx="64" ry="72" fill="#9c603d" class="ink" />
+    <ellipse cx="944" cy="398" rx="37" ry="43" fill="#e6be94" />
+    <path d="M 898 352 Q 908 332 928 326 Q 914 340 906 362 Z" class="shine" />
+
+    
+    <circle cx="892" cy="214" r="24" fill="#9c603d" class="ink" />
+    <circle cx="892" cy="216" r="12" fill="#dfa97c" />
+    <circle cx="996" cy="214" r="24" fill="#9c603d" class="ink" />
+    <circle cx="996" cy="216" r="12" fill="#dfa97c" />
+
+    <ellipse cx="944" cy="264" rx="64" ry="54" fill="#9c603d" class="ink" />
+    <path d="M 902 232 Q 924 216 952 220 Q 926 226 908 242 Z" class="shine" />
+
+    
+    <ellipse cx="944" cy="284" rx="28" ry="20" fill="#e6be94" />
+    <ellipse cx="898" cy="276" rx="11" ry="6.5" fill="#ff9eb5" fill-opacity="0.65" />
+    <ellipse cx="990" cy="276" rx="11" ry="6.5" fill="#ff9eb5" fill-opacity="0.65" />
+    <circle cx="914" cy="256" r="8.5" fill="#263238" />
+    <circle cx="911" cy="253" r="3.2" fill="#ffffff" />
+    <circle cx="974" cy="256" r="8.5" fill="#263238" />
+    <circle cx="971" cy="253" r="3.2" fill="#ffffff" />
+    <ellipse cx="944" cy="274" rx="10" ry="7" fill="#263238" />
+    <ellipse cx="941" cy="271.5" rx="3.5" ry="2" fill="#ffffff" />
+    <path d="M 944 281 L 944 288 M 944 288 Q 936 297 928 291 M 944 288 Q 952 297 960 291" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+
+    
+    <path d="M 896 346 C 874 342 862 326 868 310 C 874 294 894 300 906 322 Z" fill="#9c603d" class="ink" />
+    <path d="M 864 324 Q 860 336 856 350" fill="none" stroke="#263238" stroke-width="7" stroke-linecap="round" />
+    <path d="M 864 324 Q 860 336 856 350" fill="none" stroke="#4cb848" stroke-width="3" stroke-linecap="round" />
+
+    <g class="ink-sm" fill="#4cb848">
+      <path d="M 854 342 C 834 334 824 316 832 308 C 842 300 854 322 858 338 Z" />
+      <path d="M 862 342 C 874 326 888 316 892 326 C 896 336 878 344 866 346 Z" />
+    </g>
+
+    <g class="ink-sm" fill="#e33b69">
+      <circle cx="838" cy="354" r="12" />
+      <circle cx="874" cy="354" r="12" />
+      <circle cx="856" cy="350" r="12" />
+      <circle cx="847" cy="372" r="12" />
+      <circle cx="865" cy="372" r="12" />
+      <circle cx="856" cy="390" r="12" />
+    </g>
+    <g class="shine-strong">
+      <circle cx="834" cy="349" r="3.5" />
+      <circle cx="852" cy="345" r="3.5" />
+      <circle cx="870" cy="349" r="3.5" />
+      <circle cx="843" cy="367" r="3.5" />
+      <circle cx="861" cy="367" r="3.5" />
+      <circle cx="852" cy="385" r="3.5" />
+    </g>
+
+    
+    <circle cx="868" cy="322" r="15" fill="#9c603d" class="ink" />
+    <path d="M 859 319 L 863 326 M 866 315 L 870 322" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <g filter="url(#stickerShadow)">
+      <g class="rim-sm">
+        <path d="M 1068 416 C 1062 406 1064 396 1072 396 C 1078 396 1080 406 1076 416 Z" />
+        <path d="M 1126 412 C 1130 400 1140 396 1142 404 C 1144 410 1136 418 1126 416 Z" />
+      </g>
+      <g class="rim" transform="translate(1082, 356) rotate(50)">
+        <path d="M -8 -22 C -4 -40, 14 -40, 18 -18 Z" />
+        <path d="M 28 -4 L 54 -24 C 60 -20, 56 -6, 48 0 C 56 6, 60 20, 54 24 L 28 4 Z" />
+        <path d="M -40 0 C -36 -28, 12 -30, 32 -6 L 32 6 C 12 30, -36 28, -40 0 Z" />
+      </g>
+    </g>
+
+    
+    <ellipse cx="1104" cy="422" rx="34" ry="8" fill="#e6f7ff" fill-opacity="0.88" />
+    <g class="ink-xs" fill="#e6f7ff">
+      <path d="M 1068 416 C 1062 406 1064 396 1072 396 C 1078 396 1080 406 1076 416 Z" />
+      <path d="M 1126 412 C 1130 400 1140 396 1142 404 C 1144 410 1136 418 1126 416 Z" />
+    </g>
+
+    
+    <g transform="translate(1082, 356) rotate(50)">
+      <path d="M -8 -22 C -4 -40, 14 -40, 18 -18 Z" fill="#ffb74d" class="ink" />
+      <path d="M 28 -4 L 54 -24 C 60 -20, 56 -6, 48 0 C 56 6, 60 20, 54 24 L 28 4 Z" fill="#ffb74d" class="ink" />
+      <path d="M -40 0 C -36 -28, 12 -30, 32 -6 L 32 6 C 12 30, -36 28, -40 0 Z" fill="#ff823a" class="ink" />
+      <path d="M -26 14 Q -2 24 22 10 Q 6 14 -26 14 Z" fill="#ffd480" />
+      <path d="M -24 -12 Q -4 -22 16 -12 Q -4 -14 -24 -12 Z" class="shine-strong" />
+      <path d="M -6 -16 Q 2 0 -6 16" fill="none" class="ink-xs" />
+      <path d="M -6 8 C 4 2, 16 12, 8 22 C 0 22, -6 16, -6 8 Z" fill="#ffb74d" class="ink-sm" />
+      <circle cx="-20" cy="-6" r="7" fill="#ffffff" stroke="#263238" stroke-width="3.5" />
+      <circle cx="-22" cy="-6" r="3.4" fill="#263238" />
+      <circle cx="-23" cy="-8" r="1.4" fill="#ffffff" />
+      <path d="M -38 4 Q -32 10 -26 6" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <rect x="36" y="112" width="360" height="420" rx="36" fill="none" class="ink-card" />
+  <rect x="420" y="112" width="360" height="420" rx="36" fill="none" class="ink-card" />
+  <rect x="804" y="112" width="360" height="420" rx="36" fill="none" class="ink-card" />
+
+  
+  
+  <g filter="url(#stickerShadow)">
+    <rect x="124" y="82" width="184" height="60" rx="30" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+  </g>
+  <rect x="124" y="82" width="184" height="60" rx="30" fill="#8be072" class="ink" />
+  <rect x="144" y="90" width="144" height="14" rx="7" class="shine" />
+  <text x="216" y="124" class="font-main label-text">吃植物</text>
+
+  
+  <g filter="url(#stickerShadow)">
+    <rect x="508" y="82" width="184" height="60" rx="30" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+  </g>
+  <rect x="508" y="82" width="184" height="60" rx="30" fill="#ffb057" class="ink" />
+  <rect x="528" y="90" width="144" height="14" rx="7" class="shine" />
+  <text x="600" y="124" class="font-main label-text">吃動物</text>
+
+  
+  <g filter="url(#stickerShadow)">
+    <rect x="878" y="82" width="212" height="60" rx="30" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+  </g>
+  <rect x="878" y="82" width="212" height="60" rx="30" fill="#c8a7fa" class="ink" />
+  <rect x="898" y="90" width="172" height="14" rx="7" class="shine" />
+  <text x="984" y="124" class="font-main label-text">兩種都吃</text>
+</svg>

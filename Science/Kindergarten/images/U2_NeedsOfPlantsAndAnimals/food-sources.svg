@@ -1,0 +1,468 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="svg-title">
+  <title id="svg-title">我們的食物從哪裡來？來自植物與來自動物</title>
+
+  <defs>
+    
+    <filter id="sticker-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feOffset dx="0" dy="5" in="SourceAlpha" result="off" />
+      <feGaussianBlur stdDeviation="4" in="off" result="blur" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.149  0 0 0 0 0.196  0 0 0 0 0.220  0 0 0 0.18 0" in="blur" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <clipPath id="cow-body-clip">
+      <ellipse cx="14" cy="4" rx="34" ry="24" />
+    </clipPath>
+    <clipPath id="cow-head-clip">
+      <rect x="-48" y="-30" width="44" height="39" rx="20" />
+    </clipPath>
+    <clipPath id="tomato-clip">
+      <path d="M 0 -34 C 30 -36 52 -18 52 8 C 52 34 30 48 0 48 C -30 48 -52 34 -52 8 C -52 -18 -30 -36 0 -34 Z" />
+    </clipPath>
+    <clipPath id="rice-clip">
+      <path d="M -44 -2 C -46 -18 -34 -26 -24 -26 C -20 -37 -8 -43 0 -41 C 10 -43 22 -36 25 -25 C 36 -25 46 -16 44 -2 Z" />
+    </clipPath>
+    <clipPath id="bowl-clip">
+      <path d="M -50 -2 L 50 -2 C 50 24 34 39 0 39 C -34 39 -50 24 -50 -2 Z" />
+    </clipPath>
+    <clipPath id="chili-clip">
+      <path d="M -28 -14 C -10 -29 14 -14 26 8 C 33 21 39 32 36 36 C 32 40 24 31 19 20 C 12 9 2 4 -12 4 C -28 5 -37 -4 -28 -14 Z" />
+    </clipPath>
+    <clipPath id="egg-clip">
+      <path d="M 0 -46 C 24 -46 38 -14 38 12 C 38 36 22 46 0 46 C -22 46 -38 36 -38 12 C -38 -14 -24 -46 0 -46 Z" />
+    </clipPath>
+    <clipPath id="fish-clip">
+      <path d="M -48 2 C -46 -21 -22 -33 2 -30 C 20 -28 32 -14 35 0 C 32 14 20 28 2 30 C -22 33 -46 21 -48 2 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="background">
+    <rect x="0" y="0" width="600" height="600" fill="#fff6d8" />
+    <path d="M 0 512 Q 160 472 330 506 T 600 492 L 600 600 L 0 600 Z" fill="#eef3cb" />
+    <path d="M 0 546 Q 210 524 410 550 T 600 538 L 600 600 L 0 600 Z" fill="#e2ecc0" />
+
+    <rect x="600" y="0" width="600" height="600" fill="#e3f4fb" />
+    <path d="M 600 492 Q 770 466 950 504 T 1200 486 L 1200 600 L 600 600 Z" fill="#d2ebf7" />
+    <path d="M 600 538 Q 810 522 1000 550 T 1200 534 L 1200 600 L 600 600 Z" fill="#c5e3f2" />
+  </g>
+
+  
+  <line x1="600" y1="24" x2="600" y2="576" stroke="#90a4ae" stroke-width="3" stroke-linecap="round" />
+
+  
+  <g id="zone-plants">
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="185" y="16" width="230" height="54" rx="27" fill="#ffffff" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" />
+      <rect x="185" y="16" width="230" height="54" rx="27" fill="#9ccc65" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <rect x="206" y="23" width="188" height="10" rx="5" fill="#ffffff" fill-opacity="0.38" />
+      <text x="300" y="55" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="33" font-weight="700" fill="#263238">來自植物</text>
+    </g>
+
+    
+    <g transform="translate(300, 132) scale(0.86)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M -22 2 C -18 -9 18 -9 22 2 Z" />
+        <path d="M -4.5 -2 L -4.5 -22 C -4.5 -25 4.5 -25 4.5 -22 L 4.5 -2 Z" />
+        <path d="M -3 -8 C -16 -28 -39 -26 -42 -12 C -44 1 -20 4 -3 -8 Z" />
+        <path d="M 3 -10 C 16 -30 39 -28 42 -14 C 44 -1 20 2 3 -10 Z" />
+        <path d="M 0 -19 C -14 -28 -14 -45 0 -49 C 14 -45 14 -28 0 -19 Z" />
+        <path d="M -23 8 L 23 8 L 18 36 C 17 40 13 42 8 42 L -8 42 C -13 42 -17 40 -18 36 Z" />
+        <rect x="-29" y="-2" width="58" height="12" rx="6" />
+      </g>
+      
+      <path d="M -22 2 C -18 -9 18 -9 22 2 Z" fill="#6d4c41" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -4.5 -2 L -4.5 -22 C -4.5 -25 4.5 -25 4.5 -22 L 4.5 -2 Z" fill="#558b2f" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -3 -8 C -16 -28 -39 -26 -42 -12 C -44 1 -20 4 -3 -8 Z" fill="#7cb342" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M 3 -10 C 16 -30 39 -28 42 -14 C 44 -1 20 2 3 -10 Z" fill="#8bc34a" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M 0 -19 C -14 -28 -14 -45 0 -49 C 14 -45 14 -28 0 -19 Z" fill="#9ccc65" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      
+      <path d="M -10 -10 Q -21 -12 -28 -12" fill="none" stroke="#558b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 10 -12 Q 21 -14 28 -14" fill="none" stroke="#558b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 0 -25 L 0 -38" fill="none" stroke="#558b2f" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="-24" cy="-19" rx="7" ry="3.2" transform="rotate(14 -24 -19)" fill="#ffffff" fill-opacity="0.45" />
+      <ellipse cx="24" cy="-21" rx="7" ry="3.2" transform="rotate(-14 24 -21)" fill="#ffffff" fill-opacity="0.45" />
+      <ellipse cx="-4.5" cy="-37" rx="3.2" ry="6" transform="rotate(8 -4.5 -37)" fill="#ffffff" fill-opacity="0.45" />
+      
+      <path d="M -23 8 L 23 8 L 18 36 C 17 40 13 42 8 42 L -8 42 C -13 42 -17 40 -18 36 Z" fill="#e68a5c" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <rect x="-29" y="-2" width="58" height="12" rx="6" fill="#f0a070" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -15 16 L -13 31" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round" />
+      <circle cx="-8.5" cy="22" r="3.4" fill="#263238" />
+      <circle cx="8.5" cy="22" r="3.4" fill="#263238" />
+      <circle cx="-9.5" cy="20.8" r="1.2" fill="#ffffff" />
+      <circle cx="7.5" cy="20.8" r="1.2" fill="#ffffff" />
+      <ellipse cx="-13.5" cy="27" rx="3.4" ry="2" fill="#ff8a80" fill-opacity="0.6" />
+      <ellipse cx="13.5" cy="27" rx="3.4" ry="2" fill="#ff8a80" fill-opacity="0.6" />
+      <path d="M -4.5 27 Q 0 31.5 4.5 27" fill="none" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 288 182 L 300 193 L 312 182" fill="none" stroke="#689f38" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g transform="translate(165, 262) scale(0.95)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 0 -34 C 30 -36 52 -18 52 8 C 52 34 30 48 0 48 C -30 48 -52 34 -52 8 C -52 -18 -30 -36 0 -34 Z" />
+        <path d="M -28 -25 Q -16 -34 -4 -29 L 0 -32 L 4 -29 Q 16 -34 28 -25 Q 16 -22 10 -20 Q 17 -13 13 -8 Q 5 -13 0 -18 Q -5 -13 -13 -8 Q -17 -13 -10 -20 Q -16 -22 -28 -25 Z" />
+        <path d="M -4 -30 Q -5 -44 6 -48 Q 10 -46 7 -41 Q 2 -38 4 -30 Z" />
+      </g>
+      
+      <path d="M 0 -34 C 30 -36 52 -18 52 8 C 52 34 30 48 0 48 C -30 48 -52 34 -52 8 C -52 -18 -30 -36 0 -34 Z" fill="#ef5350" />
+      <g clip-path="url(#tomato-clip)">
+        <path d="M -52 16 C -34 39 34 39 52 16 L 52 54 L -52 54 Z" fill="#e53935" />
+      </g>
+      <path d="M -34 -4 C -36 6 -33 16 -26 21 C -23 23 -20 20 -22 16 C -26 9 -27 2 -25 -4 C -23 -8 -31 -10 -34 -4 Z" fill="#ffffff" fill-opacity="0.48" />
+      <path d="M 0 -34 C 30 -36 52 -18 52 8 C 52 34 30 48 0 48 C -30 48 -52 34 -52 8 C -52 -18 -30 -36 0 -34 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      
+      <path d="M -28 -25 Q -16 -34 -4 -29 L 0 -32 L 4 -29 Q 16 -34 28 -25 Q 16 -22 10 -20 Q 17 -13 13 -8 Q 5 -13 0 -18 Q -5 -13 -13 -8 Q -17 -13 -10 -20 Q -16 -22 -28 -25 Z" fill="#66bb6a" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -4 -30 Q -5 -44 6 -48 Q 10 -46 7 -41 Q 2 -38 4 -30 Z" fill="#43a047" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="103" y="332" width="124" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="103" y="332" width="124" height="46" rx="23" fill="#dcedc8" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="165" y="366" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">番茄</text>
+    </g>
+
+    
+    <g transform="translate(435, 262) scale(0.96)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M -44 -2 C -46 -18 -34 -26 -24 -26 C -20 -37 -8 -43 0 -41 C 10 -43 22 -36 25 -25 C 36 -25 46 -16 44 -2 Z" />
+        <path d="M -22 36 L -20 44 Q 0 47 20 44 L 22 36 Z" />
+        <path d="M -50 -2 L 50 -2 C 50 24 34 39 0 39 C -34 39 -50 24 -50 -2 Z" />
+        <rect x="-52" y="-5" width="104" height="10" rx="5" />
+      </g>
+      
+      <path d="M -44 -2 C -46 -18 -34 -26 -24 -26 C -20 -37 -8 -43 0 -41 C 10 -43 22 -36 25 -25 C 36 -25 46 -16 44 -2 Z" fill="#fffdf5" />
+      <g clip-path="url(#rice-clip)">
+        <path d="M -46 -10 Q 0 -2 46 -10 L 46 2 L -46 2 Z" fill="#e8eef1" />
+        <ellipse cx="-19" cy="-16" rx="5.5" ry="2.8" transform="rotate(-24 -19 -16)" fill="#dce4e8" />
+        <ellipse cx="-3" cy="-27" rx="5.5" ry="2.8" transform="rotate(18 -3 -27)" fill="#dce4e8" />
+        <ellipse cx="14" cy="-18" rx="5.5" ry="2.8" transform="rotate(-18 14 -18)" fill="#dce4e8" />
+        <ellipse cx="27" cy="-11" rx="5.5" ry="2.8" transform="rotate(26 27 -11)" fill="#dce4e8" />
+        <ellipse cx="2" cy="-12" rx="5.5" ry="2.8" transform="rotate(-28 2 -12)" fill="#dce4e8" />
+        <ellipse cx="-29" cy="-9" rx="5" ry="2.6" transform="rotate(14 -29 -9)" fill="#dce4e8" />
+      </g>
+      <path d="M -29 -22 C -22 -31 -12 -36 -3 -35" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round" />
+      <path d="M -44 -2 C -46 -18 -34 -26 -24 -26 C -20 -37 -8 -43 0 -41 C 10 -43 22 -36 25 -25 C 36 -25 46 -16 44 -2 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      
+      <path d="M -22 36 L -20 44 Q 0 47 20 44 L 22 36 Z" fill="#1e88e5" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -50 -2 L 50 -2 C 50 24 34 39 0 39 C -34 39 -50 24 -50 -2 Z" fill="#29b6f6" />
+      <g clip-path="url(#bowl-clip)">
+        <path d="M -52 10 Q 0 16 52 10 L 52 21 Q 0 27 -52 21 Z" fill="#ffd54f" stroke="#263238" stroke-width="3.5" />
+      </g>
+      <path d="M -35 8 C -33 19 -26 27 -17 31" fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M -50 -2 L 50 -2 C 50 24 34 39 0 39 C -34 39 -50 24 -50 -2 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <rect x="-52" y="-5" width="104" height="10" rx="5" fill="#4fc3f7" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="384" y="332" width="102" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="384" y="332" width="102" height="46" rx="23" fill="#dcedc8" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="435" y="366" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">米</text>
+    </g>
+
+    
+    <g transform="translate(165, 458) scale(1.05)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path transform="translate(0, -24) rotate(-8)" d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" />
+        <path transform="translate(-24, -4) rotate(-26)" d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" />
+        <path transform="translate(24, -2) rotate(24)" d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" />
+        <path transform="translate(-31, 20) rotate(12)" d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" />
+        <path transform="translate(31, 20) rotate(-14)" d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" />
+        <path transform="translate(0, 22) rotate(4)" d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" />
+      </g>
+      
+      <g transform="translate(0, -24) rotate(-8)">
+        <path d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" fill="#c85a48" stroke="#263238" stroke-width="5.2" stroke-linejoin="round" />
+        <ellipse cx="-2" cy="7" rx="4.2" ry="1.9" fill="#fff3e0" />
+        <path d="M -11 -7 C -5 -12 5 -12 11 -7" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+      <g transform="translate(-24, -4) rotate(-26)">
+        <path d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" fill="#dca048" stroke="#263238" stroke-width="5.2" stroke-linejoin="round" />
+        <ellipse cx="-2" cy="7" rx="4.2" ry="1.9" fill="#fff8e1" />
+        <path d="M -11 -7 C -5 -12 5 -12 11 -7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+      <g transform="translate(24, -2) rotate(24)">
+        <path d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" fill="#9c5c3b" stroke="#263238" stroke-width="5.2" stroke-linejoin="round" />
+        <ellipse cx="-2" cy="7" rx="4.2" ry="1.9" fill="#fff3e0" />
+        <path d="M -11 -7 C -5 -12 5 -12 11 -7" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+      <g transform="translate(-31, 20) rotate(12)">
+        <path d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" fill="#9c5c3b" stroke="#263238" stroke-width="5.2" stroke-linejoin="round" />
+        <ellipse cx="-2" cy="7" rx="4.2" ry="1.9" fill="#fff3e0" />
+        <path d="M -11 -7 C -5 -12 5 -12 11 -7" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+      <g transform="translate(31, 20) rotate(-14)">
+        <path d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" fill="#dca048" stroke="#263238" stroke-width="5.2" stroke-linejoin="round" />
+        <ellipse cx="-2" cy="7" rx="4.2" ry="1.9" fill="#fff8e1" />
+        <path d="M -11 -7 C -5 -12 5 -12 11 -7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+      <g transform="translate(0, 22) rotate(4)">
+        <path d="M -20 -6 C -15 -18 8 -18 20 -6 C 27 2 22 14 10 13 C 4 12 2 8 -2 8 C -6 8 -8 12 -14 13 C -25 13 -26 2 -20 -6 Z" fill="#c85a48" stroke="#263238" stroke-width="5.2" stroke-linejoin="round" />
+        <ellipse cx="-2" cy="7" rx="4.2" ry="1.9" fill="#fff3e0" />
+        <path d="M -11 -7 C -5 -12 5 -12 11 -7" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="103" y="526" width="124" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="103" y="526" width="124" height="46" rx="23" fill="#dcedc8" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="165" y="560" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">豆子</text>
+    </g>
+
+    
+    <g transform="translate(432, 462) scale(1.02)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M -33 -20 C -40 -29 -42 -40 -33 -46 C -28 -48 -25 -43 -29 -39 C -33 -35 -31 -29 -24 -23 Z" />
+        <path d="M -28 -14 C -10 -29 14 -14 26 8 C 33 21 39 32 36 36 C 32 40 24 31 19 20 C 12 9 2 4 -12 4 C -28 5 -37 -4 -28 -14 Z" />
+        <path d="M -34 -21 C -24 -30 -12 -26 -8 -17 C -14 -15 -16 -10 -13 -5 C -19 -5 -22 0 -22 6 C -28 4 -38 -7 -34 -21 Z" />
+      </g>
+      
+      <path d="M -28 -14 C -10 -29 14 -14 26 8 C 33 21 39 32 36 36 C 32 40 24 31 19 20 C 12 9 2 4 -12 4 C -28 5 -37 -4 -28 -14 Z" fill="#ef5350" />
+      <g clip-path="url(#chili-clip)">
+        <path d="M -38 -1 C -16 -6 6 2 22 20 C 30 30 36 35 38 38 L 12 42 L -40 10 Z" fill="#d32f2f" />
+      </g>
+      <path d="M -6 -13 C 6 -8 15 3 22 15" fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M -28 -14 C -10 -29 14 -14 26 8 C 33 21 39 32 36 36 C 32 40 24 31 19 20 C 12 9 2 4 -12 4 C -28 5 -37 -4 -28 -14 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      
+      <path d="M -33 -20 C -40 -29 -42 -40 -33 -46 C -28 -48 -25 -43 -29 -39 C -33 -35 -31 -29 -24 -23 Z" fill="#43a047" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -34 -21 C -24 -30 -12 -26 -8 -17 C -14 -15 -16 -10 -13 -5 C -19 -5 -22 0 -22 6 C -28 4 -38 -7 -34 -21 Z" fill="#66bb6a" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="373" y="526" width="124" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="373" y="526" width="124" height="46" rx="23" fill="#dcedc8" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="435" y="560" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">辣椒</text>
+    </g>
+  </g>
+
+  
+  <g id="zone-animals">
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="785" y="16" width="230" height="54" rx="27" fill="#ffffff" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" />
+      <rect x="785" y="16" width="230" height="54" rx="27" fill="#ffa726" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <rect x="806" y="23" width="188" height="10" rx="5" fill="#ffffff" fill-opacity="0.38" />
+      <text x="900" y="55" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="33" font-weight="700" fill="#263238">來自動物</text>
+    </g>
+
+    
+    <g transform="translate(834, 132) scale(0.90)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 44 -4 Q 56 2 52 16" fill="none" stroke-width="23" />
+        <ellipse cx="52" cy="18" rx="5" ry="6.5" />
+        <rect x="-8" y="16" width="12" height="20" rx="5" />
+        <rect x="28" y="16" width="12" height="20" rx="5" />
+        <ellipse cx="16" cy="25" rx="8" ry="5.5" />
+        <ellipse cx="14" cy="4" rx="34" ry="24" />
+        <rect x="-18" y="18" width="13" height="21" rx="5.5" />
+        <rect x="18" y="18" width="13" height="21" rx="5.5" />
+        <ellipse cx="-48" cy="-17" rx="10" ry="5.5" transform="rotate(-20 -48 -17)" />
+        <ellipse cx="-4" cy="-17" rx="10" ry="5.5" transform="rotate(20 -4 -17)" />
+        <path d="M -40 -26 Q -48 -38 -36 -37 Q -32 -34 -33 -27 Z" />
+        <path d="M -14 -26 Q -6 -38 -18 -37 Q -22 -34 -21 -27 Z" />
+        <rect x="-48" y="-30" width="44" height="39" rx="20" />
+      </g>
+      
+      <path d="M 44 -4 Q 56 2 52 16" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" />
+      <ellipse cx="52" cy="18" rx="5" ry="6.5" fill="#37474f" stroke="#263238" stroke-width="4" />
+      <rect x="-8" y="16" width="12" height="20" rx="5" fill="#eceff1" stroke="#263238" stroke-width="5" />
+      <rect x="-8" y="29" width="12" height="7" rx="3" fill="#37474f" stroke="#263238" stroke-width="4" />
+      <rect x="28" y="16" width="12" height="20" rx="5" fill="#eceff1" stroke="#263238" stroke-width="5" />
+      <rect x="28" y="29" width="12" height="7" rx="3" fill="#37474f" stroke="#263238" stroke-width="4" />
+      <ellipse cx="16" cy="25" rx="8.5" ry="6" fill="#f8bbd0" stroke="#263238" stroke-width="4.5" />
+      
+      <ellipse cx="14" cy="4" rx="34" ry="24" fill="#fffef9" />
+      <g clip-path="url(#cow-body-clip)">
+        <path d="M -2 -18 C 10 -22 28 -18 32 -6 C 24 0 10 3 2 -5 C -4 -9 -5 -14 -2 -18 Z" fill="#37474f" />
+        <ellipse cx="32" cy="12" rx="9" ry="7" fill="#37474f" />
+        <ellipse cx="-6" cy="10" rx="6" ry="5" fill="#37474f" />
+      </g>
+      <ellipse cx="12" cy="-12" rx="13" ry="3.6" fill="#ffffff" fill-opacity="0.55" />
+      <ellipse cx="14" cy="4" rx="34" ry="24" fill="none" stroke="#263238" stroke-width="5.5" />
+      
+      <rect x="-18" y="18" width="13" height="21" rx="5.5" fill="#fffef9" stroke="#263238" stroke-width="5" />
+      <rect x="-18" y="31" width="13" height="8" rx="3" fill="#37474f" stroke="#263238" stroke-width="4" />
+      <rect x="18" y="18" width="13" height="21" rx="5.5" fill="#fffef9" stroke="#263238" stroke-width="5" />
+      <rect x="18" y="31" width="13" height="8" rx="3" fill="#37474f" stroke="#263238" stroke-width="4" />
+      
+      <g transform="rotate(-20 -48 -17)">
+        <ellipse cx="-48" cy="-17" rx="10" ry="5.5" fill="#37474f" stroke="#263238" stroke-width="5" />
+        <ellipse cx="-47" cy="-16.5" rx="5" ry="2.6" fill="#f8bbd0" />
+      </g>
+      <g transform="rotate(20 -4 -17)">
+        <ellipse cx="-4" cy="-17" rx="10" ry="5.5" fill="#fffef9" stroke="#263238" stroke-width="5" />
+        <ellipse cx="-5" cy="-16.5" rx="5" ry="2.6" fill="#f8bbd0" />
+      </g>
+      <path d="M -40 -26 Q -48 -38 -36 -37 Q -32 -34 -33 -27 Z" fill="#ffe082" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <path d="M -14 -26 Q -6 -38 -18 -37 Q -22 -34 -21 -27 Z" fill="#ffe082" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      
+      <rect x="-48" y="-30" width="44" height="39" rx="20" fill="#fffef9" />
+      <g clip-path="url(#cow-head-clip)">
+        <path d="M -46 -22 C -42 -31 -29 -32 -25 -24 C -28 -17 -41 -16 -46 -22 Z" fill="#37474f" />
+      </g>
+      <ellipse cx="-18" cy="-22.5" rx="5.5" ry="2.6" transform="rotate(18 -18 -22.5)" fill="#ffffff" fill-opacity="0.65" />
+      <rect x="-48" y="-30" width="44" height="39" rx="20" fill="none" stroke="#263238" stroke-width="5.5" />
+      <circle cx="-35" cy="-12" r="3.8" fill="#263238" />
+      <circle cx="-17" cy="-12" r="3.8" fill="#263238" />
+      <circle cx="-36.2" cy="-13.3" r="1.4" fill="#ffffff" />
+      <circle cx="-18.2" cy="-13.3" r="1.4" fill="#ffffff" />
+      <rect x="-44" y="-6" width="36" height="20" rx="10" fill="#f8bbd0" stroke="#263238" stroke-width="4.5" />
+      <ellipse cx="-32" cy="2.5" rx="2.2" ry="3" fill="#263238" />
+      <ellipse cx="-20" cy="2.5" rx="2.2" ry="3" fill="#263238" />
+      <path d="M -29 7.5 Q -26 10.5 -23 7.5" fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(984, 133) scale(0.90)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M -10 26 L -10 36 M -17 36 L -4 36" fill="none" stroke-width="21" />
+        <path d="M 8 26 L 8 36 M 1 36 L 14 36" fill="none" stroke-width="21" />
+        <path d="M -16 -24 C -20 -36 -10 -41 -6 -32 C -3 -43 9 -40 7 -28 C 14 -34 19 -26 12 -20 Z" />
+        <path d="M -27 -8 L -40 -2 L -26 5 Z" />
+        <ellipse cx="-26" cy="9" rx="4.5" ry="6" />
+        <path d="M -28 2 C -30 -18 -14 -29 2 -27 C 13 -26 18 -16 20 -10 C 27 -16 36 -18 37 -8 C 38 0 32 4 36 8 C 31 19 20 29 -2 29 C -20 29 -27 18 -28 2 Z" />
+      </g>
+      
+      <path d="M -10 26 L -10 36 M -17 36 L -4 36" fill="none" stroke="#263238" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 8 26 L 8 36 M 1 36 L 14 36" fill="none" stroke="#263238" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -10 26 L -10 36 M -17 36 L -4 36" fill="none" stroke="#f57c00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 8 26 L 8 36 M 1 36 L 14 36" fill="none" stroke="#f57c00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M -16 -24 C -20 -36 -10 -41 -6 -32 C -3 -43 9 -40 7 -28 C 14 -34 19 -26 12 -20 Z" fill="#ef5350" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M -27 -8 L -40 -2 L -26 5 Z" fill="#ffb300" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <ellipse cx="-26" cy="9" rx="4.5" ry="6" fill="#ef5350" stroke="#263238" stroke-width="4.5" />
+      
+      <path d="M -28 2 C -30 -18 -14 -29 2 -27 C 13 -26 18 -16 20 -10 C 27 -16 36 -18 37 -8 C 38 0 32 4 36 8 C 31 19 20 29 -2 29 C -20 29 -27 18 -28 2 Z" fill="#fff9e6" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <ellipse cx="-3" cy="-18" rx="8" ry="3.5" transform="rotate(-10 -3 -18)" fill="#ffffff" fill-opacity="0.7" />
+      
+      <path d="M -4 4 C 10 -1 22 6 19 16 C 16 23 -1 22 -5 13 C -7 9 -7 5 -4 4 Z" fill="#ffe8b6" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <path d="M 3 11 Q 8 15 13 11" fill="none" stroke="#263238" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.55" />
+      <circle cx="-13" cy="-9" r="4.8" fill="#263238" />
+      <circle cx="-14.6" cy="-10.8" r="1.8" fill="#ffffff" />
+      <ellipse cx="-7" cy="0" rx="4.5" ry="2.8" fill="#ffab91" fill-opacity="0.72" />
+    </g>
+
+    
+    <path d="M 888 182 L 900 193 L 912 182" fill="none" stroke="#f57c00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g transform="translate(765, 268) scale(1.05)" filter="url(#sticker-shadow)">
+      
+      <path d="M -48 -4 L 18 -35 C 36 -25 46 -12 48 0 L 48 30 C 48 34 45 36 41 36 L -42 32 C -46 32 -48 29 -48 25 Z" fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round" />
+      
+      <path d="M -48 -4 L 18 -35 C 36 -25 46 -12 48 0 Z" fill="#ffee58" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -48 -4 L 48 0 L 48 30 C 48 34 45 36 41 36 L -42 32 C -46 32 -48 29 -48 25 Z" fill="#ffca28" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      
+      <path d="M -28 -8 L -4 -20" fill="none" stroke="#ffffff" stroke-opacity="0.62" stroke-width="6.5" stroke-linecap="round" />
+      <ellipse cx="-13" cy="-13" rx="5.5" ry="3.3" fill="#f5b800" stroke="#263238" stroke-width="3.2" />
+      <ellipse cx="16" cy="-16" rx="8.5" ry="5" fill="#f5b800" stroke="#263238" stroke-width="3.2" />
+      <circle cx="-18" cy="14" r="10" fill="#e69100" stroke="#263238" stroke-width="3.5" />
+      <circle cx="13" cy="19" r="9" fill="#e69100" stroke="#263238" stroke-width="3.5" />
+      <circle cx="34" cy="13" r="5" fill="#e69100" stroke="#263238" stroke-width="3.2" />
+      <circle cx="-36" cy="22" r="4.5" fill="#e69100" stroke="#263238" stroke-width="3.2" />
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="703" y="332" width="124" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="703" y="332" width="124" height="46" rx="23" fill="#ffe0b2" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="765" y="366" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">起司</text>
+    </g>
+
+    
+    <g transform="translate(1035, 262) rotate(6)" filter="url(#sticker-shadow)">
+      
+      <path d="M 0 -46 C 24 -46 38 -14 38 12 C 38 36 22 46 0 46 C -22 46 -38 36 -38 12 C -38 -14 -24 -46 0 -46 Z" fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" />
+      
+      <path d="M 0 -46 C 24 -46 38 -14 38 12 C 38 36 22 46 0 46 C -22 46 -38 36 -38 12 C -38 -14 -24 -46 0 -46 Z" fill="#f8dcaf" />
+      <g clip-path="url(#egg-clip)">
+        <path d="M -38 18 C -20 40 20 40 38 18 L 38 50 L -38 50 Z" fill="#ecc184" />
+      </g>
+      <path d="M -21 -12 C -24 2 -21 12 -15 17 C -12 19 -10 16 -12 12 C -15 6 -16 -2 -14 -10 C -12 -15 -19 -17 -21 -12 Z" fill="#ffffff" fill-opacity="0.62" />
+      <path d="M 0 -46 C 24 -46 38 -14 38 12 C 38 36 22 46 0 46 C -22 46 -38 36 -38 12 C -38 -14 -24 -46 0 -46 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="984" y="332" width="102" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="984" y="332" width="102" height="46" rx="23" fill="#ffe0b2" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="1035" y="366" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">蛋</text>
+    </g>
+
+    
+    <g transform="translate(765, 456) scale(1.03)" filter="url(#sticker-shadow)">
+      
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 24 0 C 32 -16 46 -28 54 -22 C 58 -16 50 -6 45 0 C 50 6 58 16 54 22 C 46 28 32 16 24 0 Z" />
+        <path d="M -18 -26 C -14 -41 8 -42 18 -22 C 8 -26 -8 -27 -18 -26 Z" />
+        <path d="M -2 28 C 2 38 14 39 18 24 Z" />
+        <path d="M -48 2 C -46 -21 -22 -33 2 -30 C 20 -28 32 -14 35 0 C 32 14 20 28 2 30 C -22 33 -46 21 -48 2 Z" />
+      </g>
+      
+      <path d="M 24 0 C 32 -16 46 -28 54 -22 C 58 -16 50 -6 45 0 C 50 6 58 16 54 22 C 46 28 32 16 24 0 Z" fill="#ffca28" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -18 -26 C -14 -41 8 -42 18 -22 C 8 -26 -8 -27 -18 -26 Z" fill="#ffca28" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -2 28 C 2 38 14 39 18 24 Z" fill="#ffca28" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      
+      <path d="M -48 2 C -46 -21 -22 -33 2 -30 C 20 -28 32 -14 35 0 C 32 14 20 28 2 30 C -22 33 -46 21 -48 2 Z" fill="#26c6da" />
+      <g clip-path="url(#fish-clip)">
+        <path d="M -46 10 C -24 26 8 28 24 16 L 24 34 L -48 34 Z" fill="#b2ebf2" />
+      </g>
+      <path d="M -22 -18 C -10 -24 4 -24 14 -18 C 17 -16 14 -11 10 -12 C 2 -16 -8 -16 -18 -12 C -23 -10 -26 -15 -22 -18 Z" fill="#ffffff" fill-opacity="0.48" />
+      <path d="M -48 2 C -46 -21 -22 -33 2 -30 C 20 -28 32 -14 35 0 C 32 14 20 28 2 30 C -22 33 -46 21 -48 2 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      
+      <path d="M -16 -14 C -8 -4 -8 8 -16 16" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+      <path d="M -6 3 C 6 -2 14 4 12 12 C 9 18 -2 14 -6 3 Z" fill="#ffd54f" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <circle cx="-28" cy="-4" r="7.5" fill="#ffffff" stroke="#263238" stroke-width="3.8" />
+      <circle cx="-29.5" cy="-4" r="4" fill="#263238" />
+      <circle cx="-31" cy="-5.6" r="1.5" fill="#ffffff" />
+      <path d="M -45 6 Q -39 10.5 -34 6" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="714" y="526" width="102" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="714" y="526" width="102" height="46" rx="23" fill="#ffe0b2" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="765" y="560" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">魚</text>
+    </g>
+
+    
+    <g transform="translate(1035, 454) scale(0.98)" filter="url(#sticker-shadow)">
+      
+      <path d="M -22 -45 L 20 -41 L 20 -32 L 32 -20 L 32 36 L 10 46 L -32 42 L -32 -14 L -22 -36 Z" fill="#ffffff" stroke="#ffffff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round" />
+      
+      <path d="M -32 -14 L 10 -10 L 10 46 L -32 42 Z" fill="#ffffff" />
+      <path d="M 10 -10 L 32 -20 L 32 36 L 10 46 Z" fill="#e1f5fe" />
+      
+      <path d="M -32 26 L 10 30 L 10 40 L -32 36 Z" fill="#29b6f6" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      <path d="M 10 30 L 32 20 L 32 30 L 10 40 Z" fill="#03a9f4" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M -32 -14 L -22 -36 L 20 -32 L 10 -10 Z" fill="#4fc3f7" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 10 -10 L 20 -32 L 32 -20 Z" fill="#ffffff" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M -22 -36 L -22 -45 L 20 -41 L 20 -32 Z" fill="#29b6f6" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      
+      <path d="M -16 -27 L 8 -24.7" fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="6" stroke-linecap="round" />
+      <path d="M -11 -3 C -11 -3 -20 6.5 -20 11.5 C -20 16.5 -16 19.5 -11 19.5 C -6 19.5 -2 16.5 -2 11.5 C -2 6.5 -11 -3 -11 -3 Z" fill="#4fc3f7" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      <circle cx="-14" cy="11.5" r="2.1" fill="#ffffff" />
+      
+      <path d="M 10 -10 L 10 46" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M -32 -14 L -32 42 L 10 46 L 32 36 L 32 -20" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="973" y="526" width="124" height="46" rx="23" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" />
+      <rect x="973" y="526" width="124" height="46" rx="23" fill="#ffe0b2" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <text x="1035" y="560" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="30" font-weight="700" fill="#263238">牛奶</text>
+    </g>
+  </g>
+</svg>

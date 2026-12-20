@@ -1,0 +1,507 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">水從哪裡來？</title>
+  <desc id="svg-desc">給幼兒園小朋友的圓潤貼紙風說明圖：湖水經過灰藍色水管流入淨水廠，在兩個圓形水池與建築中變乾淨後，化作亮藍色水滴繼續流進家裡的廚房水龍頭，慢慢裝滿杯子再清空循環。</desc>
+
+  <defs>
+    
+    <filter id="sticker-shadow" x="-10%" y="-10%" width="125%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#263238" flood-opacity="0.16" />
+    </filter>
+
+    
+    <clipPath id="pipe1-cavity">
+      <rect x="298" y="398" width="146" height="32" rx="4" />
+    </clipPath>
+    <clipPath id="pipe2-cavity">
+      <rect x="772" y="398" width="142" height="32" rx="4" />
+    </clipPath>
+
+    
+    <clipPath id="cup-inner-clip">
+      <path d="M 1028 320 L 1088 320 L 1082 373 Q 1082 376 1078 376 L 1038 376 Q 1034 376 1034 373 Z" />
+    </clipPath>
+
+    
+    <clipPath id="pool-left-water-clip">
+      <ellipse cx="496" cy="368" rx="38" ry="16" />
+    </clipPath>
+    <clipPath id="pool-right-water-clip">
+      <ellipse cx="724" cy="368" rx="38" ry="16" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      fill: #263238;
+      letter-spacing: 1px;
+    }
+
+    /* 水管 1（湖 → 淨水廠）：淡灰藍色水滴，10 秒一輪 */
+    @keyframes pipe1-flow {
+      from { transform: translateX(281px); }
+      to   { transform: translateX(461px); }
+    }
+    .p1-d1 { animation: pipe1-flow 10s linear infinite; animation-delay: 0s; }
+    .p1-d2 { animation: pipe1-flow 10s linear infinite; animation-delay: -2.5s; }
+    .p1-d3 { animation: pipe1-flow 10s linear infinite; animation-delay: -5s; }
+    .p1-d4 { animation: pipe1-flow 10s linear infinite; animation-delay: -7.5s; }
+
+    /* 水管 2（淨水廠 → 房子）：亮藍色水滴，10 秒一輪 */
+    @keyframes pipe2-flow {
+      from { transform: translateX(753px); }
+      to   { transform: translateX(933px); }
+    }
+    .p2-d1 { animation: pipe2-flow 10s linear infinite; animation-delay: 0s; }
+    .p2-d2 { animation: pipe2-flow 10s linear infinite; animation-delay: -2.5s; }
+    .p2-d3 { animation: pipe2-flow 10s linear infinite; animation-delay: -5s; }
+    .p2-d4 { animation: pipe2-flow 10s linear infinite; animation-delay: -7.5s; }
+
+    /* 湖面波紋與小鴨輕晃（10 秒一輪） */
+    @keyframes lake-wave {
+      0%, 100% { transform: translateX(-5px); }
+      50%      { transform: translateX(5px); }
+    }
+    .wave-anim {
+      animation: lake-wave 10s ease-in-out infinite;
+    }
+    @keyframes duck-bob {
+      0%, 50%, 100% { transform: translate(0px, 0px); }
+      25%           { transform: translate(4px, -3px); }
+      75%           { transform: translate(-4px, -2px); }
+    }
+    .duck-anim {
+      animation: duck-bob 10s ease-in-out infinite;
+    }
+
+    /* 淨水廠屋頂水滴標誌與水池水波（10 秒一輪） */
+    @keyframes emblem-bob {
+      0%, 50%, 100% { transform: translateY(0px); }
+      25%, 75%      { transform: translateY(-4px); }
+    }
+    .emblem-anim {
+      animation: emblem-bob 10s ease-in-out infinite;
+    }
+    @keyframes pool-wave {
+      0%, 100% { transform: translateX(-8px); }
+      50%      { transform: translateX(8px); }
+    }
+    .pool-wave-left {
+      animation: pool-wave 10s ease-in-out infinite;
+    }
+    .pool-wave-right {
+      animation: pool-wave 10s ease-in-out infinite;
+      animation-delay: -2s;
+    }
+
+    /* 屋內水管往上升流線（10 秒一輪） */
+    @keyframes riser-dash {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: -96; }
+    }
+    .riser-flow {
+      animation: riser-dash 10s linear infinite;
+    }
+
+    /* 水龍頭水流（10 秒一輪，-3.92s 對齊 t=0 半杯且正在倒水） */
+    @keyframes stream-toggle {
+      0%, 66%   { opacity: 1; }
+      68%, 95%  { opacity: 0; }
+      98%, 100% { opacity: 1; }
+    }
+    @keyframes stream-dash {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: -224; }
+    }
+    .stream-toggle {
+      animation: stream-toggle 10s linear infinite;
+      animation-delay: -3.92s;
+    }
+    .stream-dash {
+      animation: stream-dash 10s linear infinite;
+    }
+
+    /* 杯子水位：0% 空 → 68% 裝滿 → 80% 停留 → 94% 清空 → 100% 空 */
+    /* 靜止預設 y=348 為半杯；-3.92s 使 t=0 精準停在 translateY(0px) 半杯狀態 */
+    @keyframes cup-fill {
+      0%   { transform: translateY(30px); }
+      68%  { transform: translateY(-22px); }
+      80%  { transform: translateY(-22px); }
+      94%  { transform: translateY(30px); }
+      100% { transform: translateY(30px); }
+    }
+    .cup-water {
+      animation: cup-fill 10s linear infinite;
+      animation-delay: -3.92s;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#e3f4fb" />
+
+  
+  <g fill="#ffffff" opacity="0.82">
+    <path d="M 326 124 C 314 124, 306 115, 308 104 C 310 95, 319 89, 329 90 C 335 78, 349 72, 362 76 C 374 79, 381 89, 382 100 C 392 101, 399 108, 398 117 C 397 122, 391 124, 384 124 Z" />
+    <path d="M 792 108 C 782 108, 775 100, 777 91 C 779 83, 787 78, 796 79 C 802 68, 815 63, 827 67 C 837 70, 843 79, 844 88 C 852 89, 858 95, 857 102 C 856 106, 851 108, 845 108 Z" />
+  </g>
+
+  
+  <path d="M 0 432 Q 260 412 520 428 T 1200 422 L 1200 600 L 0 600 Z" fill="#c7ecc2" />
+  <path d="M 0 448 Q 300 434 600 446 T 1200 442 L 1200 600 L 0 600 Z" fill="#a8e07e" />
+  <path d="M 0 448 Q 300 434 600 446 T 1200 442 L 1200 462 Q 900 456 600 466 T 0 468 Z" fill="#b9ea93" opacity="0.7" />
+
+  
+  <ellipse cx="172" cy="462" rx="126" ry="12" fill="#263238" opacity="0.09" />
+  <ellipse cx="610" cy="456" rx="164" ry="12" fill="#263238" opacity="0.09" />
+  <ellipse cx="1040" cy="462" rx="122" ry="12" fill="#263238" opacity="0.09" />
+
+  
+  <g filter="url(#sticker-shadow)">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="86" cy="248" r="28" />
+      <circle cx="176" cy="242" r="26" />
+      <circle cx="262" cy="266" r="22" />
+      <path d="M 38 395 C 38 228, 222 228, 222 395 Z" />
+      <path d="M 140 395 C 140 250, 298 250, 298 395 Z" />
+      <path d="M 46 392 C 46 338, 100 322, 172 326 C 244 330, 298 348, 298 394 C 298 440, 244 456, 172 456 C 100 456, 46 440, 46 392 Z" />
+    </g>
+
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="282" y="384" width="174" height="60" rx="8" />
+      <rect x="764" y="384" width="162" height="60" rx="8" />
+    </g>
+
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 610 82 C 610 82, 654 130, 654 156 C 654 180, 634 196, 610 196 C 586 196, 566 180, 566 156 C 566 130, 610 82, 610 82 Z" />
+      <rect x="588" y="190" width="44" height="24" rx="8" />
+      <rect x="514" y="208" width="192" height="50" rx="22" />
+      <rect x="534" y="248" width="152" height="196" rx="14" />
+      <path d="M 450 368 L 450 426 A 46 20 0 0 0 542 426 L 542 368 Z" />
+      <ellipse cx="496" cy="368" rx="46" ry="22" />
+      <path d="M 678 368 L 678 426 A 46 20 0 0 0 770 426 L 770 368 Z" />
+      <ellipse cx="724" cy="368" rx="46" ry="22" />
+    </g>
+
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="1100" y="124" width="46" height="14" rx="6" />
+      <rect x="1106" y="132" width="34" height="68" rx="6" />
+      <path d="M 902 216 Q 896 204 908 196 L 1028 114 Q 1040 105 1052 114 L 1172 196 Q 1184 204 1178 216 Q 1172 224 1160 224 L 920 224 Q 908 224 902 216 Z" />
+      <rect x="922" y="212" width="236" height="246" rx="12" />
+    </g>
+  </g>
+
+  
+  <g stroke="#263238" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="80" y="268" width="12" height="46" rx="5" fill="#8d6e63" stroke-width="5" />
+    <circle cx="86" cy="248" r="28" fill="#4caf50" stroke-width="5.5" />
+    <path d="M 68 242 C 69 231, 78 226, 86 227" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.45" />
+
+    
+    <rect x="170" y="260" width="12" height="48" rx="5" fill="#8d6e63" stroke-width="5" />
+    <circle cx="176" cy="242" r="26" fill="#66bb6a" stroke-width="5.5" />
+    <path d="M 159 237 C 160 226, 168 221, 176 222" fill="none" stroke="#ffffff" stroke-width="5.5" opacity="0.45" />
+
+    
+    <rect x="256" y="282" width="12" height="42" rx="5" fill="#8d6e63" stroke-width="5" />
+    <circle cx="262" cy="266" r="22" fill="#4caf50" stroke-width="5.5" />
+    <path d="M 248 261 C 249 253, 256 249, 262 249" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.45" />
+
+    
+    <path d="M 38 395 C 38 228, 222 228, 222 395 Z" fill="#6ac96b" stroke-width="5.5" />
+    <path d="M 74 334 C 82 296, 108 278, 134 276 C 118 294, 98 312, 86 338 Z" fill="#ffffff" stroke="none" opacity="0.32" />
+
+    
+    <path d="M 140 395 C 140 250, 298 250, 298 395 Z" fill="#85db72" stroke-width="5.5" />
+    <path d="M 176 340 C 184 306, 206 292, 228 292 C 214 306, 198 322, 188 344 Z" fill="#ffffff" stroke="none" opacity="0.32" />
+
+    
+    <path d="M 46 392 C 46 338, 100 322, 172 326 C 244 330, 298 348, 298 394 C 298 440, 244 456, 172 456 C 100 456, 46 440, 46 392 Z" fill="#4fa8d5" stroke-width="6" />
+    
+    <path d="M 68 380 C 70 352, 106 338, 152 338 C 122 348, 92 362, 78 386 Z" fill="#ffffff" stroke="none" opacity="0.32" />
+
+    
+    <g class="wave-anim" fill="none" stroke="#ffffff" stroke-width="4.5" opacity="0.58">
+      <path d="M 88 416 Q 108 408 128 416" />
+      <path d="M 184 428 Q 206 420 228 428" />
+      <path d="M 218 370 Q 236 364 254 370" />
+    </g>
+
+    
+    <g class="duck-anim">
+      <ellipse cx="152" cy="400" rx="28" ry="6" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.65" />
+      <path d="M 128 386 C 128 398, 140 403, 154 403 C 169 403, 178 396, 178 386 C 178 377, 170 374, 160 376 C 150 378, 140 374, 130 370 C 128 375, 127 380, 128 386 Z" fill="#ffd54f" stroke-width="4.5" />
+      <path d="M 142 387 C 147 381, 156 382, 159 389 C 153 394, 145 393, 142 387 Z" fill="#ffca28" stroke-width="3.5" />
+      <path d="M 178 366 L 191 370 L 178 375 Z" fill="#ff9800" stroke-width="3.5" />
+      <circle cx="166" cy="368" r="14" fill="#ffd54f" stroke-width="4.5" />
+      <path d="M 157 364 C 158 359, 163 356, 168 357" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.65" />
+      <circle cx="170" cy="365" r="3.4" fill="#263238" stroke="none" />
+      <circle cx="171.2" cy="363.8" r="1.3" fill="#ffffff" stroke="none" />
+      <ellipse cx="163" cy="371.5" rx="3.4" ry="2.2" fill="#ff8a80" stroke="none" opacity="0.7" />
+    </g>
+  </g>
+
+  
+  <g stroke="#263238" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="292" y="388" width="158" height="52" fill="#7b96a8" stroke-width="5.5" />
+    
+    <rect x="296" y="391" width="150" height="5" fill="#ffffff" stroke="none" opacity="0.34" />
+    <rect x="296" y="398" width="150" height="32" rx="4" fill="#edf4f7" stroke="#4f6777" stroke-width="2.5" />
+
+    
+    <g clip-path="url(#pipe1-cavity)">
+      <g transform="translate(0, 414)">
+        <g class="p1-d1" transform="translate(281, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#95b1c2" stroke="#3b5363" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.5" ry="2.1" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.52" />
+        </g>
+        <g class="p1-d2" transform="translate(326, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#95b1c2" stroke="#3b5363" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.5" ry="2.1" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.52" />
+        </g>
+        <g class="p1-d3" transform="translate(371, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#95b1c2" stroke="#3b5363" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.5" ry="2.1" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.52" />
+        </g>
+        <g class="p1-d4" transform="translate(416, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#95b1c2" stroke="#3b5363" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.5" ry="2.1" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.52" />
+        </g>
+      </g>
+      
+      <path d="M 338 396 L 352 396 L 336 432 L 322 432 Z" fill="#ffffff" stroke="none" opacity="0.3" />
+      <path d="M 404 396 L 414 396 L 398 432 L 388 432 Z" fill="#ffffff" stroke="none" opacity="0.26" />
+    </g>
+
+    
+    <rect x="282" y="382" width="18" height="64" rx="7" fill="#6f8a9d" stroke-width="5.5" />
+    <rect x="286" y="389" width="5" height="18" rx="2.5" fill="#ffffff" stroke="none" opacity="0.4" />
+    <rect x="442" y="382" width="18" height="64" rx="7" fill="#6f8a9d" stroke-width="5.5" />
+    <rect x="446" y="389" width="5" height="18" rx="2.5" fill="#ffffff" stroke="none" opacity="0.4" />
+  </g>
+
+  
+  <g stroke="#263238" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="768" y="388" width="154" height="52" fill="#7b96a8" stroke-width="5.5" />
+    <rect x="772" y="391" width="146" height="5" fill="#ffffff" stroke="none" opacity="0.34" />
+    <rect x="772" y="398" width="144" height="32" rx="4" fill="#edf4f7" stroke="#4f6777" stroke-width="2.5" />
+
+    
+    <g clip-path="url(#pipe2-cavity)">
+      <g transform="translate(0, 414)">
+        <g class="p2-d1" transform="translate(753, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#1ac5ff" stroke="#0d5c85" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.8" ry="2.2" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.72" />
+        </g>
+        <g class="p2-d2" transform="translate(798, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#1ac5ff" stroke="#0d5c85" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.8" ry="2.2" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.72" />
+        </g>
+        <g class="p2-d3" transform="translate(843, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#1ac5ff" stroke="#0d5c85" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.8" ry="2.2" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.72" />
+        </g>
+        <g class="p2-d4" transform="translate(888, 0)">
+          <path d="M 13 0 C 13 6.5, 6 10, -2 9 C -7.5 8.2, -12.5 3.5, -15 0 C -12.5 -3.5, -7.5 -8.2, -2 -9 C 6 -10, 13 -6.5, 13 0 Z" fill="#1ac5ff" stroke="#0d5c85" stroke-width="3" />
+          <ellipse cx="3" cy="-3.5" rx="4.8" ry="2.2" transform="rotate(-10 3 -3.5)" fill="#ffffff" stroke="none" opacity="0.72" />
+        </g>
+      </g>
+      <path d="M 812 396 L 826 396 L 810 432 L 796 432 Z" fill="#ffffff" stroke="none" opacity="0.3" />
+      <path d="M 876 396 L 886 396 L 870 432 L 860 432 Z" fill="#ffffff" stroke="none" opacity="0.26" />
+    </g>
+
+    <rect x="762" y="382" width="18" height="64" rx="7" fill="#6f8a9d" stroke-width="5.5" />
+    <rect x="766" y="389" width="5" height="18" rx="2.5" fill="#ffffff" stroke="none" opacity="0.4" />
+    <rect x="908" y="382" width="18" height="64" rx="7" fill="#6f8a9d" stroke-width="5.5" />
+    <rect x="912" y="389" width="5" height="18" rx="2.5" fill="#ffffff" stroke="none" opacity="0.4" />
+  </g>
+
+  
+  <g stroke="#263238" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="588" y="190" width="44" height="24" rx="8" fill="#e0f7fa" stroke-width="5" />
+    <g class="emblem-anim">
+      <path d="M 610 82 C 610 82, 654 130, 654 156 C 654 180, 634 196, 610 196 C 586 196, 566 180, 566 156 C 566 130, 610 82, 610 82 Z" fill="#1ac5ff" stroke-width="5.5" />
+      <path d="M 580 154 C 580 138, 592 120, 604 106 C 596 124, 590 140, 589 156 Z" fill="#ffffff" stroke="none" opacity="0.52" />
+      
+      <circle cx="596" cy="156" r="5" fill="#263238" stroke="none" />
+      <circle cx="597.8" cy="154.2" r="1.8" fill="#ffffff" stroke="none" />
+      <circle cx="624" cy="156" r="5" fill="#263238" stroke="none" />
+      <circle cx="625.8" cy="154.2" r="1.8" fill="#ffffff" stroke="none" />
+      <ellipse cx="586" cy="166" rx="5.5" ry="3.2" fill="#ff9aa2" stroke="none" opacity="0.72" />
+      <ellipse cx="634" cy="166" rx="5.5" ry="3.2" fill="#ff9aa2" stroke="none" opacity="0.72" />
+      <path d="M 602 167 Q 610 175 618 167" fill="none" stroke="#263238" stroke-width="4" />
+    </g>
+
+    
+    <rect x="534" y="248" width="152" height="196" rx="14" fill="#f5fcff" stroke-width="5.5" />
+    <rect x="543" y="264" width="12" height="162" rx="6" fill="#ffffff" stroke="none" opacity="0.7" />
+    
+    <rect x="514" y="208" width="192" height="50" rx="22" fill="#2ab7a9" stroke-width="5.5" />
+    <path d="M 532 224 L 680 224" stroke="#ffffff" stroke-width="8" opacity="0.34" />
+
+    
+    <circle cx="576" cy="298" r="20" fill="#b3e5fc" stroke-width="5" />
+    <path d="M 564 294 L 580 282" stroke="#ffffff" stroke-width="5" opacity="0.65" />
+    <circle cx="644" cy="298" r="20" fill="#b3e5fc" stroke-width="5" />
+    <path d="M 632 294 L 648 282" stroke="#ffffff" stroke-width="5" opacity="0.65" />
+
+    
+    <path d="M 584 444 L 584 374 A 26 26 0 0 1 636 374 L 636 444 Z" fill="#2ab7a9" stroke-width="5" />
+    <path d="M 594 420 L 594 378 C 594 366, 601 359, 608 358" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.36" />
+    <circle cx="624" cy="400" r="5" fill="#ffd54f" stroke-width="3.5" />
+
+    
+    <path d="M 450 368 L 450 426 A 46 20 0 0 0 542 426 L 542 368 Z" fill="#cfd8dc" stroke-width="5.5" />
+    <rect x="459" y="388" width="12" height="44" rx="5" fill="#ffffff" stroke="none" opacity="0.45" />
+    <ellipse cx="496" cy="368" rx="46" ry="22" fill="#eceff1" stroke-width="5" />
+    <ellipse cx="496" cy="368" rx="38" ry="16" fill="#95b1c2" stroke-width="3.5" />
+    <g clip-path="url(#pool-left-water-clip)">
+      <g class="pool-wave-left" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.52">
+        <path d="M 468 364 Q 482 358 496 364 T 524 364" />
+        <path d="M 476 374 Q 492 369 508 374" />
+      </g>
+    </g>
+
+    
+    <path d="M 678 368 L 678 426 A 46 20 0 0 0 770 426 L 770 368 Z" fill="#dcf4fa" stroke-width="5.5" />
+    <rect x="687" y="388" width="12" height="44" rx="5" fill="#ffffff" stroke="none" opacity="0.52" />
+    <ellipse cx="724" cy="368" rx="46" ry="22" fill="#f0fbff" stroke-width="5" />
+    <ellipse cx="724" cy="368" rx="38" ry="16" fill="#1ac5ff" stroke-width="3.5" />
+    <g clip-path="url(#pool-right-water-clip)">
+      <g class="pool-wave-right" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.72">
+        <path d="M 696 364 Q 710 358 724 364 T 752 364" />
+        <path d="M 704 374 Q 720 369 736 374" />
+      </g>
+    </g>
+    
+    <path d="M 695 362 C 700 356, 712 353, 724 354" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.6" />
+  </g>
+
+  
+  <g stroke="#263238" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="1106" y="132" width="34" height="68" rx="6" fill="#e6a98a" stroke-width="5.5" />
+    <rect x="1100" y="124" width="46" height="14" rx="6" fill="#d98e70" stroke-width="5" />
+
+    
+    <rect x="922" y="212" width="236" height="246" rx="12" fill="#ffd8b0" stroke-width="6" />
+    
+    <rect x="938" y="224" width="204" height="222" rx="8" fill="#fff9e6" stroke-width="4" />
+
+    
+    <rect x="940" y="328" width="200" height="48" fill="#d8f3f7" stroke="none" />
+    <g stroke="#bce7ee" stroke-width="2.5">
+      <line x1="940" y1="352" x2="1140" y2="352" />
+      <line x1="980" y1="328" x2="980" y2="376" />
+      <line x1="1020" y1="328" x2="1020" y2="376" />
+      <line x1="1060" y1="328" x2="1060" y2="376" />
+      <line x1="1100" y1="328" x2="1100" y2="376" />
+    </g>
+
+    <rect x="1088" y="242" width="42" height="42" rx="8" fill="#b3e5fc" stroke-width="4" />
+    <line x1="1109" y1="242" x2="1109" y2="284" stroke-width="3.5" />
+    <line x1="1088" y1="263" x2="1130" y2="263" stroke-width="3.5" />
+    <path d="M 1094 256 L 1104 248" stroke="#ffffff" stroke-width="3.5" opacity="0.65" />
+
+    
+    <rect x="940" y="438" width="200" height="6" fill="#c9986b" stroke="none" />
+
+    
+    <rect x="940" y="390" width="200" height="50" fill="#ffe082" stroke-width="4" />
+    <rect x="1018" y="398" width="52" height="36" rx="5" fill="#ffd54f" stroke-width="3.5" />
+    <rect x="1078" y="398" width="52" height="36" rx="5" fill="#ffd54f" stroke-width="3.5" />
+    <circle cx="1060" cy="416" r="4" fill="#d98e70" stroke-width="2.5" />
+    <circle cx="1088" cy="416" r="4" fill="#d98e70" stroke-width="2.5" />
+
+    
+    <path d="M 924 414 L 964 414 Q 978 414 978 400 L 978 374" fill="none" stroke="#263238" stroke-width="30" />
+    <path d="M 924 414 L 964 414 Q 978 414 978 400 L 978 374" fill="none" stroke="#7b96a8" stroke-width="20" />
+    <path d="M 924 414 L 964 414 Q 978 414 978 400 L 978 374" fill="none" stroke="#1ac5ff" stroke-width="12" />
+    <path class="riser-flow" d="M 924 414 L 964 414 Q 978 414 978 400 L 978 374" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-dasharray="8 16" opacity="0.72" />
+
+    
+    <rect x="936" y="376" width="208" height="15" rx="6" fill="#eceff1" stroke-width="4.5" />
+    <rect x="944" y="379" width="192" height="4" rx="2" fill="#ffffff" stroke="none" opacity="0.65" />
+
+    
+    <path d="M 978 364 L 978 278 C 978 242, 1058 242, 1058 278 L 1058 288" fill="none" stroke="#263238" stroke-width="28" />
+    <path d="M 978 364 L 978 278 C 978 242, 1058 242, 1058 278 L 1058 288" fill="none" stroke="#cfd8dc" stroke-width="18" />
+    <path d="M 973 330 L 973 278 C 973 255, 1002 248, 1020 250" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.65" />
+
+    
+    <line x1="964" y1="358" x2="946" y2="344" stroke="#263238" stroke-width="12" />
+    <line x1="964" y1="358" x2="946" y2="344" stroke="#cfd8dc" stroke-width="6" />
+    <circle cx="944" cy="342" r="4.5" fill="#1ac5ff" stroke="#263238" stroke-width="3" />
+
+    
+    <rect x="962" y="362" width="32" height="16" rx="5" fill="#90a4ae" stroke-width="4.5" />
+    <rect x="1046" y="284" width="24" height="10" rx="4" fill="#90a4ae" stroke-width="4" />
+
+    
+    <path d="M 1025 318 L 1091 318 L 1085 373 Q 1085 376 1080 376 L 1036 376 Q 1031 376 1031 373 Z" fill="#eefaff" stroke="none" opacity="0.72" />
+
+    
+    <g class="stream-toggle">
+      <line x1="1058" y1="292" x2="1058" y2="374" stroke="#1ac5ff" stroke-width="14" stroke-linecap="butt" />
+      <line class="stream-dash" x1="1058" y1="294" x2="1058" y2="374" stroke="#ffffff" stroke-width="4.5" stroke-dasharray="10 18" opacity="0.72" stroke-linecap="round" />
+    </g>
+
+    
+    <g clip-path="url(#cup-inner-clip)">
+      <g class="cup-water">
+        <rect x="1018" y="348" width="80" height="64" fill="#1ac5ff" stroke="none" />
+        <rect x="1034" y="348" width="10" height="64" fill="#ffffff" stroke="none" opacity="0.28" />
+        <ellipse cx="1058" cy="348" rx="34" ry="5" fill="#6ee0ff" stroke="none" />
+        <g class="stream-toggle">
+          <ellipse cx="1058" cy="348" rx="14" ry="3.2" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.88" />
+        </g>
+      </g>
+    </g>
+
+    
+    <rect x="1036" y="328" width="7" height="36" rx="3.5" fill="#ffffff" stroke="none" opacity="0.58" />
+    <path d="M 1025 318 L 1091 318 L 1085 373 Q 1085 376 1080 376 L 1036 376 Q 1031 376 1031 373 Z" fill="none" stroke="#263238" stroke-width="5" />
+    <line x1="1024" y1="318" x2="1092" y2="318" stroke="#263238" stroke-width="5.5" />
+
+    
+    <path d="M 902 216 Q 896 204 908 196 L 1028 114 Q 1040 105 1052 114 L 1172 196 Q 1184 204 1178 216 Q 1172 224 1160 224 L 920 224 Q 908 224 902 216 Z" fill="#ff7b61" stroke-width="6" />
+    <path d="M 936 196 L 1030 132" stroke="#ffffff" stroke-width="9" opacity="0.34" />
+  </g>
+
+  
+  
+  <g filter="url(#sticker-shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round">
+    <rect x="106" y="502" width="120" height="58" rx="29" />
+    <rect x="486" y="502" width="248" height="58" rx="29" />
+    <rect x="954" y="502" width="172" height="58" rx="29" />
+  </g>
+
+  
+  <g>
+    <rect x="106" y="502" width="120" height="58" rx="29" fill="#81d4fa" stroke="#263238" stroke-width="5" />
+    <rect x="124" y="509" width="84" height="8" rx="4" fill="#ffffff" opacity="0.4" />
+    <text x="166" y="542" text-anchor="middle" class="label-text">湖</text>
+  </g>
+
+  
+  <g>
+    <rect x="486" y="502" width="248" height="58" rx="29" fill="#7de3d4" stroke="#263238" stroke-width="5" />
+    <rect x="508" y="509" width="204" height="8" rx="4" fill="#ffffff" opacity="0.4" />
+    <text x="610" y="542" text-anchor="middle" class="label-text">讓水變乾淨</text>
+  </g>
+
+  
+  <g>
+    <rect x="954" y="502" width="172" height="58" rx="29" fill="#ffe082" stroke="#263238" stroke-width="5" />
+    <rect x="974" y="509" width="132" height="8" rx="4" fill="#ffffff" opacity="0.4" />
+    <text x="1040" y="542" text-anchor="middle" class="label-text">水龍頭</text>
+  </g>
+</svg>
