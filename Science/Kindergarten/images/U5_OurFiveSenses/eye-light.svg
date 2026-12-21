@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">眼睛看見光</title>
+  <desc id="desc">光從太陽照到蘋果上，再反彈進小女孩的眼睛，她就看見了。右下角關燈沒有光，只看得到一點點輪廓，看不見。</desc>
+
+  <defs>
+    <filter id="sticker-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#263238" flood-opacity="0.16" />
+    </filter>
+    <filter id="label-shadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#263238" flood-opacity="0.14" />
+    </filter>
+    <clipPath id="dark-box-clip">
+      <rect x="829" y="385" width="340" height="226" rx="23" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Heiti TC', sans-serif;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .ray-flow {
+      animation: ray-march 8s linear infinite;
+    }
+
+    .dot-move {
+      animation: dot-travel 8s linear infinite;
+    }
+
+    .dot-pulse {
+      transform-origin: 454px 338px;
+      animation: dot-pop 8s ease-in-out infinite;
+    }
+
+    .bounce-ring {
+      opacity: 0;
+      transform-origin: 598px 270px;
+      animation: ring-burst 8s ease-out infinite;
+    }
+
+    .eye-open {
+      opacity: 1;
+      transform-origin: 276px 415px;
+      animation: eye-blink-open 8s ease-in-out infinite;
+    }
+
+    .eye-closed {
+      opacity: 0;
+      animation: eye-blink-closed 8s linear infinite;
+    }
+
+    .saw-bubble {
+      opacity: 1;
+      transform-origin: 334px 452px;
+      animation: bubble-pop 8s ease-out infinite;
+    }
+
+    @keyframes ray-march {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -168; }
+    }
+
+    @keyframes dot-travel {
+      0% { transform: translate(-188px, -173px); opacity: 0; }
+      4% { transform: translate(-188px, -173px); opacity: 1; }
+      36% { transform: translate(140px, -73px); opacity: 1; }
+      40% { transform: translate(146px, -68px); opacity: 1; }
+      44% { transform: translate(140px, -62px); opacity: 1; }
+      72% { transform: translate(-140px, 63px); opacity: 1; }
+      74.5% { transform: translate(-160px, 72px); opacity: 1; }
+      76% { transform: translate(-160px, 72px); opacity: 0; }
+      100% { transform: translate(-188px, -173px); opacity: 0; }
+    }
+
+    @keyframes dot-pop {
+      0% { transform: scale(0.55); }
+      5% { transform: scale(1); }
+      35% { transform: scale(1); }
+      40% { transform: scale(1.38); }
+      45% { transform: scale(1); }
+      71% { transform: scale(1); }
+      75% { transform: scale(0.4); }
+      100% { transform: scale(0.55); }
+    }
+
+    @keyframes ring-burst {
+      0%, 35% { opacity: 0; transform: scale(0.4); }
+      39% { opacity: 0.9; transform: scale(0.95); }
+      46% { opacity: 0; transform: scale(1.95); }
+      100% { opacity: 0; transform: scale(1.95); }
+    }
+
+    @keyframes eye-blink-open {
+      0%, 73.5% { opacity: 1; transform: scaleY(1); }
+      75.5% { opacity: 0; transform: scaleY(0.08); }
+      78% { opacity: 0; transform: scaleY(0.08); }
+      80.5%, 100% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes eye-blink-closed {
+      0%, 74.5% { opacity: 0; }
+      75.5%, 78.2% { opacity: 1; }
+      79.5%, 100% { opacity: 0; }
+    }
+
+    @keyframes bubble-pop {
+      0%, 75.5% { opacity: 0; transform: scale(0.5); }
+      79.5% { opacity: 1; transform: scale(1.07); }
+      82.5% { opacity: 1; transform: scale(1); }
+      93.5% { opacity: 1; transform: scale(1); }
+      98%, 100% { opacity: 0; transform: scale(0.85); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#e3f4fb" />
+  <rect x="0" y="526" width="1200" height="114" fill="#f3e7c6" />
+  <rect x="0" y="526" width="1200" height="14" fill="#e5d3a7" />
+  <line x1="0" y1="526" x2="1200" y2="526" stroke="#263238" stroke-width="5" />
+
+  
+  <ellipse cx="682" cy="540" rx="102" ry="12" fill="#d3c39f" />
+
+  
+  <g id="sun-sticker">
+    
+    <g filter="url(#sticker-shadow)" stroke="#ffffff" fill="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="162" cy="134" r="78" stroke="none" />
+      <line x1="236" y1="134" x2="252" y2="134" stroke-width="43" />
+      <line x1="222" y1="178" x2="235" y2="187" stroke-width="43" />
+      <line x1="185" y1="204" x2="190" y2="220" stroke-width="43" />
+      <line x1="139" y1="204" x2="134" y2="220" stroke-width="43" />
+      <line x1="102" y1="178" x2="89" y2="187" stroke-width="43" />
+      <line x1="88" y1="134" x2="72" y2="134" stroke-width="43" />
+      <line x1="102" y1="90" x2="89" y2="81" stroke-width="43" />
+      <line x1="139" y1="64" x2="134" y2="48" stroke-width="43" />
+      <line x1="185" y1="64" x2="190" y2="48" stroke-width="43" />
+      <line x1="222" y1="90" x2="235" y2="81" stroke-width="43" />
+    </g>
+
+    
+    <g stroke="#263238" stroke-width="23" stroke-linecap="round">
+      <line x1="236" y1="134" x2="252" y2="134" />
+      <line x1="222" y1="178" x2="235" y2="187" />
+      <line x1="185" y1="204" x2="190" y2="220" />
+      <line x1="139" y1="204" x2="134" y2="220" />
+      <line x1="102" y1="178" x2="89" y2="187" />
+      <line x1="88" y1="134" x2="72" y2="134" />
+      <line x1="102" y1="90" x2="89" y2="81" />
+      <line x1="139" y1="64" x2="134" y2="48" />
+      <line x1="185" y1="64" x2="190" y2="48" />
+      <line x1="222" y1="90" x2="235" y2="81" />
+    </g>
+
+    
+    <g stroke="#ffbe2e" stroke-width="11" stroke-linecap="round">
+      <line x1="236" y1="134" x2="252" y2="134" />
+      <line x1="222" y1="178" x2="235" y2="187" />
+      <line x1="185" y1="204" x2="190" y2="220" />
+      <line x1="139" y1="204" x2="134" y2="220" />
+      <line x1="102" y1="178" x2="89" y2="187" />
+      <line x1="88" y1="134" x2="72" y2="134" />
+      <line x1="102" y1="90" x2="89" y2="81" />
+      <line x1="139" y1="64" x2="134" y2="48" />
+      <line x1="185" y1="64" x2="190" y2="48" />
+      <line x1="222" y1="90" x2="235" y2="81" />
+    </g>
+
+    
+    <circle cx="162" cy="134" r="56" fill="#ffd54f" stroke="#263238" stroke-width="6" />
+    <ellipse cx="132" cy="102" rx="14" ry="8" transform="rotate(-40 132 102)" fill="#ffffff" opacity="0.5" />
+
+    
+    <ellipse cx="143" cy="127" rx="6.5" ry="8" fill="#263238" />
+    <circle cx="145.5" cy="124" r="2.4" fill="#ffffff" />
+    <ellipse cx="181" cy="127" rx="6.5" ry="8" fill="#263238" />
+    <circle cx="183.5" cy="124" r="2.4" fill="#ffffff" />
+    <ellipse cx="128" cy="143" rx="8.5" ry="5.2" fill="#ff967a" opacity="0.65" />
+    <ellipse cx="196" cy="143" rx="8.5" ry="5.2" fill="#ff967a" opacity="0.65" />
+    <path d="M 146 146 Q 162 164 178 146" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="apple-table-sticker">
+    
+    <g filter="url(#sticker-shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="602" y="384" width="26" height="156" rx="12" />
+      <rect x="736" y="384" width="26" height="156" rx="12" />
+      <rect x="572" y="356" width="220" height="32" rx="14" />
+      <path d="M 682 234 C 655 205, 603 218, 603 278 C 603 336, 646 364, 672 358 Q 682 355, 692 358 C 718 364, 761 336, 761 278 C 761 218, 709 205, 682 234 Z" />
+      <path d="M 676 234 Q 676 202 691 184" fill="none" stroke-width="39" />
+      <path d="M 689 208 C 698 176, 734 174, 750 185 C 738 214, 704 220, 689 208 Z" />
+    </g>
+
+    
+    <rect x="602" y="384" width="26" height="156" rx="12" fill="#c4853f" stroke="#263238" stroke-width="6" />
+    <rect x="736" y="384" width="26" height="156" rx="12" fill="#c4853f" stroke="#263238" stroke-width="6" />
+
+    
+    <rect x="572" y="356" width="220" height="32" rx="14" fill="#d99b52" stroke="#263238" stroke-width="6" />
+    <rect x="590" y="363" width="110" height="7" rx="3.5" fill="#ffffff" opacity="0.4" />
+
+    
+    <ellipse cx="682" cy="358" rx="44" ry="5.5" fill="#9c6123" opacity="0.5" />
+
+    
+    <path d="M 676 234 Q 676 202 691 184" fill="none" stroke="#263238" stroke-width="19" stroke-linecap="round" />
+    <path d="M 676 234 Q 676 202 691 184" fill="none" stroke="#8d5a3b" stroke-width="7.5" stroke-linecap="round" />
+
+    
+    <path d="M 689 208 C 698 176, 734 174, 750 185 C 738 214, 704 220, 689 208 Z" fill="#5cc452" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 697 204 Q 716 196 734 191" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <ellipse cx="716" cy="186" rx="10" ry="4" transform="rotate(-14 716 186)" fill="#ffffff" opacity="0.4" />
+
+    
+    <path d="M 682 234 C 655 205, 603 218, 603 278 C 603 336, 646 364, 672 358 Q 682 355, 692 358 C 718 364, 761 336, 761 278 C 761 218, 709 205, 682 234 Z" fill="#ef4444" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+    <path d="M 664 231 Q 682 246 700 231" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    
+    <ellipse cx="635" cy="268" rx="12" ry="26" transform="rotate(24 635 268)" fill="#ffffff" opacity="0.45" />
+  </g>
+
+  
+  <g id="girl-sticker">
+    
+    <g filter="url(#sticker-shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 148 402 C 110 390, 78 424, 88 470 C 94 494, 118 504, 128 492 C 118 476, 122 446, 146 426 Z" />
+      <circle cx="144" cy="412" r="14" />
+      <path d="M 162 640 L 162 566 C 162 528, 192 510, 232 510 C 272 510, 300 530, 300 568 L 300 640 Z" />
+      <path d="M 218 352 C 278 346, 308 366, 308 402 C 308 412, 306 418, 308 422 C 316 426, 326 432, 324 440 C 322 446, 312 448, 306 449 C 308 456, 310 462, 304 468 C 308 474, 306 482, 298 486 C 292 504, 260 510, 224 504 C 172 496, 150 456, 156 412 C 162 374, 186 356, 218 352 Z" />
+      <path d="M 294 358 C 286 334, 248 326, 206 336 C 158 348, 134 386, 134 438 C 134 484, 150 518, 184 522 C 208 524, 224 510, 222 490 C 210 478, 206 462, 206 446 C 206 414, 224 394, 244 386 C 262 378, 274 366, 294 358 Z" />
+    </g>
+
+    
+    <path d="M 148 402 C 110 390, 78 424, 88 470 C 94 494, 118 504, 128 492 C 118 476, 122 446, 146 426 Z" fill="#5c3b2c" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+
+    
+    <path d="M 162 640 L 162 566 C 162 528, 192 510, 232 510 C 272 510, 300 530, 300 568 L 300 640 Z" fill="#ff7e8c" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+    <ellipse cx="192" cy="576" rx="13" ry="30" transform="rotate(14 192 576)" fill="#ffffff" opacity="0.28" />
+
+    
+    <path d="M 204 515 Q 236 544 268 515 L 280 530 Q 236 566 192 530 Z" fill="#fff6e0" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <rect x="214" y="484" width="42" height="44" rx="14" fill="#ffd5b4" stroke="#263238" stroke-width="5.5" />
+
+    
+    <path d="M 218 352 C 278 346, 308 366, 308 402 C 308 412, 306 418, 308 422 C 316 426, 326 432, 324 440 C 322 446, 312 448, 306 449 C 308 456, 310 462, 304 468 C 308 474, 306 482, 298 486 C 292 504, 260 510, 224 504 C 172 496, 150 456, 156 412 C 162 374, 186 356, 218 352 Z" fill="#ffd5b4" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+
+    
+    <ellipse cx="266" cy="462" rx="15" ry="9" fill="#ff96a3" opacity="0.55" />
+    <path d="M 303 468 Q 288 472 278 463" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <path d="M 294 358 C 286 334, 248 326, 206 336 C 158 348, 134 386, 134 438 C 134 484, 150 518, 184 522 C 208 524, 224 510, 222 490 C 210 478, 206 462, 206 446 C 206 414, 224 394, 244 386 C 262 378, 274 366, 294 358 Z" fill="#5c3b2c" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+    
+    <path d="M 176 374 Q 214 346 254 350" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.32" />
+
+    
+    <circle cx="144" cy="412" r="14" fill="#ff6b7a" stroke="#263238" stroke-width="5.5" />
+    <circle cx="140" cy="407" r="4" fill="#ffffff" opacity="0.45" />
+
+    
+    <ellipse cx="214" cy="448" rx="14" ry="18" fill="#ffd5b4" stroke="#263238" stroke-width="5.5" />
+    <path d="M 210 441 Q 218 448 210 455" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+
+    
+    <path d="M 258 377 Q 277 366 296 375" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" />
+
+    
+    <g class="eye-open">
+      <ellipse cx="276" cy="415" rx="20" ry="25" fill="#ffffff" stroke="#263238" stroke-width="5" />
+      <ellipse cx="282" cy="411" rx="13" ry="18" fill="#3e2723" />
+      <circle cx="285" cy="411" r="6" fill="#263238" />
+      <circle cx="278" cy="402" r="5.5" fill="#ffffff" />
+      <path d="M 253 402 Q 275 382 299 399" fill="none" stroke="#263238" stroke-width="7" stroke-linecap="round" />
+      <path d="M 294 396 L 304 388" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    </g>
+
+    
+    <g class="eye-closed">
+      <path d="M 254 420 Q 276 402 298 420" fill="none" stroke="#263238" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 295 418 L 303 412" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="light-rays">
+    
+    <line class="ray-flow" x1="268" y1="166" x2="567" y2="257" stroke="#ffffff" stroke-width="19" stroke-dasharray="22 20" stroke-linecap="round" />
+    <line class="ray-flow" x1="594" y1="276" x2="340" y2="389" stroke="#ffffff" stroke-width="19" stroke-dasharray="22 20" stroke-linecap="round" />
+
+    
+    <polygon points="594,265 570.9,238 559.7,274.4" fill="#ffffff" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" />
+    <polygon points="314,401 333.7,371.4 349.1,406.1" fill="#ffffff" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" />
+
+    
+    <line class="ray-flow" x1="268" y1="166" x2="567" y2="257" stroke="#e3a600" stroke-width="11" stroke-dasharray="22 20" stroke-linecap="round" />
+    <line class="ray-flow" x1="594" y1="276" x2="340" y2="389" stroke="#e3a600" stroke-width="11" stroke-dasharray="22 20" stroke-linecap="round" />
+
+    
+    <polygon points="594,265 570.9,238 559.7,274.4" fill="#e3a600" stroke="#e3a600" stroke-width="3" stroke-linejoin="round" />
+    <polygon points="314,401 333.7,371.4 349.1,406.1" fill="#e3a600" stroke="#e3a600" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <circle class="bounce-ring" cx="598" cy="270" r="18" fill="none" stroke="#e3a600" stroke-width="6" />
+
+  
+  <g class="dot-move">
+    <g class="dot-pulse">
+      <circle cx="454" cy="338" r="20" fill="#ffffff" opacity="0.92" />
+      <circle cx="454" cy="338" r="14" fill="#ffd93b" stroke="#263238" stroke-width="4.5" />
+      <circle cx="449" cy="333" r="4" fill="#ffffff" opacity="0.85" />
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#label-shadow)">
+    <rect x="392" y="118" width="96" height="60" rx="30" fill="#fff3c4" stroke="#263238" stroke-width="5.5" />
+    <text class="label-text" x="440" y="160" font-size="32" fill="#263238">光</text>
+  </g>
+
+  
+  <g filter="url(#label-shadow)">
+    <rect x="798" y="236" width="128" height="60" rx="30" fill="#ffd6d6" stroke="#263238" stroke-width="5.5" />
+    <text class="label-text" x="862" y="277" font-size="30" fill="#263238">蘋果</text>
+  </g>
+
+  
+  <line x1="286" y1="324" x2="278" y2="364" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+  <g filter="url(#label-shadow)">
+    <rect x="224" y="264" width="124" height="60" rx="30" fill="#c8f0d8" stroke="#263238" stroke-width="5.5" />
+    <text class="label-text" x="286" y="305" font-size="30" fill="#263238">眼睛</text>
+  </g>
+
+  
+  <g class="saw-bubble" filter="url(#label-shadow)">
+    <path d="M 362 446 C 362 434, 376 428, 394 428 L 502 428 C 520 428, 534 442, 534 460 C 534 478, 520 492, 502 492 L 394 492 C 376 492, 362 480, 362 468 L 334 452 Z" fill="#ffffff" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <text class="label-text" x="450" y="471" font-size="30" fill="#263238">看見了！</text>
+  </g>
+
+  
+  <g id="no-light-box">
+    
+    <rect x="826" y="382" width="346" height="232" rx="26" fill="#ffffff" stroke="#ffffff" stroke-width="18" filter="url(#sticker-shadow)" />
+
+    
+    <rect x="826" y="382" width="346" height="232" rx="26" fill="#0a0f18" />
+
+    
+    <g clip-path="url(#dark-box-clip)">
+      <line x1="826" y1="526" x2="1172" y2="526" stroke="#253244" stroke-width="3" />
+
+      <g transform="translate(848, 344) scale(0.345)" stroke="#3c4e66" fill="#121b28" stroke-linecap="round" stroke-linejoin="round">
+        
+        <rect x="602" y="384" width="26" height="156" rx="12" stroke-width="8" />
+        <rect x="736" y="384" width="26" height="156" rx="12" stroke-width="8" />
+        <rect x="572" y="356" width="220" height="32" rx="14" stroke-width="8" />
+
+        
+        <path d="M 676 234 Q 676 202 691 184" fill="none" stroke-width="14" />
+        <path d="M 689 208 C 698 176, 734 174, 750 185 C 738 214, 704 220, 689 208 Z" stroke-width="8" />
+        <path d="M 682 234 C 655 205, 603 218, 603 278 C 603 336, 646 364, 672 358 Q 682 355, 692 358 C 718 364, 761 336, 761 278 C 761 218, 709 205, 682 234 Z" stroke-width="8" />
+
+        
+        <path d="M 148 402 C 110 390, 78 424, 88 470 C 94 494, 118 504, 128 492 C 118 476, 122 446, 146 426 Z" stroke-width="8" />
+        <path d="M 162 640 L 162 566 C 162 528, 192 510, 232 510 C 272 510, 300 530, 300 568 L 300 640 Z" stroke-width="8" />
+        <path d="M 218 352 C 278 346, 308 366, 308 402 C 308 412, 306 418, 308 422 C 316 426, 326 432, 324 440 C 322 446, 312 448, 306 449 C 308 456, 310 462, 304 468 C 308 474, 306 482, 298 486 C 292 504, 260 510, 224 504 C 172 496, 150 456, 156 412 C 162 374, 186 356, 218 352 Z" stroke-width="8" />
+        <path d="M 294 358 C 286 334, 248 326, 206 336 C 158 348, 134 386, 134 438 C 134 484, 150 518, 184 522 C 208 524, 224 510, 222 490 C 210 478, 206 462, 206 446 C 206 414, 224 394, 244 386 C 262 378, 274 366, 294 358 Z" stroke-width="8" />
+        <circle cx="144" cy="412" r="14" stroke-width="8" />
+        <ellipse cx="276" cy="415" rx="20" ry="25" fill="#0a0f18" stroke="#3c4e66" stroke-width="7" />
+      </g>
+    </g>
+
+    
+    <rect x="826" y="382" width="346" height="232" rx="26" fill="none" stroke="#263238" stroke-width="6" />
+
+    
+    <rect x="853" y="547" width="292" height="54" rx="27" fill="#2a3646" stroke="#78909c" stroke-width="4" />
+    <text class="label-text" x="999" y="584" font-size="28" fill="#f1f5f9">沒有光，看不見</text>
+  </g>
+</svg>

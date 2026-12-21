@@ -1,0 +1,507 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">耳朵聽見聲音</title>
+  <desc id="svg-desc">左邊的旋轉木馬發出紫色弧形聲波與音符，穿過空氣傳向右邊小女孩的大耳朵，聲波到達耳朵時，旁邊出現「聽見了！」泡泡。</desc>
+
+  <defs>
+    <filter id="sticker-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feOffset dx="0" dy="7" in="SourceAlpha" result="off" />
+      <feGaussianBlur stdDeviation="5" in="off" result="blur" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.149  0 0 0 0 0.196  0 0 0 0 0.220  0 0 0 0.18 0" in="blur" result="shadow" />
+      <feMerge>
+        <feMergeNode in="shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="dome-clip">
+      <path d="M 78 260 C 82 192, 152 148, 235 148 C 318 148, 388 192, 392 260 Z" />
+    </clipPath>
+
+    <style>
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", "Rounded Mplus 1c", system-ui, sans-serif;
+        font-weight: 900;
+        text-anchor: middle;
+        letter-spacing: 2px;
+      }
+
+      /* 兩匹木馬上下交替緩慢晃動 */
+      .horse-bob-1 {
+        animation: horseBob 4s ease-in-out infinite;
+      }
+      .horse-bob-2 {
+        animation: horseBob 4s ease-in-out -2s infinite;
+      }
+      @keyframes horseBob {
+        0%, 100% { transform: translateY(-9px); }
+        50% { transform: translateY(9px); }
+      }
+
+      /* 旋轉木馬中央音符微幅律動 */
+      .carousel-beat {
+        transform-origin: 0px 0px;
+        animation: carouselBeat 2s ease-in-out infinite;
+      }
+      @keyframes carouselBeat {
+        0%, 100% { transform: translate(235px, 314px) scale(1) translate(-235px, -314px); }
+        40% { transform: translate(235px, 314px) scale(1.09) translate(-235px, -314px); }
+      }
+
+      /* 四道聲波由 R=65 擴散至 R=385（循環 8 秒，每 2 秒到達耳朵一次） */
+      .wave {
+        vector-effect: non-scaling-stroke;
+        transform-origin: 0px 0px;
+      }
+      .wave-1 { animation: waveExpand1 8s linear -1s infinite; }
+      .wave-2 { animation: waveExpand2 8s linear -3s infinite; }
+      .wave-3 { animation: waveExpand3 8s linear -5s infinite; }
+      .wave-4 { animation: waveExpand4 8s linear -7s infinite; }
+
+      @keyframes waveExpand1 {
+        0%    { transform: translate(400px, 336px) scale(0.619) translate(-400px, -336px); opacity: 0; }
+        12.5% { transform: translate(400px, 336px) scale(1.000) translate(-400px, -336px); opacity: 0.95; }
+        75%   { transform: translate(400px, 336px) scale(2.905) translate(-400px, -336px); opacity: 0.58; }
+        92%   { transform: translate(400px, 336px) scale(3.423) translate(-400px, -336px); opacity: 0.36; }
+        100%  { transform: translate(400px, 336px) scale(3.667) translate(-400px, -336px); opacity: 0; }
+      }
+      @keyframes waveExpand2 {
+        0%    { transform: translate(400px, 336px) scale(0.351) translate(-400px, -336px); opacity: 0; }
+        12.5% { transform: translate(400px, 336px) scale(0.568) translate(-400px, -336px); opacity: 0.95; }
+        37.5% { transform: translate(400px, 336px) scale(1.000) translate(-400px, -336px); opacity: 0.80; }
+        75%   { transform: translate(400px, 336px) scale(1.649) translate(-400px, -336px); opacity: 0.58; }
+        92%   { transform: translate(400px, 336px) scale(1.943) translate(-400px, -336px); opacity: 0.36; }
+        100%  { transform: translate(400px, 336px) scale(2.081) translate(-400px, -336px); opacity: 0; }
+      }
+      @keyframes waveExpand3 {
+        0%    { transform: translate(400px, 336px) scale(0.245) translate(-400px, -336px); opacity: 0; }
+        12.5% { transform: translate(400px, 336px) scale(0.396) translate(-400px, -336px); opacity: 0.95; }
+        62.5% { transform: translate(400px, 336px) scale(1.000) translate(-400px, -336px); opacity: 0.65; }
+        75%   { transform: translate(400px, 336px) scale(1.151) translate(-400px, -336px); opacity: 0.58; }
+        92%   { transform: translate(400px, 336px) scale(1.356) translate(-400px, -336px); opacity: 0.36; }
+        100%  { transform: translate(400px, 336px) scale(1.453) translate(-400px, -336px); opacity: 0; }
+      }
+      @keyframes waveExpand4 {
+        0%    { transform: translate(400px, 336px) scale(0.188) translate(-400px, -336px); opacity: 0; }
+        12.5% { transform: translate(400px, 336px) scale(0.304) translate(-400px, -336px); opacity: 0.95; }
+        75%   { transform: translate(400px, 336px) scale(0.884) translate(-400px, -336px); opacity: 0.58; }
+        87.5% { transform: translate(400px, 336px) scale(1.000) translate(-400px, -336px); opacity: 0.50; }
+        92%   { transform: translate(400px, 336px) scale(1.042) translate(-400px, -336px); opacity: 0.36; }
+        100%  { transform: translate(400px, 336px) scale(1.116) translate(-400px, -336px); opacity: 0; }
+      }
+
+      /* 音符跟著聲波從 x=455 飄向耳朵 x=760（循環 8 秒） */
+      .note-drift {
+        transform-origin: 0px 0px;
+      }
+      .note-1 { animation: driftNote1 8s linear -2s infinite; }
+      .note-2 { animation: driftNote2 8s linear -4.4s infinite; }
+      .note-3 { animation: driftNote3 8s linear -6.6s infinite; }
+
+      @keyframes driftNote1 {
+        0%   { transform: translate(-77px, 12px) rotate(-10deg) scale(0.86); opacity: 0; }
+        12%  { transform: translate(-40px, -8px) rotate(6deg) scale(1); opacity: 1; }
+        25%  { transform: translate(0px, 0px) rotate(-6deg) scale(1); opacity: 1; }
+        50%  { transform: translate(76px, 16px) rotate(9deg) scale(1); opacity: 1; }
+        75%  { transform: translate(152px, -12px) rotate(-8deg) scale(1); opacity: 0.95; }
+        90%  { transform: translate(198px, 6px) rotate(6deg) scale(0.92); opacity: 0.75; }
+        100% { transform: translate(228px, 14px) rotate(10deg) scale(0.82); opacity: 0; }
+      }
+      @keyframes driftNote2 {
+        0%   { transform: translate(-167px, -10px) rotate(10deg) scale(0.84); opacity: 0; }
+        12%  { transform: translate(-130px, 12px) rotate(-6deg) scale(1); opacity: 1; }
+        35%  { transform: translate(-60px, -14px) rotate(8deg) scale(1); opacity: 1; }
+        55%  { transform: translate(0px, 0px) rotate(-7deg) scale(1); opacity: 1; }
+        78%  { transform: translate(71px, 14px) rotate(7deg) scale(0.98); opacity: 0.92; }
+        92%  { transform: translate(114px, -6px) rotate(-6deg) scale(0.88); opacity: 0.65; }
+        100% { transform: translate(138px, 4px) rotate(6deg) scale(0.8); opacity: 0; }
+      }
+      @keyframes driftNote3 {
+        0%   { transform: translate(-253px, 10px) rotate(-8deg) scale(0.84); opacity: 0; }
+        14%  { transform: translate(-210px, -12px) rotate(8deg) scale(1); opacity: 1; }
+        40%  { transform: translate(-131px, 14px) rotate(-9deg) scale(1); opacity: 1; }
+        65%  { transform: translate(-55px, -10px) rotate(7deg) scale(1); opacity: 1; }
+        82.5%{ transform: translate(0px, 0px) rotate(-6deg) scale(1); opacity: 0.95; }
+        92%  { transform: translate(28px, 10px) rotate(8deg) scale(0.9); opacity: 0.65; }
+        100% { transform: translate(52px, 16px) rotate(10deg) scale(0.8); opacity: 0; }
+      }
+
+      /* 聲波抵達耳朵時，耳道前小紫弧同步微震（每 2 秒一次，對應 0.5s/2.5s/4.5s/6.5s） */
+      .ear-pulse {
+        transform-origin: 0px 0px;
+        animation: earPulse 2s ease-out 0.5s infinite;
+      }
+      @keyframes earPulse {
+        0%   { transform: translate(832px, 350px) scale(0.82) translate(-832px, -350px); opacity: 0.95; }
+        38%  { transform: translate(832px, 350px) scale(1.12) translate(-832px, -350px); opacity: 0.72; }
+        80%  { transform: translate(832px, 350px) scale(1.25) translate(-832px, -350px); opacity: 0; }
+        100% { transform: translate(832px, 350px) scale(0.82) translate(-832px, -350px); opacity: 0; }
+      }
+
+      /* 「聽見了！」泡泡慢節奏彈出與停留（與 wave-1 於 6.5s / 81% 到達耳朵同步） */
+      .heard-bubble {
+        transform-origin: 0px 0px;
+        animation: heardPop 8s ease-in-out infinite;
+      }
+      @keyframes heardPop {
+        0%   { transform: translate(810px, 172px) scale(1) translate(-810px, -172px); opacity: 1; }
+        10%  { transform: translate(810px, 172px) scale(1.04) translate(-810px, -172px); opacity: 1; }
+        20%  { transform: translate(810px, 172px) scale(1) translate(-810px, -172px); opacity: 1; }
+        42%  { transform: translate(810px, 172px) scale(1) translate(-810px, -172px); opacity: 1; }
+        54%  { transform: translate(810px, 172px) scale(0.84) translate(-810px, -172px); opacity: 0; }
+        76%  { transform: translate(810px, 172px) scale(0.76) translate(-810px, -172px); opacity: 0; }
+        81%  { transform: translate(810px, 172px) scale(1.08) translate(-810px, -172px); opacity: 0.92; }
+        86%  { transform: translate(810px, 172px) scale(0.97) translate(-810px, -172px); opacity: 1; }
+        91%  { transform: translate(810px, 172px) scale(1) translate(-810px, -172px); opacity: 1; }
+        100% { transform: translate(810px, 172px) scale(1) translate(-810px, -172px); opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="640" fill="#e3f4fb" />
+  <path d="M -20 495 Q 280 442 600 480 T 1220 465 L 1220 640 L -20 640 Z" fill="#cde8c4" />
+  <path d="M -20 518 Q 300 498 630 518 T 1220 508 L 1220 640 L -20 640 Z" fill="#a8dc87" />
+  <path d="M -20 518 Q 300 498 630 518 T 1220 508 L 1220 526 Q 910 534 630 534 T -20 534 Z" fill="#92c96f" />
+  <ellipse cx="235" cy="528" rx="172" ry="18" fill="#6ea64d" opacity="0.42" />
+
+  
+  
+  <g filter="url(#sticker-shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="235" cy="134" r="18" />
+    <path d="M 78 260 C 82 192, 152 148, 235 148 C 318 148, 388 192, 392 260 L 392 268 A 31.5 24 0 0 1 329 268 A 31.5 24 0 0 1 266 268 A 31 24 0 0 1 204 268 A 31.5 24 0 0 1 141 268 A 31.5 24 0 0 1 78 268 Z" />
+    <rect x="98" y="268" width="274" height="186" rx="22" />
+    <rect x="96" y="446" width="278" height="36" rx="18" />
+    <rect x="75" y="478" width="320" height="44" rx="22" />
+  </g>
+
+  
+  <g id="carousel">
+    
+    <rect x="114" y="274" width="242" height="18" rx="8" fill="#e8c584" />
+
+    
+    <rect x="112" y="268" width="11" height="182" fill="#ffd166" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <rect x="347" y="268" width="11" height="182" fill="#ffd166" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <rect x="219" y="268" width="32" height="182" fill="#ffe5b4" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    <rect x="226" y="278" width="8" height="162" rx="4" fill="#ffffff" opacity="0.45" />
+
+    
+    <rect x="150" y="268" width="12" height="182" fill="#ffd166" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <rect x="318" y="268" width="12" height="182" fill="#ffd166" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+
+    
+    <g transform="translate(156, 378)">
+      <g class="horse-bob-1">
+        <g transform="scale(0.86)">
+          
+          <path d="M -34 2 C -54 -6, -64 16, -54 34 C -48 28, -42 26, -38 20 C -40 14, -34 10, -34 2 Z" fill="#ff8c42" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          
+          <path d="M -16 14 L -26 42 Q -28 50 -20 50 Q -14 50 -12 42 L -2 18 Z" fill="#e6d5b8" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 12 12 L 26 32 Q 30 39 36 34 Q 40 28 34 23 L 22 6 Z" fill="#e6d5b8" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+          
+          <path d="M 12 -50 C -4 -46, -8 -30, -1 -21 C -12 -20, -14 -8, -3 -2 L 14 -12 L 18 -38 Z" fill="#ff8c42" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          
+          <path d="M -36 10 C -46 -4, -36 -20, -16 -18 L 2 -16 C 8 -26, 8 -40, 12 -50 L 12 -64 Q 16 -68, 22 -56 C 30 -54, 42 -48, 48 -38 Q 54 -30, 46 -22 Q 36 -18, 28 -22 C 28 -8, 30 4, 28 16 L 40 34 Q 44 42, 36 46 Q 28 48, 24 40 L 14 22 C 4 24, -10 24, -20 22 L -30 46 Q -34 54, -42 50 Q -48 46, -44 38 L -32 18 Z" fill="#fff6e5" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          
+          <ellipse cx="-24" cy="-6" rx="10" ry="6" transform="rotate(-12 -24 -6)" fill="#ffffff" opacity="0.55" />
+          
+          <path d="M 32 39 L 40 35 Q 44 42, 36 46 Q 31 47, 27 43 Z" fill="#263238" />
+          <path d="M -35 41 L -44 38 Q -48 46, -42 50 Q -36 53, -31 46 Z" fill="#263238" />
+          
+          <path d="M -23 -17 Q -6 -10 11 -16 L 12 10 Q -6 17 -23 10 Z" fill="#38b2ac" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+          <path d="M -22 3 Q -6 9 11 3" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round" />
+          
+          <path d="M 18 -54 C 24 -64, 35 -56, 26 -48 Z" fill="#ff8c42" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+          <circle cx="29" cy="-38" r="5" fill="#263238" />
+          <circle cx="30.8" cy="-39.8" r="1.9" fill="#ffffff" />
+          <path d="M 46 -29 Q 42 -25 38 -29" fill="none" stroke="#263238" stroke-width="3.8" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(324, 366)">
+      <g class="horse-bob-2">
+        <g transform="scale(0.86)">
+          
+          <path d="M -34 2 C -54 -6, -64 16, -54 34 C -48 28, -42 26, -38 20 C -40 14, -34 10, -34 2 Z" fill="#ffd166" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          
+          <path d="M -16 14 L -26 42 Q -28 50 -20 50 Q -14 50 -12 42 L -2 18 Z" fill="#f092b0" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 12 12 L 26 32 Q 30 39 36 34 Q 40 28 34 23 L 22 6 Z" fill="#f092b0" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+          
+          <path d="M 12 -50 C -4 -46, -8 -30, -1 -21 C -12 -20, -14 -8, -3 -2 L 14 -12 L 18 -38 Z" fill="#ffd166" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          
+          <path d="M -36 10 C -46 -4, -36 -20, -16 -18 L 2 -16 C 8 -26, 8 -40, 12 -50 L 12 -64 Q 16 -68, 22 -56 C 30 -54, 42 -48, 48 -38 Q 54 -30, 46 -22 Q 36 -18, 28 -22 C 28 -8, 30 4, 28 16 L 40 34 Q 44 42, 36 46 Q 28 48, 24 40 L 14 22 C 4 24, -10 24, -20 22 L -30 46 Q -34 54, -42 50 Q -48 46, -44 38 L -32 18 Z" fill="#ffadc6" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+          
+          <ellipse cx="-24" cy="-6" rx="10" ry="6" transform="rotate(-12 -24 -6)" fill="#ffffff" opacity="0.45" />
+          
+          <path d="M 32 39 L 40 35 Q 44 42, 36 46 Q 31 47, 27 43 Z" fill="#263238" />
+          <path d="M -35 41 L -44 38 Q -48 46, -42 50 Q -36 53, -31 46 Z" fill="#263238" />
+          
+          <path d="M -23 -17 Q -6 -10 11 -16 L 12 10 Q -6 17 -23 10 Z" fill="#4ea8de" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+          <path d="M -22 3 Q -6 9 11 3" fill="none" stroke="#fff6e5" stroke-width="4.5" stroke-linecap="round" />
+          
+          <path d="M 18 -54 C 24 -64, 35 -56, 26 -48 Z" fill="#ffd166" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+          <circle cx="29" cy="-38" r="5" fill="#263238" />
+          <circle cx="30.8" cy="-39.8" r="1.9" fill="#ffffff" />
+          <path d="M 46 -29 Q 42 -25 38 -29" fill="none" stroke="#263238" stroke-width="3.8" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g class="carousel-beat">
+      <circle cx="235" cy="314" r="28" fill="#fffdf5" stroke="#263238" stroke-width="5" />
+      <g transform="translate(231, 316) scale(0.66)">
+        
+        <g fill="#263238" stroke="#263238" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="-14" cy="14" rx="11" ry="8.5" transform="rotate(-18 -14 14)" />
+          <ellipse cx="14" cy="10" rx="11" ry="8.5" transform="rotate(-18 14 10)" />
+          <rect x="-6" y="-20" width="6.5" height="34" rx="3" />
+          <rect x="22" y="-24" width="6.5" height="34" rx="3" />
+          <path d="M -6 -19 L 28.5 -25 L 28.5 -14 L -6 -8 Z" />
+        </g>
+        
+        <g fill="#8a5cc2">
+          <ellipse cx="-14" cy="14" rx="11" ry="8.5" transform="rotate(-18 -14 14)" />
+          <ellipse cx="14" cy="10" rx="11" ry="8.5" transform="rotate(-18 14 10)" />
+          <rect x="-6" y="-20" width="6.5" height="34" rx="3" />
+          <rect x="22" y="-24" width="6.5" height="34" rx="3" />
+          <path d="M -6 -19 L 28.5 -25 L 28.5 -14 L -6 -8 Z" />
+        </g>
+        <ellipse cx="-16" cy="11.5" rx="4" ry="2.2" transform="rotate(-18 -16 11.5)" fill="#ffffff" opacity="0.5" />
+      </g>
+    </g>
+
+    
+    <rect x="96" y="446" width="278" height="36" rx="18" fill="#ffd166" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <rect x="118" y="454" width="76" height="10" rx="5" fill="#ffffff" opacity="0.45" />
+    <rect x="75" y="478" width="320" height="44" rx="22" fill="#ff758f" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <rect x="98" y="486" width="84" height="11" rx="5.5" fill="#ffffff" opacity="0.38" />
+    <circle cx="145" cy="500" r="7.5" fill="#ffd166" stroke="#263238" stroke-width="3.5" />
+    <circle cx="235" cy="500" r="7.5" fill="#ffd166" stroke="#263238" stroke-width="3.5" />
+    <circle cx="325" cy="500" r="7.5" fill="#ffd166" stroke="#263238" stroke-width="3.5" />
+
+    
+    <g clip-path="url(#dome-clip)">
+      <path d="M 78 262 C 82 192, 152 148, 235 148 C 192 162, 154 202, 141 262 Z" fill="#ff6b6b" />
+      <path d="M 141 262 C 154 202, 192 162, 235 148 C 218 175, 207 215, 204 262 Z" fill="#ffe28a" />
+      <path d="M 204 262 C 207 215, 218 175, 235 148 C 252 175, 263 215, 266 262 Z" fill="#4ecdc4" />
+      <path d="M 266 262 C 263 215, 252 175, 235 148 C 278 162, 316 202, 329 262 Z" fill="#ffe28a" />
+      <path d="M 329 262 C 316 202, 278 162, 235 148 C 318 148, 388 192, 392 262 Z" fill="#ff6b6b" />
+      
+      <path d="M 235 148 C 192 162, 154 202, 141 260" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 235 148 C 218 175, 207 215, 204 260" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 235 148 C 252 175, 263 215, 266 260" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 235 148 C 278 162, 316 202, 329 260" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+      
+      <path d="M 122 236 C 128 198, 168 172, 206 164 C 186 184, 166 208, 158 238 Z" fill="#ffffff" opacity="0.34" />
+    </g>
+    
+    <path d="M 78 260 C 82 192, 152 148, 235 148 C 318 148, 388 192, 392 260 Z" fill="none" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <path d="M 78 258 L 141 258 L 141 268 A 31.5 24 0 0 1 78 268 Z" fill="#ff6b6b" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 141 258 L 204 258 L 204 268 A 31.5 24 0 0 1 141 268 Z" fill="#ffe28a" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 204 258 L 266 258 L 266 268 A 31 24 0 0 1 204 268 Z" fill="#4ecdc4" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 266 258 L 329 258 L 329 268 A 31.5 24 0 0 1 266 268 Z" fill="#ffe28a" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 329 258 L 392 258 L 392 268 A 31.5 24 0 0 1 329 268 Z" fill="#ff6b6b" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <circle cx="235" cy="134" r="18" fill="#ffd166" stroke="#263238" stroke-width="5.5" />
+    <circle cx="229" cy="128" r="5" fill="#ffffff" opacity="0.55" />
+  </g>
+
+  
+  <g id="sound-waves" fill="none" stroke="#8a5cc2" stroke-linecap="round">
+    <path class="wave wave-1" d="M 494.4 290.0 A 105 105 0 0 1 494.4 382.0" stroke-width="13" opacity="0.95" />
+    <path class="wave wave-2" d="M 566.3 254.9 A 185 185 0 0 1 566.3 417.1" stroke-width="12" opacity="0.80" />
+    <path class="wave wave-3" d="M 638.2 219.8 A 265 265 0 0 1 638.2 452.2" stroke-width="11" opacity="0.65" />
+    <path class="wave wave-4" d="M 710.1 184.8 A 345 345 0 0 1 710.1 487.2" stroke-width="10" opacity="0.50" />
+  </g>
+
+  
+  <g transform="translate(532, 286)">
+    <g class="note-drift note-1">
+      <g transform="scale(0.95)">
+        <g fill="#ffffff" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="-14" cy="14" rx="11" ry="8.5" transform="rotate(-18 -14 14)" />
+          <ellipse cx="14" cy="10" rx="11" ry="8.5" transform="rotate(-18 14 10)" />
+          <rect x="-6" y="-20" width="6.5" height="34" rx="3" />
+          <rect x="22" y="-24" width="6.5" height="34" rx="3" />
+          <path d="M -6 -19 L 28.5 -25 L 28.5 -14 L -6 -8 Z" />
+        </g>
+        <g fill="#263238" stroke="#263238" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="-14" cy="14" rx="11" ry="8.5" transform="rotate(-18 -14 14)" />
+          <ellipse cx="14" cy="10" rx="11" ry="8.5" transform="rotate(-18 14 10)" />
+          <rect x="-6" y="-20" width="6.5" height="34" rx="3" />
+          <rect x="22" y="-24" width="6.5" height="34" rx="3" />
+          <path d="M -6 -19 L 28.5 -25 L 28.5 -14 L -6 -8 Z" />
+        </g>
+        <g fill="#ff6b6b">
+          <ellipse cx="-14" cy="14" rx="11" ry="8.5" transform="rotate(-18 -14 14)" />
+          <ellipse cx="14" cy="10" rx="11" ry="8.5" transform="rotate(-18 14 10)" />
+          <rect x="-6" y="-20" width="6.5" height="34" rx="3" />
+          <rect x="22" y="-24" width="6.5" height="34" rx="3" />
+          <path d="M -6 -19 L 28.5 -25 L 28.5 -14 L -6 -8 Z" />
+        </g>
+        <ellipse cx="-17" cy="11.5" rx="4" ry="2.2" transform="rotate(-18 -17 11.5)" fill="#ffffff" opacity="0.55" />
+        <ellipse cx="11" cy="7.5" rx="4" ry="2.2" transform="rotate(-18 11 7.5)" fill="#ffffff" opacity="0.55" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(622, 378)">
+    <g class="note-drift note-2">
+      <g transform="scale(0.95)">
+        <g fill="#ffffff" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="-4" cy="14" rx="12.5" ry="9.5" transform="rotate(-18 -4 14)" />
+          <rect x="4" y="-22" width="7" height="37" rx="3.5" />
+          <path d="M 7 -22 C 18 -20, 26 -10, 22 4 C 20 -6, 13 -12, 7 -11 Z" />
+        </g>
+        <g fill="#263238" stroke="#263238" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="-4" cy="14" rx="12.5" ry="9.5" transform="rotate(-18 -4 14)" />
+          <rect x="4" y="-22" width="7" height="37" rx="3.5" />
+          <path d="M 7 -22 C 18 -20, 26 -10, 22 4 C 20 -6, 13 -12, 7 -11 Z" />
+        </g>
+        <g fill="#2ec4b6">
+          <ellipse cx="-4" cy="14" rx="12.5" ry="9.5" transform="rotate(-18 -4 14)" />
+          <rect x="4" y="-22" width="7" height="37" rx="3.5" />
+          <path d="M 7 -22 C 18 -20, 26 -10, 22 4 C 20 -6, 13 -12, 7 -11 Z" />
+        </g>
+        <ellipse cx="-7.5" cy="11" rx="4.5" ry="2.5" transform="rotate(-18 -7.5 11)" fill="#ffffff" opacity="0.55" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(708, 282)">
+    <g class="note-drift note-3">
+      <g transform="scale(0.95)">
+        <g fill="#ffffff" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="-4" cy="14" rx="12.5" ry="9.5" transform="rotate(-18 -4 14)" />
+          <rect x="4" y="-22" width="7" height="37" rx="3.5" />
+          <path d="M 7 -22 C 18 -20, 26 -10, 22 4 C 20 -6, 13 -12, 7 -11 Z" />
+        </g>
+        <g fill="#263238" stroke="#263238" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="-4" cy="14" rx="12.5" ry="9.5" transform="rotate(-18 -4 14)" />
+          <rect x="4" y="-22" width="7" height="37" rx="3.5" />
+          <path d="M 7 -22 C 18 -20, 26 -10, 22 4 C 20 -6, 13 -12, 7 -11 Z" />
+        </g>
+        <g fill="#ff9f43">
+          <ellipse cx="-4" cy="14" rx="12.5" ry="9.5" transform="rotate(-18 -4 14)" />
+          <rect x="4" y="-22" width="7" height="37" rx="3.5" />
+          <path d="M 7 -22 C 18 -20, 26 -10, 22 4 C 20 -6, 13 -12, 7 -11 Z" />
+        </g>
+        <ellipse cx="-7.5" cy="11" rx="4.5" ry="2.5" transform="rotate(-18 -7.5 11)" fill="#ffffff" opacity="0.55" />
+      </g>
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#sticker-shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 815 648 C 822 574, 842 540, 886 522 L 992 522 C 1052 542, 1094 584, 1118 648 Z" />
+    <rect x="890" y="438" width="84" height="96" rx="20" />
+    <path d="M 838 232 C 804 282, 796 368, 804 432 C 808 458, 822 470, 848 468 C 872 466, 892 456, 896 442 L 888 300 Z" />
+    <path d="M 845 190 C 895 148, 995 145, 1045 192 C 1074 218, 1088 258, 1090 296 C 1090 310, 1090 322, 1096 326 C 1110 332, 1122 340, 1118 352 C 1114 362, 1100 364, 1092 366 C 1096 376, 1092 388, 1084 394 C 1092 406, 1086 426, 1072 440 C 1052 458, 1010 462, 968 456 C 925 450, 882 440, 855 415 C 825 385, 818 270, 845 190 Z" />
+    <path d="M 812 296 C 804 218, 855 144, 956 142 C 1036 140, 1088 188, 1094 258 C 1066 248, 1036 250, 1004 256 C 996 232, 982 222, 976 256 C 948 258, 922 264, 898 282 C 864 254, 826 262, 812 296 Z" />
+    <path d="M 902 284 C 878 242, 792 248, 788 318 C 786 364, 808 398, 834 422 C 854 440, 892 438, 902 406 L 908 340 Z" />
+  </g>
+
+  
+  <g id="girl">
+    
+    <rect x="890" y="438" width="84" height="96" rx="18" fill="#ffe0bd" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    
+    <path d="M 892 446 C 918 468, 952 474, 972 466 L 972 442 L 892 442 Z" fill="#f2b58e" />
+
+    
+    <path d="M 815 648 C 822 574, 842 540, 886 522 L 992 522 C 1052 542, 1094 584, 1118 648 Z" fill="#ff758f" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <path d="M 842 588 C 852 562, 870 546, 890 540 C 876 560, 864 582, 858 606 Z" fill="#ffffff" opacity="0.28" />
+    <path d="M 878 518 Q 890 572, 938 544 Q 982 572, 998 518 Q 942 532, 878 518 Z" fill="#fff8ec" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <path d="M 838 232 C 804 282, 796 368, 804 432 C 808 458, 822 470, 848 468 C 872 466, 892 456, 896 442 L 888 300 Z" fill="#6d4c41" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+    
+    <path d="M 845 190 C 895 148, 995 145, 1045 192 C 1074 218, 1088 258, 1090 296 C 1090 310, 1090 322, 1096 326 C 1110 332, 1122 340, 1118 352 C 1114 362, 1100 364, 1092 366 C 1096 376, 1092 388, 1084 394 C 1092 406, 1086 426, 1072 440 C 1052 458, 1010 462, 968 456 C 925 450, 882 440, 855 415 C 825 385, 818 270, 845 190 Z" fill="#ffe0bd" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    
+    <ellipse cx="1062" cy="264" rx="14" ry="8" transform="rotate(62 1062 264)" fill="#ffffff" opacity="0.35" />
+
+    
+    <path d="M 812 296 C 804 218, 855 144, 956 142 C 1036 140, 1088 188, 1094 258 C 1066 248, 1036 250, 1004 256 C 996 232, 982 222, 976 256 C 948 258, 922 264, 898 282 C 864 254, 826 262, 812 296 Z" fill="#6d4c41" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    
+    <path d="M 852 214 C 882 168, 952 156, 1012 174 C 966 178, 908 190, 868 228 Z" fill="#ffffff" opacity="0.22" />
+    
+    <rect x="932" y="218" width="44" height="16" rx="8" transform="rotate(-14 954 226)" fill="#ffd166" stroke="#263238" stroke-width="4.5" />
+
+    
+    <path d="M 1012 276 Q 1038 262 1062 274" fill="none" stroke="#5c3b2e" stroke-width="5.5" stroke-linecap="round" />
+    <ellipse cx="1036" cy="312" rx="18" ry="22" fill="#263238" />
+    <path d="M 1051 299 L 1063 291" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="1043" cy="303" r="7" fill="#ffffff" />
+    <circle cx="1029" cy="322" r="3.5" fill="#ffffff" />
+    <ellipse cx="1002" cy="376" rx="22" ry="14" fill="#ff9eb5" opacity="0.72" />
+    <path d="M 1086 388 Q 1062 406 1042 390" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+
+    
+    <g id="ear">
+      <path d="M 902 284 C 878 242, 792 248, 788 318 C 786 364, 808 398, 834 422 C 854 440, 892 438, 902 406 L 908 340 Z" fill="#ffe0bd" />
+      <path d="M 804 318 C 804 282, 832 264, 858 268 C 836 278, 820 298, 816 322 Z" fill="#ffffff" opacity="0.45" />
+      
+      <path d="M 888 298 C 868 268, 814 274, 810 324 C 808 360, 826 388, 846 404 C 862 414, 886 408, 888 386 C 878 378, 874 364, 882 350 C 892 336, 894 316, 888 298 Z" fill="#f2b58e" />
+      
+      <ellipse cx="868" cy="356" rx="13" ry="18" fill="#c77d52" />
+      
+      <path d="M 882 302 C 856 278, 820 294, 820 336 C 820 364, 838 384, 858 386" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+      <path d="M 848 316 C 862 316, 874 322, 878 332" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+      
+      <path d="M 896 340 C 878 344, 874 364, 894 374" fill="#ffe0bd" stroke="#263238" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 902 284 C 878 242, 792 248, 788 318 C 786 364, 808 398, 834 422 C 854 440, 892 438, 902 406" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <g class="ear-pulse" fill="none" stroke="#8a5cc2" stroke-linecap="round" opacity="0.72">
+        <path d="M 821 334 A 24 24 0 0 1 821 366" stroke-width="6" />
+        <path d="M 841 340 A 16 16 0 0 1 841 360" stroke-width="5.5" />
+      </g>
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#sticker-shadow)">
+    <path d="M 500 88 L 584 88 A 32 32 0 0 1 584 152 L 555 152 L 542 168 L 529 152 L 500 152 A 32 32 0 0 1 500 88 Z" fill="#ffffff" stroke="#ffffff" stroke-width="16" stroke-linejoin="round" />
+  </g>
+  <g id="label-sound">
+    <path d="M 500 88 L 584 88 A 32 32 0 0 1 584 152 L 555 152 L 542 168 L 529 152 L 500 152 A 32 32 0 0 1 500 88 Z" fill="#8a5cc2" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <rect x="492" y="96" width="52" height="10" rx="5" fill="#ffffff" opacity="0.30" />
+    <text x="542" y="132" font-size="34" fill="#ffffff" class="label-text">聲音</text>
+  </g>
+
+  
+  <g>
+    <path d="M 768 524 Q 796 476, 818 434" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+    <path d="M 768 524 Q 796 476, 818 434" fill="none" stroke="#263238" stroke-width="5.5" stroke-linecap="round" />
+    <circle cx="818" cy="434" r="9.5" fill="#ffd166" stroke="#263238" stroke-width="4.5" />
+  </g>
+  <g filter="url(#sticker-shadow)">
+    <rect x="638" y="524" width="148" height="64" rx="32" fill="#ffffff" stroke="#ffffff" stroke-width="16" stroke-linejoin="round" />
+  </g>
+  <g id="label-ear">
+    <rect x="638" y="524" width="148" height="64" rx="32" fill="#ffd166" stroke="#263238" stroke-width="5.5" />
+    <rect x="656" y="532" width="52" height="10" rx="5" fill="#ffffff" opacity="0.45" />
+    <text x="712" y="568" font-size="34" fill="#263238" class="label-text">耳朵</text>
+  </g>
+
+  
+  <g class="heard-bubble" opacity="1">
+    <g filter="url(#sticker-shadow)">
+      <path d="M 740 42 L 868 42 A 42 42 0 0 1 868 126 L 824 126 L 810 172 L 784 126 L 740 126 A 42 42 0 0 1 740 42 Z" fill="#ffffff" stroke="#ffffff" stroke-width="16" stroke-linejoin="round" />
+    </g>
+    <path d="M 740 42 L 868 42 A 42 42 0 0 1 868 126 L 824 126 L 810 172 L 784 126 L 740 126 A 42 42 0 0 1 740 42 Z" fill="#fffdf5" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+    <rect x="734" y="51" width="66" height="11" rx="5.5" fill="#8a5cc2" opacity="0.14" />
+    <text x="804" y="96" font-size="34" fill="#8a5cc2" class="label-text">聽見了！</text>
+  </g>
+</svg>
