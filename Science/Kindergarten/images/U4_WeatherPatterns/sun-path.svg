@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="太陽東邊升起、西邊落下與雲朵遮擋動畫說明圖">
+  <defs>
+    <filter id="sticker-shadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+      <feOffset in="blur" dx="0" dy="6" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadowAlpha">
+        <feFuncA type="linear" slope="0.16" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadowAlpha" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="canvas-clip">
+      <rect x="0" y="0" width="1200" height="600" />
+    </clipPath>
+
+    <clipPath id="cloud-clip">
+      <path d="M 502 246 A 48 48 0 0 1 484.3 153.4 A 52 52 0 0 1 546.1 87.4 A 62 62 0 0 1 653.9 87.4 A 52 52 0 0 1 715.7 153.4 A 48 48 0 0 1 698 246 Z" />
+    </clipPath>
+
+    <style>
+      .label-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        font-size: 34px;
+        font-weight: 900;
+        fill: #263238;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+
+      /* 天空顏色：靜止時為明亮天空藍（略微柔和）；動態 12 秒循環 */
+      #sky-rect {
+        animation: sky-cycle 12s linear infinite;
+      }
+      @keyframes sky-cycle {
+        0%   { fill: #ffd8a8; }
+        5%   { fill: #ffc98f; }
+        13%  { fill: #d8f0fc; }
+        24%  { fill: #aee2fc; }
+        31%  { fill: #aee2fc; }
+        36%  { fill: #9ecce4; }
+        44%  { fill: #9ecce4; }
+        49%  { fill: #a4d4ec; }
+        53%  { fill: #aee2fc; }
+        63%  { fill: #aee2fc; }
+        70%  { fill: #ffd099; }
+        76%  { fill: #ff8e66; }
+        80%  { fill: #c26a7f; }
+        83%  { fill: #283f73; }
+        93%  { fill: #283f73; }
+        96%  { fill: #7f8db8; }
+        100% { fill: #ffd8a8; }
+      }
+
+      /* 太陽移動軌跡虛線：夜晚略微轉亮以維持可辨識度 */
+      .sun-arc-dash {
+        animation: arc-dash-cycle 12s linear infinite;
+      }
+      @keyframes arc-dash-cycle {
+        0%, 76%   { stroke: #4f8bad; stroke-opacity: 0.45; }
+        83%, 93%  { stroke: #d8e4f5; stroke-opacity: 0.4; }
+        100%      { stroke: #4f8bad; stroke-opacity: 0.45; }
+      }
+
+      .sun-arc-arrow {
+        animation: arc-arrow-cycle 12s linear infinite;
+      }
+      @keyframes arc-arrow-cycle {
+        0%, 76%   { stroke: #4f8bad; stroke-opacity: 0.62; }
+        83%, 93%  { stroke: #d8e4f5; stroke-opacity: 0.5; }
+        100%      { stroke: #4f8bad; stroke-opacity: 0.62; }
+      }
+
+      /* 夜晚星星：靜止時 opacity 為 0；僅太陽落下後的深藍夜晚淡入 */
+      #night-stars {
+        animation: stars-cycle 12s linear infinite;
+      }
+      @keyframes stars-cycle {
+        0%, 80%   { opacity: 0; }
+        84%       { opacity: 1; }
+        88%       { opacity: 0.85; }
+        92%       { opacity: 1; }
+        96%, 100% { opacity: 0; }
+      }
+
+      /* 太陽本體沿橢圓弧線移動，相對靜止錨點 (754, 187) 平移 */
+      #sun-mover {
+        animation: sun-path 12s linear infinite;
+      }
+      @keyframes sun-path {
+        0%    { transform: translate(-549px, 348px); opacity: 1; }
+        4%    { transform: translate(-549px, 258px); opacity: 1; }
+        10%   { transform: translate(-536px, 186px); opacity: 1; }
+        16%   { transform: translate(-496px, 118px); opacity: 1; }
+        22%   { transform: translate(-433px, 60px);  opacity: 1; }
+        28%   { transform: translate(-351px, 16px);  opacity: 1; }
+        34%   { transform: translate(-256px, -12px); opacity: 1; }
+        40%   { transform: translate(-154px, -22px); opacity: 1; }
+        46%   { transform: translate(-52px, -12px);  opacity: 1; }
+        49.2% { transform: translate(0px, 0px);      opacity: 1; }
+        52%   { transform: translate(44px, 16px);    opacity: 1; }
+        58%   { transform: translate(125px, 60px);   opacity: 1; }
+        64%   { transform: translate(188px, 118px);  opacity: 1; }
+        70%   { transform: translate(228px, 186px);  opacity: 1; }
+        76%   { transform: translate(241px, 258px);  opacity: 1; }
+        80%   { transform: translate(241px, 348px);  opacity: 1; }
+        81%   { transform: translate(241px, 348px);  opacity: 0; }
+        82%   { transform: translate(-549px, 348px); opacity: 0; }
+        96%   { transform: translate(-549px, 348px); opacity: 0; }
+        97%   { transform: translate(-549px, 348px); opacity: 1; }
+        100%  { transform: translate(-549px, 348px); opacity: 1; }
+      }
+
+      /* 太陽經過雲後面時，淡淡光線從雲邊緣透出 */
+      #cloud-rays {
+        animation: cloud-rays-cycle 12s linear infinite;
+      }
+      @keyframes cloud-rays-cycle {
+        0%, 27%   { opacity: 0; }
+        31%       { opacity: 0.3; }
+        35%       { opacity: 0.95; }
+        40%       { opacity: 1; }
+        45%       { opacity: 1; }
+        49.2%     { opacity: 0.92; }
+        52.5%     { opacity: 0.15; }
+        56%, 100% { opacity: 0; }
+      }
+
+      /* 夜晚時雲與草地略微轉冷暗，讓日夜對比自然且溫和 */
+      #cloud-night-tint {
+        animation: cloud-night-cycle 12s linear infinite;
+      }
+      @keyframes cloud-night-cycle {
+        0%, 76%   { opacity: 0; }
+        83%, 93%  { opacity: 0.42; }
+        98%, 100% { opacity: 0; }
+      }
+
+      #hill-back {
+        animation: hill-back-cycle 12s linear infinite;
+      }
+      @keyframes hill-back-cycle {
+        0%, 75%   { fill: #9ee088; }
+        83%, 93%  { fill: #4a6f6b; }
+        100%      { fill: #9ee088; }
+      }
+
+      #hill-front {
+        animation: hill-front-cycle 12s linear infinite;
+      }
+      @keyframes hill-front-cycle {
+        0%, 75%   { fill: #74cb5e; }
+        83%, 93%  { fill: #355853; }
+        100%      { fill: #74cb5e; }
+      }
+
+      #town-road {
+        animation: road-cycle 12s linear infinite;
+      }
+      @keyframes road-cycle {
+        0%, 75%   { fill: #f7e5be; }
+        83%, 93%  { fill: #7a7d8a; }
+        100%      { fill: #f7e5be; }
+      }
+
+      #town-night-windows {
+        animation: windows-cycle 12s linear infinite;
+      }
+      @keyframes windows-cycle {
+        0%, 78%   { opacity: 0; }
+        83%, 93%  { opacity: 1; }
+        97%, 100% { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#canvas-clip)">
+    
+    <rect id="sky-rect" x="0" y="0" width="1200" height="600" fill="#b8e4f9" />
+
+    
+    <g id="night-stars" opacity="0">
+      <path d="M 258 104 L 266 123 L 287 125 L 271 138 L 276 158 L 258 147 L 240 158 L 245 138 L 229 125 L 250 123 Z" fill="#ffe066" stroke="#ffe066" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 382 76 L 387 89 L 401 90 L 390 99 L 394 112 L 382 105 L 370 112 L 374 99 L 363 90 L 377 89 Z" fill="#fff59d" stroke="#fff59d" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 946 112 L 955 132 L 977 134 L 960 148 L 965 170 L 946 158 L 927 170 L 932 148 L 915 134 L 937 132 Z" fill="#ffe066" stroke="#ffe066" stroke-width="5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="sun-arc">
+      <path class="sun-arc-dash" d="M 205 445 A 395 280 0 0 1 995 445" fill="none" stroke="#4f8bad" stroke-opacity="0.45" stroke-width="6" stroke-dasharray="12 18" stroke-linecap="round" />
+      <g transform="translate(297, 265) rotate(-40.2)">
+        <path class="sun-arc-arrow" d="M -9 -10 L 5 0 L -9 10" fill="none" stroke="#4f8bad" stroke-opacity="0.62" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(903, 265) rotate(40.2)">
+        <path class="sun-arc-arrow" d="M -9 -10 L 5 0 L -9 10" fill="none" stroke="#4f8bad" stroke-opacity="0.62" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g id="cloud-rays" opacity="0.92">
+      
+      <path d="M 518 238 L 444 382 Q 438 394 451 396 L 498 399 Q 509 399 513 387 L 552 242 Z" fill="#fff59d" fill-opacity="0.62" />
+      <path d="M 578 240 L 566 396 Q 566 408 578 408 L 622 408 Q 634 408 634 396 L 622 240 Z" fill="#fff9c4" fill-opacity="0.68" />
+      <path d="M 648 242 L 687 387 Q 691 399 702 399 L 749 396 Q 762 394 756 382 L 682 238 Z" fill="#fff59d" fill-opacity="0.62" />
+      
+      <g transform="translate(600, 165)">
+        <rect x="-14" y="-142" width="28" height="90" rx="14" fill="#fff9c4" fill-opacity="0.72" transform="rotate(-18)" />
+        <rect x="-13" y="-142" width="26" height="90" rx="13" fill="#fff59d" fill-opacity="0.68" transform="rotate(18)" />
+        <rect x="-13" y="-170" width="26" height="96" rx="13" fill="#fff59d" fill-opacity="0.66" transform="rotate(-50)" />
+        <rect x="-13" y="-170" width="26" height="96" rx="13" fill="#fff59d" fill-opacity="0.66" transform="rotate(50)" />
+        <rect x="-12" y="-212" width="24" height="95" rx="12" fill="#fff9c4" fill-opacity="0.68" transform="rotate(-84)" />
+        <rect x="-12" y="-212" width="24" height="95" rx="12" fill="#fff9c4" fill-opacity="0.68" transform="rotate(84)" />
+        <rect x="-12" y="-196" width="24" height="90" rx="12" fill="#fff59d" fill-opacity="0.62" transform="rotate(-112)" />
+        <rect x="-12" y="-196" width="24" height="90" rx="12" fill="#fff59d" fill-opacity="0.62" transform="rotate(112)" />
+      </g>
+    </g>
+
+    
+    <g id="sun-mover" opacity="1">
+      <g id="sun-body" transform="translate(754, 187)">
+        
+        <g filter="url(#sticker-shadow)">
+          <g fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="0" cy="0" r="46" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(0)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(30)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(60)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(90)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(120)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(150)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(180)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(210)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(240)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(270)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(300)" />
+            <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(330)" />
+          </g>
+        </g>
+
+        
+        <g fill="#263238" stroke="#263238" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="0" cy="0" r="46" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(0)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(30)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(60)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(90)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(120)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(150)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(180)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(210)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(240)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(270)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(300)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(330)" />
+        </g>
+
+        
+        <g fill="#ffa726">
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(0)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(30)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(60)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(90)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(120)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(150)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(180)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(210)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(240)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(270)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(300)" />
+          <rect x="-8" y="-63" width="16" height="20" rx="8" transform="rotate(330)" />
+        </g>
+        <circle cx="0" cy="0" r="46" fill="#ffdf3b" />
+
+        
+        <ellipse cx="-14" cy="-21" rx="14" ry="7.5" transform="rotate(-26 -14 -21)" fill="#ffffff" fill-opacity="0.5" />
+        <ellipse cx="14" cy="-24" rx="10" ry="5.5" transform="rotate(22 14 -24)" fill="#ffffff" fill-opacity="0.42" />
+
+        
+        <circle cx="-15" cy="-2" r="5.5" fill="#263238" />
+        <circle cx="-16.8" cy="-4" r="2" fill="#ffffff" />
+        <circle cx="15" cy="-2" r="5.5" fill="#263238" />
+        <circle cx="13.2" cy="-4" r="2" fill="#ffffff" />
+        <ellipse cx="-24" cy="9" rx="7" ry="4.5" fill="#ff8a65" fill-opacity="0.7" />
+        <ellipse cx="24" cy="9" rx="7" ry="4.5" fill="#ff8a65" fill-opacity="0.7" />
+        <path d="M -9 10 Q 0 18 9 10" fill="none" stroke="#263238" stroke-width="4.2" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g id="big-cloud">
+      
+      <path d="M 502 246 A 48 48 0 0 1 484.3 153.4 A 52 52 0 0 1 546.1 87.4 A 62 62 0 0 1 653.9 87.4 A 52 52 0 0 1 715.7 153.4 A 48 48 0 0 1 698 246 Z" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" filter="url(#sticker-shadow)" />
+      
+      <path d="M 502 246 A 48 48 0 0 1 484.3 153.4 A 52 52 0 0 1 546.1 87.4 A 62 62 0 0 1 653.9 87.4 A 52 52 0 0 1 715.7 153.4 A 48 48 0 0 1 698 246 Z" fill="#b0bec5" />
+      
+      <g clip-path="url(#cloud-clip)">
+        <path d="M 440 208 Q 520 222 600 212 Q 680 204 760 214 L 760 260 L 440 260 Z" fill="#90a4ae" />
+        <ellipse cx="582" cy="84" rx="26" ry="11" transform="rotate(-14 582 84)" fill="#ffffff" fill-opacity="0.48" />
+        <ellipse cx="516" cy="124" rx="16" ry="8" transform="rotate(-32 516 124)" fill="#ffffff" fill-opacity="0.4" />
+        <ellipse cx="668" cy="116" rx="14" ry="7" transform="rotate(24 668 116)" fill="#ffffff" fill-opacity="0.34" />
+        <rect id="cloud-night-tint" x="440" y="45" width="320" height="215" fill="#41557a" opacity="0" />
+      </g>
+      
+      <path d="M 502 246 A 48 48 0 0 1 484.3 153.4 A 52 52 0 0 1 546.1 87.4 A 62 62 0 0 1 653.9 87.4 A 52 52 0 0 1 715.7 153.4 A 48 48 0 0 1 698 246 Z" fill="none" stroke="#263238" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+      
+      <circle cx="570" cy="176" r="7.5" fill="#263238" />
+      <circle cx="567.5" cy="173.5" r="2.7" fill="#ffffff" />
+      <circle cx="630" cy="176" r="7.5" fill="#263238" />
+      <circle cx="627.5" cy="173.5" r="2.7" fill="#ffffff" />
+      <ellipse cx="550" cy="191" rx="9" ry="5" fill="#ef9a9a" fill-opacity="0.58" />
+      <ellipse cx="650" cy="191" rx="9" ry="5" fill="#ef9a9a" fill-opacity="0.58" />
+      <path d="M 590 187 Q 600 196 610 187" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="landscape">
+      
+      <path id="hill-back" d="M -10 452 Q 175 438 350 434 Q 600 426 850 434 Q 1025 438 1210 452 L 1210 610 L -10 610 Z" fill="#9ee088" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M 20 456 Q 175 446 350 442 Q 600 434 850 442 Q 1025 446 1180 456" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="8" stroke-linecap="round" />
+
+      
+      <path id="hill-front" d="M -10 486 Q 300 468 600 476 Q 900 468 1210 486 L 1210 610 L -10 610 Z" fill="#74cb5e" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+
+      
+      <path id="town-road" d="M -10 538 Q 300 520 600 532 Q 900 544 1210 526 L 1210 572 Q 900 590 600 578 Q 300 566 -10 584 Z" fill="#f7e5be" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 20 545 Q 300 528 600 540 Q 900 552 1180 534" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="town-cluster">
+      
+      <g id="tree-1">
+        <g filter="url(#sticker-shadow)">
+          <rect x="316" y="452" width="20" height="44" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <circle cx="326" cy="428" r="35" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+        </g>
+        <rect x="316" y="452" width="20" height="44" rx="8" fill="#8d6e63" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <circle cx="326" cy="428" r="35" fill="#66bb6a" stroke="#263238" stroke-width="5.5" />
+        <ellipse cx="314" cy="413" rx="12" ry="7" transform="rotate(-30 314 413)" fill="#ffffff" fill-opacity="0.38" />
+      </g>
+
+      
+      <g id="house-1">
+        <g filter="url(#sticker-shadow)">
+          <rect x="448" y="388" width="16" height="32" rx="6" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <rect x="384" y="424" width="90" height="72" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <path d="M 372 430 L 429 382 L 486 430 Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+        </g>
+        <rect x="448" y="388" width="16" height="32" rx="5" fill="#a1887f" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <rect x="384" y="424" width="90" height="72" rx="10" fill="#fff8e1" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M 372 430 L 429 382 L 486 430 Z" fill="#ef6c57" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <rect x="394" y="438" width="16" height="44" rx="8" fill="#ffffff" fill-opacity="0.45" />
+        <path d="M 390 422 L 424 393" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="7" stroke-linecap="round" />
+        
+        <path d="M 399 496 L 399 464 A 13 13 0 0 1 425 464 L 425 496 Z" fill="#8d6e63" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="418" cy="480" r="3" fill="#ffd54f" />
+        <rect x="436" y="446" width="26" height="24" rx="7" fill="#d9f1ff" stroke="#263238" stroke-width="5" />
+      </g>
+
+      
+      <g id="tree-2">
+        <g filter="url(#sticker-shadow)">
+          <rect x="504" y="458" width="16" height="34" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <circle cx="512" cy="440" r="27" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+        </g>
+        <rect x="504" y="458" width="16" height="34" rx="7" fill="#8d6e63" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <circle cx="512" cy="440" r="27" fill="#8bc34a" stroke="#263238" stroke-width="5.5" />
+        <ellipse cx="503" cy="428" rx="9" ry="5.5" transform="rotate(-30 503 428)" fill="#ffffff" fill-opacity="0.4" />
+      </g>
+
+      
+      <g id="house-2">
+        <g filter="url(#sticker-shadow)">
+          <rect x="548" y="410" width="104" height="86" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <path d="M 534 416 L 600 364 L 666 416 Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+        </g>
+        <rect x="548" y="410" width="104" height="86" rx="10" fill="#ffe082" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M 534 416 L 600 364 L 666 416 Z" fill="#42a5f5" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <rect x="558" y="424" width="18" height="54" rx="9" fill="#ffffff" fill-opacity="0.35" />
+        <path d="M 556 408 L 594 377" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="7.5" stroke-linecap="round" />
+        
+        <path d="M 584 496 L 584 466 A 16 16 0 0 1 616 466 L 616 496 Z" fill="#ef6c57" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="608" cy="480" r="3" fill="#fff59d" />
+        <rect x="560" y="428" width="28" height="24" rx="7" fill="#d9f1ff" stroke="#263238" stroke-width="5" />
+        <rect x="612" y="428" width="28" height="24" rx="7" fill="#d9f1ff" stroke="#263238" stroke-width="5" />
+      </g>
+
+      
+      <g id="tree-3">
+        <g filter="url(#sticker-shadow)">
+          <rect x="682" y="458" width="16" height="34" rx="7" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <circle cx="690" cy="440" r="27" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+        </g>
+        <rect x="682" y="458" width="16" height="34" rx="7" fill="#8d6e63" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <circle cx="690" cy="440" r="27" fill="#4caf50" stroke="#263238" stroke-width="5.5" />
+        <ellipse cx="681" cy="428" rx="9" ry="5.5" transform="rotate(-30 681 428)" fill="#ffffff" fill-opacity="0.38" />
+      </g>
+
+      
+      <g id="house-3">
+        <g filter="url(#sticker-shadow)">
+          <rect x="728" y="426" width="90" height="70" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <path d="M 716 432 L 773 384 L 830 432 Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+        </g>
+        <rect x="728" y="426" width="90" height="70" rx="10" fill="#e1f5fe" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M 716 432 L 773 384 L 830 432 Z" fill="#ffa726" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <rect x="738" y="440" width="15" height="42" rx="7.5" fill="#ffffff" fill-opacity="0.45" />
+        <path d="M 736 424 L 769 396" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="7" stroke-linecap="round" />
+        
+        <path d="M 775 496 L 775 466 A 13 13 0 0 1 801 466 L 801 496 Z" fill="#8d6e63" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="783" cy="480" r="3" fill="#ffd54f" />
+        <rect x="740" y="446" width="26" height="24" rx="7" fill="#fff8d6" stroke="#263238" stroke-width="5" />
+      </g>
+
+      
+      <g id="tree-4">
+        <g filter="url(#sticker-shadow)">
+          <rect x="864" y="452" width="20" height="44" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+          <circle cx="874" cy="428" r="35" fill="#ffffff" stroke="#ffffff" stroke-width="14" />
+        </g>
+        <rect x="864" y="452" width="20" height="44" rx="8" fill="#8d6e63" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+        <circle cx="874" cy="428" r="35" fill="#66bb6a" stroke="#263238" stroke-width="5.5" />
+        <ellipse cx="862" cy="413" rx="12" ry="7" transform="rotate(-30 862 413)" fill="#ffffff" fill-opacity="0.38" />
+      </g>
+
+      
+      <g id="bushes">
+        <path d="M 270 498 A 18 18 0 0 1 304 498 Z" fill="#5dbb63" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 480 502 A 14 14 0 0 1 508 502 Z" fill="#5dbb63" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 696 502 A 14 14 0 0 1 724 502 Z" fill="#5dbb63" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 896 498 A 18 18 0 0 1 930 498 Z" fill="#5dbb63" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      </g>
+
+      
+      <g id="town-night-windows" opacity="0">
+        <rect x="436" y="446" width="26" height="24" rx="7" fill="#ffe066" stroke="#263238" stroke-width="5" />
+        <rect x="560" y="428" width="28" height="24" rx="7" fill="#ffe066" stroke="#263238" stroke-width="5" />
+        <rect x="612" y="428" width="28" height="24" rx="7" fill="#ffe066" stroke="#263238" stroke-width="5" />
+        <rect x="740" y="446" width="26" height="24" rx="7" fill="#ffe066" stroke="#263238" stroke-width="5" />
+      </g>
+    </g>
+
+    
+    <g id="east-label">
+      <rect x="40" y="415" width="96" height="58" rx="29" fill="#ffffff" stroke="#ffffff" stroke-width="14" filter="url(#sticker-shadow)" />
+      <rect x="40" y="415" width="96" height="58" rx="29" fill="#ffbb55" stroke="#263238" stroke-width="5.5" />
+      <rect x="54" y="422" width="52" height="12" rx="6" fill="#ffffff" fill-opacity="0.38" />
+      <text x="88" y="444" class="label-text">東</text>
+    </g>
+
+    <g id="west-label">
+      <rect x="1064" y="415" width="96" height="58" rx="29" fill="#ffffff" stroke="#ffffff" stroke-width="14" filter="url(#sticker-shadow)" />
+      <rect x="1064" y="415" width="96" height="58" rx="29" fill="#ff9682" stroke="#263238" stroke-width="5.5" />
+      <rect x="1078" y="422" width="52" height="12" rx="6" fill="#ffffff" fill-opacity="0.38" />
+      <text x="1112" y="444" class="label-text">西</text>
+    </g>
+  </g>
+</svg>

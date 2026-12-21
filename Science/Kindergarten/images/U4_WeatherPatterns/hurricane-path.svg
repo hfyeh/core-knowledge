@@ -1,0 +1,600 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="氣象學家開飛機飛進颶風的眼收集資料，預測颶風會往索爾鎮方向移動，岸上居民就能提前做好防颱準備。">
+  <defs>
+    <filter id="sticker-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#263238" flood-opacity="0.22" />
+    </filter>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#263238" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <style>
+    .lbl-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", "Hiragino Sans GB", ui-rounded, sans-serif;
+      font-weight: 800;
+      fill: #263238;
+      text-anchor: middle;
+      dominant-baseline: central;
+      letter-spacing: 0.5px;
+    }
+
+    /* 靜止預設：停在最能說明重點的一格（海上半路 + 箭頭指向小鎮 + 飛機在旁 + 木板與警告都在） */
+    .hurr-move {
+      transform: translate(775px, 408px);
+      opacity: 1;
+      animation: hurr-move 12s ease-in-out infinite;
+    }
+    .hurr-spin {
+      transform: rotate(0deg);
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: hurr-spin 4s linear infinite;
+    }
+    .hurr-labels {
+      transform: translate(775px, 408px);
+      opacity: 1;
+      animation: hurr-move 12s ease-in-out infinite;
+    }
+    .plane-move {
+      transform: translate(955px, 415px) rotate(-4deg) scale(1);
+      opacity: 1;
+      animation: plane-fly 12s linear infinite;
+    }
+    .prop-blur {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: prop-spin 0.32s linear infinite;
+    }
+    .wave-drift-a {
+      animation: wave-a 6s ease-in-out infinite;
+    }
+    .wave-drift-b {
+      animation: wave-b 7s ease-in-out infinite;
+    }
+
+    .dot-1 { opacity: 1; animation: dot-1 12s ease-in-out infinite; }
+    .dot-2 { opacity: 1; animation: dot-2 12s ease-in-out infinite; }
+    .dot-3 { opacity: 1; animation: dot-3 12s ease-in-out infinite; }
+    .dot-4 { opacity: 1; animation: dot-4 12s ease-in-out infinite; }
+    .dot-5 { opacity: 0; animation: dot-5 12s ease-in-out infinite; }
+    .dot-6 { opacity: 0; animation: dot-6 12s ease-in-out infinite; }
+
+    .arrow-s1 { opacity: 0; animation: arrow-s1 12s ease-in-out infinite; }
+    .arrow-s2 { opacity: 0; animation: arrow-s2 12s ease-in-out infinite; }
+    .arrow-s3 { opacity: 1; animation: arrow-s3 12s ease-in-out infinite; }
+    .route-lbl { opacity: 1; animation: route-lbl 12s ease-in-out infinite; }
+
+    .data-ping {
+      opacity: 0;
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: data-ping 12s ease-out infinite;
+    }
+
+    .warn-anim {
+      opacity: 1;
+      transform: scale(1);
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: warn-pop 12s ease-out infinite;
+    }
+    .board-1 {
+      opacity: 1;
+      transform: scale(1);
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: board-1 12s ease-out infinite;
+    }
+    .board-2 {
+      opacity: 1;
+      transform: scale(1);
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: board-2 12s ease-out infinite;
+    }
+    .board-3 {
+      opacity: 1;
+      transform: scale(1);
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: board-3 12s ease-out infinite;
+    }
+
+    @keyframes wave-a {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-14px); }
+    }
+    @keyframes wave-b {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(12px); }
+    }
+
+    @keyframes hurr-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+
+    @keyframes hurr-move {
+      0%     { transform: translate(965px, 505px); opacity: 1; }
+      24%    { transform: translate(965px, 505px); opacity: 1; }
+      30%    { transform: translate(870px, 456px); opacity: 1; }
+      50%    { transform: translate(870px, 456px); opacity: 1; }
+      56%    { transform: translate(775px, 408px); opacity: 1; }
+      74%    { transform: translate(775px, 408px); opacity: 1; }
+      80%    { transform: translate(680px, 359px); opacity: 1; }
+      93.5%  { transform: translate(680px, 359px); opacity: 1; }
+      96.5%  { transform: translate(680px, 359px); opacity: 0; }
+      96.6%  { transform: translate(965px, 505px); opacity: 0; }
+      100%   { transform: translate(965px, 505px); opacity: 1; }
+    }
+
+    @keyframes prop-spin {
+      0%   { transform: scaleY(1); }
+      50%  { transform: scaleY(0.22); }
+      100% { transform: scaleY(1); }
+    }
+
+    @keyframes plane-fly {
+      0%     { transform: translate(1115px, 515px) rotate(-4deg) scale(1);    opacity: 1; }
+      3%     { transform: translate(1115px, 515px) rotate(-4deg) scale(1);    opacity: 1; }
+      11%    { transform: translate(965px, 505px)  rotate(-6deg) scale(0.92); opacity: 1; }
+      13%    { transform: translate(965px, 505px)  rotate(10deg) scale(0.92); opacity: 1; }
+      21%    { transform: translate(830px, 465px)  rotate(14deg) scale(1);    opacity: 1; }
+      24%    { transform: translate(814px, 460px)  rotate(14deg) scale(1);    opacity: 0; }
+      25%    { transform: translate(1025px, 466px) rotate(-4deg) scale(1);    opacity: 0; }
+      29%    { transform: translate(1025px, 466px) rotate(-4deg) scale(1);    opacity: 0; }
+      31%    { transform: translate(1020px, 466px) rotate(-4deg) scale(1);    opacity: 1; }
+      38%    { transform: translate(870px, 456px)  rotate(-6deg) scale(0.92); opacity: 1; }
+      40%    { transform: translate(870px, 456px)  rotate(10deg) scale(0.92); opacity: 1; }
+      48%    { transform: translate(735px, 416px)  rotate(14deg) scale(1);    opacity: 1; }
+      50.5%  { transform: translate(720px, 411px)  rotate(14deg) scale(1);    opacity: 0; }
+      51.5%  { transform: translate(930px, 418px)  rotate(-4deg) scale(1);    opacity: 0; }
+      55.5%  { transform: translate(930px, 418px)  rotate(-4deg) scale(1);    opacity: 0; }
+      57.5%  { transform: translate(925px, 418px)  rotate(-4deg) scale(1);    opacity: 1; }
+      64%    { transform: translate(775px, 408px)  rotate(-6deg) scale(0.92); opacity: 1; }
+      66%    { transform: translate(775px, 408px)  rotate(10deg) scale(0.92); opacity: 1; }
+      73%    { transform: translate(640px, 368px)  rotate(14deg) scale(1);    opacity: 1; }
+      75.5%  { transform: translate(625px, 363px)  rotate(14deg) scale(1);    opacity: 0; }
+      76.5%  { transform: translate(840px, 370px)  rotate(-4deg) scale(1);    opacity: 0; }
+      79.5%  { transform: translate(840px, 370px)  rotate(-4deg) scale(1);    opacity: 1; }
+      93.5%  { transform: translate(835px, 366px)  rotate(-4deg) scale(1);    opacity: 1; }
+      96.5%  { transform: translate(835px, 366px)  rotate(-4deg) scale(1);    opacity: 0; }
+      96.6%  { transform: translate(1115px, 515px) rotate(-4deg) scale(1);    opacity: 0; }
+      100%   { transform: translate(1115px, 515px) rotate(-4deg) scale(1);    opacity: 1; }
+    }
+
+    @keyframes data-ping {
+      0%, 10%  { transform: scale(0.5); opacity: 0; }
+      11.5%    { transform: scale(0.9); opacity: 0.95; }
+      16%      { transform: scale(2.1); opacity: 0; }
+      37%      { transform: scale(0.5); opacity: 0; }
+      38.5%    { transform: scale(0.9); opacity: 0.95; }
+      43%      { transform: scale(2.1); opacity: 0; }
+      63%      { transform: scale(0.5); opacity: 0; }
+      64.5%    { transform: scale(0.9); opacity: 0.95; }
+      69%      { transform: scale(2.1); opacity: 0; }
+      100%     { transform: scale(0.5); opacity: 0; }
+    }
+
+    @keyframes dot-1 {
+      0%, 24.5% { opacity: 0; }
+      27.5%, 93.5% { opacity: 1; }
+      96.5%, 100% { opacity: 0; }
+    }
+    @keyframes dot-2 {
+      0%, 26.5% { opacity: 0; }
+      29.5%, 93.5% { opacity: 1; }
+      96.5%, 100% { opacity: 0; }
+    }
+    @keyframes dot-3 {
+      0%, 50.5% { opacity: 0; }
+      53.5%, 93.5% { opacity: 1; }
+      96.5%, 100% { opacity: 0; }
+    }
+    @keyframes dot-4 {
+      0%, 52.5% { opacity: 0; }
+      55.5%, 93.5% { opacity: 1; }
+      96.5%, 100% { opacity: 0; }
+    }
+    @keyframes dot-5 {
+      0%, 74.5% { opacity: 0; }
+      77.5%, 93.5% { opacity: 1; }
+      96.5%, 100% { opacity: 0; }
+    }
+    @keyframes dot-6 {
+      0%, 76.5% { opacity: 0; }
+      79.5%, 93.5% { opacity: 1; }
+      96.5%, 100% { opacity: 0; }
+    }
+
+    @keyframes arrow-s1 {
+      0%, 15%   { opacity: 0; }
+      19%, 41%  { opacity: 0.42; }
+      44%, 100% { opacity: 0; }
+    }
+    @keyframes arrow-s2 {
+      0%, 41%   { opacity: 0; }
+      45%, 67%  { opacity: 0.78; }
+      70%, 100% { opacity: 0; }
+    }
+    @keyframes arrow-s3 {
+      0%, 67%      { opacity: 0; }
+      71%, 93.5%   { opacity: 1; }
+      96.5%, 100%  { opacity: 0; }
+    }
+    @keyframes route-lbl {
+      0%, 15%      { opacity: 0; }
+      19%, 93.5%   { opacity: 1; }
+      96.5%, 100%  { opacity: 0; }
+    }
+
+    @keyframes warn-pop {
+      0%, 73%     { transform: scale(0);    opacity: 0; }
+      76%         { transform: scale(1.22); opacity: 1; }
+      78%         { transform: scale(0.92); opacity: 1; }
+      80%         { transform: scale(1.06); opacity: 1; }
+      83%         { transform: scale(1);    opacity: 1; }
+      87%         { transform: translateY(-7px) scale(1.05); opacity: 1; }
+      90%         { transform: translateY(0px) scale(1);     opacity: 1; }
+      93.5%       { transform: scale(1);    opacity: 1; }
+      96.5%, 100% { transform: scale(0);    opacity: 0; }
+    }
+
+    @keyframes board-1 {
+      0%, 76.5%   { transform: scale(0.5);  opacity: 0; }
+      78.5%       { transform: scale(1.1);  opacity: 1; }
+      80%, 93.5%  { transform: scale(1);    opacity: 1; }
+      96.5%, 100% { transform: scale(0.5);  opacity: 0; }
+    }
+    @keyframes board-2 {
+      0%, 78.5%   { transform: scale(0.5);  opacity: 0; }
+      80.5%       { transform: scale(1.1);  opacity: 1; }
+      82%, 93.5%  { transform: scale(1);    opacity: 1; }
+      96.5%, 100% { transform: scale(0.5);  opacity: 0; }
+    }
+    @keyframes board-3 {
+      0%, 80.5%   { transform: scale(0.5);  opacity: 0; }
+      82.5%       { transform: scale(1.1);  opacity: 1; }
+      84%, 93.5%  { transform: scale(1);    opacity: 1; }
+      96.5%, 100% { transform: scale(0.5);  opacity: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="700" fill="#5BC0EE" />
+  <rect x="0" y="0" width="1200" height="44" fill="#FFFFFF" fill-opacity="0.14" />
+
+  
+  <path d="M -10 -10 L 505 -10 C 480 65, 455 128, 428 192 C 414 226, 458 274, 444 334 C 428 404, 382 446, 354 510 C 328 570, 344 630, 396 710 L -10 710 Z" fill="#8CD8F8" />
+  
+  <path d="M 442 -10 C 422 60, 404 120, 378 186 C 366 218, 408 266, 396 320 C 382 380, 336 426, 306 490 C 280 546, 296 616, 346 710" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g class="wave-drift-a" fill="none" stroke="#96DDF9" stroke-width="6" stroke-linecap="round">
+    <path d="M 590 78 Q 612 64, 634 78 T 678 78" />
+    <path d="M 960 112 Q 982 98, 1004 112 T 1048 112" />
+    <path d="M 1030 238 Q 1052 224, 1074 238 T 1118 238" />
+    <path d="M 442 548 Q 464 534, 486 548 T 530 548" />
+    <path d="M 505 636 Q 527 622, 549 636 T 593 636" />
+  </g>
+  <g class="wave-drift-b" fill="none" stroke="#E3F4FB" stroke-width="5" stroke-linecap="round" stroke-opacity="0.72">
+    <path d="M 780 96 Q 798 84, 816 96 T 852 96" />
+    <path d="M 476 438 Q 496 426, 516 438 T 556 438" />
+    <path d="M 1070 618 Q 1090 606, 1110 618 T 1150 618" />
+  </g>
+
+  
+  
+  <path d="M -10 -10 L 444 -10 C 424 60, 406 120, 380 186 C 368 218, 410 266, 398 320 C 384 380, 338 426, 308 490 C 282 546, 298 616, 348 710 L -10 710 Z" fill="#FFE49E" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+  
+  <path d="M -10 -10 L 418 -10 C 398 58, 380 116, 355 182 C 344 212, 384 260, 372 312 C 358 370, 314 416, 286 478 C 260 534, 274 606, 322 710 L -10 710 Z" fill="#7ED957" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+  
+  <ellipse cx="105" cy="520" rx="135" ry="95" fill="#92E26C" />
+  <ellipse cx="62" cy="118" rx="115" ry="88" fill="#92E26C" />
+  <ellipse cx="225" cy="645" rx="110" ry="70" fill="#6CC646" />
+  <path d="M 0 0 L 414 0 C 396 54, 378 112, 354 176" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-opacity="0.22" stroke-linecap="round" />
+
+  
+  <g filter="url(#soft-shadow)">
+    
+    <g transform="translate(64, 250)">
+      <rect x="-7" y="4" width="14" height="22" rx="5" fill="#9E6235" stroke="#263238" stroke-width="5" />
+      <circle cx="0" cy="-10" r="24" fill="#4DB848" stroke="#263238" stroke-width="5" />
+      <path d="M -13 -18 A 14 14 0 0 1 6 -23" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round" />
+    </g>
+    
+    <g transform="translate(96, 488)">
+      <rect x="-7" y="6" width="14" height="22" rx="5" fill="#9E6235" stroke="#263238" stroke-width="5" />
+      <circle cx="0" cy="-8" r="26" fill="#4DB848" stroke="#263238" stroke-width="5" />
+      <path d="M -14 -16 A 14 14 0 0 1 7 -22" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round" />
+    </g>
+    <g transform="translate(172, 528)">
+      <rect x="-6" y="4" width="12" height="18" rx="4" fill="#9E6235" stroke="#263238" stroke-width="5" />
+      <circle cx="0" cy="-8" r="21" fill="#5AC952" stroke="#263238" stroke-width="5" />
+      <path d="M -11 -14 A 11 11 0 0 1 5 -19" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.45" stroke-linecap="round" />
+    </g>
+    <g transform="translate(215, 616)">
+      <circle cx="-18" cy="4" r="15" fill="#4DB848" stroke="#263238" stroke-width="5" />
+      <circle cx="16" cy="5" r="13" fill="#4DB848" stroke="#263238" stroke-width="5" />
+      <circle cx="0" cy="-4" r="19" fill="#5AC952" stroke="#263238" stroke-width="5" />
+      <path d="M -9 -11 A 9 9 0 0 1 5 -14" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.45" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#soft-shadow)">
+    <circle class="dot-1" cx="965" cy="505" r="10.5" fill="#FFE066" stroke="#263238" stroke-width="4.5" />
+    <circle class="dot-2" cx="917" cy="480" r="10.5" fill="#FFE066" stroke="#263238" stroke-width="4.5" />
+    <circle class="dot-3" cx="870" cy="456" r="10.5" fill="#FFE066" stroke="#263238" stroke-width="4.5" />
+    <circle class="dot-4" cx="822" cy="432" r="10.5" fill="#FFE066" stroke="#263238" stroke-width="4.5" />
+    <circle class="dot-5" cx="775" cy="408" r="10.5" fill="#FFE066" stroke="#263238" stroke-width="4.5" />
+    <circle class="dot-6" cx="727" cy="383" r="10.5" fill="#FFE066" stroke="#263238" stroke-width="4.5" />
+  </g>
+
+  
+  
+  <g class="arrow-s1">
+    <line x1="890" y1="466" x2="462" y2="247" stroke="#FFF9DB" stroke-width="14" stroke-dasharray="24 44" stroke-linecap="round" />
+    <polygon points="392,211 447,210 423,256" fill="#FFF9DB" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="arrow-s2">
+    <line x1="795" y1="418" x2="462" y2="247" stroke="#263238" stroke-width="18" stroke-dasharray="24 46" stroke-linecap="round" />
+    <line x1="795" y1="418" x2="462" y2="247" stroke="#FFD43B" stroke-width="10" stroke-dasharray="24 46" stroke-linecap="round" />
+    <polygon points="392,211 447,210 423,256" fill="#FFD43B" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="arrow-s3" filter="url(#soft-shadow)">
+    <line x1="700" y1="369" x2="462" y2="247" stroke="#FFFFFF" stroke-width="26" stroke-dasharray="24 46" stroke-linecap="round" />
+    <line x1="700" y1="369" x2="462" y2="247" stroke="#263238" stroke-width="18" stroke-dasharray="24 46" stroke-linecap="round" />
+    <line x1="700" y1="369" x2="462" y2="247" stroke="#FF6B35" stroke-width="10" stroke-dasharray="24 46" stroke-linecap="round" />
+    <polygon points="392,211 447,210 423,256" fill="#FF6B35" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+    <polygon points="392,211 447,210 423,256" fill="#FF6B35" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#sticker-shadow)">
+    
+    <g transform="translate(135, 278)">
+      
+      <path d="M -44 -40 L 0 -82 L 44 -40 L 36 -40 L 36 0 L -36 0 L -36 -40 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round" />
+      
+      <rect x="-36" y="-44" width="72" height="44" rx="7" fill="#FFF4CC" stroke="#263238" stroke-width="5" />
+      
+      <rect x="-25" y="-27" width="18" height="27" rx="5" fill="#B8733F" stroke="#263238" stroke-width="4.5" />
+      
+      <rect x="4" y="-31" width="22" height="22" rx="5" fill="#74C0FC" stroke="#263238" stroke-width="4.5" />
+      <path d="M 8 -26 L 16 -26 L 8 -18 Z" fill="#FFFFFF" fill-opacity="0.55" />
+      
+      <polygon points="-44,-40 0,-82 44,-40" fill="#FF922B" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -27 -47 L -2 -71 L 6 -63 L -15 -43 Z" fill="#FFFFFF" fill-opacity="0.35" />
+      
+      <g transform="translate(15, -20)">
+        <g class="board-1">
+          <rect x="-15" y="-9" width="30" height="7" rx="2.5" transform="rotate(-10)" fill="#D99B52" stroke="#263238" stroke-width="3.2" />
+          <rect x="-15" y="2" width="30" height="7" rx="2.5" transform="rotate(8)" fill="#C6863E" stroke="#263238" stroke-width="3.2" />
+          <circle cx="-9" cy="-4" r="1.6" fill="#263238" />
+          <circle cx="9" cy="-7" r="1.6" fill="#263238" />
+          <circle cx="-9" cy="4" r="1.6" fill="#263238" />
+          <circle cx="9" cy="7" r="1.6" fill="#263238" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(222, 266)">
+      
+      <path d="M -54 -52 L 0 -104 L 54 -52 L 44 -52 L 44 0 L -44 0 L -44 -52 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round" />
+      
+      <rect x="-44" y="-56" width="88" height="56" rx="8" fill="#FFFFFF" stroke="#263238" stroke-width="5" />
+      <rect x="-41" y="-10" width="82" height="8" fill="#E9ECEF" />
+      
+      <rect x="-11" y="-30" width="22" height="30" rx="6" fill="#9E6235" stroke="#263238" stroke-width="4.5" />
+      <circle cx="5" cy="-14" r="2.2" fill="#FFE066" />
+      
+      <rect x="-34" y="-42" width="19" height="19" rx="5" fill="#74C0FC" stroke="#263238" stroke-width="4.2" />
+      
+      <rect x="15" y="-42" width="19" height="19" rx="5" fill="#74C0FC" stroke="#263238" stroke-width="4.2" />
+      
+      <polygon points="-54,-52 0,-104 54,-52" fill="#FF6B6B" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -34 -61 L -2 -91 L 7 -82 L -20 -56 Z" fill="#FFFFFF" fill-opacity="0.35" />
+      
+      <g transform="translate(-24.5, -32.5)">
+        <g class="board-2">
+          <rect x="-14" y="-8.5" width="28" height="6.8" rx="2.5" transform="rotate(-11)" fill="#D99B52" stroke="#263238" stroke-width="3.2" />
+          <rect x="-14" y="2" width="28" height="6.8" rx="2.5" transform="rotate(9)" fill="#C6863E" stroke="#263238" stroke-width="3.2" />
+          <circle cx="-8.5" cy="-3.5" r="1.5" fill="#263238" />
+          <circle cx="8.5" cy="-6.5" r="1.5" fill="#263238" />
+          <circle cx="-8.5" cy="4" r="1.5" fill="#263238" />
+          <circle cx="8.5" cy="6.5" r="1.5" fill="#263238" />
+        </g>
+      </g>
+      
+      <g transform="translate(24.5, -32.5)">
+        <g class="board-2">
+          <rect x="-14" y="-8.5" width="28" height="6.8" rx="2.5" transform="rotate(10)" fill="#D99B52" stroke="#263238" stroke-width="3.2" />
+          <rect x="-14" y="2" width="28" height="6.8" rx="2.5" transform="rotate(-8)" fill="#C6863E" stroke="#263238" stroke-width="3.2" />
+          <circle cx="-8.5" cy="-6.5" r="1.5" fill="#263238" />
+          <circle cx="8.5" cy="-3.5" r="1.5" fill="#263238" />
+          <circle cx="-8.5" cy="6.5" r="1.5" fill="#263238" />
+          <circle cx="8.5" cy="4" r="1.5" fill="#263238" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(302, 286)">
+      
+      <path d="M -40 -38 L 0 -78 L 40 -38 L 33 -38 L 33 0 L -33 0 L -33 -38 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round" />
+      
+      <rect x="-33" y="-42" width="66" height="42" rx="7" fill="#FFF8DB" stroke="#263238" stroke-width="5" />
+      
+      <rect x="6" y="-26" width="17" height="26" rx="5" fill="#B8733F" stroke="#263238" stroke-width="4.5" />
+      
+      <rect x="-24" y="-30" width="21" height="21" rx="5" fill="#74C0FC" stroke="#263238" stroke-width="4.5" />
+      
+      <polygon points="-40,-38 0,-78 40,-38" fill="#38D9A9" stroke="#263238" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M -25 -45 L -2 -68 L 5 -61 L -13 -41 Z" fill="#FFFFFF" fill-opacity="0.35" />
+      
+      <g transform="translate(-13.5, -19.5)">
+        <g class="board-3">
+          <rect x="-15" y="-9" width="30" height="7" rx="2.5" transform="rotate(-9)" fill="#D99B52" stroke="#263238" stroke-width="3.2" />
+          <rect x="-15" y="2" width="30" height="7" rx="2.5" transform="rotate(9)" fill="#C6863E" stroke="#263238" stroke-width="3.2" />
+          <circle cx="-9" cy="-4" r="1.6" fill="#263238" />
+          <circle cx="9" cy="-7" r="1.6" fill="#263238" />
+          <circle cx="-9" cy="4" r="1.6" fill="#263238" />
+          <circle cx="9" cy="7" r="1.6" fill="#263238" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(360, 195)">
+      <circle cx="0" cy="0" r="19" fill="#FFFFFF" />
+      <circle cx="0" cy="0" r="12.5" fill="#FF5E5B" stroke="#263238" stroke-width="5" />
+      <circle cx="-3.5" cy="-3.5" r="3.2" fill="#FFFFFF" fill-opacity="0.65" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(222, 98)">
+    <g class="warn-anim" filter="url(#sticker-shadow)">
+      <polygon points="0,-38 40,32 -40,32" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round" />
+      <polygon points="0,-38 40,32 -40,32" fill="#FFD43B" stroke="#263238" stroke-width="6" stroke-linejoin="round" />
+      <path d="M -18 14 L -3 -16 L 2 -11 L -9 14 Z" fill="#FFFFFF" fill-opacity="0.45" />
+      <line x1="0" y1="-15" x2="0" y2="9" stroke="#263238" stroke-width="8.5" stroke-linecap="round" />
+      <circle cx="0" cy="21" r="4.8" fill="#263238" />
+    </g>
+  </g>
+
+  
+  <g class="hurr-move" transform="translate(775, 408)">
+    <g filter="url(#sticker-shadow)">
+      <g class="hurr-spin">
+        
+        <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="66" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(90)" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(180)" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(270)" />
+        </g>
+
+        
+        <g fill="#263238" stroke="#263238" stroke-width="11" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="66" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(90)" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(180)" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(270)" />
+        </g>
+
+        
+        <g fill="#FFFFFF">
+          <circle cx="0" cy="0" r="66" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(90)" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(180)" />
+          <path d="M -18 -24 C -24 -68, 22 -96, 68 -80 C 92 -72, 98 -44, 78 -36 C 62 -30, 50 -48, 28 -44 C 16 -42, 10 -30, 14 -18 Z" transform="rotate(270)" />
+        </g>
+
+        
+        <g fill="none" stroke="#BCE4F8" stroke-width="10" stroke-linecap="round">
+          <path d="M -8 -36 A 40 40 0 0 1 36 -26" />
+          <path d="M -8 -36 A 40 40 0 0 1 36 -26" transform="rotate(90)" />
+          <path d="M -8 -36 A 40 40 0 0 1 36 -26" transform="rotate(180)" />
+          <path d="M -8 -36 A 40 40 0 0 1 36 -26" transform="rotate(270)" />
+        </g>
+        <g fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round">
+          <path d="M -4 -52 C 20 -66, 52 -66, 70 -54" />
+          <path d="M -4 -52 C 20 -66, 52 -66, 70 -54" transform="rotate(90)" />
+          <path d="M -4 -52 C 20 -66, 52 -66, 70 -54" transform="rotate(180)" />
+          <path d="M -4 -52 C 20 -66, 52 -66, 70 -54" transform="rotate(270)" />
+        </g>
+
+        
+        <circle cx="0" cy="0" r="24" fill="#3FA9E0" stroke="#263238" stroke-width="5.5" />
+        <path d="M -13 -6 A 14 14 0 0 1 6 -14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.55" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <circle class="data-ping" cx="0" cy="0" r="26" fill="none" stroke="#FFE066" stroke-width="7" />
+  </g>
+
+  
+  <g class="plane-move" transform="translate(955, 415) rotate(-4)">
+    <g filter="url(#sticker-shadow)">
+      
+      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 16 -6 L 34 -26 L 44 -26 L 38 -6 Z" />
+        <ellipse cx="0" cy="0" rx="40" ry="20" />
+        <path d="M -10 2 L 16 20 L 28 18 L 10 2 Z" />
+        <rect x="-46" y="-14" width="8" height="28" rx="4" />
+      </g>
+      
+      <path d="M 18 -6 L 34 -26 C 38 -30, 46 -26, 44 -20 L 38 -4 Z" fill="#FFD43B" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      
+      <ellipse cx="0" cy="0" rx="40" ry="20" fill="#FF5E5B" stroke="#263238" stroke-width="5" />
+      
+      <path d="M 24 -15 Q 20 0, 24 15" fill="none" stroke="#FFD43B" stroke-width="7" stroke-linecap="round" />
+      <ellipse cx="-6" cy="-11" rx="18" ry="5" fill="#FFFFFF" fill-opacity="0.32" />
+      
+      <path d="M -29 -4 C -29 -13, -12 -15, -4 -11 L -2 -2 C -12 -1, -22 -1, -29 -4 Z" fill="#9CE4FF" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      
+      <circle cx="-21" cy="2" r="7.5" fill="#FFFFFF" stroke="#263238" stroke-width="3.2" />
+      <circle cx="-22.5" cy="2.5" r="3.8" fill="#263238" />
+      <circle cx="-24" cy="0.6" r="1.5" fill="#FFFFFF" />
+      <circle cx="-6" cy="11" r="4" fill="#FFA8A8" fill-opacity="0.8" />
+      
+      <path d="M -10 2 L 16 20 C 20 23, 28 20, 26 15 L 10 1 Z" fill="#FFD43B" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+      
+      <ellipse cx="-38" cy="0" rx="7" ry="8" fill="#FFD43B" stroke="#263238" stroke-width="4.5" />
+      <ellipse class="prop-blur" cx="-46" cy="0" rx="4" ry="20" fill="#E3F4FB" stroke="#263238" stroke-width="4" />
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#sticker-shadow)">
+    <line x1="218" y1="322" x2="218" y2="288" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+    <line x1="218" y1="322" x2="218" y2="288" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <rect x="145" y="320" width="146" height="56" rx="28" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+    <rect x="145" y="320" width="146" height="56" rx="28" fill="#FFE066" stroke="#263238" stroke-width="5.5" />
+    <text class="lbl-text" x="218" y="348" font-size="30">索爾鎮</text>
+  </g>
+
+  
+  <g class="route-lbl" filter="url(#sticker-shadow)">
+    <line x1="520" y1="136" x2="520" y2="262" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+    <line x1="520" y1="136" x2="520" y2="262" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+    <circle cx="520" cy="264" r="6.5" fill="#FF6B35" stroke="#263238" stroke-width="4" />
+    <rect x="421" y="80" width="198" height="56" rx="28" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+    <rect x="421" y="80" width="198" height="56" rx="28" fill="#FFC078" stroke="#263238" stroke-width="5.5" />
+    <text class="lbl-text" x="520" y="108" font-size="28">預測的路線</text>
+  </g>
+
+  
+  <g class="hurr-labels" transform="translate(775, 408)">
+    
+    <g filter="url(#sticker-shadow)">
+      <line x1="0" y1="-120" x2="0" y2="-92" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+      <line x1="0" y1="-120" x2="0" y2="-92" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+      <rect x="-165" y="-176" width="330" height="58" rx="29" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+      <rect x="-165" y="-176" width="330" height="58" rx="29" fill="#FFFFFF" stroke="#263238" stroke-width="5.5" />
+      <text class="lbl-text" x="0" y="-147" font-size="28">颶風（hurricane）</text>
+    </g>
+
+    
+    <g filter="url(#sticker-shadow)">
+      <line x1="-18" y1="108" x2="0" y2="26" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+      <line x1="-18" y1="108" x2="0" y2="26" stroke="#263238" stroke-width="5" stroke-linecap="round" />
+      <circle cx="0" cy="24" r="6.5" fill="#74C0FC" stroke="#263238" stroke-width="4" />
+      <rect x="-115" y="106" width="180" height="54" rx="27" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+      <rect x="-115" y="106" width="180" height="54" rx="27" fill="#74C0FC" stroke="#263238" stroke-width="5.5" />
+      <text class="lbl-text" x="-25" y="133" font-size="28">颶風的眼</text>
+    </g>
+  </g>
+</svg>
