@@ -283,6 +283,8 @@ export function mount(root, ctx) {
       if (!state.guess || state.phase === 'running' || state.phase === 'done') return;
       state.phase = 'running';
       state.stickShot = 1;
+      // Anchor the stick where the shot was taken so it does not follow the ball.
+      state.stickTipX = state.cue.x - ballR - 10;
       const dist = state.red.x - state.cue.x;
       const speed = Math.max(5.8, Math.min(9.5, (dist / 28) * (0.9 + 0.25 * power)));
       state.cue.vx = speed;
@@ -301,6 +303,9 @@ export function mount(root, ctx) {
         state.turned = true;
         state.bottomStickActive = true;
         state.bottomStickAnim = 1;
+        // Remember the contact point so the stick visibly strikes the ball there.
+        state.hitX = state.cue.x;
+        state.hitY = state.cue.y;
         state.cue.vy = -Math.max(4.6, Math.abs(state.cue.vx) * 1.15);
         state.cue.vx *= 0.25;
         state.trailNew = [{ x: state.cue.x, y: state.cue.y }];
@@ -595,7 +600,7 @@ export function mount(root, ctx) {
     }
 
     if (state.stickShot > 0) state.stickShot = Math.max(0, state.stickShot - dt * 0.005);
-    if (state.bottomStickAnim > 0) state.bottomStickAnim = Math.max(0, state.bottomStickAnim - dt * 0.004);
+    if (state.bottomStickAnim > 0) state.bottomStickAnim = Math.max(0, state.bottomStickAnim - dt * 0.002);
 
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const p = state.particles[i];
@@ -752,16 +757,22 @@ export function mount(root, ctx) {
     if (state.step === 2 && state.guess && state.phase !== 'done') {
       const breathe = Math.sin(t * 2.5) * 3;
       const pull = state.stickPull + (state.stickShot > 0 ? -12 * state.stickShot : breathe);
-      const tipX = state.cue.x - ballR - 10 - pull;
+      const tipX = (state.phase === 'running' && state.stickTipX != null ? state.stickTipX : state.cue.x - ballR - 10) - pull;
       drawStick(tipX, state.cue.y, tipX - 115, state.cue.y);
     }
 
     // Step 3 bottom cue stick
     if (state.step === 3 && state.phase === 'running') {
-      const sx = state.cue.x;
-      const offset = state.bottomStickAnim > 0 ? -28 * state.bottomStickAnim : Math.sin(t * 3) * 3;
-      const tipY = table.y + table.h - table.border + 12 + offset;
-      drawStick(sx, tipY, sx, tipY + 90);
+      if (!state.turned) {
+        // Waiting below the rolling ball, ready to strike it.
+        const sx = state.cue.x;
+        const tipY = state.cue.y + ballR + 34 + Math.sin(t * 3) * 3;
+        drawStick(sx, tipY, sx, tipY + 90);
+      } else if (state.bottomStickAnim > 0) {
+        // Tip touches the ball at the contact point, then pulls back.
+        const tipY = state.hitY + ballR + 2 + 32 * (1 - state.bottomStickAnim);
+        drawStick(state.hitX, tipY, state.hitX, tipY + 90);
+      }
     }
 
     // Particles

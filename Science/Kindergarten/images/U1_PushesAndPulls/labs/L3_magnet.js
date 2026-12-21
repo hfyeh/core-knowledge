@@ -217,6 +217,11 @@ export function mount(root, ctx) {
     const hw = magW * 0.5, hh = magH * 0.5;
     held.x = Math.max(hw + 8, Math.min(W - hw - 8, held.x));
     held.y = Math.max(hh + 8, Math.min(H - hh - 8, held.y));
+    // Steps 2-3: the held magnet cannot pass through the fixed one.
+    if (step >= 2 && Math.abs(held.y - fixed.y) < magH * 1.2 && held.x < fixed.x + magW && held.x > fixed.x - magW) {
+      held.x = fixed.x + magW;
+      if (held.vx < 0) held.vx = 0;
+    }
   }
 
   function resize() {
@@ -407,7 +412,7 @@ export function mount(root, ctx) {
   canvas.addEventListener('keydown', (e) => {
     if (phase === 'guess') return;
     const move = 18;
-    if (e.key.startsWith('Arrow')) engaged = true;
+    if (e.key.startsWith('Arrow')) { engaged = true; snapped = false; }
     if (e.key === 'ArrowLeft') { held.x -= move; clampHeld(); demoActive = false; e.preventDefault(); }
     else if (e.key === 'ArrowRight') { held.x += move; clampHeld(); demoActive = false; e.preventDefault(); }
     else if (e.key === 'ArrowUp') { held.y -= move; clampHeld(); demoActive = false; e.preventDefault(); }
@@ -561,7 +566,11 @@ export function mount(root, ctx) {
             const pull = 2.0 + strength * 10.5;
             held.vx -= pull * 0.25;
             held.y += (fixed.y - held.y) * 0.14;
-            if (gap < 18) {
+            if (held.dragging && gap < 0) {
+              // While held, the magnets touch but can still be pulled apart.
+              held.x = fixed.x + magW;
+            }
+            if (gap < 18 && !held.dragging) {
               snapped = true;
               held.x = fixed.x + magW;
               held.y = fixed.y;

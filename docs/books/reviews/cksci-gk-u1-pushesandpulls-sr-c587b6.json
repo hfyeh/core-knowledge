@@ -173,6 +173,53 @@
           }
         }
       ]
+    },
+    {
+      "submitted_at": "2026-12-21T03:22:15+00:00",
+      "notes": [
+        {
+          "kind": "lab-fix",
+          "marker": "<!-- lab-fix: 步驟二的球桿，擊球後不要跟著白球前進，步驟三的球桿，應該要可以擊中白球，而不是在桌緣 -->",
+          "text": "步驟二的球桿，擊球後不要跟著白球前進，步驟三的球桿，應該要可以擊中白球，而不是在桌緣",
+          "slot_id": "images/U1_PushesAndPulls/labs/L2_bump.js",
+          "new_figure": false,
+          "redraw": false,
+          "id": "n13",
+          "status": "done",
+          "result": {
+            "message": "ck-lab local patch: step 2 stick stays put after the shot; step 3 stick waits under the ball and its tip strikes the ball (L2_bump.js rebuilt)",
+            "at": "2026-12-21T03:31:40+00:00"
+          }
+        },
+        {
+          "kind": "photo-fix",
+          "marker": "<!-- photo-fix: 這張也是擊球後，再找看看有沒有擊球前的 -->",
+          "text": "這張也是擊球後，再找看看有沒有擊球前的",
+          "slot_id": "images/U1_PushesAndPulls/tennis.jpg",
+          "new_figure": false,
+          "redraw": false,
+          "id": "n14",
+          "status": "done",
+          "result": {
+            "message": "cc-photo: replaced tennis.jpg with Jean Borotra 1924 (PD): ball just over the net, player lunging with racket before contact; alt updated",
+            "at": "2026-12-21T03:37:26+00:00"
+          }
+        },
+        {
+          "kind": "lab-fix",
+          "marker": "<!-- lab-fix: 步驟三的磁鐵，吸起來隻之後就沒辦法分開了，能改成依然可以分開嗎？（放手後可以再次吸引靠近） -->",
+          "text": "步驟三的磁鐵，吸起來隻之後就沒辦法分開了，能改成依然可以分開嗎？（放手後可以再次吸引靠近）",
+          "slot_id": "images/U1_PushesAndPulls/labs/L3_magnet.js",
+          "new_figure": false,
+          "redraw": false,
+          "id": "n15",
+          "status": "done",
+          "result": {
+            "message": "ck-lab local patch: step 3 magnets can be dragged apart and re-attract when released; held magnet cannot pass through the fixed one (L3_magnet.js rebuilt)",
+            "at": "2026-12-21T03:31:40+00:00"
+          }
+        }
+      ]
     }
   ]
 }
