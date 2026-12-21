@@ -193,7 +193,9 @@ export function mount(root, ctx) {
       }
     } else {
       if (narrow) {
-        fixed.x = W * 0.28;
+        // Two magnets side by side must fit inside the narrow canvas when they snap together.
+        magW = Math.min(magW, (W - 24) / 2);
+        fixed.x = magW * 0.5 + 8;
         fixed.y = H * 0.42;
         if (resetPos) {
           held.x = W * 0.76;
