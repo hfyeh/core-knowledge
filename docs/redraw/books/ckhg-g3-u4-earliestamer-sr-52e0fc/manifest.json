@@ -2625,9 +2625,11 @@
    "Retry batch-01 with reference upload in a fresh chat; if uploads still fail, split non-character slots 0003/0004 into a text-only batch and ask the user how to handle the three character scenes",
    "Redo image-0052 in a text-only batch",
    "Then copy accepted drafts to History & Geography/Grade 3/images/CKHG_G3_U4_EarliestAmer_redrawn/<slot>.png, set new_url/sha256, remove all <!-- figure --> markers and their captions, insert images using items[].insert_after/final_alt/caption",
-   "Text fix: Seminole clan 美洲豹 -> 美洲獅 (Panther clan = Florida panther/cougar) in body text line ~455",
    "webp.py -> verify -> preview + BrowserOS check -> prepare-complete -> scoped commit"
   ],
   "local_files": "Drafts (accepted panel crops) in raw/redraw-artifacts/.../drafts/, sources in source/, helper scripts and prompts in tools/ (all git-ignored, this machine only)"
- }
+ },
+ "design_notes": [
+  "Text fix (done 2026-12-21): Seminole Panther clan is the Florida panther (cougar), so body text 美洲豹 -> 美洲獅 (2 occurrences, ch.6); image-0046 label and alt use 美洲獅."
+ ]
 }
