@@ -298,7 +298,7 @@ class AdminServerTests(Fixture):
 
 SCI = 'Science/Grade 3/X_SR.md'
 SCI_TEXT = ('# 科學\n\n![圖解](images/X/a.svg)\n\n![照片](images/X/b.jpg)\n\n'
-            '![漫畫：凱：「好。」](images/X/comics/p01.svg)\n\n'
+            '![漫畫：凱：「好。」](images/X/comics/p01.svg)\n\n![插圖](images/X/c.webp)\n\n'
             '<ck-lab src="images/X/labs/l.js" poster="images/X/labs/l.webp" title="斜坡實驗"></ck-lab>\n')
 
 
@@ -314,6 +314,7 @@ class ScienceReviewTests(unittest.TestCase):
         (folder / 'a.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
         (folder / 'comics/p01.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
         Image.new('RGB', (8, 8), 'red').save(folder / 'b.jpg')
+        Image.new('RGB', (8, 8), 'green').save(folder / 'c.webp', 'WEBP')
         Image.new('RGB', (8, 8), 'blue').save(folder / 'labs/l.webp', 'WEBP')
         (folder / 'labs/l.js').write_text('export function mount() {}\n')
         (self.root / SCI).write_text(SCI_TEXT)
@@ -330,9 +331,9 @@ class ScienceReviewTests(unittest.TestCase):
         slots = reviews.science_slots(self.root, SCI)
         self.assertEqual([(s['slot_id'], s['kind']) for s in slots], [
             ('images/X/a.svg', 'svg'), ('images/X/b.jpg', 'photo'),
-            ('images/X/comics/p01.svg', 'comic'), ('images/X/labs/l.js', 'lab')])
-        self.assertEqual(slots[3]['image'], 'Science/Grade 3/images/X/labs/l.webp')
-        self.assertEqual(slots[3]['alt'], '斜坡實驗')
+            ('images/X/comics/p01.svg', 'comic'), ('images/X/c.webp', 'illustration'), ('images/X/labs/l.js', 'lab')])
+        self.assertEqual(slots[4]['image'], 'Science/Grade 3/images/X/labs/l.webp')
+        self.assertEqual(slots[4]['alt'], '斜坡實驗')
 
     def test_notes_submit_done_and_finish(self):
         self.assertTrue(reviews.can_note(self.root, SCI))
@@ -364,8 +365,13 @@ class ScienceReviewTests(unittest.TestCase):
         for kind in ('photo-fix', 'lab-fix'):
             with self.assertRaises(ValueError, msg=kind):
                 reviews.draft_notes(self.root, SCI, SCI_TEXT.replace('p01.svg)\n', f'p01.svg)\n\n<!-- {kind}: x -->\n'))
+        for kind in ('image-fix', 'photo-fix'):  # older menus wrote photo-fix for a .webp illustration
+            self.assertEqual([n['kind'] for n in reviews.draft_notes(self.root, SCI, SCI_TEXT.replace(
+                'c.webp)\n', f'c.webp)\n\n<!-- {kind}: 加一個人 -->\n'))], ['image-fix'])
         with self.assertRaises(ValueError):
-            reviews.draft_notes(self.root, SCI, SCI_TEXT + '\n<!-- image: 科學不用 -->\n')
+            reviews.draft_notes(self.root, SCI, SCI_TEXT.replace('c.webp)\n', 'c.webp)\n\n<!-- svg-fix: x -->\n'))
+        new = reviews.draft_notes(self.root, SCI, SCI_TEXT + '\n<!-- image: 小孩爬上下鋪 -->\n')
+        self.assertEqual([(n['kind'], n['new_figure']) for n in new], [('image', True)])
 
     def test_mark_done_is_only_for_books_without_a_manifest(self):
         (self.root / SCI).write_text(SCI_TEXT.replace('a.svg)\n', 'a.svg)\n\n<!-- svg-fix: 箭頭改紅色 -->\n'))

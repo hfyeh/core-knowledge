@@ -206,14 +206,14 @@ function drawEditor(tab) {
   tab.querySelector('#save').addEventListener('click', () => askSubmit(md.value));
 }
 
-// 插入註記: Science adds diagrams, animations, photos and labs; History readers add Gemini pictures. Both can
+// 插入註記: Science adds Gemini pictures, diagrams, animations, photos and labs; History readers add Gemini pictures. Both can
 // change the picture or lab nearest above the cursor (a local edit; to replace a picture, add a new one).
 function noteMenu() {
   const sci = current.science;
   if (!sci && !current.can_note) return '';
   const item = (kind, label) => `<button type="button" data-note="${kind}">${label}</button>`;
   return `<span class="note-menu" id="asset-notes"><button class="btn" type="button" data-toggle>插入註記 ▾</button><span class="menu">
-    ${sci ? item('svg', '✏️ 新增圖解（SVG）') + item('svg-anim', '🎞️ 新增動圖（SVG）') + item('photo', '📷 新增照片') + item('lab', '🧪 新增互動 lab')
+    ${sci ? item('image', '🖼️ 新增插圖') + item('svg', '✏️ 新增圖解（SVG）') + item('svg-anim', '🎞️ 新增動圖（SVG）') + item('photo', '📷 新增照片') + item('lab', '🧪 新增互動 lab')
       : item('image', '🖼️ 新增插圖')}
     ${item('fix', sci ? '🔧 修改游標所在的圖片／照片／圖解／動圖／lab' : '🔧 修改游標所在的圖片')}</span></span>`;
 }
@@ -231,6 +231,7 @@ function fixKind(line) {
   const ref = (line.match(/!\[[^\]]*\]\(<?([^)>\s]+)>?\)/) || [])[1];
   if (!ref) return null;
   if (/\.svg(\?|$)/i.test(ref)) return /(^|\/)comics\//.test(ref) ? 'image-fix' : 'svg-fix';
+  if (/\.webp(\?|$)/i.test(ref)) return 'image-fix';  // Gemini illustration (Science photos are .jpg/.png)
   return current.science ? 'photo-fix' : 'image-fix';
 }
 function insertAssetNote(md, kind) {

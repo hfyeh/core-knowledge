@@ -41,9 +41,9 @@
 
 | 選單項目 | 註記 | 位置 | 誰處理 |
 |---|---|---|---|
-| 🖼️ 新增插圖（歷史與地理） | `<!-- image: 要畫什麼 -->` | 游標所在 | ck-revise（Gemini 新畫） |
+| 🖼️ 新增插圖（歷史與地理、科學） | `<!-- image: 要畫什麼 -->` | 游標所在 | ck-revise（Gemini 新畫；科學存成 `.webp`） |
 | ✏️／🎞️／📷／🧪 新增圖解、動圖、照片、lab（科學） | `<!-- svg\|svg-anim\|photo\|lab: … -->` | 游標所在 | ck-svg、cc-photo、ck-lab |
-| 🔧 修改游標所在的圖片／照片／圖解／動圖／lab | 依上方素材自動選 `image-fix`（Gemini 圖、科學漫畫）、`photo-fix`、`svg-fix`（圖解與動圖）、`lab-fix` | 緊接在游標所在或上方最近的圖（含圖說）之後 | 局部修改 |
+| 🔧 修改游標所在的圖片／照片／圖解／動圖／lab | 依上方素材自動選 `image-fix`（Gemini 圖，含科學的 `.webp` 插圖與漫畫）、`photo-fix`、`svg-fix`（圖解與動圖）、`lab-fix` | 緊接在游標所在或上方最近的圖（含圖說）之後 | 局部修改 |
 
 儲存並送出修改時，`scripts/reviews.py` 把每則註記解析成一則 note（記下註記原文 `marker`、種類 `kind`、對應的 `slot_id`），寫進 `docs/books/reviews/<book-id>.json` 的新一輪；種類與上方素材不符、上方找不到圖、內容空白或兩則一字不差時拒絕送出，檔案不變。agent 處理完一則就刪掉或取代那則註記。
 

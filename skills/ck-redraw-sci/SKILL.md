@@ -27,13 +27,14 @@ python3 scripts/books.py list --subject Science --type "Student Reader" --state 
 
 ## 〇、書中的註記（管理頁「插入註記」按鈕會寫入）
 
-使用者在 Science 書的內文裡用 HTML 註解標出要新增或修改的素材。處理一本書的註記時，先 `grep -nE '<!-- (svg|photo|lab)(-fix|-anim)?:' <book>.md` 列出全部，再依類型分派：
+使用者在 Science 書的內文裡用 HTML 註解標出要新增或修改的素材。處理一本書的註記時，先 `grep -nE '<!-- (svg|photo|lab|image)(-fix|-anim)?:' <book>.md` 列出全部，再依類型分派：
 
 | 註記 | 誰處理 | 完成後 |
 |---|---|---|
 | `<!-- svg: … -->`、`<!-- svg-anim: … -->`、`<!-- svg-fix: … -->` | [ck-svg](../ck-svg/SKILL.md) | 見 ck-svg |
 | `<!-- photo: … -->`、`<!-- photo-fix: … -->` | [cc-photo](../cc-photo/SKILL.md) | 見 cc-photo |
 | `<!-- lab: … -->`、`<!-- lab-fix: … -->` | [ck-lab](../ck-lab/SKILL.md) | 見 ck-lab |
+| `<!-- image: … -->`、插圖（`.webp`）後的 `<!-- image-fix: … -->` | Gemini 插畫（見 [ck-revise 的「插圖」](../ck-revise/SKILL.md#科學書)） | 圖片與圖說取代註記，`sources.json` 記錄 |
 
 全部處理完，`grep` 應該找不到任何註記；處理不了的保留註記並回報原因。
 

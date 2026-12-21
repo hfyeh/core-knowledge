@@ -9,7 +9,8 @@ removing or replacing its marker, and `finish` returns the book to `review`. 取
 notes from the round; their markers are still in the text and are drafts again.
 
 History readers address slots from their redraw manifest and install images with `apply`. Science books have
-no manifest: a slot is an asset referenced in the Markdown (diagram SVG, photo, comic, <ck-lab>), its id the
+no manifest: a slot is an asset referenced in the Markdown (diagram SVG, photo, Gemini illustration, comic,
+<ck-lab>), its id the
 reference path; the agent changes the asset with the matching skill and records the note with `done`.
 """
 import argparse
@@ -28,12 +29,13 @@ import books as ledger_lib  # noqa: E402
 from workflow import browser_proof, digest, dump, local, rebaseline, verify  # noqa: E402
 
 REVIEWS = 'docs/books/reviews'
-# image* = Gemini pictures (History readers, Science comics); svg/photo/lab = Science assets (ck-svg, cc-photo, ck-lab).
+# image* = Gemini pictures (History readers; Science comics and .webp illustrations); svg/photo/lab = Science assets
+# (ck-svg, cc-photo, ck-lab).
 NOTE = re.compile(r'<!--\s*(image-fix|image|svg-anim|svg-fix|svg|photo-fix|photo|lab-fix|lab):\s*([\s\S]*?)-->')
 NEW_KINDS = {'image', 'svg', 'svg-anim', 'photo', 'lab'}
 FIX_KINDS = {'image-fix', 'svg-fix', 'photo-fix', 'lab-fix'}
 HISTORY_KINDS = {'image', 'image-fix'}
-SCIENCE_KINDS = (NEW_KINDS | FIX_KINDS) - {'image'}
+SCIENCE_KINDS = NEW_KINDS | FIX_KINDS
 OPEN, DONE, FAILED = 'open', 'done', 'failed'
 
 
@@ -94,6 +96,8 @@ def science_slots(root, book):
         suffix = Path(ref).suffix.lower()
         if suffix == '.svg':
             kind = 'comic' if '/comics/' in '/' + ref else 'svg'
+        elif suffix == '.webp':  # Science photos are .jpg/.png; a .webp is a Gemini illustration
+            kind = 'illustration'
         elif suffix in PHOTO_SUFFIXES:
             kind = 'photo'
         else:
@@ -177,8 +181,10 @@ def draft_notes(root, book, text=None):
                 suffix = Path(urlsplit(ref).path).suffix.lower()
                 actual = ('lab-fix' if ref_kind == 'lab' else
                           'image-fix' if suffix == '.svg' and '/comics/' in '/' + ref else
-                          'svg-fix' if suffix == '.svg' else 'photo-fix')
-                if actual == 'image-fix' and kind == 'svg-fix':  # a comic page is an SVG too; older menus wrote svg-fix
+                          'svg-fix' if suffix == '.svg' else
+                          'image-fix' if suffix == '.webp' else 'photo-fix')
+                # Older menus wrote svg-fix for a comic page and photo-fix for a .webp illustration.
+                if actual == 'image-fix' and kind == ('photo-fix' if suffix == '.webp' else 'svg-fix'):
                     note['kind'] = kind = 'image-fix'
                 if actual != kind:
                     raise ValueError(f'註記種類和上方的圖不符（上方是 {ref}）：{_excerpt(marker)}')

@@ -51,9 +51,15 @@ python3 scripts/reviews.py apply --book '<book>' --note nX --png '<accepted.png>
 | 照片 | `photo-fix`（`.jpg`／`.png`／`.webp`） | [cc-photo](../cc-photo/SKILL.md)，照 `photo-fix`（換掉既有照片）流程 |
 | 互動實驗 | `lab-fix`（`<ck-lab src=…>`） | [ck-lab](../ck-lab/SKILL.md)，照 `lab-fix` 流程 |
 | 漫畫 | `image-fix`（`comics/pNN.svg`，旁邊有 `pNN.json`、`pNN.webp`） | 見下 |
+| 插圖 | `image-fix`（`.webp`，不在 `comics/` 下）；新增為 `image` | 見下 |
 | 新素材 | `svg`／`svg-anim`／`photo`／`lab` | 對應 skill 照它的新增流程做，用素材取代註記 |
 
 - `redraw: false` 只做局部修改，規則同上：做不到就 `fail`，不自行整張重做。
+- **插圖**（Gemini 畫的 `.webp`，`sources.json` 的 `type: illustration`）：在 Gemini（BrowserOS neo，「建立圖像」，規則同上）生成；畫面有書中角色時上傳該書的角色參考圖並貼上角色設定（試作區 `.science-pilot/<unit>/ill/` 有風格句、參考圖與先前的提示詞可沿用）。
+  - 新增（`image`）：一次可把幾張排成 2×2／3×2 組合母圖（右下格放填充畫面），裁成單張存成 `<名稱>.webp`（品質 90），用圖片與圖說取代註記，重排該章圖號。
+  - 修改（`image-fix`）：上傳目前的 `.webp` 只改註記指出的部分，做不到就 `fail`。
+  - 在 `sources.json` 記下 Gemini 對話 URL 與裁切方式（`local_patch`）。
+  - 使用者也可能把做不到的照片註記改要插圖：那時照樣用插圖取代，換掉的舊照片從 `photos_manifest.json` 刪掉並重寫 `CREDITS.md`。
 - **漫畫**：圖在 `pNN.webp`，對話框是 `scripts/build_comic.py` 依 `pNN.json` 疊上去的。
   - 只改對話框位置或尾巴：改 `pNN.json`，重跑 `python3 scripts/build_comic.py <pNN.json>`。
   - 改圖：在 Gemini（BrowserOS neo，規則同上）上傳目前的 `pNN.webp`、同資料夾的 `characters.md` 列出的人物與場景參考圖，並逐字貼上設定；換好 `pNN.webp` 後依需要調整 `pNN.json` 並重建 SVG。
