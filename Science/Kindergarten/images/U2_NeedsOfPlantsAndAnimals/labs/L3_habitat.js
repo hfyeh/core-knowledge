@@ -667,9 +667,9 @@ export function mount(root, ctx) {
     const es = envScale();
     const sway = reducedMotion ? 0 : Math.sin(t * 1.8) * 2.5;
 
-    // Shrub on left-middle back
+    // Shrub in the lower-left corner of the grass
     g.save();
-    g.translate(cssW * 0.28, cssH * 0.53);
+    g.translate(36 * es + 8, cssH - 14 * es - 6);
     g.scale(p * es, p * es);
     g.fillStyle = '#3f8a42';
     g.beginPath();
