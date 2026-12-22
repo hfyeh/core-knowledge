@@ -26,6 +26,13 @@ export function mount(root, ctx) {
     bird: ['shrubs', 'pond']
   };
 
+  const ANIMAL_FEEDBACK = {
+    butterfly: { p: [0.35, 0.50], t: '飛來囉！', c: '#d96b98' },
+    rabbit: { p: [0.28, 0.72], t: '蹦蹦跳！', c: '#c97b42' },
+    frog: { p: [0.63, 0.75], t: '呱！', c: '#2e8b57' },
+    bird: { p: [0.76, 0.39], t: '啾啾！', c: '#3578b8' }
+  };
+
   const state = {
     step: 1,
     phase: 'guess',
@@ -44,6 +51,7 @@ export function mount(root, ctx) {
     waiting: false,
     leftAway: false,
     animalP: { butterfly: 0, rabbit: 0, frog: 0, bird: 0 },
+    pendingAnimals: {},
     particles: [],
     pops: []
   };
@@ -160,26 +168,35 @@ export function mount(root, ctx) {
       const ok = satisfied(id);
       if (ok && !state.animals[id]) {
         state.animals[id] = true;
+        delete anim.pendingAnimals[id];
         newlyIn.push(id);
-      } else if (!ok && state.animals[id]) {
-        state.animals[id] = false;
+      } else if (!ok) {
+        delete anim.pendingAnimals[id];
+        if (state.animals[id]) state.animals[id] = false;
       }
     }
     state.done = Object.values(state.animals).every(Boolean);
     if (!silent && newlyIn.length > 0) {
       sfxHappy();
-      const mapText = {
-        butterfly: { p: [0.35, 0.50], t: '飛來囉！', c: '#d96b98' },
-        rabbit: { p: [0.28, 0.72], t: '蹦蹦跳！', c: '#c97b42' },
-        frog: { p: [0.63, 0.75], t: '呱！', c: '#2e8b57' },
-        bird: { p: [0.76, 0.39], t: '啾啾！', c: '#3578b8' }
-      };
       for (const id of newlyIn) {
-        const info = mapText[id];
+        const info = ANIMAL_FEEDBACK[id];
         spawnParticles(info.p[0], info.p[1], info.c, 12);
         spawnPop(info.p[0], info.p[1] - 0.1, info.t, info.c);
       }
     }
+  }
+
+  function scheduleAnimals() {
+    for (const id of Object.keys(NEEDS)) {
+      const ok = satisfied(id);
+      if (ok && !state.animals[id] && !(id in anim.pendingAnimals)) {
+        anim.pendingAnimals[id] = 1.0;
+      } else if (!ok) {
+        delete anim.pendingAnimals[id];
+        state.animals[id] = false;
+      }
+    }
+    state.done = Object.values(state.animals).every(Boolean);
   }
 
   function addFeature(kind) {
@@ -199,7 +216,7 @@ export function mount(root, ctx) {
         spawnParticles(0.75, 0.48, '#4e9a52', 14);
         spawnPop(0.75, 0.36, '沙沙～', '#2e8b57');
       }
-      recalcAnimals(false);
+      scheduleAnimals();
     }
     if (state.step === 2 && kind === 'plants') {
       state.phase = 'result';
@@ -224,6 +241,7 @@ export function mount(root, ctx) {
     anim.waiting = false;
     anim.waitTimer = 0;
     anim.leftAway = false;
+    anim.pendingAnimals = {};
 
     if (next === 1) {
       state.phase = 'guess';
@@ -256,6 +274,7 @@ export function mount(root, ctx) {
 
   function retryStep() {
     sfxClick();
+    anim.pendingAnimals = {};
     if (state.step === 3) {
       state.has = { plants: false, pond: false, shrubs: false };
       anim.plantsG = 0;
@@ -419,9 +438,9 @@ export function mount(root, ctx) {
 
   function resize() {
     const rect = stage.getBoundingClientRect();
-    const w = Math.max(280, Math.min(800, rect.width || 600));
-    const ratio = w < 520 ? 0.9 : 0.56;
-    const h = Math.max(280, Math.min(520, Math.round(w * ratio)));
+    const w = Math.max(1, Math.min(800, rect.width || 600));
+    const ratio = w < 520 ? 0.95 : 0.56;
+    const h = Math.max(240, Math.min(520, Math.round(w * ratio)));
     cssW = w;
     cssH = h;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -551,7 +570,7 @@ export function mount(root, ctx) {
   }
 
   function envScale() {
-    return Math.max(0.85, Math.min(1.45, cssW / 540));
+    return Math.max(0.7, Math.min(1.45, cssW / 540));
   }
 
   function drawPlants(p, t) {
@@ -696,7 +715,7 @@ export function mount(root, ctx) {
   }
 
   function animalScale() {
-    return Math.max(0.66, Math.min(1.06, cssW / 740));
+    return Math.max(0.46, Math.min(1.06, cssW / 740));
   }
 
   function drawIcon(kind, x, y, r) {
@@ -736,18 +755,18 @@ export function mount(root, ctx) {
     const w = ok ? Math.round(46 * s) : (missing.length === 2 ? Math.round(80 * s) : Math.round(46 * s));
     const iconR = 14 * s;
     const offsetAbove = (id === 'rabbit' ? 38 : 30) * s;
-    const bx = Math.max(6, Math.min(cssW - w - 6, x - w / 2));
-    const by = Math.max(6, Math.min(cssH - h - 6, y - h - offsetAbove));
+    const bx = Math.max(4, Math.min(cssW - w - 4, x - w / 2));
+    const by = Math.max(4, Math.min(cssH - h - 4, y - h - offsetAbove));
 
     g.fillStyle = ok ? '#e8f7ee' : '#ffffff';
     g.strokeStyle = ok ? '#2e8b57' : '#8fb1b8';
-    g.lineWidth = Math.max(2, 2.5 * s);
+    g.lineWidth = Math.max(1.8, 2.5 * s);
     roundRectPath(bx, by, w, h, h / 2);
     g.fill();
     g.stroke();
 
     // Small tail pointing toward animal
-    const tx = Math.max(bx + 10, Math.min(bx + w - 10, x));
+    const tx = Math.max(bx + 8, Math.min(bx + w - 8, x));
     g.fillStyle = ok ? '#e8f7ee' : '#ffffff';
     g.beginPath();
     g.arc(tx, by + h + 4 * s, 4.5 * s, 0, Math.PI * 2);
@@ -755,7 +774,7 @@ export function mount(root, ctx) {
 
     if (ok) {
       g.strokeStyle = '#2e8b57';
-      g.lineWidth = Math.max(3, 4.6 * s);
+      g.lineWidth = Math.max(2.6, 4.6 * s);
       g.lineCap = 'round';
       g.lineJoin = 'round';
       g.beginPath();
@@ -794,7 +813,6 @@ export function mount(root, ctx) {
     g.beginPath();
     g.ellipse(0, 0, 2.8, 9.2, 0, 0, Math.PI * 2);
     g.fill();
-    // Antennae
     g.strokeStyle = '#3b2e2a';
     g.lineWidth = 1.1;
     g.beginPath();
@@ -812,7 +830,6 @@ export function mount(root, ctx) {
     g.save();
     g.translate(x + shakeX, y + bob);
     g.scale(sc, sc);
-    // Ears
     g.fillStyle = '#f5ebe0';
     g.strokeStyle = '#8b6f5c';
     g.lineWidth = 1.6;
@@ -826,19 +843,16 @@ export function mount(root, ctx) {
     g.ellipse(-6, -19, 2.4, 6.5, -0.15, 0, Math.PI * 2);
     g.ellipse(6, -19, 2.4, 6.5, 0.15, 0, Math.PI * 2);
     g.fill();
-    // Body/head
     g.fillStyle = '#ffffff';
     g.beginPath();
     g.arc(0, 0, 15.5, 0, Math.PI * 2);
     g.fill();
     g.stroke();
-    // Cheeks
     g.fillStyle = 'rgba(242, 140, 140, 0.45)';
     g.beginPath();
     g.arc(-8.5, 3, 3.2, 0, Math.PI * 2);
     g.arc(8.5, 3, 3.2, 0, Math.PI * 2);
     g.fill();
-    // Eyes & nose
     g.fillStyle = '#2b2b2b';
     g.beginPath();
     g.arc(-5.2, -2.5, 2.3, 0, Math.PI * 2);
@@ -857,7 +871,6 @@ export function mount(root, ctx) {
     g.save();
     g.translate(x + shakeX, y + bob);
     g.scale(sc, sc);
-    // Body
     g.fillStyle = '#5bb85d';
     g.strokeStyle = '#2d6e30';
     g.lineWidth = 1.6;
@@ -865,7 +878,6 @@ export function mount(root, ctx) {
     g.ellipse(0, 2, 15.5, 11.2, 0, 0, Math.PI * 2);
     g.fill();
     g.stroke();
-    // Eyes bump
     g.fillStyle = '#5bb85d';
     g.beginPath();
     g.arc(-7, -8, 6.2, 0, Math.PI * 2);
@@ -882,7 +894,6 @@ export function mount(root, ctx) {
     g.arc(-7, -8, 1.9, 0, Math.PI * 2);
     g.arc(7, -8, 1.9, 0, Math.PI * 2);
     g.fill();
-    // Smile
     g.strokeStyle = '#2d6e30';
     g.lineWidth = 1.6;
     g.beginPath();
@@ -897,7 +908,6 @@ export function mount(root, ctx) {
     g.save();
     g.translate(x + shakeX, y + bob);
     g.scale(sc, sc);
-    // Body
     g.fillStyle = '#4fa3e0';
     g.strokeStyle = '#265c87';
     g.lineWidth = 1.6;
@@ -905,17 +915,14 @@ export function mount(root, ctx) {
     g.ellipse(0, 0, 14, 11, 0, 0, Math.PI * 2);
     g.fill();
     g.stroke();
-    // Belly
     g.fillStyle = '#bfe4ff';
     g.beginPath();
     g.ellipse(0, 4, 8, 5, 0, 0, Math.PI * 2);
     g.fill();
-    // Wing
     g.fillStyle = '#3282bd';
     g.beginPath();
     g.ellipse(-6, 1, 7, 4.5, -0.3, 0, Math.PI * 2);
     g.fill();
-    // Beak
     g.fillStyle = '#ffbe3d';
     g.beginPath();
     g.moveTo(12, -2);
@@ -923,7 +930,6 @@ export function mount(root, ctx) {
     g.lineTo(12, 4);
     g.closePath();
     g.fill();
-    // Eye
     g.fillStyle = '#1f2b36';
     g.beginPath();
     g.arc(6, -3, 2.1, 0, Math.PI * 2);
@@ -938,20 +944,22 @@ export function mount(root, ctx) {
   function drawAnimals(t) {
     const s = animalScale();
     const shake = anim.waiting && !reducedMotion ? Math.sin(anim.waitTimer * 28) * 7 : 0;
-    const awayOffset = anim.leftAway ? Math.round(18 * s) : 0;
+    const awayOffset = anim.leftAway ? Math.round(14 * s) : 0;
+    const narrow = cssW < 420;
+    const padX = Math.round(40 * s);
 
     const specs = [
-      { id: 'butterfly', out: [0.11, 0.36], inPos: [0.35, 0.50], dir: -1, draw: drawButterfly },
-      { id: 'rabbit', out: [0.12, 0.81], inPos: [0.28, 0.72], dir: -1, draw: drawRabbit },
-      { id: 'bird', out: [0.89, 0.35], inPos: [0.76, 0.40], dir: 1, draw: drawBird },
-      { id: 'frog', out: [0.88, 0.81], inPos: [0.63, 0.75], dir: 1, draw: drawFrog }
+      { id: 'butterfly', out: [narrow ? 0.16 : 0.11, 0.36], inPos: [0.35, 0.50], dir: -1, draw: drawButterfly },
+      { id: 'rabbit', out: [narrow ? 0.16 : 0.12, 0.81], inPos: [0.28, 0.72], dir: -1, draw: drawRabbit },
+      { id: 'bird', out: [narrow ? 0.84 : 0.89, 0.35], inPos: [0.76, 0.40], dir: 1, draw: drawBird },
+      { id: 'frog', out: [narrow ? 0.84 : 0.88, 0.81], inPos: [0.63, 0.75], dir: 1, draw: drawFrog }
     ];
 
     for (const sp of specs) {
       const p = anim.animalP[sp.id];
-      const ox = sp.out[0] * cssW + sp.dir * awayOffset;
+      const ox = Math.max(padX, Math.min(cssW - padX, sp.out[0] * cssW + sp.dir * awayOffset));
       const oy = sp.out[1] * cssH;
-      const ix = sp.inPos[0] * cssW;
+      const ix = Math.max(padX, Math.min(cssW - padX, sp.inPos[0] * cssW));
       const iy = sp.inPos[1] * cssH;
       const x = lerp(ox, ix, p);
       const y = lerp(oy, iy, p);
@@ -972,7 +980,8 @@ export function mount(root, ctx) {
 
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.font = '700 22px system-ui, "Noto Sans TC", sans-serif';
+    const fontSize = cssW < 400 ? 18 : 22;
+    g.font = `700 ${fontSize}px system-ui, "Noto Sans TC", sans-serif`;
     for (const pop of anim.pops) {
       const a = Math.max(0, pop.life / pop.maxLife);
       g.globalAlpha = a;
@@ -994,6 +1003,31 @@ export function mount(root, ctx) {
     anim.plantsG = lerp(anim.plantsG, state.has.plants ? 1 : 0, Math.min(1, dt * rate));
     anim.pondG = lerp(anim.pondG, state.has.pond ? 1 : 0, Math.min(1, dt * rate));
     anim.shrubsG = lerp(anim.shrubsG, state.has.shrubs ? 1 : 0, Math.min(1, dt * rate));
+
+    const pendingKeys = Object.keys(anim.pendingAnimals);
+    if (pendingKeys.length > 0) {
+      const arrived = [];
+      for (const id of pendingKeys) {
+        anim.pendingAnimals[id] -= dt;
+        if (anim.pendingAnimals[id] <= 0) {
+          delete anim.pendingAnimals[id];
+          if (satisfied(id) && !state.animals[id]) {
+            state.animals[id] = true;
+            arrived.push(id);
+          }
+        }
+      }
+      if (arrived.length > 0) {
+        state.done = Object.values(state.animals).every(Boolean);
+        sfxHappy();
+        for (const id of arrived) {
+          const info = ANIMAL_FEEDBACK[id];
+          spawnParticles(info.p[0], info.p[1], info.c, 12);
+          spawnPop(info.p[0], info.p[1] - 0.1, info.t, info.c);
+        }
+        renderUI();
+      }
+    }
 
     for (const id of Object.keys(NEEDS)) {
       const target = state.animals[id] ? 1 : 0;
