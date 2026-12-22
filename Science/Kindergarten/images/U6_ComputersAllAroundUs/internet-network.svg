@@ -1,0 +1,422 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">電腦無處不在：網際網路示意圖</title>
+  <desc id="diagram-desc">中央為微笑地球代表網際網路，四周貼紙風徽章放置桌上型電腦、筆記型電腦、平板電腦與智慧型手機，透過四條弧線連接，藍色與綠色光點以及小信封沿弧線緩慢來回傳送資訊。</desc>
+
+  <defs>
+    <radialGradient id="earth-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#69dce8" stop-opacity="0.48" />
+      <stop offset="68%" stop-color="#9fe8f0" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9fe8f0" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="ocean-grad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#76ccf2" />
+      <stop offset="55%" stop-color="#4ea7e0" />
+      <stop offset="100%" stop-color="#3586c4" />
+    </radialGradient>
+
+    <filter id="sticker-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3.5" flood-color="#5c4b34" flood-opacity="0.16" />
+    </filter>
+
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#5c4b34" flood-opacity="0.13" />
+    </filter>
+
+    <clipPath id="earth-clip">
+      <circle cx="400" cy="224" r="70" />
+    </clipPath>
+  </defs>
+
+  <style>
+    svg {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    }
+
+    .pulse-ring-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ring-pulse-a 6s ease-in-out infinite;
+    }
+
+    .pulse-ring-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ring-pulse-b 6s ease-in-out -3s infinite;
+    }
+
+    @keyframes ring-pulse-a {
+      0% { transform: scale(0.94); opacity: 0.62; }
+      50% { transform: scale(1.18); opacity: 0.08; }
+      100% { transform: scale(0.94); opacity: 0.62; }
+    }
+
+    @keyframes ring-pulse-b {
+      0% { transform: scale(0.91); opacity: 0.45; }
+      50% { transform: scale(1.15); opacity: 0.05; }
+      100% { transform: scale(0.91); opacity: 0.45; }
+    }
+
+    @keyframes travel-p1 {
+      0% { transform: translate(184px, 98px); }
+      10% { transform: translate(217px, 97px); }
+      20% { transform: translate(249px, 105px); }
+      25% { transform: translate(263px, 113px); }
+      30% { transform: translate(278px, 123px); }
+      35% { transform: translate(291px, 135px); }
+      40% { transform: translate(304px, 150px); }
+      50% { transform: translate(329px, 186px); }
+      60% { transform: translate(304px, 150px); }
+      65% { transform: translate(291px, 135px); }
+      70% { transform: translate(278px, 123px); }
+      75% { transform: translate(263px, 113px); }
+      80% { transform: translate(249px, 105px); }
+      90% { transform: translate(217px, 97px); }
+      100% { transform: translate(184px, 98px); }
+    }
+
+    @keyframes travel-p2 {
+      0% { transform: translate(616px, 98px); }
+      10% { transform: translate(583px, 97px); }
+      20% { transform: translate(551px, 105px); }
+      25% { transform: translate(537px, 113px); }
+      30% { transform: translate(522px, 123px); }
+      35% { transform: translate(509px, 135px); }
+      40% { transform: translate(496px, 150px); }
+      50% { transform: translate(471px, 186px); }
+      60% { transform: translate(496px, 150px); }
+      65% { transform: translate(509px, 135px); }
+      70% { transform: translate(522px, 123px); }
+      75% { transform: translate(537px, 113px); }
+      80% { transform: translate(551px, 105px); }
+      90% { transform: translate(583px, 97px); }
+      100% { transform: translate(616px, 98px); }
+    }
+
+    @keyframes travel-p3 {
+      0% { transform: translate(184px, 300px); }
+      10% { transform: translate(212px, 304px); }
+      20% { transform: translate(241px, 302px); }
+      25% { transform: translate(255px, 299px); }
+      30% { transform: translate(270px, 294px); }
+      35% { transform: translate(285px, 288px); }
+      40% { transform: translate(299px, 281px); }
+      50% { transform: translate(329px, 262px); }
+      60% { transform: translate(299px, 281px); }
+      65% { transform: translate(285px, 288px); }
+      70% { transform: translate(270px, 294px); }
+      75% { transform: translate(255px, 299px); }
+      80% { transform: translate(241px, 302px); }
+      90% { transform: translate(212px, 304px); }
+      100% { transform: translate(184px, 300px); }
+    }
+
+    @keyframes travel-p4 {
+      0% { transform: translate(616px, 300px); }
+      10% { transform: translate(588px, 304px); }
+      20% { transform: translate(559px, 302px); }
+      25% { transform: translate(545px, 299px); }
+      30% { transform: translate(530px, 294px); }
+      35% { transform: translate(515px, 288px); }
+      40% { transform: translate(501px, 281px); }
+      50% { transform: translate(471px, 262px); }
+      60% { transform: translate(501px, 281px); }
+      65% { transform: translate(515px, 288px); }
+      70% { transform: translate(530px, 294px); }
+      75% { transform: translate(545px, 299px); }
+      80% { transform: translate(559px, 302px); }
+      90% { transform: translate(588px, 304px); }
+      100% { transform: translate(616px, 300px); }
+    }
+
+    .p1-blue { animation: travel-p1 6s linear -0.6s infinite; }
+    .p1-env { animation: travel-p1 6s linear -1.5s infinite; }
+    .p1-green { animation: travel-p1 6s linear -3.9s infinite; }
+
+    .p2-blue { animation: travel-p2 6s linear -0.6s infinite; }
+    .p2-env { animation: travel-p2 6s linear -4.5s infinite; }
+    .p2-green { animation: travel-p2 6s linear -3.9s infinite; }
+
+    .p3-blue { animation: travel-p3 6s linear -0.6s infinite; }
+    .p3-env { animation: travel-p3 6s linear -4.5s infinite; }
+    .p3-green { animation: travel-p3 6s linear -3.9s infinite; }
+
+    .p4-blue { animation: travel-p4 6s linear -0.6s infinite; }
+    .p4-env { animation: travel-p4 6s linear -1.5s infinite; }
+    .p4-green { animation: travel-p4 6s linear -3.9s infinite; }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="460" fill="#fbf5e8" />
+  <g opacity="0.65">
+    <circle cx="32" cy="36" r="5" fill="#e8dcc5" />
+    <circle cx="242" cy="36" r="4" fill="#cce6f6" />
+    <circle cx="558" cy="36" r="4" fill="#c9ebd9" />
+    <circle cx="768" cy="36" r="5" fill="#e8dcc5" />
+    <circle cx="28" cy="232" r="4.5" fill="#f3dfc0" />
+    <circle cx="772" cy="232" r="4.5" fill="#dfd7f3" />
+    <circle cx="48" cy="434" r="5" fill="#e8dcc5" />
+    <circle cx="235" cy="436" r="4" fill="#c9ebd9" />
+    <circle cx="565" cy="436" r="4" fill="#cce6f6" />
+    <circle cx="756" cy="434" r="5" fill="#e8dcc5" />
+    <path d="M 225 60 L 228 53 L 231 60 L 238 63 L 231 66 L 228 73 L 225 66 L 218 63 Z" fill="#f2d68d" />
+    <path d="M 573 56 L 575.5 50 L 578 56 L 584 58.5 L 578 61 L 575.5 67 L 573 61 L 567 58.5 Z" fill="#9ed8f0" />
+    <path d="M 232 332 L 234.5 326 L 237 332 L 243 334.5 L 237 337 L 234.5 343 L 232 337 L 226 334.5 Z" fill="#9adcb9" />
+    <path d="M 564 334 L 566.5 328 L 569 334 L 575 336.5 L 569 339 L 566.5 345 L 564 339 L 558 336.5 Z" fill="#d0bef2" />
+  </g>
+
+  
+  <g filter="url(#soft-shadow)">
+    <rect x="302" y="13" width="196" height="36" rx="18" fill="#fffdf7" stroke="#2f7fc1" stroke-width="3" />
+    <circle cx="322" cy="31" r="4.5" fill="#2f7fc1" />
+    <circle cx="478" cy="31" r="4.5" fill="#1f9e6e" />
+    <text x="400" y="38" text-anchor="middle" font-size="19" font-weight="800" fill="#1f4969">電腦無處不在</text>
+  </g>
+
+  
+  <circle cx="400" cy="224" r="108" fill="url(#earth-glow)" />
+  <g transform="translate(400, 224)">
+    <circle class="pulse-ring-a" cx="0" cy="0" r="90" fill="none" stroke="#2f7fc1" stroke-width="2.5" stroke-dasharray="9 8" opacity="0.48" />
+    <circle class="pulse-ring-b" cx="0" cy="0" r="99" fill="none" stroke="#1f9e6e" stroke-width="2.2" opacity="0.32" />
+  </g>
+
+  
+  <g fill="none" stroke-linecap="round">
+    
+    <path d="M 184 98 Q 270 84 329 186" stroke="#ffffff" stroke-width="11" opacity="0.92" />
+    <path d="M 184 98 Q 270 84 329 186" stroke="#bfe0f5" stroke-width="5.5" />
+    <path d="M 184 98 Q 270 84 329 186" stroke="#2f7fc1" stroke-width="2" stroke-dasharray="6 8" opacity="0.65" />
+
+    
+    <path d="M 616 98 Q 530 84 471 186" stroke="#ffffff" stroke-width="11" opacity="0.92" />
+    <path d="M 616 98 Q 530 84 471 186" stroke="#b9e6d2" stroke-width="5.5" />
+    <path d="M 616 98 Q 530 84 471 186" stroke="#1f9e6e" stroke-width="2" stroke-dasharray="6 8" opacity="0.65" />
+
+    
+    <path d="M 184 300 Q 254 316 329 262" stroke="#ffffff" stroke-width="11" opacity="0.92" />
+    <path d="M 184 300 Q 254 316 329 262" stroke="#b9e6d2" stroke-width="5.5" />
+    <path d="M 184 300 Q 254 316 329 262" stroke="#1f9e6e" stroke-width="2" stroke-dasharray="6 8" opacity="0.65" />
+
+    
+    <path d="M 616 300 Q 546 316 471 262" stroke="#ffffff" stroke-width="11" opacity="0.92" />
+    <path d="M 616 300 Q 546 316 471 262" stroke="#bfe0f5" stroke-width="5.5" />
+    <path d="M 616 300 Q 546 316 471 262" stroke="#2f7fc1" stroke-width="2" stroke-dasharray="6 8" opacity="0.65" />
+  </g>
+
+  
+  
+  <g class="p1-blue" transform="translate(217, 97)">
+    <circle cx="0" cy="0" r="10.5" fill="#2f7fc1" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#2f7fc1" stroke="#ffffff" stroke-width="2" />
+  </g>
+  <g class="p1-env" transform="translate(263, 113)" filter="url(#soft-shadow)">
+    <rect x="-11.5" y="-8.5" width="23" height="17" rx="3.5" fill="#fffdf8" stroke="#2f7fc1" stroke-width="2.2" />
+    <path d="M -10 -6 L 0 2 L 10 -6" fill="none" stroke="#2f7fc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="0" cy="2" r="2.1" fill="#f39b4f" />
+  </g>
+  <g class="p1-green" transform="translate(291, 135)">
+    <circle cx="0" cy="0" r="10.5" fill="#1f9e6e" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  
+  <g class="p2-blue" transform="translate(583, 97)">
+    <circle cx="0" cy="0" r="10.5" fill="#2f7fc1" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#2f7fc1" stroke="#ffffff" stroke-width="2" />
+  </g>
+  <g class="p2-env" transform="translate(537, 113)" filter="url(#soft-shadow)">
+    <rect x="-11.5" y="-8.5" width="23" height="17" rx="3.5" fill="#fffdf8" stroke="#1f9e6e" stroke-width="2.2" />
+    <path d="M -10 -6 L 0 2 L 10 -6" fill="none" stroke="#1f9e6e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="0" cy="2" r="2.1" fill="#f39b4f" />
+  </g>
+  <g class="p2-green" transform="translate(509, 135)">
+    <circle cx="0" cy="0" r="10.5" fill="#1f9e6e" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  
+  <g class="p3-blue" transform="translate(212, 304)">
+    <circle cx="0" cy="0" r="10.5" fill="#2f7fc1" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#2f7fc1" stroke="#ffffff" stroke-width="2" />
+  </g>
+  <g class="p3-env" transform="translate(255, 299)" filter="url(#soft-shadow)">
+    <rect x="-11.5" y="-8.5" width="23" height="17" rx="3.5" fill="#fffdf8" stroke="#1f9e6e" stroke-width="2.2" />
+    <path d="M -10 -6 L 0 2 L 10 -6" fill="none" stroke="#1f9e6e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="0" cy="2" r="2.1" fill="#f39b4f" />
+  </g>
+  <g class="p3-green" transform="translate(285, 288)">
+    <circle cx="0" cy="0" r="10.5" fill="#1f9e6e" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  
+  <g class="p4-blue" transform="translate(588, 304)">
+    <circle cx="0" cy="0" r="10.5" fill="#2f7fc1" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#2f7fc1" stroke="#ffffff" stroke-width="2" />
+  </g>
+  <g class="p4-env" transform="translate(545, 299)" filter="url(#soft-shadow)">
+    <rect x="-11.5" y="-8.5" width="23" height="17" rx="3.5" fill="#fffdf8" stroke="#2f7fc1" stroke-width="2.2" />
+    <path d="M -10 -6 L 0 2 L 10 -6" fill="none" stroke="#2f7fc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="0" cy="2" r="2.1" fill="#f39b4f" />
+  </g>
+  <g class="p4-green" transform="translate(515, 288)">
+    <circle cx="0" cy="0" r="10.5" fill="#1f9e6e" opacity="0.28" />
+    <circle cx="0" cy="0" r="6" fill="#1f9e6e" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  
+  <g filter="url(#sticker-shadow)">
+    <circle cx="400" cy="224" r="80" fill="#ffffff" />
+  </g>
+  <circle cx="400" cy="224" r="72" fill="url(#ocean-grad)" />
+  <g clip-path="url(#earth-clip)">
+    
+    <path d="M 326 164 C 344 152 372 152 376 168 C 380 183 364 190 364 202 C 364 214 342 216 330 202 C 320 190 318 176 326 164 Z" fill="#64c786" />
+    <path d="M 340 168 C 348 162 362 162 364 170 C 366 177 355 182 346 180 C 338 178 334 172 340 168 Z" fill="#89dca3" opacity="0.7" />
+    <path d="M 426 160 C 446 156 472 168 476 196 C 480 220 468 242 454 244 C 440 246 436 226 428 214 C 418 198 410 164 426 160 Z" fill="#5fc080" />
+    <path d="M 434 172 C 448 168 462 178 462 192 C 462 204 446 202 438 192 C 430 184 426 176 434 172 Z" fill="#86dba0" opacity="0.65" />
+    <path d="M 332 246 C 346 242 364 252 368 268 C 372 284 358 298 340 294 C 324 290 318 252 332 246 Z" fill="#6bc98a" />
+    <path d="M 426 266 C 440 258 464 264 468 278 C 470 292 446 300 430 294 C 418 290 416 272 426 266 Z" fill="#73d091" />
+    
+    <path d="M 380 176 Q 388 168 398 174 Q 408 172 410 180 Q 410 185 402 185 L 382 185 Q 375 184 380 176 Z" fill="#ffffff" opacity="0.72" />
+    <path d="M 346 172 A 54 54 0 0 1 392 156" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.28" />
+    
+    <ellipse cx="383" cy="221" rx="4.2" ry="5.2" fill="#233b50" />
+    <circle cx="381.6" cy="219.2" r="1.6" fill="#ffffff" />
+    <ellipse cx="417" cy="221" rx="4.2" ry="5.2" fill="#233b50" />
+    <circle cx="415.6" cy="219.2" r="1.6" fill="#ffffff" />
+    <ellipse cx="368" cy="233" rx="7.5" ry="4.2" fill="#ff9e9e" opacity="0.62" />
+    <ellipse cx="432" cy="233" rx="7.5" ry="4.2" fill="#ff9e9e" opacity="0.62" />
+    <path d="M 389 233 Q 400 244 411 233" fill="none" stroke="#233b50" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+  <circle cx="400" cy="224" r="72" fill="none" stroke="#2c4157" stroke-width="3.5" />
+
+  
+  <circle cx="329" cy="186" r="6" fill="#2f7fc1" stroke="#ffffff" stroke-width="2.5" />
+  <circle cx="471" cy="186" r="6" fill="#1f9e6e" stroke="#ffffff" stroke-width="2.5" />
+  <circle cx="329" cy="262" r="6" fill="#1f9e6e" stroke="#ffffff" stroke-width="2.5" />
+  <circle cx="471" cy="262" r="6" fill="#2f7fc1" stroke="#ffffff" stroke-width="2.5" />
+
+  
+  <g filter="url(#soft-shadow)">
+    <rect x="280" y="316" width="240" height="50" rx="25" fill="#fffdf7" stroke="#2f7fc1" stroke-width="3.5" />
+    <text x="400" y="339" text-anchor="middle" font-size="20" font-weight="800" fill="#184f6e">網際網路</text>
+    <text x="400" y="358" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f9e6e">（Internet）</text>
+  </g>
+
+  
+  <g filter="url(#sticker-shadow)">
+    <rect x="60" y="48" width="124" height="94" rx="24" fill="#e7f3fc" stroke="#ffffff" stroke-width="8" />
+  </g>
+  <rect x="60" y="48" width="124" height="94" rx="24" fill="none" stroke="#8fc0e6" stroke-width="2.5" />
+  <circle cx="184" cy="98" r="5.5" fill="#2f7fc1" stroke="#ffffff" stroke-width="2.2" />
+  <g>
+    
+    <rect x="78" y="57" width="88" height="53" rx="8" fill="#4f8cc4" stroke="#2c4157" stroke-width="2.8" />
+    <rect x="84" y="63" width="76" height="40" rx="4" fill="#d8f1ff" />
+    <circle cx="99" cy="76" r="6" fill="#ffd26a" />
+    <path d="M 85 102 L 106 84 L 123 98 L 138 86 L 159 102 Z" fill="#77d195" opacity="0.88" />
+    <path d="M 89 67 L 101 67" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+    <circle cx="122" cy="106.5" r="1.8" fill="#ffffff" />
+    
+    <rect x="114" y="110" width="16" height="11" fill="#8da8be" stroke="#2c4157" stroke-width="2.5" />
+    <rect x="100" y="119" width="44" height="6.5" rx="3.2" fill="#6f91ae" stroke="#2c4157" stroke-width="2.5" />
+    
+    <rect x="78" y="128" width="68" height="8.5" rx="3" fill="#ffffff" stroke="#2c4157" stroke-width="2.2" />
+    <path d="M 84 132.2 L 91 132.2 M 95 132.2 L 102 132.2 M 106 132.2 L 124 132.2 M 128 132.2 L 139 132.2" stroke="#6d869c" stroke-width="2" stroke-linecap="round" />
+    <rect x="153" y="125" width="14" height="12" rx="6" fill="#ffd38a" stroke="#2c4157" stroke-width="2.2" />
+    <line x1="160" y1="126.5" x2="160" y2="131" stroke="#2c4157" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+  <g filter="url(#soft-shadow)">
+    <rect x="39" y="156" width="166" height="50" rx="22" fill="#fffdf7" stroke="#8fc0e6" stroke-width="3" />
+    <text x="122" y="179" text-anchor="middle" font-size="19" font-weight="800" fill="#233749">桌上型電腦</text>
+    <text x="122" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#3a719e">（Desktop）</text>
+  </g>
+
+  
+  <g filter="url(#sticker-shadow)">
+    <rect x="616" y="48" width="124" height="94" rx="24" fill="#e6f7ef" stroke="#ffffff" stroke-width="8" />
+  </g>
+  <rect x="616" y="48" width="124" height="94" rx="24" fill="none" stroke="#8cd1b2" stroke-width="2.5" />
+  <circle cx="616" cy="98" r="5.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="2.2" />
+  <g>
+    
+    <rect x="638" y="57" width="80" height="54" rx="8" fill="#3ba87c" stroke="#2c4157" stroke-width="2.8" />
+    <circle cx="678" cy="60.8" r="1.4" fill="#e6fff4" />
+    <rect x="644" y="64" width="68" height="41" rx="4" fill="#e6fff4" />
+    <rect x="650" y="70" width="32" height="10" rx="4" fill="#76ccf2" />
+    <rect x="674" y="84" width="32" height="10" rx="4" fill="#f9c26b" />
+    <circle cx="696" cy="75" r="4.5" fill="#ff9e9e" />
+    <rect x="650" y="85" width="18" height="14" rx="3" fill="#b9e6d2" />
+    
+    <path d="M 632 111 L 724 111 L 731 127 Q 732 133 725 133 L 631 133 Q 624 133 625 127 Z" fill="#e8f5ee" stroke="#2c4157" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M 639 117 L 717 117 M 636 122 L 720 122" stroke="#6aa68c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4" />
+    <rect x="668" y="126.5" width="20" height="3.8" rx="1.8" fill="#b2d8c5" />
+  </g>
+  <g filter="url(#soft-shadow)">
+    <rect x="595" y="156" width="166" height="50" rx="22" fill="#fffdf7" stroke="#8cd1b2" stroke-width="3" />
+    <text x="678" y="179" text-anchor="middle" font-size="19" font-weight="800" fill="#233749">筆記型電腦</text>
+    <text x="678" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#287a58">（Laptop）</text>
+  </g>
+
+  
+  <g filter="url(#sticker-shadow)">
+    <rect x="60" y="256" width="124" height="94" rx="24" fill="#fff2e2" stroke="#ffffff" stroke-width="8" />
+  </g>
+  <rect x="60" y="256" width="124" height="94" rx="24" fill="none" stroke="#eeb97d" stroke-width="2.5" />
+  <circle cx="184" cy="300" r="5.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="2.2" />
+  <g transform="translate(122, 303) rotate(-3)">
+    <rect x="-46" y="-33" width="92" height="66" rx="11" fill="#f39b4f" stroke="#2c4157" stroke-width="2.8" />
+    <rect x="-37" y="-26" width="69" height="52" rx="5" fill="#fffdf6" />
+    <circle cx="-41.5" cy="0" r="1.5" fill="#2c4157" />
+    <circle cx="39" cy="0" r="3.8" fill="#fff5e6" stroke="#2c4157" stroke-width="2" />
+    
+    <rect x="-30" y="-19" width="16" height="16" rx="4" fill="#5daee8" />
+    <rect x="-10" y="-19" width="16" height="16" rx="4" fill="#5fc88a" />
+    <rect x="10" y="-19" width="16" height="16" rx="4" fill="#ff9d94" />
+    <rect x="-30" y="2" width="16" height="16" rx="4" fill="#ffd26a" />
+    <rect x="-10" y="2" width="16" height="16" rx="4" fill="#a88fe6" />
+    <rect x="10" y="2" width="16" height="16" rx="4" fill="#7bd3e8" />
+    <circle cx="-22" cy="-11" r="3.5" fill="#ffffff" opacity="0.82" />
+    <circle cx="18" cy="10" r="3.5" fill="#ffffff" opacity="0.82" />
+  </g>
+  <g filter="url(#soft-shadow)">
+    <rect x="39" y="364" width="166" height="50" rx="22" fill="#fffdf7" stroke="#eeb97d" stroke-width="3" />
+    <text x="122" y="387" text-anchor="middle" font-size="19" font-weight="800" fill="#233749">平板電腦</text>
+    <text x="122" y="406" text-anchor="middle" font-size="13" font-weight="700" fill="#a3682e">（Tablet）</text>
+  </g>
+
+  
+  <g filter="url(#sticker-shadow)">
+    <rect x="616" y="256" width="124" height="94" rx="24" fill="#f1ecfc" stroke="#ffffff" stroke-width="8" />
+  </g>
+  <rect x="616" y="256" width="124" height="94" rx="24" fill="none" stroke="#bda7e8" stroke-width="2.5" />
+  <circle cx="616" cy="300" r="5.5" fill="#2f7fc1" stroke="#ffffff" stroke-width="2.2" />
+  <g transform="translate(678, 303) rotate(4)">
+    <rect x="-24" y="-38" width="48" height="76" rx="10" fill="#7c63c9" stroke="#2c4157" stroke-width="2.8" />
+    <rect x="-19" y="-29" width="38" height="57" rx="5" fill="#f5f2ff" />
+    <rect x="-6.5" y="-34" width="13" height="2.6" rx="1.3" fill="#e6defc" />
+    <rect x="-8" y="31.2" width="16" height="3" rx="1.5" fill="#e6defc" />
+    
+    <rect x="-14" y="-22" width="22" height="11" rx="4" fill="#5daee8" />
+    <rect x="-8" y="-6" width="22" height="11" rx="4" fill="#5fc88a" />
+    <rect x="-14" y="10" width="28" height="12" rx="4" fill="#ffd26a" />
+    <circle cx="-8" cy="16" r="3" fill="#ff8f8f" />
+    <path d="M -1 16 L 9 16" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+  <g filter="url(#soft-shadow)">
+    <rect x="589" y="364" width="178" height="50" rx="22" fill="#fffdf7" stroke="#bda7e8" stroke-width="3" />
+    <text x="678" y="387" text-anchor="middle" font-size="19" font-weight="800" fill="#233749">智慧型手機</text>
+    <text x="678" y="406" text-anchor="middle" font-size="13" font-weight="700" fill="#634c99">（Smartphone）</text>
+  </g>
+
+  
+  <g filter="url(#soft-shadow)">
+    <rect x="265" y="396" width="270" height="34" rx="17" fill="#fffdf7" stroke="#d8ccb4" stroke-width="2" />
+    <circle cx="309" cy="413" r="5.5" fill="#2f7fc1" />
+    <circle cx="326" cy="413" r="5.5" fill="#1f9e6e" />
+    <rect x="340" y="406.5" width="18" height="13" rx="2.5" fill="#fffdf8" stroke="#2f7fc1" stroke-width="1.8" />
+    <path d="M 341.5 408 L 349 414 L 356.5 408" fill="none" stroke="#2f7fc1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="365" y="418" text-anchor="start" font-size="14" font-weight="700" fill="#3f5568">正在分享的資訊光點</text>
+  </g>
+</svg>

@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="桌上型電腦四個看得見的主要組件圖解：螢幕、喇叭、鍵盤、滑鼠">
+  <defs>
+    <linearGradient id="desk-top-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3d9b1" />
+      <stop offset="100%" stop-color="#e8c38c" />
+    </linearGradient>
+    <linearGradient id="desk-lip-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dab076" />
+      <stop offset="100%" stop-color="#c9985a" />
+    </linearGradient>
+    <clipPath id="desk-top-clip">
+      <path d="M 76 264 L 724 264 Q 742 264 748 282 L 774 378 Q 778 394 760 394 L 40 394 Q 22 394 26 378 L 52 282 Q 58 264 76 264 Z" />
+    </clipPath>
+    <clipPath id="monitor-bezel-clip">
+      <rect x="266" y="98" width="268" height="162" rx="18" />
+    </clipPath>
+    <clipPath id="screen-clip">
+      <rect x="284" y="114" width="232" height="114" rx="8" />
+    </clipPath>
+    <clipPath id="mouse-clip">
+      <path d="M 609 317 C 628 317 636 329 637 346 C 638 364 627 375 609 375 C 591 375 580 364 581 346 C 582 329 590 317 609 317 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="480" fill="#fbf5e8" />
+
+  
+  <g fill="#ebdcb9" opacity="0.75">
+    <circle cx="52" cy="38" r="5" />
+    <circle cx="72" cy="52" r="3" />
+    <circle cx="746" cy="38" r="5" />
+    <circle cx="726" cy="52" r="3" />
+    <circle cx="46" cy="186" r="4" />
+    <circle cx="754" cy="186" r="4" />
+  </g>
+
+  
+  <g id="desk">
+    
+    <ellipse cx="400" cy="412" rx="356" ry="9" fill="#e5d6bd" opacity="0.65" />
+    
+    <path d="M 25 384 L 775 384 L 775 396 Q 775 410 758 410 L 42 410 Q 25 410 25 396 Z" fill="url(#desk-lip-grad)" stroke="#6c4e32" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 76 264 L 724 264 Q 742 264 748 282 L 774 378 Q 778 394 760 394 L 40 394 Q 22 394 26 378 L 52 282 Q 58 264 76 264 Z" fill="url(#desk-top-grad)" stroke="#6c4e32" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <g clip-path="url(#desk-top-clip)" fill="none" stroke="#cfa265" stroke-width="2.5" stroke-linecap="round" opacity="0.45">
+      <path d="M 60 286 Q 160 280 260 288" />
+      <path d="M 540 284 Q 650 292 738 284" />
+      <path d="M 48 334 Q 112 328 176 336" />
+      <path d="M 698 340 Q 736 336 764 342" />
+      <path d="M 74 374 Q 140 370 184 376" />
+      <path d="M 694 376 Q 732 372 758 378" />
+    </g>
+    
+    <path d="M 48 389 L 752 389" stroke="#f9e6c6" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+  </g>
+
+  
+  <g fill="#c99f67" opacity="0.42">
+    <ellipse cx="164" cy="296" rx="46" ry="7" />
+    <ellipse cx="636" cy="296" rx="46" ry="7" />
+    <ellipse cx="400" cy="296" rx="68" ry="6.5" />
+    <path d="M 206 383 L 494 383 Q 508 383 506 376 L 502 368 L 198 368 L 194 376 Q 192 383 206 383 Z" />
+    <path d="M 542 385 L 678 385 Q 690 385 688 377 L 680 322 L 538 322 L 530 377 Q 528 385 542 385 Z" />
+  </g>
+
+  
+  <g fill="none" stroke="#7d7269" stroke-width="3.2" stroke-linecap="round">
+    <path d="M 350 312 L 350 292" />
+    <path d="M 609 318 C 609 300 582 300 562 293 C 544 286 534 277 526 268" />
+  </g>
+
+  
+  <g id="speaker-left">
+    
+    <rect x="122" y="162" width="84" height="132" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" />
+    
+    <rect x="122" y="162" width="84" height="132" rx="18" fill="#f5b06d" stroke="#3e332c" stroke-width="3.5" />
+    
+    <rect x="131" y="171" width="66" height="114" rx="12" fill="#ffe0bc" stroke="#c87b39" stroke-width="2" />
+    
+    <rect x="127" y="182" width="4" height="32" rx="2" fill="#fff4e3" opacity="0.65" />
+    
+    <circle cx="164" cy="198" r="13" fill="#fff6e8" stroke="#3e332c" stroke-width="2.5" />
+    <circle cx="164" cy="198" r="9.5" fill="#5b4c41" />
+    <circle cx="164" cy="198" r="4" fill="#827063" />
+    <circle cx="161" cy="195" r="1.6" fill="#ffffff" opacity="0.7" />
+    
+    <circle cx="164" cy="248" r="25" fill="#fff6e8" stroke="#3e332c" stroke-width="2.5" />
+    <circle cx="164" cy="248" r="20.5" fill="#7c6c5f" />
+    <circle cx="164" cy="248" r="16.5" fill="#493d35" />
+    <circle cx="164" cy="248" r="7.5" fill="#746357" stroke="#3e332c" stroke-width="1.5" />
+    <path d="M 159 245 Q 162 241 167 244" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    
+    <circle cx="187" cy="276" r="3" fill="#6fcf8b" stroke="#3e332c" stroke-width="1.3" />
+    
+    <g fill="none" stroke="#e48c40" stroke-width="3" stroke-linecap="round">
+      <path d="M 110 202 Q 102 214 110 226" />
+      <path d="M 101 195 Q 89 214 101 233" />
+    </g>
+  </g>
+
+  
+  <g id="speaker-right">
+    
+    <rect x="594" y="162" width="84" height="132" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" />
+    
+    <rect x="594" y="162" width="84" height="132" rx="18" fill="#f5b06d" stroke="#3e332c" stroke-width="3.5" />
+    
+    <rect x="603" y="171" width="66" height="114" rx="12" fill="#ffe0bc" stroke="#c87b39" stroke-width="2" />
+    
+    <rect x="599" y="182" width="4" height="32" rx="2" fill="#fff4e3" opacity="0.65" />
+    
+    <circle cx="636" cy="198" r="13" fill="#fff6e8" stroke="#3e332c" stroke-width="2.5" />
+    <circle cx="636" cy="198" r="9.5" fill="#5b4c41" />
+    <circle cx="636" cy="198" r="4" fill="#827063" />
+    <circle cx="633" cy="195" r="1.6" fill="#ffffff" opacity="0.7" />
+    
+    <circle cx="636" cy="248" r="25" fill="#fff6e8" stroke="#3e332c" stroke-width="2.5" />
+    <circle cx="636" cy="248" r="20.5" fill="#7c6c5f" />
+    <circle cx="636" cy="248" r="16.5" fill="#493d35" />
+    <circle cx="636" cy="248" r="7.5" fill="#746357" stroke="#3e332c" stroke-width="1.5" />
+    <path d="M 631 245 Q 634 241 639 244" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    
+    <circle cx="613" cy="276" r="3" fill="#6fcf8b" stroke="#3e332c" stroke-width="1.3" />
+    
+    <g fill="none" stroke="#e48c40" stroke-width="3" stroke-linecap="round">
+      <path d="M 690 202 Q 698 214 690 226" />
+      <path d="M 699 195 Q 711 214 699 233" />
+    </g>
+  </g>
+
+  
+  <g id="monitor">
+    
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round">
+      <rect x="266" y="98" width="268" height="162" rx="18" />
+      <rect x="378" y="256" width="44" height="26" />
+      <rect x="338" y="276" width="124" height="18" rx="9" />
+    </g>
+    
+    <rect x="378" y="256" width="44" height="26" fill="#9eccdf" stroke="#3e332c" stroke-width="3.5" />
+    <rect x="338" y="276" width="124" height="18" rx="9" fill="#82bedd" stroke="#3e332c" stroke-width="3.5" />
+    <rect x="352" y="279" width="96" height="5" rx="2.5" fill="#bce2f4" opacity="0.7" />
+    
+    <rect x="266" y="98" width="268" height="162" rx="18" fill="#82bedd" />
+    
+    <g clip-path="url(#monitor-bezel-clip)">
+      <rect x="264" y="236" width="272" height="26" fill="#eef6fb" />
+      <line x1="264" y1="236" x2="536" y2="236" stroke="#3e332c" stroke-width="2.5" />
+      <path d="M 270 105 L 530 105" stroke="#bfe3f5" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+    </g>
+    <rect x="266" y="98" width="268" height="162" rx="18" fill="none" stroke="#3e332c" stroke-width="3.5" />
+    
+    <circle cx="400" cy="248" r="4" fill="#6fcf8b" stroke="#3e332c" stroke-width="1.8" />
+    <circle cx="504" cy="248" r="3" fill="#b4cad6" />
+
+    
+    <g clip-path="url(#screen-clip)">
+      
+      <rect x="284" y="114" width="232" height="114" fill="#cceeff" />
+      
+      <g fill="#ffffff">
+        <circle cx="378" cy="140" r="8.5" />
+        <circle cx="389" cy="135" r="10.5" />
+        <circle cx="400" cy="140" r="8" />
+        <rect x="378" y="139" width="22" height="9.5" />
+      </g>
+      
+      <g id="screen-sun">
+        <g stroke="#f5a623" stroke-width="4.2" stroke-linecap="round">
+          <line x1="332" y1="124" x2="332" y2="131" />
+          <line x1="332" y1="177" x2="332" y2="184" />
+          <line x1="302" y1="154" x2="309" y2="154" />
+          <line x1="355" y1="154" x2="362" y2="154" />
+          <line x1="311" y1="133" x2="316" y2="138" />
+          <line x1="348" y1="170" x2="353" y2="175" />
+          <line x1="353" y1="133" x2="348" y2="138" />
+          <line x1="316" y1="170" x2="311" y2="175" />
+        </g>
+        <circle cx="332" cy="154" r="18" fill="#ffd659" stroke="#e08e1b" stroke-width="2.5" />
+        <circle cx="326" cy="152" r="2" fill="#5b4024" />
+        <circle cx="338" cy="152" r="2" fill="#5b4024" />
+        <circle cx="322" cy="157" r="2.6" fill="#ff9e8a" opacity="0.65" />
+        <circle cx="342" cy="157" r="2.6" fill="#ff9e8a" opacity="0.65" />
+        <path d="M 328 158 Q 332 162 336 158" fill="none" stroke="#5b4024" stroke-width="2" stroke-linecap="round" />
+      </g>
+      
+      <path d="M 280 206 Q 345 194 405 205 T 520 200 L 520 232 L 280 232 Z" fill="#92d486" stroke="#54914c" stroke-width="2" />
+      
+      <g>
+        <circle cx="318" cy="214" r="3" fill="#ff9494" />
+        <circle cx="318" cy="214" r="1.2" fill="#ffe66d" />
+        <circle cx="352" cy="213" r="3" fill="#ffd95a" />
+        <circle cx="352" cy="213" r="1.2" fill="#ffffff" />
+      </g>
+      
+      <circle cx="404" cy="208" r="9.5" fill="#6db863" stroke="#457d3e" stroke-width="1.8" />
+      <circle cx="400" cy="205" r="2.5" fill="#9ce08f" opacity="0.7" />
+      
+      <g id="screen-house">
+        
+        <rect x="470" y="144" width="14" height="24" rx="2" fill="#d97260" stroke="#4a3930" stroke-width="2.4" />
+        
+        <rect x="416" y="176" width="74" height="44" rx="3" fill="#fff5df" stroke="#4a3930" stroke-width="2.5" />
+        
+        <path d="M 404 179 L 453 141 L 502 179 Z" fill="#ee7a66" stroke="#4a3930" stroke-width="2.8" stroke-linejoin="round" />
+        
+        <path d="M 442 220 L 442 199 Q 453 190 464 199 L 464 220 Z" fill="#d49963" stroke="#4a3930" stroke-width="2.2" />
+        <circle cx="459" cy="209" r="2" fill="#ffd95a" />
+        
+        <rect x="422" y="185" width="15" height="15" rx="2" fill="#b8e8fc" stroke="#4a3930" stroke-width="2" />
+        <line x1="429.5" y1="185" x2="429.5" y2="200" stroke="#4a3930" stroke-width="1.4" />
+        <line x1="422" y1="192.5" x2="437" y2="192.5" stroke="#4a3930" stroke-width="1.4" />
+        <rect x="469" y="185" width="15" height="15" rx="2" fill="#b8e8fc" stroke="#4a3930" stroke-width="2" />
+        <line x1="476.5" y1="185" x2="476.5" y2="200" stroke="#4a3930" stroke-width="1.4" />
+        <line x1="469" y1="192.5" x2="484" y2="192.5" stroke="#4a3930" stroke-width="1.4" />
+      </g>
+      
+      <polygon points="292,114 330,114 284,186 284,148" fill="#ffffff" opacity="0.26" />
+    </g>
+    
+    <rect x="284" y="114" width="232" height="114" rx="8" fill="none" stroke="#3e332c" stroke-width="3" />
+  </g>
+
+  
+  <g id="keyboard">
+    
+    <path d="M 222 310 L 478 310 Q 489 310 492 320 L 503 368 L 503 374 Q 503 383 493 383 L 207 383 Q 197 383 197 374 L 197 368 L 208 320 Q 211 310 222 310 Z" fill="#ffffff" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" />
+    
+    <path d="M 197 364 L 503 364 L 503 374 Q 503 383 493 383 L 207 383 Q 197 383 197 374 Z" fill="#6da984" stroke="#3e332c" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 222 310 L 478 310 Q 489 310 492 320 L 502 364 Q 504 374 494 374 L 206 374 Q 196 374 198 364 L 208 320 Q 211 310 222 310 Z" fill="#8ec9a4" stroke="#3e332c" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <g fill="#fffdf6" stroke="#4f8866" stroke-width="1.6">
+      
+      <rect x="222" y="316" width="22" height="9.5" rx="3" />
+      <rect x="248" y="316" width="22" height="9.5" rx="3" />
+      <rect x="274" y="316" width="22" height="9.5" rx="3" />
+      <rect x="300" y="316" width="22" height="9.5" rx="3" />
+      <rect x="326" y="316" width="22" height="9.5" rx="3" />
+      <rect x="352" y="316" width="22" height="9.5" rx="3" />
+      <rect x="378" y="316" width="22" height="9.5" rx="3" />
+      <rect x="404" y="316" width="22" height="9.5" rx="3" />
+      <rect x="430" y="316" width="22" height="9.5" rx="3" />
+      <rect x="456" y="316" width="22" height="9.5" rx="3" />
+      
+      <rect x="217" y="330" width="23" height="10" rx="3" />
+      <rect x="244" y="330" width="23" height="10" rx="3" />
+      <rect x="271" y="330" width="23" height="10" rx="3" />
+      <rect x="298" y="330" width="23" height="10" rx="3" />
+      <rect x="325" y="330" width="23" height="10" rx="3" />
+      <rect x="352" y="330" width="23" height="10" rx="3" />
+      <rect x="379" y="330" width="23" height="10" rx="3" />
+      <rect x="406" y="330" width="23" height="10" rx="3" />
+      <rect x="433" y="330" width="23" height="10" rx="3" />
+      <rect x="460" y="330" width="23" height="10" rx="3" />
+      
+      <rect x="212" y="344" width="28" height="10.5" rx="3" fill="#e1f4e8" />
+      <rect x="244" y="344" width="23" height="10.5" rx="3" />
+      <rect x="271" y="344" width="23" height="10.5" rx="3" />
+      <rect x="298" y="344" width="23" height="10.5" rx="3" />
+      <rect x="325" y="344" width="23" height="10.5" rx="3" />
+      <rect x="352" y="344" width="23" height="10.5" rx="3" />
+      <rect x="379" y="344" width="23" height="10.5" rx="3" />
+      <rect x="406" y="344" width="23" height="10.5" rx="3" />
+      <rect x="433" y="344" width="23" height="10.5" rx="3" />
+      <rect x="460" y="344" width="28" height="10.5" rx="3" fill="#e1f4e8" />
+      
+      <rect x="208" y="358.5" width="26" height="10.5" rx="3" fill="#e1f4e8" />
+      <rect x="238" y="358.5" width="24" height="10.5" rx="3" />
+      <rect x="266" y="358.5" width="24" height="10.5" rx="3" />
+      <rect x="294" y="358.5" width="112" height="10.5" rx="3.5" fill="#f1fbf4" />
+      <rect x="410" y="358.5" width="24" height="10.5" rx="3" />
+      <rect x="438" y="358.5" width="24" height="10.5" rx="3" />
+      <rect x="466" y="358.5" width="26" height="10.5" rx="3" fill="#e1f4e8" />
+    </g>
+  </g>
+
+  
+  <g id="mouse-area">
+    
+    <path d="M 550 309 L 668 309 Q 678 309 680 319 L 686 373 Q 688 383 676 383 L 542 383 Q 530 383 532 373 L 538 319 Q 540 309 550 309 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
+    
+    <path d="M 550 309 L 668 309 Q 678 309 680 319 L 686 373 Q 688 383 676 383 L 542 383 Q 530 383 532 373 L 538 319 Q 540 309 550 309 Z" fill="#d5d2ec" stroke="#3e332c" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 553 316 L 665 316 Q 671 316 673 322 L 678 369 Q 679 376 671 376 L 547 376 Q 539 376 540 369 L 545 322 Q 547 316 553 316 Z" fill="none" stroke="#aaa4cb" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" />
+
+    
+    <ellipse cx="611" cy="349" rx="28" ry="27" fill="#a5a0c4" opacity="0.52" />
+    
+    <path d="M 609 317 C 628 317 636 329 637 346 C 638 364 627 375 609 375 C 591 375 580 364 581 346 C 582 329 590 317 609 317 Z" fill="#ffffff" stroke="#ffffff" stroke-width="7" />
+    
+    <path d="M 609 317 C 628 317 636 329 637 346 C 638 364 627 375 609 375 C 591 375 580 364 581 346 C 582 329 590 317 609 317 Z" fill="#f39ca8" />
+    
+    <g clip-path="url(#mouse-clip)">
+      <path d="M 578 314 L 640 314 L 640 341 Q 609 345 578 341 Z" fill="#ffd0d6" />
+      <path d="M 578 341 Q 609 345 640 341" fill="none" stroke="#3e332c" stroke-width="2.5" />
+      <line x1="609" y1="316" x2="609" y2="343" stroke="#3e332c" stroke-width="2.5" />
+      <path d="M 591 356 Q 593 365 601 368" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.58" />
+    </g>
+    
+    <path d="M 609 317 C 628 317 636 329 637 346 C 638 364 627 375 609 375 C 591 375 580 364 581 346 C 582 329 590 317 609 317 Z" fill="none" stroke="#3e332c" stroke-width="3.2" />
+    
+    <rect x="604" y="324" width="10" height="15" rx="5" fill="#fff7ec" stroke="#3e332c" stroke-width="2.2" />
+    <line x1="606.5" y1="329" x2="611.5" y2="329" stroke="#b59a8c" stroke-width="1.4" stroke-linecap="round" />
+    <line x1="606.5" y1="334" x2="611.5" y2="334" stroke="#b59a8c" stroke-width="1.4" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="arrows" stroke-linecap="round" stroke-linejoin="round">
+    
+    <line x1="400" y1="62" x2="400" y2="87" stroke="#ffffff" stroke-width="9" />
+    <polygon points="400,95 391,82 409,82" fill="#ffffff" stroke="#ffffff" stroke-width="4" />
+    <line x1="400" y1="62" x2="400" y2="87" stroke="#4f99c4" stroke-width="4.5" />
+    <polygon points="400,94 392,82 408,82" fill="#4f99c4" />
+
+    
+    <line x1="164" y1="124" x2="164" y2="149" stroke="#ffffff" stroke-width="9" />
+    <polygon points="164,157 155,144 173,144" fill="#ffffff" stroke="#ffffff" stroke-width="4" />
+    <line x1="164" y1="124" x2="164" y2="149" stroke="#e0873d" stroke-width="4.5" />
+    <polygon points="164,156 156,144 172,144" fill="#e0873d" />
+
+    
+    <line x1="636" y1="124" x2="636" y2="149" stroke="#ffffff" stroke-width="9" />
+    <polygon points="636,157 627,144 645,144" fill="#ffffff" stroke="#ffffff" stroke-width="4" />
+    <line x1="636" y1="124" x2="636" y2="149" stroke="#e0873d" stroke-width="4.5" />
+    <polygon points="636,156 628,144 644,144" fill="#e0873d" />
+
+    
+    <line x1="350" y1="420" x2="350" y2="393" stroke="#ffffff" stroke-width="9" />
+    <polygon points="350,385 341,398 359,398" fill="#ffffff" stroke="#ffffff" stroke-width="4" />
+    <line x1="350" y1="420" x2="350" y2="393" stroke="#4f9c70" stroke-width="4.5" />
+    <polygon points="350,386 342,398 358,398" fill="#4f9c70" />
+
+    
+    <line x1="609" y1="420" x2="609" y2="386" stroke="#ffffff" stroke-width="9" />
+    <polygon points="609,378 600,391 618,391" fill="#ffffff" stroke="#ffffff" stroke-width="4" />
+    <line x1="609" y1="420" x2="609" y2="386" stroke="#d4697a" stroke-width="4.5" />
+    <polygon points="609,379 601,391 617,391" fill="#d4697a" />
+  </g>
+
+  
+  <g id="labels" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+    
+    <g>
+      <rect x="292" y="18" width="216" height="46" rx="23" fill="#e5dac6" />
+      <rect x="292" y="14" width="216" height="46" rx="23" fill="#ffffff" stroke="#4f99c4" stroke-width="3.5" />
+      <text x="400" y="44" fill="#1e3340">螢幕（Monitor）</text>
+    </g>
+
+    
+    <g>
+      <rect x="18" y="80" width="224" height="46" rx="23" fill="#e5dac6" />
+      <rect x="18" y="76" width="224" height="46" rx="23" fill="#ffffff" stroke="#e0873d" stroke-width="3.5" />
+      <text x="130" y="106" fill="#3b2514">喇叭（Speakers）</text>
+    </g>
+
+    
+    <g>
+      <rect x="558" y="80" width="224" height="46" rx="23" fill="#e5dac6" />
+      <rect x="558" y="76" width="224" height="46" rx="23" fill="#ffffff" stroke="#e0873d" stroke-width="3.5" />
+      <text x="670" y="106" fill="#3b2514">喇叭（Speakers）</text>
+    </g>
+
+    
+    <g>
+      <rect x="236" y="426" width="228" height="46" rx="23" fill="#e5dac6" />
+      <rect x="236" y="422" width="228" height="46" rx="23" fill="#ffffff" stroke="#4f9c70" stroke-width="3.5" />
+      <text x="350" y="452" fill="#1f3628">鍵盤（Keyboard）</text>
+    </g>
+
+    
+    <g>
+      <rect x="511" y="426" width="196" height="46" rx="23" fill="#e5dac6" />
+      <rect x="511" y="422" width="196" height="46" rx="23" fill="#ffffff" stroke="#d4697a" stroke-width="3.5" />
+      <text x="609" y="452" fill="#3d1f26">滑鼠（Mouse）</text>
+    </g>
+  </g>
+</svg>

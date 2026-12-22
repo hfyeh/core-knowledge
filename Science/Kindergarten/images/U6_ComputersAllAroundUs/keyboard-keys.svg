@@ -1,0 +1,508 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="svg-title svg-desc" font-family="&#39;PingFang TC&#39;, &#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif">
+  <title id="svg-title">電腦無處不在：認識數字鍵盤與方向鍵</title>
+  <desc id="svg-desc">鍵盤左側為一般字母、數字與符號鍵，右下角亮藍色框為方向鍵，最右側亮黃色框為數字鍵盤。右側螢幕顯示十字方向輔助線與白色箭頭游標，依序按下上、右、下、左方向鍵，游標會依序往上、往右、往下並往左回到起點。</desc>
+
+  <defs>
+    <clipPath id="screen-clip">
+      <rect x="576" y="126" width="186" height="144" rx="12" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .cursor-move {
+      animation: cursorMove 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    @keyframes cursorMove {
+      0%, 3%   { transform: translate(0px, 0px); }
+      18%, 28% { transform: translate(0px, -30px); }
+      43%, 53% { transform: translate(34px, -30px); }
+      68%, 78% { transform: translate(34px, 0px); }
+      93%, 100% { transform: translate(0px, 0px); }
+    }
+
+    .key-up-press    { animation: keyPressUp 8s ease-in-out infinite; }
+    .key-right-press { animation: keyPressRight 8s ease-in-out infinite; }
+    .key-down-press  { animation: keyPressDown 8s ease-in-out infinite; }
+    .key-left-press  { animation: keyPressLeft 8s ease-in-out infinite; }
+
+    @keyframes keyPressUp {
+      0%, 24%, 100% { transform: translate(0px, 0px); }
+      2%, 21%       { transform: translate(0px, 3px); }
+    }
+    @keyframes keyPressRight {
+      0%, 25%, 49%, 100% { transform: translate(0px, 0px); }
+      27%, 46%           { transform: translate(0px, 3px); }
+    }
+    @keyframes keyPressDown {
+      0%, 50%, 74%, 100% { transform: translate(0px, 0px); }
+      52%, 71%           { transform: translate(0px, 3px); }
+    }
+    @keyframes keyPressLeft {
+      0%, 75%, 99%, 100% { transform: translate(0px, 0px); }
+      77%, 96%           { transform: translate(0px, 3px); }
+    }
+
+    .key-up-face    { animation: keyFaceUp 8s ease-in-out infinite; }
+    .key-right-face { animation: keyFaceRight 8s ease-in-out infinite; }
+    .key-down-face  { animation: keyFaceDown 8s ease-in-out infinite; }
+    .key-left-face  { animation: keyFaceLeft 8s ease-in-out infinite; }
+
+    @keyframes keyFaceUp {
+      0%, 24%, 100% { fill: #2f7fc1; stroke: #1b5280; }
+      2%, 21%       { fill: #63d0ff; stroke: #ffffff; }
+    }
+    @keyframes keyFaceRight {
+      0%, 25%, 49%, 100% { fill: #2f7fc1; stroke: #1b5280; }
+      27%, 46%           { fill: #63d0ff; stroke: #ffffff; }
+    }
+    @keyframes keyFaceDown {
+      0%, 50%, 74%, 100% { fill: #2f7fc1; stroke: #1b5280; }
+      52%, 71%           { fill: #63d0ff; stroke: #ffffff; }
+    }
+    @keyframes keyFaceLeft {
+      0%, 75%, 99%, 100% { fill: #2f7fc1; stroke: #1b5280; }
+      77%, 96%           { fill: #63d0ff; stroke: #ffffff; }
+    }
+
+    .key-up-arrow    { animation: keyArrowUp 8s ease-in-out infinite; }
+    .key-right-arrow { animation: keyArrowRight 8s ease-in-out infinite; }
+    .key-down-arrow  { animation: keyArrowDown 8s ease-in-out infinite; }
+    .key-left-arrow  { animation: keyArrowLeft 8s ease-in-out infinite; }
+
+    @keyframes keyArrowUp {
+      0%, 24%, 100% { stroke: #ffffff; }
+      2%, 21%       { stroke: #0e3c63; }
+    }
+    @keyframes keyArrowRight {
+      0%, 25%, 49%, 100% { stroke: #ffffff; }
+      27%, 46%           { stroke: #0e3c63; }
+    }
+    @keyframes keyArrowDown {
+      0%, 50%, 74%, 100% { stroke: #ffffff; }
+      52%, 71%           { stroke: #0e3c63; }
+    }
+    @keyframes keyArrowLeft {
+      0%, 75%, 99%, 100% { stroke: #ffffff; }
+      77%, 96%           { stroke: #0e3c63; }
+    }
+
+    .key-up-glow    { animation: glowUp 8s ease-in-out infinite; }
+    .key-right-glow { animation: glowRight 8s ease-in-out infinite; }
+    .key-down-glow  { animation: glowDown 8s ease-in-out infinite; }
+    .key-left-glow  { animation: glowLeft 8s ease-in-out infinite; }
+
+    @keyframes glowUp {
+      0%, 24%, 100% { opacity: 0; }
+      2%, 21%       { opacity: 1; }
+    }
+    @keyframes glowRight {
+      0%, 25%, 49%, 100% { opacity: 0; }
+      27%, 46%           { opacity: 1; }
+    }
+    @keyframes glowDown {
+      0%, 50%, 74%, 100% { opacity: 0; }
+      52%, 71%           { opacity: 1; }
+    }
+    @keyframes glowLeft {
+      0%, 75%, 99%, 100% { opacity: 0; }
+      77%, 96%           { opacity: 1; }
+    }
+
+    .guide-up    { animation: guideUp 8s ease-in-out infinite; }
+    .guide-right { animation: guideRight 8s ease-in-out infinite; }
+    .guide-down  { animation: guideDown 8s ease-in-out infinite; }
+    .guide-left  { animation: guideLeft 8s ease-in-out infinite; }
+
+    @keyframes guideUp {
+      0%, 24%, 100% { opacity: 0.45; }
+      2%, 21%       { opacity: 1; }
+    }
+    @keyframes guideRight {
+      0%, 25%, 49%, 100% { opacity: 0.45; }
+      27%, 46%           { opacity: 1; }
+    }
+    @keyframes guideDown {
+      0%, 50%, 74%, 100% { opacity: 0.45; }
+      52%, 71%           { opacity: 1; }
+    }
+    @keyframes guideLeft {
+      0%, 75%, 99%, 100% { opacity: 0.45; }
+      77%, 96%           { opacity: 1; }
+    }
+
+    .step-1-bg    { animation: step1Bg 8s ease-in-out infinite; }
+    .step-1-dot   { animation: step1Dot 8s ease-in-out infinite; }
+    .step-1-num   { animation: step1Num 8s ease-in-out infinite; }
+    .step-1-arrow { animation: step1Txt 8s ease-in-out infinite; }
+    .step-1-txt   { animation: step1TxtFill 8s ease-in-out infinite; }
+
+    .step-2-bg    { animation: step2Bg 8s ease-in-out infinite; }
+    .step-2-dot   { animation: step2Dot 8s ease-in-out infinite; }
+    .step-2-num   { animation: step2Num 8s ease-in-out infinite; }
+    .step-2-arrow { animation: step2Txt 8s ease-in-out infinite; }
+    .step-2-txt   { animation: step2TxtFill 8s ease-in-out infinite; }
+
+    .step-3-bg    { animation: step3Bg 8s ease-in-out infinite; }
+    .step-3-dot   { animation: step3Dot 8s ease-in-out infinite; }
+    .step-3-num   { animation: step3Num 8s ease-in-out infinite; }
+    .step-3-arrow { animation: step3Txt 8s ease-in-out infinite; }
+    .step-3-txt   { animation: step3TxtFill 8s ease-in-out infinite; }
+
+    .step-4-bg    { animation: step4Bg 8s ease-in-out infinite; }
+    .step-4-dot   { animation: step4Dot 8s ease-in-out infinite; }
+    .step-4-num   { animation: step4Num 8s ease-in-out infinite; }
+    .step-4-arrow { animation: step4Txt 8s ease-in-out infinite; }
+    .step-4-txt   { animation: step4TxtFill 8s ease-in-out infinite; }
+
+    @keyframes step1Bg      { 0%, 24%, 100% { fill: #ffffff; stroke: #b8d3e8; } 2%, 21% { fill: #2f7fc1; stroke: #1b5280; } }
+    @keyframes step1Dot     { 0%, 24%, 100% { fill: #e3f0fb; } 2%, 21% { fill: #ffde59; } }
+    @keyframes step1Num     { 0%, 24%, 100% { fill: #2f7fc1; } 2%, 21% { fill: #1b3854; } }
+    @keyframes step1Txt     { 0%, 24%, 100% { stroke: #2f7fc1; } 2%, 21% { stroke: #ffffff; } }
+    @keyframes step1TxtFill { 0%, 24%, 100% { fill: #365570; } 2%, 21% { fill: #ffffff; } }
+
+    @keyframes step2Bg      { 0%, 25%, 49%, 100% { fill: #ffffff; stroke: #b8d3e8; } 27%, 46% { fill: #2f7fc1; stroke: #1b5280; } }
+    @keyframes step2Dot     { 0%, 25%, 49%, 100% { fill: #e3f0fb; } 27%, 46% { fill: #ffde59; } }
+    @keyframes step2Num     { 0%, 25%, 49%, 100% { fill: #2f7fc1; } 27%, 46% { fill: #1b3854; } }
+    @keyframes step2Txt     { 0%, 25%, 49%, 100% { stroke: #2f7fc1; } 27%, 46% { stroke: #ffffff; } }
+    @keyframes step2TxtFill { 0%, 25%, 49%, 100% { fill: #365570; } 27%, 46% { fill: #ffffff; } }
+
+    @keyframes step3Bg      { 0%, 50%, 74%, 100% { fill: #ffffff; stroke: #b8d3e8; } 52%, 71% { fill: #2f7fc1; stroke: #1b5280; } }
+    @keyframes step3Dot     { 0%, 50%, 74%, 100% { fill: #e3f0fb; } 52%, 71% { fill: #ffde59; } }
+    @keyframes step3Num     { 0%, 50%, 74%, 100% { fill: #2f7fc1; } 52%, 71% { fill: #1b3854; } }
+    @keyframes step3Txt     { 0%, 50%, 74%, 100% { stroke: #2f7fc1; } 52%, 71% { stroke: #ffffff; } }
+    @keyframes step3TxtFill { 0%, 50%, 74%, 100% { fill: #365570; } 52%, 71% { fill: #ffffff; } }
+
+    @keyframes step4Bg      { 0%, 75%, 99%, 100% { fill: #ffffff; stroke: #b8d3e8; } 77%, 96% { fill: #2f7fc1; stroke: #1b5280; } }
+    @keyframes step4Dot     { 0%, 75%, 99%, 100% { fill: #e3f0fb; } 77%, 96% { fill: #ffde59; } }
+    @keyframes step4Num     { 0%, 75%, 99%, 100% { fill: #2f7fc1; } 77%, 96% { fill: #1b3854; } }
+    @keyframes step4Txt     { 0%, 75%, 99%, 100% { stroke: #2f7fc1; } 77%, 96% { stroke: #ffffff; } }
+    @keyframes step4TxtFill { 0%, 75%, 99%, 100% { fill: #365570; } 77%, 96% { fill: #ffffff; } }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="460" fill="#fbf5e8" />
+  <circle cx="42" cy="74" r="6" fill="#f0e3c6" />
+  <circle cx="754" cy="48" r="9" fill="#e6f0f7" />
+  <circle cx="776" cy="78" r="5" fill="#f5e3aa" />
+  <circle cx="38" cy="434" r="7" fill="#e6f0f7" />
+  <circle cx="762" cy="428" r="6" fill="#f0e3c6" />
+  <circle cx="708" cy="436" r="4" fill="#f5e3aa" />
+  <circle cx="96" cy="430" r="4" fill="#f5e3aa" />
+
+  
+  <g id="header">
+    <rect x="24" y="21" width="118" height="28" rx="14" fill="#e6dac4" />
+    <rect x="24" y="18" width="118" height="28" rx="14" fill="#ffffff" stroke="#e3a600" stroke-width="2.5" />
+    <text x="83" y="37" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8a6200">電腦無處不在</text>
+
+    <text x="400" y="40" text-anchor="middle" font-size="25" font-weight="800" fill="#2d3843" letter-spacing="1">認識數字鍵盤與方向鍵</text>
+    <text x="400" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#6b6254">按下方向鍵 ↑ ↓ ← →，螢幕上的游標會跟著移動</text>
+  </g>
+
+  
+  <g id="keyboard-area">
+    
+    <rect x="14" y="110" width="510" height="232" rx="30" fill="#e5dac2" />
+    <rect x="14" y="104" width="510" height="232" rx="30" fill="#ffffff" />
+
+    
+    <rect x="22" y="112" width="494" height="216" rx="22" fill="#dce2e9" stroke="#37414b" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="26" y="116" width="486" height="6" rx="3" fill="#eff2f6" opacity="0.7" />
+
+    
+    <g id="main-keys" text-anchor="middle" font-weight="700" fill="#596470">
+      
+      <g font-size="12">
+        <rect x="34" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="34" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="45" y="147.5">1</text>
+        <rect x="59" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="59" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="70" y="147.5">2</text>
+        <rect x="84" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="84" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="95" y="147.5">3</text>
+        <rect x="109" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="109" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="120" y="147.5">4</text>
+        <rect x="134" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="134" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="145" y="147.5">5</text>
+        <rect x="159" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="159" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="170" y="147.5">6</text>
+        <rect x="184" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="184" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="195" y="147.5">7</text>
+        <rect x="209" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="209" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="220" y="147.5">8</text>
+        <rect x="234" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="234" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="245" y="147.5">9</text>
+        <rect x="259" y="130" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="259" y="130" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="270" y="147.5">0</text>
+      </g>
+
+      
+      <g font-size="11">
+        <rect x="34" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="34" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="45" y="184">Q</text>
+        <rect x="59" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="59" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="70" y="184">W</text>
+        <rect x="84" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="84" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="95" y="184">E</text>
+        <rect x="109" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="109" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="120" y="184">R</text>
+        <rect x="134" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="134" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="145" y="184">T</text>
+        <rect x="159" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="159" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="170" y="184">Y</text>
+        <rect x="184" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="184" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="195" y="184">U</text>
+        <rect x="209" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="209" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="220" y="184">I</text>
+        <rect x="234" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="234" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="245" y="184">O</text>
+        <rect x="259" y="167" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="259" y="167" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="270" y="184">P</text>
+      </g>
+
+      
+      <g font-size="11">
+        <rect x="34" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="34" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="45" y="221">A</text>
+        <rect x="59" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="59" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="70" y="221">S</text>
+        <rect x="84" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="84" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="95" y="221">D</text>
+        <rect x="109" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="109" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="120" y="221">F</text>
+        <rect x="134" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="134" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="145" y="221">G</text>
+        <rect x="159" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="159" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="170" y="221">H</text>
+        <rect x="184" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="184" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="195" y="221">J</text>
+        <rect x="209" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="209" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="220" y="221">K</text>
+        <rect x="234" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="234" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="245" y="221">L</text>
+        <rect x="259" y="204" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="259" y="204" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="270" y="221" font-size="13">+</text>
+      </g>
+
+      
+      <g font-size="11">
+        <rect x="34" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="34" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="45" y="258">Z</text>
+        <rect x="59" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="59" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="70" y="258">X</text>
+        <rect x="84" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="84" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="95" y="258">C</text>
+        <rect x="109" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="109" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="120" y="258">V</text>
+        <rect x="134" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="134" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="145" y="258">B</text>
+        <rect x="159" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="159" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="170" y="258">N</text>
+        <rect x="184" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="184" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="195" y="258">M</text>
+        <rect x="209" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="209" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="220" y="257" font-size="14">,</text>
+        <rect x="234" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="234" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="245" y="257" font-size="14">.</text>
+        <rect x="259" y="241" width="22" height="30" rx="5" fill="#bcc5d0" /><rect x="259" y="241" width="22" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="270" y="258" font-size="12">?</text>
+      </g>
+
+      
+      <g font-size="12.5">
+        <rect x="34" y="278" width="28" height="30" rx="5" fill="#bcc5d0" /><rect x="34" y="278" width="28" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="48" y="295">-</text>
+        <rect x="65" y="278" width="28" height="30" rx="5" fill="#bcc5d0" /><rect x="65" y="278" width="28" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="79" y="295">=</text>
+        <rect x="96" y="278" width="123" height="30" rx="6" fill="#bcc5d0" /><rect x="96" y="278" width="123" height="26" rx="6" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="157.5" y="295" font-size="11.5" fill="#7c8794">空白鍵</text>
+        <rect x="222" y="278" width="28" height="30" rx="5" fill="#bcc5d0" /><rect x="222" y="278" width="28" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="236" y="295">!</text>
+        <rect x="253" y="278" width="28" height="30" rx="5" fill="#bcc5d0" /><rect x="253" y="278" width="28" height="26" rx="5" fill="#f4f6f9" stroke="#adb7c3" stroke-width="1.2" /><text x="267" y="295">#</text>
+      </g>
+    </g>
+
+    
+    <g id="nav-keys-muted" opacity="0.55">
+      <rect x="297" y="130" width="28" height="22" rx="5" fill="#e8ecf0" stroke="#c3ccd6" stroke-width="1.2" />
+      <rect x="329" y="130" width="28" height="22" rx="5" fill="#e8ecf0" stroke="#c3ccd6" stroke-width="1.2" />
+      <rect x="361" y="130" width="28" height="22" rx="5" fill="#e8ecf0" stroke="#c3ccd6" stroke-width="1.2" />
+      <rect x="297" y="160" width="28" height="22" rx="5" fill="#e8ecf0" stroke="#c3ccd6" stroke-width="1.2" />
+      <rect x="329" y="160" width="28" height="22" rx="5" fill="#e8ecf0" stroke="#c3ccd6" stroke-width="1.2" />
+      <rect x="361" y="160" width="28" height="22" rx="5" fill="#e8ecf0" stroke="#c3ccd6" stroke-width="1.2" />
+    </g>
+
+    
+    <g id="arrow-keys-zone">
+      <rect x="291" y="220" width="104" height="94" rx="14" fill="#d9eefb" stroke="#2f7fc1" stroke-width="3.5" stroke-linejoin="round" />
+
+      
+      <rect class="key-up-glow" x="327" y="227" width="32" height="37" rx="8" fill="#63d1ff" fill-opacity="0.45" stroke="#28b8ff" stroke-width="2.5" opacity="0" />
+      <rect class="key-left-glow" x="295" y="269" width="32" height="37" rx="8" fill="#63d1ff" fill-opacity="0.45" stroke="#28b8ff" stroke-width="2.5" opacity="0" />
+      <rect class="key-down-glow" x="327" y="269" width="32" height="37" rx="8" fill="#63d1ff" fill-opacity="0.45" stroke="#28b8ff" stroke-width="2.5" opacity="0" />
+      <rect class="key-right-glow" x="359" y="269" width="32" height="37" rx="8" fill="#63d1ff" fill-opacity="0.45" stroke="#28b8ff" stroke-width="2.5" opacity="0" />
+
+      
+      <rect x="329" y="233" width="28" height="29" rx="6" fill="#184d7a" />
+      <g class="key-up-press">
+        <rect class="key-up-face" x="329" y="229" width="28" height="29" rx="6" fill="#2f7fc1" stroke="#1b5280" stroke-width="1.5" />
+        <path class="key-up-arrow" d="M 343,251 L 343,236 M 337,242 L 343,236 L 349,242" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      
+      <rect x="297" y="275" width="28" height="29" rx="6" fill="#184d7a" />
+      <g class="key-left-press">
+        <rect class="key-left-face" x="297" y="271" width="28" height="29" rx="6" fill="#2f7fc1" stroke="#1b5280" stroke-width="1.5" />
+        <path class="key-left-arrow" d="M 318.5,285.5 L 303.5,285.5 M 309.5,279.5 L 303.5,285.5 L 309.5,291.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      
+      <rect x="329" y="275" width="28" height="29" rx="6" fill="#184d7a" />
+      <g class="key-down-press">
+        <rect class="key-down-face" x="329" y="271" width="28" height="29" rx="6" fill="#2f7fc1" stroke="#1b5280" stroke-width="1.5" />
+        <path class="key-down-arrow" d="M 343,278 L 343,293 M 337,287 L 343,293 L 349,287" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      
+      <rect x="361" y="275" width="28" height="29" rx="6" fill="#184d7a" />
+      <g class="key-right-press">
+        <rect class="key-right-face" x="361" y="271" width="28" height="29" rx="6" fill="#2f7fc1" stroke="#1b5280" stroke-width="1.5" />
+        <path class="key-right-arrow" d="M 367.5,285.5 L 382.5,285.5 M 376.5,279.5 L 382.5,285.5 L 376.5,291.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <circle cx="434" cy="131" r="3.5" fill="#6ac46b" stroke="#4f9950" stroke-width="1" />
+    <circle cx="454.5" cy="131" r="3.5" fill="#bcc5d0" />
+    <circle cx="475" cy="131" r="3.5" fill="#bcc5d0" />
+
+    
+    <g id="numpad-zone" text-anchor="middle" font-size="14" font-weight="800" fill="#4f3800">
+      <rect x="405" y="144" width="99" height="170" rx="14" fill="#fff5d2" stroke="#e3a600" stroke-width="3.5" stroke-linejoin="round" />
+
+      
+      <rect x="412" y="158" width="25" height="29" rx="5" fill="#d9a514" /><rect x="412" y="155" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="424.5" y="174">7</text>
+      <rect x="442" y="158" width="25" height="29" rx="5" fill="#d9a514" /><rect x="442" y="155" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="454.5" y="174">8</text>
+      <rect x="472" y="158" width="25" height="29" rx="5" fill="#d9a514" /><rect x="472" y="155" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="484.5" y="174">9</text>
+
+      
+      <rect x="412" y="197" width="25" height="29" rx="5" fill="#d9a514" /><rect x="412" y="194" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="424.5" y="213">4</text>
+      <rect x="442" y="197" width="25" height="29" rx="5" fill="#d9a514" /><rect x="442" y="194" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="454.5" y="213">5</text>
+      <rect x="472" y="197" width="25" height="29" rx="5" fill="#d9a514" /><rect x="472" y="194" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="484.5" y="213">6</text>
+
+      
+      <rect x="412" y="236" width="25" height="29" rx="5" fill="#d9a514" /><rect x="412" y="233" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="424.5" y="252">1</text>
+      <rect x="442" y="236" width="25" height="29" rx="5" fill="#d9a514" /><rect x="442" y="233" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="454.5" y="252">2</text>
+      <rect x="472" y="236" width="25" height="29" rx="5" fill="#d9a514" /><rect x="472" y="233" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="484.5" y="252">3</text>
+
+      
+      <rect x="412" y="275" width="55" height="29" rx="5" fill="#d9a514" /><rect x="412" y="272" width="55" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><text x="439.5" y="291">0</text>
+      <rect x="472" y="275" width="25" height="29" rx="5" fill="#d9a514" /><rect x="472" y="272" width="25" height="28" rx="5" fill="#fffdf3" stroke="#c99500" stroke-width="1.3" /><circle cx="484.5" cy="288.5" r="2.2" fill="#4f3800" />
+    </g>
+  </g>
+
+  
+  <g id="connect-arrow" opacity="0.9">
+    <path d="M 529,213 L 543,213 L 543,206 L 552,216 L 543,226 L 543,219 L 529,219 Z" fill="#2f7fc1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="monitor-area">
+    
+    <rect x="554" y="108" width="230" height="200" rx="30" fill="#e5dac2" />
+    <rect x="642" y="296" width="54" height="32" rx="8" fill="#e5dac2" />
+    <rect x="608" y="311" width="122" height="32" rx="14" fill="#e5dac2" />
+
+    
+    <rect x="554" y="102" width="230" height="200" rx="30" fill="#ffffff" />
+    <rect x="642" y="290" width="54" height="32" rx="8" fill="#ffffff" />
+    <rect x="608" y="305" width="122" height="32" rx="14" fill="#ffffff" />
+
+    
+    <rect x="650" y="294" width="38" height="23" fill="#cdd4de" stroke="#37414b" stroke-width="3" stroke-linejoin="round" />
+    <rect x="616" y="313" width="106" height="16" rx="8" fill="#dfe5ec" stroke="#37414b" stroke-width="3" stroke-linejoin="round" />
+
+    
+    <rect x="562" y="110" width="214" height="184" rx="24" fill="#e9edf2" stroke="#37414b" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="669" cy="118.5" r="2.5" fill="#99a4b0" />
+    <circle cx="669" cy="282" r="4" fill="#2f7fc1" stroke="#1d5687" stroke-width="1.2" />
+
+    
+    <rect x="576" y="126" width="186" height="144" rx="12" fill="#d9eefb" stroke="#37414b" stroke-width="2.5" />
+    <g clip-path="url(#screen-clip)">
+      <polygon points="576,126 650,126 592,270 576,270" fill="#ffffff" opacity="0.28" />
+    </g>
+
+    
+    <g id="screen-guides" font-size="13" font-weight="800" fill="#2f6ea3" text-anchor="middle">
+      
+      <g class="guide-up" opacity="0.65">
+        <line x1="669" y1="190" x2="669" y2="156" stroke="#2f7fc1" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" />
+        <path d="M 664,161 L 669,153 L 674,161" fill="none" stroke="#2f7fc1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="669" y="143">上</text>
+      </g>
+      
+      <g class="guide-down" opacity="0.65">
+        <line x1="669" y1="206" x2="669" y2="240" stroke="#2f7fc1" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" />
+        <path d="M 664,235 L 669,243 L 674,235" fill="none" stroke="#2f7fc1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="669" y="261">下</text>
+      </g>
+      
+      <g class="guide-left" opacity="0.65">
+        <line x1="661" y1="198" x2="609" y2="198" stroke="#2f7fc1" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" />
+        <path d="M 614,193 L 606,198 L 614,203" fill="none" stroke="#2f7fc1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="591" y="202.5">左</text>
+      </g>
+      
+      <g class="guide-right" opacity="0.65">
+        <line x1="677" y1="198" x2="729" y2="198" stroke="#2f7fc1" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" />
+        <path d="M 724,193 L 732,198 L 724,203" fill="none" stroke="#2f7fc1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="747" y="202.5">右</text>
+      </g>
+    </g>
+
+    
+    <circle cx="669" cy="198" r="5.5" fill="#d9eefb" stroke="#2f7fc1" stroke-width="2.2" />
+    <circle cx="669" cy="198" r="2.2" fill="#2f7fc1" />
+
+    
+    <g transform="translate(669, 198)">
+      <g class="cursor-move">
+        <path d="M 0,0 L 0,29 L 7.5,22 L 13,34 L 18.5,31.5 L 13,19.5 L 22.5,19.5 Z" transform="translate(2, 3) scale(1.12)" fill="#5c92bd" opacity="0.4" />
+        <path d="M 0,0 L 0,29 L 7.5,22 L 13,34 L 18.5,31.5 L 13,19.5 L 22.5,19.5 Z" transform="scale(1.12)" fill="#ffffff" stroke="#1f2d3a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="callout-labels" text-anchor="middle">
+    
+    <line x1="158" y1="328" x2="158" y2="362" stroke="#9aa5b1" stroke-width="3" stroke-linecap="round" />
+    <circle cx="158" cy="328" r="3.5" fill="#9aa5b1" />
+
+    <line x1="343" y1="314" x2="343" y2="362" stroke="#2f7fc1" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="343" cy="314" r="3.8" fill="#2f7fc1" />
+
+    <line x1="454.5" y1="314" x2="454.5" y2="362" stroke="#e3a600" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="454.5" cy="314" r="3.8" fill="#e3a600" />
+
+    <line x1="669" y1="329" x2="669" y2="362" stroke="#2f7fc1" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="669" cy="329" r="3.8" fill="#2f7fc1" />
+
+    
+    <rect x="66" y="366" width="184" height="48" rx="16" fill="#e5dac2" />
+    <rect x="66" y="362" width="184" height="48" rx="16" fill="#ffffff" stroke="#9aa5b1" stroke-width="2.5" />
+    <text x="158" y="391.5" font-size="15.5" font-weight="800" fill="#46515c">字母、數字和符號</text>
+
+    
+    <rect x="274" y="366" width="124" height="48" rx="16" fill="#e5dac2" />
+    <rect x="274" y="362" width="124" height="48" rx="16" fill="#ecf6fd" stroke="#2f7fc1" stroke-width="3" />
+    <text x="336" y="381.5" font-size="16" font-weight="800" fill="#185a94">方向鍵</text>
+    <text x="336" y="400.5" font-size="11.5" font-weight="700" fill="#2f7fc1">（Arrow keys）</text>
+
+    
+    <rect x="408" y="366" width="126" height="48" rx="16" fill="#e5dac2" />
+    <rect x="408" y="362" width="126" height="48" rx="16" fill="#fff9e2" stroke="#e3a600" stroke-width="3" />
+    <text x="471" y="381.5" font-size="16" font-weight="800" fill="#8a6200">數字鍵盤</text>
+    <text x="471" y="400.5" font-size="11.5" font-weight="700" fill="#a87700">（Number pad）</text>
+
+    
+    <rect x="609" y="366" width="120" height="48" rx="16" fill="#e5dac2" />
+    <rect x="609" y="362" width="120" height="48" rx="16" fill="#ffffff" stroke="#2f7fc1" stroke-width="3" />
+    <path d="M 0,0 L 0,29 L 7.5,22 L 13,34 L 18.5,31.5 L 13,19.5 L 22.5,19.5 Z" transform="translate(644, 369) scale(0.42)" fill="#ffffff" stroke="#1f2d3a" stroke-width="3.6" stroke-linejoin="round" />
+    <text x="676" y="381.5" font-size="16" font-weight="800" fill="#1f2d3a">游標</text>
+    <text x="669" y="400.5" font-size="11.5" font-weight="700" fill="#2f7fc1">（Pointer）</text>
+  </g>
+
+  
+  <g id="step-bar" text-anchor="middle">
+    
+    <rect class="step-1-bg" x="152" y="423" width="108" height="26" rx="13" fill="#ffffff" stroke="#b8d3e8" stroke-width="2" />
+    <circle class="step-1-dot" cx="168" cy="436" r="9" fill="#e3f0fb" />
+    <text class="step-1-num" x="168" y="440" font-size="11.5" font-weight="800" fill="#2f7fc1">1</text>
+    <path class="step-1-arrow" d="M 188,441 L 188,431 M 184,435 L 188,431 L 192,435" fill="none" stroke="#2f7fc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <text class="step-1-txt" x="223" y="440.5" font-size="13" font-weight="700" fill="#365570">往上</text>
+
+    <path d="M 267,436 L 275,436 M 272,432.5 L 275.5,436 L 272,439.5" fill="none" stroke="#b5aa94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect class="step-2-bg" x="282" y="423" width="108" height="26" rx="13" fill="#ffffff" stroke="#b8d3e8" stroke-width="2" />
+    <circle class="step-2-dot" cx="298" cy="436" r="9" fill="#e3f0fb" />
+    <text class="step-2-num" x="298" y="440" font-size="11.5" font-weight="800" fill="#2f7fc1">2</text>
+    <path class="step-2-arrow" d="M 313,436 L 323,436 M 319,432 L 323,436 L 319,440" fill="none" stroke="#2f7fc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <text class="step-2-txt" x="353" y="440.5" font-size="13" font-weight="700" fill="#365570">往右</text>
+
+    <path d="M 397,436 L 405,436 M 402,432.5 L 405.5,436 L 402,439.5" fill="none" stroke="#b5aa94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect class="step-3-bg" x="412" y="423" width="108" height="26" rx="13" fill="#ffffff" stroke="#b8d3e8" stroke-width="2" />
+    <circle class="step-3-dot" cx="428" cy="436" r="9" fill="#e3f0fb" />
+    <text class="step-3-num" x="428" y="440" font-size="11.5" font-weight="800" fill="#2f7fc1">3</text>
+    <path class="step-3-arrow" d="M 448,431 L 448,441 M 444,437 L 448,441 L 452,437" fill="none" stroke="#2f7fc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <text class="step-3-txt" x="483" y="440.5" font-size="13" font-weight="700" fill="#365570">往下</text>
+
+    <path d="M 527,436 L 535,436 M 532,432.5 L 535.5,436 L 532,439.5" fill="none" stroke="#b5aa94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect class="step-4-bg" x="542" y="423" width="108" height="26" rx="13" fill="#ffffff" stroke="#b8d3e8" stroke-width="2" />
+    <circle class="step-4-dot" cx="558" cy="436" r="9" fill="#e3f0fb" />
+    <text class="step-4-num" x="558" y="440" font-size="11.5" font-weight="800" fill="#2f7fc1">4</text>
+    <path class="step-4-arrow" d="M 583,436 L 573,436 M 577,432 L 573,436 L 577,440" fill="none" stroke="#2f7fc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <text class="step-4-txt" x="613" y="440.5" font-size="13" font-weight="700" fill="#365570">回起點</text>
+  </g>
+</svg>

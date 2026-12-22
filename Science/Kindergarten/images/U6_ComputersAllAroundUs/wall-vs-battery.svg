@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="100%" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">插在插座與裝電池：停電時會發生什麼事？</title>
+  <desc id="svg-desc">左右對照貼紙風圖解：左邊插在插座的檯燈與電視在停電時會變暗無法運作；右邊使用電池的手電筒與機器人則因自帶電力，停電時仍持續發亮並運作。</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", "Segoe UI", sans-serif;
+      }
+
+      .blackout-room,
+      .outage-alert,
+      .outlet-x,
+      .status-left-off,
+      .status-right-off {
+        animation: blackout-toggle 6s linear infinite;
+      }
+
+      .lamp-on,
+      .lamp-light,
+      .tv-on,
+      .tv-led-on,
+      .status-left-on,
+      .status-right-on {
+        animation: power-on 6s linear infinite;
+      }
+
+      .bolt-flash {
+        animation: bolt-blink 6s linear infinite;
+      }
+
+      .grid-dots {
+        animation: grid-flow 6s linear infinite;
+      }
+
+      .batt-dots-pink {
+        animation: batt-flow-pink 6s linear infinite;
+      }
+
+      .batt-dots-green {
+        animation: batt-flow-green 6s linear infinite;
+      }
+
+      .batt-aura {
+        animation: batt-pulse 6s ease-in-out infinite;
+      }
+
+      .flash-beam,
+      .flash-rays {
+        animation: flash-boost 6s ease-in-out infinite;
+      }
+
+      .robot-sway {
+        transform-origin: 0px 0px;
+        animation: robot-sway 6s ease-in-out infinite;
+      }
+
+      .robot-glow {
+        animation: robot-glow 6s ease-in-out infinite;
+      }
+
+      @keyframes blackout-toggle {
+        0%, 36% { opacity: 0; }
+        39%, 85% { opacity: 1; }
+        89%, 100% { opacity: 0; }
+      }
+
+      @keyframes power-on {
+        0%, 36% { opacity: 1; }
+        39%, 85% { opacity: 0; }
+        89%, 100% { opacity: 1; }
+      }
+
+      @keyframes bolt-blink {
+        0%, 38% { opacity: 1; }
+        41% { opacity: 0.3; }
+        44% { opacity: 1; }
+        47% { opacity: 0.4; }
+        50%, 100% { opacity: 1; }
+      }
+
+      @keyframes grid-flow {
+        0% {
+          opacity: 1;
+          stroke-dashoffset: 0;
+        }
+        36% {
+          opacity: 1;
+          stroke-dashoffset: -72;
+        }
+        37.5% {
+          opacity: 0;
+          stroke-dashoffset: -72;
+        }
+        87% {
+          opacity: 0;
+          stroke-dashoffset: -72;
+        }
+        89% {
+          opacity: 1;
+          stroke-dashoffset: -72;
+        }
+        100% {
+          opacity: 1;
+          stroke-dashoffset: -96;
+        }
+      }
+
+      @keyframes batt-flow-pink {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -180; }
+      }
+
+      @keyframes batt-flow-green {
+        0% { stroke-dashoffset: -18; }
+        100% { stroke-dashoffset: -198; }
+      }
+
+      @keyframes batt-pulse {
+        0%, 36% { opacity: 0.16; }
+        46%, 60%, 74% { opacity: 0.34; }
+        53%, 67%, 81% { opacity: 0.2; }
+        89%, 100% { opacity: 0.16; }
+      }
+
+      @keyframes flash-boost {
+        0%, 36% { opacity: 0.56; }
+        39%, 85% { opacity: 1; }
+        89%, 100% { opacity: 0.56; }
+      }
+
+      @keyframes robot-glow {
+        0%, 36% { opacity: 0.48; }
+        45%, 60%, 75% { opacity: 1; }
+        52%, 67%, 82% { opacity: 0.65; }
+        89%, 100% { opacity: 0.48; }
+      }
+
+      @keyframes robot-sway {
+        0%, 100% { transform: rotate(0deg); }
+        12% { transform: rotate(2deg); }
+        24% { transform: rotate(-2deg); }
+        36% { transform: rotate(0deg); }
+        43% { transform: rotate(5deg); }
+        50% { transform: rotate(-5deg); }
+        57% { transform: rotate(5deg); }
+        64% { transform: rotate(-5deg); }
+        71% { transform: rotate(5deg); }
+        78% { transform: rotate(-5deg); }
+        85% { transform: rotate(2deg); }
+        92% { transform: rotate(-1.5deg); }
+      }
+    </style>
+
+    <clipPath id="leftSceneClip">
+      <rect x="38" y="84" width="334" height="252" rx="20" />
+    </clipPath>
+
+    <clipPath id="rightSceneClip">
+      <rect x="428" y="84" width="334" height="252" rx="20" />
+    </clipPath>
+
+    <clipPath id="tvScreenClip">
+      <rect x="260" y="190" width="86" height="54" rx="8" />
+    </clipPath>
+
+    <linearGradient id="lampConeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe156" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#e3a600" stop-opacity="0.08" />
+    </linearGradient>
+
+    <linearGradient id="flashBeamGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ffe45e" stop-opacity="0.92" />
+      <stop offset="65%" stop-color="#f2be22" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#e3a600" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#fbf5e8" />
+
+  
+  <g id="card-left">
+    
+    <rect x="22" y="20" width="366" height="380" rx="28" fill="#e5dac4" />
+    
+    <rect x="22" y="14" width="366" height="380" rx="28" fill="#fffdf7" stroke="#3a3129" stroke-width="4.5" />
+
+    
+    <rect x="44" y="28" width="322" height="44" rx="22" fill="#e6f4ee" stroke="#1f9e6e" stroke-width="3.5" />
+    <text x="205" y="57" text-anchor="middle" font-size="21" font-weight="800" fill="#175c42">插在插座（Plugged in）</text>
+
+    
+    <g clip-path="url(#leftSceneClip)">
+      
+      <rect x="38" y="84" width="334" height="202" fill="#f5efe0" />
+      <rect x="38" y="286" width="334" height="50" fill="#e9d8bc" />
+      <line x1="38" y1="286" x2="372" y2="286" stroke="#c8b392" stroke-width="4" />
+
+      
+      <g class="blackout-room" opacity="1">
+        <rect x="38" y="84" width="334" height="202" fill="#485161" />
+        <rect x="38" y="286" width="334" height="50" fill="#5f6878" />
+        <line x1="38" y1="286" x2="372" y2="286" stroke="#3a414e" stroke-width="4" />
+      </g>
+
+      
+      <g class="lamp-light" opacity="0">
+        <polygon points="62,218 146,218 168,286 40,286" fill="url(#lampConeGrad)" />
+        <line x1="56" y1="186" x2="46" y2="180" stroke="#e3a600" stroke-width="4" stroke-linecap="round" />
+        <line x1="52" y1="202" x2="42" y2="202" stroke="#e3a600" stroke-width="4" stroke-linecap="round" />
+        <line x1="152" y1="186" x2="162" y2="180" stroke="#e3a600" stroke-width="4" stroke-linecap="round" />
+        <line x1="156" y1="202" x2="166" y2="202" stroke="#e3a600" stroke-width="4" stroke-linecap="round" />
+      </g>
+
+      
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 190 218 C 190 258, 178 276, 152 276 L 130 276" stroke="#3a3129" stroke-width="12" />
+        <path d="M 220 218 C 220 258, 232 278, 258 278 L 280 278" stroke="#3a3129" stroke-width="12" />
+        
+        <path d="M 190 218 C 190 258, 178 276, 152 276 L 130 276" stroke="#7d8694" stroke-width="7" />
+        <path d="M 220 218 C 220 258, 232 278, 258 278 L 280 278" stroke="#7d8694" stroke-width="7" />
+        
+        <path class="grid-dots" opacity="0" d="M 190 218 C 190 258, 178 276, 152 276 L 130 276" stroke="#1f9e6e" stroke-width="8.5" stroke-dasharray="1 23" />
+        <path class="grid-dots" opacity="0" d="M 220 218 C 220 258, 232 278, 258 278 L 280 278" stroke="#1f9e6e" stroke-width="8.5" stroke-dasharray="1 23" />
+      </g>
+
+      
+      <g id="wall-outlet">
+        <rect x="172" y="176" width="66" height="52" rx="12" fill="#ffffff" stroke="#3a3129" stroke-width="4" />
+        
+        <rect x="184" y="186" width="4" height="9" rx="2" fill="#525a66" />
+        <rect x="192" y="186" width="4" height="9" rx="2" fill="#525a66" />
+        <rect x="214" y="186" width="4" height="9" rx="2" fill="#525a66" />
+        <rect x="222" y="186" width="4" height="9" rx="2" fill="#525a66" />
+        
+        <rect x="180" y="196" width="20" height="22" rx="5" fill="#4f5866" stroke="#3a3129" stroke-width="3.5" />
+        <rect x="210" y="196" width="20" height="22" rx="5" fill="#4f5866" stroke="#3a3129" stroke-width="3.5" />
+        
+        <line x1="185" y1="205" x2="195" y2="205" stroke="#9aa3b2" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="215" y1="205" x2="225" y2="205" stroke="#9aa3b2" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      
+      <g id="desk-lamp">
+        
+        <rect x="98" y="216" width="12" height="52" fill="#9ea6b3" stroke="#3a3129" stroke-width="3.5" />
+        <path d="M 76 286 C 76 270, 86 266, 104 266 C 122 266, 132 270, 132 286 Z" fill="#6f7785" stroke="#3a3129" stroke-width="4" stroke-linejoin="round" />
+        
+        <circle cx="104" cy="218" r="10" fill="#4b525c" stroke="#3a3129" stroke-width="3.5" />
+        <circle class="lamp-on" opacity="0" cx="104" cy="218" r="9" fill="#fff2a6" stroke="#c98800" stroke-width="2.5" />
+        
+        <path d="M 78 168 L 130 168 L 146 218 L 62 218 Z" fill="#68707d" stroke="#3a3129" stroke-width="4" stroke-linejoin="round" />
+        
+        <path class="lamp-on" opacity="0" d="M 78 168 L 130 168 L 146 218 L 62 218 Z" fill="#ffd24c" stroke="#3a3129" stroke-width="4" stroke-linejoin="round" />
+        
+        <path d="M 84 178 L 76 206" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+      </g>
+
+      
+      <g id="tv-set">
+        
+        <line x1="296" y1="180" x2="282" y2="158" stroke="#3a3129" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="310" y1="180" x2="324" y2="158" stroke="#3a3129" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="282" cy="157" r="4.5" fill="#7d8694" stroke="#3a3129" stroke-width="2.5" />
+        <circle cx="324" cy="157" r="4.5" fill="#7d8694" stroke="#3a3129" stroke-width="2.5" />
+        
+        <rect x="294" y="258" width="18" height="16" fill="#656e7d" stroke="#3a3129" stroke-width="3.5" />
+        <rect x="278" y="274" width="50" height="12" rx="6" fill="#596270" stroke="#3a3129" stroke-width="3.5" />
+        
+        <rect x="250" y="180" width="106" height="78" rx="14" fill="#6d7c91" stroke="#3a3129" stroke-width="4" />
+        
+        <rect x="260" y="190" width="86" height="54" rx="8" fill="#2d3440" stroke="#3a3129" stroke-width="3" />
+        <line x1="270" y1="234" x2="294" y2="198" stroke="#424c5c" stroke-width="5" stroke-linecap="round" />
+        <line x1="286" y1="234" x2="300" y2="213" stroke="#424c5c" stroke-width="3" stroke-linecap="round" />
+        
+        <g class="tv-on" opacity="0" clip-path="url(#tvScreenClip)">
+          <rect x="260" y="190" width="86" height="54" fill="#9be0ff" />
+          <circle cx="281" cy="208" r="9" fill="#ffe052" />
+          <path d="M 310 212 C 310 207, 316 205, 319 208 C 322 203, 331 204, 332 209 C 336 209, 337 214, 333 215 L 312 215 C 309 215, 309 212, 310 212 Z" fill="#ffffff" />
+          <path d="M 258 244 Q 280 218, 308 234 Q 326 222, 350 244 Z" fill="#6bc478" />
+          <path d="M 258 244 Q 296 224, 350 244 Z" fill="#46a359" />
+        </g>
+        
+        <rect x="260" y="190" width="86" height="54" rx="8" fill="none" stroke="#3a3129" stroke-width="3" />
+        
+        <circle cx="336" cy="251" r="3.5" fill="#4a5059" stroke="#3a3129" stroke-width="1.5" />
+        <circle class="tv-led-on" opacity="0" cx="336" cy="251" r="3.5" fill="#1f9e6e" stroke="#136948" stroke-width="1" />
+      </g>
+
+      
+      <g class="outlet-x" opacity="1" stroke-linecap="round">
+        <line x1="176" y1="174" x2="234" y2="232" stroke="#ffffff" stroke-width="14" />
+        <line x1="234" y1="174" x2="176" y2="232" stroke="#ffffff" stroke-width="14" />
+        <line x1="176" y1="174" x2="234" y2="232" stroke="#e03c3c" stroke-width="8" />
+        <line x1="234" y1="174" x2="176" y2="232" stroke="#e03c3c" stroke-width="8" />
+      </g>
+
+      
+      <g class="outage-alert" opacity="1">
+        
+        <path d="M 118 130 C 106 130, 102 119, 108 111 C 110 102, 120 98, 128 102 C 134 91, 152 89, 162 98 C 170 94, 182 99, 184 108 C 194 110, 196 121, 188 128 C 185 130, 182 130, 178 130 Z" fill="#6b7585" stroke="#3a3129" stroke-width="3.5" stroke-linejoin="round" />
+        
+        <polygon class="bolt-flash" points="154,124 140,141 151,141 145,157 166,136 154,136 161,124" fill="#ffd23f" stroke="#a66800" stroke-width="2.5" stroke-linejoin="round" />
+        
+        <polygon points="210,108 197,114 210,120" fill="#ffe36e" stroke="#c97e00" stroke-width="3" stroke-linejoin="round" />
+        <rect x="208" y="94" width="118" height="36" rx="18" fill="#ffe36e" stroke="#c97e00" stroke-width="3" />
+        <line x1="208" y1="109" x2="208" y2="119" stroke="#ffe36e" stroke-width="4" />
+        <text x="267" y="119" text-anchor="middle" font-size="19" font-weight="900" fill="#a82727">停電了！</text>
+      </g>
+
+      
+      <rect x="72" y="298" width="64" height="26" rx="13" fill="#ffffff" stroke="#3a3129" stroke-width="2.5" />
+      <text x="104" y="317" text-anchor="middle" font-size="15" font-weight="800" fill="#3a3129">檯燈</text>
+
+      <rect x="173" y="298" width="64" height="26" rx="13" fill="#ffffff" stroke="#3a3129" stroke-width="2.5" />
+      <text x="205" y="317" text-anchor="middle" font-size="15" font-weight="800" fill="#3a3129">插座</text>
+
+      <rect x="271" y="298" width="64" height="26" rx="13" fill="#ffffff" stroke="#3a3129" stroke-width="2.5" />
+      <text x="303" y="317" text-anchor="middle" font-size="15" font-weight="800" fill="#3a3129">電視</text>
+    </g>
+
+    
+    <rect x="38" y="84" width="334" height="252" rx="20" fill="none" stroke="#3a3129" stroke-width="3.5" />
+
+    
+    <g class="status-left-on" opacity="0">
+      <rect x="51" y="344" width="308" height="38" rx="19" fill="#e6f4ee" stroke="#1f9e6e" stroke-width="3" />
+      <text x="205" y="370" text-anchor="middle" font-size="18" font-weight="800" fill="#175c42">有電時：會亮、會運作</text>
+    </g>
+    
+    <g class="status-left-off" opacity="1">
+      <rect x="51" y="344" width="308" height="38" rx="19" fill="#fdeaea" stroke="#d94242" stroke-width="3" />
+      <text x="205" y="370" text-anchor="middle" font-size="18" font-weight="800" fill="#a82727">停電時：暗掉、不能用</text>
+    </g>
+  </g>
+
+  
+  <g id="card-right">
+    
+    <rect x="412" y="20" width="366" height="380" rx="28" fill="#e5dac4" />
+    
+    <rect x="412" y="14" width="366" height="380" rx="28" fill="#fffdf7" stroke="#3a3129" stroke-width="4.5" />
+
+    
+    <rect x="434" y="28" width="322" height="44" rx="22" fill="#fceaf2" stroke="#c2407a" stroke-width="3.5" />
+    <text x="595" y="57" text-anchor="middle" font-size="21" font-weight="800" fill="#82224f">裝電池（Battery）</text>
+
+    
+    <g clip-path="url(#rightSceneClip)">
+      
+      <rect x="428" y="84" width="334" height="202" fill="#f7eff3" />
+      <rect x="428" y="286" width="334" height="50" fill="#e9d8bc" />
+      <line x1="428" y1="286" x2="762" y2="286" stroke="#c8b392" stroke-width="4" />
+
+      
+      <g class="blackout-room" opacity="1">
+        <rect x="428" y="84" width="334" height="202" fill="#444d5e" />
+        <rect x="428" y="286" width="334" height="50" fill="#596170" />
+        <line x1="428" y1="286" x2="762" y2="286" stroke="#383f4c" stroke-width="4" />
+      </g>
+
+      
+      <ellipse class="batt-aura" opacity="0.28" cx="595" cy="216" rx="44" ry="56" fill="#c2407a" />
+
+      
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 568 228 C 538 228, 540 275, 512 275 L 489 275" stroke="#3a3129" stroke-width="12" />
+        <path d="M 622 228 C 646 228, 646 275, 666 275 L 680 275" stroke="#3a3129" stroke-width="12" />
+        
+        <path d="M 568 228 C 538 228, 540 275, 512 275 L 489 275" stroke="#e9dce2" stroke-width="7" />
+        <path d="M 622 228 C 646 228, 646 275, 666 275 L 680 275" stroke="#e9dce2" stroke-width="7" />
+        
+        <path class="batt-dots-pink" stroke-dashoffset="0" d="M 568 228 C 538 228, 540 275, 512 275 L 489 275" stroke="#c2407a" stroke-width="8" stroke-dasharray="1 35" />
+        <path class="batt-dots-green" stroke-dashoffset="-18" d="M 568 228 C 538 228, 540 275, 512 275 L 489 275" stroke="#1f9e6e" stroke-width="8" stroke-dasharray="1 35" />
+
+        <path class="batt-dots-pink" stroke-dashoffset="0" d="M 622 228 C 646 228, 646 275, 666 275 L 680 275" stroke="#c2407a" stroke-width="8" stroke-dasharray="1 35" />
+        <path class="batt-dots-green" stroke-dashoffset="-18" d="M 622 228 C 646 228, 646 275, 666 275 L 680 275" stroke="#1f9e6e" stroke-width="8" stroke-dasharray="1 35" />
+      </g>
+
+      
+      <g id="flashlight" transform="translate(478, 286) rotate(-8) translate(-478, -286)">
+        
+        <polygon class="flash-beam" opacity="1" points="450,198 506,198 524,84 432,84" fill="url(#flashBeamGrad)" />
+        
+        <g class="flash-rays" opacity="1" stroke="#ffe156" stroke-width="4" stroke-linecap="round">
+          <line x1="454" y1="184" x2="444" y2="164" />
+          <line x1="478" y1="180" x2="478" y2="156" />
+          <line x1="502" y1="184" x2="512" y2="164" />
+        </g>
+        
+        <rect x="466" y="222" width="24" height="64" rx="8" fill="#4f8cb8" stroke="#3a3129" stroke-width="4" />
+        <rect x="473" y="242" width="10" height="16" rx="4" fill="#e3a600" stroke="#3a3129" stroke-width="2.5" />
+        
+        <path d="M 464 224 L 492 224 L 508 198 L 448 198 Z" fill="#e6eef5" stroke="#3a3129" stroke-width="4" stroke-linejoin="round" />
+        
+        <ellipse cx="478" cy="198" rx="30" ry="7" fill="#ffe66d" stroke="#c98800" stroke-width="3" />
+      </g>
+
+      
+      <g id="battery-icon">
+        
+        <rect x="582" y="164" width="26" height="12" rx="4" fill="#d9d4ce" stroke="#3a3129" stroke-width="3.5" />
+        
+        <rect x="568" y="174" width="54" height="84" rx="10" fill="#fff4f9" stroke="#3a3129" stroke-width="4" />
+        
+        <rect x="570" y="176" width="50" height="20" rx="6" fill="#c2407a" />
+        
+        <line x1="589" y1="186" x2="601" y2="186" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="595" y1="180" x2="595" y2="192" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+        
+        <rect x="576" y="203" width="38" height="12" rx="4" fill="#c2407a" />
+        <rect x="576" y="219" width="38" height="12" rx="4" fill="#d4558d" />
+        <rect x="576" y="235" width="38" height="12" rx="4" fill="#e26fa2" />
+        
+        <line x1="589" y1="252" x2="601" y2="252" stroke="#82224f" stroke-width="3" stroke-linecap="round" />
+        
+        <line x1="574" y1="182" x2="574" y2="246" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      
+      <polygon points="589,151 595,160 601,151" fill="#ffffff" stroke="#c2407a" stroke-width="3" stroke-linejoin="round" />
+      <rect x="517" y="122" width="156" height="30" rx="15" fill="#ffffff" stroke="#c2407a" stroke-width="3" />
+      <line x1="588" y1="152" x2="602" y2="152" stroke="#ffffff" stroke-width="4" />
+      <text x="595" y="143" text-anchor="middle" font-size="16" font-weight="800" fill="#82224f">電池（Battery）</text>
+
+      
+      <g transform="translate(704, 286)">
+        <g class="robot-sway">
+          
+          <circle class="robot-glow" opacity="1" cx="0" cy="-148" r="15" fill="#ffd23f" />
+          <g class="robot-glow" opacity="1" stroke="#ffe156" stroke-width="3" stroke-linecap="round">
+            <line x1="0" y1="-166" x2="0" y2="-172" />
+            <line x1="-14" y1="-159" x2="-19" y2="-163" />
+            <line x1="14" y1="-159" x2="19" y2="-163" />
+          </g>
+          
+          <rect x="-26" y="-18" width="20" height="18" rx="7" fill="#526478" stroke="#3a3129" stroke-width="3.5" />
+          <rect x="6" y="-18" width="20" height="18" rx="7" fill="#526478" stroke="#3a3129" stroke-width="3.5" />
+          
+          <path d="M -29 -54 Q -45 -56 -44 -72" fill="none" stroke="#526478" stroke-width="9" stroke-linecap="round" />
+          <path d="M -29 -54 Q -45 -56 -44 -72" fill="none" stroke="#3a3129" stroke-width="11" stroke-linecap="round" opacity="0.2" />
+          <path d="M 29 -54 Q 45 -56 44 -72" fill="none" stroke="#526478" stroke-width="9" stroke-linecap="round" />
+          <circle cx="-44" cy="-74" r="7" fill="#c2407a" stroke="#3a3129" stroke-width="3" />
+          <circle cx="44" cy="-74" r="7" fill="#c2407a" stroke="#3a3129" stroke-width="3" />
+          
+          <rect x="-30" y="-68" width="60" height="52" rx="14" fill="#73c2d9" stroke="#3a3129" stroke-width="4" />
+          
+          <rect x="-18" y="-56" width="36" height="28" rx="8" fill="#25303d" stroke="#3a3129" stroke-width="2.5" />
+          <circle cx="0" cy="-42" r="7" fill="#ffe052" />
+          <circle cx="-11" cy="-42" r="2.8" fill="#c2407a" />
+          <circle cx="11" cy="-42" r="2.8" fill="#1f9e6e" />
+          
+          <rect x="-8" y="-76" width="16" height="10" rx="2" fill="#8fa0b5" stroke="#3a3129" stroke-width="3" />
+          
+          <line x1="0" y1="-126" x2="0" y2="-142" stroke="#3a3129" stroke-width="4" stroke-linecap="round" />
+          <circle cx="0" cy="-148" r="7" fill="#ffe052" stroke="#c98800" stroke-width="2.5" />
+          
+          <rect x="-41" y="-108" width="9" height="16" rx="4" fill="#c2407a" stroke="#3a3129" stroke-width="3" />
+          <rect x="32" y="-108" width="9" height="16" rx="4" fill="#c2407a" stroke="#3a3129" stroke-width="3" />
+          
+          <rect x="-34" y="-126" width="68" height="52" rx="20" fill="#73c2d9" stroke="#3a3129" stroke-width="4" />
+          
+          <rect x="-24" y="-116" width="48" height="32" rx="12" fill="#25303d" stroke="#3a3129" stroke-width="2.5" />
+          <circle cx="-11" cy="-102" r="5.5" fill="#ffe052" />
+          <circle cx="11" cy="-102" r="5.5" fill="#ffe052" />
+          <circle cx="-12.5" cy="-104" r="1.8" fill="#ffffff" />
+          <circle cx="9.5" cy="-104" r="1.8" fill="#ffffff" />
+          <path d="M -8 -92 Q 0 -86 8 -92" fill="none" stroke="#ffe052" stroke-width="2.8" stroke-linecap="round" />
+        </g>
+      </g>
+
+      
+      <rect x="441" y="298" width="74" height="26" rx="13" fill="#ffffff" stroke="#3a3129" stroke-width="2.5" />
+      <text x="478" y="317" text-anchor="middle" font-size="15" font-weight="800" fill="#3a3129">手電筒</text>
+
+      <rect x="667" y="298" width="74" height="26" rx="13" fill="#ffffff" stroke="#3a3129" stroke-width="2.5" />
+      <text x="704" y="317" text-anchor="middle" font-size="15" font-weight="800" fill="#3a3129">機器人</text>
+    </g>
+
+    
+    <rect x="428" y="84" width="334" height="252" rx="20" fill="none" stroke="#3a3129" stroke-width="3.5" />
+
+    
+    <g class="status-right-on" opacity="0">
+      <rect x="441" y="344" width="308" height="38" rx="19" fill="#fceaf2" stroke="#c2407a" stroke-width="3" />
+      <text x="595" y="370" text-anchor="middle" font-size="18" font-weight="800" fill="#82224f">電池供電：會亮、會動</text>
+    </g>
+    
+    <g class="status-right-off" opacity="1">
+      <rect x="441" y="344" width="308" height="38" rx="19" fill="#fff4d1" stroke="#e3a600" stroke-width="3" />
+      <text x="595" y="370" text-anchor="middle" font-size="18" font-weight="800" fill="#8f6300">停電時：還是會亮、會動！</text>
+    </g>
+  </g>
+
+  
+  <g id="energy-legend">
+    <rect x="228" y="405" width="344" height="28" rx="14" fill="#fffdf7" stroke="#c8b99f" stroke-width="2" />
+    <circle cx="264" cy="419" r="6" fill="#1f9e6e" stroke="#3a3129" stroke-width="1.8" />
+    <text x="278" y="424" font-size="15" font-weight="700" fill="#3a3129">電</text>
+
+    <circle cx="350" cy="419" r="6" fill="#e3a600" stroke="#3a3129" stroke-width="1.8" />
+    <text x="364" y="424" font-size="15" font-weight="700" fill="#3a3129">光</text>
+
+    <circle cx="436" cy="419" r="6" fill="#c2407a" stroke="#3a3129" stroke-width="1.8" />
+    <text x="450" y="424" font-size="15" font-weight="700" fill="#3a3129">儲存（電池）</text>
+  </g>
+</svg>

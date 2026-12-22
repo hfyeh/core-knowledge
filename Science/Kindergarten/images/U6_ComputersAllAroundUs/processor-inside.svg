@@ -1,0 +1,541 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="主機箱透視圖：處理器藏在主機箱裡，外側有電源按鈕和插孔">
+  <title>電腦的大腦藏在主機箱裡：處理器、電源按鈕與插孔透視圖</title>
+  <style>
+    .font-zh {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    }
+
+    /* 電源按鈕脈動發光（5秒慢循環） */
+    .pwr-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pwrHaloPulse 5s ease-in-out infinite;
+    }
+    .pwr-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pwrRingExpand 5s ease-out infinite;
+    }
+    .pwr-cap {
+      animation: pwrCapGlow 5s ease-in-out infinite;
+    }
+
+    @keyframes pwrHaloPulse {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.26);
+        opacity: 0.95;
+      }
+    }
+    @keyframes pwrRingExpand {
+      0% {
+        transform: scale(0.96);
+        opacity: 0.8;
+      }
+      65%, 100% {
+        transform: scale(1.42);
+        opacity: 0;
+      }
+    }
+    @keyframes pwrCapGlow {
+      0%, 100% {
+        fill: #1f9e6e;
+      }
+      50% {
+        fill: #2bc48a;
+      }
+    }
+
+    /* 電線、跨邊連線與電路板訊號點流動（5秒循環，由外向內流向處理器） */
+    .flow-cable-green {
+      animation: cableFlowGreen 5s linear infinite;
+    }
+    .flow-cable-gold {
+      animation: cableFlowGold 5s linear infinite;
+    }
+    .flow-bridge {
+      animation: bridgeFlow 5s linear infinite;
+    }
+    .flow-trace {
+      animation: traceFlow 5s linear infinite;
+    }
+
+    @keyframes cableFlowGreen {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -72; }
+    }
+    @keyframes cableFlowGold {
+      from { stroke-dashoffset: -18; }
+      to { stroke-dashoffset: -90; }
+    }
+    @keyframes bridgeFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -36; }
+    }
+    @keyframes traceFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -44; }
+    }
+
+    /* 處理器柔和發光與金色小脈衝 */
+    .cpu-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cpuCorePulse 5s ease-in-out infinite;
+    }
+    .cpu-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cpuHaloBreathe 5s ease-in-out infinite;
+    }
+    .cpu-pulse-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cpuPulseRing 5s ease-out infinite;
+    }
+    .cpu-pulse-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cpuPulseRing 5s ease-out -2.5s infinite;
+    }
+
+    .spark-tl {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkTL 5s ease-in-out infinite;
+    }
+    .spark-tr {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkTR 5s ease-in-out -1.25s infinite;
+    }
+    .spark-bl {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkBL 5s ease-in-out -2.5s infinite;
+    }
+    .spark-br {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkBR 5s ease-in-out -3.75s infinite;
+    }
+
+    @keyframes cpuCorePulse {
+      0%, 100% {
+        transform: scale(0.97);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+    @keyframes cpuHaloBreathe {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.16);
+        opacity: 0.95;
+      }
+    }
+    @keyframes cpuPulseRing {
+      0% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      85%, 100% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sparkTL {
+      0%, 100% { transform: translate(0, 0) scale(0.85); opacity: 0.5; }
+      50% { transform: translate(-6px, -6px) scale(1.25); opacity: 1; }
+    }
+    @keyframes sparkTR {
+      0%, 100% { transform: translate(0, 0) scale(0.85); opacity: 0.5; }
+      50% { transform: translate(6px, -6px) scale(1.25); opacity: 1; }
+    }
+    @keyframes sparkBL {
+      0%, 100% { transform: translate(0, 0) scale(0.85); opacity: 0.5; }
+      50% { transform: translate(-6px, 6px) scale(1.25); opacity: 1; }
+    }
+    @keyframes sparkBR {
+      0%, 100% { transform: translate(0, 0) scale(0.85); opacity: 0.5; }
+      50% { transform: translate(6px, 6px) scale(1.25); opacity: 1; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="topPanelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6985a6" />
+      <stop offset="100%" stop-color="#526b89" />
+    </linearGradient>
+    <linearGradient id="sidePanelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475f7d" />
+      <stop offset="100%" stop-color="#374b64" />
+    </linearGradient>
+    <linearGradient id="frontPanelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#344861" />
+      <stop offset="100%" stop-color="#253447" />
+    </linearGradient>
+    <linearGradient id="pcbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c8c5e" />
+      <stop offset="100%" stop-color="#1e6b46" />
+    </linearGradient>
+    <linearGradient id="cpuCoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe270" />
+      <stop offset="100%" stop-color="#e3a600" />
+    </linearGradient>
+    <radialGradient id="cpuHaloGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd24c" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#e3a600" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#e3a600" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pwrHaloGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38d99a" stop-opacity="0.75" />
+      <stop offset="55%" stop-color="#1f9e6e" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#1f9e6e" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="windowClip">
+      <rect x="22" y="30" width="148" height="214" rx="15" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="460" fill="#fbf5e8" />
+
+  
+  <g fill="#efe4cd">
+    <circle cx="52" cy="54" r="6" />
+    <circle cx="78" cy="40" r="4" />
+    <circle cx="744" cy="48" r="6" />
+    <circle cx="718" cy="66" r="4" />
+    <circle cx="64" cy="396" r="5" />
+    <circle cx="92" cy="414" r="8" />
+    <circle cx="136" cy="400" r="4" />
+  </g>
+
+  
+  <g class="font-zh" text-anchor="middle">
+    <text x="394" y="35" font-size="20" font-weight="700" fill="#233245" letter-spacing="1">電腦的大腦藏在主機箱裡</text>
+    <circle cx="266" cy="28" r="4" fill="#e3a600" />
+    <circle cx="522" cy="28" r="4" fill="#1f9e6e" />
+  </g>
+
+  
+  <ellipse cx="390" cy="410" rx="205" ry="23" fill="#e9dcc4" />
+
+  
+  <path d="M 792 392 C 718 430, 618 440, 566 406 C 548 394, 538 372, 514 354" fill="none" stroke="#e4d6bb" stroke-width="16" stroke-linecap="round" />
+
+  
+  <path d="M 232 98 L 346 72 L 536 104 L 536 376 L 522 379 L 522 390 L 494 396 L 494 385 L 436 399 L 436 410 L 408 414 L 408 400 L 272 377 L 272 387 L 244 382 L 244 372 L 232 370 Z" fill="#e3d5ba" stroke="#e3d5ba" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+
+  
+  <path d="M 792 384 C 718 422, 618 432, 566 398 C 548 386, 538 364, 514 346" fill="none" stroke="#ffffff" stroke-width="23" stroke-linecap="round" />
+
+  
+  <path d="M 232 92 L 346 66 L 536 98 L 536 370 L 522 373 L 522 384 L 494 390 L 494 379 L 436 393 L 436 404 L 408 408 L 408 394 L 272 371 L 272 381 L 244 376 L 244 366 L 232 364 Z" fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
+
+  
+  <g stroke="#233245" stroke-width="3" stroke-linejoin="round">
+    <polygon points="244,365 272,370 272,381 244,376" fill="#202e3e" />
+    <polygon points="408,393 422,396 422,407 408,404" fill="#202e3e" />
+    <polygon points="422,396 436,393 436,404 422,407" fill="#182330" />
+    <polygon points="494,379 522,373 522,384 494,390" fill="#182330" />
+  </g>
+
+  
+  <polygon points="232,92 346,66 536,98 422,124" fill="url(#topPanelGrad)" stroke="#233245" stroke-width="3.5" stroke-linejoin="round" />
+  
+  <path d="M 262 92 L 346 74 L 502 100" fill="none" stroke="#85a2c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+
+  
+  <g transform="matrix(1 0.168421 0 1 232 92)">
+    
+    <polygon points="0,0 190,0 190,272 0,272" fill="url(#sidePanelGrad)" stroke="#233245" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <rect x="16" y="24" width="158" height="224" rx="20" fill="#223244" stroke="#182330" stroke-width="3" />
+    <rect x="22" y="30" width="148" height="214" rx="15" fill="#12202d" />
+
+    
+    <g clip-path="url(#windowClip)">
+      
+      <rect x="26" y="34" width="142" height="206" rx="10" fill="url(#pcbGrad)" stroke="#164d32" stroke-width="2.5" />
+
+      
+      <g>
+        <circle cx="36" cy="44" r="4.5" fill="#e3a600" stroke="#164d32" stroke-width="1.2" />
+        <circle cx="36" cy="44" r="2" fill="#182838" />
+        <circle cx="158" cy="44" r="4.5" fill="#e3a600" stroke="#164d32" stroke-width="1.2" />
+        <circle cx="158" cy="44" r="2" fill="#182838" />
+        <circle cx="36" cy="230" r="4.5" fill="#e3a600" stroke="#164d32" stroke-width="1.2" />
+        <circle cx="36" cy="230" r="2" fill="#182838" />
+        <circle cx="158" cy="230" r="4.5" fill="#e3a600" stroke="#164d32" stroke-width="1.2" />
+        <circle cx="158" cy="230" r="2" fill="#182838" />
+      </g>
+
+      
+      
+      <rect x="42" y="52" width="32" height="22" rx="4" fill="#1d3546" stroke="#122430" stroke-width="1.6" />
+      <line x1="48" y1="59" x2="68" y2="59" stroke="#3c607a" stroke-width="2" stroke-linecap="round" />
+      <line x1="48" y1="66" x2="62" y2="66" stroke="#3c607a" stroke-width="2" stroke-linecap="round" />
+      
+      <circle cx="88" cy="58" r="6" fill="#2c4e6b" stroke="#142838" stroke-width="1.4" />
+      <circle cx="88" cy="58" r="3" fill="#e3a600" />
+      <circle cx="105" cy="58" r="6" fill="#2c4e6b" stroke="#142838" stroke-width="1.4" />
+      <circle cx="105" cy="58" r="3" fill="#e3a600" />
+      
+      <rect x="42" y="206" width="58" height="14" rx="3" fill="#1a3748" stroke="#122530" stroke-width="1.5" />
+      <g fill="#f0c243">
+        <rect x="48" y="217" width="5" height="4" rx="0.8" />
+        <rect x="57" y="217" width="5" height="4" rx="0.8" />
+        <rect x="66" y="217" width="5" height="4" rx="0.8" />
+        <rect x="75" y="217" width="5" height="4" rx="0.8" />
+        <rect x="84" y="217" width="5" height="4" rx="0.8" />
+      </g>
+      
+      <path d="M 122 52 L 138 52 L 146 60" fill="none" stroke="#175235" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 116 226 L 142 226" fill="none" stroke="#175235" stroke-width="3" stroke-linecap="round" />
+
+      
+      <g fill="none" stroke="#13472e" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 164 84 L 142 84 Q 134 84 134 92 L 134 114 Q 134 122 126 122 L 122 122" />
+        
+        <path d="M 164 186 L 142 186 Q 134 186 134 178 L 134 154 Q 134 146 126 146 L 122 146" />
+        
+        <path d="M 164 200 L 120 200 Q 109 200 109 189 L 109 170" />
+        
+        <path d="M 54 124 L 42 124 Q 36 124 36 118 L 36 86" />
+        <path d="M 54 144 L 42 144 Q 36 144 36 150 L 36 196" />
+      </g>
+
+      
+      <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 164 84 L 142 84 Q 134 84 134 92 L 134 114 Q 134 122 126 122 L 122 122" stroke="#28bd84" />
+        <path d="M 164 186 L 142 186 Q 134 186 134 178 L 134 154 Q 134 146 126 146 L 122 146" stroke="#d8a215" />
+        <path d="M 164 200 L 120 200 Q 109 200 109 189 L 109 170" stroke="#28bd84" />
+        <path d="M 54 124 L 42 124 Q 36 124 36 118 L 36 86" stroke="#d8a215" opacity="0.85" />
+        <path d="M 54 144 L 42 144 Q 36 144 36 150 L 36 196" stroke="#28bd84" opacity="0.85" />
+      </g>
+
+      
+      <g fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="flow-trace" d="M 164 84 L 142 84 Q 134 84 134 92 L 134 114 Q 134 122 126 122 L 122 122" stroke="#5bf0b3" stroke-dasharray="1 21" stroke-dashoffset="0" />
+        <path class="flow-trace" d="M 164 186 L 142 186 Q 134 186 134 178 L 134 154 Q 134 146 126 146 L 122 146" stroke="#ffe066" stroke-dasharray="1 21" stroke-dashoffset="-11" />
+        <path class="flow-trace" d="M 164 200 L 120 200 Q 109 200 109 189 L 109 170" stroke="#5bf0b3" stroke-dasharray="1 21" stroke-dashoffset="-6" />
+        <path class="flow-trace" d="M 54 124 L 42 124 Q 36 124 36 118 L 36 86" stroke="#ffe066" stroke-dasharray="1 21" stroke-dashoffset="-4" />
+        <path class="flow-trace" d="M 54 144 L 42 144 Q 36 144 36 150 L 36 196" stroke="#5bf0b3" stroke-dasharray="1 21" stroke-dashoffset="-13" />
+      </g>
+
+      
+      <circle cx="164" cy="84" r="5.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="1.5" />
+      <circle cx="164" cy="186" r="5.5" fill="#e3a600" stroke="#ffffff" stroke-width="1.5" />
+      <circle cx="164" cy="200" r="5.5" fill="#1f9e6e" stroke="#ffffff" stroke-width="1.5" />
+
+      
+      <circle class="cpu-halo" cx="89" cy="134" r="49" fill="url(#cpuHaloGrad)" opacity="0.72" />
+      <rect class="cpu-pulse-1" x="58" y="103" width="62" height="62" rx="12" fill="none" stroke="#e3a600" stroke-width="3.5" opacity="0.62" />
+      <rect class="cpu-pulse-2" x="58" y="103" width="62" height="62" rx="12" fill="none" stroke="#ffd24c" stroke-width="2.5" opacity="0.32" />
+
+      
+      <g fill="#f0c243" stroke="#8a6200" stroke-width="0.9">
+        
+        <rect x="67" y="95" width="4" height="9" rx="1.2" />
+        <rect x="77" y="95" width="4" height="9" rx="1.2" />
+        <rect x="87" y="95" width="4" height="9" rx="1.2" />
+        <rect x="97" y="95" width="4" height="9" rx="1.2" />
+        <rect x="107" y="95" width="4" height="9" rx="1.2" />
+        
+        <rect x="67" y="164" width="4" height="9" rx="1.2" />
+        <rect x="77" y="164" width="4" height="9" rx="1.2" />
+        <rect x="87" y="164" width="4" height="9" rx="1.2" />
+        <rect x="97" y="164" width="4" height="9" rx="1.2" />
+        <rect x="107" y="164" width="4" height="9" rx="1.2" />
+        
+        <rect x="50" y="112" width="9" height="4" rx="1.2" />
+        <rect x="50" y="122" width="9" height="4" rx="1.2" />
+        <rect x="50" y="132" width="9" height="4" rx="1.2" />
+        <rect x="50" y="142" width="9" height="4" rx="1.2" />
+        <rect x="50" y="152" width="9" height="4" rx="1.2" />
+        
+        <rect x="119" y="112" width="9" height="4" rx="1.2" />
+        <rect x="119" y="122" width="9" height="4" rx="1.2" />
+        <rect x="119" y="132" width="9" height="4" rx="1.2" />
+        <rect x="119" y="142" width="9" height="4" rx="1.2" />
+        <rect x="119" y="152" width="9" height="4" rx="1.2" />
+      </g>
+
+      
+      <rect x="58" y="103" width="62" height="62" rx="10" fill="#223245" stroke="#ffd24c" stroke-width="2.5" />
+
+      
+      <g class="cpu-core">
+        <rect x="70" y="115" width="38" height="38" rx="7" fill="url(#cpuCoreGrad)" stroke="#fff0a6" stroke-width="1.8" />
+        
+        <rect x="81" y="126" width="16" height="16" rx="3" fill="#223245" opacity="0.22" />
+        <path d="M 89 120 L 89 126 M 89 142 L 89 148 M 75 134 L 81 134 M 97 134 L 103 134" stroke="#fff4be" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="89" cy="134" r="4.5" fill="#fff8d6" />
+      </g>
+
+      
+      <circle class="spark-tl" cx="50" cy="95" r="3.6" fill="#ffd24c" opacity="0.88" />
+      <circle class="spark-tr" cx="128" cy="95" r="3.6" fill="#ffd24c" opacity="0.88" />
+      <circle class="spark-bl" cx="50" cy="173" r="3.6" fill="#ffd24c" opacity="0.88" />
+      <circle class="spark-br" cx="128" cy="173" r="3.6" fill="#ffd24c" opacity="0.88" />
+
+      
+      <path d="M 32 108 L 108 32 L 128 32 L 32 128 Z" fill="#ffffff" opacity="0.09" />
+      <path d="M 32 146 L 146 32 L 154 32 L 32 154 Z" fill="#ffffff" opacity="0.06" />
+    </g>
+
+    
+    <rect x="22" y="30" width="148" height="214" rx="15" fill="none" stroke="#182330" stroke-width="2.5" />
+    <rect x="16" y="24" width="158" height="224" rx="20" fill="none" stroke="#5b789b" stroke-width="2" opacity="0.55" />
+  </g>
+
+  
+  <g transform="matrix(1 -0.22807 0 1 422 124)">
+    
+    <polygon points="0,0 114,0 114,272 0,272" fill="url(#frontPanelGrad)" stroke="#233245" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <rect x="10" y="14" width="94" height="244" rx="12" fill="none" stroke="#466180" stroke-width="2" opacity="0.7" />
+
+    
+    <g stroke="#1b2836" stroke-width="4" stroke-linecap="round">
+      <line x1="30" y1="30" x2="84" y2="30" />
+      <line x1="30" y1="40" x2="84" y2="40" />
+      <line x1="30" y1="240" x2="84" y2="240" />
+      <line x1="30" y1="250" x2="84" y2="250" />
+    </g>
+
+    
+    <g>
+      <circle class="pwr-halo" cx="57" cy="84" r="32" fill="url(#pwrHaloGrad)" opacity="0.78" />
+      <circle cx="57" cy="84" r="25" fill="#1a2735" stroke="#4b688a" stroke-width="2" />
+      <circle class="pwr-ring" cx="57" cy="84" r="22" fill="none" stroke="#1f9e6e" stroke-width="3.5" opacity="0.65" />
+      <circle class="pwr-cap" cx="57" cy="84" r="19" fill="#1f9e6e" stroke="#125e41" stroke-width="2.2" />
+      
+      <path d="M 44 79 A 14 14 0 0 1 70 79" fill="none" stroke="#8df2c8" stroke-width="2.4" stroke-linecap="round" opacity="0.75" />
+      
+      <path d="M 62.2 77.6 A 9 9 0 1 1 51.8 77.6" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="57" y1="73" x2="57" y2="83" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      <rect x="16" y="146" width="82" height="82" rx="12" fill="#1b2836" stroke="#4b688a" stroke-width="2" />
+
+      
+      <rect x="26" y="157" width="26" height="12" rx="2.5" fill="#0d151f" stroke="#6283a8" stroke-width="1.5" />
+      <rect x="29" y="160" width="20" height="3.5" rx="1" fill="#4b9cd3" />
+
+      <rect x="62" y="157" width="26" height="12" rx="2.5" fill="#0d151f" stroke="#6283a8" stroke-width="1.5" />
+      <rect x="65" y="160" width="20" height="3.5" rx="1" fill="#4b9cd3" />
+
+      
+      <circle cx="39" cy="184" r="7" fill="#0d151f" stroke="#1f9e6e" stroke-width="3" />
+      <circle cx="75" cy="184" r="7" fill="#0d151f" stroke="#e07454" stroke-width="3" />
+
+      
+      <rect x="34" y="201" width="46" height="16" rx="4" fill="#0d151f" stroke="#e3a600" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <line x1="422" y1="125" x2="422" y2="395" stroke="#718fb2" stroke-width="2" opacity="0.65" />
+
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 453 201 L 422 206 L 396 204" stroke="#152432" stroke-width="7.5" opacity="0.65" />
+    <path d="M 438 307 L 422 310 L 396 306" stroke="#152432" stroke-width="7.5" opacity="0.65" />
+    <path d="M 456 325 L 422 325 L 396 320" stroke="#152432" stroke-width="7.5" opacity="0.65" />
+
+    <path class="flow-bridge" d="M 453 201 L 422 206 L 396 204" stroke="#1f9e6e" stroke-width="5.5" stroke-dasharray="1 17" stroke-dashoffset="0" />
+    <path class="flow-bridge" d="M 438 307 L 422 310 L 396 306" stroke="#e3a600" stroke-width="5.5" stroke-dasharray="1 17" stroke-dashoffset="-6" />
+    <path class="flow-bridge" d="M 456 325 L 422 325 L 396 320" stroke="#1f9e6e" stroke-width="5.5" stroke-dasharray="1 17" stroke-dashoffset="-11" />
+  </g>
+
+  
+  <path d="M 792 384 C 718 422, 618 432, 566 398 C 548 386, 538 364, 514 346" fill="none" stroke="#233245" stroke-width="15" stroke-linecap="round" />
+  <path d="M 792 384 C 718 422, 618 432, 566 398 C 548 386, 538 364, 514 346" fill="none" stroke="#3d546e" stroke-width="9" stroke-linecap="round" />
+
+  
+  <path class="flow-cable-green" d="M 792 384 C 718 422, 618 432, 566 398 C 548 386, 538 364, 514 346" fill="none" stroke="#35d996" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 35" stroke-dashoffset="0" />
+  <path class="flow-cable-gold" d="M 792 384 C 718 422, 618 432, 566 398 C 548 386, 538 364, 514 346" fill="none" stroke="#ffcf40" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 35" stroke-dashoffset="-18" />
+
+  
+  <g transform="translate(479 320) rotate(37)">
+    <rect x="-4" y="-6" width="13" height="12" rx="2" fill="#cbd5e1" stroke="#233245" stroke-width="2" />
+    <rect x="6" y="-11" width="32" height="22" rx="6" fill="#386fa4" stroke="#233245" stroke-width="2.8" />
+    <rect x="10" y="-7" width="22" height="4" rx="2" fill="#75b5e6" />
+    <g stroke="#20466b" stroke-width="2" stroke-linecap="round">
+      <line x1="20" y1="0" x2="20" y2="6" />
+      <line x1="25" y1="0" x2="25" y2="6" />
+      <line x1="30" y1="0" x2="30" y2="6" />
+    </g>
+    <rect x="36" y="-6.5" width="11" height="13" rx="3" fill="#2b3f54" stroke="#233245" stroke-width="2.4" />
+  </g>
+
+  
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 213 224 Q 246 227, 279 233" />
+    <path d="M 268 225 L 280 233 L 267 239" />
+    
+    <path d="M 568 154 Q 536 162, 510 183" />
+    <path d="M 523 182 L 510 183 L 514 170" />
+    
+    <path d="M 568 280 Q 546 283, 526 288" />
+    <path d="M 537 278 L 525 288 L 540 292" />
+  </g>
+
+  
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 213 224 Q 246 227, 279 233" stroke="#e3a600" />
+    <path d="M 268 225 L 280 233 L 267 239" stroke="#e3a600" />
+    
+    <path d="M 568 154 Q 536 162, 510 183" stroke="#1f9e6e" />
+    <path d="M 523 182 L 510 183 L 514 170" stroke="#1f9e6e" />
+    
+    <path d="M 568 280 Q 546 283, 526 288" stroke="#386fa4" />
+    <path d="M 537 278 L 525 288 L 540 292" stroke="#386fa4" />
+  </g>
+
+  
+  <g class="font-zh">
+    <rect x="16" y="181" width="194" height="96" rx="18" fill="#e5d7be" />
+    <rect x="16" y="176" width="194" height="96" rx="18" fill="#ffffff" stroke="#e3a600" stroke-width="3.5" />
+    <text x="113" y="210" text-anchor="middle" font-size="24" font-weight="700" fill="#233245">處理器</text>
+    <text x="113" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="#9a7000">（Processor）</text>
+    <line x1="38" y1="239" x2="188" y2="239" stroke="#f5dfa0" stroke-width="2" stroke-linecap="round" />
+    <text x="113" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#5e5038">藏在裡面，讓電腦運作</text>
+  </g>
+
+  
+  <g class="font-zh">
+    <rect x="572" y="119" width="212" height="74" rx="18" fill="#e5d7be" />
+    <rect x="572" y="114" width="212" height="74" rx="18" fill="#ffffff" stroke="#1f9e6e" stroke-width="3.5" />
+    <text x="678" y="148" text-anchor="middle" font-size="24" font-weight="700" fill="#233245">電源按鈕</text>
+    <text x="678" y="171" text-anchor="middle" font-size="13" font-weight="600" fill="#177853">（Power button）</text>
+  </g>
+
+  
+  <g class="font-zh">
+    <rect x="572" y="247" width="212" height="74" rx="18" fill="#e5d7be" />
+    <rect x="572" y="242" width="212" height="74" rx="18" fill="#ffffff" stroke="#386fa4" stroke-width="3.5" />
+    <text x="678" y="276" text-anchor="middle" font-size="24" font-weight="700" fill="#233245">插孔</text>
+    <text x="678" y="299" text-anchor="middle" font-size="13" font-weight="600" fill="#2c5882">（Ports）</text>
+  </g>
+</svg>
