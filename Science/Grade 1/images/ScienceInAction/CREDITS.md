@@ -1,0 +1,12 @@
+# 照片來源與授權（Photo credits）
+
+| 檔案 | 作者 | 授權 | 來源 |
+|---|---|---|---|
+| mary-anning.jpg | Credited to 'Mr. Grey' in Crispin Tickell's book 'Mary Anning of Lyme Regis' (1996) | [Public domain](https://commons.wikimedia.org/wiki/File:Mary_Anning_painting.jpg) | [File:Mary Anning painting.jpg](https://commons.wikimedia.org/wiki/File:Mary_Anning_painting.jpg) |
+| fossil-jacket-lab.jpg | BLMUtah | [Public domain](https://commons.wikimedia.org/wiki/File:Plaster_Dinosaur_Jackets_to_protect_the_fossils_for_transport_(48405254252).jpg) | [File:Plaster Dinosaur Jackets to protect the fossils for transport (48405254252).jpg](https://commons.wikimedia.org/wiki/File:Plaster_Dinosaur_Jackets_to_protect_the_fossils_for_transport_(48405254252).jpg) |
+| trex-skull.jpg | USDAgov | [Public domain](https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_skeleton_is_on_display_in_the_Dinosaurs_hall_at_the_Smithsonian%27s_National_Museum_of_Natural_History_in_Washington,_D.C..jpg) | [File:Tyrannosaurus Rex skeleton is on display in the Dinosaurs hall at the Smithsonian's National Museum of Natural History in Washington, D.C..jpg](https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_skeleton_is_on_display_in_the_Dinosaurs_hall_at_the_Smithsonian%27s_National_Museum_of_Natural_History_in_Washington,_D.C..jpg) |
+| dinosaur-museum.jpg | Gary Todd from Xinzheng, China | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [File:Dinosaur Hall (10436523194).jpg](https://commons.wikimedia.org/wiki/File:Dinosaur_Hall_(10436523194).jpg) |
+| giant-sloth-fossil.jpg | T-Rex Taylor | [Public domain](https://commons.wikimedia.org/wiki/File:Megatherium_FMNH.jpg) | [File:Megatherium FMNH.jpg](https://commons.wikimedia.org/wiki/File:Megatherium_FMNH.jpg) |
+| carl-sagan.jpg | NASA/JPL | [Public domain](https://commons.wikimedia.org/wiki/File:Sagan_large.jpg) | [File:Sagan large.jpg](https://commons.wikimedia.org/wiki/File:Sagan_large.jpg) |
+| viking2-mars.jpg | NASA | [Public domain](https://commons.wikimedia.org/wiki/File:Viking2lander1.jpg) | [File:Viking2lander1.jpg](https://commons.wikimedia.org/wiki/File:Viking2lander1.jpg) |
+| montana-badlands.jpg | mypubliclands | [Public domain](https://commons.wikimedia.org/wiki/File:My_Public_Lands_Roadtrip-_Terry_Badlands_in_Montana_(20086888614).jpg) | [File:My Public Lands Roadtrip- Terry Badlands in Montana (20086888614).jpg](https://commons.wikimedia.org/wiki/File:My_Public_Lands_Roadtrip-_Terry_Badlands_in_Montana_(20086888614).jpg) |
