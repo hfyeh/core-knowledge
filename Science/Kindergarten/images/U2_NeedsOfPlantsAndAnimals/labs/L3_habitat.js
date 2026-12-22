@@ -28,7 +28,7 @@ export function mount(root, ctx) {
 
   const ANIMAL_FEEDBACK = {
     butterfly: { p: [0.35, 0.50], t: '飛來囉！', c: '#d96b98' },
-    rabbit: { p: [0.28, 0.72], t: '蹦蹦跳！', c: '#c97b42' },
+    rabbit: { p: [0.36, 0.80], t: '蹦蹦跳！', c: '#c97b42' },
     frog: { p: [0.63, 0.75], t: '呱！', c: '#2e8b57' },
     bird: { p: [0.76, 0.39], t: '啾啾！', c: '#3578b8' }
   };
@@ -581,7 +581,7 @@ export function mount(root, ctx) {
       { x: 0.25, y: 0.62, c: '#ff7fa3', s: 1.05 },
       { x: 0.32, y: 0.56, c: '#ffd166', s: 1.15 },
       { x: 0.37, y: 0.69, c: '#ff9b71', s: 1.1 },
-      { x: 0.28, y: 0.77, c: '#c6a4ff', s: 1.0 },
+      { x: 0.21, y: 0.62, c: '#c6a4ff', s: 1.0 },
       { x: 0.43, y: 0.64, c: '#ff7fa3', s: 0.95 },
       { x: 0.47, y: 0.77, c: '#ffd166', s: 0.9 }
     ];
@@ -667,9 +667,9 @@ export function mount(root, ctx) {
     const es = envScale();
     const sway = reducedMotion ? 0 : Math.sin(t * 1.8) * 2.5;
 
-    // Shrub in the lower-left corner of the grass
+    // Shrub in the lower-left corner inside the lot
     g.save();
-    g.translate(36 * es + 8, cssH - 14 * es - 6);
+    g.translate(cssW * 0.17 + 34 * es + 8, cssH * 0.88 - 14 * es - 4);
     g.scale(p * es, p * es);
     g.fillStyle = '#3f8a42';
     g.beginPath();
@@ -950,7 +950,7 @@ export function mount(root, ctx) {
 
     const specs = [
       { id: 'butterfly', out: [narrow ? 0.16 : 0.11, 0.36], inPos: [0.35, 0.50], dir: -1, draw: drawButterfly },
-      { id: 'rabbit', out: [narrow ? 0.16 : 0.12, 0.81], inPos: [0.28, 0.72], dir: -1, draw: drawRabbit },
+      { id: 'rabbit', out: [narrow ? 0.16 : 0.12, 0.81], inPos: [0.36, 0.80], dir: -1, draw: drawRabbit },
       { id: 'bird', out: [narrow ? 0.84 : 0.89, 0.35], inPos: [0.76, 0.40], dir: 1, draw: drawBird },
       { id: 'frog', out: [narrow ? 0.84 : 0.88, 0.81], inPos: [0.63, 0.75], dir: 1, draw: drawFrog }
     ];
