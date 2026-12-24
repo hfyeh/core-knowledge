@@ -1,0 +1,600 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="帝王斑蝶的一生">
+  <title>帝王斑蝶的一生</title>
+  <desc>中間是一株頂端開粉紫色小花、葉子對生的馬利筋，周圍以順時針圓圈排列四個階段：卵、毛毛蟲、蛹、蝴蝶，呈現帝王斑蝶一生都離不開馬利筋。</desc>
+  <style>
+    text {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    .stage-1-ring {
+      transform-box: view-box;
+      transform-origin: 160px 142px;
+      animation: pulse-ring-1 10s ease-in-out infinite;
+    }
+    .stage-2-ring {
+      transform-box: view-box;
+      transform-origin: 640px 142px;
+      animation: pulse-ring-2 10s ease-in-out infinite;
+    }
+    .stage-3-ring {
+      transform-box: view-box;
+      transform-origin: 640px 336px;
+      animation: pulse-ring-3 10s ease-in-out infinite;
+    }
+    .stage-4-ring {
+      transform-box: view-box;
+      transform-origin: 160px 336px;
+      animation: pulse-ring-4 10s ease-in-out infinite;
+    }
+
+    .pill-1 {
+      transform-box: view-box;
+      transform-origin: 160px 206px;
+      animation: pulse-pill-1 10s ease-in-out infinite;
+    }
+    .pill-2 {
+      transform-box: view-box;
+      transform-origin: 640px 206px;
+      animation: pulse-pill-2 10s ease-in-out infinite;
+    }
+    .pill-3 {
+      transform-box: view-box;
+      transform-origin: 640px 400px;
+      animation: pulse-pill-3 10s ease-in-out infinite;
+    }
+    .pill-4 {
+      transform-box: view-box;
+      transform-origin: 160px 400px;
+      animation: pulse-pill-4 10s ease-in-out infinite;
+    }
+
+    .arrow-1-fill {
+      animation: glow-arrow-1 10s ease-in-out infinite;
+    }
+    .arrow-2-fill {
+      animation: glow-arrow-2 10s ease-in-out infinite;
+    }
+    .arrow-3-fill {
+      animation: glow-arrow-3 10s ease-in-out infinite;
+    }
+    .arrow-4-fill {
+      animation: glow-arrow-4 10s ease-in-out infinite;
+    }
+
+    .egg-zoom {
+      transform-box: view-box;
+      transform-origin: 180px 152px;
+      animation: zoom-egg 10s ease-in-out infinite;
+    }
+
+    .caterpillar-body {
+      transform-box: view-box;
+      transform-origin: 682px 146px;
+      animation: stretch-caterpillar 10s ease-in-out infinite;
+    }
+    .bite-notch {
+      transform-box: view-box;
+      transform-origin: 620px 148px;
+      animation: widen-bite 10s ease-in-out infinite;
+    }
+    .leaf-crumb {
+      transform-box: view-box;
+      transform-origin: 616px 158px;
+      animation: chew-crumb 10s ease-in-out infinite;
+    }
+
+    .chrysalis-swing {
+      transform-box: view-box;
+      transform-origin: 640px 313px;
+      animation: sway-chrysalis 10s ease-in-out infinite;
+    }
+    .gold-dots {
+      animation: shimmer-dots 10s ease-in-out infinite;
+    }
+
+    .wing-left {
+      transform-box: view-box;
+      transform-origin: 158px 324px;
+      animation: flap-wing-left 10s ease-in-out infinite;
+    }
+    .wing-right {
+      transform-box: view-box;
+      transform-origin: 162px 324px;
+      animation: flap-wing-right 10s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring-1 {
+      0%, 100% { transform: scale(1.03); opacity: 0.92; }
+      10%, 18% { transform: scale(1.06); opacity: 1; }
+      28%, 92% { transform: scale(1); opacity: 0.36; }
+    }
+    @keyframes pulse-ring-2 {
+      0%, 22% { transform: scale(1); opacity: 0.36; }
+      32%, 44% { transform: scale(1.06); opacity: 1; }
+      54%, 100% { transform: scale(1); opacity: 0.36; }
+    }
+    @keyframes pulse-ring-3 {
+      0%, 47% { transform: scale(1); opacity: 0.36; }
+      57%, 69% { transform: scale(1.06); opacity: 1; }
+      79%, 100% { transform: scale(1); opacity: 0.36; }
+    }
+    @keyframes pulse-ring-4 {
+      0%, 72% { transform: scale(1); opacity: 0.36; }
+      82%, 94% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.36; }
+    }
+
+    @keyframes pulse-pill-1 {
+      0%, 100% { transform: scale(1.02); }
+      10%, 18% { transform: scale(1.06); }
+      28%, 92% { transform: scale(1); }
+    }
+    @keyframes pulse-pill-2 {
+      0%, 22%, 54%, 100% { transform: scale(1); }
+      32%, 44% { transform: scale(1.06); }
+    }
+    @keyframes pulse-pill-3 {
+      0%, 47%, 79%, 100% { transform: scale(1); }
+      57%, 69% { transform: scale(1.06); }
+    }
+    @keyframes pulse-pill-4 {
+      0%, 72%, 100% { transform: scale(1); }
+      82%, 94% { transform: scale(1.06); }
+    }
+
+    @keyframes glow-arrow-1 {
+      0%, 14%, 34%, 100% { fill: #F4D36B; stroke: #F4D36B; }
+      22%, 27% { fill: #FF991C; stroke: #FF991C; }
+    }
+    @keyframes glow-arrow-2 {
+      0%, 39%, 59%, 100% { fill: #F4D36B; stroke: #F4D36B; }
+      47%, 52% { fill: #FF991C; stroke: #FF991C; }
+    }
+    @keyframes glow-arrow-3 {
+      0%, 64%, 84%, 100% { fill: #F4D36B; stroke: #F4D36B; }
+      72%, 77% { fill: #FF991C; stroke: #FF991C; }
+    }
+    @keyframes glow-arrow-4 {
+      0%, 89%, 100% { fill: #FF991C; stroke: #FF991C; }
+      8%, 85% { fill: #F4D36B; stroke: #F4D36B; }
+    }
+
+    @keyframes zoom-egg {
+      0%, 26%, 100% { transform: scale(1); }
+      10%, 17% { transform: scale(1.09); }
+    }
+
+    @keyframes stretch-caterpillar {
+      0%, 24%, 52%, 100% { transform: scaleX(1) scaleY(1); }
+      29% { transform: scaleX(0.94) scaleY(1.03); }
+      35% { transform: scaleX(1.09) scaleY(0.97); }
+      40% { transform: scaleX(0.97) scaleY(1.02); }
+      46% { transform: scaleX(1.08) scaleY(0.97); }
+    }
+    @keyframes widen-bite {
+      0%, 26%, 52%, 100% { transform: scale(1); }
+      34% { transform: scale(1.15); }
+      40% { transform: scale(1.32); }
+      47% { transform: scale(1.48); }
+    }
+    @keyframes chew-crumb {
+      0%, 28%, 52%, 100% { transform: translateY(0px) rotate(0deg); }
+      36% { transform: translateY(3px) rotate(12deg); }
+      44% { transform: translateY(6px) rotate(-10deg); }
+    }
+
+    @keyframes sway-chrysalis {
+      0%, 49%, 77%, 100% { transform: rotate(0deg); }
+      54% { transform: rotate(6deg); }
+      59% { transform: rotate(-6deg); }
+      64% { transform: rotate(4.5deg); }
+      69% { transform: rotate(-3.5deg); }
+      73% { transform: rotate(1.5deg); }
+    }
+    @keyframes shimmer-dots {
+      0%, 49%, 77%, 100% { opacity: 0.92; }
+      58%, 67% { opacity: 1; }
+    }
+
+    @keyframes flap-wing-left {
+      0%, 74%, 99%, 100% { transform: scaleX(1); }
+      79% { transform: scaleX(0.45); }
+      84% { transform: scaleX(1); }
+      89% { transform: scaleX(0.5); }
+      94% { transform: scaleX(1); }
+    }
+    @keyframes flap-wing-right {
+      0%, 74%, 99%, 100% { transform: scaleX(1); }
+      79% { transform: scaleX(0.45); }
+      84% { transform: scaleX(1); }
+      89% { transform: scaleX(0.5); }
+      94% { transform: scaleX(1); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#EBF6FC" />
+  <path d="M 0,342 Q 190,308 400,334 Q 610,360 800,322 L 800,440 L 0,440 Z" fill="#DDF0C9" />
+  <path d="M 0,382 Q 210,358 415,378 Q 620,398 800,372 L 800,440 L 0,440 Z" fill="#C9E6AE" />
+
+  
+  
+  <path d="M 238,118 Q 400,56 548,112" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 561,117 L 540,121 L 548,100 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+  <path d="M 238,118 Q 400,56 548,112" fill="none" stroke="#263238" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 561,117 L 540,121 L 548,100 Z" fill="#263238" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path class="arrow-1-fill" d="M 238,118 Q 400,56 548,112" fill="none" stroke="#F4D36B" stroke-width="7.5" stroke-linecap="round" />
+  <path class="arrow-1-fill" d="M 561,117 L 540,121 L 548,100 Z" fill="#F4D36B" stroke="#F4D36B" stroke-width="1" stroke-linejoin="round" />
+
+  
+  <path d="M 712,178 Q 762,239 720,290" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 711,301 L 714,280 L 731,294 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+  <path d="M 712,178 Q 762,239 720,290" fill="none" stroke="#263238" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 711,301 L 714,280 L 731,294 Z" fill="#263238" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path class="arrow-2-fill" d="M 712,178 Q 762,239 720,290" fill="none" stroke="#F4D36B" stroke-width="7.5" stroke-linecap="round" />
+  <path class="arrow-2-fill" d="M 711,301 L 714,280 L 731,294 Z" fill="#F4D36B" stroke="#F4D36B" stroke-width="1" stroke-linejoin="round" />
+
+  
+  <path d="M 562,356 Q 400,456 250,362" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 238,355 L 259,355 L 248,373 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+  <path d="M 562,356 Q 400,456 250,362" fill="none" stroke="#263238" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 238,355 L 259,355 L 248,373 Z" fill="#263238" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path class="arrow-3-fill" d="M 562,356 Q 400,456 250,362" fill="none" stroke="#F4D36B" stroke-width="7.5" stroke-linecap="round" />
+  <path class="arrow-3-fill" d="M 238,355 L 259,355 L 248,373 Z" fill="#F4D36B" stroke="#F4D36B" stroke-width="1" stroke-linejoin="round" />
+
+  
+  <path d="M 88,300 Q 38,239 80,188" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 89,177 L 86,198 L 69,184 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+  <path d="M 88,300 Q 38,239 80,188" fill="none" stroke="#263238" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 89,177 L 86,198 L 69,184 Z" fill="#263238" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path class="arrow-4-fill" d="M 88,300 Q 38,239 80,188" fill="none" stroke="#F4D36B" stroke-width="7.5" stroke-linecap="round" />
+  <path class="arrow-4-fill" d="M 89,177 L 86,198 L 69,184 Z" fill="#F4D36B" stroke="#F4D36B" stroke-width="1" stroke-linejoin="round" />
+
+  
+  
+  <ellipse cx="400" cy="351" rx="44" ry="13" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+  <path d="M 393,172 L 407,172 L 409,352 L 391,352 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 395,212 C 374,191 334,187 316,200 C 330,224 366,232 395,220 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 405,212 C 426,191 466,187 484,200 C 470,224 434,232 405,220 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 395,263 C 368,238 308,238 282,258 C 304,289 358,292 395,274 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 405,263 C 432,238 492,238 518,258 C 496,289 442,292 405,274 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 395,313 C 371,297 328,300 309,317 C 329,336 368,337 395,323 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 405,313 C 429,297 472,300 491,317 C 471,336 432,337 405,323 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <ellipse cx="400" cy="152" rx="58" ry="30" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+
+  
+  <ellipse cx="400" cy="351" rx="44" ry="13" fill="#B58963" stroke="#263238" stroke-width="4" />
+  <path d="M 372,349 Q 388,342 402,347 Q 416,342 428,349" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round" />
+
+  
+  <path d="M 393,172 L 407,172 L 409,352 L 391,352 Z" fill="#5CB85C" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 397,188 L 397,338" fill="none" stroke="#FFFFFF" stroke-opacity="0.36" stroke-width="4" stroke-linecap="round" />
+
+  
+  
+  <path d="M 395,212 C 374,191 334,187 316,200 C 330,224 366,232 395,220 Z" fill="#74CA64" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 390,214 Q 356,209 327,203" fill="none" stroke="#D7F2C7" stroke-width="3" stroke-linecap="round" />
+  <path d="M 366,210 Q 357,201 350,198" fill="none" stroke="#D7F2C7" stroke-width="2" stroke-linecap="round" />
+  <path d="M 362,211 Q 354,218 346,219" fill="none" stroke="#D7F2C7" stroke-width="2" stroke-linecap="round" />
+  <ellipse cx="352" cy="202" rx="16" ry="4.5" transform="rotate(-10 352 202)" fill="#FFFFFF" fill-opacity="0.28" />
+
+  <path d="M 405,212 C 426,191 466,187 484,200 C 470,224 434,232 405,220 Z" fill="#74CA64" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 410,214 Q 444,209 473,203" fill="none" stroke="#D7F2C7" stroke-width="3" stroke-linecap="round" />
+  <path d="M 434,210 Q 443,201 450,198" fill="none" stroke="#D7F2C7" stroke-width="2" stroke-linecap="round" />
+  <path d="M 438,211 Q 446,218 454,219" fill="none" stroke="#D7F2C7" stroke-width="2" stroke-linecap="round" />
+  <ellipse cx="448" cy="202" rx="16" ry="4.5" transform="rotate(10 448 202)" fill="#FFFFFF" fill-opacity="0.28" />
+
+  
+  <path d="M 395,263 C 368,238 308,238 282,258 C 304,289 358,292 395,274 Z" fill="#64BF56" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 390,267 Q 340,262 295,259" fill="none" stroke="#D7F2C7" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M 362,264 Q 348,252 336,249" fill="none" stroke="#D7F2C7" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M 338,261 Q 326,253 317,252" fill="none" stroke="#D7F2C7" stroke-width="2" stroke-linecap="round" />
+  <path d="M 358,266 Q 347,276 334,279" fill="none" stroke="#D7F2C7" stroke-width="2.2" stroke-linecap="round" />
+  <ellipse cx="338" cy="251" rx="22" ry="6" transform="rotate(-5 338 251)" fill="#FFFFFF" fill-opacity="0.28" />
+
+  <path d="M 405,263 C 432,238 492,238 518,258 C 496,289 442,292 405,274 Z" fill="#64BF56" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 410,267 Q 460,262 505,259" fill="none" stroke="#D7F2C7" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M 438,264 Q 452,252 464,249" fill="none" stroke="#D7F2C7" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M 462,261 Q 474,253 483,252" fill="none" stroke="#D7F2C7" stroke-width="2" stroke-linecap="round" />
+  <path d="M 442,266 Q 453,276 466,279" fill="none" stroke="#D7F2C7" stroke-width="2.2" stroke-linecap="round" />
+  <ellipse cx="462" cy="251" rx="22" ry="6" transform="rotate(5 462 251)" fill="#FFFFFF" fill-opacity="0.28" />
+
+  
+  <path d="M 395,313 C 371,297 328,300 309,317 C 329,336 368,337 395,323 Z" fill="#5CB85C" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 390,317 Q 354,316 320,317" fill="none" stroke="#D7F2C7" stroke-width="3" stroke-linecap="round" />
+  <ellipse cx="352" cy="309" rx="17" ry="4.5" transform="rotate(2 352 309)" fill="#FFFFFF" fill-opacity="0.26" />
+
+  <path d="M 405,313 C 429,297 472,300 491,317 C 471,336 432,337 405,323 Z" fill="#5CB85C" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 410,317 Q 446,316 480,317" fill="none" stroke="#D7F2C7" stroke-width="3" stroke-linecap="round" />
+  <ellipse cx="448" cy="309" rx="17" ry="4.5" transform="rotate(-2 448 309)" fill="#FFFFFF" fill-opacity="0.26" />
+
+  
+  <path d="M 395,180 Q 374,174 362,163" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M 405,180 Q 426,174 438,163" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M 395,180 Q 374,174 362,163" fill="none" stroke="#68C25D" stroke-width="2" stroke-linecap="round" />
+  <path d="M 405,180 Q 426,174 438,163" fill="none" stroke="#68C25D" stroke-width="2" stroke-linecap="round" />
+
+  
+  <ellipse cx="400" cy="152" rx="54" ry="27" fill="#D46E9E" stroke="#263238" stroke-width="4.5" />
+
+  
+  
+  <circle cx="358" cy="157" r="11" fill="#F08EB4" stroke="#263238" stroke-width="3" />
+  <circle cx="358" cy="157" r="4" fill="#FFF0F5" />
+  
+  <circle cx="442" cy="157" r="11" fill="#F08EB4" stroke="#263238" stroke-width="3" />
+  <circle cx="442" cy="157" r="4" fill="#FFF0F5" />
+  
+  <circle cx="372" cy="140" r="12" fill="#E677AC" stroke="#263238" stroke-width="3" />
+  <circle cx="372" cy="140" r="4.2" fill="#FFF0F5" />
+  
+  <circle cx="428" cy="140" r="12" fill="#E677AC" stroke="#263238" stroke-width="3" />
+  <circle cx="428" cy="140" r="4.2" fill="#FFF0F5" />
+  
+  <circle cx="400" cy="133" r="13" fill="#F49BC0" stroke="#263238" stroke-width="3" />
+  <circle cx="400" cy="133" r="4.5" fill="#FFF0F5" />
+  
+  <circle cx="384" cy="159" r="12" fill="#F49BC0" stroke="#263238" stroke-width="3" />
+  <circle cx="384" cy="159" r="4.2" fill="#FFF0F5" />
+  
+  <circle cx="416" cy="159" r="12" fill="#F49BC0" stroke="#263238" stroke-width="3" />
+  <circle cx="416" cy="159" r="4.2" fill="#FFF0F5" />
+  
+  <ellipse cx="385" cy="134" rx="18" ry="6" transform="rotate(-14 385 134)" fill="#FFFFFF" fill-opacity="0.34" />
+
+  
+  <path d="M 400,354 L 400,336" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+  <circle cx="400" cy="336" r="4" fill="#263238" />
+  <rect x="358" y="353" width="84" height="30" rx="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+  <rect x="358" y="353" width="84" height="30" rx="15" fill="#D5F2C9" stroke="#263238" stroke-width="3.5" />
+  <text x="400" y="374.5" font-size="18" font-weight="700" text-anchor="middle" fill="#263238">馬利筋</text>
+
+  
+  <circle class="stage-1-ring" cx="160" cy="142" r="76" fill="none" stroke="#F4C430" stroke-width="8" />
+  <circle cx="160" cy="142" r="68" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+  <circle cx="160" cy="142" r="68" fill="#FFF9E0" stroke="#263238" stroke-width="4.5" />
+
+  
+  <path d="M 178,108 Q 186,102 192,98" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M 112,115 C 122,98 156,96 178,108 C 166,128 134,131 112,115 Z" fill="#70C660" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M 173,110 Q 146,113 119,115" fill="none" stroke="#D7F2C7" stroke-width="2.5" stroke-linecap="round" />
+  <ellipse cx="144" cy="107" rx="14" ry="3.5" transform="rotate(-6 144 107)" fill="#FFFFFF" fill-opacity="0.32" />
+
+  
+  <ellipse cx="138" cy="127" rx="5.5" ry="6.5" fill="#FFF4BF" stroke="#263238" stroke-width="2.5" />
+  <path d="M 138,121 L 138,133" fill="none" stroke="#C9AA4C" stroke-width="1.2" />
+  <circle cx="138" cy="127" r="10.5" fill="none" stroke="#263238" stroke-width="2" stroke-dasharray="3 2.5" />
+
+  
+  <path d="M 146,120 L 184,127" fill="none" stroke="#263238" stroke-width="2" stroke-dasharray="3 2.5" />
+  <path d="M 135,137 L 160,169" fill="none" stroke="#263238" stroke-width="2" stroke-dasharray="3 2.5" />
+
+  
+  <g class="egg-zoom">
+    <circle cx="180" cy="152" r="26" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+    <circle cx="180" cy="152" r="26" fill="#FFFFFF" stroke="#263238" stroke-width="3.5" />
+    <path d="M 161,164 Q 180,157 199,164 Q 191,173 180,173 Q 169,173 161,164 Z" fill="#70C660" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M 168,162 C 168,146 173,136 180,136 C 187,136 192,146 192,162 Q 180,165 168,162 Z" fill="#FFF4BF" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 180,136 L 180,163" fill="none" stroke="#C5A243" stroke-width="1.6" />
+    <path d="M 178,137 C 175,144 174,154 174,163" fill="none" stroke="#C5A243" stroke-width="1.6" />
+    <path d="M 176,138 C 171,145 170,153 170,162" fill="none" stroke="#C5A243" stroke-width="1.5" />
+    <path d="M 182,137 C 185,144 186,154 186,163" fill="none" stroke="#C5A243" stroke-width="1.6" />
+    <path d="M 184,138 C 189,145 190,153 190,162" fill="none" stroke="#C5A243" stroke-width="1.5" />
+    <ellipse cx="174" cy="148" rx="3" ry="6" transform="rotate(14 174 148)" fill="#FFFFFF" fill-opacity="0.45" />
+    <path d="M 163,144 A 21,21 0 0 1 174,133" fill="none" stroke="#D5F1FA" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="pill-1">
+    <rect x="114" y="191" width="92" height="30" rx="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+    <rect x="114" y="191" width="92" height="30" rx="15" fill="#FFF0A6" stroke="#263238" stroke-width="3.5" />
+    <text x="160" y="212.5" font-size="18" font-weight="700" text-anchor="middle" fill="#263238">① 卵</text>
+  </g>
+
+  
+  <circle class="stage-2-ring" cx="640" cy="142" r="76" fill="none" stroke="#F4A236" stroke-width="8" />
+  <circle cx="640" cy="142" r="68" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+  <circle cx="640" cy="142" r="68" fill="#F1FAEC" stroke="#263238" stroke-width="4.5" />
+
+  
+  <path d="M 688,160 L 696,165" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M 688,160 C 672,178 628,179 596,162 C 598,156 604,151 611,148 C 609,153 615,157 621,152 C 625,147 622,140 628,137 C 652,130 677,139 688,160 Z" fill="#6BC45C" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M 682,160 Q 644,162 605,161" fill="none" stroke="#D7F2C7" stroke-width="2.5" stroke-linecap="round" />
+  <ellipse cx="654" cy="167" rx="18" ry="4" fill="#FFFFFF" fill-opacity="0.28" />
+  
+  <circle class="bite-notch" cx="620" cy="148" r="5" fill="#F1FAEC" />
+  
+  <ellipse class="leaf-crumb" cx="615" cy="158" rx="3" ry="2.2" fill="#6BC45C" stroke="#263238" stroke-width="1.5" />
+
+  
+  <g class="caterpillar-body">
+    
+    <path d="M 624,125 Q 613,115 604,110" fill="none" stroke="#263238" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 628,123 Q 619,112 613,106" fill="none" stroke="#263238" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 677,126 Q 684,118 690,115" fill="none" stroke="#263238" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 673,122 Q 679,115 684,113" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <ellipse cx="631" cy="141" rx="3.2" ry="3.8" fill="#263238" />
+    <ellipse cx="643" cy="139" rx="3.2" ry="3.8" fill="#263238" />
+    <ellipse cx="656" cy="139" rx="3.2" ry="3.8" fill="#263238" />
+    <ellipse cx="668" cy="144" rx="3.2" ry="3.8" fill="#263238" />
+    <ellipse cx="678" cy="148" rx="3.5" ry="3.8" fill="#263238" />
+
+    
+    <path d="M 622,143 C 613,139 614,127 622,125 C 635,115 654,116 672,118 C 680,121 686,132 685,144 C 684,150 676,151 670,145 C 657,135 638,136 622,143 Z" fill="#FFD43B" />
+
+    
+    <path d="M 628,122 Q 625,131 629,140" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+    <path d="M 633,119 Q 630,129 634,139" fill="none" stroke="#263238" stroke-width="4" />
+    <path d="M 642,117 Q 639,127 643,137" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+    <path d="M 648,116 Q 645,127 649,137" fill="none" stroke="#263238" stroke-width="4" />
+    <path d="M 657,117 Q 654,127 657,138" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+    <path d="M 663,118 Q 660,128 662,140" fill="none" stroke="#263238" stroke-width="4" />
+    <path d="M 671,120 Q 667,131 669,143" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+    <path d="M 677,125 Q 673,135 675,147" fill="none" stroke="#263238" stroke-width="4" />
+
+    
+    <path d="M 622,126 Q 618,134 622,142" fill="none" stroke="#263238" stroke-width="2.5" />
+    <ellipse cx="648" cy="121" rx="18" ry="3.2" transform="rotate(3 648 121)" fill="#FFFFFF" fill-opacity="0.34" />
+    <circle cx="619" cy="133" r="2.6" fill="#263238" />
+    <circle cx="618.2" cy="132.2" r="0.9" fill="#FFFFFF" />
+
+    
+    <path d="M 622,143 C 613,139 614,127 622,125 C 635,115 654,116 672,118 C 680,121 686,132 685,144 C 684,150 676,151 670,145 C 657,135 638,136 622,143 Z" fill="none" stroke="#263238" stroke-width="3.8" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="pill-2">
+    <rect x="582" y="191" width="116" height="30" rx="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+    <rect x="582" y="191" width="116" height="30" rx="15" fill="#FFE199" stroke="#263238" stroke-width="3.5" />
+    <text x="640" y="212.5" font-size="18" font-weight="700" text-anchor="middle" fill="#263238">② 毛毛蟲</text>
+  </g>
+
+  
+  <circle class="stage-3-ring" cx="640" cy="336" r="76" fill="none" stroke="#48B86A" stroke-width="8" />
+  <circle cx="640" cy="336" r="68" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+  <circle cx="640" cy="336" r="68" fill="#EEFAF2" stroke="#263238" stroke-width="4.5" />
+
+  
+  <path d="M 594,308 C 610,289 658,285 686,301 C 674,316 624,321 594,308 Z" fill="#6AC45B" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M 601,307 Q 640,300 679,302" fill="none" stroke="#D7F2C7" stroke-width="2.5" stroke-linecap="round" />
+  <ellipse cx="642" cy="296" rx="18" ry="3.5" transform="rotate(-4 642 296)" fill="#FFFFFF" fill-opacity="0.28" />
+
+  
+  <g class="chrysalis-swing">
+    
+    <ellipse cx="640" cy="313" rx="5.5" ry="2.8" fill="#263238" />
+    <path d="M 640,313 L 640,323" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+    
+    <path d="M 640,322 C 632,322 627,328 625,337 C 623,347 625,361 631,370 C 635,376 645,376 649,370 C 655,361 657,347 655,337 C 653,328 648,322 640,322 Z" fill="#82DC96" stroke="#263238" stroke-width="3.8" stroke-linejoin="round" />
+    
+    <path d="M 627,336 Q 640,340 653,336" fill="none" stroke="#263238" stroke-width="2.2" />
+    <path d="M 628,358 Q 640,362 652,358" fill="none" stroke="#53A868" stroke-width="1.8" stroke-linecap="round" />
+    
+    <ellipse cx="632" cy="348" rx="4" ry="12" transform="rotate(-6 632 348)" fill="#FFFFFF" fill-opacity="0.38" />
+    
+    <g class="gold-dots">
+      <circle cx="628.5" cy="336.5" r="2.6" fill="#FFD54F" stroke="#263238" stroke-width="1.2" />
+      <circle cx="634" cy="338" r="2.6" fill="#FFD54F" stroke="#263238" stroke-width="1.2" />
+      <circle cx="640" cy="338.8" r="2.8" fill="#FFE066" stroke="#263238" stroke-width="1.2" />
+      <circle cx="646" cy="338" r="2.6" fill="#FFD54F" stroke="#263238" stroke-width="1.2" />
+      <circle cx="651.5" cy="336.5" r="2.6" fill="#FFD54F" stroke="#263238" stroke-width="1.2" />
+    </g>
+  </g>
+
+  
+  <g class="pill-3">
+    <rect x="594" y="385" width="92" height="30" rx="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+    <rect x="594" y="385" width="92" height="30" rx="15" fill="#C7F0CF" stroke="#263238" stroke-width="3.5" />
+    <text x="640" y="406.5" font-size="18" font-weight="700" text-anchor="middle" fill="#263238">③ 蛹</text>
+  </g>
+
+  
+  <circle class="stage-4-ring" cx="160" cy="336" r="76" fill="none" stroke="#F27B29" stroke-width="8" />
+  <circle cx="160" cy="336" r="68" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+  <circle cx="160" cy="336" r="68" fill="#FFF2E8" stroke="#263238" stroke-width="4.5" />
+
+  
+  <path d="M 140,368 C 129,365 123,372 132,377 C 141,380 150,375 140,368 Z" fill="#6AC45B" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M 180,368 C 191,365 197,372 188,377 C 179,380 170,375 180,368 Z" fill="#6AC45B" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+  <circle cx="136" cy="361" r="9.5" fill="#E677AC" stroke="#263238" stroke-width="2.5" />
+  <circle cx="136" cy="361" r="3.2" fill="#FFF0F5" />
+  <circle cx="184" cy="361" r="9.5" fill="#E677AC" stroke="#263238" stroke-width="2.5" />
+  <circle cx="184" cy="361" r="3.2" fill="#FFF0F5" />
+  <circle cx="149" cy="353" r="10" fill="#F08EB4" stroke="#263238" stroke-width="2.5" />
+  <circle cx="149" cy="353" r="3.4" fill="#FFF0F5" />
+  <circle cx="171" cy="353" r="10" fill="#F08EB4" stroke="#263238" stroke-width="2.5" />
+  <circle cx="171" cy="353" r="3.4" fill="#FFF0F5" />
+  <circle cx="160" cy="365" r="10.5" fill="#F49BC0" stroke="#263238" stroke-width="2.5" />
+  <circle cx="160" cy="365" r="3.5" fill="#FFF0F5" />
+
+  
+  
+  <path d="M 157,338 Q 152,346 150,352" fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M 163,338 Q 168,346 170,352" fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round" />
+
+  
+  <g class="wing-left">
+    
+    <path d="M 157,321 C 147,307 126,295 115,302 C 108,307 112,322 124,329 C 135,334 148,332 157,329 Z" fill="#263238" stroke="#263238" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M 155,322 C 146,310 130,302 121,307 C 117,310 120,319 128,324 C 136,328 147,327 155,325 Z" fill="#FF8C24" />
+    
+    <path d="M 154,322 L 128,307" fill="none" stroke="#263238" stroke-width="2" />
+    <path d="M 154,323 L 120,313" fill="none" stroke="#263238" stroke-width="2" />
+    <path d="M 154,324 L 123,321" fill="none" stroke="#263238" stroke-width="2" />
+    <path d="M 140,315 Q 137,321 141,326" fill="none" stroke="#263238" stroke-width="1.8" />
+    
+    <ellipse cx="136" cy="312" rx="8" ry="3" transform="rotate(20 136 312)" fill="#FFFFFF" fill-opacity="0.3" />
+    
+    <circle cx="122" cy="303" r="1.5" fill="#FFFFFF" />
+    <circle cx="116" cy="308" r="1.5" fill="#FFFFFF" />
+    <circle cx="115" cy="314" r="1.5" fill="#FFFFFF" />
+    <circle cx="118" cy="320" r="1.4" fill="#FFFFFF" />
+    <circle cx="123" cy="325" r="1.4" fill="#FFFFFF" />
+
+    
+    <path d="M 157,327 C 146,328 130,331 128,340 C 127,348 137,354 147,352 C 154,350 157,343 158,335 Z" fill="#263238" stroke="#263238" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M 155,330 C 146,331 135,334 134,340 C 133,345 140,348 147,347 C 152,345 155,340 156,334 Z" fill="#FF8C24" />
+    <path d="M 155,332 L 135,337" fill="none" stroke="#263238" stroke-width="1.8" />
+    <path d="M 155,334 L 136,343" fill="none" stroke="#263238" stroke-width="1.8" />
+    <path d="M 154,335 L 145,347" fill="none" stroke="#263238" stroke-width="1.8" />
+    <circle cx="131" cy="338" r="1.3" fill="#FFFFFF" />
+    <circle cx="131" cy="344" r="1.3" fill="#FFFFFF" />
+    <circle cx="136" cy="349" r="1.3" fill="#FFFFFF" />
+    <circle cx="143" cy="350" r="1.3" fill="#FFFFFF" />
+  </g>
+
+  
+  <g class="wing-right">
+    
+    <path d="M 163,321 C 173,307 194,295 205,302 C 212,307 208,322 196,329 C 185,334 172,332 163,329 Z" fill="#263238" stroke="#263238" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M 165,322 C 174,310 190,302 199,307 C 203,310 200,319 192,324 C 184,328 173,327 165,325 Z" fill="#FF8C24" />
+    
+    <path d="M 166,322 L 192,307" fill="none" stroke="#263238" stroke-width="2" />
+    <path d="M 166,323 L 200,313" fill="none" stroke="#263238" stroke-width="2" />
+    <path d="M 166,324 L 197,321" fill="none" stroke="#263238" stroke-width="2" />
+    <path d="M 180,315 Q 183,321 179,326" fill="none" stroke="#263238" stroke-width="1.8" />
+    
+    <ellipse cx="184" cy="312" rx="8" ry="3" transform="rotate(-20 184 312)" fill="#FFFFFF" fill-opacity="0.3" />
+    
+    <circle cx="198" cy="303" r="1.5" fill="#FFFFFF" />
+    <circle cx="204" cy="308" r="1.5" fill="#FFFFFF" />
+    <circle cx="205" cy="314" r="1.5" fill="#FFFFFF" />
+    <circle cx="202" cy="320" r="1.4" fill="#FFFFFF" />
+    <circle cx="197" cy="325" r="1.4" fill="#FFFFFF" />
+
+    
+    <path d="M 163,327 C 174,328 190,331 192,340 C 193,348 183,354 173,352 C 166,350 163,343 162,335 Z" fill="#263238" stroke="#263238" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M 165,330 C 174,331 185,334 186,340 C 187,345 180,348 173,347 C 168,345 165,340 164,334 Z" fill="#FF8C24" />
+    <path d="M 165,332 L 185,337" fill="none" stroke="#263238" stroke-width="1.8" />
+    <path d="M 165,334 L 184,343" fill="none" stroke="#263238" stroke-width="1.8" />
+    <path d="M 166,335 L 175,347" fill="none" stroke="#263238" stroke-width="1.8" />
+    <circle cx="189" cy="338" r="1.3" fill="#FFFFFF" />
+    <circle cx="189" cy="344" r="1.3" fill="#FFFFFF" />
+    <circle cx="184" cy="349" r="1.3" fill="#FFFFFF" />
+    <circle cx="177" cy="350" r="1.3" fill="#FFFFFF" />
+  </g>
+
+  
+  <path d="M 157,310 Q 152,301 147,298" fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="146.5" cy="298" r="2.2" fill="#263238" />
+  <path d="M 163,310 Q 168,301 173,298" fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="173.5" cy="298" r="2.2" fill="#263238" />
+  <ellipse cx="160" cy="331" rx="4.8" ry="15" fill="#263238" />
+  <circle cx="160" cy="313" r="5.2" fill="#263238" />
+  <circle cx="158" cy="313" r="1.3" fill="#FFFFFF" />
+  <circle cx="162" cy="313" r="1.3" fill="#FFFFFF" />
+
+  
+  <g class="pill-4">
+    <rect x="108" y="385" width="104" height="30" rx="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+    <rect x="108" y="385" width="104" height="30" rx="15" fill="#FFD1A8" stroke="#263238" stroke-width="3.5" />
+    <text x="160" y="406.5" font-size="18" font-weight="700" text-anchor="middle" fill="#263238">④ 蝴蝶</text>
+  </g>
+
+  
+  <rect x="280" y="10" width="240" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+  <rect x="280" y="10" width="240" height="38" rx="19" fill="#FFE899" stroke="#263238" stroke-width="4" />
+  <text x="400" y="36.5" font-size="22" font-weight="700" text-anchor="middle" fill="#263238">帝王斑蝶的一生</text>
+</svg>
