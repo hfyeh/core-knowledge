@@ -1,0 +1,376 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fbf5e8" surfaceScale="1.2" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend mode="multiply" in="SourceGraphic" in2="light" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <marker id="arrow-brown" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4a3b2f" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b84a39" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3a6b88" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4f7942" />
+    </marker>
+  </defs>
+
+  <style>
+    .font-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+    }
+    .ink {
+      stroke: #4a3b2f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#hand-drawn);
+    }
+    .ink-thin {
+      stroke: #4a3b2f;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: url(#hand-drawn);
+    }
+    .fill-rough {
+      filter: url(#crayon-fill);
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="index-card">
+    
+    <rect x="135" y="18" width="830" height="92" rx="14" fill="#fffdf7" class="fill-rough" />
+    
+    <line x1="155" y1="54" x2="945" y2="54" stroke="#e5c8a8" stroke-width="2" stroke-dasharray="6 4" />
+    <line x1="155" y1="92" x2="945" y2="92" stroke="#d9e4ec" stroke-width="1.8" />
+    
+    <rect x="135" y="18" width="830" height="92" rx="14" fill="none" stroke-width="3.5" class="ink" />
+    
+    <text x="165" y="45" font-size="18" font-weight="bold" fill="#b84a39" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+      特雷的可驗證問題（Testable Question）：
+    </text>
+    <text x="550" y="81" text-anchor="middle" font-size="22" font-weight="bold" class="font-main">
+      「改變光的亮度，如何影響櫻桃蘿蔔種子發芽所需的時間？」
+    </text>
+  </g>
+
+  
+  <g id="experiment-table">
+    
+    <path d="M 118 474 L 842 474 L 845 504 L 116 504 Z" fill="#d9b382" class="fill-rough" />
+    
+    <rect x="155" y="502" width="24" height="118" fill="#c49a6c" class="fill-rough" />
+    <rect x="780" y="502" width="24" height="118" fill="#c49a6c" class="fill-rough" />
+    
+    <rect x="120" y="472" width="720" height="30" rx="4" fill="none" stroke-width="4" class="ink" />
+    <path d="M 155 502 L 155 620 M 179 502 L 179 620" fill="none" stroke-width="3.8" class="ink" />
+    <path d="M 780 502 L 780 620 M 804 502 L 804 620" fill="none" stroke-width="3.8" class="ink" />
+  </g>
+
+  
+
+  
+  <g id="setup-dim">
+    
+    <path d="M 225 472 L 258 472" fill="none" stroke-width="4.5" class="ink" />
+    <path d="M 241 472 L 241 255 Q 241 228 268 228 L 290 228 L 290 242" fill="none" stroke-width="3.8" class="ink" />
+    
+    <path d="M 264 268 L 274 242 L 306 242 L 316 268 Z" fill="#89a7b8" class="fill-rough" />
+    <path d="M 264 268 L 274 242 L 306 242 L 316 268 Z" fill="none" stroke-width="3.5" class="ink" />
+    
+    <path d="M 279 268 C 276 284 283 292 290 292 C 297 292 304 284 301 268 Z" fill="#f7eab5" class="fill-rough" />
+    <path d="M 279 268 C 276 284 283 292 290 292 C 297 292 304 284 301 268 Z" fill="none" stroke-width="3.2" class="ink" />
+    
+    <line x1="278" y1="300" x2="262" y2="355" stroke="#d4a017" stroke-width="1.8" stroke-dasharray="5 5" class="ink" />
+    <line x1="290" y1="302" x2="290" y2="360" stroke="#d4a017" stroke-width="1.8" stroke-dasharray="5 5" class="ink" />
+    <line x1="302" y1="300" x2="318" y2="355" stroke="#d4a017" stroke-width="1.8" stroke-dasharray="5 5" class="ink" />
+
+    
+    <polygon points="244,412 336,412 325,472 255,472" fill="#d97a54" class="fill-rough" />
+    <rect x="238" y="398" width="104" height="15" rx="3" fill="#e38864" class="fill-rough" />
+    <polygon points="244,412 336,412 325,472 255,472" fill="none" stroke-width="3.6" class="ink" />
+    <rect x="238" y="398" width="104" height="15" rx="3" fill="none" stroke-width="3.6" class="ink" />
+    
+    <path d="M 244 398 Q 290 391 336 398" fill="#6e4f3a" stroke-width="3.2" class="ink" />
+
+    
+    <g class="ink-thin">
+      <path d="M 265 396 Q 264 385 265 378" fill="none" stroke="#4f7942" stroke-width="3" />
+      <ellipse cx="260" cy="378" rx="5" ry="3" transform="rotate(-20 260 378)" fill="#7ab356" />
+      <ellipse cx="270" cy="378" rx="5" ry="3" transform="rotate(20 270 378)" fill="#7ab356" />
+    </g>
+
+    
+    <rect x="256" y="182" width="68" height="32" rx="10" fill="#f3ebd8" stroke-width="2.8" class="ink" />
+    <text x="290" y="204" text-anchor="middle" font-size="19" font-weight="bold" class="font-main">暗</text>
+  </g>
+
+  
+  <g id="setup-medium">
+    
+    <path d="M 415 472 L 448 472" fill="none" stroke-width="4.5" class="ink" />
+    <path d="M 431 472 L 431 255 Q 431 228 458 228 L 480 228 L 480 242" fill="none" stroke-width="3.8" class="ink" />
+    
+    <path d="M 454 268 L 464 242 L 496 242 L 506 268 Z" fill="#89a7b8" class="fill-rough" />
+    <path d="M 454 268 L 464 242 L 496 242 L 506 268 Z" fill="none" stroke-width="3.5" class="ink" />
+    
+    <path d="M 469 268 C 466 284 473 292 480 292 C 487 292 494 284 491 268 Z" fill="#ffdf6b" class="fill-rough" />
+    <path d="M 469 268 C 466 284 473 292 480 292 C 487 292 494 284 491 268 Z" fill="none" stroke-width="3.2" class="ink" />
+    
+    <line x1="468" y1="300" x2="448" y2="362" stroke="#e5a91a" stroke-width="3.2" class="ink" />
+    <line x1="480" y1="302" x2="480" y2="365" stroke="#e5a91a" stroke-width="3.2" class="ink" />
+    <line x1="492" y1="300" x2="512" y2="362" stroke="#e5a91a" stroke-width="3.2" class="ink" />
+
+    
+    <polygon points="434,412 526,412 515,472 445,472" fill="#d97a54" class="fill-rough" />
+    <rect x="428" y="398" width="104" height="15" rx="3" fill="#e38864" class="fill-rough" />
+    <polygon points="434,412 526,412 515,472 445,472" fill="none" stroke-width="3.6" class="ink" />
+    <rect x="428" y="398" width="104" height="15" rx="3" fill="none" stroke-width="3.6" class="ink" />
+    
+    <path d="M 434 398 Q 480 391 526 398" fill="#6e4f3a" stroke-width="3.2" class="ink" />
+
+    
+    <g class="ink-thin">
+      <path d="M 455 396 Q 454 383 455 374" fill="none" stroke="#4f7942" stroke-width="3" />
+      <ellipse cx="449" cy="374" rx="6" ry="3.5" transform="rotate(-22 449 374)" fill="#7ab356" />
+      <ellipse cx="461" cy="374" rx="6" ry="3.5" transform="rotate(22 461 374)" fill="#7ab356" />
+
+      <path d="M 480 396 Q 479 384 480 376" fill="none" stroke="#4f7942" stroke-width="3" />
+      <ellipse cx="474" cy="376" rx="5.5" ry="3.2" transform="rotate(-22 474 376)" fill="#7ab356" />
+      <ellipse cx="486" cy="376" rx="5.5" ry="3.2" transform="rotate(22 486 376)" fill="#7ab356" />
+    </g>
+
+    
+    <rect x="446" y="182" width="68" height="32" rx="10" fill="#fce8a6" stroke-width="2.8" class="ink" />
+    <text x="480" y="204" text-anchor="middle" font-size="19" font-weight="bold" class="font-main">中</text>
+  </g>
+
+  
+  <g id="setup-bright">
+    
+    <path d="M 605 472 L 638 472" fill="none" stroke-width="4.5" class="ink" />
+    <path d="M 621 472 L 621 255 Q 621 228 648 228 L 670 228 L 670 242" fill="none" stroke-width="3.8" class="ink" />
+    
+    <path d="M 644 268 L 654 242 L 686 242 L 696 268 Z" fill="#89a7b8" class="fill-rough" />
+    <path d="M 644 268 L 654 242 L 686 242 L 696 268 Z" fill="none" stroke-width="3.5" class="ink" />
+    
+    <circle cx="670" cy="282" r="22" fill="#ffe66d" opacity="0.55" class="fill-rough" />
+    <path d="M 659 268 C 656 284 663 292 670 292 C 677 292 684 284 681 268 Z" fill="#ffd026" class="fill-rough" />
+    <path d="M 659 268 C 656 284 663 292 670 292 C 677 292 684 284 681 268 Z" fill="none" stroke-width="3.2" class="ink" />
+    
+    <line x1="655" y1="298" x2="626" y2="365" stroke="#f09c00" stroke-width="5" class="ink" />
+    <line x1="663" y1="301" x2="648" y2="368" stroke="#f09c00" stroke-width="5" class="ink" />
+    <line x1="670" y1="302" x2="670" y2="368" stroke="#f09c00" stroke-width="5.5" class="ink" />
+    <line x1="677" y1="301" x2="692" y2="368" stroke="#f09c00" stroke-width="5" class="ink" />
+    <line x1="685" y1="298" x2="714" y2="365" stroke="#f09c00" stroke-width="5" class="ink" />
+
+    
+    <polygon points="624,412 716,412 705,472 635,472" fill="#d97a54" class="fill-rough" />
+    <rect x="618" y="398" width="104" height="15" rx="3" fill="#e38864" class="fill-rough" />
+    <polygon points="624,412 716,412 705,472 635,472" fill="none" stroke-width="3.6" class="ink" />
+    <rect x="618" y="398" width="104" height="15" rx="3" fill="none" stroke-width="3.6" class="ink" />
+    
+    <path d="M 624 398 Q 670 391 716 398" fill="#6e4f3a" stroke-width="3.2" class="ink" />
+
+    
+    <g class="ink-thin">
+      <path d="M 645 396 Q 644 381 645 371" fill="none" stroke="#4f7942" stroke-width="3.2" />
+      <ellipse cx="639" cy="371" rx="6.5" ry="3.8" transform="rotate(-24 639 371)" fill="#6eb049" />
+      <ellipse cx="651" cy="371" rx="6.5" ry="3.8" transform="rotate(24 651 371)" fill="#6eb049" />
+
+      <path d="M 670 396 Q 669 380 670 369" fill="none" stroke="#4f7942" stroke-width="3.2" />
+      <ellipse cx="663" cy="369" rx="7" ry="4" transform="rotate(-24 663 369)" fill="#6eb049" />
+      <ellipse cx="677" cy="369" rx="7" ry="4" transform="rotate(24 677 369)" fill="#6eb049" />
+
+      <path d="M 695 396 Q 694 381 695 371" fill="none" stroke="#4f7942" stroke-width="3.2" />
+      <ellipse cx="689" cy="371" rx="6.5" ry="3.8" transform="rotate(-24 689 371)" fill="#6eb049" />
+      <ellipse cx="701" cy="371" rx="6.5" ry="3.8" transform="rotate(24 701 371)" fill="#6eb049" />
+    </g>
+
+    
+    <rect x="636" y="182" width="68" height="32" rx="10" fill="#ffd966" stroke-width="2.8" class="ink" />
+    <text x="670" y="204" text-anchor="middle" font-size="19" font-weight="bold" class="font-main">亮</text>
+  </g>
+
+  
+  <g id="distance-ruler">
+    
+    <line x1="686" y1="292" x2="762" y2="292" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="4 4" />
+    <line x1="718" y1="396" x2="762" y2="396" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="4 4" />
+    
+    <rect x="742" y="295" width="16" height="98" rx="2" fill="#f7e39c" stroke-width="2.4" class="ink" />
+    <line x1="742" y1="312" x2="749" y2="312" stroke="#4a3b2f" stroke-width="2" />
+    <line x1="742" y1="328" x2="752" y2="328" stroke="#4a3b2f" stroke-width="2" />
+    <line x1="742" y1="344" x2="749" y2="344" stroke="#4a3b2f" stroke-width="2" />
+    <line x1="742" y1="360" x2="752" y2="360" stroke="#4a3b2f" stroke-width="2" />
+    <line x1="742" y1="376" x2="749" y2="376" stroke="#4a3b2f" stroke-width="2" />
+    
+    <line x1="732" y1="296" x2="732" y2="392" stroke="#4a3b2f" stroke-width="2.6" marker-start="url(#arrow-brown)" marker-end="url(#arrow-brown)" />
+    
+    <rect x="765" y="326" width="118" height="36" rx="10" fill="#fffdf7" stroke-width="2.6" class="ink" />
+    <text x="824" y="350" text-anchor="middle" font-size="16" font-weight="bold" class="font-main">一樣的距離</text>
+  </g>
+
+  
+  <g id="watering-can">
+    
+    <path d="M 142 428 L 194 428 L 198 472 L 138 472 Z" fill="#77a6b6" class="fill-rough" />
+    
+    <path d="M 194 456 L 218 430 L 222 435 L 196 465 Z" fill="#77a6b6" class="fill-rough" />
+    
+    <path d="M 142 434 Q 122 434 122 452 Q 122 468 139 468" fill="none" stroke-width="3.6" class="ink" />
+    
+    <path d="M 142 428 L 194 428 L 198 472 L 138 472 Z" fill="none" stroke-width="3.4" class="ink" />
+    <path d="M 194 456 L 218 430 L 222 435 L 196 465" fill="none" stroke-width="3.2" class="ink" />
+    <ellipse cx="221" cy="432" rx="4" ry="7" transform="rotate(-40 221 432)" fill="#9ec5d1" stroke-width="2.6" class="ink" />
+  </g>
+
+  
+
+  
+  <g id="label-independent">
+    <rect x="24" y="126" width="336" height="44" rx="14" fill="#fde2d2" stroke="#b84a39" stroke-width="3.2" class="ink" />
+    <text x="192" y="155" text-anchor="middle" font-size="19" font-weight="bold" fill="#8f2d1e" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+      操作變因：燈的亮度
+    </text>
+    
+    <path d="M 192 170 Q 195 250 268 278" fill="none" stroke="#b84a39" stroke-width="3" marker-end="url(#arrow-red)" class="ink" />
+  </g>
+
+  
+  <g id="label-dependent">
+    <rect x="708" y="126" width="368" height="44" rx="14" fill="#dcebf7" stroke="#3a6b88" stroke-width="3.2" class="ink" />
+    <text x="892" y="155" text-anchor="middle" font-size="19" font-weight="bold" fill="#234b63" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+      應變變因：發芽的天數
+    </text>
+
+    
+    <g id="calendar-icon" transform="translate(888, 184)">
+      <rect x="0" y="6" width="66" height="62" rx="6" fill="#ffffff" stroke-width="3" class="ink" />
+      <rect x="0" y="6" width="66" height="18" rx="5" fill="#d96b52" stroke-width="3" class="ink" />
+      
+      <line x1="18" y1="0" x2="18" y2="12" stroke-width="3.2" class="ink" />
+      <line x1="48" y1="0" x2="48" y2="12" stroke-width="3.2" class="ink" />
+      
+      <line x1="10" y1="36" x2="56" y2="36" stroke="#c8bfb2" stroke-width="1.8" />
+      <line x1="10" y1="50" x2="56" y2="50" stroke="#c8bfb2" stroke-width="1.8" />
+      <line x1="25" y1="26" x2="25" y2="62" stroke="#c8bfb2" stroke-width="1.8" />
+      <line x1="41" y1="26" x2="41" y2="62" stroke="#c8bfb2" stroke-width="1.8" />
+      <path d="M 13 43 L 17 47 L 23 39" fill="none" stroke="#4f7942" stroke-width="2.6" />
+      <path d="M 28 43 L 32 47 L 38 39" fill="none" stroke="#4f7942" stroke-width="2.6" />
+      <circle cx="49" cy="43" r="4" fill="none" stroke="#b84a39" stroke-width="2.4" />
+    </g>
+
+    
+    <g id="notebook-icon" transform="translate(972, 186)">
+      <rect x="0" y="0" width="58" height="66" rx="5" fill="#fff7d6" stroke-width="3" class="ink" />
+      
+      <line x1="-4" y1="12" x2="6" y2="12" stroke-width="2.8" class="ink" />
+      <line x1="-4" y1="26" x2="6" y2="26" stroke-width="2.8" class="ink" />
+      <line x1="-4" y1="40" x2="6" y2="40" stroke-width="2.8" class="ink" />
+      <line x1="-4" y1="54" x2="6" y2="54" stroke-width="2.8" class="ink" />
+      
+      <line x1="14" y1="18" x2="48" y2="18" stroke="#8c7a6b" stroke-width="2.2" />
+      <line x1="14" y1="32" x2="48" y2="32" stroke="#8c7a6b" stroke-width="2.2" />
+      <line x1="14" y1="46" x2="42" y2="46" stroke="#8c7a6b" stroke-width="2.2" />
+    </g>
+
+    
+    <path d="M 885 245 Q 815 280 715 365" fill="none" stroke="#3a6b88" stroke-width="3" marker-end="url(#arrow-blue)" class="ink" />
+  </g>
+
+  
+  <g id="label-controlled">
+    <rect x="210" y="544" width="530" height="52" rx="16" fill="#e2efd9" stroke="#4f7942" stroke-width="3.2" class="ink" />
+    <text x="475" y="577" text-anchor="middle" font-size="19" font-weight="bold" fill="#2f5224" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+      控制變因：花盆、土、水、距離、方向
+    </text>
+    
+    <path d="M 270 544 Q 210 522 182 480" fill="none" stroke="#4f7942" stroke-width="3" marker-end="url(#arrow-green)" class="ink" />
+    
+    <path d="M 480 544 L 480 482" fill="none" stroke="#4f7942" stroke-width="3" marker-end="url(#arrow-green)" class="ink" />
+  </g>
+
+  
+  <g id="trey-character" transform="translate(865, 395)">
+    
+    <path d="M 52 122 C 35 126 26 150 24 225 L 136 225 C 134 150 125 126 108 122 Z" fill="#e07a5f" class="fill-rough" />
+    <path d="M 52 122 C 35 126 26 150 24 225 L 136 225 C 134 150 125 126 108 122 Z" fill="none" stroke-width="3.6" class="ink" />
+    
+    <path d="M 64 123 Q 80 138 96 123" fill="none" stroke-width="3" class="ink" />
+
+    
+    <rect x="70" y="106" width="20" height="20" rx="6" fill="#c68658" class="fill-rough" />
+    <path d="M 70 108 L 70 124 M 90 108 L 90 124" fill="none" stroke-width="3.2" class="ink" />
+
+    
+    <ellipse cx="80" cy="72" rx="36" ry="39" fill="#c68658" class="fill-rough" />
+    <ellipse cx="80" cy="72" rx="36" ry="39" fill="none" stroke-width="3.6" class="ink" />
+
+    
+    <path d="M 44 68 C 36 66 36 82 45 82" fill="#c68658" stroke-width="3.2" class="ink" />
+    <path d="M 116 68 C 124 66 124 82 115 82" fill="#c68658" stroke-width="3.2" class="ink" />
+
+    
+    <path d="M 44 62 C 34 52 38 34 52 30 C 56 18 76 14 86 22 C 98 14 116 22 116 36 C 126 42 124 58 115 64 C 112 46 98 38 80 40 C 62 38 48 46 44 62 Z" fill="#3b2b20" class="fill-rough" />
+    <path d="M 44 62 C 34 52 38 34 52 30 C 56 18 76 14 86 22 C 98 14 116 22 116 36 C 126 42 124 58 115 64" fill="none" stroke-width="3.6" class="ink" />
+    
+    <path d="M 55 34 Q 64 26 72 34 M 82 32 Q 92 24 102 34 M 46 48 Q 54 42 60 48" fill="none" stroke="#261a12" stroke-width="2.6" class="ink" />
+
+    
+    <circle cx="67" cy="70" r="3.5" fill="#2d2016" />
+    <circle cx="93" cy="70" r="3.5" fill="#2d2016" />
+    <path d="M 60 61 Q 67 57 73 61" fill="none" stroke="#2d2016" stroke-width="2.5" class="ink" />
+    <path d="M 87 61 Q 93 57 100 61" fill="none" stroke="#2d2016" stroke-width="2.5" class="ink" />
+    <path d="M 78 74 Q 76 80 81 81" fill="none" stroke="#4a3b2f" stroke-width="2.4" class="ink" />
+    <path d="M 69 90 Q 80 99 91 90" fill="none" stroke="#4a3b2f" stroke-width="2.8" class="ink" />
+
+    
+    <g transform="translate(32, 145) rotate(-6)">
+      <rect x="0" y="0" width="76" height="64" rx="6" fill="#fffdf5" stroke-width="3.4" class="ink" />
+      <rect x="0" y="0" width="76" height="14" rx="4" fill="#f2cc8f" stroke-width="3" class="ink" />
+      <line x1="12" y1="26" x2="64" y2="26" stroke="#8c7a6b" stroke-width="2.4" />
+      <line x1="12" y1="38" x2="64" y2="38" stroke="#8c7a6b" stroke-width="2.4" />
+      <line x1="12" y1="50" x2="48" y2="50" stroke="#8c7a6b" stroke-width="2.4" />
+    </g>
+
+    
+    <path d="M 35 145 Q 20 175 38 185" fill="none" stroke="#c68658" stroke-width="14" stroke-linecap="round" />
+    <path d="M 35 145 Q 20 175 38 185" fill="none" stroke-width="3.4" class="ink" />
+    <circle cx="39" cy="185" r="8" fill="#c68658" stroke-width="3" class="ink" />
+
+    <path d="M 124 145 Q 136 172 112 182" fill="none" stroke="#c68658" stroke-width="14" stroke-linecap="round" />
+    <path d="M 124 145 Q 136 172 112 182" fill="none" stroke-width="3.4" class="ink" />
+    <circle cx="110" cy="182" r="8" fill="#c68658" stroke-width="3" class="ink" />
+
+    
+    <rect x="48" y="212" width="64" height="26" rx="8" fill="#fffdf7" stroke-width="2.6" class="ink" />
+    <text x="80" y="231" text-anchor="middle" font-size="16" font-weight="bold" class="font-main">特雷</text>
+  </g>
+</svg>

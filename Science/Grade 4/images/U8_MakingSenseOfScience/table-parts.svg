@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="資料表的直欄和橫列教學圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.06" />
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="faintNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="4" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="11" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.4" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .header-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .header-sub {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #5c493a;
+    }
+    .plant-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .cell-stimulus {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .cell-number {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .cell-avg {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .callout-title-blue {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      fill: #1f538d;
+    }
+    .callout-title-green {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      fill: #24663b;
+    }
+    .callout-title-yellow {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      fill: #855600;
+    }
+    .callout-body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .plant-caption {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="640" y="46" text-anchor="middle" class="title-text">資料表的直欄（column）與橫列（row）</text>
+
+  
+  <g id="mimosa-scene">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <ellipse cx="64" cy="96" rx="11" ry="5" transform="rotate(-28 64 96)" fill="#78b856" />
+      <ellipse cx="77" cy="87" rx="11" ry="5" transform="rotate(-28 77 87)" fill="#6ab04c" />
+      <ellipse cx="90" cy="78" rx="10" ry="5" transform="rotate(-28 90 78)" fill="#78b856" />
+      <ellipse cx="72" cy="112" rx="11" ry="5" transform="rotate(35 72 112)" fill="#6ab04c" />
+      <ellipse cx="85" cy="103" rx="11" ry="5" transform="rotate(35 85 103)" fill="#78b856" />
+      <ellipse cx="98" cy="94" rx="10" ry="5" transform="rotate(35 98 94)" fill="#6ab04c" />
+
+      
+      <ellipse cx="143" cy="93" rx="12" ry="4.5" transform="rotate(-68 143 93)" fill="#58993e" />
+      <ellipse cx="152" cy="88" rx="12" ry="4.5" transform="rotate(-65 152 88)" fill="#63a647" />
+      <ellipse cx="161" cy="83" rx="11" ry="4.5" transform="rotate(-62 161 83)" fill="#58993e" />
+      <ellipse cx="148" cy="105" rx="11" ry="4" transform="rotate(-25 148 105)" fill="#58993e" />
+      <ellipse cx="158" cy="100" rx="11" ry="4" transform="rotate(-25 158 100)" fill="#63a647" />
+
+      
+      <ellipse cx="117" cy="134" rx="34" ry="7" fill="#73533d" />
+      <path d="M 85 136 L 151 136 L 143 185 L 93 185 Z" fill="#d97b54" />
+      <rect x="80" y="131" width="74" height="12" rx="5" fill="#e38862" />
+
+      
+      <path d="M 226 36 C 210 42, 194 52, 181 64 L 164 78 C 159 82, 163 89, 169 86 L 188 74 C 193 79, 200 81, 207 79 C 214 78, 223 72, 232 64 Z" fill="#f2c29b" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 115 133 Q 114 112 115 95" stroke-width="3.5" />
+      <path d="M 115 108 Q 92 98 62 106" stroke-width="3" />
+      <path d="M 115 104 Q 138 96 164 92" stroke-width="3" />
+
+      
+      <ellipse cx="62" cy="95" rx="11" ry="4.5" transform="rotate(-28 62 95)" stroke-width="2.5" />
+      <ellipse cx="75" cy="86" rx="11" ry="4.5" transform="rotate(-28 75 86)" stroke-width="2.5" />
+      <ellipse cx="88" cy="77" rx="10" ry="4.5" transform="rotate(-28 88 77)" stroke-width="2.5" />
+      <ellipse cx="70" cy="111" rx="11" ry="4.5" transform="rotate(35 70 111)" stroke-width="2.5" />
+      <ellipse cx="83" cy="102" rx="11" ry="4.5" transform="rotate(35 83 102)" stroke-width="2.5" />
+      <ellipse cx="96" cy="93" rx="10" ry="4.5" transform="rotate(35 96 93)" stroke-width="2.5" />
+
+      
+      <ellipse cx="141" cy="92" rx="11.5" ry="4" transform="rotate(-68 141 92)" stroke-width="2.5" />
+      <ellipse cx="150" cy="87" rx="11.5" ry="4" transform="rotate(-65 150 87)" stroke-width="2.5" />
+      <ellipse cx="159" cy="82" rx="11" ry="4" transform="rotate(-62 159 82)" stroke-width="2.5" />
+      <ellipse cx="146" cy="104" rx="10.5" ry="3.8" transform="rotate(-25 146 104)" stroke-width="2.5" />
+      <ellipse cx="156" cy="99" rx="10.5" ry="3.8" transform="rotate(-25 156 99)" stroke-width="2.5" />
+
+      
+      <path d="M 134 114 Q 145 117 154 110" stroke-width="2.2" />
+      <path d="M 131 76 Q 137 68 146 69" stroke-width="2.2" />
+
+      
+      <path d="M 83 135 L 149 135 L 141 184 L 91 184 Z" stroke-width="3.5" />
+      <rect x="78" y="130" width="74" height="12" rx="5" stroke-width="3.5" />
+
+      
+      <path d="M 224 35 C 208 41, 192 51, 179 63 L 162 77 C 157 81, 161 88, 167 85 L 186 73 C 191 78, 198 80, 205 78 C 212 77, 221 71, 230 63" stroke-width="3.2" />
+      <path d="M 189 67 Q 194 72 200 72" stroke-width="2.4" />
+    </g>
+
+    <text x="122" y="207" text-anchor="middle" class="plant-caption">含羞草受刺激合起葉片</text>
+  </g>
+
+  
+  <g filter="url(#crayon-fill)">
+    
+    <rect x="297" y="87" width="688" height="298" rx="10" fill="#fffdf7" />
+    
+    <path d="M 297 95 Q 297 87 305 87 L 977 87 Q 985 87 985 95 L 985 185 L 840 185 L 840 145 L 465 145 L 465 185 L 297 185 Z" fill="#f2e3c6" />
+    
+    <rect x="465" y="145" width="375" height="40" fill="#f7eedc" />
+    <rect x="465" y="265" width="375" height="40" fill="#f7eedc" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="295" y="75" width="170" height="322" rx="12" fill="#4a90d9" fill-opacity="0.24" />
+  </g>
+  <rect x="295" y="75" width="170" height="322" rx="12" fill="none" stroke="#2b6cb0" stroke-width="3.2" stroke-dasharray="10 6" filter="url(#ink-wobble)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="282" y="185" width="716" height="80" rx="12" fill="#48a868" fill-opacity="0.24" />
+  </g>
+  <rect x="282" y="185" width="716" height="80" rx="12" fill="none" stroke="#2f7a48" stroke-width="3.2" stroke-dasharray="10 6" filter="url(#ink-wobble)" />
+
+  
+  <g filter="url(#crayon-fill)">
+    <rect x="840" y="83" width="145" height="304" rx="10" fill="#fde047" fill-opacity="0.25" />
+  </g>
+  <rect x="838" y="81" width="149" height="308" rx="12" fill="none" stroke="#e09f00" stroke-width="5" filter="url(#ink-wobble)" />
+
+  
+  <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="295" y="85" width="690" height="300" rx="10" stroke-width="4" />
+
+    
+    <line x1="465" y1="85" x2="465" y2="385" stroke-width="3.5" />
+    <line x1="590" y1="145" x2="590" y2="385" stroke-width="3" />
+    <line x1="715" y1="145" x2="715" y2="385" stroke-width="3" />
+    <line x1="840" y1="85" x2="840" y2="385" stroke-width="3.5" />
+
+    
+    <line x1="465" y1="145" x2="840" y2="145" stroke-width="3" />
+    <line x1="295" y1="185" x2="985" y2="185" stroke-width="3.5" />
+    <line x1="295" y1="265" x2="985" y2="265" stroke-width="3.5" />
+    <line x1="465" y1="305" x2="840" y2="305" stroke-width="3" />
+  </g>
+
+  
+  
+  <text x="380" y="128" text-anchor="middle" class="header-main">刺激</text>
+  <text x="380" y="156" text-anchor="middle" class="header-sub">（操作變因）</text>
+
+  <text x="652.5" y="122" text-anchor="middle" class="header-main">植物停止反應前的次數（應變變因）</text>
+
+  <text x="912.5" y="142" text-anchor="middle" class="header-main">平均值</text>
+
+  
+  <text x="527.5" y="171" text-anchor="middle" class="plant-label">植物 1</text>
+  <text x="652.5" y="171" text-anchor="middle" class="plant-label">植物 2</text>
+  <text x="777.5" y="171" text-anchor="middle" class="plant-label">植物 3</text>
+
+  
+  <text x="380" y="233" text-anchor="middle" class="cell-stimulus">輕觸</text>
+  <text x="527.5" y="234" text-anchor="middle" class="cell-number">33</text>
+  <text x="652.5" y="234" text-anchor="middle" class="cell-number">28</text>
+  <text x="777.5" y="234" text-anchor="middle" class="cell-number">32</text>
+  <text x="912.5" y="235" text-anchor="middle" class="cell-avg">31</text>
+
+  
+  <text x="527.5" y="291" text-anchor="middle" class="plant-label">植物 4</text>
+  <text x="652.5" y="291" text-anchor="middle" class="plant-label">植物 5</text>
+  <text x="777.5" y="291" text-anchor="middle" class="plant-label">植物 6</text>
+
+  
+  <text x="380" y="334" text-anchor="middle" class="cell-stimulus">落下</text>
+  <text x="527.5" y="354" text-anchor="middle" class="cell-number">44</text>
+  <text x="652.5" y="354" text-anchor="middle" class="cell-number">49</text>
+  <text x="777.5" y="354" text-anchor="middle" class="cell-number">42</text>
+  <text x="912.5" y="335" text-anchor="middle" class="cell-avg">45</text>
+
+  
+
+  
+  <g id="label-row">
+    <rect x="22" y="246" width="232" height="88" rx="18" fill="#dcfce7" filter="url(#crayon-fill)" />
+    <rect x="20" y="244" width="232" height="88" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#2f7a48" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 252 276 Q 266 266 278 248" />
+      <path d="M 267 250 L 279 246 L 278 259" />
+    </g>
+    <text x="136" y="282" text-anchor="middle" class="callout-title-green">橫列（row）：</text>
+    <text x="136" y="313" text-anchor="middle" class="callout-body">由左往右 →</text>
+  </g>
+
+  
+  <g id="label-column">
+    <rect x="237" y="447" width="290" height="88" rx="18" fill="#dbeafe" filter="url(#crayon-fill)" />
+    <rect x="235" y="445" width="290" height="88" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#2b6cb0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="380" y1="444" x2="380" y2="404" />
+      <path d="M 372 414 L 380 402 L 388 414" />
+    </g>
+    <text x="380" y="483" text-anchor="middle" class="callout-title-blue">直欄（column）：</text>
+    <text x="380" y="514" text-anchor="middle" class="callout-body">由上往下 ↓</text>
+  </g>
+
+  
+  <g id="label-average">
+    <rect x="764" y="447" width="300" height="88" rx="18" fill="#fef9c3" filter="url(#crayon-fill)" />
+    <rect x="762" y="445" width="300" height="88" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#ink-wobble)" />
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#c78a00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="912.5" y1="444" x2="912.5" y2="397" />
+      <path d="M 904.5 407 L 912.5 395 L 920.5 407" />
+    </g>
+    <text x="912" y="483" text-anchor="middle" class="callout-title-yellow">計算出來的資料</text>
+    <text x="912" y="514" text-anchor="middle" class="callout-body">放右邊</text>
+  </g>
+</svg>

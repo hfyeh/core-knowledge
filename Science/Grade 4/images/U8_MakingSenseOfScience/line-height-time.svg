@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.24  0 0 0 0.045 0" in="grain" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="19" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="16" y="14" width="1068" height="572" rx="18" ry="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="22" y="20" width="1056" height="560" rx="14" ry="14" fill="none" stroke="#4a3b2f" stroke-width="1.2" opacity="0.4" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <rect x="42" y="29" width="445" height="52" rx="13" ry="13" fill="#f5ddb9" filter="url(#crayon-fill)" />
+    <rect x="40" y="27" width="445" height="52" rx="13" ry="13" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="504" y="29" width="554" height="52" rx="13" ry="13" fill="#e1eee7" filter="url(#crayon-fill)" />
+    <rect x="502" y="27" width="554" height="52" rx="13" ry="13" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <text x="262" y="62" text-anchor="middle" font-size="26" font-weight="800" fill="#4a3b2f" letter-spacing="1">折線圖：風力發電機越蓋越高</text>
+  <text x="779" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#2d4d42">看懂重點：折線圖適合觀察數量隨時間怎麼變</text>
+  <text x="779" y="70" text-anchor="middle" font-size="16.5" font-weight="800" fill="#b8422b">線一直往上爬，表示風力發電機一年比一年高！</text>
+
+  
+  
+  
+
+  
+  <line x1="160" y1="130" x2="985" y2="130" stroke="#d5c6b0" stroke-width="1.5" stroke-dasharray="6,5" />
+  <line x1="160" y1="220" x2="985" y2="220" stroke="#d5c6b0" stroke-width="1.5" stroke-dasharray="6,5" />
+  <line x1="160" y1="310" x2="985" y2="310" stroke="#d5c6b0" stroke-width="1.5" stroke-dasharray="6,5" />
+  <line x1="160" y1="400" x2="985" y2="400" stroke="#d5c6b0" stroke-width="1.5" stroke-dasharray="6,5" />
+
+  
+  <line x1="160" y1="490" x2="160" y2="116" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+  <polygon points="160,108 154,120 166,120" fill="#4a3b2f" />
+
+  
+  <line x1="160" y1="490" x2="998" y2="490" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+  <polygon points="1006,490 994,484 994,496" fill="#4a3b2f" />
+
+  
+  <text x="50" y="106" font-size="18.5" font-weight="800" fill="#4a3b2f">風力發電機高度（英尺）</text>
+  <text x="1014" y="497" font-size="20" font-weight="800" fill="#4a3b2f">年份</text>
+
+  
+  <line x1="152" y1="130" x2="160" y2="130" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="144" y="137" text-anchor="end" font-size="19" font-weight="700" fill="#4a3b2f">400</text>
+
+  <line x1="152" y1="220" x2="160" y2="220" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="144" y="227" text-anchor="end" font-size="19" font-weight="700" fill="#4a3b2f">300</text>
+
+  <line x1="152" y1="310" x2="160" y2="310" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="144" y="317" text-anchor="end" font-size="19" font-weight="700" fill="#4a3b2f">200</text>
+
+  <line x1="152" y1="400" x2="160" y2="400" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="144" y="407" text-anchor="end" font-size="19" font-weight="700" fill="#4a3b2f">100</text>
+
+  <line x1="152" y1="490" x2="160" y2="490" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="144" y="497" text-anchor="end" font-size="19" font-weight="700" fill="#4a3b2f">0</text>
+
+  
+  <line x1="290" y1="490" x2="290" y2="498" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="290" y="523" text-anchor="middle" font-size="19" font-weight="700" fill="#4a3b2f">2010</text>
+
+  <line x1="435" y1="490" x2="435" y2="498" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="435" y="523" text-anchor="middle" font-size="19" font-weight="700" fill="#4a3b2f">2015</text>
+
+  <line x1="580" y1="490" x2="580" y2="498" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="580" y="523" text-anchor="middle" font-size="19" font-weight="700" fill="#4a3b2f">2020</text>
+
+  <line x1="725" y1="490" x2="725" y2="498" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="725" y="523" text-anchor="middle" font-size="19" font-weight="700" fill="#4a3b2f">2025</text>
+
+  <line x1="870" y1="490" x2="870" y2="498" stroke="#4a3b2f" stroke-width="2.5" />
+  <text x="870" y="523" text-anchor="middle" font-size="19" font-weight="700" fill="#4a3b2f">2030</text>
+
+  
+  <line x1="281" y1="265" x2="160" y2="265" stroke="#2f7487" stroke-width="2.5" stroke-dasharray="6,5" />
+  <line x1="290" y1="274" x2="290" y2="490" stroke="#2f7487" stroke-width="2.5" stroke-dasharray="6,5" />
+  
+  <line x1="152" y1="265" x2="160" y2="265" stroke="#2f7487" stroke-width="3" />
+  <text x="144" y="271" text-anchor="end" font-size="17.5" font-weight="800" fill="#2f7487">250</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="318" y="328" width="218" height="58" rx="12" ry="12" fill="#e3f0f4" filter="url(#crayon-fill)" />
+    <rect x="316" y="326" width="218" height="58" rx="12" ry="12" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 316,355 L 298,355 M 305,349 L 296,355 L 305,361" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="425" y="349" text-anchor="middle" font-size="15.5" font-weight="800" fill="#255563">讀數示範（2010 年）</text>
+  <text x="425" y="371" text-anchor="middle" font-size="15" font-weight="700" fill="#255563">往左對齊 250、往下對齊 2010</text>
+
+  
+  
+  <g filter="url(#hand-ink)">
+    
+    <polygon points="215,490 218.5,301 225.5,301 229,490" fill="#f3ebd9" filter="url(#crayon-fill)" />
+    <polygon points="222,490 222,301 225.5,301 229,490" fill="#d3e3e8" opacity="0.7" />
+    <polygon points="215,490 218.5,301 225.5,301 229,490" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <rect x="210" y="484" width="24" height="6" rx="2" fill="#c9b89e" stroke="#4a3b2f" stroke-width="2.6" />
+
+    
+    
+    <path d="M 222,301 C 218,287 219,274 222,265 C 225,274 226,287 222,301 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <path d="M 222,301 C 211.9,311.5 200.1,317.1 190.8,319 C 197.1,311.9 207.9,304.5 222,301 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <path d="M 222,301 C 236.1,304.5 246.9,311.9 253.2,319 C 243.9,317.1 232.1,311.5 222,301 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <circle cx="222" cy="301" r="5.5" fill="#e59a54" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="175" y="208" width="96" height="32" rx="10" ry="10" fill="#f7e3be" filter="url(#crayon-fill)" />
+    <rect x="173" y="206" width="96" height="32" rx="10" ry="10" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="221" y="228" text-anchor="middle" font-size="16.5" font-weight="800" fill="#4a3b2f">250 英尺</text>
+
+  
+  
+  <line x1="879" y1="175" x2="930" y2="175" stroke="#8c7a65" stroke-width="2" stroke-dasharray="4,4" />
+
+  <g filter="url(#hand-ink)">
+    
+    <polygon points="926.2,490 931.1,225.4 940.9,225.4 945.8,490" fill="#f3ebd9" filter="url(#crayon-fill)" />
+    <polygon points="936,490 936,225.4 940.9,225.4 945.8,490" fill="#d3e3e8" opacity="0.7" />
+    <polygon points="926.2,490 931.1,225.4 940.9,225.4 945.8,490" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <rect x="919.2" y="482" width="33.6" height="8" rx="2.5" fill="#c9b89e" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    
+    <path d="M 936,225.4 C 930.4,205.8 931.8,187.6 936,175 C 940.2,187.6 941.6,205.8 936,225.4 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 936,225.4 C 921.8,240.1 905.3,247.9 892.4,250.6 C 901.2,240.6 916.2,230.3 936,225.4 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 936,225.4 C 955.8,230.3 970.8,240.6 979.6,250.6 C 966.7,247.9 950.2,240.1 936,225.4 Z" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <circle cx="936" cy="225.4" r="7.5" fill="#e59a54" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="894" y="118" width="96" height="32" rx="10" ry="10" fill="#f7e3be" filter="url(#crayon-fill)" />
+    <rect x="892" y="116" width="96" height="32" rx="10" ry="10" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="940" y="138" text-anchor="middle" font-size="16.5" font-weight="800" fill="#4a3b2f">350 英尺</text>
+
+  
+  
+  <polyline points="290,265 435,242.5 580,220" fill="none" stroke="#d95b43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <polyline points="580,220 725,197.5 870,175" fill="none" stroke="#d95b43" stroke-width="4.5" stroke-dasharray="11,8" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <circle cx="290" cy="265" r="7.5" fill="#d95b43" stroke="#4a3b2f" stroke-width="2.5" />
+  <circle cx="435" cy="242.5" r="7.5" fill="#d95b43" stroke="#4a3b2f" stroke-width="2.5" />
+  <circle cx="580" cy="220" r="7.5" fill="#d95b43" stroke="#4a3b2f" stroke-width="2.5" />
+  <circle cx="725" cy="197.5" r="7.5" fill="#fbf5e8" stroke="#d95b43" stroke-width="3.8" />
+  <circle cx="870" cy="175" r="7.5" fill="#fbf5e8" stroke="#d95b43" stroke-width="3.8" />
+
+  
+  <text x="290" y="248" text-anchor="middle" font-size="18" font-weight="800" fill="#b8422b">250</text>
+  <text x="435" y="225" text-anchor="middle" font-size="18" font-weight="800" fill="#b8422b">275</text>
+  <text x="580" y="203" text-anchor="middle" font-size="18" font-weight="800" fill="#b8422b">300</text>
+  <text x="725" y="180" text-anchor="middle" font-size="18" font-weight="800" fill="#b8422b">325</text>
+  <text x="870" y="157" text-anchor="middle" font-size="18" font-weight="800" fill="#b8422b">350</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="184" y="137" width="266" height="52" rx="12" ry="12" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="182" y="135" width="266" height="52" rx="12" ry="12" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  
+  <line x1="200" y1="161" x2="248" y2="161" stroke="#d95b43" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="224" cy="161" r="6.5" fill="#d95b43" stroke="#4a3b2f" stroke-width="2.2" />
+  <text x="258" y="167" font-size="18" font-weight="800" fill="#4a3b2f">實際</text>
+
+  
+  <line x1="318" y1="161" x2="366" y2="161" stroke="#d95b43" stroke-width="4.5" stroke-dasharray="9,6" stroke-linecap="round" />
+  <circle cx="342" cy="161" r="6.5" fill="#fbf5e8" stroke="#d95b43" stroke-width="3.5" />
+  <text x="376" y="167" font-size="18" font-weight="800" fill="#4a3b2f">預測</text>
+
+  
+  <text x="550" y="560" text-anchor="middle" font-size="16.5" font-weight="700" fill="#5c4b3c">折線圖使用線條連接各年份的連續數值；從 2010 年到 2030 年線條持續上升，代表風力發電機逐年增高。</text>
+</svg>

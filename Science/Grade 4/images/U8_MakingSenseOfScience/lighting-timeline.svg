@@ -1,0 +1,406 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="5" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="11" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="risk-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e35b49" />
+      <stop offset="25%" stop-color="#ec8845" />
+      <stop offset="50%" stop-color="#efd154" />
+      <stop offset="75%" stop-color="#9ecc62" />
+      <stop offset="100%" stop-color="#58b572" />
+    </linearGradient>
+
+    
+    <g id="icon-flame">
+      <path d="M 1.5 -12 C 6.5 -6, 9.5 0, 8.5 6 C 7.5 11, 3.5 13.5, 0.5 13.5 C -3.5 13.5, -7.5 11, -8.5 6 C -9.5 0, -5.5 -4.5, -2.5 -7 C -3.5 -3.5, -1.5 -2, 0 -4 C -0.5 -7.5, 0.5 -10, 1.5 -12 Z" fill="#f36c38" filter="url(#crayon-fill)" />
+      <path d="M 0.5 -3 C 3 0, 4.5 3.5, 3.8 7 C 3.2 9.8, 1.5 11, 0 11 C -1.8 11, -3.5 9.8, -4 7 C -4.5 3.8, -2 1, 0.5 -3 Z" fill="#ffd64d" />
+      <path d="M 0 -13 C 5.5 -7, 8.5 -1, 7.5 5.5 C 6.5 10.5, 3 13, 0 13 C -3.5 13, -7 10.5, -8 5.5 C -9 -1, -5 -5.5, -2 -8 C -3 -4.5, -1.5 -3, 0 -5 C -0.5 -8.5, -0.5 -11, 0 -13 Z" fill="none" stroke="#4a3b2f" stroke-width="2.1" stroke-linejoin="round" filter="url(#hand-wobble)" />
+    </g>
+
+    
+    <g id="icon-half-flame">
+      
+      <path d="M 0 -13 C 5.5 -7, 8.5 -1, 7.5 5.5 C 6.5 10.5, 3 13, 0 13" fill="none" stroke="#9b8775" stroke-width="1.8" stroke-dasharray="2.5 2.2" />
+      
+      <path d="M 0 -13 L 0 13 C -3.5 13, -7 10.5, -8 5.5 C -9 -1, -5 -5.5, -2 -8 C -3 -4.5, -1.5 -3, 0 -5 Z" fill="#f36c38" filter="url(#crayon-fill)" />
+      <path d="M 0 -3 L 0 11 C -1.8 11, -3.5 9.8, -4 7 C -4.5 3.8, -2 1, 0 -3 Z" fill="#ffd64d" />
+      <path d="M 0 -13 L 0 13 C -3.5 13, -7 10.5, -8 5.5 C -9 -1, -5 -5.5, -2 -8 C -3 -4.5, -1.5 -3, 0 -5 Z" fill="none" stroke="#4a3b2f" stroke-width="2.1" stroke-linejoin="round" filter="url(#hand-wobble)" />
+    </g>
+
+    
+    <g id="icon-heat">
+      <path d="M -6 10 C -8 6, -4 3, -6 -1 C -8 -5, -4 -8, -6 -12" fill="none" stroke="#e66235" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 0 10 C -2 6, 2 3, 0 -1 C -2 -5, 2 -8, 0 -12" fill="none" stroke="#e66235" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 6 10 C 4 6, 8 3, 6 -1 C 4 -5, 8 -8, 6 -12" fill="none" stroke="#e66235" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M -9 13 Q 0 10 9 13" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" filter="url(#hand-wobble)" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="header">
+    <text x="36" y="54" font-size="30" font-weight="800" fill="#3b2d22" letter-spacing="1">照明的演變：風險越來越小</text>
+    <text x="38" y="84" font-size="15.5" font-weight="600" fill="#665242">從明火、高溫到低溫省電，每一次改進都讓照明更安全</text>
+
+    
+    <rect x="650" y="20" width="416" height="72" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="670" y="43" font-size="13.5" font-weight="700" fill="#4a3b2f">光源上方圖示＝熱與火的風險程度：</text>
+
+    <use href="#icon-flame" x="684" y="68" />
+    <text x="700" y="73" font-size="13.5" font-weight="600" fill="#4a3b2f">明火／高溫風險</text>
+
+    <use href="#icon-half-flame" x="824" y="68" />
+    <text x="840" y="73" font-size="13.5" font-weight="600" fill="#4a3b2f">一半風險</text>
+
+    <use href="#icon-heat" x="932" y="68" />
+    <text x="948" y="73" font-size="13.5" font-weight="600" fill="#4a3b2f">無明火但高溫</text>
+  </g>
+
+  
+  <g id="col-1">
+    
+    <rect x="52" y="114" width="100" height="38" rx="19" fill="#fff4e6" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-wobble)" />
+    <use href="#icon-flame" x="76" y="133" />
+    <use href="#icon-flame" x="102" y="133" />
+    <use href="#icon-flame" x="128" y="133" />
+
+    
+    <g id="illus-torch">
+      
+      <path d="M 62 332 L 138 304 L 144 316 L 68 344 Z" fill="#9c6b43" filter="url(#crayon-fill)" />
+      <path d="M 66 306 L 142 334 L 136 346 L 60 318 Z" fill="#b47d4e" filter="url(#crayon-fill)" />
+      
+      <path d="M 103 204 C 122 228, 134 252, 128 282 C 122 304, 108 312, 102 312 C 92 312, 76 302, 72 280 C 68 254, 82 234, 92 222 C 88 238, 95 244, 101 236 C 98 220, 100 212, 103 204 Z" fill="#f26739" filter="url(#crayon-fill)" />
+      <path d="M 102 234 C 114 252, 120 270, 115 290 C 111 302, 105 307, 101 307 C 95 307, 87 300, 85 288 C 82 270, 91 254, 102 234 Z" fill="#ffbe3d" filter="url(#crayon-fill)" />
+      <path d="M 101 262 C 107 274, 109 286, 106 297 C 104 303, 102 305, 100 305 C 97 305, 94 302, 93 296 C 91 285, 95 273, 101 262 Z" fill="#fff099" />
+
+      
+      <path d="M 60 330 L 136 302 L 142 314 L 66 342 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <path d="M 64 304 L 140 332 L 134 344 L 58 316 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <path d="M 101 200 C 120 225, 132 250, 126 280 C 120 302, 106 310, 100 310 C 90 310, 74 300, 70 278 C 66 252, 80 232, 90 220 C 86 236, 93 242, 99 234 C 96 218, 98 210, 101 200 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-wobble)" />
+    </g>
+  </g>
+
+  
+  <g id="col-2">
+    
+    <rect x="211" y="114" width="80" height="38" rx="19" fill="#fff4e6" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-wobble)" />
+    <use href="#icon-flame" x="238" y="133" />
+    <use href="#icon-flame" x="264" y="133" />
+
+    
+    <g id="illus-candle">
+      
+      <path d="M 251 198 C 244 190, 258 182, 250 173" fill="none" stroke="#8c7f75" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 260 203 C 266 195, 256 188, 263 180" fill="none" stroke="#9e9187" stroke-width="2.2" stroke-linecap="round" filter="url(#hand-wobble)" />
+
+      
+      <ellipse cx="253" cy="336" rx="34" ry="9" fill="#d98a5f" filter="url(#crayon-fill)" />
+      
+      <rect x="237" y="252" width="30" height="82" rx="5" fill="#f7dca4" filter="url(#crayon-fill)" />
+      
+      <path d="M 237 255 Q 252 262 267 255 L 267 272 C 267 277, 261 277, 261 271 L 261 264 C 257 264, 256 280, 252 280 C 248 280, 248 263, 243 263 L 243 269 C 243 273, 237 273, 237 268 Z" fill="#fff3d1" filter="url(#crayon-fill)" />
+      
+      <path d="M 252 206 C 261 218, 264 230, 260 239 C 257 244, 254 246, 252 246 C 249 246, 245 244, 243 239 C 239 230, 243 218, 252 206 Z" fill="#f57c3b" filter="url(#crayon-fill)" />
+      <path d="M 252 220 C 256 227, 257 234, 255 240 C 254 243, 253 244, 252 244 C 250 244, 248 243, 247 240 C 245 234, 247 227, 252 220 Z" fill="#ffe169" />
+
+      
+      <ellipse cx="251" cy="334" rx="34" ry="9" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+      <rect x="235" y="250" width="30" height="82" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+      <line x1="250" y1="250" x2="250" y2="242" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 250 204 C 259 216, 262 228, 258 237 C 255 242, 252 244, 250 244 C 247 244, 243 242, 241 237 C 237 228, 241 216, 250 204 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-wobble)" />
+    </g>
+  </g>
+
+  
+  <g id="col-3">
+    
+    <rect x="360" y="114" width="80" height="38" rx="19" fill="#fff4e6" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-wobble)" />
+    <use href="#icon-flame" x="387" y="133" />
+    <use href="#icon-half-flame" x="413" y="133" />
+
+    
+    <g id="illus-oil-lamp">
+      
+      <path d="M 374 316 C 374 302, 430 302, 430 316 L 424 338 L 380 338 Z" fill="#c97a4b" filter="url(#crayon-fill)" />
+      <rect x="388" y="296" width="28" height="10" rx="3" fill="#d9a84e" filter="url(#crayon-fill)" />
+      
+      <path d="M 384 214 L 420 214 C 420 232, 434 246, 434 266 C 434 284, 422 296, 414 296 L 390 296 C 382 296, 370 284, 370 266 C 370 246, 384 232, 384 214 Z" fill="#cfe9f5" fill-opacity="0.55" filter="url(#crayon-fill)" />
+      
+      <path d="M 402 252 C 410 262, 412 272, 409 280 C 406 285, 404 287, 402 287 C 399 287, 396 285, 394 280 C 391 272, 394 262, 402 252 Z" fill="#f57c3b" filter="url(#crayon-fill)" />
+      <path d="M 402 264 C 406 270, 407 276, 405 282 C 404 284, 403 285, 402 285 C 400 285, 398 284, 397 282 C 395 276, 397 270, 402 264 Z" fill="#ffe169" />
+
+      
+      <path d="M 372 314 C 372 300, 428 300, 428 314 L 422 336 L 378 336 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <rect x="386" y="294" width="28" height="10" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+      <path d="M 382 212 L 418 212 C 418 230, 432 244, 432 264 C 432 282, 420 294, 412 294 L 388 294 C 380 294, 368 282, 368 264 C 368 244, 382 230, 382 212 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      
+      <path d="M 380 252 C 378 262, 380 274, 386 282" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M 400 250 C 408 260, 410 270, 407 278 C 404 283, 402 285, 400 285 C 397 285, 394 283, 392 278 C 389 270, 392 260, 400 250 Z" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    </g>
+  </g>
+
+  
+  <g id="col-4">
+    
+    <rect x="524" y="114" width="50" height="38" rx="19" fill="#fff4e6" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-wobble)" />
+    <use href="#icon-flame" x="549" y="133" />
+
+    
+    <g id="illus-kerosene-lamp">
+      
+      <path d="M 518 320 L 584 320 L 578 338 L 524 338 Z" fill="#6b858c" filter="url(#crayon-fill)" />
+      <path d="M 526 300 L 576 300 L 582 320 L 520 320 Z" fill="#89a4ab" filter="url(#crayon-fill)" />
+      
+      <rect x="536" y="288" width="30" height="12" rx="3" fill="#d9a84e" filter="url(#crayon-fill)" />
+      <circle cx="576" cy="294" r="5" fill="#d9a84e" />
+      
+      <path d="M 538 184 L 564 184 L 566 226 C 574 238, 574 264, 564 278 L 564 288 L 538 288 L 538 278 C 528 264, 528 238, 536 226 Z" fill="#cfe9f5" fill-opacity="0.55" filter="url(#crayon-fill)" />
+      
+      <path d="M 551 248 C 558 256, 559 266, 556 273 C 554 277, 552 279, 551 279 C 549 279, 546 277, 544 273 C 541 266, 544 256, 551 248 Z" fill="#f57c3b" filter="url(#crayon-fill)" />
+      <path d="M 551 258 C 554 263, 555 269, 553 274 C 552 276, 551 277, 551 277 C 549 277, 548 276, 547 274 C 545 269, 547 263, 551 258 Z" fill="#ffe169" />
+
+      
+      <path d="M 516 318 L 582 318 L 576 336 L 522 336 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <path d="M 524 298 L 574 298 L 580 318 L 518 318 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <rect x="534" y="286" width="30" height="12" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+      <line x1="564" y1="292" x2="572" y2="292" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="574" cy="292" r="5" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      
+      <path d="M 536 182 L 562 182 L 564 224 C 572 236, 572 262, 562 276 L 562 286 L 536 286 L 536 276 C 526 262, 526 236, 534 224 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      <line x1="541" y1="194" x2="541" y2="222" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 549 246 C 556 254, 557 264, 554 271 C 552 275, 550 277, 549 277 C 547 277, 544 275, 542 271 C 539 264, 542 254, 549 246 Z" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-wobble)" />
+    </g>
+  </g>
+
+  
+  <g id="col-5">
+    
+    <rect x="673" y="114" width="50" height="38" rx="19" fill="#fff4e6" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-wobble)" />
+    <use href="#icon-heat" x="698" y="133" />
+
+    
+    <g id="illus-bulb">
+      
+      <path d="M 700 184 C 726 184, 742 204, 742 228 C 742 246, 730 258, 722 274 L 720 296 L 680 296 L 678 274 C 670 258, 658 246, 658 228 C 658 204, 674 184, 700 184 Z" fill="#fff099" fill-opacity="0.72" filter="url(#crayon-fill)" />
+      
+      <circle cx="700" cy="230" r="24" fill="#ffd447" fill-opacity="0.55" filter="url(#crayon-fill)" />
+      
+      <rect x="682" y="296" width="36" height="30" rx="5" fill="#b0b5ba" filter="url(#crayon-fill)" />
+      <path d="M 688 326 L 712 326 L 706 336 L 694 336 Z" fill="#6e7378" />
+
+      
+      <path d="M 698 182 C 724 182, 740 202, 740 226 C 740 244, 728 256, 720 272 L 718 294 L 678 294 L 676 272 C 668 256, 656 244, 656 226 C 656 202, 672 182, 698 182 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-wobble)" />
+
+      
+      <path d="M 690 294 L 690 256 L 683 234" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 706 294 L 706 256 L 713 234" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+      
+      <polyline points="683,234 688,225 693,234 698,225 703,234 708,225 713,234" fill="none" stroke="#e85d25" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <rect x="680" y="294" width="36" height="30" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+      <line x1="680" y1="304" x2="716" y2="306" stroke="#4a3b2f" stroke-width="2.8" />
+      <line x1="680" y1="314" x2="716" y2="316" stroke="#4a3b2f" stroke-width="2.8" />
+      <path d="M 686 324 L 710 324 L 704 334 L 692 334 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+
+      
+      <path d="M 647 212 C 643 218, 648 223, 644 229" fill="none" stroke="#e66235" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 751 212 C 755 218, 750 223, 754 229" fill="none" stroke="#e66235" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-wobble)" />
+    </g>
+  </g>
+
+  
+  <g id="col-6">
+    
+    <rect x="822" y="114" width="50" height="38" rx="19" fill="#fff4e6" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-wobble)" />
+    <use href="#icon-flame" x="847" y="133" />
+
+    
+    <g id="illus-hid">
+      
+      <path d="M 888 338 L 888 214 C 888 196, 876 188, 858 190 L 846 192" fill="none" stroke="#6c7a86" stroke-width="9" stroke-linecap="round" filter="url(#crayon-fill)" />
+      
+      <path d="M 800 202 C 800 188, 848 186, 854 198 L 850 212 L 802 212 Z" fill="#7d8c99" filter="url(#crayon-fill)" />
+      
+      <ellipse cx="826" cy="214" rx="22" ry="7" fill="#ffd257" filter="url(#crayon-fill)" />
+      
+      <polygon points="806,218 846,218 862,334 790,334" fill="#ffe885" fill-opacity="0.28" />
+
+      
+      <rect x="876" y="328" width="22" height="10" rx="3" fill="#6c7a86" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+      <path d="M 887 328 L 887 212 C 887 194, 875 186, 857 188 L 848 190" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-wobble)" />
+      
+      <path d="M 798 200 C 798 186, 846 184, 852 196 L 848 210 L 800 210 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-wobble)" />
+      
+      <ellipse cx="825" cy="212" rx="21" ry="6.5" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-wobble)" />
+      <rect x="814" y="209" width="22" height="5" rx="2.5" fill="#ff9f38" stroke="#4a3b2f" stroke-width="1.6" />
+    </g>
+  </g>
+
+  
+  <g id="col-7">
+    
+    <rect x="942" y="114" width="108" height="38" rx="19" fill="#e6f6ea" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-wobble)" />
+    <text x="996" y="138" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2a6b3f">0 個（無明火）</text>
+
+    
+    <g id="illus-led">
+      
+      <path d="M 956 208 C 974 196, 1022 204, 1028 228 C 1034 252, 964 256, 968 282 C 972 308, 1020 314, 1038 302" fill="none" stroke="#fff3a8" stroke-width="34" stroke-linecap="round" stroke-opacity="0.65" />
+
+      
+      <path d="M 956 208 C 974 196, 1022 204, 1028 228 C 1034 252, 964 256, 968 282 C 972 308, 1020 314, 1038 302" fill="none" stroke="#e8eef2" stroke-width="18" stroke-linecap="round" filter="url(#crayon-fill)" />
+
+      
+      <path d="M 954 206 C 972 194, 1020 202, 1026 226 C 1032 250, 962 254, 966 280 C 970 306, 1018 312, 1036 300" fill="none" stroke="#4a3b2f" stroke-width="19" stroke-linecap="round" filter="url(#hand-wobble)" />
+      <path d="M 954 206 C 972 194, 1020 202, 1026 226 C 1032 250, 962 254, 966 280 C 970 306, 1018 312, 1036 300" fill="none" stroke="#f7fafc" stroke-width="13" stroke-linecap="round" />
+
+      
+      
+      <rect x="963" y="196" width="14" height="12" rx="2" transform="rotate(-12 970 202)" fill="#ffd84d" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <rect x="1001" y="203" width="14" height="12" rx="2" transform="rotate(22 1008 209)" fill="#ffd84d" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <rect x="992" y="244" width="14" height="12" rx="2" transform="rotate(-24 999 250)" fill="#ffd84d" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <rect x="963" y="278" width="14" height="12" rx="2" transform="rotate(42 970 284)" fill="#ffd84d" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <rect x="1005" y="297" width="14" height="12" rx="2" transform="rotate(-8 1012 303)" fill="#ffd84d" stroke="#4a3b2f" stroke-width="2.2" />
+
+      
+      <rect x="1032" y="292" width="14" height="14" rx="2" fill="#89a4ab" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <g id="timeline-axis">
+    
+    <line x1="44" y1="376" x2="1054" y2="376" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" />
+    
+    <path d="M 1044 366 L 1062 376 L 1044 386" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-wobble)" />
+
+    
+    <circle cx="102" cy="376" r="16" fill="#fad2c8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+    <text x="102" y="382" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">1</text>
+
+    
+    <circle cx="251" cy="376" r="16" fill="#fbe0c4" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+    <text x="251" y="382" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">2</text>
+
+    
+    <circle cx="400" cy="376" r="16" fill="#fcebc2" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+    <text x="400" y="382" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">3</text>
+
+    
+    <circle cx="549" cy="376" r="16" fill="#fcf3c2" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+    <text x="549" y="382" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">4</text>
+
+    
+    <circle cx="698" cy="376" r="16" fill="#eef5c8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+    <text x="698" y="382" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">5</text>
+
+    
+    <circle cx="847" cy="376" r="16" fill="#dff2d0" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+    <text x="847" y="382" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">6</text>
+
+    
+    <circle cx="996" cy="376" r="16" fill="#cdeed6" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-wobble)" />
+    <text x="996" y="382" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">7</text>
+  </g>
+
+  
+  <g id="label-cards">
+    
+    <rect x="33" y="404" width="138" height="136" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="102" y="434" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">火把／營火</text>
+    <line x1="48" y1="450" x2="156" y2="450" stroke="#d8c8b6" stroke-width="2" stroke-linecap="round" />
+    <text x="102" y="476" text-anchor="middle" font-size="14" font-weight="600" fill="#594637">數萬年前：</text>
+    <text x="102" y="498" text-anchor="middle" font-size="14" font-weight="600" fill="#594637">明火、很熱</text>
+
+    
+    <rect x="182" y="404" width="138" height="136" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="251" y="434" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2d22">蠟燭</text>
+    <line x1="197" y1="450" x2="305" y2="450" stroke="#d8c8b6" stroke-width="2" stroke-linecap="round" />
+    <text x="251" y="473" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">約 2,400 年前：</text>
+    <text x="251" y="494" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">小一點的明火、</text>
+    <text x="251" y="515" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">有煙</text>
+
+    
+    <rect x="331" y="404" width="138" height="136" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="400" y="427" text-anchor="middle" font-size="15.5" font-weight="800" fill="#3b2d22">油燈</text>
+    <text x="400" y="446" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2d22">（玻璃罩）</text>
+    <line x1="346" y1="456" x2="454" y2="456" stroke="#d8c8b6" stroke-width="2" stroke-linecap="round" />
+    <text x="400" y="486" text-anchor="middle" font-size="14" font-weight="600" fill="#594637">火焰被罩住</text>
+
+    
+    <rect x="480" y="404" width="138" height="136" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="549" y="427" text-anchor="middle" font-size="15.5" font-weight="800" fill="#3b2d22">煤油燈</text>
+    <text x="549" y="446" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2d22">（高玻璃罩）</text>
+    <line x1="495" y1="456" x2="603" y2="456" stroke="#d8c8b6" stroke-width="2" stroke-linecap="round" />
+    <text x="549" y="486" text-anchor="middle" font-size="14" font-weight="600" fill="#594637">1800 年代</text>
+
+    
+    <rect x="629" y="404" width="138" height="136" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="698" y="427" text-anchor="middle" font-size="15.5" font-weight="800" fill="#3b2d22">白熾燈泡</text>
+    <text x="698" y="446" text-anchor="middle" font-size="14" font-weight="800" fill="#3b2d22">（看得到燈絲）</text>
+    <line x1="644" y1="456" x2="752" y2="456" stroke="#d8c8b6" stroke-width="2" stroke-linecap="round" />
+    <text x="698" y="480" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">1879 年：</text>
+    <text x="698" y="502" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">沒有火，但很燙</text>
+
+    
+    <rect x="778" y="404" width="138" height="136" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="847" y="426" text-anchor="middle" font-size="14" font-weight="800" fill="#3b2d22">高強度氣體放電</text>
+    <text x="847" y="445" text-anchor="middle" font-size="14" font-weight="800" fill="#3b2d22">燈（HID）路燈</text>
+    <line x1="793" y1="455" x2="901" y2="455" stroke="#d8c8b6" stroke-width="2" stroke-linecap="round" />
+    <text x="847" y="477" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">1900 年代：</text>
+    <text x="847" y="497" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">壽命長，氣體</text>
+    <text x="847" y="517" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">可能外洩</text>
+
+    
+    <rect x="927" y="404" width="138" height="136" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-wobble)" />
+    <text x="996" y="426" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2d22">發光二極體</text>
+    <text x="996" y="445" text-anchor="middle" font-size="14.5" font-weight="800" fill="#3b2d22">（LED）燈條</text>
+    <line x1="942" y1="455" x2="1050" y2="455" stroke="#d8c8b6" stroke-width="2" stroke-linecap="round" />
+    <text x="996" y="477" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">2000 年代：</text>
+    <text x="996" y="497" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">涼、省電、</text>
+    <text x="996" y="517" text-anchor="middle" font-size="13.5" font-weight="600" fill="#594637">沒有明火</text>
+  </g>
+
+  
+  <g id="risk-bar">
+    
+    <rect x="33" y="562" width="1032" height="46" rx="23" fill="url(#risk-gradient)" filter="url(#crayon-fill)" />
+    <rect x="33" y="562" width="1032" height="46" rx="23" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-wobble)" />
+
+    
+    <text x="72" y="592" text-anchor="middle" font-size="18" font-weight="800" fill="#fffdf8">高</text>
+    <text x="1026" y="592" text-anchor="middle" font-size="18" font-weight="800" fill="#fffdf8">低</text>
+
+    
+    <rect x="434" y="569" width="232" height="32" rx="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-wobble)" />
+    <text x="550" y="592" text-anchor="middle" font-size="19" font-weight="800" fill="#3b2d22" letter-spacing="1">風險：高 → 低</text>
+  </g>
+</svg>

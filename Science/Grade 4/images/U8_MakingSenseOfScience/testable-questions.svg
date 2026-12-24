@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketchLine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="42" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="stampFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="17" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paperTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="8" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35   0 0 0 0 0.25   0 0 0 0 0.15  0 0 0 0.035 0" in="paperNoise" result="tintedNoise" />
+      <feComposite operator="over" in="tintedNoise" in2="SourceGraphic" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayonFill">
+      <feTurbulence type="turbulence" baseFrequency="0.045" numOctaves="2" seed="12" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <style>
+      .font-main {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        fill: #4a3b2f;
+      }
+      .title-text {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      .col-header {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .card-text {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .card-text-sm {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .legend-text {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .stamp-text {
+        font-size: 22px;
+        font-weight: 900;
+        fill: #c83e3b;
+        letter-spacing: 2px;
+      }
+      .ink-stroke {
+        stroke: #4a3b2f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" filter="url(#paperTexture)" />
+
+  
+  <text x="550" y="50" text-anchor="middle" class="font-main title-text">這個問題可以驗證嗎？</text>
+
+  
+  <g transform="translate(765, 22)">
+    <rect x="0" y="0" width="295" height="44" rx="14" ry="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#sketchLine)" />
+    
+    <path d="M 16 26 Q 32 23 48 26" fill="none" stroke="#2b7bbb" stroke-width="5" stroke-linecap="round" filter="url(#sketchLine)" />
+    <text x="56" y="29" class="font-main legend-text">改變什麼</text>
+    
+    <path d="M 152 26 Q 168 23 184 26" fill="none" stroke="#2f8f5b" stroke-width="5" stroke-linecap="round" filter="url(#sketchLine)" />
+    <text x="192" y="29" class="font-main legend-text">測量什麼</text>
+  </g>
+
+  
+  <g id="left-column">
+    
+    <rect x="115" y="76" width="240" height="44" rx="16" ry="16" fill="#f3dfc1" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+    <text x="235" y="106" text-anchor="middle" class="font-main col-header">模糊的問題</text>
+
+    
+    <g transform="translate(45, 138)">
+      
+      <rect x="5" y="6" width="380" height="122" rx="14" ry="14" fill="#e5d9c5" filter="url(#crayonFill)" />
+      
+      <rect x="0" y="0" width="380" height="122" rx="14" ry="14" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+      
+      <path d="M 12 10 L 368 10 L 368 24 L 12 24 Z" fill="#f7c59f" opacity="0.85" filter="url(#crayonFill)" />
+      
+      <circle cx="190" cy="14" r="6" fill="#d96b43" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketchLine)" />
+      
+      <text x="190" y="76" text-anchor="middle" class="font-main card-text">「張力如何影響吉他？」</text>
+    </g>
+
+    
+    <g transform="translate(45, 292)">
+      
+      <rect x="5" y="6" width="380" height="122" rx="14" ry="14" fill="#e5d9c5" filter="url(#crayonFill)" />
+      
+      <rect x="0" y="0" width="380" height="122" rx="14" ry="14" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+      
+      <path d="M 12 10 L 368 10 L 368 24 L 12 24 Z" fill="#f7c59f" opacity="0.85" filter="url(#crayonFill)" />
+      
+      <circle cx="190" cy="14" r="6" fill="#d96b43" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketchLine)" />
+      
+      <text x="190" y="76" text-anchor="middle" class="font-main card-text">「哪種防曬乳最好？」</text>
+    </g>
+  </g>
+
+  
+  
+  <g transform="translate(442, 178)">
+    <path d="M 4 14 L 54 14 L 54 2 L 86 22 L 54 42 L 54 30 L 4 30 Z" fill="#f4b95a" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketchLine)" />
+  </g>
+
+  
+  <g transform="translate(442, 332)">
+    <path d="M 4 14 L 54 14 L 54 2 L 86 22 L 54 42 L 54 30 L 4 30 Z" fill="#f4b95a" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketchLine)" />
+  </g>
+
+  
+  <g id="right-column">
+    
+    <rect x="655" y="76" width="290" height="44" rx="16" ry="16" fill="#cde5d2" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+    <text x="800" y="106" text-anchor="middle" class="font-main col-header">可以驗證的問題</text>
+
+    
+    <g transform="translate(545, 138)">
+      
+      <rect x="5" y="6" width="510" height="122" rx="14" ry="14" fill="#e5d9c5" filter="url(#crayonFill)" />
+      
+      <rect x="0" y="0" width="510" height="122" rx="14" ry="14" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+      
+      <path d="M 12 10 L 498 10 L 498 24 L 12 24 Z" fill="#bce0c6" opacity="0.9" filter="url(#crayonFill)" />
+      
+      <circle cx="255" cy="14" r="6" fill="#3a8e5c" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketchLine)" />
+
+      
+      <text x="26" y="62" class="font-main card-text">「改變弦的張力，</text>
+      
+      <path d="M 46 68 Q 115 65 185 68" fill="none" stroke="#2b7bbb" stroke-width="5" stroke-linecap="round" filter="url(#sketchLine)" />
+
+      <text x="26" y="98" class="font-main card-text">如何影響吉他的音高？」</text>
+      
+      <path d="M 106 104 Q 165 101 225 104" fill="none" stroke="#2f8f5b" stroke-width="5" stroke-linecap="round" filter="url(#sketchLine)" />
+
+      
+      <g transform="translate(338, 28)">
+        
+        <path d="M 22 14 C 55 10, 92 22, 102 45 C 110 64, 92 84, 55 86 C 25 87, 10 74, 12 52 C 13 32, 10 18, 22 14 Z" fill="#e8a968" stroke="#4a3b2f" stroke-width="3" filter="url(#sketchLine)" />
+        
+        <circle cx="54" cy="50" r="17" fill="#5e432c" stroke="#4a3b2f" stroke-width="3" filter="url(#sketchLine)" />
+        <circle cx="54" cy="50" r="21" fill="none" stroke="#f7e3b5" stroke-width="2" filter="url(#sketchLine)" />
+        
+        <rect x="20" y="36" width="8" height="28" rx="2" fill="#4a3b2f" filter="url(#sketchLine)" />
+        
+        <line x1="25" y1="41" x2="112" y2="41" stroke="#4a3b2f" stroke-width="2" />
+        <path d="M 25 47 Q 46 42 68 47 T 112 47" fill="none" stroke="#2b7bbb" stroke-width="2.5" filter="url(#sketchLine)" />
+        <line x1="25" y1="53" x2="112" y2="53" stroke="#4a3b2f" stroke-width="2" />
+        <line x1="25" y1="59" x2="112" y2="59" stroke="#4a3b2f" stroke-width="2" />
+
+        
+        <g transform="translate(115, 12)" filter="url(#sketchLine)">
+          <ellipse cx="7" cy="24" rx="6" ry="4.5" transform="rotate(-20 7 24)" fill="#2f8f5b" stroke="#4a3b2f" stroke-width="2.5" />
+          <path d="M 12 22 L 12 4 L 22 9" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+        </g>
+        
+        <g transform="translate(128, 44)" filter="url(#sketchLine)">
+          <ellipse cx="6" cy="26" rx="5.5" ry="4" transform="rotate(-20 6 26)" fill="#2f8f5b" stroke="#4a3b2f" stroke-width="2.5" />
+          <ellipse cx="22" cy="22" rx="5.5" ry="4" transform="rotate(-20 22 22)" fill="#2f8f5b" stroke="#4a3b2f" stroke-width="2.5" />
+          <path d="M 11 24 L 11 6 L 27 2 L 27 20" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(545, 292)">
+      
+      <rect x="5" y="6" width="510" height="122" rx="14" ry="14" fill="#e5d9c5" filter="url(#crayonFill)" />
+      
+      <rect x="0" y="0" width="510" height="122" rx="14" ry="14" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+      
+      <path d="M 12 10 L 498 10 L 498 24 L 12 24 Z" fill="#bce0c6" opacity="0.9" filter="url(#crayonFill)" />
+      
+      <circle cx="255" cy="14" r="6" fill="#3a8e5c" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketchLine)" />
+
+      
+      <text x="26" y="62" class="font-main card-text-sm">「防曬係數（SPF）如何影響</text>
+      
+      <path d="M 45 68 Q 125 65 205 68" fill="none" stroke="#2b7bbb" stroke-width="5" stroke-linecap="round" filter="url(#sketchLine)" />
+
+      <text x="26" y="98" class="font-main card-text-sm">穿透的紫外線量？」</text>
+      
+      <path d="M 28 104 Q 105 101 184 104" fill="none" stroke="#2f8f5b" stroke-width="5" stroke-linecap="round" filter="url(#sketchLine)" />
+
+      
+      <g transform="translate(336, 28)">
+        
+        <g transform="translate(6, 8)">
+          
+          <path d="M 8 8 L 42 8 L 38 62 L 12 62 Z" fill="#f7d36b" stroke="#4a3b2f" stroke-width="3" filter="url(#sketchLine)" />
+          
+          <rect x="15" y="62" width="20" height="11" rx="2" fill="#e88d4f" stroke="#4a3b2f" stroke-width="3" filter="url(#sketchLine)" />
+          
+          <circle cx="25" cy="30" r="8" fill="#fffdf9" stroke="#4a3b2f" stroke-width="2" filter="url(#sketchLine)" />
+          <line x1="16" y1="46" x2="34" y2="46" stroke="#4a3b2f" stroke-width="2.5" />
+        </g>
+
+        
+        <g transform="translate(56, 32)" filter="url(#sketchLine)">
+          <path d="M 0 6 Q 6 0 12 6 T 24 6" fill="none" stroke="#8a63b8" stroke-width="3" stroke-linecap="round" />
+          <path d="M 20 2 L 26 6 L 20 10" fill="none" stroke="#8a63b8" stroke-width="3" stroke-linecap="round" />
+          <path d="M 0 18 Q 6 12 12 18 T 24 18" fill="none" stroke="#8a63b8" stroke-width="3" stroke-linecap="round" />
+          <path d="M 20 14 L 26 18 L 20 22" fill="none" stroke="#8a63b8" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        
+        <g transform="translate(90, 6)">
+          
+          <rect x="16" y="0" width="24" height="10" rx="4" fill="#9b72cf" stroke="#4a3b2f" stroke-width="3" filter="url(#sketchLine)" />
+          
+          <rect x="6" y="10" width="44" height="66" rx="8" fill="#89b8d4" stroke="#4a3b2f" stroke-width="3" filter="url(#sketchLine)" />
+          
+          <rect x="13" y="18" width="30" height="22" rx="3" fill="#e6f4ea" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketchLine)" />
+          
+          <line x1="18" y1="26" x2="36" y2="26" stroke="#2f8f5b" stroke-width="3" />
+          <line x1="18" y1="33" x2="29" y2="33" stroke="#2f8f5b" stroke-width="3" />
+          
+          <circle cx="21" cy="54" r="4" fill="#fffdf9" stroke="#4a3b2f" stroke-width="2" filter="url(#sketchLine)" />
+          <circle cx="35" cy="54" r="4" fill="#f28b66" stroke="#4a3b2f" stroke-width="2" filter="url(#sketchLine)" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="bottom-card" transform="translate(115, 452)">
+    
+    <rect x="6" y="7" width="870" height="150" rx="16" ry="16" fill="#e5d9c5" filter="url(#crayonFill)" />
+    
+    <rect x="0" y="0" width="870" height="150" rx="16" ry="16" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+    
+    <path d="M 14 10 L 856 10 L 856 24 L 14 24 Z" fill="#f3b6b3" opacity="0.85" filter="url(#crayonFill)" />
+    
+    <circle cx="435" cy="14" r="6" fill="#c83e3b" stroke="#4a3b2f" stroke-width="2.5" filter="url(#sketchLine)" />
+
+    
+    <g transform="translate(36, 32)">
+      
+      <circle cx="48" cy="48" r="24" fill="#76c47e" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketchLine)" />
+      
+      <g stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#sketchLine)">
+        <line x1="48" y1="10" x2="48" y2="18" />
+        <line x1="48" y1="78" x2="48" y2="86" />
+        <line x1="10" y1="48" x2="18" y2="48" />
+        <line x1="78" y1="48" x2="86" y2="48" />
+        <line x1="21" y1="21" x2="27" y2="27" />
+        <line x1="69" y1="69" x2="75" y2="75" />
+        <line x1="75" y1="21" x2="69" y2="27" />
+        <line x1="27" y1="69" x2="21" y2="75" />
+      </g>
+      
+      <path d="M 96 34 C 96 20, 122 20, 122 35 C 122 46, 108 48, 108 58" fill="none" stroke="#4a3b2f" stroke-width="5" stroke-linecap="round" filter="url(#sketchLine)" />
+      <circle cx="108" cy="71" r="3.5" fill="#4a3b2f" filter="url(#sketchLine)" />
+    </g>
+
+    
+    <text x="190" y="75" class="font-main card-text">「如果太陽光是綠色的，</text>
+    <text x="200" y="112" class="font-main card-text">地球上的生命會怎樣？」</text>
+
+    
+    <g transform="translate(650, 44) rotate(-8)">
+      
+      <rect x="0" y="0" width="176" height="68" rx="10" ry="10" fill="#fce8e6" fill-opacity="0.6" stroke="#c83e3b" stroke-width="4.5" filter="url(#stampFilter)" />
+      <rect x="6" y="6" width="164" height="56" rx="6" ry="6" fill="none" stroke="#c83e3b" stroke-width="2" filter="url(#stampFilter)" />
+      
+      <text x="88" y="42" text-anchor="middle" class="font-main stamp-text">無法驗證</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,365 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.55   0 0 0 0 0.47   0 0 0 0 0.36   0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-box">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="19" result="boxWobble" />
+      <feDisplacementMap in="SourceGraphic" in2="boxWobble" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="5" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <g id="background-layer">
+    
+    <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" />
+
+    
+    <path d="M 0,0 L 1100,0 L 1100,210 C 890,235 640,215 430,245 C 240,270 110,255 0,275 Z" fill="#dfeef3" opacity="0.52" filter="url(#crayon-fill)" />
+    
+    <path d="M 555,58 C 562,42 586,40 596,52 C 608,43 630,49 633,63 C 644,66 645,80 631,82 L 552,82 C 540,80 542,63 555,58 Z" fill="#ffffff" opacity="0.72" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 0,468 C 190,445 360,465 550,432 C 745,398 925,355 1100,362 L 1100,640 L 0,640 Z" fill="#dde7b7" opacity="0.75" filter="url(#crayon-fill)" />
+    <path d="M 340,565 C 510,515 710,455 1100,442 L 1100,640 L 340,640 Z" fill="#cadb96" opacity="0.65" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 18,472 C 210,450 375,468 565,434 C 750,400 925,358 1082,366" fill="none" stroke="#6c6648" stroke-width="2.5" stroke-linecap="round" opacity="0.55" filter="url(#hand-drawn-ink)" />
+
+    
+    <rect x="0" y="0" width="1100" height="640" fill="#8c785c" filter="url(#paper-grain)" pointer-events="none" />
+  </g>
+
+  
+  <g id="header-layer">
+    
+    <text x="36" y="46" font-size="27" font-weight="800" fill="#3b2d22" letter-spacing="0.5">老鷹和野兔：誰的構造幫了誰？</text>
+
+    
+    <g transform="translate(652, 18)">
+      <rect x="0" y="0" width="194" height="36" rx="14" fill="#f5e6d3" stroke="#8b5a2b" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <circle cx="22" cy="18" r="7" fill="#b87a44" />
+      <text x="38" y="24" font-size="16.5" font-weight="700" fill="#5c3818">老鷹：幫助捕食</text>
+    </g>
+
+    
+    <g transform="translate(862, 18)">
+      <rect x="0" y="0" width="202" height="36" rx="14" fill="#e3f1df" stroke="#4b7a47" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <circle cx="22" cy="18" r="7" fill="#6ea368" />
+      <text x="38" y="24" font-size="16.5" font-weight="700" fill="#2d522a">野兔：幫助逃跑</text>
+    </g>
+  </g>
+
+  
+  <g id="eagle-illustration">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 358,182 C 378,144 405,112 436,98 C 443,108 437,124 426,133 C 439,131 445,142 434,152 C 443,154 443,166 430,173 C 414,182 392,190 374,196 Z" fill="#9c6b43" opacity="0.88" />
+      
+      <path d="M 272,226 L 222,248 C 225,259 236,262 246,258 L 236,271 C 246,277 258,274 266,266 L 288,244 Z" fill="#8a5a36" opacity="0.86" />
+      
+      <path d="M 366,192 C 334,158 295,126 248,112 C 238,123 245,138 258,144 C 243,144 238,158 252,166 C 241,170 241,184 256,190 C 248,197 253,208 267,210 C 296,216 326,216 354,210 Z" fill="#b47d4e" opacity="0.9" />
+      
+      <path d="M 286,125 L 248,112 C 239,122 246,137 259,143 C 244,143 239,157 253,165 C 242,169 242,183 257,189 C 249,196 254,207 268,209 L 296,192 Z" fill="#7d4e2d" opacity="0.85" />
+      
+      <path d="M 282,222 C 306,194 352,182 396,184 C 412,198 408,228 384,244 C 354,260 310,256 282,238 Z" fill="#a87043" opacity="0.92" />
+      
+      <path d="M 332,202 C 358,194 388,196 402,208 C 402,226 384,242 356,247 C 334,249 322,232 332,202 Z" fill="#dfb98c" opacity="0.88" />
+      
+      <path d="M 384,174 C 398,156 426,156 440,172 C 446,182 442,198 430,204 C 416,210 396,206 386,194 Z" fill="#fffaf0" opacity="0.96" />
+      
+      <path d="M 436,174 C 452,175 462,184 460,198 C 453,194 446,191 436,192 Z" fill="#f0b63a" opacity="0.95" />
+      
+      <path d="M 326,248 L 316,268 L 336,268 L 344,248 Z" fill="#e8ab32" opacity="0.9" />
+      <path d="M 356,246 L 352,268 L 370,266 L 372,244 Z" fill="#e8ab32" opacity="0.9" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-ink)">
+      
+      <path d="M 364,178 C 382,142 408,110 437,97 C 444,107 438,123 426,132 C 440,130 446,141 434,151 C 444,153 444,165 430,172 C 416,179 404,183 394,186" />
+      <path d="M 392,155 L 426,132" stroke-width="2.5" />
+      <path d="M 398,166 L 434,151" stroke-width="2.5" />
+
+      
+      <path d="M 284,224 L 222,247 C 225,258 236,261 247,257 L 236,271 C 246,277 259,274 267,265 L 292,243" />
+
+      
+      <path d="M 366,190 C 334,155 294,124 247,111 C 237,122 244,137 258,143 C 242,143 237,157 252,165 C 240,169 240,183 256,189 C 247,196 252,207 267,209 C 294,215 322,215 348,210" />
+      
+      <path d="M 294,146 L 258,143" stroke-width="2.6" />
+      <path d="M 292,163 L 252,165" stroke-width="2.6" />
+      <path d="M 294,180 L 256,189" stroke-width="2.6" />
+      <path d="M 302,196 L 267,209" stroke-width="2.6" />
+
+      
+      <path d="M 286,238 C 314,255 358,257 388,241 C 402,233 410,219 412,205" />
+
+      
+      <path d="M 336,214 C 342,219 349,219 354,214" stroke-width="2.5" />
+      <path d="M 358,212 C 364,217 371,217 376,212" stroke-width="2.5" />
+      <path d="M 328,228 C 334,233 341,233 346,228" stroke-width="2.5" />
+      <path d="M 350,227 C 356,232 363,232 368,227" stroke-width="2.5" />
+      <path d="M 372,225 C 378,230 385,230 390,225" stroke-width="2.5" />
+      <path d="M 340,240 C 346,244 353,244 358,240" stroke-width="2.5" />
+
+      
+      <path d="M 384,173 C 398,155 426,155 439,172" />
+      <path d="M 382,175 L 389,183 L 383,190 L 392,196 L 388,204 L 398,205 L 403,212 L 411,205" stroke-width="2.8" />
+
+      
+      <path d="M 437,173 C 454,174 464,184 461,199 C 454,194 446,191 435,192" />
+      <path d="M 436,184 C 445,184 452,186 456,190" stroke-width="2.4" />
+
+      
+      <circle cx="418" cy="180" r="7.5" fill="#ffd447" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="420" cy="181" r="3.4" fill="#2b211a" stroke="none" />
+      <circle cx="418" cy="179" r="1.3" fill="#ffffff" stroke="none" />
+      
+      <path d="M 408,172 L 427,175" stroke-width="3.2" />
+
+      
+      <path d="M 326,248 L 315,268" />
+      <path d="M 315,268 C 306,271 302,278 305,285" stroke-width="3.2" />
+      <path d="M 315,268 C 314,277 316,284 321,288" stroke-width="3.2" />
+      <path d="M 315,268 C 324,272 329,278 329,285" stroke-width="3.2" />
+
+      <path d="M 358,248 L 355,268" />
+      <path d="M 355,268 C 347,272 344,279 347,286" stroke-width="3.2" />
+      <path d="M 355,268 C 356,277 359,284 364,287" stroke-width="3.2" />
+      <path d="M 355,268 C 364,271 369,277 370,284" stroke-width="3.2" />
+    </g>
+  </g>
+
+  
+  <g id="eagle-sightline">
+    <path d="M 428,187 L 706,356" fill="none" stroke="#8b5a2b" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" />
+    
+    <path d="M 694,358 L 710,359 L 702,345" fill="none" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <g transform="translate(566, 258) rotate(31.2)">
+      <rect x="-46" y="-13" width="92" height="22" rx="8" fill="#fbf5e8" opacity="0.88" />
+      <text x="0" y="3" text-anchor="middle" font-size="14" font-weight="700" fill="#7c4d25">老鷹的視線</text>
+    </g>
+  </g>
+
+  
+  <g id="hare-illustration">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 665,535 C 660,505 648,486 642,476 C 655,484 667,502 674,522 C 676,496 682,475 690,466 C 692,484 690,506 688,528 C 698,505 710,490 720,484 C 714,502 706,520 702,535 Z" fill="#88b865" opacity="0.85" />
+      <path d="M 812,540 C 818,512 830,494 840,486 C 834,504 828,522 826,538 C 838,516 852,502 864,496 C 854,514 844,530 840,542 Z" fill="#7cad5a" opacity="0.85" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 754,352 C 742,316 728,274 734,254 C 744,252 758,284 768,342 Z" fill="#b88c5a" opacity="0.88" />
+      
+      <path d="M 768,354 C 764,310 762,264 774,248 C 787,250 794,296 786,356 Z" fill="#cfa16c" opacity="0.92" />
+      <path d="M 773,344 C 771,310 770,276 776,264 C 783,268 785,304 781,344 Z" fill="#ebd1b5" opacity="0.88" />
+
+      
+      <circle cx="854" cy="496" r="16" fill="#f5ede0" opacity="0.95" />
+
+      
+      <path d="M 736,396 C 756,386 798,392 826,418 C 852,444 858,488 836,518 C 810,536 756,536 734,516 C 722,494 724,436 736,396 Z" fill="#cfa16c" opacity="0.9" />
+      
+      <path d="M 728,416 C 742,418 752,446 748,488 C 744,512 732,518 726,506 C 720,484 720,444 728,416 Z" fill="#f2e4cf" opacity="0.9" />
+
+      
+      <path d="M 692,374 C 696,350 726,338 758,346 C 778,354 784,380 772,398 C 756,412 722,412 700,400 C 690,394 688,384 692,374 Z" fill="#d6a974" opacity="0.92" />
+
+      
+      <path d="M 776,454 C 804,444 834,462 838,494 C 840,516 822,532 794,534 L 748,534 C 742,526 750,518 766,518 L 784,518 C 770,500 766,472 776,454 Z" fill="#be8e58" opacity="0.92" />
+
+      
+      <path d="M 728,452 L 722,528 L 738,530 L 744,458 Z" fill="#cfa16c" opacity="0.9" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-ink)">
+      
+      <path d="M 753,347 C 740,310 727,270 734,252 C 744,250 757,280 766,336" />
+      
+      <path d="M 767,351 C 763,306 762,262 774,246 C 788,248 795,296 786,356" />
+      <path d="M 773,340 C 771,308 770,276 776,264" stroke-width="2.3" />
+
+      
+      <path d="M 754,346 C 724,339 696,351 691,374 C 687,384 690,395 701,401 C 718,410 742,411 760,404" />
+      
+      <path d="M 691,378 C 695,377 698,380 696,384" fill="#d97b7b" stroke-width="2.6" />
+      <path d="M 693,386 C 697,391 703,392 708,390" stroke-width="2.4" />
+
+      
+      <ellipse cx="734" cy="372" rx="8.5" ry="9.5" fill="#3a281d" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="731" cy="369" r="2.6" fill="#ffffff" stroke="none" />
+      
+      <path d="M 722,364 C 728,358 739,358 745,364" stroke-width="2" />
+
+      
+      <path d="M 702,385 C 684,381 666,382 652,386" stroke-width="2.4" />
+      <path d="M 703,390 C 684,391 665,395 650,402" stroke-width="2.4" />
+      <path d="M 705,395 C 688,400 672,408 658,416" stroke-width="2.4" />
+
+      
+      <path d="M 784,394 C 814,404 842,434 848,476" />
+      <path d="M 848,480 C 864,478 874,490 868,504 C 862,514 848,514 842,506" />
+
+      
+      <path d="M 788,418 L 795,423" stroke-width="2.3" />
+      <path d="M 806,432 L 813,438" stroke-width="2.3" />
+      <path d="M 762,424 L 768,430" stroke-width="2.3" />
+
+      
+      <path d="M 776,456 C 804,444 835,462 839,494 C 841,516 824,532 794,534 L 748,534 C 742,526 750,518 766,518 L 786,518 C 773,502 769,482 774,466" />
+
+      
+      <path d="M 728,408 C 724,432 723,462 722,528 L 739,530 L 742,468" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-ink)">
+      <path d="M 664,536 C 658,508 648,488 640,476" />
+      <path d="M 674,536 C 674,504 680,480 690,466" />
+      <path d="M 686,536 C 696,512 708,494 720,484" />
+      <path d="M 652,537 L 726,537" />
+
+      <path d="M 814,538 C 820,514 830,496 840,486" />
+      <path d="M 828,538 C 838,518 852,504 864,496" />
+      <path d="M 806,539 L 872,539" />
+    </g>
+  </g>
+
+  
+  <g id="leader-lines" fill="none" stroke-width="2.6" stroke-linecap="round">
+    
+    <g stroke="#8b5a2b" filter="url(#hand-drawn-ink)">
+      
+      <path d="M 220,106 L 268,142" />
+      <circle cx="268" cy="142" r="3.5" fill="#8b5a2b" />
+      
+      <path d="M 236,208 L 336,222" />
+      <circle cx="336" cy="222" r="3.5" fill="#8b5a2b" />
+      
+      <path d="M 244,316 L 316,282" />
+      <circle cx="316" cy="282" r="3.5" fill="#8b5a2b" />
+      
+      <path d="M 455,112 L 422,172" />
+      <circle cx="422" cy="172" r="3.5" fill="#8b5a2b" />
+      
+      <path d="M 490,186 L 456,188" />
+      <circle cx="456" cy="188" r="3.5" fill="#8b5a2b" />
+    </g>
+
+    
+    <g stroke="#4b7a47" filter="url(#hand-drawn-ink)">
+      
+      <path d="M 855,268 L 786,286" />
+      <circle cx="786" cy="286" r="3.5" fill="#4b7a47" />
+      
+      <path d="M 638,390 L 726,374" />
+      <circle cx="726" cy="374" r="3.5" fill="#4b7a47" />
+      
+      <path d="M 643,454 L 676,404" />
+      <circle cx="676" cy="404" r="3.5" fill="#4b7a47" />
+      
+      <path d="M 865,402 L 814,424" />
+      <circle cx="814" cy="424" r="3.5" fill="#4b7a47" />
+      
+      <path d="M 865,500 L 826,496" />
+      <circle cx="826" cy="496" r="3.5" fill="#4b7a47" />
+    </g>
+  </g>
+
+  
+  <g id="callout-labels">
+    
+    
+    <g>
+      <rect x="32" y="84" width="188" height="44" rx="14" fill="#f5e6d3" stroke="#8b5a2b" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="126" y="112" text-anchor="middle" font-size="17.5" font-weight="700" fill="#4a3b2f">大飛羽：翱翔</text>
+    </g>
+
+    
+    <g>
+      <rect x="24" y="186" width="212" height="44" rx="14" fill="#f5e6d3" stroke="#8b5a2b" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="130" y="214" text-anchor="middle" font-size="17.5" font-weight="700" fill="#4a3b2f">小羽毛：保持體溫</text>
+    </g>
+
+    
+    <g>
+      <rect x="24" y="294" width="224" height="44" rx="14" fill="#f5e6d3" stroke="#8b5a2b" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="136" y="322" text-anchor="middle" font-size="17.5" font-weight="700" fill="#4a3b2f">鋒利的爪子：抓住獵物</text>
+    </g>
+
+    
+    <g>
+      <rect x="455" y="84" width="248" height="44" rx="14" fill="#f5e6d3" stroke="#8b5a2b" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="579" y="112" text-anchor="middle" font-size="17.5" font-weight="700" fill="#4a3b2f">大眼睛：從高空看見獵物</text>
+    </g>
+
+    
+    <g>
+      <rect x="490" y="164" width="212" height="44" rx="14" fill="#f5e6d3" stroke="#8b5a2b" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="596" y="192" text-anchor="middle" font-size="17.5" font-weight="700" fill="#4a3b2f">彎曲的喙：撕裂食物</text>
+    </g>
+
+    
+    
+    <g>
+      <rect x="855" y="246" width="212" height="44" rx="14" fill="#e3f1df" stroke="#4b7a47" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="961" y="274" text-anchor="middle" font-size="17.5" font-weight="700" fill="#2f4a2d">大耳朵：轉向聽聲音</text>
+    </g>
+
+    
+    <g>
+      <rect x="374" y="368" width="264" height="44" rx="14" fill="#e3f1df" stroke="#4b7a47" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="506" y="396" text-anchor="middle" font-size="17.5" font-weight="700" fill="#2f4a2d">眼睛在頭的兩側：看得更廣</text>
+    </g>
+
+    
+    <g>
+      <rect x="415" y="434" width="228" height="44" rx="14" fill="#e3f1df" stroke="#4b7a47" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="529" y="462" text-anchor="middle" font-size="17.5" font-weight="700" fill="#2f4a2d">鬍鬚：感覺洞口寬度</text>
+    </g>
+
+    
+    <g>
+      <rect x="865" y="378" width="212" height="44" rx="14" fill="#e3f1df" stroke="#4b7a47" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="971" y="406" text-anchor="middle" font-size="17.5" font-weight="700" fill="#2f4a2d">土黃色皮毛：保護色</text>
+    </g>
+
+    
+    <g>
+      <rect x="865" y="478" width="212" height="44" rx="14" fill="#e3f1df" stroke="#4b7a47" stroke-width="3" filter="url(#hand-drawn-box)" />
+      <text x="971" y="506" text-anchor="middle" font-size="17.5" font-weight="700" fill="#2f4a2d">強壯的後腿：快速跳開</text>
+    </g>
+  </g>
+
+  
+  <g id="takeaway-banner">
+    <rect x="32" y="576" width="1036" height="44" rx="14" fill="#f3e8d2" stroke="#7d6852" stroke-width="2.6" filter="url(#hand-drawn-box)" />
+    <text x="550" y="604" text-anchor="middle" font-size="16.5" font-weight="700" fill="#3b2d22">
+      捕食者和獵物都有適應草原生活的構造：老鷹的構造幫助牠找到並抓住獵物，野兔的構造幫助牠發現危險並逃走。
+    </text>
+  </g>
+</svg>

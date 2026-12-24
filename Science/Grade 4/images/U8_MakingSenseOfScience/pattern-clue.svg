@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="3" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="19" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="zoom-circle-clip">
+      <circle cx="868" cy="212" r="102" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#d9cbb5" filter="url(#paper-texture)" />
+
+  
+  <g id="header-title">
+    <path d="M 275 56 Q 550 63 825 55" fill="none" stroke="#e08a6b" stroke-width="5" stroke-linecap="round" filter="url(#hand-ink)" />
+    <text x="550" y="45" font-size="30" font-weight="800" fill="#4a3b2f" text-anchor="middle" letter-spacing="1">從規律找原因：空調和電視一起停</text>
+  </g>
+
+  
+  <g id="left-notebook">
+    
+    <rect x="40" y="92" width="292" height="408" rx="18" fill="#d9c6a8" filter="url(#crayon-wash)" />
+    
+    <rect x="33" y="85" width="292" height="408" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" filter="url(#hand-ink)">
+      <path d="M 22 122 C 18 112, 44 112, 42 124 C 40 132, 24 130, 22 122 Z" />
+      <path d="M 22 178 C 18 168, 44 168, 42 180 C 40 188, 24 186, 22 178 Z" />
+      <path d="M 22 234 C 18 224, 44 224, 42 236 C 40 244, 24 242, 22 234 Z" />
+      <path d="M 22 290 C 18 280, 44 280, 42 292 C 40 300, 24 298, 22 290 Z" />
+      <path d="M 22 346 C 18 336, 44 336, 42 348 C 40 356, 24 354, 22 346 Z" />
+      <path d="M 22 402 C 18 392, 44 392, 42 404 C 40 412, 24 410, 22 402 Z" />
+      <path d="M 22 456 C 18 446, 44 446, 42 458 C 40 466, 24 464, 22 456 Z" />
+    </g>
+
+    
+    <text x="184" y="122" font-size="21" font-weight="800" fill="#4a3b2f" text-anchor="middle">觀察紀錄本</text>
+
+    
+    <rect x="55" y="139" width="256" height="44" rx="6" fill="#f3dca4" filter="url(#crayon-wash)" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="2.8" fill="none" filter="url(#hand-ink)">
+      <rect x="53" y="138" width="258" height="213" rx="8" />
+      <line x1="53" y1="183" x2="311" y2="183" />
+      <line x1="53" y1="239" x2="311" y2="239" />
+      <line x1="53" y1="295" x2="311" y2="295" />
+      <line x1="138" y1="138" x2="138" y2="351" />
+      <line x1="225" y1="138" x2="225" y2="351" />
+    </g>
+
+    
+    <text x="95" y="168" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">時間</text>
+    <text x="181" y="168" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">空調</text>
+    <text x="268" y="168" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">電視</text>
+
+    
+    <text x="95" y="218" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">星期一</text>
+    <text x="181" y="220" font-size="25" font-weight="900" fill="#c94a3f" text-anchor="middle">✗</text>
+    <text x="268" y="220" font-size="25" font-weight="900" fill="#c94a3f" text-anchor="middle">✗</text>
+
+    
+    <text x="95" y="274" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">星期三</text>
+    <text x="181" y="276" font-size="25" font-weight="900" fill="#c94a3f" text-anchor="middle">✗</text>
+    <text x="268" y="276" font-size="25" font-weight="900" fill="#c94a3f" text-anchor="middle">✗</text>
+
+    
+    <text x="95" y="330" font-size="18" font-weight="700" fill="#4a3b2f" text-anchor="middle">星期五</text>
+    <text x="181" y="332" font-size="25" font-weight="900" fill="#c94a3f" text-anchor="middle">✗</text>
+    <text x="268" y="332" font-size="25" font-weight="900" fill="#c94a3f" text-anchor="middle">✗</text>
+
+    <text x="182" y="374" font-size="15" font-weight="600" fill="#6b5847" text-anchor="middle">（✗ 表示停止運轉）</text>
+
+    
+    <rect x="52" y="394" width="264" height="84" rx="18" fill="#fbd87f" filter="url(#crayon-wash)" />
+    <rect x="49" y="391" width="266" height="84" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="182" y="426" font-size="22" font-weight="800" fill="#b83b30" text-anchor="middle">規律：</text>
+    <text x="182" y="459" font-size="24" font-weight="900" fill="#4a3b2f" text-anchor="middle">每次一起停！</text>
+  </g>
+
+  
+  <g id="middle-house">
+    
+    <polygon points="354,158 532,82 710,158" fill="#df8266" filter="url(#crayon-wash)" />
+    <polygon points="354,158 532,82 710,158" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <rect x="374" y="158" width="262" height="320" fill="#f7ecda" filter="url(#crayon-wash)" />
+
+    
+    <rect x="636" y="158" width="54" height="320" fill="#e2d1b7" filter="url(#crayon-wash)" />
+    
+    <g stroke="#bfa98a" stroke-width="2" filter="url(#hand-ink)">
+      <line x1="640" y1="185" x2="686" y2="205" />
+      <line x1="640" y1="225" x2="686" y2="245" />
+      <line x1="640" y1="315" x2="686" y2="335" />
+      <line x1="640" y1="355" x2="686" y2="375" />
+      <line x1="640" y1="405" x2="686" y2="425" />
+      <line x1="640" y1="445" x2="686" y2="465" />
+    </g>
+
+    
+    <rect x="366" y="476" width="332" height="18" rx="4" fill="#c7a57b" filter="url(#crayon-wash)" />
+    <g stroke="#4a3b2f" stroke-width="3.5" fill="none" filter="url(#hand-ink)">
+      <rect x="374" y="158" width="316" height="318" />
+      <line x1="636" y1="158" x2="636" y2="476" />
+      <rect x="366" y="476" width="332" height="18" rx="4" />
+    </g>
+
+    <text x="663" y="182" font-size="16" font-weight="800" fill="#5c4938" text-anchor="middle">牆裡</text>
+
+    
+    <g id="appliance-ac">
+      <text x="466" y="182" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">空調</text>
+      <rect x="398" y="191" width="138" height="54" rx="10" fill="#dfecf0" filter="url(#crayon-wash)" />
+      <rect x="396" y="189" width="138" height="54" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <line x1="408" y1="228" x2="522" y2="228" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="412" y1="235" x2="518" y2="235" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="518" cy="204" r="4.5" fill="#c94a3f" />
+    </g>
+
+    
+    <g id="appliance-tv">
+      <text x="466" y="322" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">電視</text>
+      
+      <rect x="406" y="331" width="120" height="76" rx="8" fill="#6f7e8a" filter="url(#crayon-wash)" />
+      <rect x="404" y="329" width="120" height="76" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <line x1="422" y1="346" x2="444" y2="368" stroke="#a6b5c2" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <line x1="436" y1="346" x2="452" y2="362" stroke="#a6b5c2" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <rect x="454" y="405" width="20" height="11" fill="#59493d" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <line x1="436" y1="416" x2="492" y2="416" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      
+      <rect x="400" y="418" width="132" height="58" rx="6" fill="#cfa372" filter="url(#crayon-wash)" />
+      <rect x="398" y="418" width="132" height="58" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <line x1="464" y1="418" x2="464" y2="476" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="shared-wiring">
+      
+      <path d="M 534 218 L 584 218 L 584 374 M 524 374 L 663 374 L 663 266" fill="none" stroke="#4a3b2f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M 534 218 L 584 218 L 584 374 M 524 374 L 663 374 L 663 266" fill="none" stroke="#488ab0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <circle cx="584" cy="374" r="6.5" fill="#e07a5f" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <rect x="488" y="266" width="136" height="34" rx="11" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="556" y="288" font-size="16" font-weight="800" fill="#2b5d7a" text-anchor="middle">共用同一條電線</text>
+      <path d="M 558 300 L 578 326" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    </g>
+  </g>
+
+  
+  <g id="right-zoom-and-tech">
+    
+    <circle cx="663" cy="266" r="16" fill="none" stroke="#c94a3f" stroke-width="3" filter="url(#hand-ink)" />
+    <line x1="674" y1="253" x2="778" y2="162" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" filter="url(#hand-ink)" />
+    <line x1="675" y1="278" x2="788" y2="278" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+
+    
+    <text x="868" y="99" font-size="18" font-weight="800" fill="#4a3b2f" text-anchor="middle">牆內電線放大</text>
+
+    
+    <circle cx="868" cy="212" r="102" fill="#eadbc3" />
+
+    
+    <g clip-path="url(#zoom-circle-clip)">
+      
+      <rect x="760" y="105" width="220" height="220" fill="#e8d7bd" filter="url(#crayon-wash)" />
+      <line x1="765" y1="155" x2="835" y2="120" stroke="#cbb696" stroke-width="3" />
+      <line x1="905" y1="305" x2="975" y2="270" stroke="#cbb696" stroke-width="3" />
+
+      
+      <path d="M 832 236 Q 856 210 886 190" fill="none" stroke="#d96b27" stroke-width="7" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 834 241 Q 860 222 889 195" fill="none" stroke="#f09d51" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 768 286 L 826 232 L 833 236 L 831 243 L 839 246 L 782 300 Z" fill="#488ab0" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 883 186 L 891 189 L 889 196 L 896 198 L 958 144 L 944 130 Z" fill="#488ab0" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <g filter="url(#hand-ink)">
+        <polygon points="856,214 844,194 858,202 863,182 869,201 883,191 871,210 886,214 869,220 874,235 861,222 848,233 855,219 840,217" fill="#ffd84d" stroke="#d95338" stroke-width="2.2" stroke-linejoin="round" />
+      </g>
+
+      
+      <g id="peeking-mouse">
+        
+        <circle cx="904" cy="242" r="13" fill="#9c928a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+        <circle cx="904" cy="242" r="6.5" fill="#e5b4a6" />
+        <circle cx="944" cy="246" r="13" fill="#9c928a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+        <circle cx="944" cy="246" r="6.5" fill="#e5b4a6" />
+        
+        <path d="M 892 278 C 892 252, 954 252, 956 282 C 958 302, 938 312, 918 310 C 898 308, 892 296, 892 278 Z" fill="#a89e96" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+        
+        <circle cx="912" cy="272" r="4" fill="#2b211a" />
+        <circle cx="910.8" cy="270.8" r="1.4" fill="#ffffff" />
+        
+        <ellipse cx="895" cy="283" rx="5" ry="4" fill="#e07a7a" stroke="#4a3b2f" stroke-width="2" />
+        
+        <g stroke="#4a3b2f" stroke-width="2" stroke-linecap="round">
+          <line x1="888" y1="281" x2="872" y2="276" />
+          <line x1="888" y1="286" x2="871" y2="288" />
+          <line x1="904" y1="285" x2="920" y2="281" />
+          <line x1="904" y1="290" x2="920" y2="293" />
+        </g>
+        
+        <ellipse cx="906" cy="306" rx="8" ry="5" fill="#e5b4a6" stroke="#4a3b2f" stroke-width="2.2" />
+        <ellipse cx="932" cy="308" rx="8" ry="5" fill="#e5b4a6" stroke="#4a3b2f" stroke-width="2.2" />
+      </g>
+    </g>
+
+    
+    <circle cx="868" cy="212" r="102" fill="none" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-ink)" />
+
+    
+    <text x="772" y="338" font-size="16" font-weight="800" fill="#b83b30" text-anchor="middle">外皮被咬破，露出銅線</text>
+    <path d="M 812 320 L 846 254" fill="none" stroke="#b83b30" stroke-width="2.5" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <g id="technician">
+      
+      <polygon points="922,390 854,360 854,424 922,402" fill="#ffe680" opacity="0.45" />
+
+      
+      <rect x="988" y="448" width="16" height="36" rx="4" fill="#4b7b9e" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <rect x="1012" y="448" width="16" height="36" rx="4" fill="#4b7b9e" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <path d="M 980 484 L 1005 484 L 1005 494 L 976 494 Q 976 484 980 484 Z" fill="#5c4433" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <path d="M 1008 484 L 1033 484 L 1033 494 L 1004 494 Q 1004 484 1008 484 Z" fill="#5c4433" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+
+      
+      <rect x="983" y="392" width="48" height="58" rx="10" fill="#f3c969" filter="url(#crayon-wash)" />
+      <path d="M 983 414 L 1031 414 L 1031 446 Q 1031 452 1024 452 L 990 452 Q 983 452 983 446 Z" fill="#4b7b9e" filter="url(#crayon-wash)" />
+      <rect x="983" y="392" width="48" height="58" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <line x1="994" y1="393" x2="994" y2="416" stroke="#4b7b9e" stroke-width="6" />
+      <line x1="1018" y1="393" x2="1018" y2="416" stroke="#4b7b9e" stroke-width="6" />
+      <line x1="984" y1="416" x2="1030" y2="416" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <path d="M 988 404 L 952 398" stroke="#f3c969" stroke-width="11" stroke-linecap="round" />
+      <path d="M 988 404 L 952 398" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <circle cx="950" cy="398" r="6.5" fill="#e5b48f" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <rect x="922" y="389" width="28" height="14" rx="3" fill="#d9583b" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <rect x="918" y="387" width="6" height="18" rx="2" fill="#fff2a6" stroke="#4a3b2f" stroke-width="2.5" />
+
+      
+      <circle cx="1007" cy="366" r="24" fill="#e5b48f" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <path d="M 992 346 C 1012 338, 1034 348, 1031 372 C 1025 366, 1022 356, 1012 353 Z" fill="#3d2e24" />
+      
+      <circle cx="996" cy="365" r="3" fill="#3d2e24" />
+      <path d="M 992 376 Q 998 381 1004 376" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      
+      <path d="M 984 354 C 986 336, 1026 336, 1029 354 Z" fill="#4b7b9e" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <line x1="972" y1="354" x2="1028" y2="354" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+      <text x="1007" y="513" font-size="16" font-weight="800" fill="#4a3b2f" text-anchor="middle">維修人員</text>
+    </g>
+
+    
+    <g id="speech-bubble">
+      <path d="M 712 400 Q 712 388 726 388 L 920 388 Q 934 388 934 400 L 934 424 L 966 406 L 934 446 L 934 474 Q 934 486 920 486 L 726 486 Q 712 486 712 474 Z" fill="#fffdf7" filter="url(#crayon-wash)" />
+      <path d="M 712 400 Q 712 388 726 388 L 920 388 Q 934 388 934 400 L 934 424 L 966 406 L 934 446 L 934 474 Q 934 486 920 486 L 726 486 Q 712 486 712 474 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <text x="823" y="431" font-size="19" font-weight="800" fill="#4a3b2f" text-anchor="middle">電線外皮被咬破，</text>
+      <text x="823" y="462" font-size="19" font-weight="900" fill="#b83b30" text-anchor="middle">造成短路。</text>
+    </g>
+  </g>
+
+  
+  <g id="bottom-flow">
+    
+    <rect x="82" y="538" width="228" height="58" rx="18" fill="#fbd87f" filter="url(#crayon-wash)" />
+    <rect x="79" y="535" width="228" height="58" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="193" y="572" font-size="23" font-weight="800" fill="#4a3b2f" text-anchor="middle">觀察規律</text>
+
+    
+    <g stroke="#4a3b2f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+      <line x1="322" y1="564" x2="386" y2="564" />
+      <polyline points="373,553 388,564 373,575" />
+    </g>
+
+    
+    <rect x="404" y="538" width="296" height="58" rx="18" fill="#c9e2ee" filter="url(#crayon-wash)" />
+    <rect x="401" y="535" width="296" height="58" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="549" y="572" font-size="23" font-weight="800" fill="#4a3b2f" text-anchor="middle">縮小可能的原因</text>
+
+    
+    <g stroke="#4a3b2f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)">
+      <line x1="712" y1="564" x2="776" y2="564" />
+      <polyline points="763,553 778,564 763,575" />
+    </g>
+
+    
+    <rect x="794" y="538" width="228" height="58" rx="18" fill="#f3bfb3" filter="url(#crayon-wash)" />
+    <rect x="791" y="535" width="228" height="58" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="905" y="572" font-size="23" font-weight="800" fill="#4a3b2f" text-anchor="middle">找到問題</text>
+  </g>
+</svg>

@@ -1,0 +1,378 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="14" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35
+                                           0 0 0 0 0.27
+                                           0 0 0 0 0.18
+                                           0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="21" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="clip-left-panel">
+      <rect x="44" y="88" width="476" height="432" rx="16" />
+    </clipPath>
+    <clipPath id="clip-right-panel">
+      <rect x="580" y="88" width="476" height="432" rx="16" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="550" y="48" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+    保護海岸：硬化海岸和生態海岸線
+  </text>
+
+  
+  <g id="left-scene">
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 34 76 Q 282 72 530 76 Q 534 304 530 530 Q 282 534 34 530 Q 30 304 34 76 Z" fill="#fdf9f0" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+    </g>
+
+    
+    <g clip-path="url(#clip-left-panel)">
+      
+      <g filter="url(#crayon-wash)">
+        
+        <path d="M 42 337 L 222 336 L 222 522 L 42 522 Z" fill="#d9b68c" />
+        <path d="M 42 415 Q 130 410 222 418 L 222 522 L 42 522 Z" fill="#c79e72" opacity="0.65" />
+
+        
+        <rect x="78" y="274" width="98" height="62" fill="#fff7e6" />
+        <polygon points="64,276 127,231 190,276" fill="#db7a58" />
+        <rect x="116" y="297" width="22" height="39" fill="#b88052" />
+        <rect x="86" y="289" width="20" height="20" fill="#9bc7de" />
+        <rect x="148" y="289" width="20" height="20" fill="#9bc7de" />
+
+        
+        <path d="M 219 222 L 263 222 L 264 478 L 278 486 L 278 522 L 219 522 Z" fill="#a8afb5" />
+        <path d="M 248 222 L 263 222 L 264 478 L 278 486 L 278 522 L 250 522 Z" fill="#8f979e" opacity="0.55" />
+
+        
+        <path d="M 263 486 Q 390 482 524 489 L 524 522 L 263 522 Z" fill="#cfb690" />
+
+        
+        <path d="M 264 294 Q 284 268 302 298 Q 326 322 348 302 Q 370 284 388 308 Q 414 328 438 306 Q 462 286 482 312 Q 502 328 524 316 L 524 488 Q 390 482 264 486 Z" fill="#7bb6d9" opacity="0.88" />
+        <path d="M 264 358 Q 345 348 415 362 Q 475 372 524 358 L 524 488 Q 390 482 264 486 Z" fill="#5e9ec7" opacity="0.5" />
+        
+        <path d="M 263 292 Q 268 252 286 242 Q 282 264 294 268 Q 304 252 314 262 Q 302 282 312 296 Z" fill="#eef8fc" />
+        <circle cx="294" cy="228" r="5" fill="#d9effa" />
+        <circle cx="316" cy="242" r="4" fill="#d9effa" />
+      </g>
+
+      
+      <g filter="url(#sketch-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 42 336 L 218 336" stroke-width="4" />
+        <path d="M 68 372 Q 112 368 148 374" stroke-width="2.5" opacity="0.55" />
+        <path d="M 110 436 Q 158 432 195 438" stroke-width="2.5" opacity="0.55" />
+
+        
+        <path d="M 76 335 L 76 274 L 174 274 L 174 335" stroke-width="3.6" />
+        <path d="M 62 276 L 125 229 L 188 276 Z" stroke-width="3.8" />
+        <path d="M 114 335 L 114 296 L 136 296 L 136 335" stroke-width="3.2" />
+        <rect x="85" y="288" width="20" height="20" stroke-width="3" />
+        <line x1="95" y1="288" x2="95" y2="308" stroke-width="2.2" />
+        <line x1="85" y1="298" x2="105" y2="298" stroke-width="2.2" />
+        <rect x="147" y="288" width="20" height="20" stroke-width="3" />
+        <line x1="157" y1="288" x2="157" y2="308" stroke-width="2.2" />
+        <line x1="147" y1="298" x2="167" y2="298" stroke-width="2.2" />
+
+        
+        <path d="M 218 522 L 218 221 L 262 221 L 262 478 L 276 485 L 276 522" stroke-width="4.2" />
+        <line x1="218" y1="282" x2="262" y2="282" stroke-width="2.8" />
+        <line x1="218" y1="344" x2="262" y2="344" stroke-width="2.8" />
+        <line x1="218" y1="406" x2="262" y2="406" stroke-width="2.8" />
+        <line x1="218" y1="468" x2="262" y2="468" stroke-width="2.8" />
+
+        
+        <path d="M 276 486 Q 396 482 524 488" stroke-width="3.6" />
+
+        
+        <path d="M 263 295 Q 286 318 312 316 Q 334 314 348 298 Q 338 318 364 322 Q 398 326 436 302 Q 426 322 456 324 Q 490 326 522 312" stroke-width="3.8" />
+        <path d="M 380 356 Q 422 348 462 358" stroke-width="2.8" opacity="0.75" />
+        <path d="M 310 388 Q 354 380 396 390" stroke-width="2.8" opacity="0.7" />
+        
+        <path d="M 264 282 Q 268 250 285 240" stroke-width="3.2" />
+        <path d="M 272 288 Q 286 264 306 258" stroke-width="3.2" />
+        <path d="M 282 294 Q 298 278 316 280" stroke-width="3" />
+        <circle cx="294" cy="227" r="4.5" stroke-width="2.8" />
+        <circle cx="317" cy="241" r="3.8" stroke-width="2.6" />
+        <circle cx="274" cy="222" r="3.2" stroke-width="2.5" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 52 92 Q 124 89 196 92 Q 199 111 196 130 Q 124 133 52 130 Q 49 111 52 92 Z" fill="#f3dcd2" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="124" y="118" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">
+      硬化海岸
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 296 146 L 267 216" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="267" cy="216" r="4" fill="#4a3b2f" />
+      <path d="M 294 126 Q 392 123 490 126 Q 493 146 490 166 Q 392 169 294 166 Q 291 146 294 126 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="392" y="153" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      高高的水泥防波堤
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 326 404 L 270 404" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="270" cy="404" r="4" fill="#4a3b2f" />
+      <path d="M 326 384 Q 408 381 490 384 Q 493 404 490 424 Q 408 427 326 424 Q 323 404 326 384 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="408" y="411" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#a6382b">
+      潮間帶不見了
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 326 456 L 284 478" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="284" cy="478" r="4" fill="#4a3b2f" />
+      <path d="M 326 436 Q 408 433 490 436 Q 493 456 490 476 Q 408 479 326 476 Q 323 456 326 436 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="408" y="463" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#a6382b">
+      生物沒有家
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 66 548 Q 282 544 498 548 Q 502 574 498 600 Q 282 604 66 600 Q 62 574 66 548 Z" fill="#f5dfd6" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="282" y="582" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">
+      保護房子，但傷害棲息地
+    </text>
+  </g>
+
+  
+  <g id="right-scene">
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 570 76 Q 818 72 1066 76 Q 1070 304 1066 530 Q 818 534 570 530 Q 566 304 570 76 Z" fill="#fdf9f0" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+    </g>
+
+    
+    <g clip-path="url(#clip-right-panel)">
+      
+      <g filter="url(#crayon-wash)">
+        
+        <path d="M 786 385 Q 848 381 912 384 Q 944 366 976 376 Q 1002 354 1024 378 Q 1042 362 1060 374 L 1060 490 L 786 490 Z" fill="#7bb6d9" opacity="0.86" />
+        <path d="M 835 422 Q 945 415 1060 424 L 1060 490 L 835 490 Z" fill="#5e9ec7" opacity="0.45" />
+
+        
+        <path d="M 578 337 L 712 337 Q 795 385 896 468 L 1060 478 L 1060 522 L 578 522 Z" fill="#eed19b" />
+        
+        <path d="M 578 337 L 712 337 Q 724 415 718 522 L 578 522 Z" fill="#d9b68c" />
+
+        
+        <path d="M 578 329 Q 645 326 714 331 L 712 342 Q 645 338 578 341 Z" fill="#7eb567" />
+
+        
+        <rect x="596" y="276" width="88" height="58" fill="#fff7e6" />
+        <polygon points="584,278 640,237 696,278" fill="#db7a58" />
+        <rect x="629" y="298" width="20" height="36" fill="#b88052" />
+        <rect x="604" y="290" width="18" height="18" fill="#9bc7de" />
+        <rect x="658" y="290" width="18" height="18" fill="#9bc7de" />
+
+        
+        <path d="M 718 340 Q 710 314 705 298 Q 718 312 722 338 Z" fill="#68a34e" />
+        <path d="M 722 340 Q 724 308 730 292 Q 732 314 727 341 Z" fill="#7eb567" />
+        <path d="M 744 356 Q 736 330 732 314 Q 744 328 748 355 Z" fill="#68a34e" />
+        <path d="M 748 356 Q 752 326 758 312 Q 758 332 753 358 Z" fill="#7eb567" />
+        <path d="M 768 372 Q 762 348 758 334 Q 768 346 772 371 Z" fill="#68a34e" />
+        <path d="M 772 373 Q 776 346 782 332 Q 782 350 777 374 Z" fill="#7eb567" />
+
+        
+        <ellipse cx="926" cy="456" rx="22" ry="16" fill="#9b948c" />
+        <ellipse cx="956" cy="458" rx="24" ry="15" fill="#857e77" />
+        <ellipse cx="938" cy="432" rx="21" ry="15" fill="#aba49b" />
+        <ellipse cx="964" cy="434" rx="19" ry="14" fill="#948d85" />
+        <ellipse cx="948" cy="408" rx="20" ry="14" fill="#a39c93" />
+        <ellipse cx="946" cy="388" rx="15" ry="11" fill="#b5aea5" />
+
+        
+        
+        <ellipse cx="798" cy="364" rx="14" ry="9" transform="rotate(14 798 364)" fill="#f7f1e3" />
+        <path d="M 786 360 Q 798 352 811 362 Q 798 366 786 360 Z" fill="#9c8774" />
+        <circle cx="813" cy="368" r="6.5" fill="#b39e8b" />
+        <polygon points="818,369 832,386 816,373" fill="#e09448" />
+
+        
+        <path d="M 828 414 Q 837 398 846 414 Q 837 421 828 414 Z" fill="#e8cfa2" />
+
+        
+        <path d="M 852 436 Q 862 433 872 437 Q 862 440 852 436 Z" fill="#d9b98c" />
+        <circle cx="861" cy="428" r="8" fill="#b88456" />
+
+        
+        <ellipse cx="887" cy="452" rx="10" ry="7" fill="#de6347" />
+      </g>
+
+      
+      <g filter="url(#sketch-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 578 336 L 710 336 Q 794 384 896 467 L 1060 477" stroke-width="4" />
+        <path d="M 578 329 Q 644 326 710 330" stroke-width="2.6" stroke="#537a42" />
+
+        
+        <path d="M 595 335 L 595 276 L 682 276 L 682 335" stroke-width="3.6" />
+        <path d="M 583 278 L 638 236 L 693 278 Z" stroke-width="3.8" />
+        <path d="M 628 335 L 628 298 L 648 298 L 648 335" stroke-width="3.2" />
+        <rect x="603" y="290" width="18" height="18" stroke-width="3" />
+        <rect x="657" y="290" width="18" height="18" stroke-width="3" />
+
+        
+        
+        <path d="M 718 339 Q 710 314 704 297" stroke-width="3" stroke="#486e39" />
+        <path d="M 721 340 Q 724 308 730 291" stroke-width="3" stroke="#486e39" />
+        <path d="M 724 341 Q 733 318 739 304" stroke-width="2.8" stroke="#486e39" />
+        
+        <path d="M 720 342 Q 714 358 708 370" stroke-width="2.2" stroke="#7d5d38" />
+        <path d="M 722 342 Q 724 362 721 376" stroke-width="2.2" stroke="#7d5d38" />
+        <path d="M 724 342 Q 732 356 736 368" stroke-width="2.2" stroke="#7d5d38" />
+
+        
+        <path d="M 744 355 Q 736 330 731 313" stroke-width="3" stroke="#486e39" />
+        <path d="M 747 356 Q 751 326 758 311" stroke-width="3" stroke="#486e39" />
+        <path d="M 750 358 Q 760 336 765 322" stroke-width="2.8" stroke="#486e39" />
+        
+        <path d="M 746 359 Q 740 376 734 388" stroke-width="2.2" stroke="#7d5d38" />
+        <path d="M 748 359 Q 750 380 747 394" stroke-width="2.2" stroke="#7d5d38" />
+        <path d="M 750 359 Q 758 374 762 385" stroke-width="2.2" stroke="#7d5d38" />
+
+        
+        <path d="M 768 371 Q 761 348 757 333" stroke-width="3" stroke="#486e39" />
+        <path d="M 771 372 Q 775 346 782 331" stroke-width="3" stroke="#486e39" />
+        
+        <path d="M 769 374 Q 763 390 758 402" stroke-width="2.2" stroke="#7d5d38" />
+        <path d="M 772 374 Q 776 392 775 405" stroke-width="2.2" stroke="#7d5d38" />
+
+        
+        
+        <path d="M 976 376 Q 992 382 1004 374 Q 1016 364 1024 356 Q 1020 374 1036 376 Q 1048 376 1060 364" stroke-width="3.6" />
+        
+        <path d="M 962 376 Q 970 364 980 362" stroke-width="2.8" />
+        
+        <path d="M 786 385 Q 814 381 842 385 Q 870 388 898 384 Q 912 382 926 384" stroke-width="3.2" />
+        <path d="M 832 404 Q 862 401 892 405" stroke-width="2.4" opacity="0.65" />
+
+        
+        <ellipse cx="926" cy="456" rx="22" ry="16" stroke-width="3.4" />
+        <ellipse cx="956" cy="458" rx="24" ry="15" stroke-width="3.4" />
+        <ellipse cx="938" cy="432" rx="21" ry="15" stroke-width="3.4" />
+        <ellipse cx="964" cy="434" rx="19" ry="14" stroke-width="3.4" />
+        <ellipse cx="948" cy="408" rx="20" ry="14" stroke-width="3.4" />
+        <ellipse cx="946" cy="388" rx="15" ry="11" stroke-width="3.4" />
+        
+        <path d="M 918 455 Q 925 452 932 456" stroke-width="2.2" opacity="0.65" />
+        <path d="M 950 458 Q 958 455 966 459" stroke-width="2.2" opacity="0.65" />
+        <path d="M 932 431 Q 939 428 945 432" stroke-width="2.2" opacity="0.65" />
+
+        
+        
+        <line x1="794" y1="372" x2="791" y2="386" stroke-width="2.6" />
+        <line x1="801" y1="373" x2="800" y2="388" stroke-width="2.6" />
+        <ellipse cx="798" cy="364" rx="14" ry="9" transform="rotate(14 798 364)" stroke-width="3" />
+        <circle cx="813" cy="368" r="6.5" stroke-width="3" />
+        <path d="M 818 369 L 832 386 L 816 373" stroke-width="2.8" />
+        <circle cx="814" cy="366" r="1.4" fill="#4a3b2f" />
+
+        
+        <path d="M 827 414 Q 837 397 847 414 Q 837 421 827 414 Z" stroke-width="2.8" />
+        <line x1="837" y1="418" x2="833" y2="405" stroke-width="2" />
+        <line x1="837" y1="418" x2="837" y2="403" stroke-width="2" />
+        <line x1="837" y1="418" x2="841" y2="405" stroke-width="2" />
+
+        
+        <path d="M 851 436 Q 862 433 873 437" stroke-width="2.8" />
+        <circle cx="861" cy="428" r="8" stroke-width="2.8" />
+        <path d="M 861 428 Q 864 426 863 430 Q 859 432 858 427 Q 860 423 865 425" stroke-width="2.2" />
+        <line x1="870" y1="435" x2="873" y2="430" stroke-width="2" />
+        <line x1="867" y1="434" x2="869" y2="429" stroke-width="2" />
+
+        
+        <ellipse cx="887" cy="452" rx="10" ry="7" stroke-width="2.8" />
+        
+        <path d="M 879 447 Q 874 441 878 438 Q 881 441 881 445" stroke-width="2.6" />
+        <path d="M 895 447 Q 900 441 896 438 Q 893 441 893 445" stroke-width="2.6" />
+        
+        <path d="M 878 451 L 872 454" stroke-width="2.4" />
+        <path d="M 878 454 L 873 458" stroke-width="2.4" />
+        <path d="M 879 457 L 875 461" stroke-width="2.4" />
+        <path d="M 896 451 L 902 454" stroke-width="2.4" />
+        <path d="M 896 454 L 901 458" stroke-width="2.4" />
+        <path d="M 895 457 L 899 461" stroke-width="2.4" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 588 92 Q 672 89 756 92 Q 759 111 756 130 Q 672 133 588 130 Q 585 111 588 92 Z" fill="#dcecd4" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="672" y="118" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">
+      生態海岸線
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 754 176 L 746 306" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="746" cy="306" r="4" fill="#4a3b2f" />
+      <path d="M 692 136 Q 768 133 844 136 Q 847 156 844 176 Q 768 179 692 176 Q 689 156 692 136 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="768" y="163" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#3a662b">
+      植物固定沙子
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 956 176 L 948 370" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="948" cy="370" r="4" fill="#4a3b2f" />
+      <path d="M 862 136 Q 956 133 1050 136 Q 1053 156 1050 176 Q 956 179 862 176 Q 859 156 862 136 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="956" y="163" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#2c5d7c">
+      石礁吸收海浪的能量
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 840 264 L 836 356" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <circle cx="836" cy="356" r="4" fill="#4a3b2f" />
+      <path d="M 776 226 Q 842 223 908 226 Q 911 245 908 264 Q 842 267 776 264 Q 773 245 776 226 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text x="842" y="252" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      潮間帶生物
+    </text>
+
+    
+    <g filter="url(#sketch-ink)">
+      <path d="M 602 548 Q 818 544 1034 548 Q 1038 574 1034 600 Q 818 604 602 600 Q 598 574 602 548 Z" fill="#dcecd4" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text x="818" y="582" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">
+      保護房子，也保護棲息地
+    </text>
+  </g>
+</svg>

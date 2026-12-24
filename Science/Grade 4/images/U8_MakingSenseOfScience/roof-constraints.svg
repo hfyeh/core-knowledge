@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">限制條件：屋頂能放幾塊太陽能板？</title>
+  <desc id="diagram-desc">小學四年級自然課本圖解，說明海地與東加的波浪形鋁浪板屋頂安裝太陽能板的兩項限制條件：重量限制，以及只有長方形區域 360 平方英尺可放 24 塊 3 英尺乘 5 英尺面板、兩端三角形放不下。</desc>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="5" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.045 0" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="3" seed="9" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="14" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="4.8" xChannelSelector="R" yChannelSelector="G" result="shiftedFill" />
+      <feColorMatrix in="washNoise" type="matrix" values="0 0 0 0 0.98  0 0 0 0 0.95  0 0 0 0 0.88  0 0 0 0.16 0" result="paperFlecks" />
+      <feComposite in="paperFlecks" in2="shiftedFill" operator="atop" result="crayonTex" />
+      <feMerge>
+        <feMergeNode in="shiftedFill" />
+        <feMergeNode in="crayonTex" />
+      </feMerge>
+    </filter>
+
+    
+    <pattern id="triangle-hatch" width="14" height="14" patternTransform="rotate(42)" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#f3bea6" />
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#9e5338" stroke-width="3" />
+    </pattern>
+
+    
+    <marker id="ink-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10.5 6 L 1.5 10 Q 3.5 6 1.5 2 Z" fill="#4a3b2f" />
+    </marker>
+    <marker id="accent-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10.5 6 L 1.5 10 Q 3.5 6 1.5 2 Z" fill="#c8553d" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="55" y1="104" x2="1045" y2="104" stroke="#4a3b2f" stroke-width="2.5" stroke-opacity="0.3" stroke-linecap="round" />
+    <line x1="55" y1="486" x2="1045" y2="486" stroke="#4a3b2f" stroke-width="2.5" stroke-opacity="0.3" stroke-linecap="round" />
+  </g>
+
+  
+  <text x="550" y="54" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+    限制條件：屋頂能放幾塊太陽能板？
+  </text>
+  <text x="550" y="88" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="600" fill="#6b5645">
+    限制條件是計畫的界線：屋頂只有 360 平方英尺能用、三角形部分放不下，也不能太重。
+  </text>
+
+  
+  
+  <g filter="url(#crayon-wash)">
+    
+    <ellipse cx="255" cy="458" rx="185" ry="11" fill="#e6dac3" />
+
+    
+    <path d="M 103 454 Q 95 360 113 266 L 128 268 Q 112 360 121 454 Z" fill="#a87649" />
+    
+    <path d="M 118 265 Q 75 232 46 258 Q 82 254 116 271 Z" fill="#6fa054" />
+    <path d="M 118 264 Q 82 210 56 216 Q 86 230 118 268 Z" fill="#82b366" />
+    <path d="M 121 264 Q 124 205 152 204 Q 134 230 123 267 Z" fill="#6fa054" />
+    <path d="M 122 266 Q 165 224 194 246 Q 160 248 123 271 Z" fill="#82b366" />
+    <path d="M 120 268 Q 158 262 178 292 Q 148 276 119 273 Z" fill="#5e8d45" />
+    
+    <circle cx="113" cy="274" r="7" fill="#7d5233" />
+    <circle cx="126" cy="275" r="7" fill="#6e462a" />
+
+    
+    <rect x="176" y="314" width="222" height="140" rx="4" fill="#f0cb75" />
+    
+    <rect x="176" y="434" width="222" height="20" fill="#d9a85b" />
+    
+    <rect x="206" y="346" width="56" height="52" rx="4" fill="#95c8d8" />
+    <rect x="298" y="352" width="54" height="102" rx="4" fill="#b57c52" />
+
+    
+    <path d="M 152 314 L 196 238 L 382 238 L 424 314 Q 412 306 400 314 T 376 314 T 352 314 T 328 314 T 304 314 T 280 314 T 256 314 T 232 314 T 208 314 T 184 314 T 152 314 Z" fill="#aec0cc" />
+    
+    <polygon points="204,244 374,244 406,298 168,298" fill="#c7d6e0" opacity="0.65" />
+
+    
+    <rect x="74" y="128" width="318" height="52" rx="18" fill="#f9e6be" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 101 454 Q 93 360 112 266 L 126 268 Q 110 360 119 454 Z" stroke-width="3.5" />
+    <path d="M 101 424 Q 110 420 119 424" stroke-width="2.5" />
+    <path d="M 100 392 Q 109 388 118 392" stroke-width="2.5" />
+    <path d="M 101 360 Q 110 356 118 360" stroke-width="2.5" />
+    <path d="M 104 328 Q 112 324 120 328" stroke-width="2.5" />
+    <path d="M 108 296 Q 116 292 123 296" stroke-width="2.5" />
+
+    
+    <path d="M 116 265 Q 74 231 44 257 Q 81 253 115 270 Z" stroke-width="3.2" />
+    <path d="M 117 264 Q 81 209 54 215 Q 85 229 117 267 Z" stroke-width="3.2" />
+    <path d="M 120 264 Q 123 204 151 203 Q 133 229 122 266 Z" stroke-width="3.2" />
+    <path d="M 121 266 Q 164 223 193 245 Q 159 247 122 270 Z" stroke-width="3.2" />
+    <path d="M 119 268 Q 157 261 177 291 Q 147 275 118 272 Z" stroke-width="3.2" />
+    <circle cx="112" cy="274" r="6.5" stroke-width="3" />
+    <circle cx="125" cy="275" r="6.5" stroke-width="3" />
+
+    
+    <path d="M 174 313 L 174 454 L 396 454 L 396 313" stroke-width="4" />
+    <line x1="174" y1="434" x2="396" y2="434" stroke-width="2.5" />
+    
+    <rect x="204" y="345" width="56" height="52" rx="3" stroke-width="3.5" />
+    <line x1="232" y1="345" x2="232" y2="397" stroke-width="3" />
+    <line x1="204" y1="371" x2="260" y2="371" stroke-width="3" />
+    
+    <rect x="296" y="351" width="54" height="103" rx="3" stroke-width="3.5" />
+    <circle cx="340" cy="404" r="3" fill="#4a3b2f" stroke-width="2" />
+
+    
+    <path d="M 150 313 L 194 236 L 380 236 L 422 313" stroke-width="4" />
+    
+    <path d="M 150 313 Q 161 304 172 313 T 194 313 T 216 313 T 238 313 T 260 313 T 282 313 T 304 313 T 326 313 T 348 313 T 370 313 T 392 313 T 422 313" stroke-width="3.8" />
+    
+    <line x1="208" y1="236" x2="174" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="227" y1="236" x2="198" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="246" y1="236" x2="222" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="265" y1="236" x2="246" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="284" y1="236" x2="270" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="303" y1="236" x2="294" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="322" y1="236" x2="318" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="341" y1="236" x2="342" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="360" y1="236" x2="366" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+    <line x1="374" y1="236" x2="390" y2="309" stroke-width="2.4" stroke-opacity="0.75" />
+
+    
+    <rect x="72" y="126" width="318" height="52" rx="18" stroke-width="3.5" />
+    <path d="M 236 178 Q 242 204 266 228" stroke-width="3.2" marker-end="url(#ink-arrow)" />
+  </g>
+
+  
+  <text x="231" y="159" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">
+    鋁浪板屋頂：不能太重
+  </text>
+
+  
+  
+  <g filter="url(#crayon-wash)">
+    
+    <rect x="612" y="227" width="330" height="148" fill="#e6eff2" />
+    
+    <polygon points="517,301 612,227 612,375" fill="url(#triangle-hatch)" />
+    <polygon points="1037,301 942,227 942,375" fill="url(#triangle-hatch)" />
+
+    
+    <rect x="582" y="126" width="390" height="50" rx="18" fill="#dfeef4" />
+    
+    <rect x="476" y="418" width="244" height="48" rx="17" fill="#fbe2d6" />
+    
+    <rect x="832" y="418" width="212" height="48" rx="17" fill="#fdf0cf" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <polygon points="515,299 610,225 940,225 1035,299 940,373 610,373" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" />
+    
+    <line x1="610" y1="225" x2="610" y2="373" stroke="#4a3b2f" stroke-width="3.5" stroke-dasharray="7 5" />
+    <line x1="940" y1="225" x2="940" y2="373" stroke="#4a3b2f" stroke-width="3.5" stroke-dasharray="7 5" />
+
+    
+    
+    <rect x="616" y="231" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="669" y="231" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="722" y="231" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="775" y="231" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="828" y="231" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="881" y="231" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <rect x="616" y="265" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="669" y="265" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="722" y="265" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="775" y="265" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="828" y="265" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="881" y="265" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <rect x="616" y="299" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="669" y="299" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="722" y="299" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="775" y="299" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="828" y="299" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="881" y="299" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <rect x="616" y="333" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="669" y="333" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="722" y="333" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="775" y="333" width="50" height="30" rx="3" fill="#5486a6" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="828" y="333" width="50" height="30" rx="3" fill="#5c8fb0" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="881" y="333" width="50" height="30" rx="3" fill="#3f7294" stroke="#c8553d" stroke-width="3.5" />
+
+    
+    
+    <rect x="580" y="124" width="390" height="50" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <path d="M 614 192 L 614 184 L 936 184 L 936 192" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="775" y1="174" x2="775" y2="184" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="474" y="416" width="244" height="48" rx="17" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <path d="M 564 416 Q 560 382 572 346" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#ink-arrow)" />
+    
+    <path d="M 718 428 Q 775 394 845 394 Q 945 394 978 346" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" marker-end="url(#ink-arrow)" />
+
+    
+    <rect x="830" y="416" width="212" height="48" rx="17" fill="none" stroke="#c8553d" stroke-width="3.5" />
+    <path d="M 906 416 L 906 369" fill="none" stroke="#c8553d" stroke-width="3.2" stroke-linecap="round" marker-end="url(#accent-arrow)" />
+  </g>
+
+  
+  <text x="775" y="156" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">
+    可以放面板的地方：360 平方英尺
+  </text>
+  <text x="775" y="213" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#5c4938">
+    長方形區域：4 排 × 6 塊 ＝ 24 塊（每塊 15 平方英尺）
+  </text>
+  <text x="596" y="447" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">
+    三角形：放不下面板
+  </text>
+  <text x="936" y="447" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#9c3823">
+    3 英尺 × 5 英尺
+  </text>
+
+  
+  
+  <g filter="url(#crayon-wash)">
+    
+    <rect x="66" y="502" width="464" height="94" rx="22" fill="#f7e3b7" />
+    <circle cx="118" cy="549" r="26" fill="#e9c46a" />
+
+    
+    <rect x="562" y="502" width="474" height="94" rx="22" fill="#dcebe6" />
+    <circle cx="614" cy="549" r="26" fill="#98c1b5" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="64" y="500" width="464" height="94" rx="22" stroke-width="4" />
+    <circle cx="116" cy="548" r="25" stroke-width="3.2" />
+    
+    <line x1="116" y1="533" x2="116" y2="562" stroke-width="3" />
+    <line x1="101" y1="541" x2="131" y2="541" stroke-width="3" />
+    <path d="M 97 551 Q 101 556 105 551" stroke-width="2.8" />
+    <path d="M 127 551 Q 131 556 135 551" stroke-width="2.8" />
+    <line x1="106" y1="562" x2="126" y2="562" stroke-width="3" />
+
+    
+    <rect x="560" y="500" width="474" height="94" rx="22" stroke-width="4" />
+    <circle cx="612" cy="548" r="25" stroke-width="3.2" />
+    
+    <rect x="598" y="537" width="28" height="22" rx="2" stroke-width="3" />
+    <line x1="607" y1="537" x2="607" y2="559" stroke-width="2.4" />
+    <line x1="617" y1="537" x2="617" y2="559" stroke-width="2.4" />
+    <line x1="598" y1="548" x2="626" y2="548" stroke-width="2.4" />
+  </g>
+
+  
+  <text x="156" y="542" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">
+    限制 1：重量
+  </text>
+  <text x="156" y="573" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="600" fill="#5c4938">
+    波浪形鋁浪板屋頂承重有限，安裝不能太重
+  </text>
+
+  <text x="652" y="542" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="24" font-weight="800" fill="#4a3b2f">
+    限制 2：面積和形狀
+  </text>
+  <text x="652" y="573" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16.5" font-weight="600" fill="#5c4938">
+    只有 360 平方英尺可放（24 塊），三角形放不下
+  </text>
+</svg>

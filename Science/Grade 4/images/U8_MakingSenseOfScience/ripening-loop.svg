@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="4" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.55   0 0 0 0 0.45   0 0 0 0 0.32  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="3" seed="9" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="15" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="ripe-red-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ea7367" />
+      <stop offset="65%" stop-color="#d95348" />
+      <stop offset="100%" stop-color="#bc3e34" />
+    </linearGradient>
+
+    
+    <linearGradient id="unripe-green-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#add184" />
+      <stop offset="65%" stop-color="#8eb863" />
+      <stop offset="100%" stop-color="#739c4b" />
+    </linearGradient>
+
+    
+    <linearGradient id="half-ripe-grad" x1="0%" y1="0%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#98c26d" />
+      <stop offset="45%" stop-color="#b5be66" />
+      <stop offset="62%" stop-color="#e3795b" />
+      <stop offset="100%" stop-color="#d95348" />
+    </linearGradient>
+
+    
+    <radialGradient id="ethylene-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#faea8c" stop-opacity="0.72" />
+      <stop offset="70%" stop-color="#f7df6d" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#f5d756" stop-opacity="0.18" />
+    </radialGradient>
+
+    
+    <linearGradient id="spiral-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#e8b84b" />
+      <stop offset="50%" stop-color="#e37b42" />
+      <stop offset="100%" stop-color="#cf463c" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" fill="#d8c3a5" filter="url(#paper-texture)" />
+
+  
+  <g id="header-text">
+    <text x="42" y="46" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="29" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+      正回饋迴圈：水果一起成熟
+    </text>
+    <text x="42" y="75" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16.5" font-weight="600" fill="#6b5442">
+      小小的改變越變越大：一顆成熟的水果放出乙烯，讓更多水果成熟，又放出更多乙烯。
+    </text>
+  </g>
+
+  
+  
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="85" y="94" width="210" height="32" rx="15" fill="#f3e6cf" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="420" y="94" width="230" height="32" rx="15" fill="#f3e6cf" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="780" y="94" width="225" height="32" rx="15" fill="#f3e6cf" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-ink)" fill="none" stroke="#8a6b52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 332 216 L 368 216" />
+    <path d="M 358 208 L 370 216 L 358 224" />
+    <path d="M 684 216 L 720 216" />
+    <path d="M 710 208 L 722 216 L 710 224" />
+  </g>
+
+  
+  <g id="ethylene-clouds">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 108 175 C 88 173, 72 188, 76 207 C 66 218, 70 238, 86 245 C 94 260, 118 262, 130 250 C 146 254, 158 238, 152 221 C 160 205, 148 184, 131 184 C 125 175, 115 173, 108 175 Z" fill="url(#ethylene-glow)" />
+    </g>
+    <g filter="url(#hand-drawn-ink)" fill="none">
+      <path d="M 108 175 C 88 173, 72 188, 76 207 C 66 218, 70 238, 86 245 C 94 260, 118 262, 130 250 C 146 254, 158 238, 152 221 C 160 205, 148 184, 131 184 C 125 175, 115 173, 108 175 Z" stroke="#b58d22" stroke-width="2.5" stroke-dasharray="7 5" />
+      
+      <path d="M 66 198 C 60 214, 62 232, 72 246" stroke="#c79e2e" stroke-width="2" stroke-linecap="round" />
+      <path d="M 158 196 C 166 212, 165 230, 156 244" stroke="#c79e2e" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 435 162 C 405 160, 384 182, 390 208 C 378 228, 392 256, 418 260 C 438 274, 474 274, 495 262 C 520 275, 558 274, 580 262 C 606 274, 642 270, 658 250 C 676 235, 675 204, 658 190 C 655 168, 628 158, 604 166 C 584 155, 550 156, 532 167 C 510 155, 474 156, 454 167 C 447 163, 441 162, 435 162 Z" fill="url(#ethylene-glow)" />
+    </g>
+    <g filter="url(#hand-drawn-ink)" fill="none">
+      <path d="M 435 162 C 405 160, 384 182, 390 208 C 378 228, 392 256, 418 260 C 438 274, 474 274, 495 262 C 520 275, 558 274, 580 262 C 606 274, 642 270, 658 250 C 676 235, 675 204, 658 190 C 655 168, 628 158, 604 166 C 584 155, 550 156, 532 167 C 510 155, 474 156, 454 167 C 447 163, 441 162, 435 162 Z" stroke="#b58d22" stroke-width="2.8" stroke-dasharray="8 5" />
+      
+      <path d="M 380 192 C 371 214, 375 238, 388 254" stroke="#c79e2e" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 672 186 C 684 208, 683 236, 668 254" stroke="#c79e2e" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 465 278 C 505 286, 555 286, 595 278" stroke="#c79e2e" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 785 152 C 750 150, 728 176, 736 208 C 722 234, 738 268, 770 272 C 794 288, 834 288, 858 274 C 886 289, 928 289, 954 274 C 984 288, 1026 282, 1044 258 C 1066 238, 1064 198, 1044 180 C 1038 154, 1008 144, 980 155 C 956 142, 918 143, 896 156 C 872 142, 832 143, 808 156 C 800 152, 792 152, 785 152 Z" fill="url(#ethylene-glow)" />
+    </g>
+    <g filter="url(#hand-drawn-ink)" fill="none">
+      <path d="M 785 152 C 750 150, 728 176, 736 208 C 722 234, 738 268, 770 272 C 794 288, 834 288, 858 274 C 886 289, 928 289, 954 274 C 984 288, 1026 282, 1044 258 C 1066 238, 1064 198, 1044 180 C 1038 154, 1008 144, 980 155 C 956 142, 918 143, 896 156 C 872 142, 832 143, 808 156 C 800 152, 792 152, 785 152 Z" stroke="#b58d22" stroke-width="3" stroke-dasharray="9 5" />
+      
+      <path d="M 724 184 C 712 212, 716 244, 732 264" stroke="#c79e2e" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 712 194 C 702 216, 705 240, 718 256" stroke="#c79e2e" stroke-width="2" stroke-linecap="round" />
+      <path d="M 1058 178 C 1072 206, 1070 242, 1052 264" stroke="#c79e2e" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 1070 190 C 1081 212, 1079 238, 1065 254" stroke="#c79e2e" stroke-width="2" stroke-linecap="round" />
+      <path d="M 812 292 C 862 302, 926 302, 976 292" stroke="#c79e2e" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="tree-branch">
+    
+    <path d="M 32 148 C 190 140, 360 154, 540 147 C 720 140, 890 153, 1062 146 L 1062 155 C 890 163, 720 151, 540 158 C 360 166, 190 153, 32 163 Z" fill="#9c6c44" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+    
+    <path d="M 32 147 C 190 139, 360 153, 540 146 C 720 139, 890 152, 1062 145 L 1062 154 C 890 162, 720 150, 540 157 C 360 165, 190 152, 32 162 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-drawn-ink)" />
+  </g>
+
+  
+  
+  <g id="stage-1-apples">
+    
+    <g transform="translate(114, 216)">
+      <path d="M 0 -20 Q -2 -42 2 -63" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 2 -48 C 12 -58, 25 -52, 22 -42 C 16 -38, 6 -42, 2 -48 Z" fill="#82ad58" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+      <path d="M 2 -48 C 12 -58, 25 -52, 22 -42 C 16 -38, 6 -42, 2 -48 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="url(#ripe-red-grad)" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn-ink)" />
+      <path d="M -13 -8 Q -16 0 -13 8" fill="none" stroke="#fbe3df" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(180, 224)">
+      <path d="M 0 -19 Q 1 -46 -1 -72" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -18 C -10 -24, -24 -16, -23 2 C -22 18, -10 25, 0 22 C 10 25, 22 18, 23 2 C 24 -16, 10 -24, 0 -18 Z" fill="url(#unripe-green-grad)" transform="translate(2, 2)" filter="url(#crayon-fill)" />
+      <path d="M 0 -18 C -10 -24, -24 -16, -23 2 C -22 18, -10 25, 0 22 C 10 25, 22 18, 23 2 C 24 -16, 10 -24, 0 -18 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-drawn-ink)" />
+    </g>
+
+    
+    <g transform="translate(242, 214)">
+      <path d="M 0 -19 Q -1 -40 1 -61" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 1 -46 C 11 -55, 23 -50, 20 -40 C 14 -36, 5 -40, 1 -46 Z" fill="#82ad58" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+      <path d="M 1 -46 C 11 -55, 23 -50, 20 -40 C 14 -36, 5 -40, 1 -46 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -18 C -10 -24, -24 -16, -23 2 C -22 18, -10 25, 0 22 C 10 25, 22 18, 23 2 C 24 -16, 10 -24, 0 -18 Z" fill="url(#unripe-green-grad)" transform="translate(2, 2)" filter="url(#crayon-fill)" />
+      <path d="M 0 -18 C -10 -24, -24 -16, -23 2 C -22 18, -10 25, 0 22 C 10 25, 22 18, 23 2 C 24 -16, 10 -24, 0 -18 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-drawn-ink)" />
+    </g>
+
+    
+    <g transform="translate(302, 226)">
+      <path d="M 0 -19 Q 2 -45 0 -70" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -18 C -10 -24, -24 -16, -23 2 C -22 18, -10 25, 0 22 C 10 25, 22 18, 23 2 C 24 -16, 10 -24, 0 -18 Z" fill="url(#unripe-green-grad)" transform="translate(2, 2)" filter="url(#crayon-fill)" />
+      <path d="M 0 -18 C -10 -24, -24 -16, -23 2 C -22 18, -10 25, 0 22 C 10 25, 22 18, 23 2 C 24 -16, 10 -24, 0 -18 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-drawn-ink)" />
+    </g>
+  </g>
+
+  
+  <g id="stage-2-apples">
+    
+    <g transform="translate(428, 215)">
+      <path d="M 0 -20 Q -1 -41 1 -61" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 1 -46 C 11 -56, 24 -50, 21 -40 C 15 -36, 5 -40, 1 -46 Z" fill="#82ad58" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+      <path d="M 1 -46 C 11 -56, 24 -50, 21 -40 C 15 -36, 5 -40, 1 -46 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="url(#ripe-red-grad)" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn-ink)" />
+      <path d="M -13 -8 Q -16 0 -13 8" fill="none" stroke="#fbe3df" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(496, 226)">
+      <path d="M 0 -19 Q 1 -46 -1 -72" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -18 C -10 -25, -25 -16, -24 2 C -23 19, -10 26, 0 23 C 10 26, 23 19, 24 2 C 25 -16, 10 -25, 0 -18 Z" fill="url(#half-ripe-grad)" transform="translate(2, 2)" filter="url(#crayon-fill)" />
+      <path d="M 0 -18 C -10 -25, -25 -16, -24 2 C -23 19, -10 26, 0 23 C 10 26, 23 19, 24 2 C 25 -16, 10 -25, 0 -18 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+    </g>
+
+    
+    <g transform="translate(564, 214)">
+      <path d="M 0 -19 Q -1 -40 1 -61" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 1 -46 C 11 -55, 23 -50, 20 -40 C 14 -36, 5 -40, 1 -46 Z" fill="#82ad58" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+      <path d="M 1 -46 C 11 -55, 23 -50, 20 -40 C 14 -36, 5 -40, 1 -46 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -18 C -10 -25, -25 -16, -24 2 C -23 19, -10 26, 0 23 C 10 26, 23 19, 24 2 C 25 -16, 10 -25, 0 -18 Z" fill="url(#half-ripe-grad)" transform="translate(2, 2)" filter="url(#crayon-fill)" />
+      <path d="M 0 -18 C -10 -25, -25 -16, -24 2 C -23 19, -10 26, 0 23 C 10 26, 23 19, 24 2 C 25 -16, 10 -25, 0 -18 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+    </g>
+
+    
+    <g transform="translate(632, 226)">
+      <path d="M 0 -19 Q 1 -46 -1 -72" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -18 C -10 -25, -25 -16, -24 2 C -23 19, -10 26, 0 23 C 10 26, 23 19, 24 2 C 25 -16, 10 -25, 0 -18 Z" fill="url(#half-ripe-grad)" transform="translate(2, 2)" filter="url(#crayon-fill)" />
+      <path d="M 0 -18 C -10 -25, -25 -16, -24 2 C -23 19, -10 26, 0 23 C 10 26, 23 19, 24 2 C 25 -16, 10 -25, 0 -18 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+    </g>
+  </g>
+
+  
+  <g id="stage-3-apples">
+    
+    <g transform="translate(782, 214)">
+      <path d="M 0 -20 Q -1 -41 1 -61" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 1 -46 C 11 -56, 24 -50, 21 -40 C 15 -36, 5 -40, 1 -46 Z" fill="#82ad58" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+      <path d="M 1 -46 C 11 -56, 24 -50, 21 -40 C 15 -36, 5 -40, 1 -46 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="url(#ripe-red-grad)" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn-ink)" />
+      <path d="M -13 -8 Q -16 0 -13 8" fill="none" stroke="#fbe3df" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(854, 227)">
+      <path d="M 0 -20 Q 1 -46 -1 -73" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="url(#ripe-red-grad)" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn-ink)" />
+      <path d="M -13 -8 Q -16 0 -13 8" fill="none" stroke="#fbe3df" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(926, 214)">
+      <path d="M 0 -20 Q -1 -41 1 -61" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 1 -46 C 11 -56, 24 -50, 21 -40 C 15 -36, 5 -40, 1 -46 Z" fill="#82ad58" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+      <path d="M 1 -46 C 11 -56, 24 -50, 21 -40 C 15 -36, 5 -40, 1 -46 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="url(#ripe-red-grad)" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn-ink)" />
+      <path d="M -13 -8 Q -16 0 -13 8" fill="none" stroke="#fbe3df" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g transform="translate(998, 227)">
+      <path d="M 0 -20 Q 1 -46 -1 -74" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="url(#ripe-red-grad)" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+      <path d="M 0 -19 C -11 -26, -27 -17, -26 2 C -25 20, -11 27, 0 24 C 11 27, 25 20, 26 2 C 27 -17, 11 -26, 0 -19 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn-ink)" />
+      <path d="M -13 -8 Q -16 0 -13 8" fill="none" stroke="#fbe3df" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn-ink)">
+    <rect x="68" y="276" width="94" height="32" rx="14" fill="#fcf0b8" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="458" y="290" width="144" height="32" rx="14" fill="#fcf0b8" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="815" y="302" width="154" height="32" rx="14" fill="#fcf0b8" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+
+  
+  <g id="growing-spiral-section">
+    
+    <g filter="url(#crayon-fill)" fill="none" stroke-linecap="round">
+      
+      <path d="M 342 472 C 358 472, 366 484, 354 493 C 338 503, 316 492, 318 474 C 320 454, 348 446, 372 456" stroke="#f5cd69" stroke-width="6" />
+      
+      <path d="M 372 456 C 398 468, 404 498, 376 514 C 342 532, 290 516, 286 480 C 282 442, 326 422, 378 430" stroke="#eb8f4d" stroke-width="9" />
+      
+      <path d="M 378 430 C 434 440, 456 488, 422 522 C 380 558, 282 552, 248 504 C 216 458, 244 410, 304 398" stroke="#e05c4f" stroke-width="13" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 342 472 C 358 472, 366 484, 354 493 C 338 503, 316 492, 318 474 C 320 454, 348 446, 372 456" stroke-width="3" />
+      
+      <path d="M 372 456 C 398 468, 404 498, 376 514 C 342 532, 290 516, 286 480 C 282 442, 326 422, 378 430" stroke-width="4" />
+      
+      <path d="M 378 430 C 434 440, 456 488, 422 522 C 380 558, 282 552, 248 504 C 216 458, 244 410, 304 398" stroke-width="5" />
+      
+      <path d="M 288 388 L 310 397 L 293 413" fill="#cf463c" stroke="#4a3b2f" stroke-width="4.5" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      
+      <rect x="282" y="348" width="126" height="36" rx="15" fill="#fae2df" stroke="#4a3b2f" stroke-width="3" />
+      
+      <rect x="498" y="454" width="126" height="36" rx="15" fill="#fcf0b8" stroke="#4a3b2f" stroke-width="3" />
+      
+      <rect x="262" y="554" width="166" height="36" rx="15" fill="#f7cfc9" stroke="#4a3b2f" stroke-width="3" />
+      
+      <rect x="44" y="454" width="166" height="36" rx="15" fill="#fae696" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 426 372 Q 492 388 536 438" />
+      <path d="M 523 436 L 537 440 L 536 425" />
+      
+      <path d="M 542 504 Q 504 548 446 566" />
+      <path d="M 457 555 L 444 567 L 460 572" />
+      
+      <path d="M 244 566 Q 178 552 138 504" />
+      <path d="M 151 507 L 137 502 L 138 517" />
+      
+      <path d="M 136 440 Q 176 388 264 370" />
+      <path d="M 251 364 L 266 369 L 255 381" />
+    </g>
+  </g>
+
+  
+  <g id="contrast-box">
+    
+    <rect x="676" y="362" width="388" height="222" rx="18" fill="#f5ead4" transform="translate(2, 2.5)" filter="url(#crayon-fill)" />
+    
+    <rect x="692" y="406" width="356" height="72" rx="12" fill="#fadcd7" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+    
+    <rect x="692" y="498" width="356" height="72" rx="12" fill="#dfece6" transform="translate(1.5, 1.5)" filter="url(#crayon-fill)" />
+
+    
+    <g filter="url(#hand-drawn-ink)" fill="none">
+      <rect x="676" y="362" width="388" height="222" rx="18" stroke="#4a3b2f" stroke-width="3.6" />
+      <rect x="692" y="406" width="356" height="72" rx="12" stroke="#4a3b2f" stroke-width="2.6" />
+      <line x1="704" y1="488" x2="1036" y2="488" stroke="#8c735b" stroke-width="2.2" stroke-dasharray="6 5" />
+      <rect x="692" y="498" width="356" height="72" rx="12" stroke="#4a3b2f" stroke-width="2.6" />
+
+      
+      <path d="M 712 458 L 728 446 L 736 450 L 754 424" stroke="#b8372e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 741 424 L 755 423 L 754 437" stroke="#b8372e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <line x1="708" y1="534" x2="758" y2="534" stroke="#2c6358" stroke-width="2.5" stroke-dasharray="4 3" />
+      <path d="M 733 514 L 733 529" stroke="#2c6358" stroke-width="3" stroke-linecap="round" />
+      <path d="M 727 524 L 733 530 L 739 524" stroke="#2c6358" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 733 554 L 733 539" stroke="#2c6358" stroke-width="3" stroke-linecap="round" />
+      <path d="M 727 544 L 733 538 L 739 544" stroke="#2c6358" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="all-labels" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="190" y="116" font-size="16" font-weight="700" text-anchor="middle">① 1 顆先成熟（綠變紅）</text>
+    <text x="535" y="116" font-size="16" font-weight="700" text-anchor="middle">② 旁邊 3 顆變半紅</text>
+    <text x="892" y="116" font-size="16" font-weight="700" text-anchor="middle">③ 整枝全部成熟變紅</text>
+
+    
+    <text x="115" y="298" font-size="16.5" font-weight="800" text-anchor="middle" fill="#5c4314">乙烯</text>
+    <text x="530" y="312" font-size="16" font-weight="800" text-anchor="middle" fill="#5c4314">乙烯（範圍變大）</text>
+    <text x="892" y="324" font-size="16" font-weight="800" text-anchor="middle" fill="#5c4314">乙烯（乙烯雲最大）</text>
+
+    
+    <text x="345" y="372" font-size="17.5" font-weight="800" text-anchor="middle" fill="#7a241e">水果成熟</text>
+    <text x="561" y="478" font-size="17.5" font-weight="800" text-anchor="middle" fill="#634812">放出乙烯</text>
+    <text x="345" y="578" font-size="17.5" font-weight="800" text-anchor="middle" fill="#7a241e">更多水果成熟</text>
+    <text x="127" y="478" font-size="17.5" font-weight="800" text-anchor="middle" fill="#634812">放出更多乙烯</text>
+
+    
+    <text x="345" y="484" font-size="13.5" font-weight="700" text-anchor="middle" fill="#6b5442">循環越滾越大</text>
+
+    
+    <text x="870" y="391" font-size="17" font-weight="800" text-anchor="middle" fill="#4a3b2f">回饋作用比一比</text>
+
+    <text x="772" y="435" font-size="17" font-weight="800" fill="#8f241e">正回饋：把改變越推越大</text>
+    <text x="772" y="462" font-size="14.5" font-weight="600" fill="#594537">一顆成熟帶動整棵樹一起成熟</text>
+
+    <text x="772" y="527" font-size="17" font-weight="800" fill="#23544a">負回饋：把改變拉回來</text>
+    <text x="772" y="554" font-size="14.5" font-weight="600" fill="#594537">像恆溫器，維持溫度穩定不失控</text>
+  </g>
+</svg>

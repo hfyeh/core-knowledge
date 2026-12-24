@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.78  0 0 0 0 0.65  0 0 0 0.06 0" in="grain" result="coloredGrain" />
+      <feComposite in="coloredGrain" in2="SourceGraphic" operator="atop" />
+    </filter>
+
+    
+    <linearGradient id="light-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe57f" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffd54f" stop-opacity="0.25" />
+    </linearGradient>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="tag-shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="0" flood-color="#d8ccb8" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1100" height="600" fill="#fbf5e8" />
+  <rect width="1100" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g transform="translate(36, 38)">
+    <text x="0" y="0" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="900" fill="#4a3b2f" letter-spacing="1">眼睛就像一台簡易照相機</text>
+    <path d="M 0,10 Q 160,14 325,9" stroke="#e07a5f" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#hand-drawn)" />
+  </g>
+
+  
+  <g transform="translate(815, 22)">
+    <rect x="0" y="0" width="250" height="36" rx="12" fill="#f3e8d2" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+    <circle cx="24" cy="18" r="7" fill="#e07a5f" stroke="#4a3b2f" stroke-width="2" />
+    <text x="36" y="23" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">控光</text>
+    <circle cx="96" cy="18" r="7" fill="#74b3ce" stroke="#4a3b2f" stroke-width="2" />
+    <text x="108" y="23" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">聚焦</text>
+    <circle cx="168" cy="18" r="7" fill="#81b29a" stroke="#4a3b2f" stroke-width="2" />
+    <text x="180" y="23" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">成像</text>
+  </g>
+
+  
+  <g id="source-tree" transform="translate(42, 165)">
+    
+    <rect x="44" y="138" width="24" height="105" rx="4" fill="#a47148" />
+    <circle cx="56" cy="115" r="46" fill="#7fb069" />
+    <circle cx="32" cy="135" r="32" fill="#8ec07c" />
+    <circle cx="80" cy="135" r="32" fill="#6a994e" />
+    <circle cx="56" cy="82" r="34" fill="#90be6d" />
+
+    
+    <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 46,155 L 43,242 L 69,242 L 65,155" />
+      <path d="M 55,175 L 55,215" stroke-width="2.5" />
+      <path d="M 28,158 C 2,152 0,115 24,105 C 18,75 45,48 72,58 C 98,55 110,85 95,105 C 118,118 112,155 82,158 Z" />
+    </g>
+
+    
+    <circle cx="56" cy="68" r="5" fill="#e63946" />
+    <polygon points="56,232 50,242 62,242" fill="#582f0e" />
+
+    <text x="56" y="275" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">發光或反光</text>
+    <text x="56" y="298" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">的小樹</text>
+  </g>
+
+  
+  <g id="eye-section">
+    
+    <polygon points="135,235 390,152 390,192" fill="url(#light-beam)" />
+    <polygon points="135,385 390,152 390,192" fill="url(#light-beam)" />
+    
+    <polygon points="415,152 608,214 608,130 415,192" fill="url(#light-beam)" />
+
+    
+    <g stroke="#e09f3e" stroke-width="2.5" stroke-dasharray="6,5" fill="none">
+      
+      <path d="M 132,233 L 402,172 L 605,213" />
+      
+      <path d="M 132,388 L 402,172 L 605,131" />
+    </g>
+    
+    <polygon points="275,198 263,195 266,205" fill="#e09f3e" />
+    <polygon points="275,274 263,275 268,284" fill="#e09f3e" />
+
+    
+    <g>
+      
+      <path d="M 368,118 C 405,65 555,58 615,120 C 645,150 645,195 615,225 C 555,286 405,278 368,225 C 345,192 345,150 368,118 Z" fill="#fffdf9" />
+      
+      <path d="M 555,83 C 622,102 636,142 636,172 C 636,202 622,242 555,261 L 548,248 C 605,232 618,198 618,172 C 618,146 605,112 548,96 Z" fill="#81b29a" />
+      
+      <ellipse cx="403" cy="172" rx="15" ry="34" fill="#74b3ce" opacity="0.88" />
+      
+      <path d="M 374,116 Q 384,135 381,151 L 370,151 Q 371,132 365,118 Z" fill="#e07a5f" />
+      <path d="M 374,228 Q 384,209 381,193 L 370,193 Q 371,212 365,226 Z" fill="#e07a5f" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 368,118 C 342,146 342,198 368,225" />
+      <path d="M 368,118 C 412,62 560,58 618,118 C 646,148 646,196 618,226 C 560,286 412,282 368,225" />
+      
+      <path d="M 550,94 C 606,110 619,144 619,172 C 619,200 606,234 550,250" stroke-width="3" />
+      
+      <path d="M 634,160 L 668,156 M 634,184 L 668,188" stroke-width="3.5" />
+      
+      <path d="M 374,115 Q 385,134 381,152 L 370,152 Q 372,132 366,118" stroke-width="3" />
+      <path d="M 374,229 Q 385,210 381,192 L 370,192 Q 372,212 366,226" stroke-width="3" />
+      
+      <ellipse cx="403" cy="172" rx="15" ry="34" stroke-width="3.2" />
+      
+      <path d="M 392,112 L 401,138 M 408,110 L 405,138" stroke-width="2.2" />
+      <path d="M 392,232 L 401,206 M 408,234 L 405,206" stroke-width="2.2" />
+    </g>
+
+    
+    <g transform="translate(603, 172) scale(-0.34, -0.34)">
+      <rect x="-8" y="8" width="16" height="65" fill="#a47148" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="0" cy="-12" r="32" fill="#7fb069" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="-18" cy="2" r="22" fill="#8ec07c" />
+      <circle cx="18" cy="2" r="22" fill="#6a994e" />
+      
+      <circle cx="0" cy="-35" r="8" fill="#e63946" />
+    </g>
+
+    
+    <g transform="translate(465, 42)">
+      <rect x="0" y="0" width="128" height="32" rx="16" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+      <text x="64" y="22" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">人類的眼睛</text>
+    </g>
+
+    
+    <g transform="translate(178, 72)">
+      <rect x="0" y="0" width="212" height="38" rx="12" fill="#fde8e1" stroke="#e07a5f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="106" y="25" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">虹膜：控制光線多少</text>
+      <path d="M 192,38 Q 200,56 196,65" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <circle cx="196" cy="65" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(215, 152)">
+      <rect x="0" y="0" width="110" height="36" rx="12" fill="#fff9ec" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+      <text x="55" y="24" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">瞳孔</text>
+      <path d="M 110,18 L 156,18" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4,3" />
+      <circle cx="158" cy="18" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(455, 78)">
+      <rect x="0" y="0" width="218" height="38" rx="12" fill="#e1f1f8" stroke="#74b3ce" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="109" y="25" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">水晶體：聚焦光線</text>
+      <path d="M 15,38 Q -25,52 -42,64" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <circle cx="-42" cy="64" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(652, 198)">
+      <rect x="0" y="0" width="215" height="62" rx="14" fill="#e3f1ea" stroke="#81b29a" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="107" y="25" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">視網膜：影像在這裡</text>
+      <text x="107" y="48" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#2d6a4f">（上下顛倒的小樹）</text>
+      <path d="M 0,14 Q -22,6 -36,-6" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <circle cx="-36" cy="-6" r="3.5" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g id="camera-section">
+    
+    <polygon points="135,235 390,418 390,458" fill="url(#light-beam)" />
+    <polygon points="135,385 390,418 390,458" fill="url(#light-beam)" />
+    
+    <polygon points="415,418 608,482 608,394 415,458" fill="url(#light-beam)" />
+
+    
+    <g stroke="#e09f3e" stroke-width="2.5" stroke-dasharray="6,5" fill="none">
+      <path d="M 132,233 L 402,438 L 605,480" />
+      <path d="M 132,388 L 402,438 L 605,396" />
+    </g>
+    <polygon points="275,336 268,325 263,334" fill="#e09f3e" />
+    <polygon points="275,413 265,406 263,416" fill="#e09f3e" />
+
+    
+    <g>
+      
+      <rect x="475" y="340" width="34" height="14" rx="4" fill="#d9cbb8" />
+      
+      <rect x="355" y="354" width="282" height="168" rx="14" fill="#e9dfcc" />
+      <rect x="366" y="366" width="248" height="144" rx="8" fill="#5c5346" opacity="0.14" />
+      
+      <rect x="325" y="382" width="96" height="112" rx="8" fill="#dfd3be" />
+      
+      <rect x="605" y="376" width="16" height="124" rx="4" fill="#81b29a" />
+      
+      <ellipse cx="403" cy="438" rx="14" ry="36" fill="#74b3ce" opacity="0.9" />
+      
+      <rect x="368" y="386" width="12" height="32" rx="3" fill="#e07a5f" />
+      <rect x="368" y="458" width="12" height="32" rx="3" fill="#e07a5f" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 476,354 L 476,342 L 508,342 L 508,354" stroke-width="3" />
+      
+      <rect x="355" y="354" width="282" height="168" rx="14" />
+      
+      <path d="M 355,382 L 325,382 L 325,494 L 355,494" />
+      
+      <path d="M 366,382 L 366,366 L 622,366 L 622,510 L 366,510 L 366,494" stroke-width="2.5" />
+      
+      <rect x="368" y="386" width="12" height="32" rx="2" stroke-width="3" />
+      <rect x="368" y="458" width="12" height="32" rx="2" stroke-width="3" />
+      
+      <ellipse cx="403" cy="438" rx="14" ry="36" stroke-width="3.2" />
+      
+      <rect x="605" y="376" width="16" height="124" rx="3" stroke-width="3" />
+    </g>
+
+    
+    <g transform="translate(595, 438) scale(-0.34, -0.34)">
+      <rect x="-8" y="8" width="16" height="65" fill="#a47148" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="0" cy="-12" r="32" fill="#7fb069" stroke="#4a3b2f" stroke-width="4" />
+      <circle cx="-18" cy="2" r="22" fill="#8ec07c" />
+      <circle cx="18" cy="2" r="22" fill="#6a994e" />
+      <circle cx="0" cy="-35" r="8" fill="#e63946" />
+    </g>
+
+    
+    <g transform="translate(518, 326)">
+      <rect x="0" y="0" width="128" height="32" rx="16" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn)" />
+      <text x="64" y="22" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">簡易照相機</text>
+    </g>
+
+    
+    <g transform="translate(168, 535)">
+      <rect x="0" y="0" width="212" height="38" rx="12" fill="#fde8e1" stroke="#e07a5f" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="106" y="25" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">光圈：控制光線多少</text>
+      <path d="M 192,0 Q 204,-25 206,-44" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <circle cx="206" cy="-44" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(412, 535)">
+      <rect x="0" y="0" width="196" height="38" rx="12" fill="#e1f1f8" stroke="#74b3ce" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="98" y="25" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">鏡頭：聚焦光線</text>
+      <path d="M 28,0 Q 8,-25 -8,-58" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <circle cx="-8" cy="-58" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(652, 432)">
+      <rect x="0" y="0" width="215" height="62" rx="14" fill="#e3f1ea" stroke="#81b29a" stroke-width="3" filter="url(#hand-drawn)" />
+      <text x="107" y="25" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">底片／感光元件：</text>
+      <text x="107" y="48" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">影像在這裡</text>
+      <path d="M 0,24 Q -16,22 -30,18" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <circle cx="-30" cy="18" r="3.5" fill="#4a3b2f" />
+    </g>
+  </g>
+
+  
+  <g id="correspondence-links">
+    
+    <path d="M 374,232 L 374,383" stroke="#e07a5f" stroke-width="3.5" stroke-dasharray="7,6" stroke-linecap="round" />
+    <polygon points="374,230 368,241 380,241" fill="#e07a5f" />
+    <polygon points="374,385 368,374 380,374" fill="#e07a5f" />
+
+    
+    <path d="M 403,209 L 403,399" stroke="#74b3ce" stroke-width="3.5" stroke-dasharray="7,6" stroke-linecap="round" />
+    <polygon points="403,207 397,218 409,218" fill="#74b3ce" />
+    <polygon points="403,401 397,390 409,390" fill="#74b3ce" />
+
+    
+    <path d="M 613,225 L 613,373" stroke="#81b29a" stroke-width="3.5" stroke-dasharray="7,6" stroke-linecap="round" />
+    <polygon points="613,223 607,234 619,234" fill="#81b29a" />
+    <polygon points="613,375 607,364 619,364" fill="#81b29a" />
+  </g>
+
+  
+  <g id="analogy-note" transform="translate(888, 222)">
+    
+    <rect x="0" y="0" width="184" height="225" rx="16" fill="#fff8e6" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    
+    <rect x="58" y="-10" width="68" height="20" rx="3" fill="#e9c46a" opacity="0.85" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-drawn)" />
+
+    <text x="92" y="38" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="900" fill="#c85a32">科學小提醒</text>
+    <path d="M 32,48 Q 92,51 152,48" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#hand-drawn)" />
+
+    <text x="92" y="84" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">類比可以幫助</text>
+    <text x="92" y="110" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">理解，但眼睛</text>
+    <text x="92" y="136" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#c85a32">不是真的照相機。</text>
+
+    <path d="M 24,158 L 160,158" stroke="#d8ccb8" stroke-width="2" stroke-dasharray="4,4" />
+
+    <text x="92" y="184" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#6b5847">眼睛是有生命的</text>
+    <text x="92" y="205" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="600" fill="#6b5847">感覺器官喔！</text>
+  </g>
+</svg>

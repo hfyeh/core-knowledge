@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" height="100%" font-family="&#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Noto Sans TC&#39;, &#39;Heiti TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="7" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix in="tex" type="matrix" values="0 0 0 0 0.35   0 0 0 0 0.28   0 0 0 0 0.20   0 0 0 0.09 0" result="grain" />
+      <feComposite in="grain" in2="displaced" operator="atop" result="textured" />
+      <feComposite in="displaced" in2="textured" operator="arithmetic" k1="0" k2="0.92" k3="0.18" k4="0" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="25" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45   0 0 0 0 0.36   0 0 0 0 0.25   0 0 0 0.045 0" in="paperNoise" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="label-box-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="33" result="boxNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="boxNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="title-group">
+    <text x="550" y="46" text-anchor="middle" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">類比：葉脈就像高速公路</text>
+    <text x="550" y="75" text-anchor="middle" font-size="18" font-weight="600" fill="#6b5645">把新想法和熟悉的事物比較：兩者都能把東西順利送到各個地方</text>
+  </g>
+
+  
+  <g id="left-leaf-scene">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 92,358 C 82,255 155,148 282,126 C 378,110 448,142 482,140 C 474,182 465,268 412,334 C 355,405 232,424 128,376 Z" fill="#a8d18d" />
+      
+      <path d="M 115,342 C 118,255 182,168 292,146 C 362,132 425,152 458,150 C 438,205 390,262 315,305 C 242,346 168,358 115,342 Z" fill="#bfe0a4" opacity="0.75" />
+      
+      <path d="M 62,382 Q 165,345 272,275 T 478,142" fill="none" stroke="#e4efc8" stroke-width="14" stroke-linecap="round" />
+      
+      <path d="M 155,342 Q 158,275 182,212" fill="none" stroke="#e4efc8" stroke-width="8" stroke-linecap="round" />
+      <path d="M 235,298 Q 232,225 268,162" fill="none" stroke="#e4efc8" stroke-width="8" stroke-linecap="round" />
+      <path d="M 322,242 Q 326,188 362,148" fill="none" stroke="#e4efc8" stroke-width="7" stroke-linecap="round" />
+      <path d="M 185,326 Q 248,342 308,365" fill="none" stroke="#e4efc8" stroke-width="8" stroke-linecap="round" />
+      <path d="M 272,275 Q 332,288 386,308" fill="none" stroke="#e4efc8" stroke-width="8" stroke-linecap="round" />
+      <path d="M 352,222 Q 396,232 434,244" fill="none" stroke="#e4efc8" stroke-width="6.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 94,360 C 80,255 152,145 280,124 C 378,108 448,140 484,138 C 476,182 466,268 412,336 C 354,408 230,426 126,378 C 112,371 102,366 94,360 Z" stroke-width="4.5" />
+      
+      <path d="M 56,378 Q 162,340 269,270 T 478,140" stroke-width="3.6" />
+      <path d="M 62,388 Q 168,350 275,280 T 481,144" stroke-width="3.6" />
+
+      
+      <path d="M 152,342 Q 155,274 180,210" stroke-width="3" />
+      
+      <path d="M 232,296 Q 230,224 266,160" stroke-width="3" />
+      
+      <path d="M 320,240 Q 324,186 360,146" stroke-width="2.8" />
+
+      
+      <path d="M 186,328 Q 248,344 310,366" stroke-width="3" />
+      
+      <path d="M 274,278 Q 334,290 388,310" stroke-width="3" />
+      
+      <path d="M 354,224 Q 398,234 436,246" stroke-width="2.8" />
+
+      
+      <path d="M 162,272 Q 136,252 122,238" stroke-width="2.2" />
+      <path d="M 244,220 Q 214,198 198,184" stroke-width="2.2" />
+      <path d="M 252,345 Q 242,374 234,392" stroke-width="2.2" />
+      <path d="M 334,290 Q 328,320 322,338" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 112,363 C 112,363 105,372 105,376 A 7,7 0 1,0 119,376 C 119,372 112,363 112,363 Z" fill="#5da9e9" />
+      <path d="M 196,315 C 196,315 189,324 189,328 A 7,7 0 1,0 203,328 C 203,324 196,315 196,315 Z" fill="#5da9e9" />
+      <path d="M 294,255 C 294,255 287,264 287,268 A 7,7 0 1,0 301,268 C 301,264 294,255 294,255 Z" fill="#5da9e9" />
+      <path d="M 163,254 C 163,254 157,262 157,265 A 6,6 0 1,0 169,265 C 169,262 163,254 163,254 Z" fill="#5da9e9" />
+      <path d="M 246,204 C 246,204 240,212 240,215 A 6,6 0 1,0 252,215 C 252,212 246,204 246,204 Z" fill="#5da9e9" />
+      <path d="M 332,292 C 332,292 326,300 326,303 A 6,6 0 1,0 338,303 C 338,300 332,292 332,292 Z" fill="#5da9e9" />
+
+      
+      <circle cx="144" cy="348" r="6" fill="#4f9d48" />
+      <circle cx="242" cy="292" r="6" fill="#4f9d48" />
+      <circle cx="348" cy="224" r="6" fill="#4f9d48" />
+      <circle cx="404" cy="186" r="5.5" fill="#4f9d48" />
+      <circle cx="174" cy="226" r="5.5" fill="#4f9d48" />
+      <circle cx="256" cy="178" r="5.5" fill="#4f9d48" />
+      <circle cx="238" cy="342" r="5.5" fill="#4f9d48" />
+      <circle cx="372" cy="304" r="5.5" fill="#4f9d48" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 112,363 C 112,363 105,372 105,376 A 7,7 0 1,0 119,376 C 119,372 112,363 112,363 Z" />
+      <path d="M 196,315 C 196,315 189,324 189,328 A 7,7 0 1,0 203,328 C 203,324 196,315 196,315 Z" />
+      <path d="M 294,255 C 294,255 287,264 287,268 A 7,7 0 1,0 301,268 C 301,264 294,255 294,255 Z" />
+      <path d="M 163,254 C 163,254 157,262 157,265 A 6,6 0 1,0 169,265 C 169,262 163,254 163,254 Z" />
+      <path d="M 246,204 C 246,204 240,212 240,215 A 6,6 0 1,0 252,215 C 252,212 246,204 246,204 Z" />
+      <path d="M 332,292 C 332,292 326,300 326,303 A 6,6 0 1,0 338,303 C 338,300 332,292 332,292 Z" />
+
+      
+      <circle cx="144" cy="348" r="6" />
+      <circle cx="242" cy="292" r="6" />
+      <circle cx="348" cy="224" r="6" />
+      <circle cx="404" cy="186" r="5.5" />
+      <circle cx="174" cy="226" r="5.5" />
+      <circle cx="256" cy="178" r="5.5" />
+      <circle cx="238" cy="342" r="5.5" />
+      <circle cx="372" cy="304" r="5.5" />
+
+      
+      <path d="M 162,334 L 180,322 M 173,320 L 181,321 L 178,329" stroke="#2b6cb0" stroke-width="2.5" />
+      <path d="M 262,272 L 280,260 M 273,258 L 281,259 L 278,267" stroke="#2b6cb0" stroke-width="2.5" />
+      <path d="M 366,208 L 384,196 M 377,194 L 385,195 L 382,203" stroke="#2b6cb0" stroke-width="2.5" />
+      <path d="M 232,240 L 238,224 M 231,229 L 238,223 L 241,231" stroke="#2f7d32" stroke-width="2.2" />
+      <path d="M 294,284 L 312,289 M 306,282 L 313,289 L 304,292" stroke="#2f7d32" stroke-width="2.2" />
+    </g>
+
+    
+    <g id="label-leaf-vein">
+      <path d="M 168,142 L 222,268" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4,3" fill="none" filter="url(#hand-drawn-line)" />
+      <circle cx="222" cy="268" r="4.5" fill="#4a3b2f" />
+      <rect x="92" y="102" width="112" height="44" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-box-wobble)" />
+      <text x="148" y="131" text-anchor="middle" font-size="22" font-weight="800" fill="#4a3b2f">葉脈</text>
+    </g>
+
+    
+    <g id="label-water-nutrients">
+      <path d="M 342,392 L 332,312" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4,3" fill="none" filter="url(#hand-drawn-line)" />
+      <circle cx="332" cy="312" r="4.5" fill="#4a3b2f" />
+      <rect x="268" y="388" width="166" height="46" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-box-wobble)" />
+      
+      <path d="M 288,402 C 288,402 282,410 282,414 A 6,6 0 1,0 294,414 C 294,410 288,402 288,402 Z" fill="#5da9e9" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="305" cy="413" r="5.5" fill="#4f9d48" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="369" y="418" text-anchor="middle" font-size="21" font-weight="800" fill="#4a3b2f">水和養分</text>
+    </g>
+  </g>
+
+  
+  <g id="center-analogy">
+    
+    <rect x="492" y="206" width="116" height="122" rx="28" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="6,4" filter="url(#label-box-wobble)" />
+    <text x="550" y="246" text-anchor="middle" font-size="24" font-weight="800" fill="#b85d19">就像</text>
+    <text x="550" y="310" text-anchor="middle" font-size="72" font-weight="900" fill="#4a3b2f">≈</text>
+  </g>
+
+  
+  <g id="right-highway-scene">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 616,384 Q 722,346 829,276 T 1038,142" fill="none" stroke="#9ea4ab" stroke-width="34" stroke-linecap="round" />
+      
+      <path d="M 712,342 Q 715,274 740,210" fill="none" stroke="#c7c2b8" stroke-width="17" stroke-linecap="round" />
+      <path d="M 792,296 Q 790,224 826,160" fill="none" stroke="#c7c2b8" stroke-width="17" stroke-linecap="round" />
+      <path d="M 880,240 Q 884,186 920,146" fill="none" stroke="#c7c2b8" stroke-width="15" stroke-linecap="round" />
+      
+      <path d="M 746,328 Q 808,344 870,366" fill="none" stroke="#c7c2b8" stroke-width="17" stroke-linecap="round" />
+      <path d="M 834,278 Q 894,290 948,310" fill="none" stroke="#c7c2b8" stroke-width="17" stroke-linecap="round" />
+      <path d="M 914,224 Q 958,234 996,246" fill="none" stroke="#c7c2b8" stroke-width="15" stroke-linecap="round" />
+      
+      <path d="M 722,272 Q 696,252 682,238" fill="none" stroke="#c7c2b8" stroke-width="11" stroke-linecap="round" />
+      <path d="M 804,220 Q 774,198 758,184" fill="none" stroke="#c7c2b8" stroke-width="11" stroke-linecap="round" />
+      <path d="M 812,345 Q 802,374 794,392" fill="none" stroke="#c7c2b8" stroke-width="11" stroke-linecap="round" />
+      <path d="M 894,290 Q 888,320 882,338" fill="none" stroke="#c7c2b8" stroke-width="11" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-line)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 608,368 Q 714,330 821,260 T 1030,126" stroke-width="3.6" />
+      <path d="M 624,398 Q 730,360 837,290 T 1046,156" stroke-width="3.6" />
+      
+      <path d="M 616,383 Q 722,345 829,275 T 1038,141" stroke="#f3c64f" stroke-width="3.2" stroke-dasharray="14,12" />
+
+      
+      <path d="M 704,335 Q 707,270 732,208" stroke-width="2.8" />
+      <path d="M 720,332 Q 723,274 748,213" stroke-width="2.8" />
+
+      
+      <path d="M 784,288 Q 782,220 818,158" stroke-width="2.8" />
+      <path d="M 800,282 Q 798,224 834,163" stroke-width="2.8" />
+
+      
+      <path d="M 873,232 Q 877,182 913,144" stroke-width="2.6" />
+      <path d="M 887,226 Q 891,186 927,149" stroke-width="2.6" />
+
+      
+      <path d="M 754,321 Q 812,337 873,358" stroke-width="2.8" />
+      <path d="M 744,336 Q 804,352 867,374" stroke-width="2.8" />
+
+      
+      <path d="M 842,271 Q 898,283 951,302" stroke-width="2.8" />
+      <path d="M 832,286 Q 890,298 945,318" stroke-width="2.8" />
+
+      
+      <path d="M 921,217 Q 962,227 999,239" stroke-width="2.6" />
+      <path d="M 912,231 Q 954,241 993,253" stroke-width="2.6" />
+
+      
+      <path d="M 714,272 Q 690,252 678,238" stroke-width="2.2" />
+      <path d="M 796,220 Q 768,198 754,184" stroke-width="2.2" />
+      <path d="M 812,348 Q 802,374 794,392" stroke-width="2.2" />
+      <path d="M 894,293 Q 888,320 882,338" stroke-width="2.2" />
+    </g>
+
+    
+    
+    <g transform="translate(672, 355) rotate(-25)">
+      <rect x="-15" y="-9" width="30" height="18" rx="6" fill="#e56b55" filter="url(#crayon-fill)" />
+      <rect x="-15" y="-9" width="30" height="18" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-line)" />
+      <rect x="2" y="-6" width="7" height="12" rx="2" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.6" />
+      <rect x="-10" y="-6" width="5" height="12" rx="1.5" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.6" />
+    </g>
+
+    
+    <g transform="translate(778, 300) rotate(-31)">
+      <rect x="-15" y="-9" width="30" height="18" rx="6" fill="#f2b84b" filter="url(#crayon-fill)" />
+      <rect x="-15" y="-9" width="30" height="18" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-line)" />
+      <rect x="2" y="-6" width="7" height="12" rx="2" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.6" />
+      <rect x="-10" y="-6" width="5" height="12" rx="1.5" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.6" />
+    </g>
+
+    
+    <g transform="translate(954, 188) rotate(-32)">
+      <rect x="-15" y="-9" width="30" height="18" rx="6" fill="#5b9bd5" filter="url(#crayon-fill)" />
+      <rect x="-15" y="-9" width="30" height="18" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-drawn-line)" />
+      <rect x="2" y="-6" width="7" height="12" rx="2" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.6" />
+      <rect x="-10" y="-6" width="5" height="12" rx="1.5" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.6" />
+    </g>
+
+    
+    <g transform="translate(724, 252) rotate(-72)">
+      <rect x="-13" y="-7.5" width="26" height="15" rx="5" fill="#6ab064" filter="url(#crayon-fill)" />
+      <rect x="-13" y="-7.5" width="26" height="15" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.3" filter="url(#hand-drawn-line)" />
+      <rect x="2" y="-5" width="6" height="10" rx="1.5" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.5" />
+    </g>
+
+    
+    <g transform="translate(904, 294) rotate(18)">
+      <rect x="-13" y="-7.5" width="26" height="15" rx="5" fill="#eb8a44" filter="url(#crayon-fill)" />
+      <rect x="-13" y="-7.5" width="26" height="15" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.3" filter="url(#hand-drawn-line)" />
+      <rect x="2" y="-5" width="6" height="10" rx="1.5" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.5" />
+    </g>
+
+    
+    <g transform="translate(806, 200) rotate(-62)">
+      <rect x="-12" y="-7" width="24" height="14" rx="5" fill="#9a7fd1" filter="url(#crayon-fill)" />
+      <rect x="-12" y="-7" width="24" height="14" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.3" filter="url(#hand-drawn-line)" />
+      <rect x="2" y="-4.5" width="5.5" height="9" rx="1.5" fill="#d9eefc" stroke="#4a3b2f" stroke-width="1.5" />
+    </g>
+
+    
+    <g id="label-highway">
+      <path d="M 702,142 L 856,256" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4,3" fill="none" filter="url(#hand-drawn-line)" />
+      <circle cx="856" cy="256" r="4.5" fill="#4a3b2f" />
+      <rect x="632" y="102" width="136" height="44" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-box-wobble)" />
+      <text x="700" y="131" text-anchor="middle" font-size="22" font-weight="800" fill="#4a3b2f">高速公路</text>
+    </g>
+
+    
+    <g id="label-cars">
+      <path d="M 936,390 L 910,308" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="4,3" fill="none" filter="url(#hand-drawn-line)" />
+      <circle cx="910" cy="308" r="4.5" fill="#4a3b2f" />
+      <rect x="886" y="388" width="118" height="46" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" filter="url(#label-box-wobble)" />
+      
+      <rect x="902" y="405" width="20" height="12" rx="4" fill="#e56b55" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="958" y="418" text-anchor="middle" font-size="21" font-weight="800" fill="#4a3b2f">汽車</text>
+    </g>
+  </g>
+
+  
+  <g id="bottom-comparison-table">
+    
+    <rect x="56" y="458" width="988" height="118" rx="22" fill="#f6ebd4" filter="url(#crayon-fill)" />
+    
+    <g filter="url(#hand-drawn-line)" fill="none" stroke="#4a3b2f" stroke-width="3.2">
+      <rect x="56" y="458" width="988" height="118" rx="22" />
+      <line x1="364" y1="468" x2="364" y2="566" stroke-width="2.5" stroke-dasharray="6,5" />
+      <line x1="692" y1="468" x2="692" y2="566" stroke-width="2.5" stroke-dasharray="6,5" />
+    </g>
+
+    
+    <g id="col-1">
+      <rect x="138" y="470" width="144" height="30" rx="12" fill="#e4efc8" stroke="#4a3b2f" stroke-width="2" filter="url(#label-box-wobble)" />
+      <text x="210" y="491" text-anchor="middle" font-size="16" font-weight="800" fill="#4a3b2f">輸送的通道</text>
+      <text x="210" y="538" text-anchor="middle" font-size="22" font-weight="800" fill="#4a3b2f">
+        <tspan fill="#2f6f3e">葉脈</tspan>
+        <tspan dx="6" dy="-1" fill="#b85d19">↔</tspan>
+        <tspan dx="6" dy="1" fill="#4a3b2f">高速公路</tspan>
+      </text>
+    </g>
+
+    
+    <g id="col-2">
+      <rect x="456" y="470" width="144" height="30" rx="12" fill="#d9eefc" stroke="#4a3b2f" stroke-width="2" filter="url(#label-box-wobble)" />
+      <text x="528" y="491" text-anchor="middle" font-size="16" font-weight="800" fill="#4a3b2f">移動的東西</text>
+      <text x="528" y="538" text-anchor="middle" font-size="22" font-weight="800" fill="#4a3b2f">
+        <tspan fill="#2468a2">水和養分</tspan>
+        <tspan dx="6" dy="-1" fill="#b85d19">↔</tspan>
+        <tspan dx="6" dy="1" fill="#c04733">汽車</tspan>
+      </text>
+    </g>
+
+    
+    <g id="col-3">
+      <rect x="796" y="470" width="144" height="30" rx="12" fill="#fde4c8" stroke="#4a3b2f" stroke-width="2" filter="url(#label-box-wobble)" />
+      <text x="868" y="491" text-anchor="middle" font-size="16" font-weight="800" fill="#4a3b2f">到達的目的地</text>
+      <text x="868" y="527" text-anchor="middle" font-size="19" font-weight="800" fill="#2f6f3e">葉子的每個細胞</text>
+      <text x="868" y="547" text-anchor="middle" font-size="17" font-weight="900" fill="#b85d19">↕</text>
+      <text x="868" y="566" text-anchor="middle" font-size="19" font-weight="800" fill="#4a3b2f">城市裡的每個地方</text>
+    </g>
+  </g>
+</svg>

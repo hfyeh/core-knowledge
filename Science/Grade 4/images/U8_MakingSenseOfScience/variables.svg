@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="sketch-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="25" result="texture" />
+      <feDisplacementMap in="SourceGraphic" in2="texture" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feComposite in="displaced" in2="texture" operator="arithmetic" k1="0" k2="0.92" k3="0.12" k4="0" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.85   0 0 0 0 0.80   0 0 0 0 0.72  0 0 0 0.06 0" in="grain" result="coloredGrain" />
+      <feComposite in="coloredGrain" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#2b6cb0" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#2f855a" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#5a554c" />
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#4a3b2f" />
+    </marker>
+
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .subtitle-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        fill: #6b5848;
+      }
+      .box-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .box-desc {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        fill: #4a3b2f;
+      }
+      .label-small {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .ruler-num {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .summary-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" filter="url(#paper-grain)" opacity="0.85" />
+
+  
+  <text x="550" y="48" text-anchor="middle" class="title-text">公平測試的三種變因</text>
+  <text x="550" y="76" text-anchor="middle" class="subtitle-text">只改變一個「操作變因」，測量「應變變因」，其他「控制變因」全部保持一樣</text>
+
+  
+  
+  
+  <g id="box-manipulated">
+    
+    <rect x="32" y="102" width="320" height="106" rx="18" fill="#d4e8fa" filter="url(#crayon-fill)" />
+    
+    <rect x="30" y="100" width="324" height="110" rx="18" fill="none" stroke="#2b6cb0" stroke-width="4" filter="url(#sketch-line)" />
+    
+    <text x="48" y="132" class="box-title" style="fill:#1e4e8c;">操作變因（自變因）</text>
+    <text x="48" y="162" class="box-desc">我改變的 —— <tspan font-weight="800" fill="#1e4e8c">光照的量</tspan></text>
+    <text x="48" y="190" class="label-small" style="fill:#2b6cb0;">（三盞燈的亮度不同）</text>
+  </g>
+
+  
+  
+  
+  <g id="box-responding">
+    <rect x="748" y="102" width="320" height="106" rx="18" fill="#d3f0de" filter="url(#crayon-fill)" />
+    <rect x="746" y="100" width="324" height="110" rx="18" fill="none" stroke="#2f855a" stroke-width="4" filter="url(#sketch-line)" />
+    <text x="764" y="132" class="box-title" style="fill:#22543d;">應變變因</text>
+    <text x="764" y="162" class="box-desc">我測量的 —— <tspan font-weight="800" fill="#22543d">植物長多高</tspan></text>
+    <text x="764" y="190" class="label-small" style="fill:#2f855a;">（用尺量三盆植物的高度）</text>
+  </g>
+
+  
+  
+  
+  <g id="box-controlled">
+    <rect x="748" y="345" width="320" height="128" rx="18" fill="#e6e2d8" filter="url(#crayon-fill)" />
+    <rect x="746" y="343" width="324" height="132" rx="18" fill="none" stroke="#5a554c" stroke-width="4" filter="url(#sketch-line)" />
+    <text x="764" y="375" class="box-title" style="fill:#3d3a34;">控制變因</text>
+    <text x="764" y="405" class="box-desc">保持一樣的 ——</text>
+    <text x="764" y="432" class="box-desc" font-weight="800">土壤、水、空氣、花盆</text>
+    <text x="764" y="458" class="label-small" style="fill:#5a554c;">（讓實驗公平的相同條件）</text>
+  </g>
+
+  
+  
+  
+
+  
+  <line x1="210" y1="228" x2="650" y2="228" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" />
+
+  
+  <g id="setup-left">
+    
+    <line x1="245" y1="228" x2="245" y2="250" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 222 268 Q 245 245 268 268 Z" fill="#a0aec0" filter="url(#crayon-fill)" />
+    <path d="M 222 268 Q 245 245 268 268 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+    
+    <circle cx="245" cy="274" r="9" fill="#fef08a" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    
+    <line x1="245" y1="290" x2="245" y2="324" stroke="#d69e2e" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5" />
+    <text x="205" y="274" text-anchor="end" class="label-small">很暗</text>
+
+    
+    <path d="M 245 432 Q 243 408 245 385" fill="none" stroke="#38a169" stroke-width="4.5" stroke-linecap="round" filter="url(#sketch-line)" />
+    
+    <path d="M 244 405 Q 225 395 224 408 Q 235 415 244 405 Z" fill="#68d391" filter="url(#crayon-fill)" />
+    <path d="M 244 405 Q 225 395 224 408 Q 235 415 244 405 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    <path d="M 245 392 Q 264 382 266 394 Q 255 402 245 392 Z" fill="#68d391" filter="url(#crayon-fill)" />
+    <path d="M 245 392 Q 264 382 266 394 Q 255 402 245 392 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+
+    
+    
+    <ellipse cx="245" cy="434" rx="34" ry="7" fill="#6b4423" filter="url(#crayon-fill)" />
+    
+    <polygon points="212,434 278,434 270,498 220,498" fill="#dd6b20" filter="url(#crayon-fill)" />
+    <polygon points="212,434 278,434 270,498 220,498" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+    
+    <rect x="207" y="427" width="76" height="12" rx="4" fill="#ed8936" filter="url(#crayon-fill)" />
+    <rect x="207" y="427" width="76" height="12" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+  </g>
+
+  
+  <g id="setup-mid">
+    <line x1="415" y1="228" x2="415" y2="250" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 392 268 Q 415 245 438 268 Z" fill="#a0aec0" filter="url(#crayon-fill)" />
+    <path d="M 392 268 Q 415 245 438 268 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+    <circle cx="415" cy="274" r="9" fill="#faf089" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    
+    <line x1="406" y1="290" x2="397" y2="324" stroke="#ecc94b" stroke-width="3.5" stroke-linecap="round" filter="url(#sketch-line)" />
+    <line x1="424" y1="290" x2="433" y2="324" stroke="#ecc94b" stroke-width="3.5" stroke-linecap="round" filter="url(#sketch-line)" />
+    <text x="380" y="274" text-anchor="end" class="label-small">中等</text>
+
+    
+    <path d="M 415 432 Q 417 392 415 352" fill="none" stroke="#38a169" stroke-width="4.5" stroke-linecap="round" filter="url(#sketch-line)" />
+    
+    <path d="M 415 410 Q 393 398 391 413 Q 404 420 415 410 Z" fill="#48bb78" filter="url(#crayon-fill)" />
+    <path d="M 415 410 Q 393 398 391 413 Q 404 420 415 410 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    <path d="M 415 390 Q 438 378 440 393 Q 427 400 415 390 Z" fill="#48bb78" filter="url(#crayon-fill)" />
+    <path d="M 415 390 Q 438 378 440 393 Q 427 400 415 390 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    <path d="M 415 368 Q 395 356 393 370 Q 405 377 415 368 Z" fill="#68d391" filter="url(#crayon-fill)" />
+    <path d="M 415 368 Q 395 356 393 370 Q 405 377 415 368 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+
+    
+    <ellipse cx="415" cy="434" rx="34" ry="7" fill="#6b4423" filter="url(#crayon-fill)" />
+    <polygon points="382,434 448,434 440,498 390,498" fill="#dd6b20" filter="url(#crayon-fill)" />
+    <polygon points="382,434 448,434 440,498 390,498" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+    <rect x="377" y="427" width="76" height="12" rx="4" fill="#ed8936" filter="url(#crayon-fill)" />
+    <rect x="377" y="427" width="76" height="12" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+  </g>
+
+  
+  <g id="setup-right">
+    <line x1="585" y1="228" x2="585" y2="250" stroke="#4a3b2f" stroke-width="3.5" />
+    <path d="M 562 268 Q 585 245 608 268 Z" fill="#a0aec0" filter="url(#crayon-fill)" />
+    <path d="M 562 268 Q 585 245 608 268 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+    <circle cx="585" cy="274" r="10" fill="#f6e05e" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    
+    <line x1="572" y1="289" x2="560" y2="322" stroke="#ecc94b" stroke-width="4" stroke-linecap="round" filter="url(#sketch-line)" />
+    <line x1="585" y1="291" x2="585" y2="325" stroke="#ecc94b" stroke-width="4" stroke-linecap="round" />
+    <line x1="598" y1="289" x2="610" y2="322" stroke="#ecc94b" stroke-width="4" stroke-linecap="round" filter="url(#sketch-line)" />
+    <text x="552" y="274" text-anchor="end" class="label-small">很亮</text>
+
+    
+    <path d="M 585 432 Q 583 375 585 322" fill="none" stroke="#2f855a" stroke-width="5" stroke-linecap="round" filter="url(#sketch-line)" />
+    
+    <path d="M 585 412 Q 560 400 558 415 Q 572 422 585 412 Z" fill="#48bb78" filter="url(#crayon-fill)" />
+    <path d="M 585 412 Q 560 400 558 415 Q 572 422 585 412 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    <path d="M 585 390 Q 610 378 612 393 Q 598 400 585 390 Z" fill="#48bb78" filter="url(#crayon-fill)" />
+    <path d="M 585 390 Q 610 378 612 393 Q 598 400 585 390 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    <path d="M 585 366 Q 560 352 558 368 Q 572 376 585 366 Z" fill="#48bb78" filter="url(#crayon-fill)" />
+    <path d="M 585 366 Q 560 352 558 368 Q 572 376 585 366 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    <path d="M 585 344 Q 608 330 610 346 Q 597 354 585 344 Z" fill="#68d391" filter="url(#crayon-fill)" />
+    <path d="M 585 344 Q 608 330 610 346 Q 597 354 585 344 Z" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+
+    
+    <ellipse cx="585" cy="434" rx="34" ry="7" fill="#6b4423" filter="url(#crayon-fill)" />
+    <polygon points="552,434 618,434 610,498 560,498" fill="#dd6b20" filter="url(#crayon-fill)" />
+    <polygon points="552,434 618,434 610,498 560,498" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#sketch-line)" />
+    <rect x="547" y="427" width="76" height="12" rx="4" fill="#ed8936" filter="url(#crayon-fill)" />
+    <rect x="547" y="427" width="76" height="12" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+  </g>
+
+  
+  <g id="ruler">
+    
+    <rect x="642" y="296" width="26" height="138" rx="3" fill="#fefcbf" filter="url(#crayon-fill)" />
+    <rect x="642" y="296" width="26" height="138" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    
+    <line x1="642" y1="412" x2="654" y2="412" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="642" y1="388" x2="657" y2="388" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="642" y1="364" x2="654" y2="364" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="642" y1="340" x2="657" y2="340" stroke="#4a3b2f" stroke-width="2.5" />
+    <line x1="642" y1="316" x2="654" y2="316" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="675" y="308" class="ruler-num" style="fill:#2f855a;">尺</text>
+    
+    <line x1="590" y1="322" x2="640" y2="322" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="5 4" />
+  </g>
+
+  
+  <g id="watering-can">
+    
+    <rect x="86" y="428" width="54" height="58" rx="10" fill="#76e4f7" filter="url(#crayon-fill)" />
+    <rect x="86" y="428" width="54" height="58" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+    
+    <path d="M 86 436 Q 66 436 66 456 Q 66 476 86 476" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#sketch-line)" />
+    
+    <path d="M 140 468 L 172 442" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#sketch-line)" />
+    <ellipse cx="175" cy="440" rx="5" ry="9" transform="rotate(-35 175 440)" fill="#76e4f7" stroke="#4a3b2f" stroke-width="3" filter="url(#sketch-line)" />
+    <text x="113" y="512" text-anchor="middle" class="label-small">澆水壺（水量相同）</text>
+  </g>
+
+  
+  
+  
+
+  
+  <path d="M 354 162 Q 425 162 425 220" fill="none" stroke="#2b6cb0" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)" filter="url(#sketch-line)" />
+  <path d="M 245 210 L 245 222" fill="none" stroke="#2b6cb0" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)" filter="url(#sketch-line)" />
+  <path d="M 354 142 Q 585 142 585 220" fill="none" stroke="#2b6cb0" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-blue)" filter="url(#sketch-line)" />
+
+  
+  <path d="M 746 175 Q 690 175 662 288" fill="none" stroke="#2f855a" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-green)" filter="url(#sketch-line)" />
+
+  
+  
+  <path d="M 746 432 Q 685 452 626 462" fill="none" stroke="#5a554c" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-gray)" filter="url(#sketch-line)" />
+  
+  <path d="M 746 456 Q 680 526 415 526 Q 245 526 155 492" fill="none" stroke="#5a554c" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-gray)" filter="url(#sketch-line)" />
+  
+  <path d="M 415 526 L 415 506" fill="none" stroke="#5a554c" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-gray)" filter="url(#sketch-line)" />
+  <path d="M 245 522 L 245 506" fill="none" stroke="#5a554c" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-gray)" filter="url(#sketch-line)" />
+
+  
+  
+  
+  <g id="bottom-summary">
+    
+    <rect x="170" y="558" width="760" height="58" rx="16" fill="#f3ead5" filter="url(#crayon-fill)" />
+    <rect x="168" y="556" width="764" height="62" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#sketch-line)" />
+
+    
+    <rect x="195" y="568" width="250" height="38" rx="10" fill="#d4e8fa" stroke="#2b6cb0" stroke-width="2.5" filter="url(#sketch-line)" />
+    <text x="320" y="594" text-anchor="middle" class="summary-text" style="fill:#1e4e8c;">原因：光照的量</text>
+
+    
+    <line x1="470" y1="587" x2="622" y2="587" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" marker-end="url(#arrow-ink)" />
+
+    
+    <rect x="645" y="568" width="260" height="38" rx="10" fill="#d3f0de" stroke="#2f855a" stroke-width="2.5" filter="url(#sketch-line)" />
+    <text x="775" y="594" text-anchor="middle" class="summary-text" style="fill:#22543d;">結果：植物的高度</text>
+  </g>
+</svg>

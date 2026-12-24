@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="19" result="paintNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="4.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.18
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="560" y="38" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" letter-spacing="1">
+    地球的回饋迴圈：冰融化讓地球更暖
+  </text>
+
+  
+
+  
+  <g id="sun-group">
+    
+    <circle cx="94" cy="107" r="32" fill="#f7c93e" filter="url(#watercolor-fill)" />
+    
+    <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-linecap="round" fill="none">
+      <circle cx="92" cy="105" r="31" stroke-width="3.5" />
+      
+      <line x1="92" y1="64" x2="92" y2="52" stroke-width="3.5" />
+      <line x1="92" y1="146" x2="92" y2="158" stroke-width="3.5" />
+      <line x1="51" y1="105" x2="39" y2="105" stroke-width="3.5" />
+      <line x1="63" y1="76" x2="54" y2="67" stroke-width="3.5" />
+      <line x1="121" y1="76" x2="130" y2="67" stroke-width="3.5" />
+      <line x1="63" y1="134" x2="54" y2="143" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g id="arctic-cross-section">
+    
+    <g filter="url(#watercolor-fill)">
+      
+      <path d="M 532 229
+               Q 575 224, 620 229
+               Q 665 234, 710 228
+               Q 760 223, 810 229
+               Q 860 234, 910 228
+               Q 950 224, 992 229
+               L 992 325
+               L 108 325
+               L 108 276
+               L 532 276 Z" fill="#28588a" />
+      
+      <path d="M 540 245 Q 680 252, 820 244 Q 910 240, 988 247 L 988 322 L 112 322 L 112 282 L 535 282 Z" fill="#1f4975" opacity="0.55" />
+
+      
+      <path d="M 109 219
+               L 533 219
+               L 541 244
+               L 528 278
+               L 109 278 Z" fill="#ffffff" />
+      
+      <path d="M 111 232 L 535 232 L 528 277 L 111 277 Z" fill="#dceef8" opacity="0.75" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      
+      <path d="M 110 218 L 534 218 L 542 243 L 529 277 L 110 277 Z" stroke-width="4" />
+      
+      <path d="M 110 231 L 536 231" stroke-width="2.5" stroke-dasharray="8 6" />
+      
+      <path d="M 538 231
+               Q 580 225, 625 231
+               Q 670 236, 715 230
+               Q 765 225, 815 231
+               Q 865 236, 915 230
+               Q 955 225, 990 231
+               L 990 323
+               L 110 323
+               L 110 277" stroke-width="4" />
+    </g>
+  </g>
+
+  
+  <g id="polar-bear">
+    
+    <g filter="url(#watercolor-fill)">
+      <path d="M 164 218
+               L 164 196
+               C 162 178, 178 167, 204 167
+               C 224 167, 236 171, 245 166
+               C 251 162, 263 164, 267 173
+               C 270 179, 265 186, 255 188
+               L 246 191
+               L 246 218
+               L 232 218
+               L 232 203
+               L 186 203
+               L 186 218 Z" fill="#fffdf8" />
+    </g>
+    
+    <g filter="url(#hand-drawn-ink)" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 163 188 C 156 187, 156 195, 163 195" />
+      
+      <path d="M 164 218
+               L 164 195
+               C 162 177, 178 167, 204 167
+               C 224 167, 235 171, 244 166
+               C 251 162, 263 164, 266 173
+               C 269 179, 264 185, 254 187
+               L 245 190
+               L 245 218
+               L 232 218
+               L 232 202
+               L 186 202
+               L 186 218 Z" />
+      
+      <path d="M 244 166 C 243 159, 251 158, 252 165" />
+      
+      <path d="M 192 202 L 192 217 L 202 217" />
+      <path d="M 218 202 L 218 217 L 228 217" />
+    </g>
+  </g>
+
+  
+  <g id="sunlight-and-heat">
+    
+    <g filter="url(#hand-drawn-ink)">
+      
+      <line x1="142" y1="134" x2="342" y2="211" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+      <polygon points="354,216 335,217 341,201" fill="#e3a600" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+
+      
+      <line x1="366" y1="212" x2="476" y2="128" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+      <polygon points="487,120 478,138 467,124" fill="#e3a600" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      
+      <line x1="150" y1="114" x2="682" y2="233" stroke="#e3a600" stroke-width="6.5" stroke-linecap="round" />
+      <polygon points="696,236 676,240 680,224" fill="#e3a600" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)" stroke="#e0603a" stroke-width="4" stroke-linecap="round" fill="none">
+      
+      <path d="M 655 256 Q 675 247, 695 256 T 735 256 T 775 256 T 815 256" />
+      <path d="M 670 278 Q 690 269, 710 278 T 750 278 T 790 278 T 830 278" />
+      <path d="M 660 300 Q 680 291, 700 300 T 740 300 T 780 300 T 820 300" />
+      
+      <path d="M 745 215 Q 738 203, 745 191 T 745 169" stroke-width="3.5" />
+      <path d="M 780 218 Q 773 206, 780 194 T 780 172" stroke-width="3.5" />
+      <path d="M 815 215 Q 808 203, 815 191 T 815 169" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g id="upper-labels">
+    
+    <rect x="256" y="65" width="250" height="44" rx="22" ry="22" fill="#fffdf7" filter="url(#watercolor-fill)" />
+    <rect x="255" y="64" width="250" height="44" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="380" y="92" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      冰雪：反射大部分陽光
+    </text>
+
+    
+    <rect x="671" y="65" width="270" height="44" rx="22" ry="22" fill="#fffdf7" filter="url(#watercolor-fill)" />
+    <rect x="670" y="64" width="270" height="44" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="805" y="92" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      深色海水：吸收更多陽光
+    </text>
+  </g>
+
+  
+  <line x1="110" y1="341" x2="990" y2="341" stroke="#c8b9a3" stroke-width="2.5" stroke-dasharray="10 8" />
+
+  
+  <g id="feedback-loop">
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      
+      <path d="M 642 381 Q 775 390, 836 446" fill="none" stroke="#e0603a" stroke-width="5.5" stroke-linecap="round" />
+      <polygon points="845,455 825,449 838,435" fill="#e0603a" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+
+      
+      <path d="M 842 508 Q 795 568, 682 579" fill="none" stroke="#e0603a" stroke-width="5.5" stroke-linecap="round" />
+      <polygon points="670,580 687,569 689,588" fill="#e0603a" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+
+      
+      <path d="M 424 580 Q 305 568, 260 513" fill="none" stroke="#e0603a" stroke-width="5.5" stroke-linecap="round" />
+      <polygon points="252,503 271,511 256,523" fill="#e0603a" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+
+      
+      <path d="M 256 452 Q 315 390, 452 381" fill="none" stroke="#e0603a" stroke-width="5.5" stroke-linecap="round" />
+      <polygon points="464,380 447,391 446,372" fill="#e0603a" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="loop-center">
+      <rect x="454" y="454" width="196" height="56" rx="28" ry="28" fill="#f9d89c" filter="url(#watercolor-fill)" />
+      <rect x="452" y="452" width="196" height="56" rx="28" ry="28" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn-ink)" />
+      <text x="550" y="487" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">
+        正回饋迴圈
+      </text>
+    </g>
+
+    
+    <g id="station-1">
+      <rect x="467" y="360" width="170" height="44" rx="22" ry="22" fill="#fbd7c8" filter="url(#watercolor-fill)" />
+      <rect x="465" y="358" width="170" height="44" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+      <text x="550" y="386" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+        氣溫升高
+      </text>
+    </g>
+
+    
+    <g id="station-2">
+      <rect x="772" y="460" width="156" height="44" rx="22" ry="22" fill="#dceef8" filter="url(#watercolor-fill)" />
+      <rect x="770" y="458" width="156" height="44" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+      <text x="848" y="486" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+        冰融化
+      </text>
+    </g>
+
+    
+    <g id="station-3">
+      <rect x="432" y="560" width="240" height="44" rx="22" ry="22" fill="#cfe0f2" filter="url(#watercolor-fill)" />
+      <rect x="430" y="558" width="240" height="44" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+      <text x="550" y="586" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+        露出更多深色海水
+      </text>
+    </g>
+
+    
+    <g id="station-4">
+      <rect x="137" y="460" width="240" height="44" rx="22" ry="22" fill="#fce9b8" filter="url(#watercolor-fill)" />
+      <rect x="135" y="458" width="240" height="44" rx="22" ry="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-ink)" />
+      <text x="255" y="486" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+        吸收更多太陽能量
+      </text>
+    </g>
+  </g>
+</svg>

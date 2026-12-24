@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.22  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="3" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="fillTurb" />
+      <feDisplacementMap in="SourceGraphic" in2="fillTurb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 27px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .table-title {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .table-header {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .table-cell {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      fill: #4a3b2f;
+    }
+    .arrow-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .legend-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .axis-title-blue {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #1f5382;
+    }
+    .axis-title-green {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #246137;
+    }
+    .axis-title-x {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .tick-blue {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #1f5382;
+    }
+    .tick-green {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #246137;
+    }
+    .x-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .bar-val-blue {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #1f5382;
+    }
+    .bar-val-green {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #246137;
+    }
+    .callout-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" filter="url(#paper-texture)" />
+
+  
+  <rect x="16" y="16" width="1068" height="588" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+
+  
+  <text x="550" y="55" text-anchor="middle" class="title-text">從表格到統計圖：鱒魚的質量和長度</text>
+
+  
+  
+  <g id="trout-illustration">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 176 96 Q 194 74 216 94 Z" fill="#89a68b" />
+      <path d="M 244 103 Q 252 91 260 104 Z" fill="#89a68b" />
+      
+      <path d="M 188 139 Q 196 154 210 140 Z" fill="#d99b82" />
+      <path d="M 236 135 Q 245 149 256 133 Z" fill="#d99b82" />
+      
+      <path d="M 272 118 L 306 96 Q 298 119 306 142 L 272 124 Z" fill="#89a68b" />
+      
+      <path d="M 92 121 C 122 142, 212 146, 274 123 L 274 117 C 212 117, 122 117, 92 121 Z" fill="#f3e7cf" />
+      
+      <path d="M 92 121 C 124 91, 214 91, 274 117 L 274 122 C 214 122, 124 122, 92 121 Z" fill="#95b094" />
+      
+      <path d="M 124 120 C 166 116, 224 117, 268 120 C 224 124, 166 124, 124 120 Z" fill="#e59789" />
+      
+      <path d="M 142 127 Q 154 146 168 131 Z" fill="#d99b82" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 92 121 C 124 91, 214 91, 274 117 L 306 96 Q 298 119 306 142 L 274 123 C 212 146, 122 142, 92 121 Z" stroke-width="3.2" />
+      
+      <path d="M 176 96 Q 194 74 216 94" stroke-width="2.8" />
+      
+      <path d="M 244 103 Q 252 91 260 104" stroke-width="2.5" />
+      
+      <path d="M 142 127 Q 154 146 168 131" stroke-width="2.6" />
+      
+      <path d="M 188 139 Q 196 154 210 140" stroke-width="2.5" />
+      
+      <path d="M 236 135 Q 245 149 256 133" stroke-width="2.5" />
+      
+      <path d="M 134 103 Q 144 120 133 135" stroke-width="2.6" />
+      <path d="M 93 122 Q 103 124 111 122" stroke-width="2.4" />
+    </g>
+
+    
+    <circle cx="113" cy="113" r="4.2" fill="#4a3b2f" />
+    <circle cx="111.7" cy="111.7" r="1.4" fill="#fbf5e8" />
+    <circle cx="156" cy="107" r="2" fill="#4a3b2f" />
+    <circle cx="172" cy="105" r="2.2" fill="#4a3b2f" />
+    <circle cx="192" cy="106" r="2" fill="#4a3b2f" />
+    <circle cx="212" cy="107" r="2.1" fill="#4a3b2f" />
+    <circle cx="232" cy="109" r="1.9" fill="#4a3b2f" />
+    <circle cx="252" cy="112" r="1.8" fill="#4a3b2f" />
+  </g>
+
+  
+  <g id="trout-table">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <rect x="38" y="172" width="324" height="46" rx="10" fill="#ead0a0" />
+      
+      <rect x="38" y="218" width="324" height="60" fill="#f3e1be" />
+      
+      <rect x="38" y="278" width="324" height="53" fill="#fffdf8" />
+      <rect x="38" y="331" width="324" height="53" fill="#f8eedc" />
+      <rect x="38" y="384" width="324" height="53" fill="#fffdf8" />
+      <rect x="38" y="437" width="324" height="53" fill="#f8eedc" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f">
+      <rect x="38" y="172" width="324" height="318" rx="12" stroke-width="3.5" />
+      
+      <line x1="38" y1="218" x2="362" y2="218" stroke-width="3" />
+      <line x1="38" y1="278" x2="362" y2="278" stroke-width="3" />
+      <line x1="38" y1="331" x2="362" y2="331" stroke-width="2.2" />
+      <line x1="38" y1="384" x2="362" y2="384" stroke-width="2.2" />
+      <line x1="38" y1="437" x2="362" y2="437" stroke-width="2.2" />
+      
+      <line x1="118" y1="218" x2="118" y2="490" stroke-width="2.6" />
+      <line x1="240" y1="218" x2="240" y2="490" stroke-width="2.6" />
+    </g>
+
+    
+    <text x="200" y="203" text-anchor="middle" class="table-title">鱒魚標本</text>
+
+    
+    <text x="78" y="254" text-anchor="middle" class="table-header">鱒魚</text>
+    <text x="179" y="244" text-anchor="middle" class="table-header">質量</text>
+    <text x="179" y="266" text-anchor="middle" class="table-header">（公斤）</text>
+    <text x="301" y="244" text-anchor="middle" class="table-header">長度</text>
+    <text x="301" y="266" text-anchor="middle" class="table-header">（公分）</text>
+
+    
+    <text x="78" y="312" text-anchor="middle" class="table-cell">1</text>
+    <text x="179" y="312" text-anchor="middle" class="table-cell">5.5</text>
+    <text x="301" y="312" text-anchor="middle" class="table-cell">90</text>
+
+    
+    <text x="78" y="365" text-anchor="middle" class="table-cell">2</text>
+    <text x="179" y="365" text-anchor="middle" class="table-cell">4.6</text>
+    <text x="301" y="365" text-anchor="middle" class="table-cell">82</text>
+
+    
+    <text x="78" y="418" text-anchor="middle" class="table-cell">3</text>
+    <text x="179" y="418" text-anchor="middle" class="table-cell">4.5</text>
+    <text x="301" y="418" text-anchor="middle" class="table-cell">80</text>
+
+    
+    <text x="78" y="471" text-anchor="middle" class="table-cell">4</text>
+    <text x="179" y="471" text-anchor="middle" class="table-cell">5.8</text>
+    <text x="301" y="471" text-anchor="middle" class="table-cell">95</text>
+  </g>
+
+  
+  <g id="takeaway-box">
+    <rect x="38" y="518" width="415" height="58" rx="14" fill="#e5efe0" filter="url(#crayon-fill)" />
+    <rect x="38" y="518" width="415" height="58" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    <text x="245" y="554" text-anchor="middle" class="callout-text">小發現：越長的鱒魚，通常越重！</text>
+  </g>
+
+  
+  <g id="middle-arrow">
+    <polygon points="374,304 438,304 438,286 470,335 438,384 438,366 374,366" fill="#f5cb77" filter="url(#crayon-fill)" />
+    <polygon points="374,304 438,304 438,286 470,335 438,384 438,366 374,366" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <text x="411" y="330" text-anchor="middle" class="arrow-text">畫成</text>
+    <text x="411" y="352" text-anchor="middle" class="arrow-text">統計圖</text>
+  </g>
+
+  
+  
+  <g id="chart-legend">
+    <rect x="575" y="84" width="380" height="44" rx="12" fill="#fffdf8" filter="url(#crayon-fill)" />
+    <rect x="575" y="84" width="380" height="44" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+    
+    <rect x="602" y="96" width="20" height="20" rx="3" fill="#5a9bd4" stroke="#1f5382" stroke-width="1.8" />
+    <text x="630" y="112" class="legend-text">質量（公斤）</text>
+    
+    <rect x="782" y="96" width="20" height="20" rx="3" fill="#68b06c" stroke="#246137" stroke-width="1.8" />
+    <text x="810" y="112" class="legend-text">長度（公分）</text>
+  </g>
+
+  
+  <g id="double-bar-chart">
+    
+    <rect x="555" y="175" width="420" height="300" fill="#fffdf9" />
+
+    
+    <text x="555" y="150" text-anchor="middle" class="axis-title-blue">質量（公斤）</text>
+    <text x="975" y="150" text-anchor="middle" class="axis-title-green">長度（公分）</text>
+
+    
+    <line x1="555" y1="175" x2="975" y2="175" stroke="#e2d7c5" stroke-width="1.2" />
+    <line x1="555" y1="225" x2="975" y2="225" stroke="#e2d7c5" stroke-width="1.2" />
+    <line x1="555" y1="275" x2="975" y2="275" stroke="#e2d7c5" stroke-width="1.2" />
+    <line x1="555" y1="325" x2="975" y2="325" stroke="#e2d7c5" stroke-width="1.2" />
+    <line x1="555" y1="375" x2="975" y2="375" stroke="#e2d7c5" stroke-width="1.2" />
+    <line x1="555" y1="425" x2="975" y2="425" stroke="#e2d7c5" stroke-width="1.2" />
+
+    
+    <line x1="548" y1="175" x2="555" y2="175" stroke="#1f5382" stroke-width="2" />
+    <text x="542" y="175" dy="0.35em" text-anchor="end" class="tick-blue">6</text>
+
+    <line x1="548" y1="225" x2="555" y2="225" stroke="#1f5382" stroke-width="2" />
+    <text x="542" y="225" dy="0.35em" text-anchor="end" class="tick-blue">5</text>
+
+    <line x1="548" y1="275" x2="555" y2="275" stroke="#1f5382" stroke-width="2" />
+    <text x="542" y="275" dy="0.35em" text-anchor="end" class="tick-blue">4</text>
+
+    <line x1="548" y1="325" x2="555" y2="325" stroke="#1f5382" stroke-width="2" />
+    <text x="542" y="325" dy="0.35em" text-anchor="end" class="tick-blue">3</text>
+
+    <line x1="548" y1="375" x2="555" y2="375" stroke="#1f5382" stroke-width="2" />
+    <text x="542" y="375" dy="0.35em" text-anchor="end" class="tick-blue">2</text>
+
+    <line x1="548" y1="425" x2="555" y2="425" stroke="#1f5382" stroke-width="2" />
+    <text x="542" y="425" dy="0.35em" text-anchor="end" class="tick-blue">1</text>
+
+    <line x1="548" y1="475" x2="555" y2="475" stroke="#1f5382" stroke-width="2" />
+    <text x="542" y="475" dy="0.35em" text-anchor="end" class="tick-blue">0</text>
+
+    
+    <line x1="975" y1="175" x2="982" y2="175" stroke="#246137" stroke-width="2" />
+    <text x="988" y="175" dy="0.35em" text-anchor="start" class="tick-green">100</text>
+
+    <line x1="975" y1="235" x2="982" y2="235" stroke="#246137" stroke-width="2" />
+    <text x="988" y="235" dy="0.35em" text-anchor="start" class="tick-green">80</text>
+
+    <line x1="975" y1="295" x2="982" y2="295" stroke="#246137" stroke-width="2" />
+    <text x="988" y="295" dy="0.35em" text-anchor="start" class="tick-green">60</text>
+
+    <line x1="975" y1="355" x2="982" y2="355" stroke="#246137" stroke-width="2" />
+    <text x="988" y="355" dy="0.35em" text-anchor="start" class="tick-green">40</text>
+
+    <line x1="975" y1="415" x2="982" y2="415" stroke="#246137" stroke-width="2" />
+    <text x="988" y="415" dy="0.35em" text-anchor="start" class="tick-green">20</text>
+
+    <line x1="975" y1="475" x2="982" y2="475" stroke="#246137" stroke-width="2" />
+    <text x="988" y="475" dy="0.35em" text-anchor="start" class="tick-green">0</text>
+
+    
+    
+    <rect x="569.5" y="200" width="36" height="275" fill="#5a9bd4" stroke="#1f5382" stroke-width="1.8" />
+    <text x="587.5" y="192" text-anchor="middle" class="bar-val-blue">5.5</text>
+
+    <rect x="609.5" y="205" width="36" height="270" fill="#68b06c" stroke="#246137" stroke-width="1.8" />
+    <text x="627.5" y="197" text-anchor="middle" class="bar-val-green">90</text>
+
+    
+    <rect x="674.5" y="245" width="36" height="230" fill="#5a9bd4" stroke="#1f5382" stroke-width="1.8" />
+    <text x="692.5" y="237" text-anchor="middle" class="bar-val-blue">4.6</text>
+
+    <rect x="714.5" y="229" width="36" height="246" fill="#68b06c" stroke="#246137" stroke-width="1.8" />
+    <text x="732.5" y="221" text-anchor="middle" class="bar-val-green">82</text>
+
+    
+    <rect x="779.5" y="250" width="36" height="225" fill="#5a9bd4" stroke="#1f5382" stroke-width="1.8" />
+    <text x="797.5" y="242" text-anchor="middle" class="bar-val-blue">4.5</text>
+
+    <rect x="819.5" y="235" width="36" height="240" fill="#68b06c" stroke="#246137" stroke-width="1.8" />
+    <text x="837.5" y="227" text-anchor="middle" class="bar-val-green">80</text>
+
+    
+    <rect x="884.5" y="185" width="36" height="290" fill="#5a9bd4" stroke="#1f5382" stroke-width="1.8" />
+    <text x="902.5" y="177" text-anchor="middle" class="bar-val-blue">5.8</text>
+
+    <rect x="924.5" y="190" width="36" height="285" fill="#68b06c" stroke="#246137" stroke-width="1.8" />
+    <text x="942.5" y="182" text-anchor="middle" class="bar-val-green">95</text>
+
+    
+    <line x1="555" y1="168" x2="555" y2="475" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="975" y1="168" x2="975" y2="475" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="555" y1="475" x2="975" y2="475" stroke="#4a3b2f" stroke-width="2.6" />
+
+    
+    <text x="607.5" y="502" text-anchor="middle" class="x-label">鱒魚 1</text>
+    <text x="712.5" y="502" text-anchor="middle" class="x-label">鱒魚 2</text>
+    <text x="817.5" y="502" text-anchor="middle" class="x-label">鱒魚 3</text>
+    <text x="922.5" y="502" text-anchor="middle" class="x-label">鱒魚 4</text>
+
+    
+    <text x="625" y="554" text-anchor="middle" class="axis-title-x">鱒魚標本</text>
+  </g>
+
+  
+  <g id="bottom-right-callout">
+    <rect x="748" y="520" width="292" height="54" rx="14" fill="#fbe2cf" filter="url(#crayon-fill)" />
+    <rect x="748" y="520" width="292" height="54" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <text x="894" y="554" text-anchor="middle" class="callout-text">4 號最長，也最重！</text>
+  </g>
+</svg>

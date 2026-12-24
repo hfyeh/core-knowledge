@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.78  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 0.065 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="7" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="5" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <rect x="16" y="16" width="1068" height="568" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-drawn)" />
+
+  
+  <text x="550" y="55" text-anchor="middle" font-size="28" font-weight="800" fill="#4a3b2f" letter-spacing="1">折線圖：越高的風力發電機，功率越大</text>
+
+  
+  <rect x="307" y="74" width="490" height="36" rx="14" fill="#f5e3b8" filter="url(#crayon-fill)" />
+  <rect x="305" y="72" width="490" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+  <text x="550" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#4a3b2f">高度（原因）增加，功率（結果）也跟著增加</text>
+
+  
+  <g id="line-chart">
+    
+    <rect x="175" y="150" width="530" height="320" fill="#fffdf8" opacity="0.65" />
+
+    
+    <g stroke="#dfd3be" stroke-width="1.5">
+      <line x1="175" y1="430" x2="705" y2="430" />
+      <line x1="175" y1="390" x2="705" y2="390" />
+      <line x1="175" y1="350" x2="705" y2="350" />
+      <line x1="175" y1="310" x2="705" y2="310" />
+      <line x1="175" y1="270" x2="705" y2="270" />
+      <line x1="175" y1="230" x2="705" y2="230" />
+      <line x1="175" y1="190" x2="705" y2="190" />
+      <line x1="175" y1="150" x2="705" y2="150" />
+    </g>
+
+    
+    <g stroke="#dfd3be" stroke-width="1.5">
+      <line x1="235" y1="150" x2="235" y2="470" />
+      <line x1="345" y1="150" x2="345" y2="470" />
+      <line x1="455" y1="150" x2="455" y2="470" />
+      <line x1="565" y1="150" x2="565" y2="470" />
+      <line x1="675" y1="150" x2="675" y2="470" />
+    </g>
+
+    
+    <line x1="175" y1="470" x2="175" y2="136" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <polygon points="175,130 169,142 181,142" fill="#4a3b2f" />
+
+    <line x1="175" y1="470" x2="718" y2="470" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <polygon points="724,470 712,464 712,476" fill="#4a3b2f" />
+
+    
+    <rect x="198" y="464" width="12" height="12" fill="#fbf5e8" />
+    <line x1="197" y1="477" x2="203" y2="463" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="204" y1="477" x2="210" y2="463" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="2.5">
+      <line x1="168" y1="470" x2="175" y2="470" />
+      <line x1="168" y1="430" x2="175" y2="430" />
+      <line x1="168" y1="390" x2="175" y2="390" />
+      <line x1="168" y1="350" x2="175" y2="350" />
+      <line x1="168" y1="310" x2="175" y2="310" />
+      <line x1="168" y1="270" x2="175" y2="270" />
+      <line x1="168" y1="230" x2="175" y2="230" />
+      <line x1="168" y1="190" x2="175" y2="190" />
+      <line x1="168" y1="150" x2="175" y2="150" />
+    </g>
+
+    <g text-anchor="end" font-size="18" font-weight="700" fill="#4a3b2f">
+      <text x="162" y="476">0</text>
+      <text x="162" y="436">2</text>
+      <text x="162" y="396">4</text>
+      <text x="162" y="356">6</text>
+      <text x="162" y="316">8</text>
+      <text x="162" y="276">10</text>
+      <text x="162" y="236">12</text>
+      <text x="162" y="196">14</text>
+      <text x="162" y="156">16</text>
+    </g>
+
+    
+    <g stroke="#4a3b2f" stroke-width="2.5">
+      <line x1="235" y1="470" x2="235" y2="477" />
+      <line x1="345" y1="470" x2="345" y2="477" />
+      <line x1="455" y1="470" x2="455" y2="477" />
+      <line x1="565" y1="470" x2="565" y2="477" />
+      <line x1="675" y1="470" x2="675" y2="477" />
+    </g>
+
+    <g text-anchor="middle" font-size="18" font-weight="700" fill="#4a3b2f">
+      <text x="235" y="497">250</text>
+      <text x="345" y="497">300</text>
+      <text x="455" y="497">350</text>
+      <text x="565" y="497">400</text>
+      <text x="675" y="497">450</text>
+    </g>
+
+    
+    <line x1="675" y1="470" x2="675" y2="190" stroke="#d95338" stroke-width="3" stroke-dasharray="8 6" />
+    <line x1="675" y1="190" x2="175" y2="190" stroke="#d95338" stroke-width="3" stroke-dasharray="8 6" />
+    
+    <polyline points="668,336 675,323 682,336" fill="none" stroke="#d95338" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <polyline points="432,183 419,190 432,197" fill="none" stroke="#d95338" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="175" y1="270" x2="565" y2="270" stroke="#2b7a78" stroke-width="3" stroke-dasharray="8 6" />
+    <line x1="565" y1="270" x2="565" y2="470" stroke="#2b7a78" stroke-width="3" stroke-dasharray="8 6" />
+    
+    <polyline points="354,263 367,270 354,277" fill="none" stroke="#2b7a78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <polyline points="558,364 565,377 572,364" fill="none" stroke="#2b7a78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 235 410
+             C 271.7 396.7, 308.3 385.0, 345 370
+             C 381.7 355.0, 418.3 336.7, 455 320
+             C 491.7 303.3, 528.3 291.7, 565 270
+             C 601.7 248.3, 638.3 216.7, 675 190" fill="none" stroke="#e06d53" stroke-width="5" stroke-linecap="round" />
+
+    
+    
+    <circle cx="235" cy="410" r="6.5" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <circle cx="345" cy="370" r="6.5" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <circle cx="455" cy="320" r="6.5" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <circle cx="565" cy="270" r="8" fill="#2b7a78" stroke="#fffdf8" stroke-width="2.5" />
+    <circle cx="565" cy="270" r="10.5" fill="none" stroke="#2b7a78" stroke-width="2" />
+    
+    <circle cx="675" cy="190" r="8" fill="#d95338" stroke="#fffdf8" stroke-width="2.5" />
+    <circle cx="675" cy="190" r="10.5" fill="none" stroke="#d95338" stroke-width="2" />
+  </g>
+
+  
+  
+  <line x1="355" y1="171" x2="355" y2="190" stroke="#d95338" stroke-width="2.5" />
+  <circle cx="355" cy="190" r="3.5" fill="#d95338" />
+  <rect x="214" y="133" width="286" height="38" rx="13" fill="#fde4dc" filter="url(#crayon-fill)" />
+  <rect x="212" y="131" width="286" height="38" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+  <text x="355" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">450 英尺 → 14 百萬瓦（MW）</text>
+
+  
+  <line x1="510" y1="232" x2="554" y2="262" stroke="#2b7a78" stroke-width="2.5" />
+  <rect x="200" y="213" width="312" height="38" rx="13" fill="#d8efed" filter="url(#crayon-fill)" />
+  <rect x="198" y="211" width="312" height="38" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+  <text x="354" y="236" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3b2f">10 百萬瓦（MW）需要約 400 英尺</text>
+
+  
+  
+  <rect x="28" y="248" width="110" height="36" rx="12" fill="#d4e9d7" filter="url(#crayon-fill)" />
+  <rect x="26" y="246" width="110" height="36" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+  <text x="81" y="270" text-anchor="middle" font-size="18" font-weight="800" fill="#4a3b2f">結果：功率</text>
+
+  <text x="81" y="311" text-anchor="middle" font-size="19" font-weight="700" fill="#4a3b2f">功率</text>
+  <text x="81" y="335" text-anchor="middle" font-size="15" font-weight="700" fill="#5c4938">（百萬瓦，MW）</text>
+
+  
+  <text x="455" y="526" text-anchor="middle" font-size="19" font-weight="700" fill="#4a3b2f">高度（英尺）</text>
+
+  <rect x="387" y="538" width="140" height="36" rx="12" fill="#f7dba3" filter="url(#crayon-fill)" />
+  <rect x="385" y="536" width="140" height="36" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+  <text x="455" y="560" text-anchor="middle" font-size="18" font-weight="800" fill="#4a3b2f">原因：高度</text>
+
+  
+  <g id="wind-turbine-illustration">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <polygon points="834,515 900,515 894,497 840,497" fill="#c9bfa9" />
+      
+      <polygon points="852,497 882,497 873,262 861,262" fill="#f2ece1" />
+      
+      <polygon points="860,312 874,312 873,294 861,294" fill="#e06d53" />
+      
+      <rect x="846" y="246" width="46" height="22" rx="9" fill="#b7d3e2" />
+      
+      <path d="M 867,256 C 858,215 859,165 867,134 C 875,165 876,215 867,256 Z" fill="#e6f1f6" />
+      <path d="M 867,256 C 906,269 949,295 972,318 C 941,309 898,284 867,256 Z" fill="#e6f1f6" />
+      <path d="M 867,256 C 836,284 793,309 762,318 C 785,295 828,269 867,256 Z" fill="#e6f1f6" />
+      
+      <circle cx="867" cy="257" r="11" fill="#e06d53" />
+    </g>
+
+    
+    <g fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)">
+      
+      <polygon points="832,513 898,513 892,495 838,495" stroke-width="4" />
+      
+      <polygon points="850,495 880,495 871,262 859,262" stroke-width="4" />
+      
+      <rect x="844" y="244" width="46" height="22" rx="9" stroke-width="3.8" />
+      
+      <path d="M 865,255 C 856,214 857,164 865,132 C 873,164 874,214 865,255 Z" stroke-width="3.5" />
+      <path d="M 865,255 C 904,268 947,294 970,317 C 939,308 896,283 865,255 Z" stroke-width="3.5" />
+      <path d="M 865,255 C 834,283 791,308 760,317 C 783,294 826,268 865,255 Z" stroke-width="3.5" />
+      
+      <circle cx="865" cy="255" r="10.5" fill="#e06d53" stroke-width="3.8" />
+    </g>
+
+    
+    
+    <polygon points="1017,222 987,278 1004,278 1004,474 1030,474 1030,278 1047,278" fill="#f6bd60" filter="url(#crayon-fill)" />
+    
+    <polygon points="1015,220 985,276 1002,276 1002,472 1028,472 1028,276 1045,276" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <text x="1015" y="507" text-anchor="middle" font-size="18" font-weight="800" fill="#4a3b2f">高度越高</text>
+    <text x="1015" y="534" text-anchor="middle" font-size="18" font-weight="800" fill="#d95338">功率越大</text>
+  </g>
+</svg>

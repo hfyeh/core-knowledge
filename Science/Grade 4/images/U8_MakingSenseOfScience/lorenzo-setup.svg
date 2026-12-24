@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="handDrawnLine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="14" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayonFill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="29" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="2.2" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+      <feComposite in="displaced" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paperTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.82
+        0 0 0 0 0.76
+        0 0 0 0 0.65
+        0 0 0 0.055 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <clipPath id="zoomClip">
+      <circle cx="915" cy="365" r="142" />
+    </clipPath>
+
+    
+    <linearGradient id="blueBeam" x1="1" y1="0.3" x2="0" y2="0.7">
+      <stop offset="0%" stop-color="#6ba8e5" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#6ba8e5" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="greenBeam" x1="1" y1="0.3" x2="0" y2="0.7">
+      <stop offset="0%" stop-color="#7bc98a" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#7bc98a" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="redBeam" x1="1" y1="0.3" x2="0" y2="0.7">
+      <stop offset="0%" stop-color="#ea766a" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#ea766a" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="whiteBeam" x1="1" y1="0.3" x2="0" y2="0.7">
+      <stop offset="0%" stop-color="#f7dc79" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#f7dc79" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" filter="url(#paperTexture)" />
+
+  
+  <g id="titleSection">
+    <rect x="34" y="20" width="668" height="60" rx="22" fill="#f3e6cc" filter="url(#crayonFill)" />
+    <rect x="34" y="20" width="668" height="60" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+    <text x="368" y="58" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="27" font-weight="800" fill="#4a3b2f" text-anchor="middle" letter-spacing="1">
+      羅倫佐的實驗：光的顏色和莖的彎曲
+    </text>
+  </g>
+
+  
+  <g id="sideLightLabel">
+    <rect x="520" y="102" width="210" height="44" rx="18" fill="#fff3d6" filter="url(#crayonFill)" />
+    <rect x="520" y="102" width="210" height="44" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+    <text x="625" y="130" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      燈從側面照
+    </text>
+    
+    <path d="M 655 150 Q 668 175 688 192" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <path d="M 678 193 L 690 194 L 688 182" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+  </g>
+
+  
+
+  
+  <g id="setupBlue">
+    
+    <polygon points="154,235 36,275 36,395 154,272" fill="url(#blueBeam)" />
+
+    
+    <path d="M 43 398 L 123 398 L 114 484 L 52 484 Z" fill="#cf7f58" filter="url(#crayonFill)" />
+    <rect x="37" y="382" width="92" height="18" rx="5" fill="#d98c66" filter="url(#crayonFill)" />
+    
+    <path d="M 42 384 Q 83 374 124 384 Z" fill="#7c5a43" filter="url(#crayonFill)" />
+
+    
+    <path d="M 43 398 L 123 398 L 114 484 L 52 484 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <rect x="37" y="382" width="92" height="18" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#handDrawnLine)" />
+    <path d="M 42 383 Q 83 373 124 383" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+
+    
+    
+    <path d="M 60 381 Q 63 342 96 318" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="92" cy="312" rx="9" ry="5" transform="rotate(-32 92 312)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="103" cy="322" rx="9" ry="5" transform="rotate(24 103 322)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 81 381 Q 85 338 122 310" fill="none" stroke="#5c9b4e" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="118" cy="304" rx="10" ry="5.5" transform="rotate(-35 118 304)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="129" cy="315" rx="10" ry="5.5" transform="rotate(20 129 315)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 102 381 Q 107 346 138 324" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="134" cy="318" rx="9" ry="5" transform="rotate(-30 134 318)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="144" cy="329" rx="9" ry="5" transform="rotate(25 144 329)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    
+    <path d="M 152 484 L 184 484 L 179 470 L 157 470 Z" fill="#8b857c" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <path d="M 168 470 L 168 258 Q 168 242 156 244" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    
+    <circle cx="148" cy="256" r="13" fill="#5da4ea" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    
+    <path d="M 164 232 L 143 238 L 154 274 L 172 258 Z" fill="#4f8cc9" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+
+    
+    <rect x="52" y="170" width="76" height="36" rx="14" fill="#dcebfa" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="90" y="195" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#2c5c8f" text-anchor="middle">藍光</text>
+  </g>
+
+  
+  <g id="setupGreen">
+    
+    <polygon points="334,235 216,275 216,395 334,272" fill="url(#greenBeam)" />
+
+    
+    <path d="M 223 398 L 303 398 L 294 484 L 232 484 Z" fill="#cf7f58" filter="url(#crayonFill)" />
+    <rect x="217" y="382" width="92" height="18" rx="5" fill="#d98c66" filter="url(#crayonFill)" />
+    <path d="M 222 384 Q 263 374 304 384 Z" fill="#7c5a43" filter="url(#crayonFill)" />
+
+    
+    <path d="M 223 398 L 303 398 L 294 484 L 232 484 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <rect x="217" y="382" width="92" height="18" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#handDrawnLine)" />
+    <path d="M 222 383 Q 263 373 304 383" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+
+    
+    
+    <path d="M 240 381 Q 241 344 246 306" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="238" cy="303" rx="9" ry="5" transform="rotate(-25 238 303)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="255" cy="305" rx="9" ry="5" transform="rotate(20 255 305)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 262 381 Q 263 340 269 298" fill="none" stroke="#5c9b4e" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="261" cy="295" rx="10" ry="5.5" transform="rotate(-25 261 295)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="278" cy="297" rx="10" ry="5.5" transform="rotate(20 278 297)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 284 381 Q 285 345 290 309" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="282" cy="306" rx="9" ry="5" transform="rotate(-25 282 306)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="299" cy="308" rx="9" ry="5" transform="rotate(20 299 308)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 332 484 L 364 484 L 359 470 L 337 470 Z" fill="#8b857c" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <path d="M 348 470 L 348 258 Q 348 242 336 244" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <circle cx="328" cy="256" r="13" fill="#6cc47c" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <path d="M 344 232 L 323 238 L 334 274 L 352 258 Z" fill="#5aa868" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+
+    
+    <rect x="232" y="170" width="76" height="36" rx="14" fill="#dff5e3" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="270" y="195" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#2d6e39" text-anchor="middle">綠光</text>
+  </g>
+
+  
+  <g id="setupRed">
+    
+    <polygon points="514,235 396,275 396,395 514,272" fill="url(#redBeam)" />
+
+    
+    <path d="M 403 398 L 483 398 L 474 484 L 412 484 Z" fill="#cf7f58" filter="url(#crayonFill)" />
+    <rect x="397" y="382" width="92" height="18" rx="5" fill="#d98c66" filter="url(#crayonFill)" />
+    <path d="M 402 384 Q 443 374 484 384 Z" fill="#7c5a43" filter="url(#crayonFill)" />
+
+    
+    <path d="M 403 398 L 483 398 L 474 484 L 412 484 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <rect x="397" y="382" width="92" height="18" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#handDrawnLine)" />
+    <path d="M 402 383 Q 443 373 484 383" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+
+    
+    
+    <path d="M 420 381 Q 424 343 455 320" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="451" cy="314" rx="9" ry="5" transform="rotate(-32 451 314)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="462" cy="324" rx="9" ry="5" transform="rotate(24 462 324)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 441 381 Q 446 339 481 312" fill="none" stroke="#5c9b4e" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="477" cy="306" rx="10" ry="5.5" transform="rotate(-35 477 306)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="488" cy="317" rx="10" ry="5.5" transform="rotate(20 488 317)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 462 381 Q 468 347 497 325" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="493" cy="319" rx="9" ry="5" transform="rotate(-30 493 319)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="503" cy="330" rx="9" ry="5" transform="rotate(25 503 330)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 512 484 L 544 484 L 539 470 L 517 470 Z" fill="#8b857c" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <path d="M 528 470 L 528 258 Q 528 242 516 244" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <circle cx="508" cy="256" r="13" fill="#e86f64" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <path d="M 524 232 L 503 238 L 514 274 L 532 258 Z" fill="#cf5a4f" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+
+    
+    <rect x="412" y="170" width="76" height="36" rx="14" fill="#fce1de" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="450" y="195" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#9e3329" text-anchor="middle">紅光</text>
+  </g>
+
+  
+  <g id="setupWhite">
+    
+    <polygon points="694,235 576,275 576,395 694,272" fill="url(#whiteBeam)" />
+
+    
+    <path d="M 583 398 L 663 398 L 654 484 L 592 484 Z" fill="#cf7f58" filter="url(#crayonFill)" />
+    <rect x="577" y="382" width="92" height="18" rx="5" fill="#d98c66" filter="url(#crayonFill)" />
+    <path d="M 582 384 Q 623 374 664 384 Z" fill="#7c5a43" filter="url(#crayonFill)" />
+
+    
+    <path d="M 583 398 L 663 398 L 654 484 L 592 484 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <rect x="577" y="382" width="92" height="18" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#handDrawnLine)" />
+    <path d="M 582 383 Q 623 373 664 383" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+
+    
+    
+    <path d="M 600 381 Q 604 343 635 320" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="631" cy="314" rx="9" ry="5" transform="rotate(-32 631 314)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="642" cy="324" rx="9" ry="5" transform="rotate(24 642 324)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 621 381 Q 626 339 661 312" fill="none" stroke="#5c9b4e" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="657" cy="306" rx="10" ry="5.5" transform="rotate(-35 657 306)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="668" cy="317" rx="10" ry="5.5" transform="rotate(20 668 317)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 642 381 Q 648 347 677 325" fill="none" stroke="#5c9b4e" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <ellipse cx="673" cy="319" rx="9" ry="5" transform="rotate(-30 673 319)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+    <ellipse cx="683" cy="330" rx="9" ry="5" transform="rotate(25 683 330)" fill="#78b866" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 692 484 L 724 484 L 719 470 L 697 470 Z" fill="#8b857c" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <path d="M 708 470 L 708 258 Q 708 242 696 244" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <circle cx="688" cy="256" r="13" fill="#fff3b0" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <path d="M 704 232 L 683 238 L 694 274 L 712 258 Z" fill="#e6b84c" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+
+    
+    <rect x="556" y="170" width="150" height="36" rx="14" fill="#fff7d6" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+    <text x="631" y="195" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f" text-anchor="middle">白光（控制組）</text>
+  </g>
+
+  
+  <g id="controlVariableLabel">
+    
+    <path d="M 55 504 L 55 516 L 650 516 L 650 504" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+    <path d="M 352 516 L 352 532" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#handDrawnLine)" />
+
+    <rect x="202" y="534" width="300" height="48" rx="20" fill="#f3e6cc" filter="url(#crayonFill)" />
+    <rect x="202" y="534" width="300" height="48" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#handDrawnLine)" />
+    <text x="352" y="565" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      四盆一樣的土和花盆
+    </text>
+  </g>
+
+  
+  <g id="zoomSection">
+    
+    <rect x="780" y="138" width="270" height="48" rx="20" fill="#f3e6cc" filter="url(#crayonFill)" />
+    <rect x="780" y="138" width="270" height="48" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#handDrawnLine)" />
+    <text x="915" y="169" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f" text-anchor="middle">
+      測量：莖彎了幾度
+    </text>
+
+    
+    <line x1="676" y1="316" x2="774" y2="338" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <circle cx="664" cy="314" r="18" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="5 4" filter="url(#handDrawnLine)" />
+
+    
+    <path d="M 1016 466 L 1068 518" stroke="#8a6345" stroke-width="18" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <path d="M 1016 466 L 1068 518" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#handDrawnLine)" />
+
+    
+    <circle cx="915" cy="365" r="144" fill="#fffdf7" />
+
+    
+    <g clip-path="url(#zoomClip)">
+      
+      <polygon points="1065,245 900,320 900,455 1065,360" fill="url(#whiteBeam)" />
+      
+      <circle cx="1048" cy="295" r="18" fill="#ffe785" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+      <path d="M 1020 308 L 994 320" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#handDrawnLine)" />
+      <path d="M 1002 311 L 993 320 L 1005 322" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+
+      
+      <path d="M 760 458 Q 880 444 1070 462 L 1070 520 L 760 520 Z" fill="#8b654b" filter="url(#crayonFill)" />
+      <path d="M 760 458 Q 880 444 1070 462" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+
+      
+      <g id="protractor">
+        
+        <path d="M 852 430 L 852 292 A 138 138 0 0 1 990 430 Z" fill="#cde6f5" fill-opacity="0.62" stroke="#4a3b2f" stroke-width="2.8" filter="url(#handDrawnLine)" />
+        
+        <path d="M 852 332 A 98 98 0 0 1 950 430" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-opacity="0.65" filter="url(#handDrawnLine)" />
+
+        
+        
+        <line x1="852" y1="292" x2="852" y2="306" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <line x1="887.7" y1="296.7" x2="884.1" y2="310.2" stroke="#4a3b2f" stroke-width="2" />
+        
+        <line x1="921.0" y1="310.5" x2="914.0" y2="322.6" stroke="#4a3b2f" stroke-width="2.2" />
+        
+        <line x1="949.6" y1="332.4" x2="939.7" y2="342.3" stroke="#4a3b2f" stroke-width="2.5" />
+        
+        <line x1="971.5" y1="361.0" x2="959.4" y2="368.0" stroke="#4a3b2f" stroke-width="2.2" />
+        
+        <line x1="985.3" y1="394.3" x2="971.8" y2="397.9" stroke="#4a3b2f" stroke-width="2" />
+        
+        <line x1="990" y1="430" x2="976" y2="430" stroke="#4a3b2f" stroke-width="2.5" />
+
+        
+        <text x="844" y="286" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13" font-weight="700" fill="#4a3b2f" text-anchor="middle">0°</text>
+        <text x="958" y="325" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13" font-weight="700" fill="#4a3b2f" text-anchor="start">45°</text>
+        <text x="996" y="426" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13" font-weight="700" fill="#4a3b2f" text-anchor="start">90°</text>
+      </g>
+
+      
+      <line x1="852" y1="452" x2="852" y2="262" stroke="#4a3b2f" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" />
+
+      
+      <path d="M 852 430 L 852 346 A 84 84 0 0 1 908 367 Z" fill="#f4a259" fill-opacity="0.45" />
+      <path d="M 852 346 A 84 84 0 0 1 908 367" fill="none" stroke="#c84b31" stroke-width="3.5" stroke-linecap="round" />
+      
+      <path d="M 900 368 L 909 368 L 906 359" fill="none" stroke="#c84b31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 852 454 L 852 430 Q 868 395 942 332" fill="none" stroke="#4c8c3f" stroke-width="7.5" stroke-linecap="round" filter="url(#handDrawnLine)" />
+      
+      <ellipse cx="934" cy="321" rx="18" ry="9" transform="rotate(-38 934 321)" fill="#78b866" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+      <ellipse cx="953" cy="340" rx="18" ry="9" transform="rotate(24 953 340)" fill="#78b866" stroke="#4a3b2f" stroke-width="3" filter="url(#handDrawnLine)" />
+
+      
+      <circle cx="852" cy="430" r="5" fill="#c84b31" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <circle cx="915" cy="365" r="144" fill="none" stroke="#4a3b2f" stroke-width="5.5" filter="url(#handDrawnLine)" />
+    <circle cx="915" cy="365" r="137" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-opacity="0.5" filter="url(#handDrawnLine)" />
+
+    
+    <rect x="815" y="534" width="190" height="46" rx="18" fill="#ffe6cc" filter="url(#crayonFill)" />
+    <rect x="815" y="534" width="190" height="46" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+    <text x="910" y="564" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#9e3329" text-anchor="middle">
+      彎曲的角度
+    </text>
+    
+    <path d="M 885 534 Q 876 460 882 365" fill="none" stroke="#9e3329" stroke-width="3" stroke-linecap="round" filter="url(#handDrawnLine)" />
+    <path d="M 875 374 L 882 363 L 889 374" fill="none" stroke="#9e3329" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#handDrawnLine)" />
+  </g>
+</svg>

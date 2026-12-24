@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="方案 A 和方案 B：兩種太陽能板比較圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="5" result="paperNoise" />
+      <feDiffuseLighting in="paperNoise" lighting-color="#fbf5e8" surfaceScale="1.15" result="paperLight">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="8" result="inkWobble" />
+      <feDisplacementMap in="SourceGraphic" in2="inkWobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="19" result="crayonTex" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonTex" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="shiftedFill" />
+      <feComponentTransfer in="crayonTex" result="crayonAlpha">
+        <feFuncA type="linear" slope="0.20" intercept="0.80" />
+      </feComponentTransfer>
+      <feComposite operator="in" in="shiftedFill" in2="crayonAlpha" />
+    </filter>
+
+    
+    <clipPath id="half-bolt-clip">
+      <rect x="945" y="310" width="32" height="105" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="paper-background">
+    <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+    <rect x="0" y="0" width="1100" height="600" fill="#ffffff" filter="url(#paper-grain)" opacity="0.32" />
+  </g>
+
+  
+  <g id="watercolor-fills" filter="url(#crayon-fill)">
+    
+    <rect x="302" y="14" width="500" height="46" rx="22" fill="#f3e2b8" />
+
+    
+    <rect x="92" y="77" width="376" height="44" rx="18" fill="#ebd5a7" />
+    <rect x="662" y="77" width="316" height="44" rx="18" fill="#d9e6cf" />
+
+    
+    <polygon points="152,144 358,144 352,286 146,286" fill="#cfd3d6" />
+    <polygon points="166,157 343,157 338,272 161,272" fill="#638eb3" />
+    
+    <rect x="374" y="191" width="152" height="40" rx="14" fill="#f5ebd4" />
+
+    
+    <rect x="114" y="313" width="84" height="8" rx="4" fill="#c7c2b8" />
+    <path d="M 103 331 L 209 331 L 217 411 L 95 411 Z" fill="#edd6a1" />
+    <circle cx="156" cy="371" r="31" fill="#fbf5e8" />
+    <path d="M 156 371 L 156 343 A 28 28 0 0 1 181 359 Z" fill="#e58c63" />
+    
+    <rect x="88" y="421" width="136" height="38" rx="16" fill="#f2c59e" />
+
+    
+    <polygon points="333,322 311,365 329,365 319,404 351,355 333,355" fill="#1f9e6e" />
+    <polygon points="403,322 381,365 399,365 389,404 421,355 403,355" fill="#1f9e6e" />
+    <polygon points="473,322 451,365 469,365 459,404 491,355 473,355" fill="#1f9e6e" />
+    
+    <rect x="314" y="421" width="168" height="38" rx="16" fill="#c7ead7" />
+
+    
+    <path d="M 656 168 Q 715 138 775 168 Q 828 194 872 156 L 866 254 Q 822 292 769 266 Q 709 236 650 266 Z" fill="#638eb3" />
+    
+    <path d="M 852 169 Q 868 158 874 146 Q 882 154 872 172 Z" fill="#b8c4cc" />
+    
+    <rect x="902" y="191" width="152" height="40" rx="14" fill="#f5ebd4" />
+
+    
+    <rect x="654" y="303" width="84" height="8" rx="4" fill="#c7c2b8" />
+    <path d="M 643 331 L 749 331 L 757 411 L 635 411 Z" fill="#edd6a1" />
+    <circle cx="696" cy="371" r="31" fill="#fbf5e8" />
+    <path d="M 696 371 L 671 359 A 28 28 0 0 1 696 343 Z" fill="#92cfb0" />
+    
+    <rect x="628" y="421" width="136" height="38" rx="16" fill="#d1ebd7" />
+
+    
+    <polygon points="903,322 881,365 899,365 889,404 921,355 903,355" fill="#1f9e6e" />
+    <g clip-path="url(#half-bolt-clip)">
+      <polygon points="983,322 961,365 979,365 969,404 1001,355 983,355" fill="#1f9e6e" />
+    </g>
+    
+    <rect x="854" y="421" width="168" height="38" rx="16" fill="#f5dec0" />
+
+    
+    <rect x="44" y="492" width="282" height="84" rx="16" fill="#f4ead3" />
+    <rect x="774" y="492" width="282" height="84" rx="16" fill="#f4ead3" />
+    <polygon points="512,582 590,582 576,563 526,563" fill="#cfa26e" />
+    <path d="M 366 544 Q 416 562 466 544 Z" fill="#e5be6b" />
+    <path d="M 636 534 Q 686 552 736 534 Z" fill="#e5be6b" />
+    <rect x="358" y="508" width="116" height="34" rx="14" fill="#c7ead7" />
+    <rect x="628" y="498" width="116" height="34" rx="14" fill="#f2c59e" />
+    <rect x="523" y="474" width="56" height="25" rx="10" fill="#f7e5b2" />
+  </g>
+
+  
+  <g id="highlights">
+    
+    <polygon points="184,160 202,160 172,216 164,200" fill="#ffffff" opacity="0.65" />
+    <polygon points="214,160 225,160 182,242 174,230" fill="#ffffff" opacity="0.50" />
+    <polygon points="292,196 305,196 276,256 266,256" fill="#ffffff" opacity="0.45" />
+  </g>
+
+  
+  <g id="ink-outlines" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="300" y="13" width="500" height="46" rx="22" stroke-width="3.5" />
+
+    
+    <path d="M 550 76 L 551 462" stroke="#9e8c78" stroke-width="2.5" stroke-dasharray="9 8" />
+    <path d="M 45 471 L 1055 472" stroke="#9e8c78" stroke-width="2.5" />
+
+    
+    <rect x="90" y="76" width="376" height="44" rx="18" stroke-width="3.5" />
+    <rect x="660" y="76" width="316" height="44" rx="18" stroke-width="3.5" />
+
+    
+    
+    <polygon points="150,142 356,142 350,284 144,284" stroke-width="4" />
+    <polygon points="164,155 341,155 336,270 159,270" stroke-width="3" />
+    
+    <line x1="150" y1="142" x2="164" y2="155" stroke-width="2.5" />
+    <line x1="356" y1="142" x2="341" y2="155" stroke-width="2.5" />
+    <line x1="350" y1="284" x2="336" y2="270" stroke-width="2.5" />
+    <line x1="144" y1="284" x2="159" y2="270" stroke-width="2.5" />
+    
+    <line x1="208" y1="155" x2="203" y2="270" stroke-width="2.5" />
+    <line x1="252" y1="155" x2="247" y2="270" stroke-width="2.5" />
+    <line x1="297" y1="155" x2="292" y2="270" stroke-width="2.5" />
+    <line x1="162" y1="193" x2="339" y2="193" stroke-width="2.5" />
+    <line x1="160" y1="232" x2="337" y2="232" stroke-width="2.5" />
+
+    
+    <path d="M 122 164 L 152 164" stroke-width="2.5" />
+    <path d="M 122 216 L 178 206" stroke-width="2.5" />
+
+    
+    <rect x="372" y="190" width="152" height="40" rx="14" stroke-width="3" />
+    <path d="M 356 210 L 372 210" stroke-width="2.5" />
+
+    
+    <rect x="112" y="312" width="84" height="8" rx="4" stroke-width="3.5" />
+    <line x1="154" y1="320" x2="154" y2="330" stroke-width="4" />
+    <path d="M 101 330 L 207 330 L 215 410 L 93 410 Z" stroke-width="3.5" />
+    <circle cx="154" cy="370" r="31" stroke-width="3" />
+    
+    <line x1="133" y1="354" x2="138" y2="358" stroke-width="2.5" />
+    <line x1="154" y1="344" x2="154" y2="350" stroke-width="2.5" />
+    <line x1="175" y1="354" x2="170" y2="358" stroke-width="2.5" />
+    
+    <line x1="154" y1="370" x2="176" y2="354" stroke="#b83b2b" stroke-width="4" />
+    <circle cx="154" cy="370" r="4" fill="#4a3b2f" stroke="none" />
+    
+    <rect x="86" y="420" width="136" height="38" rx="16" stroke-width="3.5" />
+
+    
+    <polygon points="331,321 309,364 327,364 317,403 349,354 331,354" stroke-width="3" />
+    <polygon points="401,321 379,364 397,364 387,403 419,354 401,354" stroke-width="3" />
+    <polygon points="471,321 449,364 467,364 457,403 489,354 471,354" stroke-width="3" />
+    
+    <rect x="312" y="420" width="168" height="38" rx="16" stroke-width="3.5" />
+
+    
+    
+    <path d="M 654 166 Q 713 136 773 166 Q 826 192 870 154 L 864 252 Q 820 290 767 264 Q 707 234 648 264 Z" stroke-width="4" />
+    
+    <path d="M 848 168 Q 866 157 872 144 Q 880 153 870 171" stroke-width="3.5" />
+    <path d="M 648 264 Q 707 240 767 270 Q 820 296 864 258" stroke-width="3" />
+    
+    <path d="M 708 153 L 703 249" stroke-width="2.5" />
+    <path d="M 762 162 L 757 260" stroke-width="2.5" />
+    <path d="M 816 173 L 811 271" stroke-width="2.5" />
+    <path d="M 652 200 Q 711 170 771 200 Q 822 225 867 190" stroke-width="2.5" />
+    <path d="M 650 233 Q 709 203 769 233 Q 821 258 865 223" stroke-width="2.5" />
+
+    
+    <path d="M 624 212 L 650 212" stroke-width="2.5" />
+
+    
+    <rect x="900" y="190" width="152" height="40" rx="14" stroke-width="3" />
+    <path d="M 870 210 L 900 210" stroke-width="2.5" />
+
+    
+    <rect x="652" y="302" width="84" height="8" rx="4" stroke-width="3.5" />
+    <line x1="694" y1="310" x2="694" y2="330" stroke-width="4" />
+    <path d="M 641 330 L 747 330 L 755 410 L 633 410 Z" stroke-width="3.5" />
+    <circle cx="694" cy="370" r="31" stroke-width="3" />
+    
+    <line x1="673" y1="354" x2="678" y2="358" stroke-width="2.5" />
+    <line x1="694" y1="344" x2="694" y2="350" stroke-width="2.5" />
+    <line x1="715" y1="354" x2="710" y2="358" stroke-width="2.5" />
+    
+    <line x1="694" y1="370" x2="672" y2="354" stroke="#1f7a56" stroke-width="4" />
+    <circle cx="694" cy="370" r="4" fill="#4a3b2f" stroke="none" />
+    
+    <rect x="626" y="420" width="136" height="38" rx="16" stroke-width="3.5" />
+
+    
+    <polygon points="901,321 879,364 897,364 887,403 919,354 901,354" stroke-width="3" />
+    
+    <polygon points="981,321 959,364 977,364 967,403 999,354 981,354" stroke="#8c7b6a" stroke-width="2.5" stroke-dasharray="5 4" />
+    <g clip-path="url(#half-bolt-clip)">
+      <polygon points="981,321 959,364 977,364 967,403 999,354 981,354" stroke-width="3" />
+    </g>
+    <line x1="977" y1="320" x2="977" y2="404" stroke-width="2.5" />
+    
+    <rect x="852" y="420" width="168" height="38" rx="16" stroke-width="3.5" />
+
+    
+    <rect x="42" y="491" width="282" height="84" rx="16" stroke-width="3" />
+    <rect x="772" y="491" width="282" height="84" rx="16" stroke-width="3" />
+
+    
+    <polygon points="510,581 588,581 574,562 524,562" stroke-width="3.5" />
+    <line x1="549" y1="504" x2="549" y2="562" stroke-width="4" />
+    
+    <line x1="414" y1="505" x2="684" y2="495" stroke-width="4" />
+    <circle cx="549" cy="500" r="5" fill="#4a3b2f" stroke="none" />
+    
+    <line x1="414" y1="505" x2="374" y2="543" stroke-width="2.5" />
+    <line x1="414" y1="505" x2="454" y2="543" stroke-width="2.5" />
+    <path d="M 364 543 Q 414 561 464 543 Z" stroke-width="3" />
+    <rect x="356" y="507" width="116" height="34" rx="14" stroke-width="3" />
+
+    
+    <line x1="684" y1="495" x2="644" y2="533" stroke-width="2.5" />
+    <line x1="684" y1="495" x2="724" y2="533" stroke-width="2.5" />
+    <path d="M 634 533 Q 684 551 734 533 Z" stroke-width="3" />
+    <rect x="626" y="497" width="116" height="34" rx="14" stroke-width="3" />
+
+    
+    <rect x="521" y="473" width="56" height="25" rx="10" stroke-width="2.5" />
+  </g>
+
+  
+  <g id="clean-text-labels" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f" font-weight="700">
+    
+    <text x="550" y="44" font-size="25" text-anchor="middle">方案 A 和方案 B：兩種太陽能板</text>
+
+    
+    <text x="278" y="106" font-size="22" text-anchor="middle">方案 A：玻璃和金屬框架</text>
+    <text x="818" y="106" font-size="22" text-anchor="middle">方案 B：柔性面板</text>
+
+    
+    <text x="82" y="162" font-size="15" text-anchor="middle">銀色</text>
+    <text x="82" y="180" font-size="15" text-anchor="middle">金屬框</text>
+    <text x="82" y="216" font-size="15" text-anchor="middle">玻璃</text>
+    <text x="82" y="234" font-size="15" text-anchor="middle">反光</text>
+
+    
+    <text x="448" y="216" font-size="16.5" text-anchor="middle">約 3 英尺 × 5 英尺</text>
+
+    
+    <text x="154" y="446" font-size="20" text-anchor="middle">比較重</text>
+    <text x="396" y="446" font-size="20" text-anchor="middle">發電比較多</text>
+
+    
+    <text x="606" y="207" font-size="15" text-anchor="middle">薄且</text>
+    <text x="606" y="225" font-size="15" text-anchor="middle">可彎曲</text>
+
+    
+    <text x="976" y="216" font-size="16.5" text-anchor="middle">約 3 英尺 × 5 英尺</text>
+
+    
+    <text x="694" y="446" font-size="20" text-anchor="middle">比較輕</text>
+    <text x="936" y="446" font-size="20" text-anchor="middle">發電比較少</text>
+
+    
+    <text x="549" y="491" font-size="15" text-anchor="middle">取捨</text>
+    <text x="414" y="531" font-size="19" text-anchor="middle">發電量</text>
+    <text x="684" y="521" font-size="19" text-anchor="middle">重量</text>
+
+    
+    <text x="183" y="525" font-size="17" text-anchor="middle">各有好處和缺點：</text>
+    <text x="183" y="553" font-size="16.5" text-anchor="middle" font-weight="600">A 發電多但重，B 輕但發電少</text>
+
+    <text x="913" y="525" font-size="17" text-anchor="middle">比較與選擇時：</text>
+    <text x="913" y="553" font-size="16.5" text-anchor="middle" font-weight="600">要看標準和限制條件</text>
+  </g>
+</svg>

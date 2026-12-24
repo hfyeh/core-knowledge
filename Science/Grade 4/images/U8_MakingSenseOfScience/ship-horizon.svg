@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.64
+        0 0 0 0 0.52
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="3" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="11" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="17" result="grain" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.14 0.86" in="grain" result="alphaGrain" />
+      <feComposite in="displaced" in2="alphaGrain" operator="in" />
+    </filter>
+
+    
+    <clipPath id="clip-panel-1-above">
+      <rect x="176" y="102" width="274" height="76" />
+    </clipPath>
+    <clipPath id="clip-panel-2-above">
+      <rect x="480" y="102" width="274" height="76" />
+    </clipPath>
+    <clipPath id="clip-panel-3-above">
+      <rect x="784" y="102" width="274" height="76" />
+    </clipPath>
+
+    
+    <clipPath id="clip-earth-area">
+      <rect x="35" y="264" width="672" height="316" rx="14" />
+    </clipPath>
+
+    
+    <g id="sailboat-unit">
+      
+      <g filter="url(#crayon-fill)" transform="translate(1.5, 1)">
+        
+        <path d="M -24,-15 L 24,-15 L 17,0 L -17,0 Z" fill="#b86b3d" />
+        
+        <path d="M -1,-56 L -1,-19 L 21,-19 Z" fill="#e57a4c" />
+        
+        <path d="M -4,-49 L -4,-19 L -19,-19 Z" fill="#eab54d" />
+      </g>
+      
+      <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        
+        <path d="M -24,-15 L 24,-15 L 17,0 L -17,0 Z" stroke-width="3.2" />
+        
+        <line x1="-2" y1="0" x2="-2" y2="-62" stroke-width="3.5" />
+        
+        <path d="M -2,-56 L -2,-19 L 21,-19 Z" stroke-width="2.8" />
+        
+        <path d="M -4,-49 L -4,-19 L -19,-19 Z" stroke-width="2.8" />
+      </g>
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="title-layer">
+    <text x="36" y="42" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="800" fill="#4a3b2f" letter-spacing="1">船底先消失：地平線是彎的</text>
+    <path d="M 36,51 Q 225,54 420,50" stroke="#4a3b2f" stroke-width="3.5" fill="none" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="upper-section">
+    
+    <rect x="36" y="70" width="122" height="44" rx="12" fill="#f2e4c9" filter="url(#crayon-fill)" />
+    <rect x="36" y="70" width="122" height="44" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="97" y="99" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">你看到的</text>
+
+    
+    <rect x="36" y="130" width="122" height="106" rx="14" fill="#f7dec8" filter="url(#crayon-fill)" />
+    <rect x="36" y="130" width="122" height="106" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="97" y="166" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">船底</text>
+    <text x="97" y="192" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="800" fill="#4a3b2f">先消失</text>
+    
+    <path d="M 66,214 L 124,214 M 115,207 L 125,214 L 115,221" stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g id="panel-1">
+      <rect x="174" y="68" width="278" height="174" rx="14" fill="#fffdf8" opacity="0.65" />
+      
+      <path d="M 176,178 L 450,178 L 450,236 Q 450,240 444,240 L 182,240 Q 176,240 176,236 Z" fill="#7bb4be" filter="url(#crayon-fill)" />
+      
+      <g clip-path="url(#clip-panel-1-above)">
+        <use href="#sailboat-unit" transform="translate(302, 178) scale(1.02)" />
+      </g>
+      
+      <line x1="176" y1="178" x2="450" y2="178" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <rect x="174" y="68" width="278" height="174" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <circle cx="198" cy="90" r="13" fill="#eab54d" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="198" y="96" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">1</text>
+      <text x="220" y="96" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">整艘船都看得到</text>
+      <text x="438" y="198" text-anchor="end" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">海平線</text>
+    </g>
+
+    
+    <path d="M 457,155 L 473,155 M 467,149 L 474,155 L 467,161" stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g id="panel-2">
+      <rect x="478" y="68" width="278" height="174" rx="14" fill="#fffdf8" opacity="0.65" />
+      
+      <path d="M 480,178 L 754,178 L 754,236 Q 754,240 748,240 L 486,240 Q 480,240 480,236 Z" fill="#7bb4be" filter="url(#crayon-fill)" />
+      
+      <g clip-path="url(#clip-panel-2-above)">
+        <use href="#sailboat-unit" transform="translate(617, 190) scale(0.88)" />
+      </g>
+      
+      <line x1="480" y1="178" x2="754" y2="178" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <rect x="478" y="68" width="278" height="174" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <circle cx="502" cy="90" r="13" fill="#eab54d" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="502" y="96" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">2</text>
+      <text x="522" y="96" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">船身下半部被海平線擋住</text>
+    </g>
+
+    
+    <path d="M 761,155 L 777,155 M 771,149 L 778,155 L 771,161" stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g id="panel-3">
+      <rect x="782" y="68" width="278" height="174" rx="14" fill="#fffdf8" opacity="0.65" />
+      
+      <path d="M 784,178 L 1058,178 L 1058,236 Q 1058,240 1052,240 L 790,240 Q 784,240 784,236 Z" fill="#7bb4be" filter="url(#crayon-fill)" />
+      
+      <g clip-path="url(#clip-panel-3-above)">
+        <use href="#sailboat-unit" transform="translate(921, 214) scale(0.78)" />
+      </g>
+      
+      <line x1="784" y1="178" x2="1058" y2="178" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <rect x="782" y="68" width="278" height="174" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <circle cx="806" cy="90" r="13" fill="#eab54d" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="806" y="96" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">3</text>
+      <text x="828" y="96" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">只剩桅杆頂端</text>
+    </g>
+  </g>
+
+  
+  <g id="lower-left-section">
+    
+    <rect x="36" y="262" width="672" height="318" rx="16" fill="#fffdf8" opacity="0.45" />
+
+    
+    <g clip-path="url(#clip-earth-area)">
+      
+      
+      <path d="M 35,425 A 440,440 0 0,1 705,547 L 705,585 L 35,585 Z" fill="#7bb4be" filter="url(#crayon-fill)" />
+      
+      <path d="M 35,445 A 440,440 0 0,1 705,567 L 705,585 L 35,585 Z" fill="#639fa9" opacity="0.45" />
+
+      
+      <path d="M 32,379 L 118,379 Q 126,385 112,402 L 32,430 Z" fill="#dfb982" filter="url(#crayon-fill)" />
+      <path d="M 32,379 L 118,379 Q 124,386 112,401 L 32,428" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 115,382 A 440,440 0 0,1 705,547" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <g transform="translate(248, 326) rotate(-9.5) scale(0.95)">
+        <use href="#sailboat-unit" />
+      </g>
+
+      
+      <g transform="translate(432, 334.5) rotate(14.7) scale(0.95)">
+        <use href="#sailboat-unit" />
+      </g>
+
+      
+      <g transform="translate(498, 357.6) rotate(23.9) scale(1.06)">
+        <use href="#sailboat-unit" />
+      </g>
+
+      
+      <g id="observer-person">
+        
+        <g filter="url(#crayon-fill)" transform="translate(1, 1)">
+          
+          <circle cx="96" cy="333" r="11" fill="#4a3b2f" />
+          
+          <circle cx="98" cy="336" r="9.5" fill="#f3c59f" />
+          
+          <path d="M 88,346 L 106,346 L 108,364 L 86,364 Z" fill="#e67e51" />
+          
+          <path d="M 88,364 L 106,364 L 106,372 L 88,372 Z" fill="#5b7fa6" />
+        </g>
+        
+        <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          
+          <circle cx="97" cy="336" r="9.5" />
+          <path d="M 88,334 Q 93,324 104,329" stroke-width="3.5" />
+          
+          <circle cx="102" cy="335" r="1.4" fill="#4a3b2f" />
+          
+          <path d="M 88,346 L 106,346 L 107,364 L 87,364 Z" />
+          
+          <path d="M 101,349 L 111,341 L 105,332" />
+          
+          <line x1="92" y1="364" x2="91" y2="379" />
+          <line x1="102" y1="364" x2="103" y2="379" />
+        </g>
+      </g>
+
+      
+      <line x1="106" y1="335" x2="645" y2="295" stroke="#4a3b2f" stroke-width="3.2" stroke-dasharray="10,7" stroke-linecap="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <rect x="36" y="262" width="672" height="318" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+
+    
+    <rect x="48" y="272" width="102" height="42" rx="12" fill="#f2e4c9" filter="url(#crayon-fill)" />
+    <rect x="48" y="272" width="102" height="42" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="99" y="300" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="800" fill="#4a3b2f">為什麼</text>
+
+    
+    <rect x="166" y="276" width="68" height="34" rx="10" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+    <text x="200" y="299" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#4a3b2f">視線</text>
+    <path d="M 200,310 L 200,324 M 195,319 L 200,325 L 205,319" stroke="#4a3b2f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <circle cx="222" cy="285" r="12" fill="#eab54d" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)" opacity="0" />
+    
+    <circle cx="268" cy="279" r="12" fill="#eab54d" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)" />
+    <text x="268" y="285" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="800" fill="#4a3b2f">1</text>
+
+    
+    <circle cx="464" cy="279" r="12" fill="#eab54d" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)" />
+    <text x="464" y="285" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="800" fill="#4a3b2f">2</text>
+
+    
+    <circle cx="536" cy="279" r="12" fill="#eab54d" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)" />
+    <text x="536" y="285" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="800" fill="#4a3b2f">3</text>
+    <text x="554" y="285" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15" font-weight="700" fill="#4a3b2f">只剩桅杆頂端</text>
+
+    
+    <rect x="242" y="452" width="224" height="48" rx="14" fill="#fbf5e8" filter="url(#crayon-fill)" />
+    <rect x="242" y="452" width="224" height="48" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="354" y="484" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="800" fill="#4a3b2f">地球表面是彎的</text>
+  </g>
+
+  
+  <g id="flat-earth-box">
+    
+    <rect x="724" y="262" width="336" height="318" rx="16" fill="#f5ead4" filter="url(#crayon-fill)" />
+    <rect x="724" y="262" width="336" height="318" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+
+    
+    <text x="744" y="298" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">如果地球是平的，</text>
+    <text x="744" y="325" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">船會整艘一起變小，</text>
+    <text x="744" y="352" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">不會從底部消失。</text>
+
+    
+    <rect x="742" y="372" width="300" height="192" rx="12" fill="#fffdf8" opacity="0.78" />
+
+    
+    <rect x="744" y="502" width="296" height="36" fill="#7bb4be" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 744,486 L 774,486 L 778,502 L 744,502 Z" fill="#dfb982" filter="url(#crayon-fill)" />
+    <path d="M 744,486 L 774,486 L 778,502" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+    
+    <g filter="url(#hand-ink)" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" fill="none">
+      <circle cx="760" cy="462" r="5.5" fill="#f3c59f" />
+      <line x1="760" y1="468" x2="760" y2="478" />
+      <line x1="760" y1="478" x2="757" y2="486" />
+      <line x1="760" y1="478" x2="763" y2="486" />
+    </g>
+
+    
+    <line x1="766" y1="462" x2="1012" y2="500" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="6,5" opacity="0.65" filter="url(#hand-ink)" />
+
+    
+    <use href="#sailboat-unit" transform="translate(832, 502) scale(0.84)" />
+    <use href="#sailboat-unit" transform="translate(924, 502) scale(0.60)" />
+    <use href="#sailboat-unit" transform="translate(998, 502) scale(0.42)" />
+
+    
+    <line x1="744" y1="502" x2="1040" y2="502" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="742" y="372" width="300" height="192" rx="12" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+
+    
+    <text x="892" y="556" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="800" fill="#4a3b2f">平面海洋（船底不會消失）</text>
+  </g>
+</svg>

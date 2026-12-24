@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="11" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35
+                                           0 0 0 0 0.28
+                                           0 0 0 0 0.20
+                                           0 0 0 0.045 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="SourceGraphic" operator="over" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="5" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="4" xChannelSelector="R" yChannelSelector="G" result="displacedFill" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="19" result="pigment" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0
+                                           0 1 0 0 0
+                                           0 0 1 0 0
+                                           0 0 0 0.08 0" in="pigment" result="pigmentAlpha" />
+      <feComposite in="pigmentAlpha" in2="displacedFill" operator="atop" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="meteor-trail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e59a54" stop-opacity="0.12" />
+      <stop offset="65%" stop-color="#e58643" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#d95b38" stop-opacity="0.85" />
+    </linearGradient>
+
+    
+    <clipPath id="earth-vignette-clip">
+      <rect x="860" y="18" width="215" height="158" rx="14" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <text x="46" y="54" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="30" font-weight="800" fill="#3b2d22" letter-spacing="1">
+    銥元素層：化石出現的先後順序
+  </text>
+  <path d="M 46 66 Q 265 69 485 65" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+
+  
+  
+  
+  <g id="age-arrow-group">
+    
+    <path d="M 118 140 L 146 184 L 129 184 L 129 556 L 107 556 L 107 184 L 90 184 Z" fill="#e7c687" filter="url(#watercolor-wash)" />
+    
+    <path d="M 115 137 L 144 182 L 126 182 L 126 554 L 104 554 L 104 182 L 86 182 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <rect x="88" y="232" width="54" height="232" rx="22" fill="#fffcf3" />
+    <rect x="88" y="232" width="54" height="232" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+    
+    <text x="115" y="122" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="22" font-weight="800" fill="#3b2d22">較新</text>
+
+    <text x="115" y="268" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#3b2d22">越</text>
+    <text x="115" y="302" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#3b2d22">上</text>
+    <text x="115" y="336" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#3b2d22">面</text>
+    <text x="115" y="370" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#3b2d22">越</text>
+    <text x="115" y="404" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#3b2d22">年</text>
+    <text x="115" y="438" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#3b2d22">輕</text>
+
+    <text x="115" y="586" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="22" font-weight="800" fill="#3b2d22">較老</text>
+  </g>
+
+  
+  
+  
+  <g id="cliff-strata-fills" filter="url(#watercolor-wash)">
+    
+    <path d="M 218 106 Q 345 100 465 108 Q 575 113 676 105 L 672 179 Q 530 184 415 176 Q 305 171 215 178 Z" fill="#ebd49c" />
+
+    
+    <path d="M 214 176 Q 305 170 415 175 Q 530 183 675 177 L 678 252 Q 550 247 430 254 Q 315 259 217 251 Z" fill="#e2b187" />
+
+    
+    <path d="M 216 250 Q 315 258 430 253 Q 550 246 676 251 L 673 324 Q 520 321 410 325 Q 300 328 214 323 Z" fill="#cbd1aa" />
+
+    
+    <path d="M 213 323 Q 300 327 410 324 Q 520 320 676 323 L 677 343 Q 520 340 410 344 Q 300 347 213 343 Z" fill="#4c5057" />
+
+    
+    <path d="M 215 343 Q 300 347 410 344 Q 520 340 675 343 L 678 429 Q 545 435 425 427 Q 310 421 213 428 Z" fill="#ce9173" />
+
+    
+    <path d="M 212 427 Q 310 420 425 426 Q 545 434 676 428 L 673 519 Q 535 513 420 521 Q 305 526 216 518 Z" fill="#d5a970" />
+
+    
+    <path d="M 215 517 Q 305 525 420 520 Q 535 512 675 518 L 677 598 Q 540 603 425 597 Q 310 593 214 600 Z" fill="#a5927f" />
+  </g>
+
+  
+  <g id="cliff-strata-outlines" filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 215 105 Q 345 99 465 107 Q 575 112 675 104 L 673 215 L 677 333 L 674 460 L 676 598 Q 540 603 425 597 Q 310 593 215 599 L 217 465 L 213 333 L 216 210 Z" stroke-width="4" />
+    
+    <path d="M 216 177 Q 305 171 415 176 Q 530 183 674 178" stroke-width="3" />
+    <path d="M 215 251 Q 315 258 430 253 Q 550 247 675 251" stroke-width="3" />
+    
+    <path d="M 214 323 Q 300 327 410 324 Q 520 321 676 323" stroke-width="3.5" />
+    <path d="M 214 343 Q 300 347 410 344 Q 520 341 676 343" stroke-width="3.5" />
+    
+    <path d="M 214 428 Q 310 421 425 427 Q 545 434 675 428" stroke-width="3" />
+    <path d="M 215 518 Q 305 525 420 520 Q 535 513 674 518" stroke-width="3" />
+  </g>
+
+  
+  <g id="iridium-silver-specks">
+    <circle cx="232" cy="332" r="2.4" fill="#eef3f8" />
+    <circle cx="248" cy="336" r="1.9" fill="#c7d1dc" />
+    <circle cx="266" cy="331" r="2.6" fill="#ffffff" />
+    <circle cx="285" cy="337" r="2.1" fill="#dce4ec" />
+    <circle cx="304" cy="333" r="2.5" fill="#ffffff" />
+    <circle cx="322" cy="338" r="1.8" fill="#c7d1dc" />
+    <circle cx="341" cy="332" r="2.4" fill="#eef3f8" />
+    <circle cx="362" cy="336" r="2.6" fill="#ffffff" />
+    <circle cx="381" cy="331" r="1.9" fill="#c7d1dc" />
+    <circle cx="400" cy="336" r="2.3" fill="#eef3f8" />
+    <circle cx="419" cy="332" r="2.5" fill="#ffffff" />
+    <circle cx="438" cy="337" r="2.0" fill="#dce4ec" />
+    <circle cx="456" cy="331" r="2.4" fill="#ffffff" />
+    <circle cx="475" cy="336" r="1.8" fill="#c7d1dc" />
+    <circle cx="494" cy="332" r="2.6" fill="#eef3f8" />
+    <circle cx="513" cy="336" r="2.1" fill="#ffffff" />
+    <circle cx="532" cy="331" r="2.3" fill="#dce4ec" />
+    <circle cx="551" cy="336" r="2.5" fill="#ffffff" />
+    <circle cx="569" cy="332" r="1.9" fill="#c7d1dc" />
+    <circle cx="588" cy="336" r="2.4" fill="#eef3f8" />
+    <circle cx="607" cy="331" r="2.6" fill="#ffffff" />
+    <circle cx="626" cy="336" r="2.0" fill="#dce4ec" />
+    <circle cx="644" cy="332" r="2.4" fill="#ffffff" />
+    <circle cx="661" cy="336" r="2.1" fill="#eef3f8" />
+  </g>
+
+  
+  
+  
+
+  
+  <g id="fossil-shell-top1" transform="translate(555, 140)" filter="url(#hand-ink)">
+    <path d="M -20 6 C -24 -10, -10 -20, 0 -20 C 10 -20, 24 -10, 20 6 L 8 15 L -8 15 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M -11 14 L -15 19 L 15 19 L 11 14" fill="#e8dcc4" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M 0 15 L 0 -19 M -4 15 L -12 -15 M 4 15 L 12 -15 M -7 15 L -19 -5 M 7 15 L 19 -5" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+  <text x="502" y="147" text-anchor="end" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">貝殼</text>
+
+  
+  <g id="fossil-mammal-top" transform="translate(345, 214)" filter="url(#hand-ink)">
+    
+    <path d="M -38 2 C -46 2, -52 6, -54 10 C -49 13, -41 13, -35 10 C -33 6, -34 2, -38 2 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    <circle cx="-42" cy="7" r="2" fill="#4a3b2f" />
+    
+    <path d="M -34 7 Q -12 -5 14 5 Q 32 10 52 2" fill="none" stroke="#f8f1e1" stroke-width="5" stroke-linecap="round" />
+    <path d="M -34 7 Q -12 -5 14 5 Q 32 10 52 2" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M -21 3 Q -23 12 -19 16 M -14 2 Q -16 12 -12 17 M -7 2 Q -9 12 -5 16 M 0 3 Q -2 12 2 15" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    
+    <path d="M -26 9 L -30 18 L -35 20 M 10 6 L 7 17 L 2 20" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="415" y="220" text-anchor="start" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">小型哺乳動物</text>
+
+  
+  <g id="fossil-shell-top2" transform="translate(568, 286)" filter="url(#hand-ink)">
+    <path d="M -20 6 C -24 -10, -10 -20, 0 -20 C 10 -20, 24 -10, 20 6 L 8 15 L -8 15 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M -11 14 L -15 19 L 15 19 L 11 14" fill="#e8dcc4" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M 0 15 L 0 -19 M -4 15 L -12 -15 M 4 15 L 12 -15 M -7 15 L -19 -5 M 7 15 L 19 -5" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+  <text x="515" y="293" text-anchor="end" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">貝殼</text>
+
+  
+  
+  
+
+  
+  <g id="fossil-mammal-bottom" transform="translate(310, 384)" filter="url(#hand-ink)">
+    <path d="M -38 2 C -46 2, -52 6, -54 10 C -49 13, -41 13, -35 10 C -33 6, -34 2, -38 2 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    <circle cx="-42" cy="7" r="2" fill="#4a3b2f" />
+    <path d="M -34 7 Q -12 -5 14 5 Q 32 10 52 2" fill="none" stroke="#f8f1e1" stroke-width="5" stroke-linecap="round" />
+    <path d="M -34 7 Q -12 -5 14 5 Q 32 10 52 2" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M -21 3 Q -23 12 -19 16 M -14 2 Q -16 12 -12 17 M -7 2 Q -9 12 -5 16 M 0 3 Q -2 12 2 15" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M -26 9 L -30 18 L -35 20 M 10 6 L 7 17 L 2 20" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="374" y="391" text-anchor="start" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#3b2d22">小型哺乳動物</text>
+
+  
+  <g id="fossil-shell-bottom" transform="translate(568, 386)" filter="url(#hand-ink)">
+    <path d="M -20 6 C -24 -10, -10 -20, 0 -20 C 10 -20, 24 -10, 20 6 L 8 15 L -8 15 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M -11 14 L -15 19 L 15 19 L 11 14" fill="#e8dcc4" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M 0 15 L 0 -19 M -4 15 L -12 -15 M 4 15 L 12 -15 M -7 15 L -19 -5 M 7 15 L 19 -5" fill="none" stroke="#4a3b2f" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+  <text x="515" y="392" text-anchor="end" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#3b2d22">貝殼</text>
+
+  
+  <g id="fossil-dino-skull" transform="translate(305, 474)" filter="url(#hand-ink)">
+    
+    <path d="M -48 -6 C -48 -20, -24 -26, 6 -22 L 38 -15 C 46 -12, 48 -4, 42 2 L 6 4 L -10 12 L -36 12 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <circle cx="-12" cy="-10" r="7" fill="#d5a970" stroke="#4a3b2f" stroke-width="2.4" />
+    <ellipse cx="26" cy="-10" rx="5" ry="3.2" fill="#d5a970" stroke="#4a3b2f" stroke-width="2.2" />
+    <path d="M -33 -13 L -26 -13 L -28 -4 L -35 -4 Z" fill="#d5a970" stroke="#4a3b2f" stroke-width="2" />
+    
+    <path d="M 8 4 L 11 11 L 14 4 M 18 3 L 21 10 L 24 3 M 28 3 L 31 9 L 34 2" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2" stroke-linejoin="round" />
+    
+    <path d="M -34 15 L 34 17 C 38 19, 36 24, 30 24 L -36 23 C -42 22, -42 16, -34 15 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+  </g>
+  <text x="366" y="481" text-anchor="start" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="800" fill="#3b2d22">恐龍頭骨</text>
+
+  
+  <g id="fossil-dino-bones" transform="translate(565, 474)" filter="url(#hand-ink)">
+    
+    <path d="M -38 -8 C -45 -13, -52 -6, -47 0 C -52 6, -45 13, -38 8 L 32 8 C 39 13, 46 6, 41 0 C 46 -6, 39 -13, 32 -8 Z" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <path d="M -18 -16 Q -4 -26 14 -16" fill="none" stroke="#f8f1e1" stroke-width="6" stroke-linecap="round" />
+    <path d="M -18 -16 Q -4 -26 14 -16" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M -14 16 Q 2 26 20 16" fill="none" stroke="#f8f1e1" stroke-width="6" stroke-linecap="round" />
+    <path d="M -14 16 Q 2 26 20 16" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="fossil-ammonite" transform="translate(295, 558)" filter="url(#hand-ink)">
+    <path d="M 0 -24 C 16 -24, 26 -12, 26 2 C 26 17, 13 26, -2 26 C -17 26, -26 14, -26 0 C -26 -12, -16 -20, -4 -20 C 7 -20, 14 -12, 14 -2 C 14 8, 6 14, -3 14 C -10 14, -15 8, -15 1 C -15 -5, -10 -9, -4 -9 C 1 -9, 4 -5, 4 0" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    
+    <path d="M 0 -24 L 0 -19 M 18 -17 L 12 -11 M 26 2 L 15 0 M 16 20 L 9 11 M -2 26 L -2 14 M -20 16 L -12 9 M -25 -3 L -15 -1" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <text x="336" y="564" text-anchor="start" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="800" fill="#2d2219">菊石</text>
+
+  
+  <g id="fossil-dino-vertebrae" transform="translate(555, 558)" filter="url(#hand-ink)">
+    
+    <rect x="-42" y="-7" width="18" height="14" rx="4" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M -33 -7 L -35 -18 L -28 -18 L -30 -7" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+
+    <rect x="-20" y="-6" width="17" height="13" rx="4" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M -12 -6 L -14 -16 L -8 -16 L -9 -6" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+
+    <rect x="1" y="-5" width="16" height="12" rx="4" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 8 -5 L 7 -14 L 12 -14 L 11 -5" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+
+    <rect x="21" y="-4" width="14" height="10" rx="3.5" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 27 -4 L 26 -12 L 31 -12 L 30 -4" fill="#f8f1e1" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+  <text x="498" y="564" text-anchor="end" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="17" font-weight="800" fill="#2d2219">恐龍骨頭</text>
+
+  
+  
+  
+  <g id="asteroid-earth-vignette">
+    
+    <rect x="705" y="16" width="372" height="162" rx="16" fill="#f7eedb" />
+    <rect x="705" y="16" width="372" height="162" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+    
+    <g clip-path="url(#earth-vignette-clip)">
+      
+      <circle cx="1032" cy="196" r="126" fill="#7aaac7" filter="url(#watercolor-wash)" />
+      
+      <path d="M 945 118 Q 975 104 996 122 Q 1012 138 994 156 Q 972 164 950 148 Q 936 134 945 118 Z" fill="#97b682" filter="url(#watercolor-wash)" />
+      <path d="M 1018 92 Q 1048 86 1068 104 L 1072 142 Q 1044 146 1024 128 Q 1010 110 1018 92 Z" fill="#97b682" filter="url(#watercolor-wash)" />
+      
+      <circle cx="1032" cy="196" r="125" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <path d="M 945 118 Q 975 104 996 122 Q 1012 138 994 156 Q 972 164 950 148 Q 936 134 945 118 Z" fill="none" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <path d="M 764 34 L 916 102 L 898 118 L 752 62 Z" fill="url(#meteor-trail)" />
+    <path d="M 792 42 L 908 98 M 776 58 L 896 112" fill="none" stroke="#d96b38" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <g transform="translate(914, 108)" filter="url(#hand-ink)">
+      <path d="M -22 -12 C -14 -24, 8 -24, 18 -14 C 26 -4, 24 12, 12 19 C 0 25, -18 20, -23 8 C -27 -1, -26 -6, -22 -12 Z" fill="#8d7b6c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+      
+      <circle cx="-6" cy="-6" r="4.5" fill="#756558" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="8" cy="4" r="3.5" fill="#756558" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="-3" cy="9" r="2.2" fill="#e6edf5" />
+      <circle cx="6" cy="-9" r="2" fill="#e6edf5" />
+    </g>
+
+    
+    <rect x="718" y="118" width="214" height="44" rx="14" fill="#fffcf3" />
+    <rect x="718" y="118" width="214" height="44" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="825" y="146" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19" font-weight="800" fill="#3b2d22">
+      小行星中含有很多銥
+    </text>
+  </g>
+
+  
+  
+  
+
+  
+  <g id="callout-above-iridium">
+    <path d="M 684 122 Q 696 122 696 134 L 696 206 Q 696 218 708 218 Q 696 218 696 230 L 696 302 Q 696 314 684 314" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <line x1="708" y1="218" x2="726" y2="218" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+    <rect x="728" y="194" width="256" height="48" rx="16" fill="#fffcf3" />
+    <rect x="728" y="194" width="256" height="48" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="856" y="225" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#7a3224">
+      上面：找不到恐龍化石
+    </text>
+  </g>
+
+  
+  <g id="callout-iridium-layer">
+    <line x1="774" y1="333" x2="686" y2="333" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M 697 325 L 683 333 L 697 341" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    <rect x="776" y="307" width="302" height="52" rx="16" fill="#ece6d8" />
+    <rect x="776" y="307" width="302" height="52" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="927" y="340" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="21" font-weight="800" fill="#2d2219">
+      銥元素層（6,500 萬年前）
+    </text>
+  </g>
+
+  
+  <g id="callout-survivors">
+    
+    <path d="M 776 408 Q 724 388 706 334 Q 690 292 602 287" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 612 280 L 599 287 L 611 295" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <path d="M 776 426 Q 705 426 602 392" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+    <path d="M 613 387 L 599 391 L 609 401" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    <rect x="778" y="392" width="234" height="46" rx="16" fill="#edf2e1" />
+    <rect x="778" y="392" width="234" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="895" y="422" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#2f5229">
+      有些物種活下來了
+    </text>
+  </g>
+
+  
+  <g id="callout-below-iridium">
+    <path d="M 684 356 Q 696 356 696 368 L 696 516 Q 696 528 708 528 Q 696 528 696 540 L 696 582 Q 696 594 684 594" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <line x1="708" y1="528" x2="736" y2="528" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+    <rect x="738" y="504" width="246" height="48" rx="16" fill="#fffcf3" />
+    <rect x="738" y="504" width="246" height="48" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="861" y="535" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="800" fill="#3b2d22">
+      下面：有恐龍化石
+    </text>
+  </g>
+</svg>
