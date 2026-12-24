@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="水的三種狀態：固體冰、液體水、氣體水蒸氣，加熱往右、冷卻往左">
+  <style>
+    text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+    }
+
+    /* 10 秒循環動畫，預設狀態皆清晰可見，適合靜態列印 */
+    .ice-group {
+      transform-origin: 150px 268px;
+      animation: iceMeltCycle 10s ease-in-out infinite;
+    }
+    .melt-water {
+      transform-origin: 150px 286px;
+      animation: meltWaterCycle 10s ease-in-out infinite;
+    }
+    .heat-1 {
+      transform-origin: 265px 202px;
+      animation: heat1Cycle 10s ease-in-out infinite;
+    }
+    .cool-1 {
+      transform-origin: 265px 274px;
+      animation: cool1Cycle 10s ease-in-out infinite;
+    }
+    .liquid-surface {
+      transform-origin: 400px 222px;
+      animation: waterWaveCycle 10s ease-in-out infinite;
+    }
+    .heat-2 {
+      transform-origin: 535px 202px;
+      animation: heat2Cycle 10s ease-in-out infinite;
+    }
+    .cool-2 {
+      transform-origin: 535px 274px;
+      animation: cool2Cycle 10s ease-in-out infinite;
+    }
+    .steam-1 {
+      transform-origin: 625px 212px;
+      animation: steamRise1 10s ease-in-out infinite;
+    }
+    .steam-2 {
+      transform-origin: 650px 206px;
+      animation: steamRise2 10s ease-in-out infinite;
+    }
+    .steam-3 {
+      transform-origin: 675px 212px;
+      animation: steamRise3 10s ease-in-out infinite;
+    }
+    .flame-group {
+      transform-origin: 650px 294px;
+      animation: flameFlicker 10s ease-in-out infinite;
+    }
+
+    /* 0-22%: 冰塊融化縮小、杯底出現水 */
+    @keyframes iceMeltCycle {
+      0%, 6% { transform: scale(1) translateY(0); }
+      22%, 68% { transform: scale(0.76) translateY(8px); }
+      88%, 100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes meltWaterCycle {
+      0%, 6% { transform: scaleY(0.18); opacity: 0.9; }
+      22%, 68% { transform: scaleY(1); opacity: 1; }
+      88%, 100% { transform: scaleY(0.18); opacity: 0.9; }
+    }
+
+    /* 加熱箭頭① (2-24%) */
+    @keyframes heat1Cycle {
+      0%, 2% { transform: scale(1); filter: brightness(1); }
+      12% { transform: scale(1.13); filter: brightness(1.15); }
+      24%, 100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    /* 水面晃動 (22-45%) */
+    @keyframes waterWaveCycle {
+      0%, 20% { transform: translateX(0) rotate(0deg); }
+      26% { transform: translateX(-3px) rotate(-2deg); }
+      33% { transform: translateX(3px) rotate(2deg); }
+      40% { transform: translateX(-2px) rotate(-1.5deg); }
+      47%, 100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    /* 加熱箭頭② (42-64%) */
+    @keyframes heat2Cycle {
+      0%, 42% { transform: scale(1); filter: brightness(1); }
+      52% { transform: scale(1.13); filter: brightness(1.15); }
+      64%, 100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    /* 爐火輕微跳動 */
+    @keyframes flameFlicker {
+      0%, 40% { transform: scale(1); }
+      48% { transform: scale(1.12, 1.18); }
+      56% { transform: scale(1.04, 1.08); }
+      64% { transform: scale(1.1, 1.16); }
+      74%, 100% { transform: scale(0.95, 0.95); }
+    }
+
+    /* 水蒸氣飄升 (45-68%)，冷卻時變淡 (72-92%) 但仍保持可見 */
+    @keyframes steamRise1 {
+      0%, 38% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-10px); opacity: 1; }
+      64% { transform: translateY(-18px); opacity: 0.95; }
+      76%, 90% { transform: translateY(-6px); opacity: 0.45; }
+      100% { transform: translateY(0); opacity: 0.9; }
+    }
+    @keyframes steamRise2 {
+      0%, 42% { transform: translateY(0); opacity: 0.95; }
+      55% { transform: translateY(-12px); opacity: 1; }
+      68% { transform: translateY(-20px); opacity: 0.95; }
+      78%, 92% { transform: translateY(-6px); opacity: 0.45; }
+      100% { transform: translateY(0); opacity: 0.95; }
+    }
+    @keyframes steamRise3 {
+      0%, 46% { transform: translateY(0); opacity: 0.9; }
+      58% { transform: translateY(-10px); opacity: 1; }
+      70% { transform: translateY(-18px); opacity: 0.95; }
+      80%, 94% { transform: translateY(-6px); opacity: 0.45; }
+      100% { transform: translateY(0); opacity: 0.9; }
+    }
+
+    /* 冷卻箭頭② (70-84%) 與 冷卻箭頭① (82-96%) */
+    @keyframes cool2Cycle {
+      0%, 68% { transform: scale(1); filter: brightness(1); }
+      76% { transform: scale(1.13); filter: brightness(1.15); }
+      84%, 100% { transform: scale(1); filter: brightness(1); }
+    }
+    @keyframes cool1Cycle {
+      0%, 80% { transform: scale(1); filter: brightness(1); }
+      88% { transform: scale(1.13); filter: brightness(1.15); }
+      96%, 100% { transform: scale(1); filter: brightness(1); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#FFFDF5" />
+  <rect x="14" y="14" width="772" height="412" rx="28" fill="#F1F8E9" stroke="#DCEDC8" stroke-width="4" />
+
+  
+  <g id="title-banner">
+    <rect x="266" y="26" width="268" height="52" rx="26" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="266" y="26" width="268" height="52" rx="26" fill="#29B6F6" stroke="#263238" stroke-width="5" stroke-linejoin="round" />
+    
+    <rect x="284" y="34" width="110" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.45" />
+    <text x="400" y="60" text-anchor="middle" font-size="22" fill="#FFFFFF" stroke="#263238" stroke-width="1.2">水的三種狀態</text>
+  </g>
+
+  
+  <g id="card-solid">
+    
+    <rect x="44" y="102" width="192" height="270" rx="24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="44" y="102" width="192" height="270" rx="24" fill="#E3F2FD" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <rect x="64" y="116" width="152" height="38" rx="19" fill="#90CAF9" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="80" y="122" width="54" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.5" />
+    <text x="140" y="142" text-anchor="middle" font-size="20" fill="#263238">固體：冰</text>
+
+    
+    <path d="M98 186 H182 L174 288 C173 295 167 300 160 300 H120 C113 300 107 295 106 288 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+
+    
+    <path d="M102 190 H178 L171 286 C170 292 165 296 159 296 H121 C115 296 110 292 109 286 Z" fill="#FFFFFF" />
+
+    
+    <g class="melt-water">
+      <path d="M110 274 Q140 270 170 274 L171 286 C170 292 165 296 159 296 H121 C115 296 110 292 109 286 Z" fill="#4FC3F7" />
+    </g>
+
+    
+    <g class="ice-group">
+      
+      <rect x="128" y="218" width="36" height="36" rx="10" transform="rotate(-12 146 236)" fill="#B3E5FC" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <rect x="134" y="224" width="12" height="6" rx="3" transform="rotate(-12 140 227)" fill="#FFFFFF" fill-opacity="0.7" />
+      
+      <rect x="108" y="246" width="38" height="38" rx="10" transform="rotate(8 127 265)" fill="#81D4FA" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <rect x="115" y="253" width="14" height="6" rx="3" transform="rotate(8 122 256)" fill="#FFFFFF" fill-opacity="0.7" />
+      
+      <rect x="136" y="248" width="36" height="36" rx="10" transform="rotate(-6 154 266)" fill="#B3E5FC" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <rect x="142" y="255" width="12" height="6" rx="3" transform="rotate(-6 148 258)" fill="#FFFFFF" fill-opacity="0.7" />
+    </g>
+
+    
+    <path d="M98 186 H182 L174 288 C173 295 167 300 160 300 H120 C113 300 107 295 106 288 Z" fill="none" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+    <ellipse cx="140" cy="186" rx="42" ry="7" fill="#E1F5FE" fill-opacity="0.45" stroke="#263238" stroke-width="4" />
+    <path d="M111 206 L115 268" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.75" />
+
+    
+    <line x1="140" y1="300" x2="140" y2="318" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="140" cy="296" r="4.5" fill="#263238" />
+    <rect x="74" y="318" width="132" height="36" rx="18" fill="#FFFFFF" stroke="#263238" stroke-width="3.5" />
+    <text x="140" y="343" text-anchor="middle" font-size="16" fill="#263238">硬硬的冰塊</text>
+  </g>
+
+  
+  <g id="card-liquid">
+    
+    <rect x="304" y="102" width="192" height="270" rx="24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="304" y="102" width="192" height="270" rx="24" fill="#E1F5FE" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <rect x="324" y="116" width="152" height="38" rx="19" fill="#4FC3F7" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="340" y="122" width="54" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.5" />
+    <text x="400" y="142" text-anchor="middle" font-size="20" fill="#263238">液體：水</text>
+
+    
+    <path d="M358 186 H442 L434 288 C433 295 427 300 420 300 H380 C373 300 367 295 366 288 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+
+    
+    <path d="M362 190 H438 L431 286 C430 292 425 296 419 296 H381 C375 296 370 292 369 286 Z" fill="#FFFFFF" />
+
+    
+    <path d="M364 224 H436 L431 286 C430 292 425 296 419 296 H381 C375 296 370 292 369 286 Z" fill="#29B6F6" />
+    
+    <g class="liquid-surface">
+      <ellipse cx="400" cy="224" rx="36" ry="6.5" fill="#81D4FA" stroke="#263238" stroke-width="3.5" />
+    </g>
+
+    
+    <path d="M358 186 H442 L434 288 C433 295 427 300 420 300 H380 C373 300 367 295 366 288 Z" fill="none" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+    <ellipse cx="400" cy="186" rx="42" ry="7" fill="#E1F5FE" fill-opacity="0.35" stroke="#263238" stroke-width="4" />
+    <path d="M372 206 L376 268" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.7" />
+
+    
+    <line x1="400" y1="300" x2="400" y2="318" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="400" cy="296" r="4.5" fill="#263238" />
+    <rect x="334" y="318" width="132" height="36" rx="18" fill="#FFFFFF" stroke="#263238" stroke-width="3.5" />
+    <text x="400" y="343" text-anchor="middle" font-size="16" fill="#263238">平平的水面</text>
+  </g>
+
+  
+  <g id="card-gas">
+    
+    <rect x="564" y="102" width="192" height="270" rx="24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="564" y="102" width="192" height="270" rx="24" fill="#FFF3E0" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <rect x="576" y="116" width="168" height="38" rx="19" fill="#FFCC80" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="594" y="122" width="58" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.55" />
+    <text x="660" y="142" text-anchor="middle" font-size="20" fill="#263238">氣體：水蒸氣</text>
+
+    
+    <g class="steam-1">
+      <path d="M634 218 C624 206 644 196 634 182" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+      <path d="M634 218 C624 206 644 196 634 182" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+      <path d="M634 218 C624 206 644 196 634 182" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <g class="steam-2">
+      <path d="M660 214 C648 200 672 188 660 172" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+      <path d="M660 214 C648 200 672 188 660 172" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+      <path d="M660 214 C648 200 672 188 660 172" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <g class="steam-3">
+      <path d="M686 218 C676 206 696 196 686 182" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+      <path d="M686 218 C676 206 696 196 686 182" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round" />
+      <path d="M686 218 C676 206 696 196 686 182" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="614" y="232" width="92" height="46" rx="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+    <rect x="702" y="242" width="28" height="12" rx="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+
+    
+    <rect x="700" y="242" width="32" height="12" rx="6" fill="#FF7043" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    
+    <rect x="614" y="230" width="92" height="48" rx="14" fill="#90A4AE" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <rect x="624" y="242" width="10" height="24" rx="5" fill="#FFFFFF" fill-opacity="0.5" />
+    
+    <ellipse cx="660" cy="230" rx="46" ry="8" fill="#4FC3F7" stroke="#263238" stroke-width="4" />
+
+    
+    <g class="flame-group">
+      
+      <path d="M636 300 C630 292 634 282 640 278 C644 286 648 292 642 300 Z" fill="#FF7043" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M678 300 C672 292 676 286 680 278 C686 282 690 292 684 300 Z" fill="#FF7043" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      
+      <path d="M652 300 C645 290 652 276 660 270 C668 276 675 290 668 300 Z" fill="#FF5252" stroke="#263238" stroke-width="3.8" stroke-linejoin="round" />
+      <path d="M656 298 C653 292 656 284 660 280 C664 284 667 292 664 298 Z" fill="#FFD54F" />
+    </g>
+
+    
+    <rect x="620" y="298" width="80" height="10" rx="5" fill="#455A64" stroke="#263238" stroke-width="3.5" />
+
+    
+    <line x1="660" y1="308" x2="660" y2="318" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="660" cy="306" r="4.5" fill="#263238" />
+    <rect x="594" y="318" width="132" height="36" rx="18" fill="#FFFFFF" stroke="#263238" stroke-width="3.5" />
+    <text x="660" y="343" text-anchor="middle" font-size="16" fill="#263238">飄起來的水蒸氣</text>
+  </g>
+
+  
+  
+  <g class="heat-1">
+    <path d="M242 198 H274 V186 L298 206 L274 226 V214 H242 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" />
+    <path d="M242 198 H274 V186 L298 206 L274 226 V214 H242 Z" fill="#FF5252" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    
+    <path d="M247 180 C244 174 248 166 252 162 C256 166 260 174 257 180 Z" fill="#FF7043" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    <path d="M250 178 C249 175 250 171 252 169 C254 171 255 175 254 178 Z" fill="#FFD54F" />
+    <text x="278" y="178" text-anchor="middle" font-size="16" fill="#D32F2F">加熱</text>
+  </g>
+
+  
+  <g class="cool-1">
+    <path d="M298 270 H266 V258 L242 278 L266 298 V286 H298 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" />
+    <path d="M298 270 H266 V258 L242 278 L266 298 V286 H298 Z" fill="#29B6F6" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    
+    <g stroke="#0277BD" stroke-width="3" stroke-linecap="round">
+      <line x1="252" y1="308" x2="252" y2="324" />
+      <line x1="245" y1="312" x2="259" y2="320" />
+      <line x1="259" y1="312" x2="245" y2="320" />
+    </g>
+    <text x="279" y="322" text-anchor="middle" font-size="16" fill="#0277BD">冷卻</text>
+  </g>
+
+  
+  
+  <g class="heat-2">
+    <path d="M502 198 H534 V186 L558 206 L534 226 V214 H502 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" />
+    <path d="M502 198 H534 V186 L558 206 L534 226 V214 H502 Z" fill="#FF5252" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    
+    <path d="M507 180 C504 174 508 166 512 162 C516 166 520 174 517 180 Z" fill="#FF7043" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    <path d="M510 178 C509 175 510 171 512 169 C514 171 515 175 514 178 Z" fill="#FFD54F" />
+    <text x="538" y="178" text-anchor="middle" font-size="16" fill="#D32F2F">加熱</text>
+  </g>
+
+  
+  <g class="cool-2">
+    <path d="M558 270 H526 V258 L502 278 L526 298 V286 H558 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" />
+    <path d="M558 270 H526 V258 L502 278 L526 298 V286 H558 Z" fill="#29B6F6" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    
+    <g stroke="#0277BD" stroke-width="3" stroke-linecap="round">
+      <line x1="512" y1="308" x2="512" y2="324" />
+      <line x1="505" y1="312" x2="519" y2="320" />
+      <line x1="519" y1="312" x2="505" y2="320" />
+    </g>
+    <text x="539" y="322" text-anchor="middle" font-size="16" fill="#0277BD">冷卻</text>
+  </g>
+
+  
+  <rect x="190" y="384" width="420" height="32" rx="16" fill="#FFFFFF" stroke="#263238" stroke-width="3.5" />
+  <text x="400" y="406" text-anchor="middle" font-size="16" fill="#263238">加熱往右變水蒸氣，冷卻往左變回冰</text>
+</svg>
