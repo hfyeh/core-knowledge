@@ -1,0 +1,543 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">吸氣和呼氣</title>
+  <desc id="desc">台灣國小一年級自然課本《人體系統》呼吸動畫圖解。吸氣時藍色空氣點從鼻子沿氣管進入兩片粉紅色的肺，肺變大、胸口往外鼓、肺下方的橫膈膜往下壓平；呼氣時灰色空氣點從肺沿氣管從鼻子流出，肺變小、胸口和肚子縮回。</desc>
+
+  <style>
+    text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── 身體呼吸律動（8 秒循環）── */
+    .torso-front {
+      transform-box: fill-box;
+      transform-origin: 0% 50%;
+      animation: torsoBreath 8s ease-in-out infinite;
+    }
+    @keyframes torsoBreath {
+      0%          { transform: scaleX(1); }
+      38%, 48%    { transform: scaleX(1.42); }
+      88%, 98%    { transform: scaleX(0.95); }
+      100%        { transform: scaleX(1); }
+    }
+
+    .chest-window {
+      transform-box: fill-box;
+      transform-origin: 0% 50%;
+      animation: windowBreath 8s ease-in-out infinite;
+    }
+    @keyframes windowBreath {
+      0%          { transform: scaleX(1); }
+      38%, 48%    { transform: scaleX(1.16); }
+      88%, 98%    { transform: scaleX(0.97); }
+      100%        { transform: scaleX(1); }
+    }
+
+    .lungs-group {
+      transform-box: fill-box;
+      transform-origin: 50% 8%;
+      animation: lungsBreath 8s ease-in-out infinite;
+    }
+    @keyframes lungsBreath {
+      0%          { transform: scale(0.96, 0.96); }
+      38%, 48%    { transform: scale(1.18, 1.22); }
+      88%, 98%    { transform: scale(0.93, 0.94); }
+      100%        { transform: scale(0.96, 0.96); }
+    }
+
+    .diaphragm {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: diaphragmBreath 8s ease-in-out infinite;
+    }
+    @keyframes diaphragmBreath {
+      0%          { transform: translateY(0px) scale(1, 1); }
+      38%, 48%    { transform: translateY(7px) scale(1.08, 0.55); }
+      88%, 98%    { transform: translateY(-1px) scale(0.98, 1.06); }
+      100%        { transform: translateY(0px) scale(1, 1); }
+    }
+
+    /* ── 吸氣 / 呼氣固定膠囊輪流亮起 ── */
+    .pill-inhale-glow {
+      opacity: 1;
+      animation: inhaleGlow 8s linear infinite;
+    }
+    @keyframes inhaleGlow {
+      0%, 47%     { opacity: 1; }
+      49%, 99%    { opacity: 0; }
+      100%        { opacity: 1; }
+    }
+
+    .pill-inhale-bg {
+      fill: #0288D1;
+      stroke: #263238;
+      stroke-width: 4px;
+      animation: inhaleBg 8s linear infinite;
+    }
+    @keyframes inhaleBg {
+      0%, 47%     { fill: #0288D1; stroke: #263238; stroke-width: 4px; }
+      49%, 99%    { fill: #ECEFF1; stroke: #B0BEC5; stroke-width: 3px; }
+      100%        { fill: #0288D1; stroke: #263238; stroke-width: 4px; }
+    }
+
+    .pill-inhale-dot {
+      fill: #4FC3F7;
+      stroke: #FFFFFF;
+      stroke-width: 2px;
+      animation: inhaleDotIcon 8s linear infinite;
+    }
+    @keyframes inhaleDotIcon {
+      0%, 47%     { fill: #4FC3F7; stroke: #FFFFFF; stroke-width: 2px; }
+      49%, 99%    { fill: #CFD8DC; stroke: #B0BEC5; stroke-width: 1.5px; }
+      100%        { fill: #4FC3F7; stroke: #FFFFFF; stroke-width: 2px; }
+    }
+
+    .pill-inhale-txt {
+      fill: #FFFFFF;
+      animation: inhaleTxt 8s linear infinite;
+    }
+    @keyframes inhaleTxt {
+      0%, 47%     { fill: #FFFFFF; }
+      49%, 99%    { fill: #90A4AE; }
+      100%        { fill: #FFFFFF; }
+    }
+
+    .pill-exhale-glow {
+      opacity: 0;
+      animation: exhaleGlow 8s linear infinite;
+    }
+    @keyframes exhaleGlow {
+      0%, 48%     { opacity: 0; }
+      50%, 98%    { opacity: 1; }
+      99.5%, 100% { opacity: 0; }
+    }
+
+    .pill-exhale-bg {
+      fill: #ECEFF1;
+      stroke: #B0BEC5;
+      stroke-width: 3px;
+      animation: exhaleBg 8s linear infinite;
+    }
+    @keyframes exhaleBg {
+      0%, 48%     { fill: #ECEFF1; stroke: #B0BEC5; stroke-width: 3px; }
+      50%, 98%    { fill: #757575; stroke: #263238; stroke-width: 4px; }
+      99.5%, 100% { fill: #ECEFF1; stroke: #B0BEC5; stroke-width: 3px; }
+    }
+
+    .pill-exhale-dot {
+      fill: #CFD8DC;
+      stroke: #B0BEC5;
+      stroke-width: 1.5px;
+      animation: exhaleDotIcon 8s linear infinite;
+    }
+    @keyframes exhaleDotIcon {
+      0%, 48%     { fill: #CFD8DC; stroke: #B0BEC5; stroke-width: 1.5px; }
+      50%, 98%    { fill: #BDBDBD; stroke: #FFFFFF; stroke-width: 2px; }
+      99.5%, 100% { fill: #CFD8DC; stroke: #B0BEC5; stroke-width: 1.5px; }
+    }
+
+    .pill-exhale-txt {
+      fill: #90A4AE;
+      animation: exhaleTxt 8s linear infinite;
+    }
+    @keyframes exhaleTxt {
+      0%, 48%     { fill: #90A4AE; }
+      50%, 98%    { fill: #FFFFFF; }
+      99.5%, 100% { fill: #90A4AE; }
+    }
+
+    /* ── 方向箭頭提示（吸氣向左進、呼氣向右出）── */
+    .arrow-inhale {
+      opacity: 1;
+      animation: arrowIn 8s linear infinite;
+    }
+    @keyframes arrowIn {
+      0%, 47%     { opacity: 1; }
+      49%, 99%    { opacity: 0; }
+      100%        { opacity: 1; }
+    }
+
+    .arrow-exhale {
+      opacity: 0;
+      animation: arrowOut 8s linear infinite;
+    }
+    @keyframes arrowOut {
+      0%, 48%     { opacity: 0; }
+      50%, 98%    { opacity: 1; }
+      99.5%, 100% { opacity: 0; }
+    }
+
+    /* ── 藍色吸氣空氣點（6 顆，均速沿鼻腔→氣管→雙肺）── */
+    .dot-in {
+      fill: #29B6F6;
+      stroke: #263238;
+      stroke-width: 1.8px;
+      opacity: 1;
+    }
+
+    .b1 { transform: translate(430px, 209px); animation: flowIn1 8s linear infinite; }
+    @keyframes flowIn1 {
+      0%          { transform: translate(430px, 209px); opacity: 1; }
+      2%          { transform: translate(414px, 208px); opacity: 1; }
+      6%          { transform: translate(384px, 204px); opacity: 1; }
+      10%         { transform: translate(358px, 218px); opacity: 1; }
+      14%         { transform: translate(354px, 250px); opacity: 1; }
+      18%         { transform: translate(354px, 284px); opacity: 1; }
+      22%         { transform: translate(332px, 304px); opacity: 1; }
+      25%         { transform: translate(328px, 326px); opacity: 1; }
+      28%         { transform: translate(328px, 330px); opacity: 0; }
+      99%, 100%   { transform: translate(430px, 209px); opacity: 0; }
+    }
+
+    .b2 { transform: translate(464px, 209px); animation: flowIn2 8s linear infinite; }
+    @keyframes flowIn2 {
+      0%          { transform: translate(464px, 209px); opacity: 1; }
+      6%          { transform: translate(414px, 208px); opacity: 1; }
+      10%         { transform: translate(384px, 204px); opacity: 1; }
+      14%         { transform: translate(358px, 218px); opacity: 1; }
+      18%         { transform: translate(354px, 250px); opacity: 1; }
+      22%         { transform: translate(354px, 284px); opacity: 1; }
+      26%         { transform: translate(376px, 304px); opacity: 1; }
+      29%         { transform: translate(380px, 326px); opacity: 1; }
+      32%         { transform: translate(380px, 330px); opacity: 0; }
+      99%, 100%   { transform: translate(464px, 209px); opacity: 0; }
+    }
+
+    .b3 { transform: translate(498px, 209px); animation: flowIn3 8s linear infinite; }
+    @keyframes flowIn3 {
+      0%          { transform: translate(498px, 209px); opacity: 1; }
+      10%         { transform: translate(414px, 208px); opacity: 1; }
+      14%         { transform: translate(384px, 204px); opacity: 1; }
+      18%         { transform: translate(358px, 218px); opacity: 1; }
+      22%         { transform: translate(354px, 250px); opacity: 1; }
+      26%         { transform: translate(354px, 284px); opacity: 1; }
+      30%         { transform: translate(332px, 304px); opacity: 1; }
+      33%         { transform: translate(328px, 326px); opacity: 1; }
+      36%         { transform: translate(328px, 330px); opacity: 0; }
+      99%, 100%   { transform: translate(498px, 209px); opacity: 0; }
+    }
+
+    .b4 { transform: translate(532px, 209px); animation: flowIn4 8s linear infinite; }
+    @keyframes flowIn4 {
+      0%          { transform: translate(532px, 209px); opacity: 1; }
+      14%         { transform: translate(414px, 208px); opacity: 1; }
+      18%         { transform: translate(384px, 204px); opacity: 1; }
+      22%         { transform: translate(358px, 218px); opacity: 1; }
+      26%         { transform: translate(354px, 250px); opacity: 1; }
+      30%         { transform: translate(354px, 284px); opacity: 1; }
+      34%         { transform: translate(376px, 304px); opacity: 1; }
+      37%         { transform: translate(380px, 326px); opacity: 1; }
+      40%         { transform: translate(380px, 330px); opacity: 0; }
+      99%, 100%   { transform: translate(532px, 209px); opacity: 0; }
+    }
+
+    .b5 { transform: translate(566px, 209px); animation: flowIn5 8s linear infinite; }
+    @keyframes flowIn5 {
+      0%          { transform: translate(566px, 209px); opacity: 1; }
+      19%         { transform: translate(414px, 208px); opacity: 1; }
+      23%         { transform: translate(384px, 204px); opacity: 1; }
+      27%         { transform: translate(358px, 218px); opacity: 1; }
+      31%         { transform: translate(354px, 250px); opacity: 1; }
+      35%         { transform: translate(354px, 284px); opacity: 1; }
+      39%         { transform: translate(332px, 304px); opacity: 1; }
+      42%         { transform: translate(328px, 326px); opacity: 1; }
+      45%         { transform: translate(328px, 330px); opacity: 0; }
+      99%, 100%   { transform: translate(566px, 209px); opacity: 0; }
+    }
+
+    .b6 { transform: translate(600px, 209px); animation: flowIn6 8s linear infinite; }
+    @keyframes flowIn6 {
+      0%          { transform: translate(600px, 209px); opacity: 1; }
+      23%         { transform: translate(414px, 208px); opacity: 1; }
+      27%         { transform: translate(384px, 204px); opacity: 1; }
+      31%         { transform: translate(358px, 218px); opacity: 1; }
+      35%         { transform: translate(354px, 250px); opacity: 1; }
+      39%         { transform: translate(354px, 284px); opacity: 1; }
+      43%         { transform: translate(376px, 304px); opacity: 1; }
+      46%         { transform: translate(380px, 326px); opacity: 1; }
+      49%         { transform: translate(380px, 330px); opacity: 0; }
+      99%, 100%   { transform: translate(600px, 209px); opacity: 0; }
+    }
+
+    /* ── 灰色呼氣空氣點（6 顆，均速沿雙肺→氣管→鼻腔流出）── */
+    .dot-out {
+      fill: #9E9E9E;
+      stroke: #424242;
+      stroke-width: 1.8px;
+      opacity: 0;
+    }
+
+    .g1 { transform: translate(328px, 326px); animation: flowOut1 8s linear infinite; }
+    @keyframes flowOut1 {
+      0%, 50%     { transform: translate(328px, 326px); opacity: 0; }
+      51%         { transform: translate(328px, 326px); opacity: 1; }
+      54%         { transform: translate(332px, 304px); opacity: 1; }
+      58%         { transform: translate(354px, 284px); opacity: 1; }
+      62%         { transform: translate(354px, 250px); opacity: 1; }
+      66%         { transform: translate(358px, 218px); opacity: 1; }
+      70%         { transform: translate(384px, 204px); opacity: 1; }
+      74%         { transform: translate(414px, 208px); opacity: 1; }
+      91%         { transform: translate(550px, 209px); opacity: 1; }
+      94%, 100%   { transform: translate(574px, 209px); opacity: 0; }
+    }
+
+    .g2 { transform: translate(380px, 326px); animation: flowOut2 8s linear infinite; }
+    @keyframes flowOut2 {
+      0%, 54%     { transform: translate(380px, 326px); opacity: 0; }
+      55%         { transform: translate(380px, 326px); opacity: 1; }
+      58%         { transform: translate(376px, 304px); opacity: 1; }
+      62%         { transform: translate(354px, 284px); opacity: 1; }
+      66%         { transform: translate(354px, 250px); opacity: 1; }
+      70%         { transform: translate(358px, 218px); opacity: 1; }
+      74%         { transform: translate(384px, 204px); opacity: 1; }
+      78%         { transform: translate(414px, 208px); opacity: 1; }
+      94%         { transform: translate(542px, 209px); opacity: 1; }
+      97%, 100%   { transform: translate(566px, 209px); opacity: 0; }
+    }
+
+    .g3 { transform: translate(328px, 326px); animation: flowOut3 8s linear infinite; }
+    @keyframes flowOut3 {
+      0%, 58%     { transform: translate(328px, 326px); opacity: 0; }
+      59%         { transform: translate(328px, 326px); opacity: 1; }
+      62%         { transform: translate(332px, 304px); opacity: 1; }
+      66%         { transform: translate(354px, 284px); opacity: 1; }
+      70%         { transform: translate(354px, 250px); opacity: 1; }
+      74%         { transform: translate(358px, 218px); opacity: 1; }
+      78%         { transform: translate(384px, 204px); opacity: 1; }
+      82%         { transform: translate(414px, 208px); opacity: 1; }
+      95%         { transform: translate(518px, 209px); opacity: 1; }
+      98%, 100%   { transform: translate(542px, 209px); opacity: 0; }
+    }
+
+    .g4 { transform: translate(380px, 326px); animation: flowOut4 8s linear infinite; }
+    @keyframes flowOut4 {
+      0%, 62%     { transform: translate(380px, 326px); opacity: 0; }
+      63%         { transform: translate(380px, 326px); opacity: 1; }
+      66%         { transform: translate(376px, 304px); opacity: 1; }
+      70%         { transform: translate(354px, 284px); opacity: 1; }
+      74%         { transform: translate(354px, 250px); opacity: 1; }
+      78%         { transform: translate(358px, 218px); opacity: 1; }
+      82%         { transform: translate(384px, 204px); opacity: 1; }
+      86%         { transform: translate(414px, 208px); opacity: 1; }
+      96%         { transform: translate(494px, 209px); opacity: 1; }
+      99%, 100%   { transform: translate(518px, 209px); opacity: 0; }
+    }
+
+    .g5 { transform: translate(328px, 326px); animation: flowOut5 8s linear infinite; }
+    @keyframes flowOut5 {
+      0%, 66%     { transform: translate(328px, 326px); opacity: 0; }
+      67%         { transform: translate(328px, 326px); opacity: 1; }
+      70%         { transform: translate(332px, 304px); opacity: 1; }
+      74%         { transform: translate(354px, 284px); opacity: 1; }
+      78%         { transform: translate(354px, 250px); opacity: 1; }
+      82%         { transform: translate(358px, 218px); opacity: 1; }
+      86%         { transform: translate(384px, 204px); opacity: 1; }
+      90%         { transform: translate(414px, 208px); opacity: 1; }
+      96%         { transform: translate(462px, 209px); opacity: 1; }
+      99%, 100%   { transform: translate(486px, 209px); opacity: 0; }
+    }
+
+    .g6 { transform: translate(380px, 326px); animation: flowOut6 8s linear infinite; }
+    @keyframes flowOut6 {
+      0%, 70%     { transform: translate(380px, 326px); opacity: 0; }
+      71%         { transform: translate(380px, 326px); opacity: 1; }
+      74%         { transform: translate(376px, 304px); opacity: 1; }
+      78%         { transform: translate(354px, 284px); opacity: 1; }
+      82%         { transform: translate(354px, 250px); opacity: 1; }
+      86%         { transform: translate(358px, 218px); opacity: 1; }
+      90%         { transform: translate(384px, 204px); opacity: 1; }
+      94%         { transform: translate(414px, 208px); opacity: 1; }
+      97%         { transform: translate(438px, 209px); opacity: 1; }
+      99.5%, 100% { transform: translate(458px, 209px); opacity: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#F2F8FC" />
+  <rect x="28" y="24" width="744" height="392" rx="34" fill="#E3F0F9" />
+  <rect x="136" y="106" width="528" height="304" rx="140" fill="#FFFFFF" fill-opacity="0.52" />
+
+  
+  <g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+    
+    <path d="M 272 164 C 232 146, 190 176, 192 226 C 193 254, 210 274, 226 280 C 222 262, 234 242, 250 226 C 262 212, 270 198, 274 184 Z" />
+    <ellipse cx="272" cy="174" rx="10" ry="13" transform="rotate(-15 272 174)" />
+    
+    <path d="M 304 274 C 282 284, 266 318, 270 344 C 274 366, 286 382, 300 388 L 308 370 C 296 364, 290 352, 290 338 C 290 322, 298 302, 312 292 Z" />
+    
+    <path d="M 311 130 C 354 118, 400 134, 404 172 C 405 180, 404 185, 408 188 C 418 194, 426 198, 425 204 C 424 209, 416 211, 407 210 C 406 214, 407 219, 404 221 C 406 226, 404 234, 396 239 C 388 244, 370 244, 360 241 L 359 258 L 318 258 L 318 230 C 296 220, 286 180, 311 130 Z" />
+    <path d="M 404 164 C 410 140, 388 116, 344 114 C 300 112, 270 142, 270 182 C 270 214, 290 238, 316 240 C 318 224, 316 208, 318 192 C 320 176, 328 168, 344 168 C 356 168, 366 158, 376 150 C 386 156, 396 160, 404 164 Z" />
+    
+    <path d="M 322 256 C 304 256, 288 270, 286 296 C 282 340, 284 384, 288 416 C 290 420, 302 420, 360 418 L 364 256 Z" />
+  </g>
+  <g class="torso-front">
+    <path d="M 358 256 C 384 258, 404 274, 412 304 C 416 322, 414 342, 406 356 C 414 370, 416 392, 404 410 C 398 416, 384 418, 358 418 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </g>
+
+  
+  <g stroke="#263238" stroke-linejoin="round" stroke-linecap="round">
+    
+    <path d="M 272 164 C 232 146, 190 176, 192 226 C 193 254, 210 274, 226 280 C 222 262, 234 242, 250 226 C 262 212, 270 198, 274 184 Z" fill="#2B303A" stroke-width="4.5" />
+    <path d="M 248 172 C 224 170, 204 190, 204 220" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="7" />
+    
+    <ellipse cx="272" cy="174" rx="10" ry="13" transform="rotate(-15 272 174)" fill="#FFD54F" stroke-width="4" />
+    
+    <path d="M 304 274 C 282 284, 266 318, 270 344 C 274 366, 286 382, 300 388 L 308 370 C 296 364, 290 352, 290 338 C 290 322, 298 302, 312 292 Z" fill="#FFDEC2" stroke-width="4.2" />
+    <path d="M 290 298 C 280 310, 276 326, 277 340" fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="5" />
+  </g>
+
+  
+  
+  <path d="M 322 256 C 304 256, 288 270, 286 296 C 282 340, 284 384, 288 416 C 290 420, 302 420, 360 418 L 364 256 Z" fill="#9575CD" />
+  
+  <rect x="348" y="256" width="18" height="162" fill="#9575CD" />
+  
+  <path d="M 322 256 C 304 256, 288 270, 286 296 C 282 340, 284 384, 288 416 C 290 420, 302 420, 360 418" fill="none" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+
+  
+  <g class="torso-front">
+    <path d="M 358 256 C 384 258, 404 274, 412 304 C 416 322, 414 342, 406 356 C 414 370, 416 392, 404 410 C 398 416, 384 418, 358 418 Z" fill="#9575CD" />
+    <path d="M 399 369 C 406 376, 408 390, 402 401" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path d="M 358 256 C 384 258, 404 274, 412 304 C 416 322, 414 342, 406 356 C 414 370, 416 392, 404 410 C 398 416, 384 418, 358 418" fill="none" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </g>
+
+  
+  <g stroke-linejoin="round" stroke-linecap="round">
+    
+    <path d="M 311 130 C 354 118, 400 134, 404 172 C 405 180, 404 185, 408 188 C 418 194, 426 198, 425 204 C 424 209, 416 211, 407 210 C 406 214, 407 219, 404 221 C 406 226, 404 234, 396 239 C 388 244, 370 244, 360 241 L 359 258 L 318 258 L 318 230 C 296 220, 286 180, 311 130 Z" fill="#FFDEC2" stroke="#263238" stroke-width="4.5" />
+    
+    <ellipse cx="390" cy="202" rx="7" ry="4" fill="#FFFFFF" fill-opacity="0.30" />
+    
+    <path d="M 313 256 Q 340 264 364 256 L 362 267 Q 340 274 314 266 Z" fill="#7E57C2" stroke="#263238" stroke-width="3.5" />
+    
+    <path d="M 294 282 C 300 274, 308 269, 315 268" fill="none" stroke="#7E57C2" stroke-width="7" />
+
+    
+    <path d="M 404 164 C 410 140, 388 116, 344 114 C 300 112, 270 142, 270 182 C 270 214, 290 238, 316 240 C 318 224, 316 208, 318 192 C 320 176, 328 168, 344 168 C 356 168, 366 158, 376 150 C 386 156, 396 160, 404 164 Z" fill="#2B303A" stroke="#263238" stroke-width="4.5" />
+    
+    <path d="M 304 134 C 326 122, 356 122, 376 132" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="8.5" />
+
+    
+    <ellipse cx="324" cy="196" rx="10" ry="13" fill="#FFDEC2" stroke="#263238" stroke-width="3.5" />
+    <path d="M 323 191 Q 328 196 323 201" fill="none" stroke="#263238" stroke-width="2" />
+
+    
+    <path d="M 374 169 Q 384 163 394 169" fill="none" stroke="#263238" stroke-width="3.2" />
+    <ellipse cx="384" cy="184" rx="5.5" ry="7.8" fill="#263238" />
+    <circle cx="386" cy="181" r="2.2" fill="#FFFFFF" />
+
+    
+    <path d="M 413 206 Q 417 208 412 209" fill="none" stroke="#263238" stroke-width="1.8" />
+    <path d="M 404 221 Q 395 224 388 219" fill="none" stroke="#263238" stroke-width="2.8" />
+  </g>
+
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 414 208 L 384 204 L 358 218 L 354 256" stroke="#546E7A" stroke-opacity="0.35" stroke-width="16" />
+    <path d="M 414 208 L 384 204 L 358 218 L 354 256" stroke="#FFFFFF" stroke-opacity="0.80" stroke-width="12" />
+  </g>
+
+  
+  
+  <g class="chest-window">
+    <rect x="294" y="268" width="106" height="114" rx="34" fill="#F7FBFE" fill-opacity="0.93" stroke="#263238" stroke-width="3.5" vector-effect="non-scaling-stroke" />
+    <path d="M 308 292 C 308 282, 316 276, 326 276" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </g>
+
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 354 248 L 354 284 L 334 304 M 354 284 L 374 304" stroke="#263238" stroke-width="17" />
+    <path d="M 354 248 L 354 284 L 334 304 M 354 284 L 374 304" stroke="#EEF6FA" stroke-width="12" />
+    
+    <path d="M 349 262 L 359 262 M 349 270 L 359 270 M 349 278 L 359 278" stroke="#B0BEC5" stroke-width="1.8" />
+  </g>
+
+  
+  <g class="lungs-group" stroke-linejoin="round" stroke-linecap="round">
+    
+    <path d="M 340 289 C 332 287, 322 296, 316 310 C 309 326, 310 340, 322 343 C 332 345, 344 342, 348 336 C 350 326, 349 304, 346 294 C 344 290, 342 289, 340 289 Z" fill="#F48FB1" stroke="#263238" stroke-width="3.5" />
+    <path d="M 332 300 C 325 304, 320 314, 320 324" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="6.5" />
+    
+    <path d="M 368 289 C 376 287, 386 296, 392 310 C 399 326, 398 340, 386 343 C 376 345, 364 342, 360 336 C 361 326, 360 310, 362 294 C 364 290, 366 289, 368 289 Z" fill="#F48FB1" stroke="#263238" stroke-width="3.5" />
+    <path d="M 378 300 C 384 304, 388 310, 389 316" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="6" />
+  </g>
+
+  
+  <g class="diaphragm" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 310 361 Q 354 338, 398 361 C 404 364, 404 373, 396 372 Q 354 352, 312 372 C 304 373, 304 364, 310 361 Z" fill="#E57373" stroke="#263238" stroke-width="3.2" vector-effect="non-scaling-stroke" />
+    <path d="M 326 361 Q 354 348, 382 361" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="4" vector-effect="non-scaling-stroke" />
+  </g>
+
+  
+  
+  <g class="arrow-inhale" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 544 233 L 502 233 L 502 226 L 484 238 L 502 250 L 502 243 L 544 243 Z" fill="#29B6F6" />
+  </g>
+  
+  <g class="arrow-exhale" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 484 233 L 526 233 L 526 226 L 544 238 L 526 250 L 526 243 L 484 243 Z" fill="#9E9E9E" />
+  </g>
+
+  
+  <circle class="dot-in b1" cx="0" cy="0" r="5.2" />
+  <circle class="dot-in b2" cx="0" cy="0" r="5.2" />
+  <circle class="dot-in b3" cx="0" cy="0" r="5.2" />
+  <circle class="dot-in b4" cx="0" cy="0" r="5.2" />
+  <circle class="dot-in b5" cx="0" cy="0" r="5.2" />
+  <circle class="dot-in b6" cx="0" cy="0" r="5.2" />
+
+  
+  <circle class="dot-out g1" cx="0" cy="0" r="5.2" />
+  <circle class="dot-out g2" cx="0" cy="0" r="5.2" />
+  <circle class="dot-out g3" cx="0" cy="0" r="5.2" />
+  <circle class="dot-out g4" cx="0" cy="0" r="5.2" />
+  <circle class="dot-out g5" cx="0" cy="0" r="5.2" />
+  <circle class="dot-out g6" cx="0" cy="0" r="5.2" />
+
+  
+  
+  <g>
+    <rect x="300" y="10" width="200" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="300" y="10" width="200" height="36" rx="18" fill="#FFE082" stroke="#263238" stroke-width="4" />
+    <text x="400" y="35.5" font-size="20" fill="#263238" text-anchor="middle">吸氣和呼氣</text>
+  </g>
+
+  
+  <g>
+    <rect x="248" y="56" width="136" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect class="pill-inhale-glow" x="248" y="56" width="136" height="40" rx="20" fill="none" stroke="#FFF176" stroke-width="10" />
+    <rect class="pill-inhale-bg" x="248" y="56" width="136" height="40" rx="20" />
+    <circle class="pill-inhale-dot" cx="282" cy="76" r="6.5" />
+    <text class="pill-inhale-txt" x="328" y="83.5" font-size="20" text-anchor="middle">吸氣</text>
+  </g>
+
+  
+  <g>
+    <rect x="416" y="56" width="136" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect class="pill-exhale-glow" x="416" y="56" width="136" height="40" rx="20" fill="none" stroke="#FFF176" stroke-width="10" />
+    <rect class="pill-exhale-bg" x="416" y="56" width="136" height="40" rx="20" />
+    <circle class="pill-exhale-dot" cx="450" cy="76" r="6.5" />
+    <text class="pill-exhale-txt" x="496" y="83.5" font-size="20" text-anchor="middle">呼氣</text>
+  </g>
+
+  
+  <g>
+    <line x1="468" y1="168" x2="416" y2="195" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+    <line x1="468" y1="168" x2="416" y2="195" stroke="#263238" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="416" cy="195" r="4.8" fill="#263238" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="462" y="138" width="84" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="462" y="138" width="84" height="36" rx="18" fill="#FFCC80" stroke="#263238" stroke-width="3.8" />
+    <text x="504" y="163.5" font-size="20" fill="#263238" text-anchor="middle">鼻子</text>
+  </g>
+
+  
+  <g>
+    <line x1="494" y1="319" x2="380" y2="319" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+    <line x1="494" y1="319" x2="380" y2="319" stroke="#263238" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="380" cy="319" r="4.8" fill="#263238" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="494" y="301" width="72" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="494" y="301" width="72" height="36" rx="18" fill="#F8BBD0" stroke="#263238" stroke-width="3.8" />
+    <text x="530" y="326.5" font-size="20" fill="#263238" text-anchor="middle">肺</text>
+  </g>
+</svg>

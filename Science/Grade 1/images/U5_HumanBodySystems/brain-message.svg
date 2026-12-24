@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="大腦送訊息給肌肉：葛蕾絲準備踢球時，大腦亮起並發出藍色訊息沿脊髓與腿的神經傳到大腿肌肉，肌肉亮起後踢出足球">
+  <title>大腦送訊息給肌肉</title>
+  <style>
+    text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+      fill: #263238;
+      user-select: none;
+    }
+
+    .brain-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: brainPulse 7s ease-in-out infinite;
+    }
+
+    .brain-organ {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: brainBump 7s ease-in-out infinite;
+    }
+
+    .muscle-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: muscleGlow 7s ease-in-out infinite;
+    }
+
+    .muscle-belly {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: muscleActivate 7s ease-in-out infinite;
+    }
+
+    .kicking-leg {
+      transform-box: view-box;
+      transform-origin: 268px 258px;
+      animation: kickLeg 7s infinite;
+    }
+
+    .muscle-label-upright {
+      transform-box: view-box;
+      transform-origin: 262px 296px;
+      animation: keepLabelUpright 7s infinite;
+    }
+
+    .message-packet {
+      animation: moveMessage 7s linear infinite;
+    }
+
+    .message-halo {
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: haloBeat 0.9s ease-in-out infinite;
+    }
+
+    .ball-flight {
+      animation: flyBall 7s linear infinite;
+    }
+
+    .ball-spin {
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      animation: spinBall 7s linear infinite;
+    }
+
+    .ball-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ballShadowFade 7s linear infinite;
+    }
+
+    .flight-arc {
+      animation: arcReveal 7s ease-in-out infinite;
+    }
+
+    .kick-burst {
+      animation: burstPop 7s ease-out infinite;
+    }
+
+    @keyframes brainPulse {
+      0% { opacity: 0.35; transform: scale(0.98); }
+      7% { opacity: 0.92; transform: scale(1.13); }
+      14% { opacity: 0.25; transform: scale(1.0); }
+      20%, 92% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 0.35; transform: scale(0.98); }
+    }
+
+    @keyframes brainBump {
+      0%, 100% { transform: scale(1); }
+      7% { transform: scale(1.07); }
+      15% { transform: scale(1); }
+    }
+
+    @keyframes moveMessage {
+      0% { transform: translate(272px, 122px) scale(1); opacity: 1; }
+      6% { transform: translate(272px, 122px) scale(1.12); opacity: 1; }
+      14.0% { transform: translate(272px, 122px) scale(1); opacity: 1; }
+      17.2% { transform: translate(254px, 130px) scale(1); opacity: 1; }
+      20.7% { transform: translate(246px, 150px) scale(1); opacity: 1; }
+      27.3% { transform: translate(245px, 190px) scale(1); opacity: 1; }
+      34.2% { transform: translate(244px, 232px) scale(1); opacity: 1; }
+      37.4% { transform: translate(252px, 250px) scale(1); opacity: 1; }
+      40.3% { transform: translate(268px, 258px) scale(1); opacity: 1; }
+      43.0% { transform: translate(272px, 274px) scale(1); opacity: 1; }
+      46.0% { transform: translate(270px, 292px) scale(1.1); opacity: 1; }
+      50.5% { transform: translate(270px, 292px) scale(0.75); opacity: 0; }
+      88.0% { transform: translate(272px, 122px) scale(0.8); opacity: 0; }
+      94.0%, 100% { transform: translate(272px, 122px) scale(1); opacity: 1; }
+    }
+
+    @keyframes haloBeat {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; }
+      50% { transform: scale(1.42); opacity: 0.2; }
+    }
+
+    @keyframes muscleGlow {
+      0%, 44% { opacity: 0; transform: scale(0.9); }
+      48% { opacity: 0.95; transform: scale(1.18); }
+      65% { opacity: 0.85; transform: scale(1.12); }
+      76%, 100% { opacity: 0; transform: scale(0.95); }
+    }
+
+    @keyframes muscleActivate {
+      0%, 44% { transform: scale(1); fill: #EF5350; }
+      48%, 65% { transform: scale(1.14); fill: #FF3D3D; }
+      76%, 100% { transform: scale(1); fill: #EF5350; }
+    }
+
+    @keyframes kickLeg {
+      0%, 50% {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
+      }
+      55% {
+        transform: rotate(-30deg);
+        animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      61%, 66% {
+        transform: rotate(-52deg);
+        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+      }
+      78%, 100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes keepLabelUpright {
+      0%, 50% {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
+      }
+      55% {
+        transform: rotate(30deg);
+        animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      61%, 66% {
+        transform: rotate(52deg);
+        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+      }
+      78%, 100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes flyBall {
+      0%, 55% { transform: translate(350px, 354px); opacity: 1; }
+      60% { transform: translate(418px, 303px); opacity: 1; }
+      65% { transform: translate(489px, 260px); opacity: 1; }
+      70% { transform: translate(563px, 226px); opacity: 1; }
+      75% { transform: translate(641px, 201px); opacity: 1; }
+      79% { transform: translate(722px, 185px); opacity: 1; }
+      83% { transform: translate(745px, 182px); opacity: 0; }
+      85% { transform: translate(350px, 354px); opacity: 0; }
+      91%, 100% { transform: translate(350px, 354px); opacity: 1; }
+    }
+
+    @keyframes spinBall {
+      0%, 55% { transform: rotate(0deg); }
+      79%, 83% { transform: rotate(480deg); }
+      85%, 100% { transform: rotate(0deg); }
+    }
+
+    @keyframes ballShadowFade {
+      0%, 55% { opacity: 1; transform: scale(1); }
+      66% { opacity: 0.25; transform: scale(0.5); }
+      72%, 85% { opacity: 0; transform: scale(0.35); }
+      91%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes arcReveal {
+      0%, 53% { opacity: 0.22; }
+      60%, 79% { opacity: 0.92; }
+      84%, 100% { opacity: 0.22; }
+    }
+
+    @keyframes burstPop {
+      0%, 54% { opacity: 0; }
+      56% { opacity: 1; }
+      62%, 100% { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="ball-clip">
+      <circle cx="0" cy="0" r="26.5" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#EBF6FD" />
+  <path d="M 0 344 Q 200 326 420 340 Q 640 354 800 334 L 800 384 L 0 384 Z" fill="#DDF0D2" />
+  <rect x="0" y="382" width="800" height="58" fill="#C7E6B5" />
+  <line x1="0" y1="382" x2="800" y2="382" stroke="#85B870" stroke-width="3" />
+
+  
+  <ellipse cx="274" cy="384" rx="30" ry="6" fill="#A6CE90" />
+  <ellipse class="ball-shadow" cx="350" cy="384" rx="24" ry="5" fill="#A6CE90" />
+
+  
+  <g class="flight-arc">
+    <path d="M 358 348 Q 515 215 712 186" fill="none" stroke="#6FA3BF" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+    <path d="M 702 180 L 716 186 L 704 195" fill="none" stroke="#6FA3BF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="title-capsule">
+    <rect x="260" y="16" width="280" height="46" rx="23" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+    <rect x="260" y="16" width="280" height="46" rx="23" fill="#FFE082" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="282" y="22" width="236" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.48" />
+    <text x="400" y="47" text-anchor="middle" font-size="22">大腦送訊息給肌肉</text>
+  </g>
+
+  
+  <g id="grace-sticker-base" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 213 134 C 186 122, 166 138, 168 162 C 170 176, 178 184, 184 188 C 184 176, 190 162, 200 156 C 207 152, 212 148, 215 144 Z" />
+    <ellipse cx="218" cy="138" rx="8" ry="11" transform="rotate(-18 218 138)" />
+    
+    <path d="M 278 206 C 292 212, 308 216, 326 202 C 333 197, 338 206, 332 213 C 314 228, 294 228, 276 220 Z" />
+    
+    <path d="M 250 260 L 248 318 C 248 338, 252 356, 256 364 L 278 364 C 282 352, 286 330, 284 314 L 284 260 Z" />
+    <path d="M 254 362 L 280 362 C 294 364, 304 370, 304 378 C 304 381, 300 382, 294 382 L 254 382 C 248 382, 246 378, 248 372 Z" />
+    
+    <path d="M 244 182 L 244 202 L 274 202 L 274 182 Z" />
+    <path d="M 240 200 C 234 218, 234 244, 240 264 C 248 272, 276 272, 286 262 C 292 246, 294 220, 282 200 C 272 194, 250 194, 240 200 Z" />
+    
+    <path d="M 272 80 C 304 82, 318 100, 320 124 L 322 138 C 325 144, 330 148, 329 154 C 328 158, 324 159, 321 160 C 320 172, 316 184, 302 188 C 290 192, 274 190, 260 188 C 240 186, 218 168, 215 138 C 212 106, 236 78, 272 80 Z" />
+    
+    <path d="M 264 214 C 272 224, 280 232, 306 232 C 313 232, 314 242, 306 244 C 278 248, 264 242, 254 226 Z" />
+  </g>
+
+  
+  <g id="grace-body">
+    
+    <path d="M 278 206 C 292 212, 308 216, 326 202 C 333 197, 338 206, 332 213 C 314 228, 294 228, 276 220 Z" fill="#F3C4A0" fill-opacity="0.56" stroke="#263238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 213 134 C 186 122, 166 138, 168 162 C 170 176, 178 184, 184 188 C 184 176, 190 162, 200 156 C 207 152, 212 148, 215 144 Z" fill="#37474F" stroke="#263238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 176 144 C 180 135, 192 132, 202 136" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="4.5" stroke-linecap="round" />
+    <ellipse cx="218" cy="138" rx="8" ry="11" transform="rotate(-18 218 138)" fill="#9575CD" stroke="#263238" stroke-width="3.5" />
+
+    
+    <g id="standing-leg">
+      <path d="M 250 260 L 248 318 C 248 338, 252 356, 256 364 L 278 364 C 282 352, 286 330, 284 314 L 284 260 Z" fill="#F3C4A0" fill-opacity="0.52" stroke="#263238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 253 351 L 282 351 L 278 364 L 256 364 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 254 362 L 280 362 C 294 364, 304 370, 304 378 C 304 381, 300 382, 294 382 L 254 382 C 248 382, 246 378, 248 372 Z" fill="#7E57C2" fill-opacity="0.85" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 248 375 L 304 375 C 304 380, 300 382, 294 382 L 254 382 C 249 382, 247 379, 248 375 Z" fill="#FFFFFF" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    </g>
+
+    
+    <path d="M 244 182 L 244 202 L 274 202 L 274 182 Z" fill="#FBD2B0" fill-opacity="0.58" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 240 200 C 234 218, 234 244, 240 264 C 248 272, 276 272, 286 262 C 292 246, 294 220, 282 200 C 272 194, 250 194, 240 200 Z" fill="#9575CD" fill-opacity="0.48" stroke="#263238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 248 202 C 258 208, 272 208, 280 201" fill="none" stroke="#7E57C2" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85" />
+    <path d="M 278 212 C 283 226, 283 242, 278 254" fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="5" stroke-linecap="round" />
+
+    
+    <path d="M 264 214 C 272 224, 280 232, 306 232 C 313 232, 314 242, 306 244 C 278 248, 264 242, 254 226 Z" fill="#FBD2B0" fill-opacity="0.54" stroke="#263238" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 272 80 C 304 82, 318 100, 320 124 L 322 138 C 325 144, 330 148, 329 154 C 328 158, 324 159, 321 160 C 320 172, 316 184, 302 188 C 290 192, 274 190, 260 188 C 240 186, 218 168, 215 138 C 212 106, 236 78, 272 80 Z" fill="#FBD2B0" fill-opacity="0.58" stroke="#263238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 216 140 C 212 104, 236 78, 274 80 C 302 81, 317 98, 320 122 C 308 112, 294 94, 268 92 C 242 90, 224 114, 222 140 Z" fill="#37474F" fill-opacity="0.32" />
+    <path d="M 294 86 C 310 92, 320 106, 321 128 C 313 122, 306 112, 300 100 Z" fill="#37474F" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M 254 85 C 266 83, 278 84, 288 88" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round" />
+    
+    <ellipse cx="303" cy="151" rx="4.6" ry="6" fill="#263238" />
+    <circle cx="304.6" cy="148.6" r="1.8" fill="#FFFFFF" />
+    <path d="M 296 140 Q 303 135 309 140" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="295" cy="165" rx="7" ry="4.4" fill="#FF8A80" fill-opacity="0.42" />
+    <path d="M 310 169 Q 315 174 320 168" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <path d="M 246 150 L 245 190 L 244 232 Q 246 244 252 250 Q 258 256 268 258" fill="none" stroke="#263238" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g class="kicking-leg">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 250 258 C 244 282, 240 306, 242 320 C 234 338, 226 352, 226 362 L 250 364 C 258 348, 270 330, 276 318 C 282 300, 286 280, 284 258 C 276 250, 258 250, 250 258 Z" />
+      <path d="M 222 358 L 249 357 C 260 360, 268 366, 266 373 C 264 377, 258 378, 250 378 L 222 376 C 217 375, 217 366, 222 358 Z" />
+    </g>
+
+    
+    <path d="M 250 258 C 244 282, 240 306, 242 320 C 234 338, 226 352, 226 362 L 250 364 C 258 348, 270 330, 276 318 C 282 300, 286 280, 284 258 C 276 250, 258 250, 250 258 Z" fill="#FBD2B0" fill-opacity="0.6" stroke="#263238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 226 349 L 255 352 L 250 364 L 225 362 Z" fill="#FFFFFF" fill-opacity="0.92" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 222 358 L 249 357 C 260 360, 268 366, 266 373 C 264 377, 258 378, 250 378 L 222 376 C 217 375, 217 366, 222 358 Z" fill="#9575CD" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 219 370 L 266 372 C 264 377, 258 378, 250 378 L 222 376 C 219 375, 218 373, 219 370 Z" fill="#FFFFFF" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 236 362 Q 248 362 254 366" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <path d="M 268 258 Q 260 288 254 318 Q 246 338 242 354" fill="none" stroke="#263238" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 268 258 Q 260 288 254 318 Q 246 338 242 354" fill="none" stroke="#FFD54F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="muscle-glow">
+      <ellipse cx="270" cy="291" rx="20" ry="30" fill="#FFEB3B" fill-opacity="0.72" stroke="#FFD54F" stroke-width="4" />
+    </g>
+
+    
+    <g class="muscle-belly">
+      <path d="M 271 267 C 281 273, 284 290, 279 306 C 276 314, 267 316, 263 310 C 258 300, 258 282, 264 270 C 266 266, 269 266, 271 267 Z" fill="#EF5350" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 267 274 Q 265 290 268 306" fill="none" stroke="#B71C1C" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+      <path d="M 274 275 Q 277 290 273 305" fill="none" stroke="#B71C1C" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+      <path d="M 266 276 C 264 284, 264 292, 266 298" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 268 258 Q 272 266 272 274 Q 272 283 270 292" fill="none" stroke="#263238" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 268 258 Q 272 266 272 274 Q 272 283 270 292" fill="none" stroke="#FFD54F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="muscle-label-upright">
+      <line x1="160" y1="298" x2="262" y2="296" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+      <line x1="160" y1="298" x2="262" y2="296" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+      <circle cx="262" cy="296" r="5" fill="#FFFFFF" stroke="#263238" stroke-width="2.5" />
+      <rect x="76" y="279" width="84" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+      <rect x="76" y="279" width="84" height="38" rx="19" fill="#FFAB91" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <rect x="90" y="284" width="56" height="7.5" rx="3.75" fill="#FFFFFF" fill-opacity="0.45" />
+      <text x="118" y="305" text-anchor="middle" font-size="20">肌肉</text>
+    </g>
+  </g>
+
+  
+  <path d="M 246 150 L 245 190 L 244 232 Q 246 244 252 250 Q 258 256 268 258" fill="none" stroke="#FFD54F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g id="brain-system">
+    <g class="brain-glow">
+      <path d="M 226 135 C 222 114, 234 94, 258 92 C 280 90, 302 98, 306 115 C 310 132, 300 144, 282 146 C 266 148, 234 150, 226 135 Z" fill="#FFEB3B" fill-opacity="0.65" stroke="#FFD54F" stroke-width="5" />
+    </g>
+    <g class="brain-organ">
+      <ellipse cx="242" cy="144" rx="12" ry="9" fill="#F06292" stroke="#263238" stroke-width="2.8" />
+      <path d="M 234 144 Q 242 142 250 145" fill="none" stroke="#AD1457" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+      <path d="M 232 134 C 228 118, 238 100, 258 98 C 276 96, 296 102, 300 116 C 304 128, 296 138, 282 140 C 266 142, 240 144, 232 134 Z" fill="#FF8FA3" stroke="#263238" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M 244 120 Q 252 108 266 112" fill="none" stroke="#C94A6A" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 262 126 Q 274 118 286 124" fill="none" stroke="#C94A6A" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 248 132 Q 260 126 270 134" fill="none" stroke="#C94A6A" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 248 106 Q 268 100 282 108" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="label-brain">
+    <line x1="160" y1="99" x2="238" y2="112" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+    <line x1="160" y1="99" x2="238" y2="112" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+    <circle cx="238" cy="112" r="5" fill="#FFFFFF" stroke="#263238" stroke-width="2.5" />
+    <rect x="76" y="78" width="84" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+    <rect x="76" y="78" width="84" height="38" rx="19" fill="#FFB3C1" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="90" y="83" width="56" height="7.5" rx="3.75" fill="#FFFFFF" fill-opacity="0.48" />
+    <text x="118" y="104" text-anchor="middle" font-size="20">大腦</text>
+  </g>
+
+  <g id="label-nerve">
+    <line x1="160" y1="223" x2="244" y2="223" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+    <line x1="160" y1="223" x2="244" y2="223" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+    <circle cx="244" cy="223" r="5" fill="#FFFFFF" stroke="#263238" stroke-width="2.5" />
+    <rect x="76" y="204" width="84" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+    <rect x="76" y="204" width="84" height="38" rx="19" fill="#FFF176" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="90" y="209" width="56" height="7.5" rx="3.75" fill="#FFFFFF" fill-opacity="0.52" />
+    <text x="118" y="230" text-anchor="middle" font-size="20">神經</text>
+  </g>
+
+  
+  <g class="kick-burst" stroke-linecap="round">
+    <line x1="312" y1="344" x2="326" y2="338" stroke="#FFFFFF" stroke-width="7" />
+    <line x1="310" y1="360" x2="324" y2="358" stroke="#FFFFFF" stroke-width="7" />
+    <line x1="318" y1="374" x2="330" y2="369" stroke="#FFFFFF" stroke-width="7" />
+    <line x1="312" y1="344" x2="326" y2="338" stroke="#263238" stroke-width="3.2" />
+    <line x1="310" y1="360" x2="324" y2="358" stroke="#263238" stroke-width="3.2" />
+    <line x1="318" y1="374" x2="330" y2="369" stroke="#263238" stroke-width="3.2" />
+  </g>
+
+  
+  <g class="ball-flight">
+    <circle cx="0" cy="0" r="28" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" />
+    <g class="ball-spin">
+      <circle cx="0" cy="0" r="27" fill="#FFFFFF" />
+      <g clip-path="url(#ball-clip)">
+        <path d="M -22 20 C -6 28, 22 18, 26 -10 C 32 10, 22 30, 0 30 C -12 30, -20 26, -22 20 Z" fill="#E0E7EC" />
+        
+        <line x1="0" y1="-10" x2="0" y2="-22" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="9.5" y1="-3.1" x2="21" y2="-6.8" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="5.9" y1="8.1" x2="13" y2="17.8" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="-5.9" y1="8.1" x2="-13" y2="17.8" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="-9.5" y1="-3.1" x2="-21" y2="-6.8" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
+        
+        <polygon points="0,-10 9.5,-3.1 5.9,8.1 -5.9,8.1 -9.5,-3.1" fill="#263238" stroke="#263238" stroke-width="1.5" stroke-linejoin="round" />
+        <polygon points="-7,-22 7,-22 10,-30 -10,-30" fill="#263238" />
+        <polygon points="20,-13 28,-2 24,8 17,-4" fill="#263238" />
+        <polygon points="10,16 20,16 20,28 7,28" fill="#263238" />
+        <polygon points="-10,16 -20,16 -20,28 -7,28" fill="#263238" />
+        <polygon points="-20,-13 -28,-2 -24,8 -17,-4" fill="#263238" />
+      </g>
+      <circle cx="0" cy="0" r="27" fill="none" stroke="#263238" stroke-width="4" />
+    </g>
+    <path d="M -16 -12 A 20 20 0 0 1 -6 -19" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="message-packet">
+    <circle class="message-halo" cx="0" cy="0" r="13" fill="#29B6F6" />
+    <circle cx="0" cy="0" r="10.5" fill="#FFFFFF" />
+    <circle cx="0" cy="0" r="8" fill="#00B0FF" stroke="#263238" stroke-width="2.8" />
+    <circle cx="-2.4" cy="-2.4" r="2.5" fill="#FFFFFF" fill-opacity="0.88" />
+    <line x1="10" y1="0" x2="21" y2="0" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+    <line x1="10" y1="0" x2="21" y2="0" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+    <rect x="20" y="-17" width="62" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" />
+    <rect x="20" y="-17" width="62" height="34" rx="17" fill="#81D4FA" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="30" y="-12" width="42" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.48" />
+    <text x="51" y="6" text-anchor="middle" font-size="18">訊息</text>
+  </g>
+</svg>
