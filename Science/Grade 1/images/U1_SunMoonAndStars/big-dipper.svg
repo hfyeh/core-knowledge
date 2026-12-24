@@ -1,0 +1,436 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="北斗七星繞著北極星逆時針轉動說明圖">
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 700;
+      text-anchor: middle;
+      fill: #263238;
+    }
+    .label-text-light {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 700;
+      text-anchor: middle;
+      fill: #FFFFFF;
+    }
+    .dial-num {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-anchor: middle;
+      fill: #263238;
+    }
+
+    /* 北斗七星整組（含連線、指向虛線與標籤）以北極星 (495, 240) 為中心逆時針旋轉 90 度 */
+    .dipper-group {
+      transform-box: view-box;
+      transform-origin: 495px 240px;
+      animation: dipper-cycle 12s linear infinite;
+    }
+    @keyframes dipper-cycle {
+      0%, 10% {
+        transform: rotate(0deg);
+        opacity: 1;
+      }
+      68%, 86% {
+        transform: rotate(-90deg);
+        opacity: 1;
+      }
+      93% {
+        transform: rotate(-90deg);
+        opacity: 0;
+      }
+      94% {
+        transform: rotate(0deg);
+        opacity: 0;
+      }
+      100% {
+        transform: rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    /* 「北斗七星」標籤反向旋轉保持水平易讀 */
+    .dipper-label-upright {
+      transform-box: view-box;
+      transform-origin: 676px 188px;
+      animation: dipper-label-flat 12s linear infinite;
+    }
+    @keyframes dipper-label-flat {
+      0%, 10% {
+        transform: rotate(0deg);
+      }
+      68%, 93% {
+        transform: rotate(90deg);
+      }
+      94%, 100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* 時針由 8 點（靜態起始位置）順時針轉 180 度到 2 點 */
+    .clock-hour-hand {
+      transform-box: view-box;
+      transform-origin: 304px 78px;
+      animation: clock-hand-cycle 12s linear infinite;
+    }
+    @keyframes clock-hand-cycle {
+      0%, 10% {
+        transform: rotate(0deg);
+      }
+      68%, 93% {
+        transform: rotate(180deg);
+      }
+      94%, 100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* 時間膠囊文字切換（靜態預設只顯示「晚上 8 點」） */
+    .time-8 {
+      animation: show-t8 12s linear infinite;
+    }
+    @keyframes show-t8 {
+      0%, 23% { opacity: 1; }
+      25%, 93% { opacity: 0; }
+      95%, 100% { opacity: 1; }
+    }
+    .time-10 {
+      animation: show-t10 12s linear infinite;
+    }
+    @keyframes show-t10 {
+      0%, 23% { opacity: 0; }
+      25%, 43% { opacity: 1; }
+      45%, 100% { opacity: 0; }
+    }
+    .time-12 {
+      animation: show-t12 12s linear infinite;
+    }
+    @keyframes show-t12 {
+      0%, 43% { opacity: 0; }
+      45%, 62% { opacity: 1; }
+      64%, 100% { opacity: 0; }
+    }
+    .time-2 {
+      animation: show-t2 12s linear infinite;
+    }
+    @keyframes show-t2 {
+      0%, 62% { opacity: 0; }
+      64%, 93% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="sky-clip">
+      <rect x="236" y="18" width="548" height="404" rx="28" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#F8FAFC" />
+
+  
+  <g id="ladle-card">
+    <rect x="16" y="18" width="204" height="404" rx="28" fill="#FFF4E0" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <g id="ladle-sticker">
+      
+      <path d="M 135 114 C 143 162 148 218 166 286" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" />
+      <path d="M 52 135 C 62 206 156 182 140 109 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round" />
+      <ellipse cx="96" cy="122" rx="46" ry="20" transform="rotate(-16 96 122)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20" />
+
+      
+      <path d="M 52 135 C 62 206 156 182 140 109 Z" fill="#CFD8DC" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      
+      <path d="M 74 166 C 94 190 134 176 140 132 C 132 166 98 180 74 166 Z" fill="#B0BEC5" />
+      
+      <ellipse cx="78" cy="154" rx="13" ry="7" transform="rotate(36 78 154)" fill="#FFFFFF" fill-opacity="0.55" />
+
+      
+      <path d="M 135 114 C 143 162 148 218 166 286" fill="none" stroke="#263238" stroke-width="22" stroke-linecap="round" />
+      <path d="M 135 114 C 143 162 148 218 166 286" fill="none" stroke="#B0BEC5" stroke-width="13" stroke-linecap="round" />
+      
+      <path d="M 135 126 C 139 148 142 168 145 186" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" />
+
+      
+      <path d="M 147 193 Q 154 240 166 286" fill="none" stroke="#263238" stroke-width="26" stroke-linecap="round" />
+      <path d="M 147 193 Q 154 240 166 286" fill="none" stroke="#EF5350" stroke-width="17" stroke-linecap="round" />
+      <path d="M 148 206 Q 152 232 158 258" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+      
+      <circle cx="164" cy="279" r="4.5" fill="#FFF4E0" stroke="#263238" stroke-width="3" />
+
+      
+      <g transform="rotate(-16 96 122)">
+        <ellipse cx="96" cy="122" rx="46" ry="20" fill="#607D8B" stroke="#263238" stroke-width="4.5" />
+        <ellipse cx="98" cy="127" rx="34" ry="12" fill="#455A64" />
+        <path d="M 62 117 Q 96 105 129 116" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g id="label-ladle">
+      <rect x="60" y="346" width="116" height="42" rx="21" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+      <rect x="60" y="346" width="116" height="42" rx="21" fill="#FFB74D" stroke="#263238" stroke-width="4" />
+      <text x="118" y="374" font-size="20" class="label-text">長柄勺</text>
+    </g>
+  </g>
+
+  
+  <g clip-path="url(#sky-clip)">
+    
+    <rect x="236" y="18" width="548" height="404" fill="#1E3557" />
+    
+    <rect x="236" y="294" width="548" height="128" fill="#2A466D" />
+
+    
+    <g fill="#FFFFFF" fill-opacity="0.32">
+      <circle cx="385" cy="48" r="1.8" />
+      <circle cx="422" cy="84" r="1.4" />
+      <circle cx="272" cy="204" r="1.6" />
+      <circle cx="332" cy="248" r="1.5" />
+      <circle cx="382" cy="284" r="1.8" />
+      <circle cx="748" cy="126" r="1.6" />
+      <circle cx="758" cy="222" r="1.5" />
+      <circle cx="728" cy="284" r="1.7" />
+      <circle cx="422" cy="322" r="1.4" />
+      <circle cx="660" cy="108" r="1.5" />
+    </g>
+
+    
+    <g id="rotation-guide" opacity="0.6">
+      <path d="M 648 281 A 158 158 0 0 0 579 106" fill="none" stroke="#90CAF9" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round" />
+      <polygon points="579,106 586,118 592,107" fill="#90CAF9" stroke="#90CAF9" stroke-width="2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="polaris">
+      
+      <circle cx="495" cy="240" r="25" fill="#90CAF9" fill-opacity="0.24" />
+      
+      <polygon points="495,224 500,234 510,235 503,242 504,253 495,248 486,253 487,242 480,235 490,234" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+      
+      <polygon points="495,224 500,234 510,235 503,242 504,253 495,248 486,253 487,242 480,235 490,234" fill="#FFD54F" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      <circle cx="492" cy="236" r="2.6" fill="#FFFFFF" fill-opacity="0.7" />
+      
+      <line x1="495" y1="259" x2="495" y2="269" stroke="#FFE082" stroke-width="3" stroke-linecap="round" />
+      
+      <rect x="450" y="269" width="90" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+      <rect x="450" y="269" width="90" height="34" rx="17" fill="#FFE082" stroke="#263238" stroke-width="4" />
+      <text x="495" y="292" font-size="18" class="label-text">北極星</text>
+    </g>
+
+    
+    <g class="dipper-group">
+      
+      <line x1="547" y1="200" x2="519" y2="222" stroke="#FFE082" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.9" />
+      <polygon points="516,224 520,214 527,223" fill="#FFE082" stroke="#FFE082" stroke-width="1.5" stroke-linejoin="round" opacity="0.9" />
+
+      
+      <polygon points="547,200 567,184 595,210 586,230" fill="none" stroke="#81D4FA" stroke-width="9" stroke-linejoin="round" stroke-opacity="0.35" />
+      <polyline points="586,230 596,254 602,274 627,294" fill="none" stroke="#81D4FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35" />
+
+      
+      <polygon points="547,200 567,184 595,210 586,230" fill="none" stroke="#E1F5FE" stroke-width="4.5" stroke-linejoin="round" />
+      <polyline points="586,230 596,254 602,274 627,294" fill="none" stroke="#E1F5FE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      
+      <circle cx="547" cy="200" r="9.5" fill="#FFFFFF" />
+      <circle cx="547" cy="200" r="6.8" fill="#FFF59D" stroke="#263238" stroke-width="2.5" />
+      <circle cx="545" cy="198" r="1.8" fill="#FFFFFF" fill-opacity="0.8" />
+
+      
+      <circle cx="567" cy="184" r="9.5" fill="#FFFFFF" />
+      <circle cx="567" cy="184" r="6.8" fill="#FFF59D" stroke="#263238" stroke-width="2.5" />
+      <circle cx="565" cy="182" r="1.8" fill="#FFFFFF" fill-opacity="0.8" />
+
+      
+      <circle cx="595" cy="210" r="9.2" fill="#FFFFFF" />
+      <circle cx="595" cy="210" r="6.6" fill="#FFF59D" stroke="#263238" stroke-width="2.5" />
+      <circle cx="593" cy="208" r="1.7" fill="#FFFFFF" fill-opacity="0.8" />
+
+      
+      <circle cx="586" cy="230" r="8.0" fill="#FFFFFF" />
+      <circle cx="586" cy="230" r="5.4" fill="#FFF59D" stroke="#263238" stroke-width="2.5" />
+      <circle cx="584.5" cy="228.5" r="1.4" fill="#FFFFFF" fill-opacity="0.8" />
+
+      
+      <circle cx="596" cy="254" r="9.6" fill="#FFFFFF" />
+      <circle cx="596" cy="254" r="7.0" fill="#FFF59D" stroke="#263238" stroke-width="2.5" />
+      <circle cx="594" cy="252" r="1.8" fill="#FFFFFF" fill-opacity="0.8" />
+
+      
+      <circle cx="602" cy="274" r="9.2" fill="#FFFFFF" />
+      <circle cx="602" cy="274" r="6.6" fill="#FFF59D" stroke="#263238" stroke-width="2.5" />
+      <circle cx="600" cy="272" r="1.7" fill="#FFFFFF" fill-opacity="0.8" />
+
+      
+      <circle cx="627" cy="294" r="9.6" fill="#FFFFFF" />
+      <circle cx="627" cy="294" r="7.0" fill="#FFF59D" stroke="#263238" stroke-width="2.5" />
+      <circle cx="625" cy="292" r="1.8" fill="#FFFFFF" fill-opacity="0.8" />
+
+      
+      <g class="dipper-label-upright">
+        <rect x="624" y="171" width="104" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+        <rect x="624" y="171" width="104" height="34" rx="17" fill="#81D4FA" stroke="#263238" stroke-width="4" />
+        <text x="676" y="194" font-size="18" class="label-text">北斗七星</text>
+      </g>
+    </g>
+
+    
+    <g id="label-ccw">
+      <rect x="658" y="35" width="104" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+      <rect x="658" y="35" width="104" height="34" rx="17" fill="#E3F2FD" stroke="#263238" stroke-width="3.5" />
+      <text x="710" y="58" font-size="16" class="label-text">逆時針轉</text>
+    </g>
+
+    
+    <g id="night-clock">
+      
+      <circle cx="304" cy="78" r="43" fill="#FFFFFF" />
+      <circle cx="304" cy="78" r="38" fill="#FFFDF7" stroke="#263238" stroke-width="4" />
+
+      
+      <path d="M 304 78 L 278 93 A 30 30 0 0 1 330 63 Z" fill="#BBDEFB" />
+
+      
+      <g stroke="#546E7A" stroke-width="2" stroke-linecap="round">
+        <line x1="304" y1="44" x2="304" y2="49" />
+        <line x1="321" y1="48.5" x2="318.5" y2="52.8" />
+        <line x1="333.5" y1="61" x2="329.2" y2="63.5" />
+        <line x1="338" y1="78" x2="333" y2="78" />
+        <line x1="333.5" y1="95" x2="329.2" y2="92.5" />
+        <line x1="321" y1="107.5" x2="318.5" y2="103.2" />
+        <line x1="304" y1="112" x2="304" y2="107" />
+        <line x1="287" y1="107.5" x2="289.5" y2="103.2" />
+        <line x1="274.5" y1="95" x2="278.8" y2="92.5" />
+        <line x1="270" y1="78" x2="275" y2="78" />
+        <line x1="274.5" y1="61" x2="278.8" y2="63.5" />
+        <line x1="287" y1="48.5" x2="289.5" y2="52.8" />
+      </g>
+
+      
+      <circle cx="278" cy="93" r="3.5" fill="#EF5350" />
+      <circle cx="330" cy="63" r="3.5" fill="#1976D2" />
+
+      
+      <text x="304" y="60" class="dial-num">12</text>
+      <text x="325" y="82" class="dial-num">3</text>
+      <text x="304" y="103" class="dial-num">6</text>
+      <text x="283" y="82" class="dial-num">9</text>
+
+      
+      <line x1="304" y1="78" x2="304" y2="54" stroke="#607D8B" stroke-width="3" stroke-linecap="round" />
+
+      
+      <line class="clock-hour-hand" x1="304" y1="78" x2="288" y2="88" stroke="#EF5350" stroke-width="5" stroke-linecap="round" />
+      <circle cx="304" cy="78" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="1.5" />
+
+      
+      <rect x="251" y="124" width="106" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+      <rect x="251" y="124" width="106" height="34" rx="17" fill="#FFF3E0" stroke="#263238" stroke-width="3.5" />
+      <text x="304" y="147" font-size="16" class="label-text time-8">晚上 8 點</text>
+      <text x="304" y="147" font-size="16" class="label-text time-10" opacity="0">晚上 10 點</text>
+      <text x="304" y="147" font-size="16" class="label-text time-12" opacity="0">半夜 12 點</text>
+      <text x="304" y="147" font-size="16" class="label-text time-2" opacity="0">半夜 2 點</text>
+    </g>
+
+    
+    <path d="M 230 368 Q 340 330 460 356 Q 590 326 790 358 L 790 426 L 230 426 Z" fill="#2D4F4C" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 230 378 Q 390 354 550 376 Q 680 356 790 372 L 790 426 L 230 426 Z" fill="#3D7A5A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <g id="lin-house">
+      
+      <rect x="534" y="330" width="20" height="32" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+      <polygon points="448,372 515,326 582,372" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+      <rect x="466" y="366" width="98" height="58" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+
+      
+      <rect x="534" y="330" width="20" height="32" rx="4" fill="#C85A44" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <rect x="466" y="366" width="98" height="58" rx="4" fill="#FFF3D6" stroke="#263238" stroke-width="4" />
+
+      
+      <rect x="498" y="382" width="34" height="28" rx="6" fill="#FFD54F" stroke="#263238" stroke-width="3.5" />
+      <line x1="515" y1="382" x2="515" y2="410" stroke="#263238" stroke-width="3" />
+      <line x1="498" y1="396" x2="532" y2="396" stroke="#263238" stroke-width="3" />
+
+      
+      <polygon points="448,372 515,326 582,372" fill="#E06C53" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <path d="M 468 364 L 512 334 L 514 342 L 478 366 Z" fill="#FFFFFF" fill-opacity="0.35" />
+    </g>
+
+    
+    <g id="character-lin">
+      
+      <line x1="658" y1="380" x2="644" y2="366" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" />
+      <rect x="654" y="374" width="28" height="34" rx="12" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+      <circle cx="668" cy="356" r="22" fill="#FFFFFF" />
+
+      
+      <line x1="658" y1="380" x2="644" y2="366" stroke="#263238" stroke-width="11" stroke-linecap="round" />
+      <line x1="658" y1="380" x2="644" y2="366" stroke="#42A5F5" stroke-width="5" stroke-linecap="round" />
+      <circle cx="643" cy="365" r="4.5" fill="#FFE0BD" stroke="#263238" stroke-width="2.5" />
+
+      
+      <rect x="654" y="374" width="28" height="34" rx="12" fill="#42A5F5" stroke="#263238" stroke-width="3.5" />
+      <ellipse cx="663" cy="384" rx="4" ry="7" fill="#FFFFFF" fill-opacity="0.35" />
+
+      
+      <circle cx="668" cy="356" r="18" fill="#FFE0BD" stroke="#263238" stroke-width="3.5" />
+      <path d="M 650 356 C 650 335 686 335 686 356 C 680 347 672 346 664 349 C 658 346 654 350 650 356 Z" fill="#37474F" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+      
+      <circle cx="660" cy="352" r="2.2" fill="#263238" />
+      <circle cx="671" cy="351" r="2.2" fill="#263238" />
+      <path d="M 662 359 Q 666 362 670 358" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="character-luna">
+      
+      <path d="M 726 392 Q 736 382 732 374" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+      <ellipse cx="716" cy="392" rx="14" ry="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+      <circle cx="710" cy="371" r="18" fill="#FFFFFF" />
+
+      
+      <path d="M 726 392 Q 736 382 732 374" fill="none" stroke="#263238" stroke-width="9" stroke-linecap="round" />
+      <path d="M 726 392 Q 736 382 732 374" fill="none" stroke="#D8A162" stroke-width="4" stroke-linecap="round" />
+
+      
+      <ellipse cx="716" cy="392" rx="14" ry="15" fill="#D8A162" stroke="#263238" stroke-width="3.5" />
+      <ellipse cx="711" cy="394" rx="7" ry="9" fill="#FFF3E0" />
+
+      
+      <circle cx="710" cy="371" r="14" fill="#D8A162" stroke="#263238" stroke-width="3.5" />
+      <ellipse cx="697" cy="374" rx="4.5" ry="9" transform="rotate(18 697 374)" fill="#A9713A" stroke="#263238" stroke-width="3" />
+      <ellipse cx="723" cy="374" rx="4.5" ry="9" transform="rotate(-18 723 374)" fill="#A9713A" stroke="#263238" stroke-width="3" />
+      <ellipse cx="707" cy="363" rx="5" ry="2.5" transform="rotate(-18 707 363)" fill="#FFFFFF" fill-opacity="0.35" />
+
+      
+      <circle cx="705" cy="368" r="2" fill="#263238" />
+      <circle cx="714" cy="367" r="2" fill="#263238" />
+      <circle cx="708.5" cy="373" r="2.6" fill="#263238" />
+    </g>
+
+    
+    <g id="compass-north">
+      
+      <rect x="284" y="310" width="48" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" />
+      <circle cx="308" cy="376" r="33" fill="#FFFFFF" />
+
+      
+      <circle cx="308" cy="376" r="28" fill="#FFFDF5" stroke="#263238" stroke-width="4" />
+      <polygon points="308,353 315,376 301,376" fill="#EF5350" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <polygon points="308,399 315,376 301,376" fill="#78909C" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <circle cx="308" cy="376" r="4" fill="#263238" stroke="#FFFFFF" stroke-width="1.5" />
+
+      
+      <rect x="284" y="310" width="48" height="32" rx="16" fill="#EF5350" stroke="#263238" stroke-width="4" />
+      <text x="308" y="332" font-size="18" class="label-text-light">北</text>
+    </g>
+  </g>
+
+  
+  <rect x="236" y="18" width="548" height="404" rx="28" fill="none" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+</svg>
