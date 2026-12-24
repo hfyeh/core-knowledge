@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="3" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#fbf5e8" surfaceScale="1.1" result="light">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.8" xChannelSelector="R" yChannelSelector="B" result="rough" />
+      <feTurbulence type="turbulence" baseFrequency="0.35" numOctaves="2" seed="9" result="texture" />
+      <feColorMatrix in="texture" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0.86" result="softTex" />
+      <feComposite in="rough" in2="softTex" operator="in" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="header-title">
+    <rect x="364" y="25" width="376" height="64" rx="28" fill="#f3dfc1" filter="url(#crayon-fill)" />
+    <rect x="360" y="22" width="380" height="66" rx="30" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    <text x="550" y="67" font-size="36" font-weight="800" fill="#4a3b2f" text-anchor="middle" letter-spacing="3">工具 → 資料</text>
+  </g>
+
+  
+  <g id="card-1">
+    
+    <rect x="33" y="117" width="190" height="450" rx="22" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="31" y="115" width="194" height="453" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <g id="tool-thermometer">
+      
+      <rect x="97" y="148" width="64" height="226" rx="24" fill="#edd1a6" filter="url(#crayon-fill)" />
+      
+      <rect x="95" y="146" width="66" height="228" rx="25" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+      
+      <circle cx="128" cy="162" r="4.5" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+      
+      <rect x="120" y="176" width="16" height="156" rx="8" fill="#ffffff" />
+      <circle cx="128" cy="342" r="20" fill="#ffffff" />
+
+      
+      <rect x="122" y="248" width="12" height="86" fill="#d9534f" filter="url(#crayon-fill)" />
+      <circle cx="128" cy="342" r="17" fill="#d9534f" filter="url(#crayon-fill)" />
+
+      
+      <path d="M 120 184 A 8 8 0 0 1 136 184 L 136 324 A 20 20 0 1 1 120 324 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+      
+      <line x1="138" y1="212" x2="148" y2="212" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="138" y1="230" x2="144" y2="230" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <line x1="137" y1="248" x2="153" y2="248" stroke="#c0392b" stroke-width="3.8" />
+      <line x1="138" y1="266" x2="144" y2="266" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="138" y1="284" x2="148" y2="284" stroke="#4a3b2f" stroke-width="3" />
+      <line x1="138" y1="302" x2="144" y2="302" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="138" y1="320" x2="148" y2="320" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <text x="167" y="254" font-size="17" font-weight="800" fill="#c0392b" text-anchor="start">20°C</text>
+    </g>
+
+    
+    <rect x="44" y="408" width="168" height="144" rx="18" fill="#f7ebd4" filter="url(#crayon-fill)" />
+    <rect x="43" y="407" width="170" height="146" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="128" y="452" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">溫度計</text>
+    <line x1="66" y1="474" x2="190" y2="474" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+    <text x="128" y="518" font-size="22" font-weight="700" fill="#5a3821" text-anchor="middle">室外 20°C</text>
+  </g>
+
+  
+  <g id="card-2">
+    
+    <rect x="244" y="117" width="190" height="450" rx="22" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="242" y="115" width="194" height="453" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <g id="tool-scale">
+      
+      <path d="M 304 176 L 320 186 L 358 186 L 374 176 L 368 196 C 382 214 384 246 376 262 L 302 262 C 294 246 296 214 310 196 Z" fill="#f3e2be" filter="url(#crayon-fill)" />
+      
+      <path d="M 304 176 L 320 186 L 358 186 L 374 176 L 368 196 C 382 214 384 246 376 262 L 302 262 C 294 246 296 214 310 196 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <line x1="316" y1="194" x2="362" y2="194" stroke="#4a3b2f" stroke-width="3" />
+      <text x="339" y="236" font-size="20" font-weight="800" fill="#4a3b2f" text-anchor="middle">麵粉</text>
+
+      
+      <rect x="331" y="272" width="16" height="16" fill="#9eb4be" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <rect x="282" y="262" width="114" height="11" rx="5" fill="#9eb4be" filter="url(#crayon-fill)" />
+      <rect x="281" y="261" width="116" height="12" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+
+      
+      <path d="M 294 287 L 384 287 L 398 374 L 280 374 Z" fill="#82ab91" filter="url(#crayon-fill)" />
+      
+      <path d="M 294 287 L 384 287 L 398 374 L 280 374 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <circle cx="339" cy="331" r="34" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <line x1="339" y1="301" x2="339" y2="309" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="369" y1="331" x2="360" y2="331" stroke="#c0392b" stroke-width="3.2" />
+      <line x1="339" y1="361" x2="339" y2="353" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="309" y1="331" x2="317" y2="331" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <line x1="339" y1="331" x2="361" y2="331" stroke="#c0392b" stroke-width="3.8" stroke-linecap="round" />
+      <circle cx="339" cy="331" r="4.5" fill="#4a3b2f" />
+      <text x="339" y="321" font-size="12" font-weight="700" fill="#4a3b2f" text-anchor="middle">0</text>
+      <text x="353" y="346" font-size="13" font-weight="800" fill="#c0392b" text-anchor="middle">1</text>
+    </g>
+
+    
+    <rect x="255" y="408" width="168" height="144" rx="18" fill="#f7ebd4" filter="url(#crayon-fill)" />
+    <rect x="254" y="407" width="170" height="146" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="339" y="452" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">磅秤</text>
+    <line x1="277" y1="474" x2="401" y2="474" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+    <text x="339" y="518" font-size="20" font-weight="700" fill="#5a3821" text-anchor="middle">一袋麵粉 1 公斤</text>
+  </g>
+
+  
+  <g id="card-3">
+    
+    <rect x="455" y="117" width="190" height="450" rx="22" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="453" y="115" width="194" height="453" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <g id="tool-camera">
+      
+      <rect x="556" y="140" width="22" height="10" rx="4" fill="#d8cfc2" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <rect x="478" y="150" width="116" height="76" rx="15" fill="#e28468" filter="url(#crayon-fill)" />
+      <rect x="476" y="148" width="118" height="78" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+      
+      <rect x="490" y="160" width="22" height="14" rx="4" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      
+      <circle cx="538" cy="189" r="24" fill="#e8e2d5" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      <circle cx="538" cy="189" r="15" fill="#4f6d7a" filter="url(#crayon-fill)" />
+      <circle cx="538" cy="189" r="15" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <path d="M 531 182 A 9 9 0 0 1 542 179" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+
+      
+      <rect x="502" y="242" width="124" height="136" rx="8" fill="#ffffff" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+      
+      <rect x="511" y="251" width="106" height="100" rx="4" fill="#e4f2f8" filter="url(#crayon-fill)" />
+      <rect x="511" y="251" width="106" height="100" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+
+      
+      <ellipse cx="564" cy="333" rx="42" ry="11" fill="#7ec4cf" filter="url(#crayon-fill)" />
+      <ellipse cx="564" cy="333" rx="42" ry="11" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-ink)" />
+
+      
+      <rect x="530" y="294" width="32" height="32" rx="6" fill="#bde6f7" filter="url(#crayon-fill)" />
+      <rect x="530" y="294" width="32" height="32" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <rect x="570" y="307" width="24" height="21" rx="8" fill="#bde6f7" filter="url(#crayon-fill)" />
+      <rect x="570" y="307" width="24" height="21" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <path d="M 599 314 C 603 320 603 324 599 324 C 595 324 595 320 599 314 Z" fill="#7ec4cf" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <rect x="466" y="408" width="168" height="144" rx="18" fill="#f7ebd4" filter="url(#crayon-fill)" />
+    <rect x="465" y="407" width="170" height="146" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="550" y="452" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">相機</text>
+    <line x1="488" y1="474" x2="612" y2="474" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+    <text x="550" y="518" font-size="20" font-weight="700" fill="#5a3821" text-anchor="middle">冰塊融化的照片</text>
+  </g>
+
+  
+  <g id="card-4">
+    
+    <rect x="666" y="117" width="190" height="450" rx="22" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="664" y="115" width="194" height="453" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <g id="tool-recorder">
+      
+      <path d="M 676 244 Q 704 240 732 246" fill="none" stroke="#6e4f3a" stroke-width="4" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <path d="M 684 226 C 686 208 702 200 714 206 C 722 210 723 222 716 232 C 708 240 692 240 684 232 L 675 236 Z" fill="#d9a05b" filter="url(#crayon-fill)" />
+      <path d="M 684 226 C 686 208 702 200 714 206 C 722 210 723 222 716 232 C 708 240 692 240 684 232 L 675 236 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M 720 209 L 730 206 L 722 213 L 729 217 L 719 217" fill="#e67e22" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <circle cx="711" cy="211" r="2.2" fill="#4a3b2f" />
+
+      
+      <path d="M 734 204 A 14 14 0 0 1 734 220" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 741 198 A 22 22 0 0 1 741 226" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <rect x="756" y="164" width="84" height="206" rx="18" fill="#6f9dc6" filter="url(#crayon-fill)" />
+      <rect x="754" y="162" width="86" height="208" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+
+      
+      <rect x="768" y="175" width="58" height="30" rx="8" fill="#d8cfc2" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <line x1="778" y1="184" x2="816" y2="184" stroke="#4a3b2f" stroke-width="2.4" />
+      <line x1="778" y1="194" x2="816" y2="194" stroke="#4a3b2f" stroke-width="2.4" />
+
+      
+      <rect x="767" y="218" width="60" height="58" rx="7" fill="#eef6fa" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <circle cx="815" cy="229" r="4.5" fill="#d9534f" />
+      
+      <line x1="777" y1="244" x2="777" y2="262" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="786" y1="236" x2="786" y2="268" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="795" y1="240" x2="795" y2="265" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="804" y1="234" x2="804" y2="269" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="813" y1="245" x2="813" y2="260" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+      
+      <circle cx="797" cy="304" r="13" fill="#d9534f" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <rect x="772" y="332" width="20" height="14" rx="5" fill="#e8e2d5" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+      <rect x="802" y="332" width="20" height="14" rx="5" fill="#e8e2d5" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <rect x="677" y="408" width="168" height="144" rx="18" fill="#f7ebd4" filter="url(#crayon-fill)" />
+    <rect x="676" y="407" width="170" height="146" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="761" y="452" font-size="23" font-weight="800" fill="#4a3b2f" text-anchor="middle">錄音錄影裝置</text>
+    <line x1="699" y1="474" x2="823" y2="474" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+    <text x="761" y="518" font-size="22" font-weight="700" fill="#5a3821" text-anchor="middle">鳥叫聲</text>
+  </g>
+
+  
+  <g id="card-5">
+    
+    <rect x="877" y="117" width="190" height="450" rx="22" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="875" y="115" width="194" height="453" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+
+    
+    <g id="tool-computer">
+      
+      <rect x="895" y="152" width="156" height="130" rx="14" fill="#637d96" filter="url(#crayon-fill)" />
+      <rect x="893" y="150" width="158" height="132" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+
+      
+      <rect x="904" y="161" width="136" height="106" rx="6" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+
+      
+      <rect x="912" y="169" width="120" height="22" fill="#f3d299" />
+      <rect x="912" y="169" width="120" height="90" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+      
+      <line x1="912" y1="191" x2="1032" y2="191" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="912" y1="214" x2="1032" y2="214" stroke="#4a3b2f" stroke-width="1.8" />
+      <line x1="912" y1="237" x2="1032" y2="237" stroke="#4a3b2f" stroke-width="1.8" />
+      <line x1="966" y1="169" x2="966" y2="259" stroke="#4a3b2f" stroke-width="2.2" />
+
+      
+      <text x="939" y="185" font-size="13" font-weight="800" fill="#4a3b2f" text-anchor="middle">項目</text>
+      <text x="999" y="185" font-size="13" font-weight="800" fill="#4a3b2f" text-anchor="middle">資料</text>
+
+      <text x="939" y="207" font-size="12" font-weight="700" fill="#4a3b2f" text-anchor="middle">溫度</text>
+      <text x="999" y="207" font-size="12" font-weight="700" fill="#5a3821" text-anchor="middle">20°C</text>
+
+      <text x="939" y="230" font-size="12" font-weight="700" fill="#4a3b2f" text-anchor="middle">重量</text>
+      <text x="999" y="230" font-size="12" font-weight="700" fill="#5a3821" text-anchor="middle">1 公斤</text>
+
+      <text x="939" y="253" font-size="12" font-weight="700" fill="#4a3b2f" text-anchor="middle">聲音</text>
+      <text x="999" y="253" font-size="12" font-weight="700" fill="#5a3821" text-anchor="middle">鳥叫聲</text>
+
+      
+      <rect x="960" y="282" width="24" height="24" fill="#b8c2cc" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <rect x="936" y="305" width="72" height="10" rx="5" fill="#b8c2cc" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+
+      
+      <rect x="900" y="328" width="118" height="34" rx="8" fill="#dfd7ca" filter="url(#crayon-fill)" />
+      <rect x="899" y="327" width="120" height="35" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <line x1="910" y1="339" x2="1008" y2="339" stroke="#4a3b2f" stroke-width="2.4" stroke-dasharray="10 5" />
+      <line x1="914" y1="350" x2="1004" y2="350" stroke="#4a3b2f" stroke-width="2.4" stroke-dasharray="14 6" />
+
+      <rect x="1029" y="328" width="22" height="34" rx="11" fill="#dfd7ca" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <line x1="1040" y1="329" x2="1040" y2="342" stroke="#4a3b2f" stroke-width="2.4" />
+    </g>
+
+    
+    <rect x="888" y="408" width="168" height="144" rx="18" fill="#f7ebd4" filter="url(#crayon-fill)" />
+    <rect x="887" y="407" width="170" height="146" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="972" y="452" font-size="25" font-weight="800" fill="#4a3b2f" text-anchor="middle">電腦</text>
+    <line x1="910" y1="474" x2="1034" y2="474" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 5" />
+    <text x="972" y="518" font-size="20" font-weight="700" fill="#5a3821" text-anchor="middle">把資料放進資料表</text>
+  </g>
+</svg>

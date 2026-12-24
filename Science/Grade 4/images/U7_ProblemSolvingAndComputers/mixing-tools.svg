@@ -1,0 +1,379 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 2px;
+      }
+      .card-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .tag-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .arrow-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .meter-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+    </style>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.08 0" in="noise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobbly-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="11" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="wobbly-light">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="19" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="4" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.8" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.92 0" in="displaced" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="560" fill="#d9cbb3" filter="url(#paper-grain)" />
+
+  
+  <text x="600" y="48" text-anchor="middle" class="title-text">攪拌工具越來越省力</text>
+
+  
+  <g id="card-1">
+    
+    <rect x="39" y="75" width="316" height="464" rx="22" fill="#fffdf8" filter="url(#crayon-fill)" />
+    <rect x="36" y="72" width="316" height="464" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#wobbly-ink)" />
+
+    
+    <text x="194" y="112" text-anchor="middle" class="card-title">① 打蛋器</text>
+
+    
+    <g id="illus-whisk">
+      
+      <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+        
+        <ellipse cx="196" cy="278" rx="68" ry="13" fill="#f7dc88" />
+        
+        <path d="M 124 278 C 124 316, 152 330, 196 330 C 240 330, 268 316, 268 278 C 245 288, 147 288, 124 278 Z" fill="#e27d60" />
+        
+        <g transform="rotate(-16, 192, 220)">
+          <rect x="183" y="146" width="16" height="62" rx="8" fill="#c7b59b" />
+        </g>
+        
+        <path d="M 88 136 L 122 126 L 134 156 L 98 168 Z" fill="#8bb4c9" />
+        <path d="M 124 134 C 145 130, 175 142, 188 156 C 198 166, 196 188, 182 194 C 166 200, 142 190, 128 176 Z" fill="#d99c72" />
+      </g>
+
+      
+      <g filter="url(#wobbly-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 124 278 C 146 266, 246 266, 268 278" stroke-width="3.5" />
+        <path d="M 124 278 C 124 316, 152 330, 196 330 C 240 330, 268 316, 268 278 C 245 288, 147 288, 124 278 Z" stroke-width="4" />
+
+        
+        <path d="M 148 278 Q 172 283 196 278" stroke-width="2.5" />
+        <path d="M 144 256 C 140 264, 144 270, 152 272" stroke-width="2.5" />
+        <path d="M 244 258 C 248 265, 244 271, 236 273" stroke-width="2.5" />
+
+        
+        <g transform="rotate(-16, 192, 220)">
+          <rect x="183" y="146" width="16" height="62" rx="8" stroke-width="3.5" />
+          
+          <path d="M 188 208 C 166 232, 166 276, 191 282 C 216 276, 216 232, 194 208" stroke-width="3" />
+          <path d="M 190 208 C 176 234, 176 275, 191 282 C 206 275, 206 234, 192 208" stroke-width="2.8" />
+          <line x1="191" y1="208" x2="191" y2="282" stroke-width="2.5" />
+        </g>
+
+        
+        <path d="M 88 136 L 122 126 L 134 156 L 98 168" stroke-width="3.5" />
+        <path d="M 124 134 C 146 130, 172 140, 186 152" stroke-width="3.5" />
+        <path d="M 128 176 C 142 190, 164 198, 180 194" stroke-width="3.5" />
+        
+        <path d="M 166 152 C 184 148, 196 154, 194 162 C 192 168, 178 167, 168 165" fill="#d99c72" stroke-width="3.2" />
+        <path d="M 168 165 C 186 162, 198 168, 195 176 C 192 182, 178 180, 168 178" fill="#d99c72" stroke-width="3.2" />
+        <path d="M 168 178 C 184 176, 194 182, 191 189 C 188 194, 176 192, 166 190" fill="#d99c72" stroke-width="3.2" />
+      </g>
+    </g>
+
+    
+    <rect x="116" y="346" width="156" height="40" rx="20" fill="#ede4d3" filter="url(#crayon-fill)" />
+    <rect x="116" y="346" width="156" height="40" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobbly-light)" />
+    <text x="194" y="373" text-anchor="middle" class="tag-text">沒有電</text>
+
+    
+    <text x="122" y="443" text-anchor="end" class="meter-label">速度</text>
+    <g filter="url(#wobbly-light)" stroke="#4a3b2f" stroke-width="2.6">
+      <rect x="134" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="173" y="423" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="212" y="423" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="251" y="423" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="290" y="423" width="33" height="26" rx="5" fill="#efe8da" />
+    </g>
+
+    
+    <text x="122" y="492" text-anchor="end" class="meter-label">手會痠</text>
+    <g filter="url(#wobbly-light)" stroke="#4a3b2f" stroke-width="2.6">
+      <rect x="134" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+      <rect x="173" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+      <rect x="212" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+      <rect x="251" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+      <rect x="290" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+    </g>
+  </g>
+
+  
+  <g id="arrow-1-2">
+    <path d="M 366 254 L 406 254 L 406 240 L 434 264 L 406 288 L 406 274 L 366 274 Z" fill="#f3c669" filter="url(#crayon-fill)" transform="translate(1, 2)" />
+    <path d="M 365 253 L 405 253 L 405 239 L 433 263 L 405 287 L 405 273 L 365 273 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#wobbly-light)" />
+    <text x="397" y="314" text-anchor="middle" class="arrow-text">越來越新</text>
+  </g>
+
+  
+  <g id="card-2">
+    
+    <rect x="445" y="75" width="316" height="464" rx="22" fill="#fffdf8" filter="url(#crayon-fill)" />
+    <rect x="442" y="72" width="316" height="464" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#wobbly-ink)" />
+
+    
+    <text x="600" y="112" text-anchor="middle" class="card-title">② 手持式電動攪拌機</text>
+
+    
+    <g id="illus-hand-mixer">
+      
+      <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+        
+        <ellipse cx="556" cy="280" rx="64" ry="12" fill="#f7dc88" />
+        
+        <path d="M 488 280 C 488 316, 514 330, 556 330 C 598 330, 624 316, 624 280 C 602 289, 510 289, 488 280 Z" fill="#779ec2" />
+        
+        <path d="M 516 184 C 516 172, 526 168, 544 168 L 594 168 C 608 168, 616 176, 616 190 L 616 208 C 616 216, 608 220, 594 220 L 526 220 C 518 220, 516 214, 516 204 Z" fill="#78b39b" />
+        
+        <path d="M 458 140 L 490 130 L 502 158 L 468 170 Z" fill="#e5b869" />
+        <path d="M 492 138 C 516 134, 548 138, 574 146 C 584 150, 586 164, 574 168 L 526 168 C 512 168, 502 162, 496 154 Z" fill="#9e6847" />
+        
+        <rect x="692" y="196" width="44" height="58" rx="8" fill="#f3ecde" />
+        
+        <rect x="674" y="213" width="20" height="24" rx="4" fill="#636d78" />
+      </g>
+
+      
+      <g filter="url(#wobbly-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 488 280 C 510 268, 602 268, 624 280" stroke-width="3.5" />
+        <path d="M 488 280 C 488 316, 514 330, 556 330 C 598 330, 624 316, 624 280 C 602 289, 510 289, 488 280 Z" stroke-width="4" />
+
+        
+        <path d="M 506 254 C 500 264, 504 272, 514 275" stroke-width="2.5" />
+        <path d="M 606 254 C 612 264, 608 272, 598 275" stroke-width="2.5" />
+        <path d="M 530 282 Q 556 287 582 282" stroke-width="2.5" />
+
+        
+        
+        <line x1="542" y1="220" x2="542" y2="286" stroke-width="3.2" />
+        <path d="M 542 254 C 529 262, 529 282, 542 287 C 555 282, 555 262, 542 254" stroke-width="2.8" />
+        
+        <line x1="572" y1="220" x2="572" y2="286" stroke-width="3.2" />
+        <path d="M 572 254 C 559 262, 559 282, 572 287 C 585 282, 585 262, 572 254" stroke-width="2.8" />
+
+        
+        <path d="M 516 184 C 516 172, 526 168, 544 168 L 594 168 C 608 168, 616 176, 616 190 L 616 208 C 616 216, 608 220, 594 220 L 526 220 C 518 220, 516 214, 516 204 Z" stroke-width="3.8" />
+        
+        <line x1="582" y1="184" x2="600" y2="184" stroke-width="2.8" />
+        <line x1="582" y1="193" x2="600" y2="193" stroke-width="2.8" />
+        <line x1="582" y1="202" x2="600" y2="202" stroke-width="2.8" />
+        
+        <path d="M 530 168 L 530 152 C 530 146, 536 144, 546 144 L 580 144 C 588 144, 592 148, 592 154 L 592 168" stroke-width="3.5" />
+
+        
+        <path d="M 458 140 L 490 130 L 502 158 L 468 170" stroke-width="3.5" />
+        <path d="M 492 138 C 514 134, 544 136, 570 144" stroke-width="3.5" />
+        <path d="M 500 156 C 514 164, 530 166, 546 165" stroke-width="3.2" />
+        <path d="M 544 144 C 544 154, 552 158, 558 158" stroke-width="2.8" />
+        <path d="M 558 144 C 558 154, 566 158, 572 158" stroke-width="2.8" />
+        <path d="M 572 145 C 572 154, 580 158, 585 157" stroke-width="2.8" />
+
+        
+        <rect x="692" y="196" width="44" height="58" rx="8" stroke-width="3.5" />
+        
+        <line x1="712" y1="210" x2="712" y2="220" stroke-width="3" />
+        <line x1="722" y1="210" x2="722" y2="220" stroke-width="3" />
+        <line x1="712" y1="232" x2="712" y2="242" stroke-width="3" />
+        <line x1="722" y1="232" x2="722" y2="242" stroke-width="3" />
+
+        
+        <path d="M 616 196 C 642 196, 636 244, 658 244 C 670 244, 666 225, 674 225" stroke-width="3.8" />
+        <rect x="674" y="213" width="20" height="24" rx="4" stroke-width="3.2" />
+        <line x1="694" y1="219" x2="703" y2="219" stroke-width="3.2" />
+        <line x1="694" y1="231" x2="703" y2="231" stroke-width="3.2" />
+      </g>
+    </g>
+
+    
+    <rect x="534" y="346" width="132" height="40" rx="20" fill="#e2edd4" filter="url(#crayon-fill)" />
+    <rect x="534" y="346" width="132" height="40" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobbly-light)" />
+    <text x="600" y="373" text-anchor="middle" class="tag-text">插電</text>
+
+    
+    <text x="528" y="443" text-anchor="end" class="meter-label">速度</text>
+    <g filter="url(#wobbly-light)" stroke="#4a3b2f" stroke-width="2.6">
+      <rect x="540" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="579" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="618" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="657" y="423" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="696" y="423" width="33" height="26" rx="5" fill="#efe8da" />
+    </g>
+
+    
+    <text x="528" y="492" text-anchor="end" class="meter-label">手會痠</text>
+    <g filter="url(#wobbly-light)" stroke="#4a3b2f" stroke-width="2.6">
+      <rect x="540" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+      <rect x="579" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+      <rect x="618" y="472" width="33" height="26" rx="5" fill="#e8833a" />
+      <rect x="657" y="472" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="696" y="472" width="33" height="26" rx="5" fill="#efe8da" />
+    </g>
+  </g>
+
+  
+  <g id="arrow-2-3">
+    <path d="M 772 254 L 812 254 L 812 240 L 840 264 L 812 288 L 812 274 L 772 274 Z" fill="#f3c669" filter="url(#crayon-fill)" transform="translate(1, 2)" />
+    <path d="M 771 253 L 811 253 L 811 239 L 839 263 L 811 287 L 811 273 L 771 273 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#wobbly-light)" />
+    <text x="803" y="314" text-anchor="middle" class="arrow-text">越來越新</text>
+  </g>
+
+  
+  <g id="card-3">
+    
+    <rect x="851" y="75" width="316" height="464" rx="22" fill="#fffdf8" filter="url(#crayon-fill)" />
+    <rect x="848" y="72" width="316" height="464" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#wobbly-ink)" />
+
+    
+    <text x="1006" y="112" text-anchor="middle" class="card-title">③ 桌上型攪拌機</text>
+
+    
+    <g id="illus-stand-mixer">
+      
+      <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+        
+        <ellipse cx="954" cy="252" rx="54" ry="10" fill="#f7dc88" />
+        
+        <path d="M 896 252 C 896 292, 916 310, 954 310 C 992 310, 1012 292, 1012 252 C 990 260, 918 260, 896 252 Z" fill="#c8d3da" />
+        
+        <path d="M 892 310 L 1052 310 C 1058 310, 1060 328, 1050 330 L 892 330 C 884 328, 886 310, 892 310 Z" fill="#e57f58" />
+        <path d="M 1006 188 L 1044 188 L 1048 310 L 1002 310 Z" fill="#e57f58" />
+        <path d="M 906 164 C 906 148, 922 144, 954 144 L 1026 144 C 1044 144, 1052 154, 1052 170 L 1052 184 C 1052 192, 1044 194, 1026 194 L 920 194 C 910 194, 906 186, 906 174 Z" fill="#e57f58" />
+        
+        <rect x="910" y="168" width="138" height="8" rx="3" fill="#dce3e8" />
+        
+        <rect x="1102" y="210" width="44" height="58" rx="8" fill="#f3ecde" />
+        
+        <rect x="1084" y="227" width="20" height="24" rx="4" fill="#636d78" />
+      </g>
+
+      
+      <g filter="url(#wobbly-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 896 252 C 918 242, 990 242, 1012 252" stroke-width="3.5" />
+        <path d="M 896 252 C 896 292, 916 310, 954 310 C 992 310, 1012 292, 1012 252 C 990 260, 918 260, 896 252 Z" stroke-width="4" />
+        <path d="M 896 264 C 882 264, 882 288, 898 288" stroke-width="3.5" />
+
+        
+        <path d="M 914 226 C 908 236, 912 244, 922 247" stroke-width="2.5" />
+        <path d="M 906 232 C 901 241, 905 248, 914 251" stroke-width="2" />
+        <path d="M 994 226 C 1000 236, 996 244, 986 247" stroke-width="2.5" />
+        <path d="M 1002 232 C 1007 241, 1003 248, 994 251" stroke-width="2" />
+        <path d="M 930 254 Q 954 260 978 254" stroke-width="2.5" />
+
+        
+        <line x1="954" y1="194" x2="954" y2="262" stroke-width="3.5" />
+        <path d="M 954 214 C 932 224, 932 254, 954 262 C 976 254, 976 224, 954 214" stroke-width="3" />
+        <path d="M 954 214 C 942 226, 942 252, 954 262 C 966 252, 966 226, 954 214" stroke-width="2.6" />
+
+        
+        <path d="M 892 310 L 1052 310 C 1058 310, 1060 328, 1050 330 L 892 330 C 884 328, 886 310, 892 310 Z" stroke-width="4" />
+        <path d="M 1006 194 L 1044 194 L 1048 310 L 1002 310 Z" stroke-width="3.8" />
+        <path d="M 906 164 C 906 148, 922 144, 954 144 L 1026 144 C 1044 144, 1052 154, 1052 170 L 1052 184 C 1052 192, 1044 194, 1026 194 L 920 194 C 910 194, 906 186, 906 174 Z" stroke-width="4" />
+        
+        <line x1="908" y1="168" x2="1050" y2="168" stroke-width="2.6" />
+        <line x1="908" y1="176" x2="1050" y2="176" stroke-width="2.6" />
+        <circle cx="1026" cy="222" r="7" stroke-width="2.8" />
+
+        
+        <rect x="1102" y="210" width="44" height="58" rx="8" stroke-width="3.5" />
+        <line x1="1122" y1="224" x2="1122" y2="234" stroke-width="3" />
+        <line x1="1132" y1="224" x2="1132" y2="234" stroke-width="3" />
+        <line x1="1122" y1="246" x2="1122" y2="256" stroke-width="3" />
+        <line x1="1132" y1="246" x2="1132" y2="256" stroke-width="3" />
+
+        
+        <path d="M 1048 294 C 1072 294, 1064 239, 1084 239" stroke-width="3.8" />
+        <rect x="1084" y="227" width="20" height="24" rx="4" stroke-width="3.2" />
+        <line x1="1104" y1="233" x2="1113" y2="233" stroke-width="3.2" />
+        <line x1="1104" y1="245" x2="1113" y2="245" stroke-width="3.2" />
+      </g>
+    </g>
+
+    
+    <rect x="906" y="346" width="200" height="40" rx="20" fill="#d8ecea" filter="url(#crayon-fill)" />
+    <rect x="906" y="346" width="200" height="40" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#wobbly-light)" />
+    <text x="1006" y="373" text-anchor="middle" class="tag-text">插電、不用手扶</text>
+
+    
+    <text x="934" y="443" text-anchor="end" class="meter-label">速度</text>
+    <g filter="url(#wobbly-light)" stroke="#4a3b2f" stroke-width="2.6">
+      <rect x="946" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="985" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="1024" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="1063" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+      <rect x="1102" y="423" width="33" height="26" rx="5" fill="#4e8ec9" />
+    </g>
+
+    
+    <text x="934" y="492" text-anchor="end" class="meter-label">手會痠</text>
+    <g filter="url(#wobbly-light)" stroke="#4a3b2f" stroke-width="2.6">
+      <rect x="946" y="472" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="985" y="472" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="1024" y="472" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="1063" y="472" width="33" height="26" rx="5" fill="#efe8da" />
+      <rect x="1102" y="472" width="33" height="26" rx="5" fill="#efe8da" />
+    </g>
+  </g>
+</svg>

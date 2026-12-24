@@ -1,0 +1,522 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0" in="noise" result="softNoise" />
+      <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="5" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="8" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+
+    
+    <clipPath id="zoom-lens-clip">
+      <circle cx="900" cy="312" r="158" />
+    </clipPath>
+
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 0.5px;
+      }
+      .subtitle-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16.5px;
+        font-weight: 600;
+        fill: #6d5a4b;
+      }
+      .label-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 19.5px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .label-desc {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        fill: #645142;
+      }
+      .zoom-header {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17.5px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .zoom-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .zoom-sub {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15.5px;
+        font-weight: 700;
+        fill: #b83b24;
+      }
+      .footer-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+
+      /* 10 秒一輪無限循環動畫（無 script） */
+      /* 階段規劃：
+         0%–5%   (0.0s–0.5s): 停 0.5 秒準備
+         5%–75%  (0.5s–7.5s): 旋鈕轉動（箭頭亮起）→ 齒輪轉 → 罐子轉 → 切口從 0% 切到 100%
+         75%–80% (7.5s–8.0s): 切完一圈後停 0.5 秒
+         80%–92% (8.0s–9.2s): 罐蓋微微翹起並停留觀察
+         92%–95% (9.2s–9.5s): 蓋子復位
+         95%–100%(9.5s–10.0s): 停 0.5 秒後重來
+      */
+
+      @keyframes knobSpin {
+        0%, 5% { transform: rotate(0deg); }
+        75%, 100% { transform: rotate(720deg); }
+      }
+
+      @keyframes arrowGlow {
+        0%, 4% {
+          fill: #f3ae3d;
+          stroke-width: 3.2px;
+        }
+        8%, 72% {
+          fill: #ffe05d;
+          stroke-width: 4.2px;
+        }
+        76%, 100% {
+          fill: #f3ae3d;
+          stroke-width: 3.2px;
+        }
+      }
+
+      @keyframes arrowPulse {
+        0%, 4%, 76%, 100% { transform: scale(1); }
+        15%, 35%, 55%, 70% { transform: scale(1.08); }
+        25%, 45%, 65% { transform: scale(1.02); }
+      }
+
+      @keyframes gearSpinMain {
+        0%, 5% { transform: rotate(0deg); }
+        75%, 100% { transform: rotate(-540deg); }
+      }
+
+      @keyframes bladeSpinMain {
+        0%, 5% { transform: rotate(0deg); }
+        75%, 100% { transform: rotate(540deg); }
+      }
+
+      @keyframes zoomGearSpin {
+        0%, 5% { transform: rotate(0deg); }
+        75%, 100% { transform: rotate(-360deg); }
+      }
+
+      @keyframes zoomBladeSpin {
+        0%, 5% { transform: rotate(0deg); }
+        75%, 100% { transform: rotate(360deg); }
+      }
+
+      @keyframes zoomRimFeed {
+        0%, 5% { transform: translateY(0px); }
+        75%, 100% { transform: translateY(-96px); }
+      }
+
+      @keyframes canWallTurn {
+        0%, 5% { transform: translateX(0px); }
+        75%, 100% { transform: translateX(-72px); }
+      }
+
+      @keyframes lidDotTurn {
+        0%, 5% { transform: rotate(0deg); }
+        75%, 100% { transform: rotate(-360deg); }
+      }
+
+      @keyframes cutProgress {
+        0%, 5% { stroke-dashoffset: 100; }
+        75%, 94% { stroke-dashoffset: 0; }
+        95%, 100% { stroke-dashoffset: 100; }
+      }
+
+      @keyframes lidPopUp {
+        0%, 79% { transform: translate(0px, 0px) rotate(0deg); }
+        83%, 92% { transform: translate(-3px, -13px) rotate(-6deg); }
+        95%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      }
+
+      @keyframes lidShadowReveal {
+        0%, 79% { opacity: 0; }
+        83%, 92% { opacity: 0.78; }
+        95%, 100% { opacity: 0; }
+      }
+
+      #knob-rotor {
+        transform-box: view-box;
+        transform-origin: 576px 320px;
+        animation: knobSpin 10s linear infinite;
+      }
+
+      #rot-arrow-group {
+        transform-box: view-box;
+        transform-origin: 576px 320px;
+        animation: arrowPulse 10s ease-in-out infinite;
+      }
+
+      #rot-arrow-shape {
+        animation: arrowGlow 10s ease-in-out infinite;
+      }
+
+      #main-gear {
+        transform-box: view-box;
+        transform-origin: 495px 358px;
+        animation: gearSpinMain 10s linear infinite;
+      }
+
+      #main-blade {
+        transform-box: view-box;
+        transform-origin: 472px 326px;
+        animation: bladeSpinMain 10s linear infinite;
+      }
+
+      #zoom-gear {
+        transform-box: view-box;
+        transform-origin: 904px 396px;
+        animation: zoomGearSpin 10s linear infinite;
+      }
+
+      #zoom-blade {
+        transform-box: view-box;
+        transform-origin: 866px 240px;
+        animation: zoomBladeSpin 10s linear infinite;
+      }
+
+      #zoom-rim-stripes {
+        animation: zoomRimFeed 10s linear infinite;
+      }
+
+      #can-body-ribs {
+        animation: canWallTurn 10s linear infinite;
+      }
+
+      #lid-rotation-marker {
+        transform-box: view-box;
+        transform-origin: 345px 355px;
+        animation: lidDotTurn 10s linear infinite;
+      }
+
+      /* 靜止基準態 stroke-dashoffset="50"：拿掉動畫時，正好停在切口已切到一半的那一格 */
+      #cut-solid-line {
+        animation: cutProgress 10s linear infinite;
+      }
+
+      #lid-lifted-assembly {
+        transform-box: view-box;
+        transform-origin: 222px 355px;
+        animation: lidPopUp 10s ease-in-out infinite;
+      }
+
+      #lid-open-gap {
+        animation: lidShadowReveal 10s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#f6ebd6" opacity="0.35" filter="url(#paper-texture)" />
+
+  
+  <text x="44" y="50" class="title-text">開罐器：許多零件一起把罐頭打開</text>
+  <text x="46" y="78" class="subtitle-text">轉動旋鈕 → 齒輪帶著罐子轉 → 刀輪沿著邊緣切開；少了任何一個零件都打不開。</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <circle cx="485" cy="340" r="36" fill="none" stroke="#8b735e" stroke-width="2.5" stroke-dasharray="6 5" />
+    <line x1="516" y1="322" x2="778" y2="196" stroke="#8b735e" stroke-width="2.3" stroke-dasharray="7 6" />
+    <line x1="514" y1="362" x2="782" y2="432" stroke="#8b735e" stroke-width="2.3" stroke-dasharray="7 6" />
+  </g>
+
+  
+  
+  
+
+  
+  <g id="metal-can">
+    
+    <ellipse cx="348" cy="512" rx="144" ry="68" fill="#dfd2bc" opacity="0.65" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 205 355 L 205 496 A 140 66 0 0 0 485 496 L 485 355 Z" fill="#c7d5df" filter="url(#crayon-fill)" />
+    
+    <path d="M 395 398 L 395 548 A 140 66 0 0 0 485 496 L 485 355 A 140 66 0 0 1 395 398 Z" fill="#aebfcb" opacity="0.75" />
+
+    
+    <clipPath id="can-body-clip">
+      <path d="M 207 360 L 207 495 A 138 64 0 0 0 483 495 L 483 360 Z" />
+    </clipPath>
+    <g clip-path="url(#can-body-clip)">
+      <g id="can-body-ribs" stroke="#8fa2b0" stroke-width="2.5" opacity="0.65">
+        <line x1="230" y1="370" x2="230" y2="545" />
+        <line x1="266" y1="375" x2="266" y2="555" />
+        <line x1="302" y1="380" x2="302" y2="560" />
+        <line x1="338" y1="382" x2="338" y2="562" />
+        <line x1="374" y1="382" x2="374" y2="562" />
+        <line x1="410" y1="380" x2="410" y2="560" />
+        <line x1="446" y1="375" x2="446" y2="555" />
+        <line x1="482" y1="370" x2="482" y2="545" />
+        <line x1="518" y1="368" x2="518" y2="540" />
+        <line x1="554" y1="365" x2="554" y2="535" />
+      </g>
+      
+      <path d="M 205 426 A 140 66 0 0 0 485 426" fill="none" stroke="#99abb8" stroke-width="3" />
+      <path d="M 205 462 A 140 66 0 0 0 485 462" fill="none" stroke="#99abb8" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 205 355 L 205 496 A 140 66 0 0 0 485 496 L 485 355" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      
+      <path d="M 207 487 A 138 64 0 0 0 483 487" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <ellipse cx="345" cy="355" rx="141" ry="73" fill="#dce5ec" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+    <ellipse cx="345" cy="355" rx="129" ry="66" fill="#b7c6d2" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+
+    
+    <ellipse id="lid-open-gap" cx="345" cy="356" rx="124" ry="63" fill="#4f4339" opacity="0" />
+
+    
+    <g id="lid-lifted-assembly">
+      <ellipse cx="345" cy="355" rx="123" ry="62" fill="#e2ebf1" filter="url(#crayon-fill)" />
+      
+      <ellipse cx="345" cy="355" rx="96" ry="48" fill="none" stroke="#b3c2ce" stroke-width="2.5" />
+      <ellipse cx="345" cy="355" rx="64" ry="32" fill="none" stroke="#b3c2ce" stroke-width="2.2" />
+      <ellipse cx="345" cy="355" rx="28" ry="14" fill="none" stroke="#b3c2ce" stroke-width="2" />
+
+      
+      <g id="lid-rotation-marker">
+        <circle cx="345" cy="306" r="5.5" fill="#e68a4c" stroke="#4a3b2f" stroke-width="2.2" />
+      </g>
+    </g>
+
+    
+    
+    <path d="M 468 355 A 123 62 0 1 0 467.9 355.5" fill="none" stroke="#7d6b5d" stroke-width="2.8" stroke-dasharray="7 6" />
+    
+    <path id="cut-solid-line" d="M 468 355 A 123 62 0 1 0 467.9 355.5" fill="none" stroke="#b83b24" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="50" />
+  </g>
+
+  
+  <g id="manual-can-opener">
+    
+    <g id="main-gear" filter="url(#hand-ink)">
+      
+      <circle cx="495" cy="358" r="24" fill="#9aa8b4" stroke="#4a3b2f" stroke-width="3.5" stroke-dasharray="6.5 4.8" />
+      <circle cx="495" cy="358" r="19" fill="#b4c1cc" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="495" cy="358" r="7" fill="#c79256" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="opener-handles" filter="url(#hand-ink)">
+      
+      <path d="M 476 346 L 168 242 C 150 236 144 256 162 263 L 468 362 Z" fill="#5682a1" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <path d="M 472 325 L 154 196 C 136 189 130 210 148 218 L 462 342 Z" fill="#6d9bb9" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <circle cx="164" cy="208" r="5" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="176" cy="254" r="5" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      <path d="M 454 316 Q 486 306 518 320 L 522 356 Q 488 368 456 352 Z" fill="#cdd8e0" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      
+      <circle cx="464" cy="336" r="4.5" fill="#8b7868" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g id="main-blade" filter="url(#hand-ink)">
+      <circle cx="472" cy="326" r="21" fill="#e5edf3" stroke="#4a3b2f" stroke-width="3.6" />
+      
+      <circle cx="472" cy="326" r="15" fill="none" stroke="#7d8f9e" stroke-width="2" />
+      
+      <line x1="472" y1="312" x2="472" y2="340" stroke="#7d8f9e" stroke-width="2" />
+      <line x1="458" y1="326" x2="486" y2="326" stroke="#7d8f9e" stroke-width="2" />
+      
+      <circle cx="472" cy="326" r="5.5" fill="#c79256" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <rect x="515" y="314" width="52" height="13" rx="5" fill="#aebcc7" stroke="#4a3b2f" stroke-width="3.4" />
+    </g>
+
+    
+    <g id="knob-rotor" filter="url(#hand-ink)">
+      <path d="M 564 320 L 552 280 C 550 270 572 268 577 278 L 584 313 L 598 282 C 603 272 622 280 616 290 L 596 322 L 614 352 C 620 362 601 370 595 360 L 583 330 L 575 363 C 571 373 550 370 553 359 Z" fill="#eb8c4c" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      <circle cx="580" cy="320" r="10" fill="#f5b47c" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g id="rot-arrow-group" filter="url(#hand-ink)">
+      <path id="rot-arrow-shape" d="M 622 276 A 48 48 0 0 1 624 362 L 633 367 L 609 374 L 612 350 L 619 355 A 40 40 0 0 0 616 282 Z" fill="#f3ae3d" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  
+  
+
+  
+  <g id="callout-handles">
+    <line x1="184" y1="168" x2="216" y2="210" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="216" cy="210" r="4.5" fill="#4a3b2f" />
+    <rect x="46" y="104" width="256" height="65" rx="16" fill="#e6dac3" transform="translate(3, 4)" />
+    <rect x="46" y="104" width="256" height="65" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="64" y="131" class="label-title">把手（兩支）</text>
+    <text x="64" y="156" class="label-desc">夾緊罐子</text>
+  </g>
+
+  
+  <g id="callout-blade">
+    <line x1="454" y1="168" x2="470" y2="300" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="470" cy="300" r="4.5" fill="#4a3b2f" />
+    <rect x="346" y="104" width="204" height="65" rx="16" fill="#e6dac3" transform="translate(3, 4)" />
+    <rect x="346" y="104" width="204" height="65" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="364" y="131" class="label-title">刀輪</text>
+    <text x="364" y="156" class="label-desc">切開罐蓋</text>
+  </g>
+
+  
+  <g id="callout-knob">
+    <line x1="606" y1="250" x2="594" y2="278" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="594" cy="278" r="4.5" fill="#4a3b2f" />
+    <rect x="536" y="186" width="184" height="65" rx="16" fill="#e6dac3" transform="translate(3, 4)" />
+    <rect x="536" y="186" width="184" height="65" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="554" y="213" class="label-title">旋鈕</text>
+    <text x="554" y="238" class="label-desc">用手轉</text>
+  </g>
+
+  
+  <g id="callout-gear">
+    <line x1="544" y1="484" x2="502" y2="386" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="502" cy="386" r="4.5" fill="#4a3b2f" />
+    <rect x="494" y="484" width="222" height="65" rx="16" fill="#e6dac3" transform="translate(3, 4)" />
+    <rect x="494" y="484" width="222" height="65" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+    <text x="512" y="511" class="label-title">齒輪</text>
+    <text x="512" y="536" class="label-desc">帶著罐子轉</text>
+  </g>
+
+  
+  
+  
+  <g id="magnified-inset">
+    
+    <rect x="782" y="102" width="236" height="36" rx="14" fill="#f3e5c8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+    <text x="802" y="126" class="zoom-header">放大看：夾住並切開</text>
+
+    
+    <circle cx="904" cy="316" r="162" fill="#e2d4ba" />
+    
+    <circle cx="900" cy="312" r="160" fill="#fffdf7" />
+
+    
+    <g clip-path="url(#zoom-lens-clip)">
+      
+      <g id="zoom-gear" filter="url(#hand-ink)">
+        <circle cx="904" cy="396" r="64" fill="#98a7b4" stroke="#4a3b2f" stroke-width="4" stroke-dasharray="11 7.5" />
+        <circle cx="904" cy="396" r="54" fill="#b4c2ce" stroke="#4a3b2f" stroke-width="3.8" />
+        <circle cx="904" cy="396" r="34" fill="#98a7b4" stroke="#4a3b2f" stroke-width="2.6" />
+        <circle cx="904" cy="396" r="13" fill="#c79256" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+
+      
+      <g id="zoom-can-edge" filter="url(#hand-ink)">
+        
+        <rect x="914" y="314" width="16" height="175" fill="#c7d5df" stroke="#4a3b2f" stroke-width="3.8" />
+        
+        <g id="zoom-rim-stripes" stroke="#7d909e" stroke-width="2.5">
+          <line x1="915" y1="335" x2="929" y2="335" />
+          <line x1="915" y1="359" x2="929" y2="359" />
+          <line x1="915" y1="383" x2="929" y2="383" />
+          <line x1="915" y1="407" x2="929" y2="407" />
+          <line x1="915" y1="431" x2="929" y2="431" />
+          <line x1="915" y1="455" x2="929" y2="455" />
+          <line x1="915" y1="479" x2="929" y2="479" />
+          <line x1="915" y1="503" x2="929" y2="503" />
+          <line x1="915" y1="527" x2="929" y2="527" />
+        </g>
+
+        
+        <path d="M 730 302 L 856 302 L 866 314 L 876 302 L 906 302 L 906 315 L 876 315 L 866 322 L 856 315 L 730 315 Z" fill="#dce5ec" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+
+        
+        <rect x="902" y="286" width="32" height="44" rx="14" fill="#b4c3cf" stroke="#4a3b2f" stroke-width="4" />
+        <path d="M 914 294 L 914 322" stroke="#6f8291" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      
+      <g id="zoom-blade" filter="url(#hand-ink)">
+        
+        <circle cx="866" cy="240" r="64" fill="#d7e1e9" stroke="#4a3b2f" stroke-width="4" />
+        
+        <circle cx="866" cy="240" r="52" fill="#eef4f8" stroke="#6f8291" stroke-width="2.8" />
+        
+        <line x1="866" y1="194" x2="866" y2="286" stroke="#8b9ca8" stroke-width="2.6" />
+        <line x1="820" y1="240" x2="912" y2="240" stroke="#8b9ca8" stroke-width="2.6" />
+        
+        <circle cx="866" cy="240" r="14" fill="#c79256" stroke="#4a3b2f" stroke-width="3.2" />
+      </g>
+
+      
+      <path d="M 800 258 L 800 284 L 793 284 L 804 296 L 815 284 L 808 284 L 808 258 Z" fill="#e86f4c" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 964 382 L 964 356 L 957 356 L 968 344 L 979 356 L 972 356 L 972 382 Z" fill="#5682a1" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <text x="928" y="218" class="zoom-label">刀輪（上）</text>
+      <line x1="924" y1="214" x2="898" y2="222" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+
+      <text x="748" y="346" class="zoom-sub">壓進罐蓋邊緣</text>
+      <line x1="836" y1="330" x2="862" y2="313" stroke="#b83b24" stroke-width="2.6" stroke-linecap="round" />
+
+      <text x="942" y="274" class="zoom-label" style="font-size: 16px;">罐子邊緣</text>
+      <line x1="940" y1="274" x2="928" y2="290" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+
+      <text x="793" y="424" class="zoom-label" style="font-size:15px;paint-order:stroke;stroke:#fbf5e8;stroke-width:5px;stroke-linejoin:round">齒輪（下）</text>
+      <line x1="858" y1="418" x2="880" y2="410" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <circle cx="900" cy="312" r="160" fill="none" stroke="#4a3b2f" stroke-width="4.8" filter="url(#hand-ink)" />
+    <circle cx="900" cy="312" r="154" fill="none" stroke="#8b735e" stroke-width="1.8" />
+
+    
+    <text x="782" y="502" class="label-desc" style="font-weight: 700;">罐子邊緣被夾在刀輪和齒輪之間</text>
+  </g>
+
+  
+  
+  
+  <g id="bottom-summary">
+    <rect x="42" y="566" width="528" height="38" rx="12" fill="#f3e5c8" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="58" y="592" class="footer-text">每個零件都有工作，合起來才能完成「打開罐頭」</text>
+  </g>
+</svg>

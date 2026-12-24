@@ -1,0 +1,438 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" height="100%" role="img" aria-label="變數：每次都可能不一樣的資料">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="4" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.72
+        0 0 0 0 0.65
+        0 0 0 0 0.54
+        0 0 0 0.055 0" in="paperNoise" result="tintedNoise" />
+    </filter>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+    }
+
+    /* 靜止狀態預設為：3 個貝果、批數「3」、遊戲分數「1250」 */
+    .bagel-1 {
+      opacity: 1;
+    }
+
+    .bagel-2 {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bagel2Loop 9s ease-in-out infinite;
+    }
+
+    .bagel-3 {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bagel3Loop 9s ease-in-out infinite;
+    }
+
+    .bagel-4 {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bagel4Loop 9s ease-in-out infinite;
+    }
+
+    .num-1 {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: num1Loop 9s ease-in-out infinite;
+    }
+
+    .num-2 {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: num2Loop 9s ease-in-out infinite;
+    }
+
+    .num-3 {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: num3Loop 9s ease-in-out infinite;
+    }
+
+    .num-4 {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: num4Loop 9s ease-in-out infinite;
+    }
+
+    .score-1250 {
+      opacity: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: score1250Loop 9s ease-in-out infinite;
+    }
+
+    .score-1300 {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: score1300Loop 9s ease-in-out infinite;
+    }
+
+    .dad-hand {
+      transform: translate(0px, 0px);
+      animation: handPressLoop 9s ease-in-out infinite;
+    }
+
+    .btn-top {
+      fill: #f9a84d;
+      transform: translate(0px, 0px);
+      animation: btnPressLoop 9s ease-in-out infinite;
+    }
+
+    .gamepad-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gamepadTiltLoop 9s ease-in-out infinite;
+    }
+
+    /* 9 秒一輪關鍵影格：
+       0%–16% (0–1.44s): 1 個貝果、批數 1、分數 1250
+       16%–22% (1.44–1.98s): 手指按下按鈕（變深）
+       22%–42% (1.98–3.78s): 2 個貝果、批數 2（停留超過 0.5 秒）
+       42%–48% (3.78–4.32s): 再按一次按鈕
+       48%–68% (4.32–6.12s): 3 個貝果、批數 3，同時分數跳到 1300（停留超過 0.5 秒）
+       68%–74% (6.12–6.66s): 再按一次按鈕
+       74%–94% (6.66–8.46s): 4 個貝果、批數 4（停留超過 0.5 秒）
+       94%–100% (8.46–9.0s): 回到 1 重來
+    */
+    @keyframes handPressLoop {
+      0%, 15% { transform: translate(0px, 0px); }
+      18.5%, 21% { transform: translate(-11px, -8px); }
+      24.5%, 41% { transform: translate(0px, 0px); }
+      44.5%, 47% { transform: translate(-11px, -8px); }
+      50.5%, 67% { transform: translate(0px, 0px); }
+      70.5%, 73% { transform: translate(-11px, -8px); }
+      76.5%, 100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes btnPressLoop {
+      0%, 16% { transform: translate(0px, 0px); fill: #f9a84d; }
+      18.5%, 21.5% { transform: translate(0px, 4px); fill: #d66d18; }
+      24.5%, 42% { transform: translate(0px, 0px); fill: #f9a84d; }
+      44.5%, 47.5% { transform: translate(0px, 4px); fill: #d66d18; }
+      50.5%, 68% { transform: translate(0px, 0px); fill: #f9a84d; }
+      70.5%, 73.5% { transform: translate(0px, 4px); fill: #d66d18; }
+      76.5%, 100% { transform: translate(0px, 0px); fill: #f9a84d; }
+    }
+
+    @keyframes bagel2Loop {
+      0%, 20% { opacity: 0; transform: scale(0.55); }
+      23% { opacity: 1; transform: scale(1.1); }
+      25%, 94% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.55); }
+    }
+
+    @keyframes bagel3Loop {
+      0%, 46% { opacity: 0; transform: scale(0.55); }
+      49% { opacity: 1; transform: scale(1.1); }
+      51%, 94% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.55); }
+    }
+
+    @keyframes bagel4Loop {
+      0%, 72% { opacity: 0; transform: scale(0.55); }
+      75% { opacity: 1; transform: scale(1.1); }
+      77%, 94% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.55); }
+    }
+
+    @keyframes num1Loop {
+      0%, 20% { opacity: 1; transform: scale(1); }
+      22.5%, 94.5% { opacity: 0; transform: scale(0.8); }
+      96.5%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes num2Loop {
+      0%, 20% { opacity: 0; transform: scale(0.8); }
+      23% { opacity: 1; transform: scale(1.12); }
+      25%, 46% { opacity: 1; transform: scale(1); }
+      48.5%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    @keyframes num3Loop {
+      0%, 46% { opacity: 0; transform: scale(0.8); }
+      49% { opacity: 1; transform: scale(1.12); }
+      51%, 72% { opacity: 1; transform: scale(1); }
+      74.5%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    @keyframes num4Loop {
+      0%, 72% { opacity: 0; transform: scale(0.8); }
+      75% { opacity: 1; transform: scale(1.12); }
+      77%, 94% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    @keyframes score1250Loop {
+      0%, 46% { opacity: 1; transform: scale(1); }
+      48.5%, 94.5% { opacity: 0; transform: scale(0.85); }
+      96.5%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes score1300Loop {
+      0%, 46% { opacity: 0; transform: scale(0.85); }
+      49% { opacity: 1; transform: scale(1.1); }
+      51%, 94% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(0.85); }
+    }
+
+    @keyframes gamepadTiltLoop {
+      0%, 46% { transform: rotate(0deg); }
+      48.5% { transform: rotate(-7deg); }
+      51% { transform: rotate(5deg); }
+      53.5%, 100% { transform: rotate(0deg); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 325 70 Q 550 75 775 69" fill="none" stroke="#f2b866" stroke-width="8" stroke-linecap="round" opacity="0.7" />
+    <path d="M 332 72 Q 550 76 768 71" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="tablet-graphics">
+    
+    <g filter="url(#crayon-texture)">
+      <rect x="66" y="106" width="300" height="360" rx="28" fill="#8fb3c9" opacity="0.88" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <rect x="62" y="102" width="300" height="360" rx="28" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" />
+      
+      <circle cx="212" cy="118" r="3.5" fill="#4a3b2f" />
+      <circle cx="212" cy="444" r="9" fill="#f5ede0" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="82" y="132" width="260" height="295" rx="12" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <path d="M 84 144 Q 84 134 94 134 L 330 134 Q 340 134 340 144 L 340 175 L 84 175 Z" fill="#fae0b8" />
+      <line x1="82" y1="175" x2="342" y2="175" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <rect x="96" y="190" width="232" height="86" rx="12" fill="#f9f2e4" stroke="#b8a58d" stroke-width="2.5" stroke-dasharray="6 5" />
+
+      
+      <circle cx="128" cy="233" r="20" fill="none" stroke="#cbbba6" stroke-width="2" stroke-dasharray="4 4" />
+      <circle cx="184" cy="233" r="20" fill="none" stroke="#cbbba6" stroke-width="2" stroke-dasharray="4 4" />
+      <circle cx="240" cy="233" r="20" fill="none" stroke="#cbbba6" stroke-width="2" stroke-dasharray="4 4" />
+      <circle cx="296" cy="233" r="20" fill="none" stroke="#cbbba6" stroke-width="2" stroke-dasharray="4 4" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <g class="bagel-1">
+        <circle cx="130" cy="235" r="20" fill="#e59f54" />
+        <circle cx="128" cy="233" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+        <circle cx="128" cy="233" r="6.5" fill="#f9f2e4" stroke="#4a3b2f" stroke-width="2.6" />
+        <line x1="120" y1="220" x2="124" y2="222" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="133" y1="221" x2="137" y2="223" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="118" y1="236" x2="121" y2="239" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+
+      
+      <g class="bagel-2">
+        <circle cx="186" cy="235" r="20" fill="#e59f54" />
+        <circle cx="184" cy="233" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+        <circle cx="184" cy="233" r="6.5" fill="#f9f2e4" stroke="#4a3b2f" stroke-width="2.6" />
+        <line x1="176" y1="220" x2="180" y2="222" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="189" y1="221" x2="193" y2="223" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="174" y1="236" x2="177" y2="239" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+
+      
+      <g class="bagel-3">
+        <circle cx="242" cy="235" r="20" fill="#e59f54" />
+        <circle cx="240" cy="233" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+        <circle cx="240" cy="233" r="6.5" fill="#f9f2e4" stroke="#4a3b2f" stroke-width="2.6" />
+        <line x1="232" y1="220" x2="236" y2="222" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="245" y1="221" x2="249" y2="223" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="230" y1="236" x2="233" y2="239" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+
+      
+      <g class="bagel-4">
+        <circle cx="298" cy="235" r="20" fill="#e59f54" />
+        <circle cx="296" cy="233" r="20" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+        <circle cx="296" cy="233" r="6.5" fill="#f9f2e4" stroke="#4a3b2f" stroke-width="2.6" />
+        <line x1="288" y1="220" x2="292" y2="222" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="301" y1="221" x2="305" y2="223" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="286" y1="236" x2="289" y2="239" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="112" y="313" width="200" height="58" rx="16" fill="#9e4d14" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g class="btn-top">
+    <rect x="112" y="306" width="200" height="58" rx="16" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <text x="212" y="343" text-anchor="middle" font-size="22" font-weight="800" class="label-text">做好一批 ＋1</text>
+  </g>
+
+  
+  <g class="dad-hand" filter="url(#hand-drawn)">
+    
+    <path d="M 366 435 L 404 475 L 368 498 L 336 458 Z" fill="#6b8eae" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    
+    <path d="M 332 396 C 320 382, 304 366, 294 358 C 287 352, 280 358, 285 366 C 292 377, 304 392, 310 403 C 301 404, 297 413, 304 419 C 298 424, 299 433, 307 437 C 314 446, 326 456, 338 457 L 366 435 C 362 418, 346 405, 332 396 Z" fill="#f3c59b" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    
+    <path d="M 287 360 Q 291 356 295 360" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 372 332 Q 410 315 446 286" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 6" />
+    <path d="M 434 282 L 450 283 L 444 298" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="batch-variable-box">
+    
+    <g filter="url(#crayon-texture)">
+      <rect x="466" y="105" width="236" height="46" rx="20" fill="#b7e4c7" opacity="0.9" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <rect x="462" y="102" width="236" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+      
+      <line x1="580" y1="148" x2="580" y2="177" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 573 170 L 580 179 L 587 170" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-texture)">
+      <rect x="470" y="207" width="230" height="228" rx="14" fill="#9fd3f7" opacity="0.88" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 465 204 L 447 186 L 502 186 L 512 204" fill="#bce0fa" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+      <path d="M 695 204 L 713 186 L 658 186 L 648 204" fill="#bce0fa" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+      
+      <rect x="465" y="204" width="230" height="228" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" />
+
+      
+      <rect x="514" y="185" width="132" height="46" rx="10" fill="#fff2b2" stroke="#4a3b2f" stroke-width="3.4" />
+      
+      <rect x="504" y="196" width="18" height="10" rx="2" transform="rotate(-25 513 201)" fill="#e6ccb2" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="638" y="196" width="18" height="10" rx="2" transform="rotate(25 647 201)" fill="#e6ccb2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g id="score-variable-box">
+    
+    <g filter="url(#crayon-texture)">
+      <rect x="767" y="207" width="230" height="228" rx="14" fill="#f7b2a6" opacity="0.88" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 762 204 L 744 186 L 799 186 L 809 204" fill="#fbd0c8" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+      <path d="M 992 204 L 1010 186 L 955 186 L 945 204" fill="#fbd0c8" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+      <rect x="762" y="204" width="230" height="228" rx="14" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" />
+
+      
+      <rect x="802" y="185" width="150" height="46" rx="10" fill="#fff2b2" stroke="#4a3b2f" stroke-width="3.4" />
+      
+      <rect x="792" y="196" width="18" height="10" rx="2" transform="rotate(-25 801 201)" fill="#e6ccb2" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="944" y="196" width="18" height="10" rx="2" transform="rotate(25 953 201)" fill="#e6ccb2" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g class="gamepad-group" filter="url(#hand-drawn)">
+      
+      <path d="M 1024 374 Q 1026 355 1044 348" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      
+      <path d="M 992 380 C 982 380, 974 402, 976 420 C 978 432, 988 434, 995 424 L 1004 413 L 1044 413 L 1053 424 C 1060 434, 1070 432, 1072 420 C 1074 402, 1066 380, 1056 380 Z" fill="#cdb4db" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+      
+      <line x1="996" y1="391" x2="996" y2="405" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="989" y1="398" x2="1003" y2="398" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      
+      <circle cx="1046" cy="394" r="4.2" fill="#f4a261" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="1055" cy="402" r="4.2" fill="#95d5b2" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 580 442 Q 580 475 510 498" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round" />
+    <path d="M 877 442 Q 877 475 630 498" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round" />
+  </g>
+  <g filter="url(#crayon-texture)">
+    <rect x="304" y="507" width="500" height="56" rx="24" fill="#fae588" opacity="0.92" />
+  </g>
+  <g filter="url(#hand-drawn)">
+    <rect x="300" y="504" width="500" height="56" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+
+  
+  <g id="all-labels">
+    
+    <text x="550" y="54" text-anchor="middle" font-size="30" font-weight="800" class="label-text">變數：每次都可能不一樣的資料</text>
+
+    
+    <text x="212" y="162" text-anchor="middle" font-size="20" font-weight="800" class="label-text">貝果食譜</text>
+
+    
+    <text x="580" y="133" text-anchor="middle" font-size="22" font-weight="800" class="label-text">變數（variable）</text>
+
+    
+    <text x="580" y="216" text-anchor="middle" font-size="25" font-weight="800" class="label-text">批數</text>
+
+    
+    <text x="580" y="362" text-anchor="middle" font-size="96" font-weight="900" class="label-text num-1">1</text>
+    <text x="580" y="362" text-anchor="middle" font-size="96" font-weight="900" class="label-text num-2">2</text>
+    <text x="580" y="362" text-anchor="middle" font-size="96" font-weight="900" class="label-text num-3">3</text>
+    <text x="580" y="362" text-anchor="middle" font-size="96" font-weight="900" class="label-text num-4">4</text>
+
+    
+    <text x="877" y="216" text-anchor="middle" font-size="24" font-weight="800" class="label-text">遊戲分數</text>
+
+    
+    <text x="877" y="356" text-anchor="middle" font-size="68" font-weight="900" class="label-text score-1250">1250</text>
+    <text x="877" y="356" text-anchor="middle" font-size="68" font-weight="900" class="label-text score-1300">1300</text>
+
+    
+    <text x="550" y="540" text-anchor="middle" font-size="25" font-weight="800" class="label-text">每個變數都要有不同的名字</text>
+  </g>
+</svg>

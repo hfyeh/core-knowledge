@@ -1,0 +1,544 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="100%" role="img" aria-label="網際網路讓全世界分享資訊圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="19" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="42" result="grain" />
+      <feColorMatrix type="saturate" values="0" in="grain" result="monoGrain" />
+      <feComponentTransfer in="monoGrain" result="softGrain">
+        <feFuncA type="linear" slope="0.055" />
+      </feComponentTransfer>
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="network-glow">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <clipPath id="earth-clip">
+      <circle cx="550" cy="306" r="108" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#8c7a6b" filter="url(#paper-texture)" />
+
+  
+  <g id="main-title-group">
+    <rect x="275" y="12" width="550" height="46" rx="20" fill="#fff9eb" filter="url(#crayon-fill)" />
+    <rect x="275" y="12" width="550" height="46" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="550" y="43" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f">網際網路讓全世界分享資訊</text>
+  </g>
+
+  
+
+  
+  <g id="bubble-schoolwork">
+    
+    <path d="M 32 135 Q 32 82 95 82 L 325 82 Q 385 82 385 135 L 385 242 L 424 268 L 385 282 L 385 315 Q 385 352 330 352 L 90 352 Q 32 352 32 315 Z" fill="#ebf4fa" filter="url(#crayon-fill)" />
+    
+    <path d="M 32 135 Q 32 82 95 82 L 325 82 Q 385 82 385 135 L 385 242 L 424 268 L 385 282 L 385 315 Q 385 352 330 352 L 90 352 Q 32 352 32 315 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="bubble-work">
+    
+    <path d="M 715 135 Q 715 82 775 82 L 1005 82 Q 1068 82 1068 135 L 1068 315 Q 1068 352 1010 352 L 770 352 Q 715 352 715 315 L 715 282 L 676 268 L 715 242 Z" fill="#fdf0e4" filter="url(#crayon-fill)" />
+    
+    <path d="M 715 135 Q 715 82 775 82 L 1005 82 Q 1068 82 1068 135 L 1068 315 Q 1068 352 1010 352 L 770 352 Q 715 352 715 315 L 715 282 L 676 268 L 715 242 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="bubble-entertainment">
+    
+    <path d="M 28 408 Q 28 368 78 368 L 298 368 Q 345 368 345 408 L 345 478 Q 345 504 385 504 L 715 504 Q 755 504 755 478 L 755 408 Q 755 368 802 368 L 1022 368 Q 1072 368 1072 408 L 1072 566 Q 1072 604 1020 604 L 80 604 Q 28 604 28 566 Z" fill="#edf7ed" filter="url(#crayon-fill)" />
+    
+    <path d="M 28 408 Q 28 368 78 368 L 298 368 Q 345 368 345 408 L 345 478 Q 345 504 385 504 L 715 504 Q 755 504 755 478 L 755 408 Q 755 368 802 368 L 1022 368 Q 1072 368 1072 408 L 1072 566 Q 1072 604 1020 604 L 80 604 Q 28 604 28 566 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="central-earth">
+    
+    <circle cx="552" cy="308" r="108" fill="#7eb8da" filter="url(#crayon-fill)" />
+
+    
+    <g clip-path="url(#earth-clip)" filter="url(#crayon-fill)">
+      
+      <path d="M 455 225 Q 485 215 505 235 Q 518 255 500 278 Q 486 292 498 312 Q 520 330 515 360 Q 505 390 485 398 Q 470 385 474 355 Q 476 325 460 302 Q 442 275 455 225 Z" fill="#97c17a" />
+      
+      <path d="M 555 218 Q 595 208 638 228 Q 658 250 645 278 Q 625 294 602 288 Q 580 284 568 268 Q 550 245 555 218 Z" fill="#97c17a" />
+      
+      <path d="M 556 286 Q 586 282 604 304 Q 612 332 595 362 Q 578 380 564 364 Q 552 335 556 286 Z" fill="#8cb86e" />
+      
+      <path d="M 622 336 Q 644 330 654 348 Q 650 368 628 368 Q 614 356 622 336 Z" fill="#97c17a" />
+    </g>
+
+    
+    <g clip-path="url(#earth-clip)" filter="url(#network-glow)">
+      
+      <path d="M 442 285 Q 550 245 658 285" fill="none" stroke="#fff3b0" stroke-width="2.6" />
+      <path d="M 445 335 Q 550 368 655 335" fill="none" stroke="#fff3b0" stroke-width="2.6" />
+      <path d="M 505 202 Q 485 306 512 410" fill="none" stroke="#fff3b0" stroke-width="2.4" />
+      <path d="M 595 202 Q 615 306 588 410" fill="none" stroke="#fff3b0" stroke-width="2.4" />
+      <path d="M 476 250 L 550 296 L 626 252" fill="none" stroke="#ffe066" stroke-width="2.8" />
+      <path d="M 482 352 L 550 296 L 618 350" fill="none" stroke="#ffe066" stroke-width="2.8" />
+      <line x1="550" y1="210" x2="550" y2="395" stroke="#fff3b0" stroke-width="2.2" />
+
+      
+      <circle cx="476" cy="250" r="5" fill="#ffd166" stroke="#ffffff" stroke-width="1.5" />
+      <circle cx="626" cy="252" r="5" fill="#ffd166" stroke="#ffffff" stroke-width="1.5" />
+      <circle cx="550" cy="296" r="6.5" fill="#ffd166" stroke="#ffffff" stroke-width="2" />
+      <circle cx="482" cy="352" r="5" fill="#ffd166" stroke="#ffffff" stroke-width="1.5" />
+      <circle cx="618" cy="350" r="5" fill="#ffd166" stroke="#ffffff" stroke-width="1.5" />
+      <circle cx="550" cy="236" r="4.5" fill="#fff3b0" />
+      <circle cx="550" cy="364" r="4.5" fill="#fff3b0" />
+    </g>
+
+    
+    <circle cx="550" cy="306" r="108" fill="none" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="game-connection-arc">
+    <path d="M 192 406 Q 505 215 802 406" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round" opacity="0.55" filter="url(#network-glow)" />
+    <path d="M 192 406 Q 505 215 802 406" fill="none" stroke="#e76f51" stroke-width="3.5" stroke-dasharray="10 7" stroke-linecap="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  <g id="earth-caption">
+    <rect x="366" y="438" width="368" height="44" rx="18" fill="#fff9eb" filter="url(#crayon-fill)" />
+    <rect x="366" y="438" width="368" height="44" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="550" y="467" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">相隔很遠，也能馬上溝通</text>
+  </g>
+
+  
+  
+  <g id="schoolwork-title">
+    <rect x="148" y="64" width="120" height="38" rx="16" fill="#c7e0f4" filter="url(#crayon-fill)" />
+    <rect x="148" y="64" width="120" height="38" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="208" y="90" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">課業</text>
+  </g>
+
+  
+  <g id="scene-research">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <circle cx="82" cy="146" r="10" fill="#3d2b1f" />
+      <circle cx="132" cy="146" r="10" fill="#3d2b1f" />
+      <circle cx="107" cy="154" r="22" fill="#3d2b1f" />
+      
+      <circle cx="107" cy="158" r="17" fill="#d99b72" />
+      
+      <path d="M 82 212 Q 84 180 107 180 Q 130 180 132 212 Z" fill="#f4a261" />
+    </g>
+    
+    <g filter="url(#hand-ink)">
+      <circle cx="82" cy="146" r="10" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="132" cy="146" r="10" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="107" cy="158" r="17" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 92 152 Q 107 142 122 152" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="101" cy="158" r="2.2" fill="#4a3b2f" />
+      <circle cx="113" cy="158" r="2.2" fill="#4a3b2f" />
+      <path d="M 103 165 Q 107 169 111 165" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 82 212 Q 84 180 107 180 Q 130 180 132 212" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="52" y="256" width="144" height="14" rx="5" fill="#d4a373" />
+      
+      <rect x="86" y="198" width="88" height="54" rx="6" fill="#708090" />
+      
+      <rect x="92" y="204" width="76" height="42" rx="3" fill="#ffffff" />
+      
+      <path d="M 74 252 L 182 252 L 176 258 L 80 258 Z" fill="#9aa5b1" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="52" y="256" width="144" height="14" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="86" y="198" width="88" height="54" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="92" y="204" width="76" height="42" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M 74 252 L 182 252 L 176 258 L 80 258 Z" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      
+      <circle cx="107" cy="218" r="6" fill="none" stroke="#2a9d8f" stroke-width="2.5" />
+      <line x1="112" y1="223" x2="117" y2="228" stroke="#2a9d8f" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    
+    <text x="142" y="224" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="12" font-weight="700" fill="#4a3b2f">百科</text>
+    <text x="130" y="240" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#2a9d8f">查資料</text>
+
+    
+    <rect x="66" y="286" width="116" height="36" rx="14" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="66" y="286" width="116" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="124" y="310" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">查資料</text>
+  </g>
+
+  
+  <g id="scene-homework">
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="256" cy="152" r="21" fill="#5c4033" />
+      <circle cx="256" cy="158" r="17" fill="#f1c8a8" />
+      <path d="M 232 212 Q 234 180 256 180 Q 278 180 280 212 Z" fill="#6baed6" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <circle cx="256" cy="158" r="17" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 240 151 Q 248 140 256 146 Q 264 140 272 151" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <circle cx="250" cy="158" r="2.2" fill="#4a3b2f" />
+      <circle cx="262" cy="158" r="2.2" fill="#4a3b2f" />
+      <path d="M 252 165 Q 256 169 260 165" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 232 212 Q 234 180 256 180 Q 278 180 280 212" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="218" y="256" width="144" height="14" rx="5" fill="#d4a373" />
+      
+      <rect x="242" y="196" width="84" height="58" rx="8" fill="#708090" />
+      
+      <rect x="248" y="202" width="72" height="46" rx="4" fill="#ffffff" />
+      
+      <rect x="332" y="176" width="32" height="24" rx="4" fill="#fff3b0" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="218" y="256" width="144" height="14" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="242" y="196" width="84" height="58" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="248" y="202" width="72" height="46" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <path d="M 262 222 L 269 229 L 281 215" fill="none" stroke="#2a9d8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 314 206 Q 324 196 330 192" fill="none" stroke="#e76f51" stroke-width="2.5" stroke-dasharray="4 3" />
+      <rect x="332" y="176" width="32" height="24" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+      <line x1="338" y1="184" x2="358" y2="184" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="338" y1="191" x2="352" y2="191" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+    
+    <text x="296" y="227" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="12" font-weight="700" fill="#4a3b2f">作業</text>
+    <text x="284" y="242" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#e76f51">已送出</text>
+
+    
+    <rect x="226" y="286" width="132" height="36" rx="14" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="226" y="286" width="132" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="292" y="310" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">線上交作業</text>
+  </g>
+
+  
+  
+  <g id="work-title">
+    <rect x="832" y="64" width="120" height="38" rx="16" fill="#f8d0b0" filter="url(#crayon-fill)" />
+    <rect x="832" y="64" width="120" height="38" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="892" y="90" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">工作</text>
+  </g>
+
+  
+  <g id="scene-bakery">
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="764" cy="134" r="9" fill="#3d2b1f" />
+      <circle cx="764" cy="154" r="16" fill="#f1c8a8" />
+      <path d="M 742 206 Q 744 174 764 174 Q 784 174 786 206 Z" fill="#e76f51" />
+      
+      <rect x="752" y="182" width="24" height="24" rx="3" fill="#ffffff" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <circle cx="764" cy="134" r="9" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="764" cy="154" r="16" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 750 148 Q 764 140 778 148" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="759" cy="154" r="2" fill="#4a3b2f" />
+      <circle cx="769" cy="154" r="2" fill="#4a3b2f" />
+      <path d="M 760 161 Q 764 164 768 161" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 742 206 Q 744 174 764 174 Q 784 174 786 206" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="752" y="182" width="24" height="24" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="814" cy="150" r="17" fill="#d99b72" />
+      <path d="M 792 206 Q 794 172 814 172 Q 834 172 836 206 Z" fill="#2a9d8f" />
+      <rect x="802" y="180" width="24" height="26" rx="3" fill="#ffffff" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <circle cx="814" cy="150" r="17" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 799 144 Q 814 132 829 144" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="809" cy="150" r="2" fill="#4a3b2f" />
+      <circle cx="819" cy="150" r="2" fill="#4a3b2f" />
+      <path d="M 810 157 Q 814 160 818 157" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 792 206 Q 794 172 814 172 Q 834 172 836 206" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="802" y="180" width="24" height="26" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="734" y="256" width="154" height="14" rx="5" fill="#d4a373" />
+      
+      <rect x="742" y="238" width="46" height="18" rx="4" fill="#e9c46a" />
+      <ellipse cx="765" cy="234" rx="20" ry="11" fill="#d48c46" />
+      
+      <rect x="798" y="198" width="82" height="54" rx="6" fill="#708090" />
+      <rect x="804" y="204" width="70" height="42" rx="3" fill="#ffffff" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="734" y="256" width="154" height="14" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="742" y="238" width="46" height="18" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+      <ellipse cx="765" cy="234" rx="20" ry="11" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+      <path d="M 757 229 L 761 236 M 766 228 L 770 235" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <rect x="798" y="198" width="82" height="54" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="804" y="204" width="70" height="42" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+    
+    <text x="839" y="223" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="12" font-weight="700" fill="#e76f51">新訂單</text>
+    <text x="839" y="239" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#4a3b2f">麵包 2 份</text>
+
+    
+    <rect x="734" y="286" width="156" height="36" rx="14" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="734" y="286" width="156" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="812" y="310" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">網路烘焙坊收訂單</text>
+  </g>
+
+  
+  <g id="scene-meeting">
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 926 156 Q 926 132 948 132 Q 970 132 970 156 L 972 174 L 924 174 Z" fill="#2b211b" />
+      <circle cx="948" cy="156" r="16" fill="#b57c58" />
+      <path d="M 924 206 Q 926 174 948 174 Q 970 174 972 206 Z" fill="#457b9d" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <circle cx="948" cy="156" r="16" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 933 150 Q 948 140 963 150" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      
+      <circle cx="942" cy="156" r="4.5" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="954" cy="156" r="4.5" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="946.5" y1="156" x2="949.5" y2="156" stroke="#4a3b2f" stroke-width="2" />
+      <path d="M 944 164 Q 948 167 952 164" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M 924 206 Q 926 174 948 174 Q 970 174 972 206" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="904" y="256" width="146" height="14" rx="5" fill="#d4a373" />
+      
+      <rect x="968" y="246" width="22" height="10" fill="#708090" />
+      <rect x="928" y="192" width="102" height="56" rx="6" fill="#708090" />
+      <rect x="934" y="198" width="90" height="44" rx="3" fill="#ffffff" />
+      
+      <rect x="938" y="202" width="38" height="24" rx="2" fill="#e0fbfc" />
+      <circle cx="957" cy="212" r="6" fill="#f1c8a8" />
+      <rect x="982" y="202" width="38" height="24" rx="2" fill="#fefae0" />
+      <circle cx="1001" cy="212" r="6" fill="#8d5524" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="904" y="256" width="146" height="14" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="928" y="192" width="102" height="56" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="934" y="198" width="90" height="44" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="979" y1="200" x2="979" y2="228" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="957" cy="212" r="6" fill="none" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="1001" cy="212" r="6" fill="none" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <text x="979" y="239" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#457b9d">視訊會議中</text>
+
+    
+    <rect x="908" y="286" width="138" height="36" rx="14" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="908" y="286" width="138" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="977" y="310" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">大人視訊開會</text>
+  </g>
+
+  
+  
+  <g id="entertainment-title">
+    <rect x="490" y="502" width="120" height="38" rx="16" fill="#c7ebd1" filter="url(#crayon-fill)" />
+    <rect x="490" y="502" width="120" height="38" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+    <text x="550" y="528" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f">娛樂</text>
+  </g>
+
+  
+  <g id="scene-lin-house">
+    
+    <g filter="url(#crayon-fill)">
+      <polygon points="44,432 132,384 220,432" fill="#f6bd60" />
+      <rect x="54" y="432" width="156" height="114" rx="6" fill="#fffcf2" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <polygon points="44,432 132,384 220,432" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <rect x="54" y="432" width="156" height="114" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="96" cy="466" r="16" fill="#f1c8a8" />
+      <path d="M 80 462 Q 84 446 96 446 Q 108 446 112 462 Q 104 456 96 458 Q 88 456 80 462 Z" fill="#222222" />
+      <path d="M 76 516 Q 78 486 96 486 Q 114 486 116 516 Z" fill="#e76f51" />
+      
+      <rect x="86" y="498" width="24" height="12" rx="5" fill="#4a3b2f" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <circle cx="96" cy="466" r="16" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <path d="M 80 462 Q 84 446 96 446 Q 108 446 112 462" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="91" cy="466" r="2" fill="#4a3b2f" />
+      <circle cx="101" cy="466" r="2" fill="#4a3b2f" />
+      <path d="M 92 473 Q 96 476 100 473" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M 76 516 Q 78 486 96 486 Q 114 486 116 516" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="86" y="498" width="24" height="12" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="130" y="454" width="68" height="48" rx="6" fill="#708090" />
+      <rect x="135" y="459" width="58" height="38" rx="3" fill="#dff3e4" />
+      
+      <rect x="148" y="470" width="24" height="10" rx="3" fill="#e76f51" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="130" y="454" width="68" height="48" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="135" y="459" width="58" height="38" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="148" y="470" width="24" height="10" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="153" cy="481" r="3" fill="#4a3b2f" />
+      <circle cx="167" cy="481" r="3" fill="#4a3b2f" />
+    </g>
+    <text x="164" y="493" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="10" font-weight="700" fill="#4a3b2f">同款賽車</text>
+
+    
+    <text x="132" y="537" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">林的家</text>
+
+    
+    <g id="character-click">
+      <g filter="url(#crayon-fill)">
+        
+        <ellipse cx="276" cy="512" rx="24" ry="16" fill="#ffffff" />
+        <ellipse cx="282" cy="508" rx="12" ry="9" fill="#b07d56" />
+        
+        <circle cx="256" cy="492" r="14" fill="#ffffff" />
+        <ellipse cx="246" cy="494" rx="5" ry="10" fill="#b07d56" />
+        <ellipse cx="266" cy="494" rx="5" ry="10" fill="#b07d56" />
+        
+        <path d="M 248 504 L 266 506" stroke="#d62828" stroke-width="5" stroke-linecap="round" />
+      </g>
+      <g filter="url(#hand-ink)">
+        <ellipse cx="276" cy="512" rx="24" ry="16" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+        <circle cx="256" cy="492" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+        <ellipse cx="246" cy="494" rx="5" ry="10" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+        <ellipse cx="266" cy="494" rx="5" ry="10" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+        <circle cx="252" cy="490" r="2" fill="#4a3b2f" />
+        <circle cx="260" cy="490" r="2" fill="#4a3b2f" />
+        <circle cx="256" cy="496" r="2.5" fill="#4a3b2f" />
+        
+        <path d="M 299 506 Q 310 496 308 488" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="262" y1="525" x2="262" y2="536" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="288" y1="525" x2="288" y2="536" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      </g>
+      <text x="276" y="553" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">喀噠</text>
+    </g>
+  </g>
+
+  
+  <g id="scene-cousin-ji-house">
+    
+    <g filter="url(#crayon-fill)">
+      <polygon points="764,432 842,384 920,432" fill="#84a59d" />
+      <rect x="772" y="432" width="140" height="114" rx="6" fill="#fffcf2" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <polygon points="764,432 842,384 920,432" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+      <rect x="772" y="432" width="140" height="114" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="882" cy="464" r="16" fill="#e8b896" />
+      <path d="M 866 460 Q 872 444 884 445 Q 896 446 898 460 Z" fill="#2b211b" />
+      <path d="M 862 516 Q 864 484 882 484 Q 900 484 902 516 Z" fill="#457b9d" />
+      
+      <rect x="866" y="498" width="24" height="12" rx="5" fill="#4a3b2f" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <circle cx="882" cy="464" r="16" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <path d="M 866 460 Q 872 444 884 445 Q 896 446 898 460" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="877" cy="464" r="2" fill="#4a3b2f" />
+      <circle cx="887" cy="464" r="2" fill="#4a3b2f" />
+      <path d="M 878 471 Q 882 474 886 471" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M 862 516 Q 864 484 882 484 Q 900 484 902 516" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="866" y="498" width="24" height="12" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <rect x="784" y="454" width="68" height="48" rx="6" fill="#708090" />
+      <rect x="789" y="459" width="58" height="38" rx="3" fill="#dff3e4" />
+      <rect x="802" y="470" width="24" height="10" rx="3" fill="#e76f51" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <rect x="784" y="454" width="68" height="48" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="789" y="459" width="58" height="38" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="802" y="470" width="24" height="10" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="807" cy="481" r="3" fill="#4a3b2f" />
+      <circle cx="821" cy="481" r="3" fill="#4a3b2f" />
+    </g>
+    <text x="818" y="493" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="10" font-weight="700" fill="#4a3b2f">同款賽車</text>
+
+    
+    <text x="842" y="537" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">表哥吉的家</text>
+  </g>
+
+  
+  <g id="label-online-gaming">
+    <rect x="210" y="556" width="210" height="36" rx="14" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="210" y="556" width="210" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="315" y="580" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#4a3b2f">遠距連線玩同款電玩</text>
+  </g>
+
+  
+  <g id="scene-music">
+    
+    <g filter="url(#crayon-fill)">
+      <circle cx="994" cy="434" r="19" fill="#d99b72" />
+      <path d="M 976 430 Q 982 414 994 414 Q 1006 414 1012 430 Z" fill="#3d2b1f" />
+      
+      <path d="M 972 434 Q 972 410 994 410 Q 1016 410 1016 434" fill="none" stroke="#e76f51" stroke-width="5" />
+      <rect x="968" y="426" width="8" height="16" rx="4" fill="#e76f51" />
+      <rect x="1012" y="426" width="8" height="16" rx="4" fill="#e76f51" />
+      
+      <path d="M 970 490 Q 972 456 994 456 Q 1016 456 1018 490 Z" fill="#f4a261" />
+      
+      <rect x="968" y="492" width="54" height="42" rx="6" fill="#708090" />
+      <rect x="973" y="497" width="44" height="32" rx="3" fill="#ffffff" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <circle cx="994" cy="434" r="19" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <path d="M 972 434 Q 972 410 994 410 Q 1016 410 1016 434" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+      <rect x="968" y="426" width="8" height="16" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+      <rect x="1012" y="426" width="8" height="16" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+      <path d="M 985 433 Q 988 430 991 433" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M 997 433 Q 1000 430 1003 433" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M 989 441 Q 994 445 999 441" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 970 490 Q 972 456 994 456 Q 1016 456 1018 490" fill="none" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="968" y="492" width="54" height="42" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="973" y="497" width="44" height="32" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+    
+    <text x="995" y="512" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#e76f51">音樂播放</text>
+    <line x1="979" y1="521" x2="1011" y2="521" stroke="#2a9d8f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="932" y="556" width="124" height="36" rx="14" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="932" y="556" width="124" height="36" rx="14" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+    <text x="994" y="580" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">聽音樂</text>
+  </g>
+</svg>

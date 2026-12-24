@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.45
+        0 0 0 0 0.36
+        0 0 0 0 0.25
+        0 0 0 0.045 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="3" seed="11" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink-fine">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="19" result="fineNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fineNoise" scale="2.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="4" seed="27" result="wcNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wcNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur in="displaced" stdDeviation="0.55" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="560" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="550" y="50" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="33" font-weight="800" fill="#4a3b2f" letter-spacing="1.5">
+    有線和無線：連接裝置的方法
+  </text>
+
+  
+  
+  
+  <g id="left-section">
+    
+    <rect x="157" y="75" width="238" height="44" rx="22" fill="#efd2aa" filter="url(#watercolor-wash)" />
+    <rect x="155" y="73" width="240" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="275" y="102" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="23" font-weight="800" fill="#4a3b2f">
+      以前：有線
+    </text>
+
+    
+    <ellipse cx="108" cy="482" rx="58" ry="11" fill="#e5d7bf" filter="url(#watercolor-wash)" />
+    <ellipse cx="302" cy="492" rx="92" ry="14" fill="#e5d7bf" filter="url(#watercolor-wash)" />
+
+    
+    <g id="cd-cases-stack">
+      
+      <g transform="translate(56, 456) rotate(-1.5)">
+        <rect x="2" y="2" width="102" height="18" rx="3" fill="#cddce6" filter="url(#watercolor-wash)" />
+        <rect x="0" y="0" width="102" height="18" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+        <line x1="16" y1="0" x2="16" y2="18" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+      
+      <g transform="translate(61, 436) rotate(1.2)">
+        <rect x="2" y="2" width="100" height="18" rx="3" fill="#f1d3b3" filter="url(#watercolor-wash)" />
+        <rect x="0" y="0" width="100" height="18" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+        <line x1="16" y1="0" x2="16" y2="18" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+      
+      <g transform="translate(54, 416) rotate(-2)">
+        <rect x="2" y="2" width="102" height="18" rx="3" fill="#d4e2c6" filter="url(#watercolor-wash)" />
+        <rect x="0" y="0" width="102" height="18" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+        <line x1="16" y1="0" x2="16" y2="18" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+      
+      <g transform="translate(58, 386) rotate(1.5)">
+        <polygon points="10,0 106,0 98,28 2,28" fill="#e5d6ea" filter="url(#watercolor-wash)" />
+        <polygon points="10,0 106,0 98,28 2,28" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+        <line x1="22" y1="0" x2="14" y2="28" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink-fine)" />
+        <ellipse cx="60" cy="14" rx="22" ry="9" fill="#f7f9fc" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink-fine)" />
+        <ellipse cx="60" cy="14" rx="5" ry="2.2" fill="#e5d6ea" stroke="#4a3b2f" stroke-width="1.8" />
+      </g>
+    </g>
+
+    
+    <g id="person-wired">
+      
+      <path d="M 284 275 Q 258 308 248 338" fill="none" stroke="#d99b6c" stroke-width="14" stroke-linecap="round" filter="url(#watercolor-wash)" />
+      <path d="M 284 275 Q 258 308 248 338" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      <circle cx="246" cy="342" r="8" fill="#d99b6c" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+
+      
+      
+      <path d="M 290 368 L 266 432 L 248 476" fill="none" stroke="#e2a87c" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#watercolor-wash)" />
+      <path d="M 290 368 L 266 432 L 248 476" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M 235 476 Q 248 468 263 475 L 266 487 L 232 487 Z" fill="#c96b4b" filter="url(#watercolor-wash)" />
+      <path d="M 235 476 Q 248 468 263 475 L 266 487 L 232 487 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+
+      
+      <path d="M 314 368 L 336 426 L 352 476" fill="none" stroke="#e2a87c" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#watercolor-wash)" />
+      <path d="M 314 368 L 336 426 L 352 476" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M 342 475 Q 358 468 374 477 L 376 487 L 341 487 Z" fill="#c96b4b" filter="url(#watercolor-wash)" />
+      <path d="M 342 475 Q 358 468 374 477 L 376 487 L 341 487 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+
+      
+      <path d="M 276 346 L 328 346 L 335 384 L 306 384 L 302 368 L 296 384 L 269 384 Z" fill="#5b8c85" filter="url(#watercolor-wash)" />
+      <path d="M 276 346 L 328 346 L 335 384 L 306 384 L 302 368 L 296 384 L 269 384 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 275 264 Q 302 256 329 264 L 332 348 L 272 348 Z" fill="#f2c45a" filter="url(#watercolor-wash)" />
+      <path d="M 275 264 Q 302 256 329 264 L 332 348 L 272 348 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <rect x="295" y="246" width="14" height="16" rx="4" fill="#e2a87c" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+      <circle cx="304" cy="222" r="32" fill="#e2a87c" filter="url(#watercolor-wash)" />
+      <circle cx="304" cy="222" r="32" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+
+      
+      <path d="M 272 218 Q 268 194 286 186 Q 302 178 320 186 Q 338 194 334 216 Q 324 202 308 202 Q 290 202 272 218 Z" fill="#3e2c23" filter="url(#watercolor-wash)" />
+      <path d="M 272 218 Q 268 194 286 186 Q 302 178 320 186 Q 338 194 334 216 Q 324 202 308 202 Q 290 202 272 218 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <circle cx="314" cy="220" r="3" fill="#4a3b2f" />
+      <circle cx="326" cy="220" r="3" fill="#4a3b2f" />
+      <path d="M 315 232 Q 321 238 327 232" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+      
+      <path d="M 294 186 Q 306 175 318 188" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      <rect x="288" y="210" width="15" height="24" rx="7" fill="#5e7f99" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink-fine)" />
+
+      
+      <path d="M 325 275 Q 344 304 366 312" fill="none" stroke="#e2a87c" stroke-width="14" stroke-linecap="round" filter="url(#watercolor-wash)" />
+      <path d="M 325 275 Q 344 304 366 312" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="cd-player">
+      
+      <ellipse cx="412" cy="274" rx="36" ry="18" transform="rotate(-24 412 274)" fill="#9ab8c7" filter="url(#watercolor-wash)" />
+      <ellipse cx="412" cy="274" rx="36" ry="18" transform="rotate(-24 412 274)" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink-fine)" />
+
+      
+      <ellipse cx="408" cy="316" rx="42" ry="20" fill="#779eb2" filter="url(#watercolor-wash)" />
+      <ellipse cx="408" cy="316" rx="42" ry="20" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink-fine)" />
+      
+      <path d="M 366 316 L 366 326 A 42 20 0 0 0 450 326 L 450 316" fill="#63899e" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+
+      
+      <ellipse cx="408" cy="306" rx="31" ry="13" fill="#e6ecf5" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink-fine)" />
+      <path d="M 386 303 Q 408 296 428 304" fill="none" stroke="#9ec5e6" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="408" cy="306" rx="7" ry="3" fill="#779eb2" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <circle cx="370" cy="316" r="8.5" fill="#e2a87c" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+    </g>
+
+    
+    <path d="M 368 327 C 346 368, 316 352, 308 308 C 302 276, 294 254, 295 234" fill="none" stroke="#c85a3b" stroke-width="5.5" stroke-linecap="round" filter="url(#watercolor-wash)" />
+    <path d="M 368 327 C 346 368, 316 352, 308 308 C 302 276, 294 254, 295 234" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" filter="url(#hand-ink)" />
+
+    
+    <g id="label-cd">
+      <rect x="267" y="137" width="224" height="46" rx="16" fill="#faecc8" filter="url(#watercolor-wash)" />
+      <rect x="265" y="135" width="226" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="378" y="165" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+        一次只能放一張光碟
+      </text>
+      
+      <path d="M 432 183 Q 445 224 426 254" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 421 243 L 425 256 L 436 249" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+    </g>
+
+    
+    <g id="label-wire">
+      <rect x="44" y="255" width="166" height="46" rx="16" fill="#faecc8" filter="url(#watercolor-wash)" />
+      <rect x="42" y="253" width="168" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="126" y="283" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">
+        耳機要接線
+      </text>
+      
+      <path d="M 212 282 Q 262 296 300 312" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 289 316 L 302 313 L 294 302" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="center-arrow">
+    <path d="M 512 282 L 552 282 L 552 264 L 590 296 L 552 328 L 552 310 L 512 310 Z" fill="#f3be6b" filter="url(#watercolor-wash)" />
+    <path d="M 510 280 L 550 280 L 550 262 L 588 294 L 550 326 L 550 308 L 510 308 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-ink)" />
+  </g>
+
+  
+  
+  
+  <g id="right-section">
+    
+    <rect x="707" y="75" width="238" height="44" rx="22" fill="#cae4d8" filter="url(#watercolor-wash)" />
+    <rect x="705" y="73" width="240" height="44" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="825" y="102" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="23" font-weight="800" fill="#4a3b2f">
+      現在：無線
+    </text>
+
+    
+    <ellipse cx="755" cy="492" rx="90" ry="14" fill="#e5d7bf" filter="url(#watercolor-wash)" />
+
+    
+    <g id="person-wireless">
+      
+      <path d="M 736 276 Q 712 310 704 342" fill="none" stroke="#f2bfa3" stroke-width="14" stroke-linecap="round" filter="url(#watercolor-wash)" />
+      <path d="M 736 276 Q 712 310 704 342" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      <circle cx="703" cy="346" r="8" fill="#f2bfa3" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+
+      
+      
+      <path d="M 744 374 L 722 432 L 706 476" fill="none" stroke="#53728d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" filter="url(#watercolor-wash)" />
+      <path d="M 744 374 L 722 432 L 706 476" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M 692 476 Q 705 468 720 475 L 723 487 L 690 487 Z" fill="#e39a54" filter="url(#watercolor-wash)" />
+      <path d="M 692 476 Q 705 468 720 475 L 723 487 L 690 487 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+
+      
+      <path d="M 766 374 L 786 428 L 800 476" fill="none" stroke="#5d7f9c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" filter="url(#watercolor-wash)" />
+      <path d="M 766 374 L 786 428 L 800 476" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M 790 475 Q 806 468 822 477 L 824 487 L 789 487 Z" fill="#e39a54" filter="url(#watercolor-wash)" />
+      <path d="M 790 475 Q 806 468 822 477 L 824 487 L 789 487 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+
+      
+      <path d="M 730 344 L 780 344 L 784 388 L 726 388 Z" fill="#5d7f9c" filter="url(#watercolor-wash)" />
+      <path d="M 730 344 L 780 344 L 784 388 L 726 388 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 728 264 Q 755 256 782 264 L 785 346 L 725 346 Z" fill="#e27d60" filter="url(#watercolor-wash)" />
+      <path d="M 728 264 Q 755 256 782 264 L 785 346 L 725 346 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <g id="phone-in-pocket">
+        
+        <rect x="734" y="346" width="22" height="32" rx="4" transform="rotate(-8 745 362)" fill="#455d75" filter="url(#watercolor-wash)" />
+        <rect x="734" y="346" width="22" height="32" rx="4" transform="rotate(-8 745 362)" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+        
+        <rect x="737" y="349" width="15" height="17" rx="2" transform="rotate(-8 745 362)" fill="#bce0ea" />
+        
+        <path d="M 729 364 L 763 360 L 761 384 Q 745 389 730 384 Z" fill="#5d7f9c" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+      </g>
+
+      
+      <path d="M 778 276 Q 796 310 792 344" fill="none" stroke="#f7cbb0" stroke-width="14" stroke-linecap="round" filter="url(#watercolor-wash)" />
+      <path d="M 778 276 Q 796 310 792 344" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      <circle cx="791" cy="348" r="8" fill="#f7cbb0" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+
+      
+      <path d="M 725 212 Q 702 214 700 242 Q 714 244 726 226 Z" fill="#4a3228" filter="url(#watercolor-wash)" />
+      <path d="M 725 212 Q 702 214 700 242 Q 714 244 726 226 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <rect x="748" y="246" width="14" height="16" rx="4" fill="#f7cbb0" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+      <circle cx="756" cy="222" r="32" fill="#f7cbb0" filter="url(#watercolor-wash)" />
+      <circle cx="756" cy="222" r="32" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+
+      
+      <path d="M 724 220 Q 724 188 756 188 Q 786 188 787 214 Q 772 204 756 206 Q 740 206 724 220 Z" fill="#4a3228" filter="url(#watercolor-wash)" />
+      <path d="M 724 220 Q 724 188 756 188 Q 786 188 787 214 Q 772 204 756 206 Q 740 206 724 220 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <circle cx="766" cy="220" r="3" fill="#4a3b2f" />
+      <circle cx="778" cy="220" r="3" fill="#4a3b2f" />
+      <path d="M 767 232 Q 773 238 779 232" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+      
+      <rect x="744" y="216" width="11" height="16" rx="5.5" fill="#f4f1de" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink-fine)" />
+      <circle cx="749.5" cy="222" r="2.5" fill="#5c8d89" />
+    </g>
+
+    
+    <g id="bluetooth-waves" filter="url(#hand-ink-fine)">
+      <path d="M 738 332 Q 748 323 758 332" fill="none" stroke="#2f749c" stroke-width="3.4" stroke-linecap="round" />
+      <path d="M 734 314 Q 748 302 762 314" fill="none" stroke="#2f749c" stroke-width="3.4" stroke-linecap="round" />
+      <path d="M 732 296 Q 748 282 764 296" fill="none" stroke="#2f749c" stroke-width="3.4" stroke-linecap="round" />
+      <path d="M 734 278 Q 748 264 762 278" fill="none" stroke="#2f749c" stroke-width="3.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="streaming-cloud">
+      
+      <path d="M 622 252 Q 608 252 608 238 Q 608 225 621 223 Q 626 206 645 206 Q 662 206 668 220 Q 684 221 684 236 Q 684 252 668 252 Z" fill="#cbe5f6" filter="url(#watercolor-wash)" />
+      
+      <path d="M 622 252 Q 608 252 608 238 Q 608 225 621 223 Q 626 206 645 206 Q 662 206 668 220 Q 684 221 684 236 Q 684 252 668 252 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 650 264 Q 656 308 716 346" fill="none" stroke="#3c829e" stroke-width="4" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 702 348 L 718 347 L 711 333" fill="none" stroke="#3c829e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+    </g>
+
+    
+    <g id="label-streaming">
+      <rect x="598" y="135" width="266" height="46" rx="16" fill="#d9eef8" filter="url(#watercolor-wash)" />
+      <rect x="596" y="133" width="268" height="46" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="730" y="163" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="19.5" font-weight="700" fill="#4a3b2f">
+        串流：音樂從網際網路送來
+      </text>
+      
+      <path d="M 646 181 L 646 198" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 639 190 L 646 200 L 653 190" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+    </g>
+
+    
+    <g id="label-bluetooth">
+      <rect x="816" y="294" width="260" height="48" rx="16" fill="#d7ede2" filter="url(#watercolor-wash)" />
+      <rect x="814" y="292" width="262" height="48" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="945" y="323" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;PingFang TC&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">
+        藍牙（Bluetooth）：不用線
+      </text>
+      
+      <path d="M 812 315 Q 792 312 772 308" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 782 303 L 770 308 L 779 316" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink-fine)" />
+    </g>
+  </g>
+</svg>

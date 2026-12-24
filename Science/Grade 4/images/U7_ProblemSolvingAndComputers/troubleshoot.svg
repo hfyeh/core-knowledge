@@ -1,0 +1,417 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.045 0" in="noise" result="grain" />
+      <feComposite operator="in" in="grain" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.026" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="14" result="paintNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="paintNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .pill-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .pill-text-green {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      fill: #255a30;
+    }
+    .screen-err-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .card-caption {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .card-caption-green {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #255a30;
+    }
+    .sub-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      fill: #5a483a;
+    }
+    .q-mark {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      fill: #c96a2b;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" fill="#cbb694" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 285 57 Q 550 61 815 57" fill="none" stroke="#d49b54" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+  <text x="550" y="45" text-anchor="middle" class="title-text">故障排除：找出原因，看見結果</text>
+
+  
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.88">
+    <rect x="38" y="74" width="460" height="234" rx="20" fill="#f5ead4" />
+    <rect x="604" y="74" width="460" height="234" rx="20" fill="#f5ead4" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="36" y="72" width="460" height="234" rx="20" fill="none" stroke="#8a725a" stroke-width="2.6" />
+    <rect x="602" y="72" width="460" height="234" rx="20" fill="none" stroke="#8a725a" stroke-width="2.6" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.92">
+    
+    <rect x="54" y="86" width="236" height="38" rx="19" fill="#f7cfb8" />
+    
+    <rect x="74" y="146" width="142" height="92" rx="9" fill="#6b8ba4" />
+    <rect x="85" y="155" width="120" height="72" rx="5" fill="#e9eff3" />
+    <path d="M 56 238 L 232 238 L 242 254 Q 242 260 234 260 L 54 260 Q 46 260 46 254 Z" fill="#d5cfc6" />
+    
+    <rect x="412" y="180" width="66" height="76" rx="10" fill="#fffdf8" />
+    <rect x="433" y="207" width="24" height="22" rx="4" fill="#594a3e" />
+  </g>
+
+  <g filter="url(#hand-ink)">
+    
+    <rect x="52" y="84" width="236" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="72" y="144" width="142" height="92" rx="9" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="83" y="153" width="120" height="72" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 54 236 L 230 236 L 240 252 Q 240 258 232 258 L 52 258 Q 44 258 44 252 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    
+    <circle cx="143" cy="186" r="16" fill="none" stroke="#8b9aa6" stroke-width="2.8" />
+    <path d="M 127 186 L 159 186 M 143 170 Q 151 186 143 202 Q 135 186 143 170" fill="none" stroke="#8b9aa6" stroke-width="2.2" />
+    <line x1="129" y1="200" x2="157" y2="172" stroke="#d9534f" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <path d="M 236 245 C 264 247, 276 226, 300 223" fill="none" stroke="#3c739c" stroke-width="5.5" stroke-linecap="round" />
+    <rect x="298" y="213" width="18" height="18" rx="3" fill="#e8b85c" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="316" y1="218" x2="323" y2="218" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="316" y1="226" x2="323" y2="226" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 332 204 L 328 213 M 338 230 L 343 239 M 344 210 L 350 205" fill="none" stroke="#d94e3b" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <path d="M 356 222 C 378 222, 392 220, 410 220" fill="none" stroke="#3c739c" stroke-width="5.5" stroke-linecap="round" />
+
+    
+    <rect x="410" y="178" width="66" height="76" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="431" y="205" width="24" height="22" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <circle cx="443" cy="191" r="2.2" fill="#4a3b2f" />
+    <circle cx="443" cy="242" r="2.2" fill="#4a3b2f" />
+
+    
+    <path d="M 306 144 Q 332 124 358 144" fill="none" stroke="#4a82b5" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M 314 155 Q 332 141 350 155" fill="none" stroke="#4a82b5" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M 323 166 Q 332 158 341 166" fill="none" stroke="#4a82b5" stroke-width="4.2" stroke-linecap="round" />
+    <circle cx="332" cy="175" r="4" fill="#4a82b5" />
+    
+    <line x1="308" y1="132" x2="356" y2="177" stroke="#d94e3b" stroke-width="4.8" stroke-linecap="round" />
+    <line x1="356" y1="132" x2="308" y2="177" stroke="#d94e3b" stroke-width="4.8" stroke-linecap="round" />
+  </g>
+
+  
+  <text x="170" y="109" text-anchor="middle" class="pill-text">原因：網路連線斷了</text>
+  <text x="332" y="196" text-anchor="middle" class="sub-label">無線網路</text>
+  <text x="443" y="276" text-anchor="middle" class="sub-label">網路插座</text>
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.95">
+    <path d="M 512 183 L 556 183 L 556 168 L 594 195 L 556 222 L 556 207 L 512 207 Z" fill="#eca044" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 510 181 L 554 181 L 554 166 L 592 193 L 554 220 L 554 205 L 510 205 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.92">
+    
+    <rect x="620" y="86" width="204" height="38" rx="19" fill="#f7c8c0" />
+    
+    <rect x="638" y="138" width="242" height="138" rx="10" fill="#6b8ba4" />
+    <rect x="650" y="148" width="218" height="118" rx="5" fill="#f5f8fa" />
+    <path d="M 622 276 L 896 276 L 906 292 Q 906 298 898 298 L 620 298 Q 612 298 612 292 Z" fill="#d5cfc6" />
+    
+    <rect x="670" y="162" width="178" height="90" rx="8" fill="#ffffff" />
+    <path d="M 670 170 Q 670 162 678 162 L 840 162 Q 848 162 848 170 L 848 186 L 670 186 Z" fill="#e05a4b" />
+    
+    <path d="M 696 202 L 712 230 L 680 230 Z" fill="#f3b749" />
+
+    
+    
+    <path d="M 942 222 Q 982 214 1022 222 L 1034 298 L 930 298 Z" fill="#4f92a6" />
+    
+    <rect x="973" y="206" width="18" height="18" rx="5" fill="#f5c6a5" />
+    <circle cx="982" cy="180" r="31" fill="#f5c6a5" />
+    
+    <path d="M 950 174 C 948 144, 1016 144, 1014 174 C 1010 160, 996 156, 982 162 C 968 156, 954 162, 950 174 Z" fill="#2c2420" />
+    
+    <circle cx="944" cy="214" r="11" fill="#f5c6a5" />
+  </g>
+
+  <g filter="url(#hand-ink)">
+    
+    <rect x="618" y="84" width="204" height="38" rx="19" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="636" y="136" width="242" height="138" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="648" y="146" width="218" height="118" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 620 274 L 894 274 L 904 290 Q 904 296 896 296 L 618 296 Q 610 296 610 290 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+
+    
+    <rect x="668" y="160" width="178" height="90" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="668" y1="184" x2="846" y2="184" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <line x1="831" y1="168" x2="839" y2="176" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="839" y1="168" x2="831" y2="176" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+    
+    <path d="M 695 200 L 711 228 L 679 228 Z" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+    <line x1="695" y1="209" x2="695" y2="219" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="695" cy="224" r="1.6" fill="#4a3b2f" />
+
+    
+    <circle cx="980" cy="179" r="31" fill="none" stroke="#4a3b2f" stroke-width="3.4" />
+    
+    <path d="M 948 175 C 945 142, 1015 142, 1012 175 C 1007 161, 995 157, 984 163 L 979 156 L 971 163 C 960 158, 951 164, 948 175 Z" fill="#2c2420" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <circle cx="967" cy="179" r="3" fill="#4a3b2f" />
+    <circle cx="987" cy="179" r="3" fill="#4a3b2f" />
+    
+    <path d="M 961 171 Q 967 168 973 172" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M 982 172 Q 988 168 994 171" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    <ellipse cx="977" cy="194" rx="4" ry="3" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+    
+    <path d="M 940 221 Q 980 213 1020 221 L 1032 296 L 928 296 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+    <path d="M 968 218 Q 980 228 992 218" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    
+    <path d="M 936 254 L 943 222" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="943" cy="213" r="10.5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <text x="720" y="109" text-anchor="middle" class="pill-text">結果：錯誤訊息</text>
+  <text x="777" y="222" text-anchor="middle" class="screen-err-text">找不到網頁</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="36" y1="338" x2="432" y2="338" stroke="#b69f82" stroke-width="2.8" stroke-dasharray="10 8" stroke-linecap="round" />
+    <line x1="668" y1="338" x2="1064" y2="338" stroke="#b69f82" stroke-width="2.8" stroke-dasharray="10 8" stroke-linecap="round" />
+  </g>
+  <g filter="url(#crayon-fill)" opacity="0.95">
+    <rect x="444" y="321" width="214" height="34" rx="17" fill="#f3e1be" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="442" y="319" width="214" height="34" rx="17" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="549" y="343" text-anchor="middle" class="pill-text">故障排除四步驟</text>
+
+  
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.95">
+    <rect x="38" y="366" width="226" height="218" rx="16" fill="#fffdf6" />
+    <rect x="58" y="378" width="186" height="34" rx="17" fill="#f5e2c0" />
+    
+    <rect x="64" y="426" width="132" height="86" rx="8" fill="#6b8ba4" />
+    <rect x="73" y="434" width="114" height="70" rx="4" fill="#f5f8fa" />
+    <rect x="85" y="444" width="90" height="48" rx="5" fill="#ffffff" />
+    <rect x="85" y="444" width="90" height="14" rx="3" fill="#e05a4b" />
+    
+    <circle cx="176" cy="474" r="28" fill="#cce7f7" opacity="0.85" />
+    <path d="M 197 495 L 222 520" stroke="#996338" stroke-width="10" stroke-linecap="round" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <rect x="36" y="364" width="226" height="218" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="56" y="376" width="186" height="34" rx="17" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <rect x="62" y="424" width="132" height="86" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <rect x="71" y="432" width="114" height="70" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    <rect x="83" y="442" width="90" height="48" rx="5" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+    <line x1="83" y1="456" x2="173" y2="456" stroke="#4a3b2f" stroke-width="2.2" />
+    
+    <circle cx="112" cy="473" r="10" fill="#f3b749" stroke="#4a3b2f" stroke-width="2.2" />
+    <line x1="112" y1="468" x2="112" y2="474" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    <circle cx="112" cy="478" r="1.3" fill="#4a3b2f" />
+    <line x1="128" y1="470" x2="152" y2="470" stroke="#7a6b5e" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="128" y1="478" x2="146" y2="478" stroke="#7a6b5e" stroke-width="2.5" stroke-linecap="round" />
+    
+    <circle cx="174" cy="472" r="28" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    <path d="M 161 462 Q 168 455 178 457" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+    <line x1="194" y1="492" x2="220" y2="518" stroke="#4a3b2f" stroke-width="8.5" stroke-linecap="round" />
+  </g>
+  <text x="149" y="400" text-anchor="middle" class="pill-text">① 看到問題</text>
+  <text x="149" y="562" text-anchor="middle" class="card-caption">看清楚錯誤訊息</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 269 467 L 285 467 L 285 459 L 300 473 L 285 487 L 285 479 L 269 479 Z" fill="#eca044" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 267 466 L 283 466 L 283 458 L 298 472 L 283 486 L 283 478 L 267 478 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.95">
+    <rect x="305" y="366" width="226" height="218" rx="16" fill="#fffdf6" />
+    <rect x="325" y="378" width="186" height="34" rx="17" fill="#f5e2c0" />
+    
+    <rect x="383" y="462" width="38" height="48" rx="6" fill="#f2eadc" />
+    <rect x="395" y="478" width="14" height="14" rx="2" fill="#594a3e" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <rect x="303" y="364" width="226" height="218" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="323" y="376" width="186" height="34" rx="17" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <path d="M 316 492 Q 332 486 346 486" fill="none" stroke="#3c739c" stroke-width="4.8" stroke-linecap="round" />
+    <rect x="345" y="478" width="14" height="15" rx="2" fill="#e8b85c" stroke="#4a3b2f" stroke-width="2.6" />
+    <line x1="359" y1="482" x2="364" y2="482" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="359" y1="489" x2="364" y2="489" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    
+    <rect x="381" y="460" width="38" height="48" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="393" y="476" width="14" height="14" rx="2" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+
+    
+    <line x1="431" y1="432" x2="431" y2="522" stroke="#d5c4aa" stroke-width="2" stroke-dasharray="5 5" />
+
+    
+    <path d="M 452 478 Q 476 460 500 478" fill="none" stroke="#4a82b5" stroke-width="3.8" stroke-linecap="round" />
+    <path d="M 460 488 Q 476 475 492 488" fill="none" stroke="#4a82b5" stroke-width="3.8" stroke-linecap="round" />
+    <path d="M 468 498 Q 476 491 484 498" fill="none" stroke="#4a82b5" stroke-width="3.8" stroke-linecap="round" />
+    <circle cx="476" cy="506" r="3.5" fill="#4a82b5" />
+    <line x1="456" y1="468" x2="496" y2="506" stroke="#d94e3b" stroke-width="4" stroke-linecap="round" />
+    <line x1="496" y1="468" x2="456" y2="506" stroke="#d94e3b" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <text x="416" y="400" text-anchor="middle" class="pill-text">② 找原因</text>
+  <text x="368" y="446" text-anchor="middle" class="q-mark">？</text>
+  <text x="476" y="446" text-anchor="middle" class="q-mark">？</text>
+  <text x="416" y="562" text-anchor="middle" class="card-caption">檢查網路線與無線網路</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 536 467 L 552 467 L 552 459 L 567 473 L 552 487 L 552 479 L 536 479 Z" fill="#eca044" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 534 466 L 550 466 L 550 458 L 565 472 L 550 486 L 550 478 L 534 478 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.95">
+    <rect x="572" y="366" width="226" height="218" rx="16" fill="#fffdf6" />
+    <rect x="592" y="378" width="186" height="34" rx="17" fill="#f5e2c0" />
+    
+    <rect x="652" y="458" width="36" height="50" rx="6" fill="#f2eadc" />
+    <path d="M 584 494 Q 604 476 626 482 L 626 502 Q 602 508 584 502 Z" fill="#f5c6a5" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <rect x="570" y="364" width="226" height="218" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <rect x="590" y="376" width="186" height="34" rx="17" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="650" y="456" width="36" height="50" rx="6" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <rect x="637" y="476" width="16" height="15" rx="2" fill="#e8b85c" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 582 484 L 637 484" fill="none" stroke="#3c739c" stroke-width="4.8" stroke-linecap="round" />
+    
+    <path d="M 624 466 L 634 466 M 624 502 L 634 502" fill="none" stroke="#3a8a4b" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <line x1="698" y1="432" x2="698" y2="522" stroke="#d5c4aa" stroke-width="2" stroke-dasharray="5 5" />
+
+    
+    <path d="M 718 474 Q 743 454 768 474" fill="none" stroke="#3c82b5" stroke-width="4" stroke-linecap="round" />
+    <path d="M 726 485 Q 743 470 760 485" fill="none" stroke="#3c82b5" stroke-width="4" stroke-linecap="round" />
+    <path d="M 734 496 Q 743 488 752 496" fill="none" stroke="#3c82b5" stroke-width="4" stroke-linecap="round" />
+    <circle cx="743" cy="505" r="4" fill="#3c82b5" />
+    
+    <path d="M 722 456 Q 743 442 764 456" fill="none" stroke="#3a8a4b" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+  <text x="683" y="400" text-anchor="middle" class="pill-text">③ 修好它</text>
+  <text x="683" y="562" text-anchor="middle" class="card-caption">插回網路線或重新連線</text>
+
+  
+  <g filter="url(#crayon-fill)">
+    <path d="M 803 467 L 819 467 L 819 459 L 834 473 L 819 487 L 819 479 L 803 479 Z" fill="#eca044" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 801 466 L 817 466 L 817 458 L 832 472 L 817 486 L 817 478 L 801 478 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#crayon-fill)" opacity="0.95">
+    <rect x="839" y="366" width="226" height="218" rx="16" fill="#f4fbf1" />
+    <rect x="859" y="378" width="186" height="34" rx="17" fill="#d4edd8" />
+    
+    <rect x="876" y="428" width="144" height="84" rx="8" fill="#6b8ba4" />
+    <rect x="885" y="435" width="126" height="70" rx="4" fill="#ffffff" />
+    
+    <rect x="885" y="435" width="126" height="15" rx="3" fill="#68a8d8" />
+    <rect x="893" y="456" width="44" height="40" rx="4" fill="#cbe6b8" />
+    
+    <circle cx="1016" cy="436" r="19" fill="#43a047" />
+  </g>
+  <g filter="url(#hand-ink)">
+    
+    <rect x="837" y="364" width="226" height="218" rx="16" fill="none" stroke="#3a8a4b" stroke-width="2.4" />
+    <rect x="857" y="376" width="186" height="34" rx="17" fill="none" stroke="#3a8a4b" stroke-width="2.2" />
+
+    
+    <rect x="874" y="426" width="144" height="84" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <rect x="883" y="433" width="126" height="70" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    <path d="M 862 510 L 1030 510 L 1036 520 L 856 520 Z" fill="#d5cfc6" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+
+    
+    <line x1="883" y1="448" x2="1009" y2="448" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="891" y="454" width="44" height="40" rx="4" fill="none" stroke="#4a3b2f" stroke-width="2" />
+    <line x1="944" y1="461" x2="998" y2="461" stroke="#5a768c" stroke-width="3" stroke-linecap="round" />
+    <line x1="944" y1="473" x2="992" y2="473" stroke="#8b9aa6" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="944" y1="485" x2="982" y2="485" stroke="#8b9aa6" stroke-width="2.6" stroke-linecap="round" />
+
+    
+    <circle cx="1014" cy="434" r="19" fill="none" stroke="#265c32" stroke-width="2.8" />
+    <path d="M 1005 434 L 1012 441 L 1024 427" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="950" y="400" text-anchor="middle" class="pill-text-green">④ 再試一次</text>
+  <text x="950" y="562" text-anchor="middle" class="card-caption-green">網頁出現，成功了！</text>
+</svg>

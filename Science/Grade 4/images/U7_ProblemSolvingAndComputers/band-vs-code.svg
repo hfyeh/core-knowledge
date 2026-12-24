@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="grain" />
+      <feColorMatrix type="saturate" values="0" in="grain" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="11" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="19" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="3.0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .col-header {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .row-num {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .block-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .small-note {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .eq-sign {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="640" fill="#c7b595" opacity="0.05" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="302" y="15" width="500" height="44" rx="20" fill="#f5deb3" filter="url(#crayon-fill)" />
+    <rect x="300" y="13" width="500" height="44" rx="20" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="550" y="44" text-anchor="middle" class="title-text">樂旗隊和電腦程式碼很像</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="38" y="72" width="476" height="46" rx="14" fill="#f3d8a3" filter="url(#crayon-fill)" />
+    <rect x="36" y="70" width="476" height="552" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" />
+
+    
+    <rect x="588" y="72" width="476" height="46" rx="14" fill="#cde3dc" filter="url(#crayon-fill)" />
+    <rect x="586" y="70" width="476" height="552" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" />
+
+    
+    <line x1="36" y1="118" x2="512" y2="118" stroke="#4a3b2f" stroke-width="3.5" />
+    <line x1="586" y1="118" x2="1062" y2="118" stroke="#4a3b2f" stroke-width="3.5" />
+
+    <line x1="36" y1="244" x2="512" y2="244" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="586" y1="244" x2="1062" y2="244" stroke="#4a3b2f" stroke-width="3" />
+
+    <line x1="36" y1="370" x2="512" y2="370" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="586" y1="370" x2="1062" y2="370" stroke="#4a3b2f" stroke-width="3" />
+
+    <line x1="36" y1="496" x2="512" y2="496" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="586" y1="496" x2="1062" y2="496" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M168,91 L212,91 L232,79 L232,109 L212,97 L168,97 Z" fill="#ebb042" filter="url(#crayon-fill)" />
+    
+    <rect x="160" y="89" width="10" height="10" rx="2" fill="#ebb042" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M170,91 L210,91 L230,78 L230,110 L210,97 L170,97 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M184,97 C184,106 204,106 204,97" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="190" y1="84" x2="190" y2="91" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="196" y1="84" x2="196" y2="91" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="202" y1="84" x2="202" y2="91" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  <text x="295" y="102" text-anchor="middle" class="col-header">樂旗隊</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="716" y="79" width="44" height="28" rx="4" fill="#9bc7dc" filter="url(#crayon-fill)" />
+    
+    <rect x="714" y="77" width="44" height="28" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <line x1="722" y1="87" x2="740" y2="87" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="722" y1="94" x2="748" y2="94" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M708,105 L764,105 L768,111 L704,111 Z" fill="#dfd5c5" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+  <text x="845" y="102" text-anchor="middle" class="col-header">程式碼</text>
+
+  
+  <text x="62" y="148" text-anchor="middle" class="row-num">①</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <ellipse cx="122" cy="153" rx="14" ry="9" transform="rotate(-12 122 153)" fill="#e89e6b" filter="url(#crayon-fill)" />
+    <ellipse cx="120" cy="152" rx="14" ry="9" transform="rotate(-12 120 152)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="137" cy="149" rx="5" ry="6" transform="rotate(-12 137 149)" fill="#e89e6b" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <path d="M153,160 L173,160 M167,154 L174,160 L167,166" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <ellipse cx="204" cy="168" rx="14" ry="9" transform="rotate(10 204 168)" fill="#f0b67f" filter="url(#crayon-fill)" />
+    <ellipse cx="202" cy="167" rx="14" ry="9" transform="rotate(10 202 167)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="219" cy="170" rx="5" ry="6" transform="rotate(10 219 170)" fill="#f0b67f" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <path d="M235,160 L255,160 M249,154 L256,160 L249,166" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <ellipse cx="286" cy="153" rx="14" ry="9" transform="rotate(-12 286 153)" fill="#e89e6b" filter="url(#crayon-fill)" />
+    <ellipse cx="284" cy="152" rx="14" ry="9" transform="rotate(-12 284 152)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="301" cy="149" rx="5" ry="6" transform="rotate(-12 301 149)" fill="#e89e6b" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <path d="M317,160 L337,160 M331,154 L338,160 L331,166" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <ellipse cx="368" cy="168" rx="14" ry="9" transform="rotate(10 368 168)" fill="#f0b67f" filter="url(#crayon-fill)" />
+    <ellipse cx="366" cy="167" rx="14" ry="9" transform="rotate(10 366 167)" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="383" cy="170" rx="5" ry="6" transform="rotate(10 383 170)" fill="#f0b67f" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <rect x="142" y="198" width="275" height="34" rx="15" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="140" y="196" width="275" height="34" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="122" y="137" text-anchor="middle" class="small-note">1</text>
+  <text x="204" y="151" text-anchor="middle" class="small-note">2</text>
+  <text x="286" y="137" text-anchor="middle" class="small-note">3</text>
+  <text x="368" y="151" text-anchor="middle" class="small-note">4</text>
+  <text x="277" y="219" text-anchor="middle" class="label-text">行進步伐的順序</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <line x1="512" y1="181" x2="528" y2="181" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <line x1="572" y1="181" x2="586" y2="181" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <rect x="529" y="162" width="44" height="38" rx="14" fill="#f7e3b5" filter="url(#crayon-fill)" />
+    <rect x="528" y="161" width="44" height="38" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="550" y="189" text-anchor="middle" class="eq-sign">＝</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="614" y="131" width="170" height="29" rx="9" fill="#a8d1e7" filter="url(#crayon-fill)" />
+    <rect x="612" y="129" width="170" height="29" rx="9" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="614" y="164" width="170" height="29" rx="9" fill="#b7dec4" filter="url(#crayon-fill)" />
+    <rect x="612" y="162" width="170" height="29" rx="9" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="614" y="197" width="170" height="29" rx="9" fill="#f7cfa0" filter="url(#crayon-fill)" />
+    <rect x="612" y="195" width="170" height="29" rx="9" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="806" y="159" width="238" height="44" rx="16" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="804" y="157" width="238" height="44" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="697" y="149" text-anchor="middle" class="block-text">先做 A</text>
+  <text x="697" y="182" text-anchor="middle" class="block-text">再做 B</text>
+  <text x="697" y="215" text-anchor="middle" class="block-text">再做 C</text>
+  <text x="923" y="186" text-anchor="middle" class="label-text">順序（sequence）</text>
+
+  
+  <text x="62" y="274" text-anchor="middle" class="row-num">②</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="116" y="256" width="188" height="60" rx="10" fill="#fdf1cf" filter="url(#crayon-fill)" />
+    <rect x="114" y="254" width="188" height="60" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <path d="M126,281 L150,281 L162,273 L162,293 L150,285 L126,285 Z" fill="#ebb042" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+    <line x1="168" y1="264" x2="168" y2="304" stroke="#4a3b2f" stroke-width="2.2" stroke-dasharray="3 3" />
+
+    
+    
+    <path d="M332,316 C332,299 362,299 362,316 Z" fill="#89b8d4" stroke="#4a3b2f" stroke-width="3" />
+    
+    <circle cx="347" cy="277" r="14" fill="#f5cfa8" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M333,275 C333,261 361,261 361,275 C355,269 340,269 333,275 Z" fill="#4a3b2f" />
+    
+    <circle cx="343" cy="277" r="1.8" fill="#4a3b2f" />
+    <circle cx="352" cy="277" r="1.8" fill="#4a3b2f" />
+    <path d="M344,283 Q347,286 351,283" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    
+    <path d="M356,284 L386,280 L398,273 L398,291 L386,284 L356,288 Z" fill="#ebb042" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+
+    
+    <rect x="142" y="326" width="275" height="34" rx="15" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="140" y="324" width="275" height="34" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="235" y="281" text-anchor="middle" class="small-note">小號組步伐卡</text>
+  <text x="235" y="301" text-anchor="middle" class="small-note">吹響 → 跨 2 步</text>
+  <text x="277" y="347" text-anchor="middle" class="label-text">小號手的指令</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <line x1="512" y1="307" x2="528" y2="307" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <line x1="572" y1="307" x2="586" y2="307" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <rect x="529" y="288" width="44" height="38" rx="14" fill="#f7e3b5" filter="url(#crayon-fill)" />
+    <rect x="528" y="287" width="44" height="38" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="550" y="315" text-anchor="middle" class="eq-sign">＝</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M608,290 C635,272 685,272 712,290 L788,290 C793,290 796,293 796,298 L796,324 C796,329 793,332 788,332 L614,332 C609,332 606,329 606,324 L606,298 C606,294 607,291 608,290 Z" fill="#f5c96b" filter="url(#crayon-fill)" />
+    <path d="M606,288 C633,270 683,270 710,288 L786,288 C791,288 794,291 794,296 L794,322 C794,327 791,330 786,330 L612,330 C607,330 604,327 604,322 L604,296 C604,292 605,289 606,288 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <polygon points="618,301 618,317 632,309" fill="#5da86b" stroke="#4a3b2f" stroke-width="2.4" stroke-linejoin="round" />
+
+    
+    <rect x="806" y="285" width="238" height="44" rx="16" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="804" y="283" width="238" height="44" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="712" y="315" text-anchor="middle" class="block-text">當按下開始時…</text>
+  <text x="923" y="312" text-anchor="middle" class="label-text">事件（event）</text>
+
+  
+  <text x="62" y="400" text-anchor="middle" class="row-num">③</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M126,385 L208,385 M200,379 L209,385 L200,391" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M208,437 L126,437 M134,431 L125,437 L134,443" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <ellipse cx="145" cy="411" rx="14" ry="8.5" fill="#e89e6b" filter="url(#crayon-fill)" />
+    <ellipse cx="143" cy="410" rx="14" ry="8.5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="161" cy="410" rx="5" ry="5.5" fill="#e89e6b" stroke="#4a3b2f" stroke-width="2.6" />
+
+    <ellipse cx="195" cy="411" rx="14" ry="8.5" fill="#f0b67f" filter="url(#crayon-fill)" />
+    <ellipse cx="193" cy="410" rx="14" ry="8.5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="211" cy="410" rx="5" ry="5.5" fill="#f0b67f" stroke="#4a3b2f" stroke-width="2.6" />
+
+    
+    <path d="M232,411 L258,411 M251,405 L259,411 L251,417" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M286,386 Q355,378 424,386 L420,434 Q355,426 282,434 Z" fill="#f2a649" filter="url(#crayon-fill)" />
+    <path d="M284,384 Q353,376 422,384 L418,432 Q353,424 280,432 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    
+    <path d="M312,383 L318,402 L308,402 Z" fill="#4a3b2f" />
+    <path d="M352,381 L358,403 L348,403 Z" fill="#4a3b2f" />
+    <path d="M392,383 L398,402 L388,402 Z" fill="#4a3b2f" />
+    <path d="M332,428 L338,410 L328,410 Z" fill="#4a3b2f" />
+    <path d="M372,428 L378,410 L368,410 Z" fill="#4a3b2f" />
+    
+    <path d="M271,394 Q265,408 271,422" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M432,394 Q438,408 432,422" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <rect x="116" y="451" width="330" height="34" rx="15" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="114" y="449" width="330" height="34" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="279" y="472" text-anchor="middle" class="label-text">重複走，讓老虎毛皮擺動</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <line x1="512" y1="433" x2="528" y2="433" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <line x1="572" y1="433" x2="586" y2="433" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <rect x="529" y="414" width="44" height="38" rx="14" fill="#f7e3b5" filter="url(#crayon-fill)" />
+    <rect x="528" y="413" width="44" height="38" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="550" y="441" text-anchor="middle" class="eq-sign">＝</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M616,381 L786,381 C791,381 794,384 794,389 L794,405 C794,410 791,413 786,413 L636,413 L636,456 L786,456 C791,456 794,459 794,464 L794,476 C794,481 791,484 786,484 L616,484 C611,484 608,481 608,476 L608,389 C608,384 611,381 616,381 Z" fill="#f2a27e" filter="url(#crayon-fill)" />
+    
+    <path d="M614,379 L784,379 C789,379 792,382 792,387 L792,403 C792,408 789,411 784,411 L634,411 L634,454 L784,454 C789,454 792,457 792,462 L792,474 C792,479 789,482 784,482 L614,482 C609,482 606,479 606,474 L606,387 C606,382 609,379 614,379 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+
+    
+    <path d="M766,399 A7,7 0 1,1 773,392 M773,387 L773,393 L767,393" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="640" y="417" width="146" height="33" rx="8" fill="#a8d1e7" filter="url(#crayon-fill)" />
+    <rect x="638" y="415" width="146" height="33" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="806" y="411" width="238" height="44" rx="16" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="804" y="409" width="238" height="44" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="695" y="401" text-anchor="middle" class="block-text">重複 4 次</text>
+  <text x="711" y="437" text-anchor="middle" class="block-text">前後走一步</text>
+  <text x="923" y="438" text-anchor="middle" class="label-text">迴圈（loop）</text>
+
+  
+  <text x="62" y="526" text-anchor="middle" class="row-num">④</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="132" y="506" width="294" height="64" rx="12" fill="#a9cf93" filter="url(#crayon-fill)" />
+    <rect x="130" y="504" width="294" height="64" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <line x1="175" y1="506" x2="175" y2="566" stroke="#fbf5e8" stroke-width="2.2" />
+    <line x1="277" y1="506" x2="277" y2="566" stroke="#fbf5e8" stroke-width="2.2" />
+    <line x1="379" y1="506" x2="379" y2="566" stroke="#fbf5e8" stroke-width="2.2" />
+
+    
+    
+    <path d="M204,536 Q184,524 188,512" fill="none" stroke="#f29f3d" stroke-width="7" stroke-linecap="round" />
+    <path d="M204,536 Q184,524 188,512" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    
+    <path d="M206,527 L316,527 L332,514 L348,524 L348,542 L332,546 L326,560 L314,560 L314,547 L232,547 L226,560 L214,560 L214,545 L206,541 Z" fill="#f29f3d" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <circle cx="326" cy="514" r="5" fill="#f29f3d" stroke="#4a3b2f" stroke-width="2.6" />
+    <circle cx="342" cy="516" r="5" fill="#f29f3d" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <line x1="242" y1="528" x2="242" y2="539" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="264" y1="528" x2="264" y2="541" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <line x1="286" y1="528" x2="286" y2="539" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <rect x="112" y="579" width="334" height="34" rx="15" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="110" y="577" width="334" height="34" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="277" y="600" text-anchor="middle" class="label-text">全部合起來 → 表演完成</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    <line x1="512" y1="559" x2="528" y2="559" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <line x1="572" y1="559" x2="586" y2="559" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="4 4" />
+    <rect x="529" y="540" width="44" height="38" rx="14" fill="#f7e3b5" filter="url(#crayon-fill)" />
+    <rect x="528" y="539" width="44" height="38" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="550" y="567" text-anchor="middle" class="eq-sign">＝</text>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="772" y="505" width="106" height="54" rx="10" fill="#d9e8ee" filter="url(#crayon-fill)" />
+    <rect x="770" y="503" width="106" height="54" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <rect x="778" y="510" width="90" height="40" rx="5" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.4" />
+    
+    <path d="M815,557 L831,557 L835,568 L811,568 Z" fill="#d9cfc1" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    <line x1="798" y1="569" x2="848" y2="569" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <path d="M806,530 L819,542 L843,518" fill="none" stroke="#3c9e54" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="632" y="579" width="384" height="34" rx="15" fill="#fffaf0" filter="url(#crayon-fill)" />
+    <rect x="630" y="577" width="384" height="34" rx="15" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="822" y="600" text-anchor="middle" class="label-text">全部事件都運作 → 任務完成</text>
+</svg>

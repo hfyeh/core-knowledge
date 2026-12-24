@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="100%" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="19" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.045 0" in="grain" result="softGrain" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-soft">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="12" result="wash" />
+      <feDisplacementMap in="SourceGraphic" in2="wash" scale="2.2" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g id="main-title">
+    <path d="M 278 63 Q 550 68 822 62" fill="none" stroke="#e2a556" stroke-width="5" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <text x="550" y="48" text-anchor="middle" font-size="31" font-weight="800" fill="#3a2d23" letter-spacing="1">無障礙（accessible）：讓最多人能使用</text>
+  </g>
+
+  
+  <g id="central-laptop">
+    
+    <rect x="348" y="88" width="410" height="276" rx="18" fill="#cfc4b2" filter="url(#watercolor-soft)" />
+    <rect x="345" y="85" width="410" height="276" rx="18" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <rect x="363" y="102" width="374" height="244" rx="8" fill="#fffdf9" />
+    <rect x="363" y="102" width="374" height="244" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 365 110 Q 365 104 371 104 L 729 104 Q 735 104 735 110 L 735 145 L 365 145 Z" fill="#f4dfc0" />
+    <line x1="363" y1="145" x2="737" y2="145" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="382" y="132" font-size="21" font-weight="800" fill="#3a2d23">林家烘焙坊</text>
+
+    
+    <g id="zoom-button">
+      <rect x="646" y="110" width="76" height="29" rx="9" fill="#ffd97d" filter="url(#watercolor-soft)" />
+      <rect x="645" y="109" width="76" height="29" rx="9" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn)" />
+      
+      <circle cx="663" cy="122" r="6.5" fill="#fffdf9" stroke="#4a3b2f" stroke-width="2.3" />
+      <line x1="668" y1="127" x2="673" y2="132" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="660.5" y1="122" x2="665.5" y2="122" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      <line x1="663" y1="119.5" x2="663" y2="124.5" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      <text x="698" y="129" text-anchor="middle" font-size="14" font-weight="800" fill="#3a2d23">放大</text>
+    </g>
+
+    
+    <g id="bagel-product-card">
+      <rect x="379" y="162" width="128" height="150" rx="12" fill="#f7efe1" filter="url(#watercolor-soft)" />
+      <rect x="377" y="160" width="128" height="150" rx="12" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-drawn)" />
+
+      
+      <ellipse cx="441" cy="264" rx="48" ry="13" fill="#dfeaf0" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-drawn)" />
+
+      
+      <ellipse cx="443" cy="233" rx="41" ry="33" fill="#df9e52" filter="url(#watercolor-soft)" />
+      <ellipse cx="441" cy="231" rx="41" ry="33" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-drawn)" />
+      
+      <path d="M 412 216 Q 438 202 468 216" fill="none" stroke="#f0c784" stroke-width="5" stroke-linecap="round" />
+      
+      <ellipse cx="441" cy="231" rx="13" ry="10" fill="#f7efe1" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn)" />
+      
+      <circle cx="418" cy="222" r="3.6" fill="#4f5f8f" stroke="#4a3b2f" stroke-width="1.5" />
+      <circle cx="463" cy="221" r="3.6" fill="#4f5f8f" stroke="#4a3b2f" stroke-width="1.5" />
+      <circle cx="422" cy="245" r="3.6" fill="#4f5f8f" stroke="#4a3b2f" stroke-width="1.5" />
+      <circle cx="458" cy="246" r="3.6" fill="#4f5f8f" stroke="#4a3b2f" stroke-width="1.5" />
+      <circle cx="441" cy="211" r="3.4" fill="#4f5f8f" stroke="#4a3b2f" stroke-width="1.5" />
+
+      <text x="441" y="298" text-anchor="middle" font-size="14" font-weight="700" fill="#594739">手作藍莓口味</text>
+    </g>
+
+    
+    <g id="product-info">
+      
+      <text x="522" y="187" font-size="26" font-weight="900" fill="#261d16">藍莓貝果</text>
+
+      
+      <g id="read-aloud-button">
+        <rect x="639" y="163" width="72" height="30" rx="9" fill="#a8d5ba" filter="url(#watercolor-soft)" />
+        <rect x="638" y="162" width="72" height="30" rx="9" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn)" />
+        
+        <polygon points="647,174 652,174 658,169 658,185 652,180 647,180" fill="#3a2d23" stroke="#3a2d23" stroke-width="1.2" stroke-linejoin="round" />
+        <text x="684" y="183" text-anchor="middle" font-size="15" font-weight="800" fill="#261d16">朗讀</text>
+
+        
+        <path d="M 716 170 Q 722 177 716 184" fill="none" stroke="#d96b43" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-drawn)" />
+        <path d="M 722 165 Q 731 177 722 189" fill="none" stroke="#d96b43" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-drawn)" />
+      </g>
+
+      
+      <rect x="521" y="203" width="204" height="86" rx="8" fill="#ffffff" stroke="#bfb29f" stroke-width="2" />
+      <text x="531" y="227" font-size="16" font-weight="700" fill="#231a14">每日現烤手工貝果，</text>
+      <text x="531" y="252" font-size="16" font-weight="700" fill="#231a14">夾入香甜藍莓果醬，</text>
+      <text x="531" y="277" font-size="16" font-weight="700" fill="#231a14">鬆軟又好入口。</text>
+
+      
+      <text x="522" y="335" font-size="20" font-weight="800" fill="#9e3f24">售價：65 元</text>
+    </g>
+
+    
+    <path d="M 316 363 L 788 363 L 774 394 Q 770 398 762 398 L 342 398 Q 334 398 330 394 Z" fill="#c7bcae" filter="url(#watercolor-soft)" />
+    <path d="M 314 361 L 786 361 L 772 392 Q 768 396 760 396 L 340 396 Q 332 396 328 392 Z" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <path d="M 516 361 L 522 371 L 578 371 L 584 361" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="accessibility-callouts">
+    
+    <path d="M 521 154 L 435 150 L 296 155" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <circle cx="534" cy="154" r="13" fill="#f5b841" stroke="#4a3b2f" stroke-width="2.8" />
+    <text x="534" y="160" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2119">1</text>
+
+    
+    <rect x="26" y="114" width="270" height="82" rx="16" fill="#fff6df" filter="url(#watercolor-soft)" />
+    <rect x="24" y="112" width="270" height="82" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <circle cx="54" cy="153" r="16" fill="#f5b841" stroke="#4a3b2f" stroke-width="3" />
+    <text x="54" y="159" text-anchor="middle" font-size="18" font-weight="900" fill="#2b2119">1</text>
+    <text x="80" y="160" font-size="21" font-weight="800" fill="#3a2d23">字大、清楚的字型</text>
+
+    
+    <path d="M 521 305 L 438 323 L 296 292" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <circle cx="534" cy="302" r="13" fill="#9ecae1" stroke="#4a3b2f" stroke-width="2.8" />
+    <text x="534" y="308" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2119">2</text>
+
+    
+    <rect x="26" y="244" width="270" height="96" rx="16" fill="#eef6fa" filter="url(#watercolor-soft)" />
+    <rect x="24" y="242" width="270" height="96" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <circle cx="54" cy="290" r="16" fill="#9ecae1" stroke="#4a3b2f" stroke-width="3" />
+    <text x="54" y="296" text-anchor="middle" font-size="18" font-weight="900" fill="#2b2119">2</text>
+    <text x="80" y="282" font-size="20" font-weight="800" fill="#3a2d23">深色字配淺色底，</text>
+    <text x="80" y="311" font-size="20" font-weight="800" fill="#3a2d23">看得清楚</text>
+
+    
+    <path d="M 745 125 L 804 155" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <circle cx="732" cy="124" r="13" fill="#f7a072" stroke="#4a3b2f" stroke-width="2.8" />
+    <text x="732" y="130" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2119">4</text>
+
+    
+    <rect x="806" y="114" width="270" height="94" rx="16" fill="#fff1e8" filter="url(#watercolor-soft)" />
+    <rect x="804" y="112" width="270" height="94" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <circle cx="834" cy="159" r="16" fill="#f7a072" stroke="#4a3b2f" stroke-width="3" />
+    <text x="834" y="165" text-anchor="middle" font-size="18" font-weight="900" fill="#2b2119">4</text>
+    <text x="860" y="151" font-size="20" font-weight="800" fill="#3a2d23">放大鏡按鈕：</text>
+    <text x="860" y="180" font-size="20" font-weight="800" fill="#3a2d23">可以把字放大</text>
+
+    
+    <path d="M 736 206 L 804 286" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <circle cx="723" cy="202" r="13" fill="#a8d5ba" stroke="#4a3b2f" stroke-width="2.8" />
+    <text x="723" y="208" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2119">3</text>
+
+    
+    <rect x="806" y="244" width="270" height="96" rx="16" fill="#edf7f0" filter="url(#watercolor-soft)" />
+    <rect x="804" y="242" width="270" height="96" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <circle cx="834" cy="290" r="16" fill="#a8d5ba" stroke="#4a3b2f" stroke-width="3" />
+    <text x="834" y="296" text-anchor="middle" font-size="18" font-weight="900" fill="#2b2119">3</text>
+    <text x="860" y="282" font-size="20" font-weight="800" fill="#3a2d23">按一下，網站</text>
+    <text x="860" y="311" font-size="20" font-weight="800" fill="#3a2d23">把說明念出來</text>
+  </g>
+
+  
+
+  
+  <g id="user-grandma">
+    
+    <circle cx="164" cy="450" r="22" fill="#d6d2ca" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    
+    <path d="M 142 618 C 145 552 175 524 222 524 C 266 524 295 552 302 618 Z" fill="#d97b59" filter="url(#watercolor-soft)" />
+    <path d="M 140 618 C 143 550 173 522 220 522 C 264 522 293 550 300 618" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#hand-drawn)" />
+    
+    <path d="M 204 524 L 224 554 L 244 524" fill="#f7efe1" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <circle cx="222" cy="476" r="42" fill="#e3b58f" filter="url(#watercolor-soft)" />
+    <circle cx="220" cy="475" r="42" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 178 474 C 176 442 206 426 238 433 C 254 437 262 448 261 458 C 242 452 214 453 196 472 C 190 478 183 479 178 474 Z" fill="#dcd8d0" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 213 460 Q 222 456 230 460" fill="none" stroke="#6b645c" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 241 458 Q 249 454 256 458" fill="none" stroke="#6b645c" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="224" cy="473" r="3.5" fill="#3a2d23" />
+    <circle cx="249" cy="471" r="3.5" fill="#3a2d23" />
+
+    
+    <circle cx="222" cy="474" r="13" fill="#e8f5fa" fill-opacity="0.5" stroke="#4a3b2f" stroke-width="3" />
+    <circle cx="250" cy="472" r="13" fill="#e8f5fa" fill-opacity="0.5" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 235 473 Q 236 470 237 473" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <line x1="186" y1="468" x2="209" y2="473" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <path d="M 227 495 Q 238 504 249 494" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    
+    <path d="M 258 564 Q 276 534 268 498" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <circle cx="268" cy="495" r="10" fill="#e3b58f" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g id="user-kid">
+    
+    <path d="M 468 618 C 472 562 500 542 548 542 C 596 542 624 562 628 618 Z" fill="#f2c14e" filter="url(#watercolor-soft)" />
+    <path d="M 466 618 C 470 560 498 540 546 540 C 594 540 622 560 626 618" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#hand-drawn)" />
+    <path d="M 526 541 Q 546 556 566 541" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 498 504 C 492 468 516 446 548 446 C 580 446 604 468 598 504 Z" fill="#3a2b22" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+
+    
+    <circle cx="548" cy="502" r="39" fill="#9e6b4b" filter="url(#watercolor-soft)" />
+    <circle cx="546" cy="501" r="39" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 508 492 C 512 466 534 458 552 462 C 570 465 582 474 585 492 C 572 480 554 477 538 480 C 524 483 514 487 508 492 Z" fill="#3a2b22" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 526 498 Q 533 490 540 498" fill="none" stroke="#2b1e16" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 554 498 Q 561 490 568 498" fill="none" stroke="#2b1e16" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 535 516 Q 547 528 559 516" fill="none" stroke="#2b1e16" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <path d="M 501 498 C 501 446 593 446 593 498" fill="none" stroke="#5b9bd5" stroke-width="8" stroke-linecap="round" />
+    <path d="M 501 498 C 501 446 593 446 593 498" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" filter="url(#hand-drawn)" />
+    
+    <rect x="492" y="486" width="18" height="34" rx="9" fill="#5b9bd5" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <line x1="498" y1="494" x2="498" y2="512" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
+    
+    <rect x="584" y="486" width="18" height="34" rx="9" fill="#5b9bd5" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+    <line x1="596" y1="494" x2="596" y2="512" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="user-wheelchair-adult">
+    
+    <path d="M 946 466 L 932 466 L 924 548 L 832 548 L 814 586 L 792 586" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <rect x="916" y="476" width="14" height="68" rx="6" fill="#5d768a" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 852 546 L 866 492 Q 872 482 888 482 L 906 482 Q 918 482 918 498 L 916 546 Z" fill="#7aa889" filter="url(#watercolor-soft)" />
+    <path d="M 850 546 L 864 492 Q 870 482 886 482 L 904 482 Q 916 482 916 498 L 914 546" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <path d="M 852 544 L 824 544 Q 814 544 812 556 L 806 584 L 824 584 L 832 558 L 868 558 Z" fill="#4c5c6e" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <circle cx="886" cy="448" r="34" fill="#f3cbb2" filter="url(#watercolor-soft)" />
+    <circle cx="884" cy="447" r="34" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-drawn)" />
+    <path d="M 852 444 C 850 416 876 406 902 414 C 920 420 924 442 918 462 C 912 450 908 436 894 432 C 878 428 864 434 852 444 Z" fill="#4a3326" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+
+    
+    <circle cx="866" cy="447" r="3.2" fill="#3a2d23" />
+    <circle cx="886" cy="447" r="3.2" fill="#3a2d23" />
+    <path d="M 868 463 Q 877 470 886 463" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <g id="handheld-tablet">
+      <polygon points="774,484 824,492 818,534 768,526" fill="#5c534b" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn)" />
+      <polygon points="778,489 819,496 814,529 773,522" fill="#fffdf9" stroke="#4a3b2f" stroke-width="1.8" />
+      
+      <rect x="781" y="495" width="14" height="14" rx="2" fill="#df9e52" />
+      <line x1="799" y1="499" x2="813" y2="501" stroke="#3a2d23" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="799" y1="506" x2="811" y2="508" stroke="#3a2d23" stroke-width="2" stroke-linecap="round" />
+      <line x1="780" y1="515" x2="810" y2="520" stroke="#3a2d23" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 874 504 L 842 522 L 820 514" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    <circle cx="820" cy="514" r="8" fill="#f3cbb2" stroke="#4a3b2f" stroke-width="2.8" />
+
+    
+    <circle cx="812" cy="596" r="16" fill="#d8e0e6" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn)" />
+    <circle cx="812" cy="596" r="5" fill="#4a3b2f" />
+
+    
+    <g id="wheelchair-main-wheel">
+      <circle cx="904" cy="566" r="46" fill="#eef3f7" fill-opacity="0.75" stroke="#4a3b2f" stroke-width="4.5" filter="url(#hand-drawn)" />
+      <circle cx="904" cy="566" r="36" fill="none" stroke="#6f8596" stroke-width="2.8" filter="url(#hand-drawn)" />
+      
+      <line x1="904" y1="520" x2="904" y2="612" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="858" y1="566" x2="950" y2="566" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="871" y1="533" x2="937" y2="599" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="937" y1="533" x2="871" y2="599" stroke="#4a3b2f" stroke-width="2.2" />
+      
+      <circle cx="904" cy="566" r="8" fill="#5d768a" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+  </g>
+</svg>

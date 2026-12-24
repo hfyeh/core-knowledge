@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-label="電腦網路和網際網路示意圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-edge">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="5" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="paperNoise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+    </filter>
+
+    
+    <clipPath id="earth-clip">
+      <circle cx="825" cy="355" r="212" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .badge-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .device-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .node-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .legend-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+
+    /* 10 秒無限循環動畫：每段動作後停頓 0.5 秒（5%） */
+    #signal-local {
+      animation: move-local-signal 10s ease-in-out infinite;
+    }
+
+    #printed-paper {
+      animation: eject-paper 10s ease-in-out infinite;
+    }
+
+    #signal-internet-out {
+      animation: move-internet-out 10s ease-in-out infinite;
+    }
+
+    #signal-internet-reply {
+      animation: move-internet-reply 10s ease-in-out infinite;
+    }
+
+    #bakery-highlight {
+      animation: pulse-bakery 10s ease-in-out infinite;
+    }
+
+    #router-indicator {
+      animation: pulse-router 10s ease-in-out infinite;
+    }
+
+    /* 第一段：訊號 1 從筆電 (196,250) -&gt; 路由器 (272,320) -&gt; 停 0.5s -&gt; 印表機 (348,250) -&gt; 停 0.5s */
+    @keyframes move-local-signal {
+      0%   { transform: translate(196px, 250px); opacity: 1; }
+      9%   { transform: translate(272px, 320px); opacity: 1; }
+      14%  { transform: translate(272px, 320px); opacity: 1; }
+      23%  { transform: translate(348px, 250px); opacity: 1; }
+      28%  { transform: translate(348px, 250px); opacity: 1; }
+      31%  { transform: translate(348px, 250px); opacity: 0; }
+      97%  { transform: translate(196px, 250px); opacity: 0; }
+      100% { transform: translate(196px, 250px); opacity: 1; }
+    }
+
+    /* 印表機吐出一張紙（23% 訊號抵達後推出紙張，停留至 52% 後收回準備下一輪） */
+    @keyframes eject-paper {
+      0%   { transform: translate(0px, 14px); opacity: 0; }
+      22%  { transform: translate(0px, 14px); opacity: 0; }
+      27%  { transform: translate(0px, 0px);  opacity: 1; }
+      52%  { transform: translate(0px, 0px);  opacity: 1; }
+      56%  { transform: translate(0px, 14px); opacity: 0; }
+      100% { transform: translate(0px, 14px); opacity: 0; }
+    }
+
+    /* 第二段：訊號 2 從路由器 (300,325) 沿粗線到地球節點 (650,325) -&gt; 停 0.5s -&gt; 跳圖書館 (775,360) -&gt; 停 0.5s -&gt; 跳烘焙坊 (945,235) -&gt; 停 0.5s */
+    @keyframes move-internet-out {
+      0%   { transform: translate(300px, 325px); opacity: 0; }
+      27%  { transform: translate(300px, 325px); opacity: 0; }
+      28%  { transform: translate(300px, 325px); opacity: 1; }
+      38%  { transform: translate(650px, 325px); opacity: 1; }
+      43%  { transform: translate(650px, 325px); opacity: 1; }
+      47%  { transform: translate(711px, 352px); opacity: 1; }
+      51%  { transform: translate(775px, 360px); opacity: 1; }
+      56%  { transform: translate(775px, 360px); opacity: 1; }
+      60%  { transform: translate(853px, 286px); opacity: 1; }
+      64%  { transform: translate(945px, 235px); opacity: 1; }
+      69%  { transform: translate(945px, 235px); opacity: 1; }
+      71%  { transform: translate(945px, 235px); opacity: 0; }
+      100% { transform: translate(300px, 325px); opacity: 0; }
+    }
+
+    /* 第三段：回覆訊號 3 從烘焙坊 (945,235) -&gt; 圖書館 (775,360) -&gt; 停 0.5s -&gt; 網路節點 (650,325) -&gt; 路由器 (272,325) -&gt; 筆電 (196,250) -&gt; 停 0.5s */
+    @keyframes move-internet-reply {
+      0%   { transform: translate(945px, 235px); opacity: 0; }
+      68%  { transform: translate(945px, 235px); opacity: 0; }
+      69%  { transform: translate(945px, 235px); opacity: 1; }
+      73%  { transform: translate(853px, 286px); opacity: 1; }
+      76%  { transform: translate(775px, 360px); opacity: 1; }
+      81%  { transform: translate(775px, 360px); opacity: 1; }
+      84%  { transform: translate(711px, 352px); opacity: 1; }
+      87%  { transform: translate(650px, 325px); opacity: 1; }
+      92%  { transform: translate(272px, 325px); opacity: 1; }
+      96%  { transform: translate(196px, 250px); opacity: 1; }
+      99%  { transform: translate(196px, 250px); opacity: 1; }
+      100% { transform: translate(196px, 250px); opacity: 0; }
+    }
+
+    /* 烘焙坊收到訊號時的提示圈 */
+    @keyframes pulse-bakery {
+      0%, 62%  { opacity: 0; transform: scale(0.8); }
+      65%, 69% { opacity: 0.75; transform: scale(1.15); }
+      72%, 100%{ opacity: 0; transform: scale(0.8); }
+    }
+
+    /* 路由器轉傳訊號提示燈 */
+    @keyframes pulse-router {
+      0%, 8%   { fill: #8fb88a; }
+      10%, 14% { fill: #f28c38; }
+      16%, 27% { fill: #8fb88a; }
+      28%, 31% { fill: #f28c38; }
+      33%, 91% { fill: #8fb88a; }
+      92%, 95% { fill: #2b9c7a; }
+      97%, 100%{ fill: #8fb88a; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" filter="url(#paper-texture)" opacity="0.9" />
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="136" y="24" width="276" height="48" rx="22" fill="#f2e6cf" transform="translate(3, 3)" />
+    <rect x="136" y="24" width="276" height="48" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="668" y="24" width="318" height="48" rx="22" fill="#dfeaf0" transform="translate(3, 3)" />
+    <rect x="668" y="24" width="318" height="48" rx="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  
+  <text x="274" y="57" text-anchor="middle" class="title-text">網路（network）</text>
+  <text x="827" y="57" text-anchor="middle" class="title-text">網際網路（internet）</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <rect x="42" y="102" width="466" height="404" rx="28" fill="#d3e7cb" filter="url(#crayon-edge)" />
+    <rect x="38" y="98" width="466" height="404" rx="28" fill="none" stroke="#4a3b2f" stroke-width="4" />
+
+    
+    <rect x="58" y="83" width="144" height="36" rx="16" fill="#b8d9ad" transform="translate(2, 2)" />
+    <rect x="58" y="83" width="144" height="36" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    
+    <polygon points="84,202 274,122 464,202" fill="#e69d6c" filter="url(#crayon-edge)" />
+    
+    <rect x="104" y="202" width="340" height="282" rx="8" fill="#faf1de" filter="url(#crayon-edge)" />
+    
+    <polyline points="80,200 272,120 464,200" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 102 192 L 102 482 L 442 482 L 442 192" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    
+    <path d="M 196 250 L 250 310" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 348 250 L 294 310" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 192 392 L 250 338" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 356 392 L 294 338" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    <path d="M 218 362 A 14 14 0 0 1 228 372" fill="none" stroke="#6c8c67" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 326 362 A 14 14 0 0 0 316 372" fill="none" stroke="#6c8c67" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <g id="device-laptop">
+      <rect x="145" y="213" width="50" height="33" rx="4" fill="#a8d1e7" transform="translate(2, 2)" />
+      <rect x="144" y="212" width="50" height="33" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <rect x="137" y="246" width="66" height="8" rx="3" fill="#d9d1c5" transform="translate(2, 1)" />
+      <rect x="136" y="245" width="66" height="8" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g id="device-printer">
+      
+      <g id="printed-paper">
+        <rect x="362" y="196" width="28" height="24" rx="2" fill="#ffffff" stroke="#4a3b2f" stroke-width="2.8" />
+        <line x1="367" y1="203" x2="384" y2="203" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+        <line x1="367" y1="209" x2="381" y2="209" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      </g>
+      
+      <rect x="349" y="218" width="56" height="34" rx="6" fill="#e8dfd1" transform="translate(2, 2)" />
+      <rect x="348" y="217" width="56" height="34" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <line x1="358" y1="217" x2="394" y2="217" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <rect x="358" y="242" width="36" height="9" rx="2" fill="#b8c9d4" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="device-router">
+      
+      <line x1="257" y1="312" x2="253" y2="291" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="287" y1="312" x2="291" y2="291" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+      
+      <rect x="245" y="313" width="56" height="25" rx="6" fill="#f0c879" transform="translate(2, 2)" />
+      <rect x="244" y="312" width="56" height="25" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      
+      <circle id="router-indicator" cx="257" cy="324" r="3.2" fill="#8fb88a" stroke="#4a3b2f" stroke-width="1.5" />
+      <circle cx="268" cy="324" r="3" fill="#8fb88a" stroke="#4a3b2f" stroke-width="1.5" />
+      <circle cx="279" cy="324" r="3" fill="#8fb88a" stroke="#4a3b2f" stroke-width="1.5" />
+    </g>
+
+    
+    <g id="device-tablet">
+      <rect x="150" y="385" width="38" height="52" rx="6" fill="#7c7369" transform="translate(2, 2)" />
+      <rect x="149" y="384" width="38" height="52" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <rect x="154" y="390" width="28" height="38" rx="2" fill="#b4d8ea" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+
+    
+    <g id="device-phone">
+      <rect x="362" y="387" width="28" height="50" rx="6" fill="#7c7369" transform="translate(2, 2)" />
+      <rect x="361" y="386" width="28" height="50" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <rect x="365" y="392" width="20" height="36" rx="2" fill="#bce0cd" stroke="#4a3b2f" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <text x="130" y="108" text-anchor="middle" class="badge-text">家裡的網路</text>
+  <text x="169" y="274" text-anchor="middle" class="device-text">筆電</text>
+  <text x="376" y="274" text-anchor="middle" class="device-text">印表機</text>
+  <text x="272" y="360" text-anchor="middle" class="device-text">路由器</text>
+  <text x="168" y="458" text-anchor="middle" class="device-text">平板</text>
+  <text x="375" y="458" text-anchor="middle" class="device-text">手機</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="41" y="529" width="466" height="64" rx="18" fill="#f3e6cf" transform="translate(2, 2)" />
+    <rect x="38" y="526" width="466" height="64" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.5" />
+
+    
+    <rect x="68" y="546" width="24" height="24" rx="4" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="74" y="552" width="8" height="8" rx="1" fill="#ffd9a8" />
+  </g>
+  <text x="108" y="566" class="legend-text">訊號：電腦用來溝通的資訊</text>
+
+  
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <circle cx="829" cy="359" r="212" fill="#b4dcf0" filter="url(#crayon-edge)" />
+
+    
+    <g clip-path="url(#earth-clip)">
+      
+      <path d="M 605 235 C 645 215, 705 225, 745 255 C 775 278, 768 320, 740 342 C 718 360, 725 395, 705 425 C 685 455, 640 450, 615 415 Z" fill="#b6d697" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      
+      <path d="M 835 160 C 890 155, 965 180, 1005 230 C 1030 262, 1015 315, 975 328 C 930 342, 885 315, 855 285 C 825 255, 810 185, 835 160 Z" fill="#b6d697" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      
+      <path d="M 865 395 C 910 385, 975 405, 995 445 C 1010 475, 975 525, 925 535 C 880 542, 845 505, 845 460 C 845 430, 845 402, 865 395 Z" fill="#b6d697" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <circle cx="825" cy="355" r="212" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+
+    
+    <path d="M 300 325 L 650 325" fill="none" stroke="#4a3b2f" stroke-width="8" stroke-linecap="round" />
+    <path d="M 300 325 L 650 325" fill="none" stroke="#e59558" stroke-width="3.6" stroke-linecap="round" />
+
+    
+    
+    <path d="M 650 325 Q 690 250 765 205" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 650 325 Q 710 362 775 360" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 650 325 Q 705 435 815 500" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 765 205 Q 855 182 945 235" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 765 205 Q 752 282 775 360" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 775 360 Q 845 275 945 235" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 775 360 Q 855 395 935 395" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 775 360 Q 778 430 815 500" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 945 235 Q 962 315 935 395" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    
+    <path d="M 935 395 Q 890 465 815 500" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+
+    
+    
+    
+
+    
+    <g id="node-gateway">
+      
+      <line x1="650" y1="286" x2="650" y2="272" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <circle cx="650" cy="270" r="3" fill="#f28c38" stroke="#4a3b2f" stroke-width="2" />
+      <rect x="636" y="286" width="28" height="18" rx="4" fill="#f3d08a" stroke="#4a3b2f" stroke-width="2.8" />
+      <circle cx="650" cy="325" r="8.5" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="610" y="341" width="80" height="26" rx="12" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="node-school">
+      
+      <polygon points="747,172 765,156 783,172" fill="#e57f68" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+      <rect x="750" y="172" width="30" height="18" fill="#fff6e5" stroke="#4a3b2f" stroke-width="2.6" />
+      <circle cx="765" cy="180" r="4.5" fill="#f5d78c" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="765" cy="205" r="8.5" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="737" y="218" width="56" height="25" rx="12" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="node-bakery">
+      
+      <circle id="bakery-highlight" cx="945" cy="235" r="18" fill="none" stroke="#f28c38" stroke-width="3.5" opacity="0" />
+      
+      <path d="M 931 206 C 931 193, 959 193, 959 206 Z" fill="#e8a556" stroke="#4a3b2f" stroke-width="2.6" />
+      <rect x="933" y="206" width="24" height="14" fill="#fff6e5" stroke="#4a3b2f" stroke-width="2.6" />
+      <circle cx="945" cy="235" r="8.5" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="911" y="249" width="68" height="25" rx="12" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="node-library">
+      
+      <path d="M 759 324 Q 767 320 775 325 Q 783 320 791 324 L 791 341 Q 783 337 775 342 Q 767 337 759 341 Z" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+      <line x1="775" y1="325" x2="775" y2="342" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="775" cy="360" r="8.5" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="741" y="374" width="68" height="25" rx="12" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="node-hospital">
+      
+      <rect x="921" y="355" width="28" height="24" rx="3" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.6" />
+      <path d="M 935 360 L 935 374 M 928 367 L 942 367" stroke="#d95b48" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="935" cy="395" r="8.5" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="907" y="409" width="56" height="25" rx="12" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+
+    
+    <g id="node-museum">
+      
+      <polygon points="799,465 815,453 831,465" fill="#d9c6a5" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      <rect x="801" y="465" width="28" height="17" fill="#fff8eb" stroke="#4a3b2f" stroke-width="2.5" />
+      <line x1="808" y1="466" x2="808" y2="481" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="815" y1="466" x2="815" y2="481" stroke="#4a3b2f" stroke-width="2.2" />
+      <line x1="822" y1="466" x2="822" y2="481" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="815" cy="500" r="8.5" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="781" y="514" width="68" height="25" rx="12" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.5" />
+    </g>
+  </g>
+
+  
+  <text x="650" y="360" text-anchor="middle" class="node-text">網路節點</text>
+  <text x="765" y="236" text-anchor="middle" class="node-text">學校</text>
+  <text x="945" y="267" text-anchor="middle" class="node-text">烘焙坊</text>
+  <text x="775" y="392" text-anchor="middle" class="node-text">圖書館</text>
+  <text x="935" y="427" text-anchor="middle" class="node-text">醫院</text>
+  <text x="815" y="532" text-anchor="middle" class="node-text">博物館</text>
+
+  
+  
+  
+  
+
+  
+  <g id="signal-local" transform="translate(322, 281)">
+    <rect x="-11" y="-11" width="22" height="22" rx="4" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="-5" y="-5" width="7" height="7" rx="1" fill="#ffe0b2" />
+  </g>
+
+  
+  <g id="signal-internet-out" transform="translate(558, 325)">
+    <rect x="-11" y="-11" width="22" height="22" rx="4" fill="#f28c38" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="-5" y="-5" width="7" height="7" rx="1" fill="#ffe0b2" />
+  </g>
+
+  
+  <g id="signal-internet-reply" transform="translate(853, 286)">
+    <rect x="-11" y="-11" width="22" height="22" rx="4" fill="#2b9c7a" stroke="#4a3b2f" stroke-width="3" />
+    <rect x="-5" y="-5" width="7" height="7" rx="1" fill="#bfead9" />
+  </g>
+</svg>

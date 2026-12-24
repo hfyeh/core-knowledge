@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-small">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="19" result="wobbleSmall" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleSmall" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="23" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="4.5" xChannelSelector="R" yChannelSelector="B" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      fill: #4a3b2f;
+    }
+    .title-text {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .section-header {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+    .item-text {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .sub-hint-label {
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #6e3b32;
+    }
+    .sub-hint-target {
+      font-size: 21px;
+      font-weight: 800;
+      fill: #9e2a3b;
+    }
+    .step-text {
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .arrow-label {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .result-cond {
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+    .result-good {
+      font-size: 21.5px;
+      font-weight: 800;
+      fill: #246838;
+    }
+    .result-bad {
+      font-size: 21.5px;
+      font-weight: 800;
+      fill: #b53324;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn-line)">
+    
+    <rect x="47" y="31" width="1012" height="404" rx="22" fill="#fffdf6" />
+    <path d="M 48 64 L 1054 64 L 1054 44 C 1054 32 1044 26 1032 26 L 66 26 C 54 26 48 32 48 44 Z" fill="#f5e6c8" filter="url(#crayon-wash)" />
+
+    
+    <rect x="44" y="26" width="1012" height="406" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="424" y="13" width="256" height="48" rx="20" fill="#f9d89c" filter="url(#crayon-wash)" />
+    <rect x="420" y="11" width="260" height="48" rx="20" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+
+    
+    <path d="M 508 76 Q 506 245 509 418" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 7" />
+
+    
+    <rect x="72" y="75" width="104" height="38" rx="16" fill="#dfead5" filter="url(#crayon-wash)" />
+    <rect x="69" y="73" width="106" height="39" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <rect x="68" y="319" width="174" height="52" rx="14" fill="#d9e4f5" filter="url(#crayon-wash)" />
+    <rect x="65" y="317" width="176" height="53" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" />
+
+    
+    <path d="M 244 334 Q 266 322 283 338" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    <path d="M 272 339 L 285 340 L 281 327" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="291" y="308" width="204" height="72" rx="16" fill="#f9d8dc" filter="url(#crayon-wash)" />
+    <rect x="288" y="306" width="206" height="73" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <rect x="534" y="75" width="104" height="38" rx="16" fill="#fce4c4" filter="url(#crayon-wash)" />
+    <rect x="531" y="73" width="106" height="39" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <g stroke="#4a3b2f" stroke-width="3" stroke-linecap="round">
+      <rect x="534" y="123" width="356" height="34" rx="12" fill="#f7f1e3" />
+      <rect x="534" y="173" width="356" height="34" rx="12" fill="#f7f1e3" />
+      <rect x="534" y="223" width="356" height="34" rx="12" fill="#edf2fa" />
+      <rect x="534" y="273" width="356" height="34" rx="12" fill="#f7f1e3" />
+      <rect x="534" y="323" width="356" height="34" rx="12" fill="#f7f1e3" />
+      <rect x="534" y="373" width="356" height="34" rx="12" fill="#f7f1e3" />
+    </g>
+
+    
+    <g stroke="#4a3b2f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 712 158 L 712 170 M 706 165 L 712 171 L 718 165" />
+      <path d="M 712 208 L 712 220 M 706 215 L 712 221 L 718 215" />
+      <path d="M 712 258 L 712 270 M 706 265 L 712 271 L 718 265" />
+      <path d="M 712 308 L 712 320 M 706 315 L 712 321 L 718 315" />
+      <path d="M 712 358 L 712 370 M 706 365 L 712 371 L 718 365" />
+    </g>
+
+    
+    <path d="M 951 124 L 993 124 L 993 363 L 1018 363 L 972 408 L 926 363 L 951 363 Z" fill="#f5c26b" filter="url(#crayon-wash)" />
+    <path d="M 949 122 L 991 122 L 991 361 L 1016 361 L 970 406 L 924 361 L 949 361 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+
+    
+    <rect x="911" y="242" width="120" height="42" rx="14" fill="#fffaf0" />
+    <rect x="909" y="240" width="122" height="43" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-small)" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 77 129 L 101 129 L 104 152 L 74 152 Z" fill="#f3ead8" />
+    <path d="M 80 129 L 78 123 L 100 123 L 98 129" fill="#e6d6b8" />
+    <path d="M 82 141 L 96 141" stroke-width="2" />
+
+    
+    <rect x="77" y="173" width="24" height="27" rx="3" fill="#f7d694" />
+    <path d="M 77 179 L 101 179" stroke-width="2" />
+    <path d="M 83 189 Q 89 184 95 189" fill="none" stroke-width="2" />
+
+    
+    <path d="M 76 222 L 101 222 L 98 247 L 79 247 Z" fill="#eef6fc" />
+    <path d="M 78 232 Q 89 230 99 232 L 98 247 L 79 247 Z" fill="#9bc9eb" stroke="none" />
+    <path d="M 78 232 Q 89 230 99 232" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+    <path d="M 101 226 C 107 226 107 239 99 239" fill="none" />
+
+    
+    <ellipse cx="83" cy="285" rx="8" ry="5" fill="#ffffff" />
+    <path d="M 78 284 Q 83 278 88 284" fill="#f2f2f2" />
+    <path d="M 91 285 L 105 282" stroke-width="3" />
+
+    
+    <circle cx="83" cy="346" r="7" fill="#5d78b8" />
+    <circle cx="95" cy="342" r="6.5" fill="#4c66a4" />
+    <circle cx="90" cy="352" r="6.5" fill="#6b86c4" />
+    <path d="M 81 341 L 83 343 L 85 341" fill="none" stroke-width="1.8" />
+    <path d="M 93 337 L 95 339 L 97 337" fill="none" stroke-width="1.8" />
+
+    
+    <circle cx="305" cy="356" r="7.5" fill="#d94b5b" />
+    <circle cx="321" cy="353" r="7.5" fill="#c73c4c" />
+    <path d="M 305 348 Q 310 331 318 326 Q 319 336 321 345" fill="none" stroke-width="2.4" />
+    <path d="M 318 326 Q 326 323 329 329 Q 323 332 318 326 Z" fill="#77a856" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn-line)">
+    
+    <rect x="58" y="454" width="470" height="144" rx="18" fill="#e7f3e2" filter="url(#crayon-wash)" />
+    <rect x="55" y="452" width="472" height="145" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+
+    
+    <ellipse cx="138" cy="563" rx="64" ry="15" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3" />
+    
+    <path d="M 116 487 Q 112 478 117 470" fill="none" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 139 483 Q 143 474 138 466" fill="none" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 161 488 Q 157 479 162 471" fill="none" stroke="#8c7a6b" stroke-width="2.5" stroke-linecap="round" />
+    
+    <ellipse cx="140" cy="532" rx="46" ry="30" fill="#e29b4b" filter="url(#crayon-wash)" />
+    <ellipse cx="138" cy="530" rx="46" ry="30" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    
+    <path d="M 105 516 Q 136 502 170 516" fill="none" stroke="#f7cf8b" stroke-width="4" stroke-linecap="round" />
+    <ellipse cx="110" cy="530" rx="4.5" ry="3.5" fill="#4b649e" stroke="#4a3b2f" stroke-width="2" />
+    <ellipse cx="128" cy="513" rx="4.5" ry="3.2" fill="#4b649e" stroke="#4a3b2f" stroke-width="2" />
+    <ellipse cx="163" cy="524" rx="4.5" ry="3.5" fill="#4b649e" stroke="#4a3b2f" stroke-width="2" />
+    <ellipse cx="155" cy="545" rx="4.5" ry="3.2" fill="#4b649e" stroke="#4a3b2f" stroke-width="2" />
+    <ellipse cx="118" cy="546" rx="4.2" ry="3.2" fill="#4b649e" stroke="#4a3b2f" stroke-width="2" />
+    
+    <ellipse cx="138" cy="530" rx="14" ry="8.5" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <path d="M 465 533 L 478 547 L 503 517" fill="none" stroke="#298542" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="572" y="454" width="470" height="144" rx="18" fill="#f9eae5" filter="url(#crayon-wash)" />
+    <rect x="569" y="452" width="472" height="145" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+
+    
+    <ellipse cx="648" cy="563" rx="64" ry="15" fill="#fffdf9" stroke="#4a3b2f" stroke-width="3" />
+    
+    <path d="M 608 552 L 602 531 L 616 512 L 642 505 L 671 511 L 688 529 L 682 553 L 646 558 Z" fill="#c9b89e" filter="url(#crayon-wash)" />
+    <path d="M 606 551 L 600 530 L 615 510 L 641 504 L 670 510 L 687 528 L 681 552 L 645 557 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M 627 510 L 634 526 L 625 538" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 661 516 L 653 531 L 664 544" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 634 526 L 647 528" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    <polygon points="596,558 602,555 604,561" fill="#c9b89e" stroke="#4a3b2f" stroke-width="2" />
+    <polygon points="688,557 695,554 693,561" fill="#c9b89e" stroke="#4a3b2f" stroke-width="2" />
+
+    
+    <path d="M 992 521 L 1018 547 M 1018 521 L 992 547" fill="none" stroke="#c73526" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  
+  <g class="font-main">
+    
+    <text x="550" y="46" text-anchor="middle" class="title-text">藍莓貝果</text>
+
+    
+    <text x="122" y="100" text-anchor="middle" class="section-header">食材</text>
+
+    
+    <text x="116" y="146" class="item-text">麵粉 4 杯</text>
+    <text x="116" y="194" class="item-text">酵母 1 包</text>
+    <text x="116" y="242" class="item-text">水 1.5 杯</text>
+    <text x="116" y="290" class="item-text">鹽 1 小匙</text>
+    <text x="110" y="350" class="item-text">藍莓乾 1 杯</text>
+
+    
+    <text x="336" y="334" class="sub-hint-label">可以換成：</text>
+    <text x="336" y="366" class="sub-hint-target">櫻桃乾</text>
+
+    
+    <text x="584" y="100" text-anchor="middle" class="section-header">步驟</text>
+
+    
+    <text x="548" y="147" class="step-text">① 混合麵粉、酵母和鹽</text>
+    <text x="548" y="197" class="step-text">② 加水</text>
+    <text x="548" y="247" class="step-text">③ 加入藍莓乾</text>
+    <text x="548" y="297" class="step-text">④ 攪拌麵團 5 分鐘</text>
+    <text x="548" y="347" class="step-text">⑤ 把麵團做成圈圈</text>
+    <text x="548" y="397" class="step-text">⑥ 放進烤箱烤</text>
+
+    
+    <text x="970" y="269" text-anchor="middle" class="arrow-label">照順序做</text>
+
+    
+    <text x="220" y="503" class="result-cond">照步驟做</text>
+    <text x="220" y="544" class="result-good">→ 漂亮的貝果</text>
+
+    
+    <text x="726" y="503" class="result-cond">順序亂了（先烤再加水）</text>
+    <text x="726" y="544" class="result-bad">→ 硬硬乾乾的一塊</text>
+  </g>
+</svg>

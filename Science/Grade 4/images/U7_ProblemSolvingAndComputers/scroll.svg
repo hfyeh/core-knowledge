@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="12" result="paperNoise" />
+      <feDiffuseLighting in="paperNoise" lighting-color="#fffdf8" surfaceScale="1.1" result="paperLight">
+        <feDistantLight azimuth="45" elevation="65" />
+      </feDiffuseLighting>
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="3" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="19" result="wcNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wcNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="620" fill="#fbf5e8" filter="url(#paper-texture)" opacity="0.28" />
+
+  
+  <g filter="url(#hand-ink)">
+    <path d="M 380 58 Q 500 63 620 57" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <rect x="134" y="84" width="212" height="90" rx="10" fill="#f5ebd6" fill-opacity="0.65" stroke="#8a7766" stroke-width="2.5" stroke-dasharray="7 6" />
+    
+    <line x1="146" y1="129" x2="334" y2="129" stroke="#a69382" stroke-width="1.8" stroke-dasharray="5 5" />
+    
+    <line x1="348" y1="112" x2="368" y2="112" stroke="#7a6858" stroke-width="2.2" stroke-dasharray="4 4" />
+    
+    <rect x="369" y="90" width="196" height="44" rx="16" fill="#fff9eb" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <rect x="134" y="520" width="212" height="86" rx="10" fill="#f5ebd6" fill-opacity="0.65" stroke="#8a7766" stroke-width="2.5" stroke-dasharray="7 6" />
+    
+    <line x1="146" y1="563" x2="334" y2="563" stroke="#a69382" stroke-width="1.8" stroke-dasharray="5 5" />
+    
+    <line x1="348" y1="564" x2="368" y2="564" stroke="#7a6858" stroke-width="2.2" stroke-dasharray="4 4" />
+    
+    <rect x="369" y="542" width="196" height="44" rx="16" fill="#fff9eb" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="108" y="177" width="268" height="343" rx="24" fill="#a8c3cc" />
+    <rect x="122" y="198" width="238" height="301" rx="10" fill="#fffdf8" />
+    
+    <path d="M 123 207 Q 123 199 131 199 L 351 199 Q 359 199 359 207 L 359 239 L 123 239 Z" fill="#f2e2c4" />
+    
+    <rect x="131" y="373" width="206" height="88" rx="9" fill="#ffe663" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <rect x="105" y="175" width="270" height="345" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+    
+    <rect x="121" y="197" width="238" height="301" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <circle cx="240" cy="186" r="3" fill="#4a3b2f" />
+    
+    <line x1="122" y1="239" x2="358" y2="239" stroke="#4a3b2f" stroke-width="2.5" />
+
+    
+    <circle cx="163" cy="218" r="11" fill="#dfa96e" stroke="#4a3b2f" stroke-width="2.5" />
+    <circle cx="163" cy="218" r="3.5" fill="#f2e2c4" stroke="#4a3b2f" stroke-width="2" />
+
+    
+    <rect x="342" y="246" width="10" height="242" rx="5" fill="#ebe0cc" stroke="#7d6b5d" stroke-width="2" />
+    
+    <rect x="343.5" y="324" width="7" height="84" rx="3.5" fill="#7c634d" stroke="#4a3b2f" stroke-width="1.5" />
+
+    
+    <rect x="132" y="247" width="203" height="54" rx="8" fill="#faf4e8" fill-opacity="0.7" stroke="#8c7867" stroke-width="2.2" />
+    <path d="M 143 280 Q 143 266 155 266 Q 167 266 167 280 Z" fill="#e8c79b" stroke="#4a3b2f" stroke-width="2.2" />
+
+    
+    <rect x="132" y="309" width="203" height="54" rx="8" fill="#faf4e8" fill-opacity="0.7" stroke="#8c7867" stroke-width="2.2" />
+    <path d="M 143 335 L 167 335 Q 165 347 155 347 Q 145 347 143 335 Z" fill="#c2d4d8" stroke="#4a3b2f" stroke-width="2.2" />
+    <path d="M 142 335 Q 155 329 168 335" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+
+    
+    <rect x="132" y="373" width="203" height="88" rx="9" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <path d="M 141 426 Q 141 411 154 411 Q 167 411 167 426 Z" fill="#e8c79b" stroke="#4a3b2f" stroke-width="2.2" />
+    <circle cx="148" cy="408" r="4" fill="#5973a8" stroke="#4a3b2f" stroke-width="1.8" />
+    <circle cx="158" cy="406" r="4" fill="#5973a8" stroke="#4a3b2f" stroke-width="1.8" />
+    <circle cx="163" cy="414" r="3.8" fill="#5973a8" stroke="#4a3b2f" stroke-width="1.8" />
+  </g>
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 417 265 L 393 302 L 407 302 L 407 432 L 427 432 L 427 302 L 441 302 Z" fill="#eb7d54" />
+    
+    <path d="M 285 480 Q 283 466 294 466 Q 305 466 306 479 L 312 496 Q 320 489 329 494 Q 336 498 335 505 Q 344 500 352 505 Q 359 510 356 518 L 385 538 L 364 562 L 312 536 Q 294 526 290 506 Z" fill="#f3c69f" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 278 475 A 16 16 0 0 1 308 471" fill="none" stroke="#eb7d54" stroke-width="2.8" stroke-linecap="round" />
+    
+    <path d="M 284 480 Q 282 465 293 465 Q 304 465 306 479 L 311 495 Q 320 488 329 493 Q 336 497 335 504 Q 344 499 352 504 Q 359 509 356 517 L 384 536 L 363 561 L 311 535 Q 293 525 289 506 Z" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linejoin="round" />
+    
+    <path d="M 289 473 Q 294 470 299 473" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+
+    
+    <path d="M 416 263 L 391 301 L 406 301 L 406 431 L 426 431 L 426 301 L 441 301 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+
+    
+    <rect x="452" y="302" width="144" height="68" rx="18" fill="#fff9eb" stroke="#4a3b2f" stroke-width="3.4" />
+  </g>
+
+  
+  <line x1="616" y1="104" x2="616" y2="578" stroke="#cbbba8" stroke-width="2.2" stroke-dasharray="6 8" />
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <rect x="646" y="132" width="302" height="16" rx="6" fill="#9c663b" />
+    
+    <rect x="674" y="122" width="246" height="32" rx="12" fill="#e6cfa8" />
+    
+    <path d="M 680 152 L 914 152 L 912 378 L 678 378 Z" fill="#f3dfc0" />
+    
+    <rect x="646" y="395" width="302" height="18" rx="6" fill="#9c663b" />
+    
+    <rect x="670" y="375" width="252" height="54" rx="22" fill="#e5cca3" />
+    
+    <rect x="687" y="466" width="220" height="56" rx="18" fill="#fff9eb" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <rect x="644" y="131" width="26" height="18" rx="5" fill="#8f5b34" stroke="#4a3b2f" stroke-width="3.4" />
+    <rect x="922" y="131" width="26" height="18" rx="5" fill="#8f5b34" stroke="#4a3b2f" stroke-width="3.4" />
+    
+    <rect x="670" y="121" width="252" height="33" rx="13" fill="none" stroke="#4a3b2f" stroke-width="3.8" />
+    <path d="M 908 126 C 918 126, 920 148, 908 148 C 901 148, 900 134, 908 134" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+
+    
+    <path d="M 679 154 Q 676 265 678 375" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+    <path d="M 913 154 Q 915 265 912 375" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+
+    
+    <line x1="736" y1="168" x2="736" y2="360" stroke="#c7886b" stroke-width="1.8" />
+    <line x1="795" y1="168" x2="795" y2="360" stroke="#c7886b" stroke-width="1.8" />
+    <line x1="854" y1="168" x2="854" y2="360" stroke="#c7886b" stroke-width="1.8" />
+
+    
+    <path d="M 872 184 L 896 182 M 884 176 L 884 198 M 874 198 L 894 196" fill="none" stroke="#3b3028" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 883 212 C 878 222, 873 229, 868 234 M 883 216 C 889 224, 895 230, 900 233" fill="none" stroke="#3b3028" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 871 248 L 897 246 M 875 258 L 893 257 M 870 269 L 898 267 M 884 247 L 884 274" fill="none" stroke="#3b3028" stroke-width="3.3" stroke-linecap="round" />
+    <path d="M 876 289 L 894 288 L 892 308 L 876 308 Z M 876 298 L 893 298" fill="none" stroke="#3b3028" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 872 325 C 880 323, 890 323, 897 325 M 884 319 L 884 345 C 884 349, 879 348, 876 345" fill="none" stroke="#3b3028" stroke-width="3.4" stroke-linecap="round" />
+
+    
+    <path d="M 812 180 L 836 179 M 824 179 L 823 201 M 810 202 L 838 200" fill="none" stroke="#3b3028" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 814 218 L 834 217 M 812 229 L 836 228 M 820 218 L 816 242 M 829 218 L 831 241" fill="none" stroke="#3b3028" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 824 254 L 824 281 M 813 263 C 816 268, 818 272, 818 275 M 835 262 C 832 267, 830 271, 829 275" fill="none" stroke="#3b3028" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 811 296 L 837 294 M 824 295 C 820 305, 814 313, 809 318 M 825 302 C 830 309, 835 314, 840 317" fill="none" stroke="#3b3028" stroke-width="3.3" stroke-linecap="round" />
+    <path d="M 815 332 L 834 331 M 813 344 L 836 343" fill="none" stroke="#3b3028" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <path d="M 753 182 C 760 180, 769 180, 777 182 M 765 175 L 765 203 M 754 193 L 776 192" fill="none" stroke="#3b3028" stroke-width="3.3" stroke-linecap="round" />
+    <path d="M 756 216 L 775 215 L 774 233 L 756 233 Z M 765 216 L 765 242" fill="none" stroke="#3b3028" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 752 257 L 778 255 M 758 267 L 773 266 M 751 278 L 779 276" fill="none" stroke="#3b3028" stroke-width="3.4" stroke-linecap="round" />
+    <path d="M 766 291 C 760 301, 755 308, 750 313 M 763 298 C 769 304, 775 309, 780 312 M 756 322 L 775 321" fill="none" stroke="#3b3028" stroke-width="3.3" stroke-linecap="round" />
+
+    
+    <path d="M 696 181 L 718 180 M 707 181 L 706 203 M 695 194 C 702 191, 712 191, 719 194" fill="none" stroke="#3b3028" stroke-width="3.3" stroke-linecap="round" />
+    <path d="M 698 219 L 717 218 M 695 231 L 720 229 M 707 213 L 707 242" fill="none" stroke="#3b3028" stroke-width="3.3" stroke-linecap="round" />
+    <path d="M 698 256 C 704 261, 712 261, 717 256 M 697 271 L 718 269 M 707 255 L 707 281" fill="none" stroke="#3b3028" stroke-width="3.3" stroke-linecap="round" />
+    
+    <rect x="698" y="302" width="18" height="18" rx="2" fill="#c95443" stroke="#8f3529" stroke-width="2" />
+
+    
+    <rect x="668" y="374" width="254" height="55" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4.2" />
+    
+    <path d="M 684 384 Q 795 388 902 384" fill="none" stroke="#8a7259" stroke-width="2.2" stroke-linecap="round" />
+    
+    <rect x="642" y="393" width="26" height="20" rx="5" fill="#8f5b34" stroke="#4a3b2f" stroke-width="3.6" />
+    <rect x="922" y="393" width="26" height="20" rx="5" fill="#8f5b34" stroke="#4a3b2f" stroke-width="3.6" />
+    
+    <path d="M 906 381 C 920 381, 922 422, 906 422 C 893 422, 892 390, 906 390 C 914 390, 915 412, 906 412 C 901 412, 901 398, 906 398" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+    
+    <rect x="686" y="465" width="220" height="56" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="500" y="47" text-anchor="middle" font-size="34" font-weight="bold">捲動（scroll）</text>
+
+    
+    <text x="148" y="114" font-size="15.5" fill="#786657">步驟 1：準備麵粉與水</text>
+    <text x="148" y="157" font-size="15.5" fill="#786657">步驟 2：加入酵母揉勻</text>
+    
+    <text x="467" y="118" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a3b2f">螢幕外面還有的內容</text>
+
+    
+    <text x="246" y="226" text-anchor="middle" font-size="21" font-weight="bold">藍莓貝果</text>
+
+    
+    <text x="176" y="280" font-size="15.5" font-weight="600">步驟 3：揉成光滑麵團</text>
+
+    
+    <text x="176" y="342" font-size="15.5" font-weight="600">步驟 4：發酵 30 分鐘</text>
+
+    
+    <text x="175" y="405" font-size="16" font-weight="bold" fill="#36281e">步驟 5：加入藍莓乾，</text>
+    <text x="175" y="433" font-size="16" font-weight="bold" fill="#36281e">攪拌麵團 5 分鐘</text>
+
+    
+    <text x="148" y="548" font-size="15.5" fill="#786657">步驟 6：分割塑形並水煮</text>
+    <text x="148" y="590" font-size="15.5" fill="#786657">步驟 7：放入烤箱烘烤</text>
+    
+    <text x="467" y="570" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a3b2f">螢幕外面還有的內容</text>
+
+    
+    <text x="524" y="331" text-anchor="middle" font-size="21" font-weight="bold">手指往上滑</text>
+    <text x="524" y="356" text-anchor="middle" font-size="15" font-weight="600" fill="#6b5645">內容就往上移</text>
+
+    
+    <text x="796" y="501" text-anchor="middle" font-size="23" font-weight="bold">卷軸（scroll）</text>
+    <text x="796" y="548" text-anchor="middle" font-size="16.5" font-weight="600" fill="#635142">古時候捲起來書寫的紙</text>
+  </g>
+</svg>

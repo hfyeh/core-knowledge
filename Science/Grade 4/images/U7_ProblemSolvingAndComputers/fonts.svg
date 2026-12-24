@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">字型、顏色和大小會影響好不好讀</title>
+  <desc id="diagram-desc">比較字型、顏色與大小三種設計對「新鮮貝果出爐了！」易讀性的影響，並排出第 1 名到第 3 名，說明越好讀的文字能讓電腦程式越容易使用（可用性 usability）。</desc>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.45
+        0 0 0 0 0.36
+        0 0 0 0 0.25
+        0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="21" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix type="matrix" in="grain" values="
+        0 0 0 0 0.35
+        0 0 0 0 0.28
+        0 0 0 0 0.20
+        0 0 0 0.06 0" result="wash" />
+      <feBlend mode="multiply" in="displaced" in2="wash" result="blend" /><feComposite operator="in" in="blend" in2="displaced" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="620" fill="#fbf5e8" />
+
+  
+  <g id="header">
+    <rect x="278" y="64" width="544" height="14" rx="7" fill="#f2d58f" opacity="0.75" filter="url(#crayon-fill)" />
+    <text x="550" y="66" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#3d2e22" letter-spacing="1">字型、顏色和大小會影響好不好讀</text>
+  </g>
+
+  
+  <g id="row-font">
+    
+    <rect x="43" y="135" width="122" height="66" rx="18" fill="#f3d8a3" filter="url(#crayon-fill)" />
+    <rect x="40" y="132" width="122" height="66" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+    <text x="101" y="174" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">字型</text>
+
+    
+    <g id="font-card-1">
+      <rect x="189" y="106" width="278" height="124" rx="16" fill="#f6fbf2" filter="url(#crayon-fill)" />
+      <rect x="186" y="103" width="278" height="124" rx="16" fill="none" stroke="#3b8c47" stroke-width="4.2" filter="url(#hand-ink)" />
+      
+      <circle cx="438" cy="127" r="17" fill="#3b8c47" stroke="#2a5e32" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="438" y="134" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">1</text>
+      
+      <text x="318" y="178" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#261c14">新鮮貝果出爐了！</text>
+    </g>
+
+    
+    <g id="font-card-2">
+      <rect x="489" y="106" width="278" height="124" rx="16" fill="#fffdf8" filter="url(#crayon-fill)" />
+      <rect x="486" y="103" width="278" height="124" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+      
+      <circle cx="738" cy="127" r="17" fill="#d9b16e" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="738" y="134" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#3b2c20">2</text>
+      
+      <text x="618" y="178" text-anchor="middle" font-family="&#39;BiauKai&#39;, &#39;DFKai-SB&#39;, &#39;KaiTi&#39;, &#39;Noto Serif TC&#39;, serif" font-size="26" font-weight="400" fill="#3a2d22">新鮮貝果出爐了！</text>
+    </g>
+
+    
+    <g id="font-card-3">
+      <rect x="789" y="106" width="278" height="124" rx="16" fill="#fdf5f5" filter="url(#crayon-fill)" />
+      <rect x="786" y="103" width="278" height="124" rx="16" fill="none" stroke="#db7272" stroke-width="4.2" filter="url(#hand-ink)" />
+      
+      <circle cx="1038" cy="127" r="17" fill="#db7272" stroke="#8f3c3c" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="1038" y="134" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">3</text>
+      
+      <g transform="translate(918, 178) skewX(-24) rotate(-2)">
+        <text x="0" y="0" dy="0 -3 4 -3 3 -4 3 -2" text-anchor="middle" font-family="cursive, &#39;Apple Chancery&#39;, &#39;Snell Roundhand&#39;, &#39;DFKai-SB&#39;, serif" font-size="19" font-weight="100" font-style="italic" letter-spacing="-1.5" fill="#7c6c5f">新鮮貝果出爐了！</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="row-color">
+    
+    <rect x="43" y="285" width="122" height="66" rx="18" fill="#f3d8a3" filter="url(#crayon-fill)" />
+    <rect x="40" y="282" width="122" height="66" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+    <text x="101" y="324" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">顏色</text>
+
+    
+    <g id="color-card-1">
+      <rect x="189" y="256" width="278" height="124" rx="16" fill="#fcf7ea" filter="url(#crayon-fill)" />
+      <rect x="186" y="253" width="278" height="124" rx="16" fill="none" stroke="#3b8c47" stroke-width="4.2" filter="url(#hand-ink)" />
+      
+      <circle cx="438" cy="277" r="17" fill="#3b8c47" stroke="#2a5e32" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="438" y="284" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">1</text>
+      
+      <text x="318" y="328" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="700" fill="#1e1610">新鮮貝果出爐了！</text>
+    </g>
+
+    
+    <g id="color-card-2">
+      <rect x="489" y="256" width="278" height="124" rx="16" fill="#ffffff" />
+      <rect x="486" y="253" width="278" height="124" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+      
+      <circle cx="738" cy="277" r="17" fill="#d9b16e" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="738" y="284" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#3b2c20">2</text>
+      
+      <text x="618" y="328" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="600" fill="#9c9c9c">新鮮貝果出爐了！</text>
+    </g>
+
+    
+    <g id="color-card-3">
+      <rect x="789" y="256" width="278" height="124" rx="16" fill="#ffffff" />
+      <rect x="786" y="253" width="278" height="124" rx="16" fill="none" stroke="#db7272" stroke-width="4.2" filter="url(#hand-ink)" />
+      
+      <circle cx="1038" cy="277" r="17" fill="#db7272" stroke="#8f3c3c" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="1038" y="284" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">3</text>
+      
+      <text x="918" y="328" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="500" fill="#f6ec9e">新鮮貝果出爐了！</text>
+    </g>
+  </g>
+
+  
+  <g id="row-size">
+    
+    <rect x="43" y="435" width="122" height="66" rx="18" fill="#f3d8a3" filter="url(#crayon-fill)" />
+    <rect x="40" y="432" width="122" height="66" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+    <text x="101" y="474" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="26" font-weight="800" fill="#4a3b2f">大小</text>
+
+    
+    <g id="size-card-1">
+      <rect x="189" y="406" width="278" height="124" rx="16" fill="#f6fbf2" filter="url(#crayon-fill)" />
+      <rect x="186" y="403" width="278" height="124" rx="16" fill="none" stroke="#3b8c47" stroke-width="4.2" filter="url(#hand-ink)" />
+      
+      <circle cx="438" cy="427" r="17" fill="#3b8c47" stroke="#2a5e32" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="438" y="434" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">1</text>
+      
+      <text x="318" y="481" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="700" fill="#261c14">新鮮貝果出爐了！</text>
+    </g>
+
+    
+    <g id="size-card-2">
+      <rect x="489" y="406" width="278" height="124" rx="16" fill="#fffdf8" filter="url(#crayon-fill)" />
+      <rect x="486" y="403" width="278" height="124" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+      
+      <circle cx="738" cy="427" r="17" fill="#d9b16e" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="738" y="434" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#3b2c20">2</text>
+      
+      <text x="618" y="476" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="600" fill="#261c14">新鮮貝果出爐了！</text>
+    </g>
+
+    
+    <g id="size-card-3">
+      <rect x="789" y="406" width="278" height="124" rx="16" fill="#fdf5f5" filter="url(#crayon-fill)" />
+      <rect x="786" y="403" width="278" height="124" rx="16" fill="none" stroke="#db7272" stroke-width="4.2" filter="url(#hand-ink)" />
+      
+      <circle cx="1038" cy="427" r="17" fill="#db7272" stroke="#8f3c3c" stroke-width="2.5" filter="url(#hand-ink)" />
+      <text x="1038" y="434" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="800" fill="#ffffff">3</text>
+      
+      <text x="918" y="473" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="9.5" font-weight="500" fill="#3a2d22">新鮮貝果出爐了！</text>
+    </g>
+  </g>
+
+  
+  <g id="footer-takeaway">
+    <rect x="189" y="553" width="878" height="50" rx="16" fill="#e9f2df" filter="url(#crayon-fill)" />
+    <rect x="186" y="550" width="878" height="50" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+    <text x="625" y="583" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="700" fill="#2d3b24">越好讀，程式越好用（可用性 usability）</text>
+  </g>
+</svg>

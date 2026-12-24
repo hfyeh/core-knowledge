@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="公開資訊和私密資訊圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="4" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="displacedFill" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="19" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0.06 0" in="grain" result="softGrain" />
+      <feComposite in="softGrain" in2="displacedFill" operator="atop" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+      font-weight: 700;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+      font-weight: 700;
+    }
+    .body-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      fill: #4a3b2f;
+      font-weight: 600;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <text x="550" y="42" text-anchor="middle" font-size="28" class="title-text">公開資訊和私密資訊</text>
+
+  
+  
+  
+  <g id="public-section">
+    
+    <rect x="42" y="88" width="490" height="430" rx="24" fill="#d9eed5" filter="url(#crayon-fill)" />
+    
+    <rect x="38" y="84" width="490" height="430" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4.2" filter="url(#hand-ink)" />
+
+    
+    <rect x="116" y="60" width="336" height="48" rx="24" fill="#eef8ec" filter="url(#crayon-fill)" />
+    <rect x="114" y="58" width="336" height="48" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+
+    
+    <g id="globe-icon">
+      <circle cx="153" cy="82" r="16" fill="#7cb9dc" filter="url(#crayon-fill)" />
+      <path d="M143 74 C147 71, 152 74, 151 79 C150 83, 145 84, 143 80 Z" fill="#84c278" filter="url(#crayon-fill)" />
+      <path d="M156 76 C161 75, 165 80, 162 86 C159 90, 154 88, 155 83 Z" fill="#84c278" filter="url(#crayon-fill)" />
+      <circle cx="152" cy="82" r="16" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <ellipse cx="152" cy="82" rx="7.5" ry="16" fill="none" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+      <line x1="136" y1="82" x2="168" y2="82" stroke="#4a3b2f" stroke-width="2.2" />
+    </g>
+
+    
+    <text x="298" y="90" text-anchor="middle" font-size="24" class="title-text">公開（public）</text>
+
+    
+    <g id="bakery-website">
+      <rect x="61" y="128" width="292" height="292" rx="14" fill="#fffdf7" filter="url(#crayon-fill)" />
+      
+      <path d="M61 142 Q61 128 75 128 L339 128 Q353 128 353 142 L353 158 L61 158 Z" fill="#eadfc9" filter="url(#crayon-fill)" />
+      <rect x="58" y="126" width="292" height="292" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+      <line x1="58" y1="158" x2="350" y2="158" stroke="#4a3b2f" stroke-width="3" />
+      
+      <line x1="74" y1="142" x2="96" y2="142" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <rect x="112" y="135" width="220" height="14" rx="7" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+
+      
+      <rect x="74" y="170" width="264" height="40" rx="10" fill="#f7e2be" filter="url(#crayon-fill)" />
+      <rect x="72" y="168" width="264" height="40" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="204" y="196" text-anchor="middle" font-size="21" class="title-text">林家烘焙坊</text>
+
+      
+      <g id="pastry-bagel">
+        <rect x="74" y="222" width="82" height="140" rx="10" fill="#fdf6e7" filter="url(#crayon-fill)" />
+        <rect x="72" y="220" width="82" height="140" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+        
+        <circle cx="114" cy="262" r="23" fill="#dfa156" filter="url(#crayon-fill)" />
+        <circle cx="113" cy="261" r="23" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+        <circle cx="113" cy="261" r="7.5" fill="#fdf6e7" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-ink)" />
+        <line x1="101" y1="248" x2="105" y2="250" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="122" y1="249" x2="125" y2="252" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="102" y1="272" x2="106" y2="270" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="120" y1="272" x2="124" y2="270" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+        
+        <text x="113" y="314" text-anchor="middle" font-size="18" class="label-text">貝果</text>
+        <rect x="82" y="325" width="64" height="26" rx="8" fill="#e4f2df" filter="url(#crayon-fill)" />
+        <rect x="81" y="324" width="64" height="26" rx="8" fill="none" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+        <text x="113" y="343" text-anchor="middle" font-size="16" class="label-text">40 元</text>
+      </g>
+
+      
+      <g id="pastry-cookie">
+        <rect x="165" y="222" width="82" height="140" rx="10" fill="#fdf6e7" filter="url(#crayon-fill)" />
+        <rect x="163" y="220" width="82" height="140" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+        
+        <circle cx="205" cy="262" r="22" fill="#d79850" filter="url(#crayon-fill)" />
+        <circle cx="204" cy="261" r="22" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+        <rect x="195" y="250" width="5" height="5" rx="1.5" fill="#4a3b2f" />
+        <rect x="209" y="252" width="5" height="5" rx="1.5" fill="#4a3b2f" />
+        <rect x="197" y="266" width="5" height="5" rx="1.5" fill="#4a3b2f" />
+        <rect x="210" y="267" width="5" height="5" rx="1.5" fill="#4a3b2f" />
+        
+        <text x="204" y="314" text-anchor="middle" font-size="18" class="label-text">餅乾</text>
+        <rect x="173" y="325" width="64" height="26" rx="8" fill="#e4f2df" filter="url(#crayon-fill)" />
+        <rect x="172" y="324" width="64" height="26" rx="8" fill="none" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+        <text x="204" y="343" text-anchor="middle" font-size="16" class="label-text">30 元</text>
+      </g>
+
+      
+      <g id="pastry-shortbread">
+        <rect x="256" y="222" width="82" height="140" rx="10" fill="#fdf6e7" filter="url(#crayon-fill)" />
+        <rect x="254" y="220" width="82" height="140" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+        
+        <rect x="275" y="242" width="44" height="38" rx="8" fill="#ebc06d" filter="url(#crayon-fill)" />
+        <rect x="273" y="241" width="44" height="38" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+        <line x1="286" y1="254" x2="286" y2="258" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="304" y1="254" x2="304" y2="258" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="286" y1="264" x2="286" y2="268" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="304" y1="264" x2="304" y2="268" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+        
+        <text x="295" y="314" text-anchor="middle" font-size="18" class="label-text">小酥餅</text>
+        <rect x="264" y="325" width="64" height="26" rx="8" fill="#e4f2df" filter="url(#crayon-fill)" />
+        <rect x="263" y="324" width="64" height="26" rx="8" fill="none" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+        <text x="295" y="343" text-anchor="middle" font-size="16" class="label-text">35 元</text>
+      </g>
+
+      
+      <rect x="74" y="372" width="264" height="34" rx="8" fill="#eef5e8" filter="url(#crayon-fill)" />
+      <rect x="72" y="370" width="264" height="34" rx="8" fill="none" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)" />
+      <text x="204" y="393" text-anchor="middle" font-size="15" class="body-text">營業時間 9:00–18:00</text>
+    </g>
+
+    
+    <g id="public-cards">
+      
+      <rect x="370" y="132" width="142" height="54" rx="12" fill="#f7fcf5" filter="url(#crayon-fill)" />
+      <rect x="368" y="130" width="142" height="54" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="439" y="164" text-anchor="middle" font-size="20" class="label-text">商品</text>
+
+      
+      <rect x="370" y="204" width="142" height="54" rx="12" fill="#f7fcf5" filter="url(#crayon-fill)" />
+      <rect x="368" y="202" width="142" height="54" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="439" y="236" text-anchor="middle" font-size="20" class="label-text">價格</text>
+
+      
+      <rect x="370" y="276" width="142" height="54" rx="12" fill="#f7fcf5" filter="url(#crayon-fill)" />
+      <rect x="368" y="274" width="142" height="54" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="439" y="308" text-anchor="middle" font-size="20" class="label-text">營業時間</text>
+
+      
+      <rect x="370" y="348" width="142" height="54" rx="12" fill="#f7fcf5" filter="url(#crayon-fill)" />
+      <rect x="368" y="346" width="142" height="54" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="439" y="380" text-anchor="middle" font-size="20" class="label-text">店名</text>
+    </g>
+
+    
+    <g id="character-click">
+      
+      <path d="M96 472 Q76 456 82 444" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <path d="M100 468 C100 454, 144 452, 152 466 L154 498 L142 498 L142 484 L114 484 L114 498 L102 498 Z" fill="#faf4e8" filter="url(#crayon-fill)" />
+      <path d="M108 458 C122 454, 136 456, 140 468 C132 476, 114 476, 108 468 Z" fill="#a8683c" filter="url(#crayon-fill)" />
+      <path d="M100 468 C100 454, 144 452, 152 466 L154 498 L142 498 L142 484 L114 484 L114 498 L102 498 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <ellipse cx="160" cy="452" rx="19" ry="16" fill="#faf4e8" filter="url(#crayon-fill)" />
+      <path d="M148 438 C158 434, 172 438, 176 448 C168 450, 156 448, 148 438 Z" fill="#a8683c" filter="url(#crayon-fill)" />
+      <ellipse cx="159" cy="451" rx="19" ry="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      
+      <path d="M145 442 C136 446, 136 462, 144 464 C149 462, 150 450, 145 442 Z" fill="#a8683c" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <circle cx="165" cy="448" r="2.6" fill="#4a3b2f" />
+      <ellipse cx="176" cy="453" rx="3.5" ry="2.6" fill="#4a3b2f" />
+      <path d="M167 458 Q172 462 176 458" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      
+      <path d="M143 464 Q156 470 166 463" fill="none" stroke="#d94e4e" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M143 464 Q156 470 166 463" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" filter="url(#hand-ink)" />
+      <circle cx="161" cy="471" r="3.5" fill="#e8be54" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <rect x="200" y="454" width="144" height="34" rx="10" fill="#f7fcf5" filter="url(#crayon-fill)" />
+      <rect x="198" y="452" width="144" height="34" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-ink)" />
+      <text x="270" y="475" text-anchor="middle" font-size="16" class="label-text">喀噠（Click）</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="private-section">
+    
+    <rect x="574" y="88" width="490" height="430" rx="24" fill="#f7d7d4" filter="url(#crayon-fill)" />
+    
+    <rect x="570" y="84" width="490" height="430" rx="24" fill="none" stroke="#4a3b2f" stroke-width="4.2" filter="url(#hand-ink)" />
+
+    
+    <rect x="648" y="60" width="336" height="48" rx="24" fill="#fdf2f1" filter="url(#crayon-fill)" />
+    <rect x="646" y="58" width="336" height="48" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" />
+
+    
+    <g id="lock-icon">
+      
+      <path d="M678 78 L678 70 C678 63, 692 63, 692 70 L692 78" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <rect x="673" y="78" width="26" height="21" rx="5" fill="#ecc155" filter="url(#crayon-fill)" />
+      <rect x="672" y="77" width="26" height="21" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <circle cx="685" cy="85" r="2.6" fill="#4a3b2f" />
+      <line x1="685" y1="86" x2="685" y2="92" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+
+    
+    <text x="832" y="90" text-anchor="middle" font-size="24" class="title-text">私密（private）</text>
+
+    
+    <g id="login-screen">
+      <rect x="594" y="132" width="276" height="196" rx="14" fill="#fffdf7" filter="url(#crayon-fill)" />
+      <path d="M594 146 Q594 132 608 132 L856 132 Q870 132 870 146 L870 164 L594 164 Z" fill="#f0dada" filter="url(#crayon-fill)" />
+      <rect x="592" y="130" width="276" height="196" rx="14" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#hand-ink)" />
+      <line x1="592" y1="164" x2="868" y2="164" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <circle cx="680" cy="145" r="4.5" fill="none" stroke="#4a3b2f" stroke-width="2.2" />
+      <path d="M672 156 C673 151, 687 151, 688 156" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <text x="742" y="154" text-anchor="middle" font-size="17" class="label-text">會員登入</text>
+
+      
+      <rect x="614" y="186" width="236" height="56" rx="10" fill="#fdf3f2" filter="url(#crayon-fill)" />
+      <rect x="612" y="184" width="236" height="56" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="730" y="220" text-anchor="middle" font-size="21" class="title-text">密碼：●●●●●●</text>
+
+      
+      <rect x="680" y="260" width="104" height="42" rx="11" fill="#e68982" filter="url(#crayon-fill)" />
+      <rect x="678" y="258" width="104" height="42" rx="11" fill="none" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="730" y="286" text-anchor="middle" font-size="19" class="label-text">登入</text>
+    </g>
+
+    
+    <g id="private-cards">
+      
+      <rect x="888" y="132" width="154" height="58" rx="12" fill="#fdf7f7" filter="url(#crayon-fill)" />
+      <rect x="886" y="130" width="154" height="58" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="963" y="166" text-anchor="middle" font-size="20" class="label-text">密碼</text>
+
+      
+      <rect x="888" y="210" width="154" height="58" rx="12" fill="#fdf7f7" filter="url(#crayon-fill)" />
+      <rect x="886" y="208" width="154" height="58" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="963" y="244" text-anchor="middle" font-size="20" class="label-text">家裡地址</text>
+
+      
+      <rect x="888" y="288" width="154" height="58" rx="12" fill="#fdf7f7" filter="url(#crayon-fill)" />
+      <rect x="886" y="286" width="154" height="58" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="963" y="322" text-anchor="middle" font-size="20" class="label-text">信用卡號碼</text>
+
+      
+      <rect x="888" y="366" width="154" height="58" rx="12" fill="#fdf7f7" filter="url(#crayon-fill)" />
+      <rect x="886" y="364" width="154" height="58" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-ink)" />
+      <text x="963" y="400" text-anchor="middle" font-size="20" class="label-text">電話號碼</text>
+    </g>
+
+    
+    <g id="character-lin">
+      
+      <path d="M628 456 C628 434, 684 434, 684 456 L688 506 L624 506 Z" fill="#78b2d6" filter="url(#crayon-fill)" />
+      <path d="M628 456 C628 434, 684 434, 684 456 L688 506 L624 506 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M628 452 Q612 474 618 494" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" filter="url(#hand-ink)" />
+      
+      <path d="M684 452 Q704 442 708 424" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linecap="round" filter="url(#hand-ink)" />
+      <ellipse cx="710" cy="416" rx="8" ry="10" fill="#f5cfa8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      
+      <rect x="650" y="424" width="12" height="14" rx="4" fill="#f5cfa8" />
+      
+      <ellipse cx="656" cy="402" rx="24" ry="23" fill="#f5cfa8" filter="url(#crayon-fill)" />
+      <ellipse cx="656" cy="402" rx="24" ry="23" fill="none" stroke="#4a3b2f" stroke-width="3.4" filter="url(#hand-ink)" />
+      
+      <path d="M632 398 C630 374, 682 374, 680 398 C676 388, 666 386, 658 391 C650 386, 638 388, 632 398 Z" fill="#2b221c" filter="url(#crayon-fill)" />
+      <path d="M632 398 C630 374, 682 374, 680 398 C676 388, 666 386, 658 391 C650 386, 638 388, 632 398 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-ink)" />
+      
+      <path d="M643 394 Q648 391 652 394" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M660 394 Q664 391 669 394" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="648" cy="402" r="2.8" fill="#4a3b2f" />
+      <circle cx="664" cy="402" r="2.8" fill="#4a3b2f" />
+      <path d="M650 413 Q656 417 662 413" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+
+      
+      <rect x="734" y="454" width="124" height="34" rx="10" fill="#fdf7f7" filter="url(#crayon-fill)" />
+      <rect x="732" y="452" width="124" height="34" rx="10" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-ink)" />
+      <text x="794" y="475" text-anchor="middle" font-size="16" class="label-text">林（Lin）</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="reflection-prompt">
+    <rect x="217" y="536" width="670" height="48" rx="16" fill="#fff8e6" filter="url(#crayon-fill)" />
+    <rect x="215" y="534" width="670" height="48" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-ink)" />
+    <text x="550" y="566" text-anchor="middle" font-size="22" class="title-text">想一想：這個資訊給所有人看，安全嗎？</text>
+  </g>
+</svg>

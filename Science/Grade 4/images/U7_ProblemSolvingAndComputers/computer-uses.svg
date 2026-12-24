@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="電腦是有很多用途的系統圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="handDrawnLine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="11" result="lineNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="lineNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolorFill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="27" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paperGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0.35 0 0 0 0.72
+        0 0.30 0 0 0.66
+        0 0 0.22 0 0.56
+        0 0 0 0.08 0" in="grain" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" filter="url(#paperGrain)" opacity="0.55" />
+
+  
+  <g id="main-title">
+    <rect x="332" y="16" width="436" height="44" rx="20" fill="#f5e3b8" filter="url(#watercolorFill)" />
+    <rect x="330" y="14" width="440" height="46" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#handDrawnLine)" />
+    <text x="550" y="45" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="25" font-weight="700" fill="#4a3b2f" letter-spacing="1">電腦是有很多用途的系統</text>
+  </g>
+
+  
+  <g id="connectors" filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round">
+    
+    <path d="M 314 220 Q 375 245 432 278" stroke-dasharray="10 7" />
+    
+    <path d="M 308 395 Q 368 388 430 375" stroke-dasharray="10 7" />
+    
+    <path d="M 550 226 L 550 242" stroke-dasharray="8 6" />
+    
+    <path d="M 786 220 Q 725 245 660 278" stroke-dasharray="10 7" />
+    
+    <path d="M 792 395 Q 730 388 666 375" stroke-dasharray="10 7" />
+  </g>
+
+  
+  <g id="center-computer-system">
+    
+    <g id="character-lin">
+      
+      <g filter="url(#watercolorFill)">
+        
+        <path d="M 347 386 Q 345 362 375 362 Q 405 362 403 386 L 406 436 L 344 436 Z" fill="#9bc491" />
+        
+        <path d="M 398 370 Q 418 364 426 355 Q 430 362 423 368 Q 412 378 399 382 Z" fill="#f3c6a5" />
+        
+        <path d="M 348 372 Q 338 390 342 406 Q 348 408 351 398 L 354 380 Z" fill="#f3c6a5" />
+        
+        <circle cx="375" cy="336" r="24" fill="#f3c6a5" />
+        
+        <path d="M 350 334 Q 349 308 375 307 Q 402 308 400 334 Q 394 321 384 323 Q 376 318 366 324 Q 357 321 350 334 Z" fill="#2f2723" />
+      </g>
+      
+      <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="375" cy="336" r="24" />
+        <path d="M 350 334 Q 349 308 375 307 Q 402 308 400 334 Q 394 321 384 323 Q 376 318 366 324 Q 357 321 350 334 Z" />
+        <path d="M 347 386 Q 345 362 375 362 Q 405 362 403 386 L 406 436 L 344 436 Z" />
+        <path d="M 398 370 Q 418 364 426 355 Q 430 362 423 368 Q 412 378 399 382" />
+        <path d="M 348 372 Q 338 390 342 406" />
+        
+        <circle cx="367" cy="336" r="1.8" fill="#4a3b2f" />
+        <circle cx="384" cy="336" r="1.8" fill="#4a3b2f" />
+        <path d="M 369 346 Q 375 352 382 346" />
+      </g>
+    </g>
+
+    
+    <g id="character-click">
+      
+      <g filter="url(#watercolorFill)">
+        
+        <path d="M 696 394 Q 696 376 718 376 Q 742 376 745 402 L 748 436 L 693 436 Z" fill="#b97a45" />
+        <path d="M 697 386 Q 708 386 712 406 L 710 436 L 693 436 Z" fill="#fffdf8" />
+        
+        <path d="M 744 414 Q 758 404 761 394" stroke="#b97a45" stroke-width="7" stroke-linecap="round" fill="none" />
+        
+        <path d="M 697 378 Q 714 384 731 378 L 732 386 Q 714 392 696 386 Z" fill="#d94e43" />
+        
+        <circle cx="714" cy="358" r="20" fill="#b97a45" />
+        <ellipse cx="705" cy="364" rx="11" ry="9" fill="#fffdf8" />
+        
+        <path d="M 726 346 Q 740 352 737 372 Q 729 374 725 360 Z" fill="#8c5429" />
+      </g>
+      
+      <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 696 394 Q 696 376 718 376 Q 742 376 745 402 L 748 436 L 693 436 Z" />
+        <path d="M 744 414 Q 758 404 761 394" />
+        <path d="M 697 378 Q 714 384 731 378 L 732 386 Q 714 392 696 386 Z" />
+        <circle cx="714" cy="358" r="20" />
+        <path d="M 726 346 Q 740 352 737 372 Q 729 374 725 360 Z" />
+        
+        <circle cx="706" cy="354" r="1.8" fill="#4a3b2f" />
+        <circle cx="718" cy="354" r="1.8" fill="#4a3b2f" />
+        <ellipse cx="699" cy="362" rx="3" ry="2.2" fill="#4a3b2f" />
+        <path d="M 699 365 Q 703 370 708 367" />
+      </g>
+    </g>
+
+    
+    <g id="desktop-hardware">
+      
+      <g filter="url(#watercolorFill)">
+        
+        <rect x="436" y="284" width="58" height="124" rx="7" fill="#cfdbe3" />
+        
+        <rect x="506" y="274" width="148" height="104" rx="9" fill="#dde7ed" />
+        
+        <rect x="516" y="284" width="128" height="82" rx="4" fill="#eef7fb" />
+        
+        <rect x="526" y="294" width="46" height="32" rx="3" fill="#f7d996" />
+        <rect x="582" y="294" width="52" height="22" rx="3" fill="#b7d9e8" />
+        <rect x="582" y="324" width="52" height="30" rx="3" fill="#c6deb8" />
+        
+        <rect x="569" y="378" width="22" height="22" fill="#bfc9d1" />
+        <rect x="546" y="398" width="68" height="9" rx="4" fill="#cfdbe3" />
+        
+        <polygon points="502,415 620,415 628,440 494,440" fill="#e8e2d5" />
+        
+        <rect x="640" y="415" width="26" height="26" rx="12" fill="#e8e2d5" />
+      </g>
+
+      
+      <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        
+        <rect x="435" y="283" width="58" height="125" rx="7" />
+        <line x1="446" y1="301" x2="482" y2="301" stroke-width="2.5" />
+        <line x1="446" y1="312" x2="482" y2="312" stroke-width="2.5" />
+        <circle cx="464" cy="382" r="5" stroke-width="2.5" />
+
+        
+        <rect x="505" y="273" width="149" height="105" rx="9" />
+        <rect x="515" y="283" width="129" height="83" rx="4" stroke-width="2.5" />
+        
+        <rect x="526" y="294" width="46" height="32" rx="3" stroke-width="2" />
+        <rect x="582" y="294" width="52" height="22" rx="3" stroke-width="2" />
+        <rect x="582" y="324" width="52" height="30" rx="3" stroke-width="2" />
+        <path d="M 569 378 L 569 398 M 591 378 L 591 398" />
+        <rect x="545" y="398" width="70" height="9" rx="4" />
+
+        
+        <polygon points="501,415 621,415 629,441 493,441" />
+        <line x1="507" y1="423" x2="615" y2="423" stroke-width="2" />
+        <line x1="504" y1="432" x2="618" y2="432" stroke-width="2" />
+
+        
+        <rect x="640" y="415" width="26" height="26" rx="12" />
+        <line x1="653" y1="418" x2="653" y2="426" stroke-width="2.5" />
+        <path d="M 653 414 Q 654 402 636 402" stroke-width="2.2" />
+      </g>
+
+      
+      <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round">
+        
+        <line x1="464" y1="268" x2="464" y2="281" />
+        
+        <line x1="580" y1="262" x2="580" y2="271" />
+        
+        <line x1="498" y1="455" x2="516" y2="443" />
+        
+        <line x1="658" y1="454" x2="655" y2="443" />
+      </g>
+    </g>
+
+    
+    
+    <g id="label-tower">
+      <rect x="433" y="241" width="62" height="27" rx="13" fill="#fffaf0" />
+      <rect x="433" y="241" width="62" height="27" rx="13" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+      <text x="464" y="260" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">主機</text>
+    </g>
+
+    
+    <g id="label-monitor">
+      <rect x="549" y="235" width="62" height="27" rx="13" fill="#fffaf0" />
+      <rect x="549" y="235" width="62" height="27" rx="13" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+      <text x="580" y="254" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">螢幕</text>
+    </g>
+
+    
+    <g id="label-keyboard">
+      <rect x="439" y="451" width="62" height="27" rx="13" fill="#fffaf0" />
+      <rect x="439" y="451" width="62" height="27" rx="13" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+      <text x="470" y="470" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">鍵盤</text>
+    </g>
+
+    
+    <g id="label-mouse">
+      <rect x="633" y="451" width="62" height="27" rx="13" fill="#fffaf0" />
+      <rect x="633" y="451" width="62" height="27" rx="13" fill="none" stroke="#4a3b2f" stroke-width="2.5" filter="url(#handDrawnLine)" />
+      <text x="664" y="470" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="16" font-weight="700" fill="#4a3b2f">滑鼠</text>
+    </g>
+
+    
+    <g id="label-computer-system">
+      <rect x="488" y="486" width="144" height="36" rx="17" fill="#f5dda0" filter="url(#watercolorFill)" />
+      <rect x="487" y="485" width="146" height="37" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+      <text x="560" y="510" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">電腦系統</text>
+    </g>
+  </g>
+
+  
+  <g id="bubble-gaming">
+    
+    <circle cx="235" cy="185" r="82" fill="#f9ebd2" filter="url(#watercolorFill)" />
+    <circle cx="235" cy="185" r="82" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#handDrawnLine)" />
+
+    
+    <g filter="url(#watercolorFill)">
+      
+      <rect x="193" y="123" width="84" height="54" rx="6" fill="#e4f2f7" />
+      
+      <rect x="242" y="156" width="24" height="14" fill="#9bc491" />
+      
+      <circle cx="222" cy="138" r="5.5" fill="#f29f67" />
+      <rect x="217" y="144" width="10" height="12" rx="3" fill="#e76f51" />
+      
+      <path d="M 197 192 Q 197 183 212 183 L 258 183 Q 273 183 273 192 L 276 208 Q 276 215 267 214 Q 261 213 257 204 L 213 204 Q 209 213 203 214 Q 194 215 194 208 Z" fill="#f4b97f" />
+    </g>
+
+    
+    <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="193" y="123" width="84" height="54" rx="6" />
+      <line x1="201" y1="170" x2="269" y2="170" stroke-width="2.2" />
+      <rect x="242" y="156" width="24" height="14" stroke-width="2.2" />
+      
+      <circle cx="222" cy="138" r="5.5" stroke-width="2.2" />
+      <rect x="217" y="144" width="10" height="12" rx="3" stroke-width="2.2" />
+      <path d="M 217 147 L 210 142 M 227 147 L 234 142" stroke-width="2.2" />
+      
+      <path d="M 197 192 Q 197 183 212 183 L 258 183 Q 273 183 273 192 L 276 208 Q 276 215 267 214 Q 261 213 257 204 L 213 204 Q 209 213 203 214 Q 194 215 194 208 Z" />
+      
+      <path d="M 211 190 L 211 200 M 206 195 L 216 195" stroke-width="2.5" />
+      
+      <circle cx="255" cy="192" r="2.2" fill="#4a3b2f" />
+      <circle cx="262" cy="197" r="2.2" fill="#4a3b2f" />
+    </g>
+
+    
+    <rect x="187" y="223" width="96" height="31" rx="15" fill="#fffaf0" />
+    <rect x="187" y="223" width="96" height="31" rx="15" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#handDrawnLine)" />
+    <text x="235" y="245" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">玩遊戲</text>
+  </g>
+
+  
+  <g id="bubble-report">
+    
+    <circle cx="225" cy="405" r="82" fill="#ebf3e8" filter="url(#watercolorFill)" />
+    <circle cx="225" cy="405" r="82" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#handDrawnLine)" />
+
+    
+    <g filter="url(#watercolorFill)">
+      
+      <polygon points="186,343 236,343 250,357 250,429 186,429" fill="#fffdf7" />
+      
+      <polygon points="236,343 236,357 250,357" fill="#dce5d8" />
+      
+      <rect x="196" y="362" width="22" height="18" rx="2" fill="#a8d1e7" />
+      
+      <polygon points="232,414 264,376 272,383 240,421" fill="#f4b961" />
+      <polygon points="264,376 269,370 277,377 272,383" fill="#e8948a" />
+      <polygon points="232,414 240,421 229,426" fill="#f3d6b3" />
+    </g>
+
+    
+    <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="186,343 236,343 250,357 250,429 186,429" />
+      <polyline points="236,343 236,357 250,357" stroke-width="2.4" />
+      <rect x="196" y="362" width="22" height="18" rx="2" stroke-width="2.2" />
+      
+      <line x1="224" y1="366" x2="241" y2="366" stroke-width="2.2" />
+      <line x1="224" y1="375" x2="241" y2="375" stroke-width="2.2" />
+      <line x1="196" y1="391" x2="239" y2="391" stroke-width="2.2" />
+      <line x1="196" y1="402" x2="229" y2="402" stroke-width="2.2" />
+      <line x1="196" y1="413" x2="222" y2="413" stroke-width="2.2" />
+      
+      <polygon points="232,414 264,376 272,383 240,421" />
+      <polygon points="264,376 269,370 277,377 272,383" />
+      <polygon points="232,414 240,421 229,426" />
+      <circle cx="230" cy="425" r="1.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <rect x="177" y="443" width="96" height="31" rx="15" fill="#fffaf0" />
+    <rect x="177" y="443" width="96" height="31" rx="15" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#handDrawnLine)" />
+    <text x="225" y="465" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">寫報告</text>
+  </g>
+
+  
+  <g id="bubble-research">
+    
+    <circle cx="550" cy="146" r="78" fill="#e8f2f7" filter="url(#watercolorFill)" />
+    <circle cx="550" cy="146" r="78" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#handDrawnLine)" />
+
+    
+    <g filter="url(#watercolorFill)">
+      
+      <circle cx="536" cy="128" r="29" fill="#89c4e1" />
+      
+      <path d="M 518 116 Q 528 110 535 119 Q 533 130 522 133 Q 514 127 518 116 Z" fill="#90be6d" />
+      <path d="M 540 124 Q 553 121 558 133 Q 552 146 541 143 Q 536 134 540 124 Z" fill="#90be6d" />
+      
+      <circle cx="562" cy="136" r="18" fill="#ffffff" opacity="0.65" />
+      <path d="M 575 149 L 592 166" stroke="#e08e55" stroke-width="8" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      
+      <circle cx="536" cy="128" r="29" />
+      <path d="M 518 116 Q 528 110 535 119 Q 533 130 522 133 Q 514 127 518 116 Z" stroke-width="2" />
+      <path d="M 540 124 Q 553 121 558 133 Q 552 146 541 143 Q 536 134 540 124 Z" stroke-width="2" />
+      
+      <path d="M 516 156 Q 536 168 556 156" stroke-width="2.5" />
+      <line x1="536" y1="162" x2="536" y2="171" stroke-width="2.8" />
+      <line x1="522" y1="171" x2="550" y2="171" stroke-width="3" />
+      
+      <circle cx="562" cy="136" r="18" stroke-width="3.2" />
+      <line x1="575" y1="149" x2="592" y2="166" stroke-width="5.5" />
+    </g>
+
+    
+    <rect x="502" y="182" width="96" height="31" rx="15" fill="#fffaf0" />
+    <rect x="502" y="182" width="96" height="31" rx="15" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#handDrawnLine)" />
+    <text x="550" y="204" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">查資料</text>
+  </g>
+
+  
+  <g id="bubble-video-chat">
+    
+    <circle cx="865" cy="185" r="82" fill="#f7e9ec" filter="url(#watercolorFill)" />
+    <circle cx="865" cy="185" r="82" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#handDrawnLine)" />
+
+    
+    <g filter="url(#watercolorFill)">
+      
+      <rect x="814" y="128" width="102" height="76" rx="8" fill="#fffdf8" />
+      
+      <rect x="820" y="135" width="43" height="62" rx="4" fill="#dceef7" />
+      
+      <rect x="867" y="135" width="43" height="62" rx="4" fill="#faecc8" />
+
+      
+      <circle cx="841" cy="161" r="12" fill="#f5c9a8" />
+      <path d="M 829 159 Q 830 146 841 146 Q 853 146 853 159 Q 846 153 841 155 Q 835 153 829 159 Z" fill="#4a362b" />
+      <circle cx="854" cy="150" r="5" fill="#4a362b" />
+      <path d="M 829 197 Q 829 178 841 178 Q 853 178 853 197 Z" fill="#eb8a82" />
+      
+      <ellipse cx="826" cy="173" rx="4.5" ry="6" fill="#f5c9a8" />
+
+      
+      <circle cx="888" cy="161" r="12" fill="#d99f77" />
+      <path d="M 876 158 Q 876 145 888 145 Q 901 145 900 158 Q 893 152 888 153 Q 882 152 876 158 Z" fill="#2c2420" />
+      <path d="M 876 197 Q 876 178 888 178 Q 900 178 900 197 Z" fill="#79b4a9" />
+      
+      <ellipse cx="903" cy="173" rx="4.5" ry="6" fill="#d99f77" />
+    </g>
+
+    
+    <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="814" y="128" width="102" height="76" rx="8" stroke-width="3" />
+      <rect x="820" y="135" width="43" height="62" rx="4" stroke-width="2.2" />
+      <rect x="867" y="135" width="43" height="62" rx="4" stroke-width="2.2" />
+
+      
+      <circle cx="841" cy="161" r="12" stroke-width="2.2" />
+      <path d="M 829 159 Q 830 146 841 146 Q 853 146 853 159" stroke-width="2.2" />
+      <circle cx="854" cy="150" r="5" stroke-width="2" />
+      <path d="M 830 196 Q 830 178 841 178 Q 852 178 852 196" stroke-width="2.2" />
+      
+      <ellipse cx="826" cy="173" rx="4.2" ry="5.5" stroke-width="2" />
+      <path d="M 821 164 Q 824 160 828 162" stroke-width="1.8" />
+      
+      <circle cx="837" cy="160" r="1.3" fill="#4a3b2f" />
+      <circle cx="845" cy="160" r="1.3" fill="#4a3b2f" />
+      <path d="M 838 166 Q 841 169 844 166" stroke-width="1.8" />
+
+      
+      <circle cx="888" cy="161" r="12" stroke-width="2.2" />
+      <path d="M 876 158 Q 876 145 888 145 Q 901 145 900 158" stroke-width="2.2" />
+      <path d="M 877 196 Q 877 178 888 178 Q 899 178 899 196" stroke-width="2.2" />
+      
+      <ellipse cx="903" cy="173" rx="4.2" ry="5.5" stroke-width="2" />
+      <path d="M 900 162 Q 904 160 907 164" stroke-width="1.8" />
+      
+      <circle cx="884" cy="160" r="1.3" fill="#4a3b2f" />
+      <circle cx="892" cy="160" r="1.3" fill="#4a3b2f" />
+      <path d="M 885 166 Q 888 169 891 166" stroke-width="1.8" />
+    </g>
+
+    
+    <rect x="809" y="223" width="112" height="31" rx="15" fill="#fffaf0" />
+    <rect x="809" y="223" width="112" height="31" rx="15" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#handDrawnLine)" />
+    <text x="865" y="245" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">視訊聊天</text>
+  </g>
+
+  
+  <g id="bubble-online-bakery">
+    
+    <circle cx="875" cy="405" r="82" fill="#f9eedb" filter="url(#watercolorFill)" />
+    <circle cx="875" cy="405" r="82" fill="none" stroke="#4a3b2f" stroke-width="3.8" filter="url(#handDrawnLine)" />
+
+    
+    <g filter="url(#watercolorFill)">
+      
+      <rect x="822" y="346" width="106" height="78" rx="8" fill="#fffdf8" />
+      
+      <path d="M 824 354 Q 824 348 830 348 L 920 348 Q 926 348 926 354 L 926 364 L 824 364 Z" fill="#e8946b" />
+      
+      <circle cx="853" cy="393" r="18" fill="#d9944a" />
+      <circle cx="853" cy="393" r="6" fill="#fffdf8" />
+      
+      <polygon points="883,383 916,383 912,402 887,402" fill="#a8d5ba" />
+    </g>
+
+    
+    <g filter="url(#handDrawnLine)" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="822" y="346" width="106" height="78" rx="8" stroke-width="3" />
+      <line x1="823" y1="364" x2="927" y2="364" stroke-width="2.4" />
+      
+      <circle cx="853" cy="393" r="18" />
+      <circle cx="853" cy="393" r="6" />
+      <line x1="846" y1="382" x2="849" y2="384" stroke-width="2" />
+      <line x1="860" y1="384" x2="862" y2="387" stroke-width="2" />
+      <line x1="844" y1="397" x2="846" y2="400" stroke-width="2" />
+      <line x1="859" y1="401" x2="862" y2="399" stroke-width="2" />
+      
+      <polyline points="877,377 882,377 887,402 912,402 916,383 884,383" stroke-width="2.6" />
+      <line x1="886" y1="408" x2="913" y2="408" stroke-width="2.4" />
+      <circle cx="890" cy="414" r="3" fill="#4a3b2f" />
+      <circle cx="909" cy="414" r="3" fill="#4a3b2f" />
+    </g>
+
+    
+    <rect x="811" y="443" width="128" height="31" rx="15" fill="#fffaf0" />
+    <rect x="811" y="443" width="128" height="31" rx="15" fill="none" stroke="#4a3b2f" stroke-width="2.8" filter="url(#handDrawnLine)" />
+    <text x="875" y="465" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">網路烘焙坊</text>
+  </g>
+
+  
+  <g id="bottom-takeaway">
+    <rect x="336" y="540" width="428" height="42" rx="20" fill="#f3e2be" filter="url(#watercolorFill)" />
+    <rect x="335" y="539" width="430" height="44" rx="21" fill="none" stroke="#4a3b2f" stroke-width="3.2" filter="url(#handDrawnLine)" />
+    <text x="550" y="568" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" font-size="22" font-weight="700" fill="#4a3b2f" letter-spacing="1">同一個系統，可以有很多用途</text>
+  </g>
+</svg>

@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise" />
+      <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0.56  0.33 0.33 0.33 0 0.50  0.33 0.33 0.33 0 0.40  0 0 0 0.13 0" in="noise" result="coloredNoise" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="14" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="23" result="wcNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wcNoise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 27px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .card-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 27px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .section-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        fill: #6b5644;
+      }
+      .item-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .author-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .badge-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .sign-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .small-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .mini-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="600" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="600" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="312" y="18" width="478" height="52" rx="18" fill="#f7e3af" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="310" y="16" width="480" height="54" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="550" y="51" text-anchor="middle" class="title-text">倫理（ethics）：做正確的事</text>
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="42" y="98" width="348" height="466" rx="22" fill="#fffdf6" />
+    
+    <path d="M 44,118 Q 44,98 64,98 L 368,98 Q 388,98 388,118 L 388,164 L 44,164 Z" fill="#f5d491" />
+    
+    <rect x="176" y="82" width="82" height="22" rx="5" fill="#d9c6a3" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="40" y="95" width="350" height="468" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" />
+    <line x1="56" y1="165" x2="374" y2="165" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <rect x="174" y="80" width="84" height="22" rx="5" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <text x="215" y="140" text-anchor="middle" class="card-title">狗狗花生餅乾</text>
+  <text x="64" y="194" class="section-label">食材</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 96,248 Q 135,282 174,248 Z" fill="#d9a875" />
+    
+    <ellipse cx="122" cy="242" rx="14" ry="7" fill="#e8ba4c" />
+    <ellipse cx="145" cy="241" rx="15" ry="7" fill="#e8ba4c" />
+    <ellipse cx="134" cy="233" rx="13" ry="6" fill="#f2ca63" />
+    <path d="M 112,236 Q 124,216 142,212" fill="none" stroke="#e2b03c" stroke-width="5" stroke-linecap="round" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 95,247 Q 135,280 175,247 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <ellipse cx="121" cy="241" rx="13" ry="6" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <ellipse cx="145" cy="241" rx="14" ry="6" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+    <path d="M 110,235 Q 124,215 144,210" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <ellipse cx="132" cy="217" rx="5" ry="3" transform="rotate(-25 132 217)" fill="#e8ba4c" stroke="#4a3b2f" stroke-width="2" />
+    <ellipse cx="143" cy="212" rx="5" ry="3" transform="rotate(-25 143 212)" fill="#e8ba4c" stroke="#4a3b2f" stroke-width="2" />
+  </g>
+  <text x="135" y="302" text-anchor="middle" class="item-label">燕麥</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <rect x="272" y="220" width="48" height="54" rx="10" fill="#d98948" />
+    <rect x="275" y="209" width="42" height="12" rx="4" fill="#7aa6b8" />
+    <rect x="274" y="234" width="44" height="24" fill="#faebd2" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="270" y="219" width="48" height="54" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <rect x="273" y="208" width="42" height="12" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    
+    <path d="M 288,243 C 284,239 291,234 295,239 C 299,234 306,239 302,243 C 306,247 299,253 295,248 C 291,253 284,247 288,243 Z" fill="#d98948" stroke="#4a3b2f" stroke-width="2.2" />
+  </g>
+  <text x="295" y="302" text-anchor="middle" class="item-label">花生醬</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <path d="M 136,332 C 154,332 162,356 160,374 C 158,389 148,395 136,395 C 124,395 114,389 112,374 C 110,356 118,332 136,332 Z" fill="#f5d9b0" />
+    <path d="M 106,386 Q 135,402 164,386" fill="none" stroke="#c99b63" stroke-width="5" stroke-linecap="round" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 135,330 C 153,330 161,354 159,372 C 157,387 147,393 135,393 C 123,393 113,387 111,372 C 109,354 117,330 135,330 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 105,385 Q 135,400 165,385" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+  </g>
+  <text x="135" y="422" text-anchor="middle" class="item-label">雞蛋</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <ellipse cx="282" cy="364" rx="22" ry="18" fill="#eb8634" />
+    <path d="M 294,370 Q 316,396 336,370 Z" fill="#c99b68" />
+    <path d="M 296,370 Q 316,356 334,370 Z" fill="#f29b41" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <ellipse cx="280" cy="363" rx="21" ry="17" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 280,346 Q 275,363 280,380" fill="none" stroke="#4a3b2f" stroke-width="2.4" />
+    <path d="M 280,346 L 283,338" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 293,369 Q 315,395 337,369 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 296,369 Q 315,356 334,369" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+  <text x="295" y="422" text-anchor="middle" class="item-label">南瓜泥</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="56" y1="440" x2="374" y2="440" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="56" y="453" width="318" height="42" rx="8" transform="rotate(-0.6 215 474)" fill="#fff24d" />
+  </g>
+  <text x="215" y="482" text-anchor="middle" class="author-text">食譜作者：王小姐</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="180" y="510" width="224" height="44" rx="16" fill="#ffe169" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="178" y="508" width="226" height="45" rx="16" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    
+    <path d="M 378,476 Q 418,476 418,512 Q 418,528 407,530" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 413,522 L 405,530 L 414,536" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="291" y="538" text-anchor="middle" class="badge-text">致謝（credit）</text>
+
+
+  
+
+  
+  <g filter="url(#watercolor-fill)">
+    <rect x="458" y="102" width="22" height="462" rx="10" fill="#c99a66" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="456" y="100" width="24" height="464" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    <polygon points="454,124 786,124 818,163 786,202 454,202" fill="#98d8a8" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <polygon points="452,122 785,122 817,162 785,202 452,202" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+  <text x="474" y="156" class="sign-text">✔ 問作者可以用嗎？</text>
+  <text x="474" y="186" class="sign-text">＋ 寫上作者名字</text>
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 848,184 Q 868,176 888,184 L 892,212 L 844,212 Z" fill="#74a9d8" />
+    
+    <circle cx="868" cy="154" r="21" fill="#f5cba7" />
+    
+    <path d="M 846,152 C 845,132 862,126 876,128 C 888,130 892,142 890,152 C 883,142 874,142 866,144 C 858,142 851,145 846,152 Z" fill="#2e2925" />
+    
+    <polygon points="894,162 942,162 936,198 888,198" fill="#dfe4ea" />
+    <rect x="880" y="198" width="60" height="8" rx="3" fill="#b8c2cc" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <path d="M 847,183 Q 868,175 889,183 L 892,211 L 844,211 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="868" cy="153" r="21" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 846,151 C 845,131 862,125 876,127 C 888,129 892,141 890,151 C 883,141 874,141 866,143 C 858,141 851,144 846,151 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    
+    <polygon points="893,161 941,161 935,197 887,197" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <rect x="879" y="197" width="60" height="8" rx="3" fill="none" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+  
+  <circle cx="862" cy="154" r="2.2" fill="#4a3b2f" />
+  <circle cx="875" cy="154" r="2.2" fill="#4a3b2f" />
+  <path d="M 864,162 Q 869,166 874,162" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+  
+  <text x="914" y="184" text-anchor="middle" class="mini-text">寄信</text>
+  <text x="868" y="232" text-anchor="middle" class="small-label">林</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <rect x="964" y="112" width="44" height="30" rx="4" fill="#fff7d6" />
+    
+    <rect x="960" y="156" width="102" height="50" rx="16" fill="#e4f5e8" />
+    <polygon points="962,174 948,180 962,188" fill="#e4f5e8" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="962" y="110" width="44" height="30" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <polyline points="963,112 984,128 1005,112" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    
+    <line x1="944" y1="125" x2="956" y2="125" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    
+    <path d="M 974,155 L 1046,155 Q 1060,155 1060,169 L 1060,191 Q 1060,205 1046,205 L 974,205 Q 960,205 960,191 L 960,187 L 947,180 L 960,173 L 960,169 Q 960,155 974,155 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+  </g>
+  <text x="1012" y="188" text-anchor="middle" class="item-label" fill="#2c7344">可以！</text>
+
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    <polygon points="454,292 786,292 818,329 786,366 454,366" fill="#98d8a8" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <polygon points="452,290 785,290 817,328 785,366 452,366" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+  <text x="474" y="336" class="sign-text">✔ 自己研發新食譜</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <path d="M 862,312 Q 882,304 902,312 L 906,348 L 858,348 Z" fill="#82b88a" />
+    <rect x="868" y="318" width="28" height="30" rx="4" fill="#fbf5e8" />
+    <circle cx="882" cy="284" r="20" fill="#f5cba7" />
+    <path d="M 861,282 C 860,263 876,257 890,259 C 901,261 905,272 903,282 C 896,273 888,273 880,275 C 873,273 866,276 861,282 Z" fill="#2e2925" />
+
+    
+    <rect x="832" y="348" width="136" height="12" rx="4" fill="#d9b382" />
+    <rect x="842" y="360" width="10" height="36" fill="#c49a68" />
+    <rect x="948" y="360" width="10" height="36" fill="#c49a68" />
+    
+    <path d="M 848,332 Q 868,354 888,332 Z" fill="#8ec5d6" />
+    
+    <rect x="904" y="340" width="52" height="8" rx="3" fill="#b8c2cc" />
+    <ellipse cx="920" cy="336" rx="8" ry="4" fill="#e3a857" />
+    <ellipse cx="940" cy="336" rx="8" ry="4" fill="#e3a857" />
+
+    
+    
+    <path d="M 996,350 C 994,334 1012,328 1028,334 C 1042,340 1046,364 1042,388 L 996,388 Z" fill="#fcfaf5" />
+    <path d="M 1018,334 C 1034,338 1043,354 1041,372 C 1030,372 1020,360 1018,334 Z" fill="#a66a3f" />
+    
+    <circle cx="1012" cy="316" r="19" fill="#fcfaf5" />
+    <path d="M 1012,297 C 1024,297 1031,306 1030,318 C 1022,318 1016,310 1012,297 Z" fill="#a66a3f" />
+    
+    <ellipse cx="993" cy="318" rx="6" ry="13" transform="rotate(14 993 318)" fill="#9c5f34" />
+    <ellipse cx="1031" cy="318" rx="6" ry="13" transform="rotate(-14 1031 318)" fill="#9c5f34" />
+    
+    <rect x="998" y="331" width="28" height="7" rx="3" fill="#e04f4f" />
+    
+    <path d="M 968,388 L 992,388 L 988,376 L 972,376 Z" fill="#f2b866" />
+  </g>
+
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 861,311 Q 882,303 903,311 L 906,347 L 858,347 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="882" cy="283" r="20" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <path d="M 861,281 C 860,262 876,256 890,258 C 901,260 905,271 903,281 C 896,272 888,272 880,274 C 873,272 866,275 861,281 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+
+    
+    <rect x="831" y="347" width="136" height="12" rx="4" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <line x1="846" y1="359" x2="846" y2="395" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <line x1="952" y1="359" x2="952" y2="395" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 847,331 Q 868,353 889,331 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+    <line x1="874" y1="334" x2="886" y2="318" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <rect x="903" y="339" width="52" height="8" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+
+    
+    <path d="M 995,349 C 993,333 1012,327 1028,333 C 1042,339 1046,363 1042,387 L 995,387 Z" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="1012" cy="315" r="19" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    <ellipse cx="992" cy="317" rx="6" ry="13" transform="rotate(14 992 317)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <ellipse cx="1032" cy="317" rx="6" ry="13" transform="rotate(-14 1032 317)" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    <rect x="997" y="330" width="29" height="7" rx="3" fill="none" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <path d="M 1043,368 Q 1056,356 1054,346" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    
+    <path d="M 967,387 L 993,387 L 989,375 L 971,375 Z" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+  </g>
+
+  
+  <circle cx="876" cy="284" r="2.1" fill="#4a3b2f" />
+  <circle cx="888" cy="284" r="2.1" fill="#4a3b2f" />
+  <path d="M 878,291 Q 882,295 886,291" fill="none" stroke="#4a3b2f" stroke-width="2.3" stroke-linecap="round" />
+
+  <circle cx="1005" cy="313" r="2.2" fill="#4a3b2f" />
+  <circle cx="1019" cy="313" r="2.2" fill="#4a3b2f" />
+  <ellipse cx="1011" cy="320" rx="3.2" ry="2.2" fill="#4a3b2f" />
+  <path d="M 1007,324 Q 1011,328 1015,324" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+  <text x="888" y="416" text-anchor="middle" class="small-label">林</text>
+  <text x="1018" y="416" text-anchor="middle" class="small-label">喀噠</text>
+
+
+  
+  
+  <g filter="url(#watercolor-fill)">
+    <polygon points="454,456 786,456 818,495 786,534 454,534" fill="#f4978e" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <polygon points="452,454 785,454 817,494 785,534 452,534" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+  <text x="474" y="488" class="sign-text">✘ 直接拿來賣錢，</text>
+  <text x="474" y="518" class="sign-text">不說是誰的</text>
+
+  
+  <g filter="url(#watercolor-fill)">
+    
+    <rect x="890" y="454" width="76" height="86" rx="10" fill="#e6c28a" />
+    <circle cx="928" cy="488" r="14" fill="#d98948" />
+    
+    <polygon points="972,464 1008,464 1008,488 972,488 964,476" fill="#fff275" />
+  </g>
+  <g filter="url(#hand-ink)">
+    <rect x="888" y="452" width="76" height="86" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    <polyline points="894,464 906,456 918,464 930,456 942,464 958,456" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+    <circle cx="927" cy="487" r="14" fill="none" stroke="#4a3b2f" stroke-width="2.6" />
+    <polygon points="971,463 1007,463 1007,487 971,487 963,475" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linejoin="round" />
+  </g>
+  <text x="988" y="481" text-anchor="middle" class="mini-text">$</text>
+  <text x="926" y="524" text-anchor="middle" class="mini-text">作者：？</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <line x1="874" y1="444" x2="994" y2="548" stroke="#d63a2f" stroke-width="8.5" stroke-linecap="round" />
+    <line x1="994" y1="444" x2="874" y2="548" stroke="#d63a2f" stroke-width="8.5" stroke-linecap="round" />
+  </g>
+</svg>
