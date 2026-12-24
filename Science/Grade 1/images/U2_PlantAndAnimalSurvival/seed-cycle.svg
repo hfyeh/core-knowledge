@@ -1,0 +1,797 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">從花到種子：蜜蜂傳粉與種子成長循環圖</title>
+  <desc id="svgDesc">順時針四站動態圖解：1. 蜜蜂沾花粉 2. 帶到另一朵花 3. 花做出種子 4. 種子長出新植物。</desc>
+
+  <defs>
+    <clipPath id="beeBodyClip">
+      <ellipse cx="-4" cy="2" rx="18" ry="12" />
+    </clipPath>
+    <clipPath id="soilClip">
+      <path d="M 152 384 C 152 363 176 356 210 356 C 244 356 268 363 268 384 C 268 391 260 393 210 393 C 160 393 152 391 152 384 Z" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 700;
+      fill: #263238;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .bee-mover {
+      animation: beeFlight 8s ease-in-out infinite;
+    }
+    .bee-tilt {
+      transform-origin: 0px 0px;
+      animation: beeTilt 8s ease-in-out infinite;
+    }
+    .bee-wing-front {
+      transform-origin: 0px 0px;
+      animation: wingFlapFront 0.24s ease-in-out infinite alternate;
+    }
+    .bee-wing-back {
+      transform-origin: 0px 0px;
+      animation: wingFlapBack 0.24s ease-in-out infinite alternate;
+    }
+    .trail-pollen {
+      animation: pollenBob 0.8s ease-in-out infinite alternate;
+    }
+
+    .flower2-pollen {
+      transform-origin: 0px 0px;
+      animation: pollenArrive 8s ease-in-out infinite;
+    }
+
+    .seed-head-anim {
+      transform-origin: 0px 0px;
+      animation: seedHeadGrow 8s ease-in-out infinite;
+    }
+    .seed-dots-anim {
+      transform-origin: 0px 0px;
+      animation: seedDotsPop 8s ease-in-out infinite;
+    }
+
+    .petal-drop-a {
+      transform-origin: 0px 0px;
+      animation: petalDropA 8s ease-in-out infinite;
+    }
+    .petal-drop-b {
+      transform-origin: 0px 0px;
+      animation: petalDropB 8s ease-in-out infinite;
+    }
+    .petal-drop-c {
+      transform-origin: 0px 0px;
+      animation: petalDropC 8s ease-in-out infinite;
+    }
+    .petal-fade-1 {
+      transform-origin: 0px 0px;
+      animation: petalFade1 8s ease-in-out infinite;
+    }
+    .petal-fade-2 {
+      transform-origin: 0px 0px;
+      animation: petalFade2 8s ease-in-out infinite;
+    }
+    .petal-fade-3 {
+      transform-origin: 0px 0px;
+      animation: petalFade3 8s ease-in-out infinite;
+    }
+
+    .falling-seed {
+      transform-origin: 0px 0px;
+      animation: seedFall 8s ease-in-out infinite;
+    }
+    .soil-roots {
+      transform-origin: 0px 20px;
+      animation: rootsGrow 8s ease-in-out infinite;
+    }
+    .sprout-stem {
+      transform-origin: 0px 0px;
+      animation: stemGrow 8s ease-in-out infinite;
+    }
+    .sprout-leaves-low {
+      transform-origin: 0px -19px;
+      animation: leavesLowGrow 8s ease-in-out infinite;
+    }
+    .sprout-leaves-high {
+      transform-origin: 0px -33px;
+      animation: leavesHighGrow 8s ease-in-out infinite;
+    }
+    .sprout-bud {
+      transform-origin: 0px -46px;
+      animation: budPop 8s ease-in-out infinite;
+    }
+    .plant-sway {
+      transform-origin: 0px 0px;
+      animation: gentleSway 8s ease-in-out infinite;
+    }
+
+    .arrow12-fill {
+      animation: arrowPulse12 8s ease-in-out infinite;
+    }
+    .arrow23-fill {
+      animation: arrowPulse23 8s ease-in-out infinite;
+    }
+    .arrow34-fill {
+      animation: arrowPulse34 8s ease-in-out infinite;
+    }
+    .arrow41-fill {
+      animation: arrowPulse41 8s ease-in-out infinite;
+    }
+
+    /* 1-2: Bee flight from Flower 1 (218, 120) to Flower 2 (582, 120) */
+    @keyframes beeFlight {
+      0%   { transform: translate(218px, 120px); opacity: 1; }
+      5%   { transform: translate(218px, 117px); opacity: 1; }
+      9%   { transform: translate(218px, 120px); opacity: 1; }
+      13%  { transform: translate(273px, 109px); opacity: 1; }
+      18%  { transform: translate(327px, 102px); opacity: 1; }
+      24%  { transform: translate(400px, 99px);  opacity: 1; }
+      29%  { transform: translate(473px, 102px); opacity: 1; }
+      33%  { transform: translate(527px, 109px); opacity: 1; }
+      37%  { transform: translate(582px, 120px); opacity: 1; }
+      41%  { transform: translate(582px, 125px); opacity: 1; }
+      46%  { transform: translate(582px, 118px); opacity: 1; }
+      88%  { transform: translate(582px, 118px); opacity: 1; }
+      92%  { transform: translate(582px, 118px); opacity: 0; }
+      95%  { transform: translate(218px, 120px); opacity: 0; }
+      99%  { transform: translate(218px, 120px); opacity: 1; }
+      100% { transform: translate(218px, 120px); opacity: 1; }
+    }
+
+    @keyframes beeTilt {
+      0%, 9%   { transform: rotate(0deg); }
+      13%      { transform: rotate(-11deg); }
+      18%      { transform: rotate(-6deg); }
+      24%      { transform: rotate(0deg); }
+      29%      { transform: rotate(6deg); }
+      33%      { transform: rotate(11deg); }
+      37%, 41% { transform: rotate(8deg); }
+      46%, 100%{ transform: rotate(0deg); }
+    }
+
+    @keyframes wingFlapFront {
+      0%   { transform: rotate(-8deg); }
+      100% { transform: rotate(14deg); }
+    }
+    @keyframes wingFlapBack {
+      0%   { transform: rotate(8deg); }
+      100% { transform: rotate(-12deg); }
+    }
+    @keyframes pollenBob {
+      0%   { transform: translateY(-1.5px); }
+      100% { transform: translateY(1.5px); }
+    }
+
+    @keyframes pollenArrive {
+      0%, 37%  { opacity: 0; transform: translateY(-6px) scale(0.6); }
+      42%      { opacity: 1; transform: translateY(0px) scale(1.22); }
+      47%, 88% { opacity: 1; transform: translateY(0px) scale(1); }
+      94%, 100%{ opacity: 0; transform: translateY(0px) scale(0.8); }
+    }
+
+    /* 3: Petals drop and seed head grows */
+    @keyframes seedHeadGrow {
+      0%, 35%  { transform: scale(1); }
+      39%, 43% { transform: scale(0.68); }
+      48%      { transform: scale(0.92); }
+      55%      { transform: scale(1.20); }
+      61%      { transform: scale(1.06); }
+      65%, 100%{ transform: scale(1); }
+    }
+
+    @keyframes seedDotsPop {
+      0%, 35%  { opacity: 1; transform: scale(1); }
+      39%, 43% { opacity: 0.15; transform: scale(0.7); }
+      52%, 100%{ opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes petalDropA {
+      0%, 33%  { transform: translate(-36px, 48px) rotate(-72deg) scale(0.8); opacity: 1; }
+      36%      { transform: translate(-36px, 48px) rotate(-72deg) scale(0.8); opacity: 0; }
+      39%      { transform: translate(-17.3px, 10px) rotate(-120deg) scale(1); opacity: 0; }
+      42%      { transform: translate(-17.3px, 10px) rotate(-120deg) scale(1); opacity: 1; }
+      48%      { transform: translate(-34px, 18px) rotate(-96deg) scale(0.95); opacity: 1; }
+      54%      { transform: translate(-26px, 34px) rotate(-52deg) scale(0.88); opacity: 1; }
+      59%, 100%{ transform: translate(-36px, 48px) rotate(-72deg) scale(0.8); opacity: 1; }
+    }
+
+    @keyframes petalDropB {
+      0%, 33%  { transform: translate(36px, 46px) rotate(68deg) scale(0.8); opacity: 1; }
+      36%      { transform: translate(36px, 46px) rotate(68deg) scale(0.8); opacity: 0; }
+      39%      { transform: translate(17.3px, 10px) rotate(120deg) scale(1); opacity: 0; }
+      42%      { transform: translate(17.3px, 10px) rotate(120deg) scale(1); opacity: 1; }
+      49%      { transform: translate(34px, 18px) rotate(98deg) scale(0.95); opacity: 1; }
+      55%      { transform: translate(27px, 33px) rotate(48deg) scale(0.88); opacity: 1; }
+      60%, 100%{ transform: translate(36px, 46px) rotate(68deg) scale(0.8); opacity: 1; }
+    }
+
+    @keyframes petalDropC {
+      0%, 33%  { transform: translate(4px, 50px) rotate(84deg) scale(0.76); opacity: 1; }
+      36%      { transform: translate(4px, 50px) rotate(84deg) scale(0.76); opacity: 0; }
+      39%      { transform: translate(0px, 20px) rotate(0deg) scale(1); opacity: 0; }
+      42%      { transform: translate(0px, 20px) rotate(0deg) scale(1); opacity: 1; }
+      50%      { transform: translate(11px, 36px) rotate(38deg) scale(0.88); opacity: 1; }
+      58%, 100%{ transform: translate(4px, 50px) rotate(84deg) scale(0.76); opacity: 1; }
+    }
+
+    @keyframes petalFade1 {
+      0%, 36%  { transform: translate(0px, -20px); opacity: 0; }
+      41%, 43% { transform: translate(0px, -20px); opacity: 1; }
+      53%      { transform: translate(-6px, 4px) rotate(-25deg); opacity: 0; }
+      54%, 100%{ transform: translate(0px, -20px); opacity: 0; }
+    }
+
+    @keyframes petalFade2 {
+      0%, 36%  { transform: translate(17.3px, -10px); opacity: 0; }
+      41%, 43% { transform: translate(17.3px, -10px); opacity: 1; }
+      53%      { transform: translate(30px, 16px) rotate(32deg); opacity: 0; }
+      54%, 100%{ transform: translate(17.3px, -10px); opacity: 0; }
+    }
+
+    @keyframes petalFade3 {
+      0%, 36%  { transform: translate(-17.3px, -10px); opacity: 0; }
+      41%, 43% { transform: translate(-17.3px, -10px); opacity: 1; }
+      53%      { transform: translate(-30px, 16px) rotate(-32deg); opacity: 0; }
+      54%, 100%{ transform: translate(-17.3px, -10px); opacity: 0; }
+    }
+
+    /* 4: Seed drops into soil, sprouts, and grows taller */
+    @keyframes seedFall {
+      0%, 59%  { transform: translate(0px, 16px) scale(1); opacity: 1; }
+      62%      { transform: translate(0px, 16px) scale(1); opacity: 0; }
+      64%      { transform: translate(0px, -44px) scale(1); opacity: 1; }
+      71%      { transform: translate(0px, 16px) scale(1.08); opacity: 1; }
+      74%, 100%{ transform: translate(0px, 16px) scale(1); opacity: 1; }
+    }
+
+    @keyframes rootsGrow {
+      0%, 59%  { transform: scale(1); opacity: 1; }
+      62%, 71% { transform: scale(0.1); opacity: 0; }
+      76%, 100%{ transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes stemGrow {
+      0%, 59%  { transform: scaleY(1); opacity: 1; }
+      62%, 71% { transform: scaleY(0.05); opacity: 0; }
+      73%      { transform: scaleY(0.14); opacity: 1; }
+      81%      { transform: scaleY(1.06); opacity: 1; }
+      85%, 100%{ transform: scaleY(1); opacity: 1; }
+    }
+
+    @keyframes leavesLowGrow {
+      0%, 59%  { transform: scale(1); opacity: 1; }
+      62%, 75% { transform: scale(0.01); opacity: 0; }
+      80%      { transform: scale(1.12); opacity: 1; }
+      84%, 100%{ transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes leavesHighGrow {
+      0%, 59%  { transform: scale(1); opacity: 1; }
+      62%, 78% { transform: scale(0.01); opacity: 0; }
+      83%      { transform: scale(1.12); opacity: 1; }
+      87%, 100%{ transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes budPop {
+      0%, 59%  { transform: scale(1); opacity: 1; }
+      62%, 81% { transform: scale(0.01); opacity: 0; }
+      86%      { transform: scale(1.18); opacity: 1; }
+      90%, 100%{ transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes gentleSway {
+      0%, 86%  { transform: rotate(0deg); }
+      91%      { transform: rotate(3deg); }
+      95%      { transform: rotate(-2.5deg); }
+      100%     { transform: rotate(0deg); }
+    }
+
+    /* Sequential clockwise arrow highlights */
+    @keyframes arrowPulse12 {
+      0%, 6%, 38%, 100% { fill: #FFA726; stroke: #FFA726; }
+      16%, 30%          { fill: #FFEE58; stroke: #FFEE58; }
+    }
+    @keyframes arrowPulse23 {
+      0%, 33%, 47%, 100% { fill: #FFA726; stroke: #FFA726; }
+      38%, 42%           { fill: #FFEE58; stroke: #FFEE58; }
+    }
+    @keyframes arrowPulse34 {
+      0%, 55%, 69%, 100% { fill: #FFA726; stroke: #FFA726; }
+      60%, 64%           { fill: #FFEE58; stroke: #FFEE58; }
+    }
+    @keyframes arrowPulse41 {
+      0%, 84%, 98%, 100% { fill: #FFA726; stroke: #FFA726; }
+      89%, 94%           { fill: #FFEE58; stroke: #FFEE58; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="460" fill="#F4FAFF" />
+
+  
+  <rect x="132" y="148" width="536" height="192" rx="96" fill="none" stroke="#E1F0F7" stroke-width="34" />
+
+  
+  <circle cx="210" cy="146" r="68" fill="#FFF8E1" />
+  <circle cx="590" cy="146" r="68" fill="#E8F5E9" />
+  <circle cx="590" cy="338" r="68" fill="#FBE9E7" />
+  <circle cx="210" cy="338" r="68" fill="#E0F7FA" />
+
+  
+  <g>
+    <rect x="310" y="12" width="180" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+    <rect x="310" y="12" width="180" height="40" rx="20" fill="#FFD54F" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <rect x="322" y="17" width="156" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.42" />
+    <text x="400" y="33" font-size="22" class="label-text">從花到種子</text>
+  </g>
+
+  
+  
+  <g>
+    <path d="M 294 164 Q 400 152 490 164" fill="none" stroke="#FFFFFF" stroke-width="27" stroke-linecap="round" />
+    <polygon points="510,167 492,151 488,177" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+    <path d="M 294 164 Q 400 152 490 164" fill="none" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+    <polygon points="510,167 492,151 488,177" fill="#263238" stroke="#263238" stroke-width="7" stroke-linejoin="round" />
+    <path d="M 294 164 Q 400 152 490 164" fill="none" stroke-width="10" stroke-linecap="round" class="arrow12-fill" />
+    <polygon points="510,167 492,151 488,177" stroke="none" class="arrow12-fill" />
+  </g>
+
+  
+  <g>
+    <path d="M 678 158 Q 764 242 686 324" fill="none" stroke="#FFFFFF" stroke-width="27" stroke-linecap="round" />
+    <polygon points="673,338 696,333 676,314" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+    <path d="M 678 158 Q 764 242 686 324" fill="none" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+    <polygon points="673,338 696,333 676,314" fill="#263238" stroke="#263238" stroke-width="7" stroke-linejoin="round" />
+    <path d="M 678 158 Q 764 242 686 324" fill="none" stroke-width="10" stroke-linecap="round" class="arrow23-fill" />
+    <polygon points="673,338 696,333 676,314" stroke="none" class="arrow23-fill" />
+  </g>
+
+  
+  <g>
+    <path d="M 506 338 Q 409 354 311 338" fill="none" stroke="#FFFFFF" stroke-width="27" stroke-linecap="round" />
+    <polygon points="290,334 313,324 308,352" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+    <path d="M 506 338 Q 409 354 311 338" fill="none" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+    <polygon points="290,334 313,324 308,352" fill="#263238" stroke="#263238" stroke-width="7" stroke-linejoin="round" />
+    <path d="M 506 338 Q 409 354 311 338" fill="none" stroke-width="10" stroke-linecap="round" class="arrow34-fill" />
+    <polygon points="290,334 313,324 308,352" stroke="none" class="arrow34-fill" />
+  </g>
+
+  
+  <g>
+    <path d="M 122 324 Q 36 242 115 165" fill="none" stroke="#FFFFFF" stroke-width="27" stroke-linecap="round" />
+    <polygon points="130,150 106,155 125,175" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+    <path d="M 122 324 Q 36 242 115 165" fill="none" stroke="#263238" stroke-width="18" stroke-linecap="round" />
+    <polygon points="130,150 106,155 125,175" fill="#263238" stroke="#263238" stroke-width="7" stroke-linejoin="round" />
+    <path d="M 122 324 Q 36 242 115 165" fill="none" stroke-width="10" stroke-linecap="round" class="arrow41-fill" />
+    <polygon points="130,150 106,155 125,175" stroke="none" class="arrow41-fill" />
+  </g>
+
+  
+  <path d="M 218 120 Q 400 78 582 120" fill="none" stroke="#F57F17" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+
+  
+  <g transform="translate(210, 134)">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 10 Q -2 34 0 56" fill="none" stroke-width="18" />
+      <path d="M -1 44 Q -28 46 -36 26 Q -14 22 -1 38 Z" />
+      <path d="M 1 42 Q 28 46 36 26 Q 14 22 1 36 Z" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(60)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(120)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(180)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(240)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(300)" />
+      <circle cx="0" cy="0" r="14.5" />
+    </g>
+
+    
+    <path d="M 0 10 Q -2 34 0 56" fill="none" stroke="#263238" stroke-width="12" stroke-linecap="round" />
+    <path d="M 0 10 Q -2 34 0 56" fill="none" stroke="#4CAF50" stroke-width="5" stroke-linecap="round" />
+    <path d="M -1 44 Q -28 46 -36 26 Q -14 22 -1 38 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M -5 40 Q -18 37 -26 30" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="-18" cy="30" rx="6" ry="2.5" transform="rotate(22 -18 30)" fill="#FFFFFF" fill-opacity="0.38" />
+    <path d="M 1 42 Q 28 46 36 26 Q 14 22 1 36 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 5 38 Q 18 35 26 28" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="18" cy="29" rx="6" ry="2.5" transform="rotate(-22 18 29)" fill="#FFFFFF" fill-opacity="0.38" />
+
+    
+    <g stroke="#263238" stroke-width="4" stroke-linejoin="round">
+      <g transform="rotate(0)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(60)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(120)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(180)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(240)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(300)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+    </g>
+
+    
+    <circle cx="0" cy="0" r="14.5" fill="#F57C00" stroke="#263238" stroke-width="4" />
+    <ellipse cx="-5" cy="-5" rx="5.5" ry="3" transform="rotate(-35 -5 -5)" fill="#FFFFFF" fill-opacity="0.38" />
+    <g fill="#FFEB3B" stroke="#E65100" stroke-width="1.3">
+      <circle cx="-6" cy="2" r="2.7" />
+      <circle cx="-1" cy="-6" r="2.5" />
+      <circle cx="6" cy="-2" r="2.7" />
+      <circle cx="2" cy="6" r="2.6" />
+      <circle cx="0" cy="0" r="2.4" />
+      <circle cx="-7" cy="-4" r="2.1" />
+      <circle cx="7" cy="4" r="2.2" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(590, 134)">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 10 Q -2 34 0 56" fill="none" stroke-width="18" />
+      <path d="M -1 44 Q -28 46 -36 26 Q -14 22 -1 38 Z" />
+      <path d="M 1 42 Q 28 46 36 26 Q 14 22 1 36 Z" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(60)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(120)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(180)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(240)" />
+      <ellipse cx="0" cy="-20" rx="11" ry="15" transform="rotate(300)" />
+      <circle cx="0" cy="0" r="14.5" />
+    </g>
+
+    
+    <path d="M 0 10 Q -2 34 0 56" fill="none" stroke="#263238" stroke-width="12" stroke-linecap="round" />
+    <path d="M 0 10 Q -2 34 0 56" fill="none" stroke="#4CAF50" stroke-width="5" stroke-linecap="round" />
+    <path d="M -1 44 Q -28 46 -36 26 Q -14 22 -1 38 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M -5 40 Q -18 37 -26 30" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="-18" cy="30" rx="6" ry="2.5" transform="rotate(22 -18 30)" fill="#FFFFFF" fill-opacity="0.38" />
+    <path d="M 1 42 Q 28 46 36 26 Q 14 22 1 36 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 5 38 Q 18 35 26 28" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="18" cy="29" rx="6" ry="2.5" transform="rotate(-22 18 29)" fill="#FFFFFF" fill-opacity="0.38" />
+
+    
+    <g stroke="#263238" stroke-width="4" stroke-linejoin="round">
+      <g transform="rotate(0)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(60)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(120)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(180)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(240)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+      <g transform="rotate(300)">
+        <ellipse cx="0" cy="-20" rx="11" ry="15" fill="#FFD54F" />
+        <ellipse cx="-3" cy="-23" rx="3.5" ry="6" fill="#FFFFFF" fill-opacity="0.48" stroke="none" />
+      </g>
+    </g>
+
+    
+    <circle cx="0" cy="0" r="14.5" fill="#F57C00" stroke="#263238" stroke-width="4" />
+    <ellipse cx="-5" cy="-5" rx="5.5" ry="3" transform="rotate(-35 -5 -5)" fill="#FFFFFF" fill-opacity="0.38" />
+    <g fill="#FFF59D" stroke="#E65100" stroke-width="1.2" opacity="0.8">
+      <circle cx="-5" cy="4" r="2" />
+      <circle cx="5" cy="3" r="2" />
+    </g>
+    
+    <g class="flower2-pollen" fill="#FFEB3B" stroke="#E65100" stroke-width="1.4">
+      <circle cx="-2" cy="-5" r="2.8" />
+      <circle cx="5" cy="-3" r="2.7" />
+      <circle cx="0" cy="2" r="2.9" />
+      <circle cx="-6" cy="-1" r="2.5" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(590, 322)">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 10 Q -2 34 0 56" fill="none" stroke-width="18" />
+      <path d="M -1 44 Q -28 46 -36 26 Q -14 22 -1 38 Z" />
+      <path d="M 1 42 Q 28 46 36 26 Q 14 22 1 36 Z" />
+    </g>
+
+    
+    <path d="M 0 10 Q -2 34 0 56" fill="none" stroke="#263238" stroke-width="12" stroke-linecap="round" />
+    <path d="M 0 10 Q -2 34 0 56" fill="none" stroke="#4CAF50" stroke-width="5" stroke-linecap="round" />
+    <path d="M -1 44 Q -28 46 -36 26 Q -14 22 -1 38 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M -5 40 Q -18 37 -26 30" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="-18" cy="30" rx="6" ry="2.5" transform="rotate(22 -18 30)" fill="#FFFFFF" fill-opacity="0.38" />
+    <path d="M 1 42 Q 28 46 36 26 Q 14 22 1 36 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 5 38 Q 18 35 26 28" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <ellipse cx="18" cy="29" rx="6" ry="2.5" transform="rotate(-22 18 29)" fill="#FFFFFF" fill-opacity="0.38" />
+
+    
+    <g class="petal-fade-1">
+      <ellipse cx="0" cy="0" rx="11" ry="15" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+    </g>
+    <g class="petal-fade-2">
+      <ellipse cx="0" cy="0" rx="11" ry="15" transform="rotate(60)" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+    </g>
+    <g class="petal-fade-3">
+      <ellipse cx="0" cy="0" rx="11" ry="15" transform="rotate(-60)" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+    </g>
+
+    
+    <g class="seed-head-anim">
+      <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+      <path d="M -21 8 Q -15 24 0 24 Q 15 24 21 8 Q 10 15 0 15 Q -10 15 -21 8 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <circle cx="0" cy="-1" r="21" fill="#A1887F" stroke="#263238" stroke-width="4" />
+      <ellipse cx="-8" cy="-10" rx="7" ry="3.5" transform="rotate(-35 -8 -10)" fill="#FFFFFF" fill-opacity="0.35" />
+      
+      <g class="seed-dots-anim" stroke="#263238" stroke-width="2">
+        <ellipse cx="-7" cy="-5" rx="3.4" ry="4.5" transform="rotate(-15 -7 -5)" fill="#4E342E" />
+        <ellipse cx="6" cy="-6" rx="3.4" ry="4.5" transform="rotate(15 6 -6)" fill="#4E342E" />
+        <ellipse cx="0" cy="-11" rx="3.2" ry="4.1" fill="#5D4037" />
+        <ellipse cx="-10" cy="5" rx="3.3" ry="4.4" transform="rotate(-20 -10 5)" fill="#4E342E" />
+        <ellipse cx="0" cy="4" rx="3.4" ry="4.5" fill="#4E342E" />
+        <ellipse cx="10" cy="4" rx="3.3" ry="4.4" transform="rotate(20 10 4)" fill="#4E342E" />
+        <ellipse cx="-2" cy="12" rx="3" ry="3.6" fill="#5D4037" />
+      </g>
+    </g>
+
+    
+    <g class="petal-drop-a">
+      <ellipse cx="0" cy="0" rx="11" ry="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+      <ellipse cx="0" cy="0" rx="11" ry="15" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+      <ellipse cx="-3" cy="-3" rx="3" ry="5.5" fill="#FFFFFF" fill-opacity="0.48" />
+    </g>
+    <g class="petal-drop-b">
+      <ellipse cx="0" cy="0" rx="11" ry="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+      <ellipse cx="0" cy="0" rx="11" ry="15" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+      <ellipse cx="-3" cy="-3" rx="3" ry="5.5" fill="#FFFFFF" fill-opacity="0.48" />
+    </g>
+    <g class="petal-drop-c">
+      <ellipse cx="0" cy="0" rx="11" ry="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+      <ellipse cx="0" cy="0" rx="11" ry="15" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+      <ellipse cx="-3" cy="-3" rx="3" ry="5.5" fill="#FFFFFF" fill-opacity="0.48" />
+    </g>
+  </g>
+
+  
+  
+  <g transform="translate(210, 358)">
+    <g class="plant-sway">
+      
+      <g class="sprout-stem">
+        <path d="M 0 0 Q -1 -24 0 -46" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round" />
+        <path d="M 0 0 Q -1 -24 0 -46" fill="none" stroke="#263238" stroke-width="12" stroke-linecap="round" />
+        <path d="M 0 0 Q -1 -24 0 -46" fill="none" stroke="#4CAF50" stroke-width="5" stroke-linecap="round" />
+      </g>
+
+      
+      <g class="sprout-leaves-low">
+        <path d="M -2 -18 Q -24 -18 -29 -36 Q -10 -38 -2 -23 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+        <path d="M 2 -18 Q 24 -18 29 -36 Q 10 -38 2 -23 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+        <path d="M -2 -18 Q -24 -18 -29 -36 Q -10 -38 -2 -23 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        <ellipse cx="-16" cy="-30" rx="5" ry="2.2" transform="rotate(25 -16 -30)" fill="#FFFFFF" fill-opacity="0.42" />
+        <path d="M -5 -22 Q -15 -26 -21 -32" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 2 -18 Q 24 -18 29 -36 Q 10 -38 2 -23 Z" fill="#66BB6A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        <ellipse cx="16" cy="-30" rx="5" ry="2.2" transform="rotate(-25 16 -30)" fill="#FFFFFF" fill-opacity="0.42" />
+        <path d="M 5 -22 Q 15 -26 21 -32" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      
+      <g class="sprout-leaves-high">
+        <path d="M -1 -33 Q -18 -34 -21 -47 Q -7 -48 -1 -37 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+        <path d="M 1 -33 Q 18 -34 21 -47 Q 7 -48 1 -37 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+        <path d="M -1 -33 Q -18 -34 -21 -47 Q -7 -48 -1 -37 Z" fill="#81C784" stroke="#263238" stroke-width="3.8" stroke-linejoin="round" />
+        <path d="M 1 -33 Q 18 -34 21 -47 Q 7 -48 1 -37 Z" fill="#81C784" stroke="#263238" stroke-width="3.8" stroke-linejoin="round" />
+      </g>
+
+      
+      <g class="sprout-bud">
+        <circle cx="0" cy="-53" r="10.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+        <path d="M 0 -64 C 8 -62 11 -52 7 -45 L -7 -45 C -11 -52 -8 -62 0 -64 Z" fill="#FFD54F" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        <ellipse cx="-3" cy="-55" rx="2.8" ry="4.8" transform="rotate(12 -3 -55)" fill="#FFFFFF" fill-opacity="0.48" />
+        <path d="M -9 -46 Q 0 -41 9 -46 Q 6 -52 0 -48 Q -6 -52 -9 -46 Z" fill="#4CAF50" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g>
+    <path d="M 152 384 C 152 363 176 356 210 356 C 244 356 268 363 268 384 C 268 391 260 393 210 393 C 160 393 152 391 152 384 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+    <path d="M 152 384 C 152 363 176 356 210 356 C 244 356 268 363 268 384 C 268 391 260 393 210 393 C 160 393 152 391 152 384 Z" fill="#8D6E63" />
+    <g clip-path="url(#soilClip)">
+      <rect x="148" y="376" width="124" height="22" fill="#6D4C41" />
+      <ellipse cx="188" cy="364" rx="18" ry="4" fill="#FFFFFF" fill-opacity="0.22" />
+      <circle cx="174" cy="382" r="3.5" fill="#5D4037" />
+      <circle cx="242" cy="383" r="3.8" fill="#5D4037" />
+      <circle cx="182" cy="371" r="2.6" fill="#A1887F" />
+      <circle cx="236" cy="370" r="2.8" fill="#A1887F" />
+    </g>
+    <path d="M 152 384 C 152 363 176 356 210 356 C 244 356 268 363 268 384 C 268 391 260 393 210 393 C 160 393 152 391 152 384 Z" fill="none" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  
+  <g transform="translate(210, 358)">
+    <ellipse cx="0" cy="17" rx="12" ry="9" fill="#D7CCC8" fill-opacity="0.35" />
+    <g class="soil-roots" fill="none" stroke="#EFEBE9" stroke-width="2.5" stroke-linecap="round">
+      <path d="M -2 22 Q -7 27 -11 29" />
+      <path d="M 2 22 Q 7 26 11 29" />
+      <path d="M 0 23 L 0 30" />
+    </g>
+    <g class="falling-seed">
+      <path d="M 0 -8 C 6 -2 8 6 0 8 C -8 6 -6 -2 0 -8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" />
+      <path d="M 0 -8 C 6 -2 8 6 0 8 C -8 6 -6 -2 0 -8 Z" fill="#4E342E" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+      <ellipse cx="-2" cy="1" rx="1.6" ry="2.8" transform="rotate(15 -2 1)" fill="#BCAAA4" />
+    </g>
+  </g>
+
+  
+  
+  <g>
+    <line x1="160" y1="108" x2="195" y2="128" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+    <circle cx="195" cy="128" r="3.5" fill="#FFEB3B" stroke="#263238" stroke-width="2" />
+    <rect x="111" y="87" width="50" height="26" rx="13" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+    <rect x="111" y="87" width="50" height="26" rx="13" fill="#FFF59D" stroke="#263238" stroke-width="3.2" />
+    <text x="136" y="101" font-size="16" class="label-text">花粉</text>
+  </g>
+
+  
+  <g>
+    <line x1="634" y1="294" x2="603" y2="317" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+    <circle cx="603" cy="317" r="3.5" fill="#8D6E63" stroke="#263238" stroke-width="2" />
+    <rect x="625" y="268" width="50" height="26" rx="13" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+    <rect x="625" y="268" width="50" height="26" rx="13" fill="#D7CCC8" stroke="#263238" stroke-width="3.2" />
+    <text x="650" y="282" font-size="16" class="label-text">種子</text>
+  </g>
+
+  
+  
+  <g>
+    <rect x="130" y="204" width="160" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="130" y="204" width="160" height="36" rx="18" fill="#FFE082" stroke="#263238" stroke-width="4" />
+    <rect x="142" y="208" width="136" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.45" />
+    <circle cx="152" cy="222" r="12" fill="#FFFFFF" stroke="#263238" stroke-width="3.2" />
+    <text x="152" y="223" font-size="16" class="label-text">1</text>
+    <text x="223" y="223" font-size="18" class="label-text">蜜蜂沾花粉</text>
+  </g>
+
+  
+  <g>
+    <rect x="501" y="204" width="178" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="501" y="204" width="178" height="36" rx="18" fill="#A5D6A7" stroke="#263238" stroke-width="4" />
+    <rect x="513" y="208" width="154" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.42" />
+    <circle cx="523" cy="222" r="12" fill="#FFFFFF" stroke="#263238" stroke-width="3.2" />
+    <text x="523" y="223" font-size="16" class="label-text">2</text>
+    <text x="602" y="223" font-size="18" class="label-text">帶到另一朵花</text>
+  </g>
+
+  
+  <g>
+    <rect x="510" y="398" width="160" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="510" y="398" width="160" height="36" rx="18" fill="#FFAB91" stroke="#263238" stroke-width="4" />
+    <rect x="522" y="402" width="136" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.42" />
+    <circle cx="532" cy="416" r="12" fill="#FFFFFF" stroke="#263238" stroke-width="3.2" />
+    <text x="532" y="417" font-size="16" class="label-text">3</text>
+    <text x="603" y="417" font-size="18" class="label-text">花做出種子</text>
+  </g>
+
+  
+  <g>
+    <rect x="112" y="398" width="196" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="112" y="398" width="196" height="36" rx="18" fill="#80DEEA" stroke="#263238" stroke-width="4" />
+    <rect x="124" y="402" width="172" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.42" />
+    <circle cx="134" cy="416" r="12" fill="#FFFFFF" stroke="#263238" stroke-width="3.2" />
+    <text x="134" y="417" font-size="16" class="label-text">4</text>
+    <text x="222" y="417" font-size="18" class="label-text">種子長出新植物</text>
+  </g>
+
+  
+  <g class="bee-mover">
+    
+    <g class="trail-pollen" fill="#FFEB3B" stroke="#263238" stroke-width="1.6">
+      <circle cx="-25" cy="11" r="2.6" />
+      <circle cx="-32" cy="5" r="2.1" />
+      <circle cx="-19" cy="19" r="2.2" />
+    </g>
+
+    <g class="bee-tilt">
+      
+      <g transform="translate(-5, -8)">
+        <g class="bee-wing-back">
+          <ellipse cx="-5" cy="-9" rx="7.5" ry="11" transform="rotate(-25 -5 -9)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+          <ellipse cx="-5" cy="-9" rx="7.5" ry="11" transform="rotate(-25 -5 -9)" fill="#E1F5FE" stroke="#263238" stroke-width="3.5" />
+          <circle cx="-8" cy="-12" r="2.2" fill="#FFEB3B" stroke="#E65100" stroke-width="1.2" />
+        </g>
+      </g>
+
+      
+      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 16 -6 Q 19 -14 23 -15" fill="none" />
+        <path d="M 11 -6 Q 11 -14 14 -16" fill="none" />
+        <circle cx="23" cy="-15" r="2.2" />
+        <circle cx="14" cy="-16" r="2.2" />
+        <path d="M -10 8 L -14 16 L -10 18" fill="none" />
+        <path d="M -1 9 L -2 17 L 3 18" fill="none" />
+        <path d="M 7 8 L 9 15 L 13 15" fill="none" />
+        <path d="M -21 2 L -26 3 L -21 5 Z" />
+        <ellipse cx="-4" cy="2" rx="18" ry="12" />
+        <circle cx="13" cy="1" r="9.5" />
+        <circle cx="-12" cy="14" r="5" />
+        <circle cx="-1" cy="15" r="4.5" />
+      </g>
+
+      
+      <g fill="#263238" stroke="#263238" stroke-width="3" stroke-linecap="round">
+        <path d="M 16 -6 Q 19 -14 23 -15" fill="none" />
+        <path d="M 11 -6 Q 11 -14 14 -16" fill="none" />
+        <circle cx="23" cy="-15" r="2" stroke="none" />
+        <circle cx="14" cy="-16" r="2" stroke="none" />
+      </g>
+
+      
+      <g fill="none" stroke="#263238" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -10 8 L -14 16 L -10 18" />
+        <path d="M -1 9 L -2 17 L 3 18" />
+        <path d="M 7 8 L 9 15 L 13 15" />
+      </g>
+
+      
+      <path d="M -21 2 L -26 3 L -21 5 Z" fill="#263238" stroke="#263238" stroke-width="2" stroke-linejoin="round" />
+
+      
+      <ellipse cx="-4" cy="2" rx="18" ry="12" fill="#FFD54F" />
+      <g clip-path="url(#beeBodyClip)">
+        <rect x="-15" y="-12" width="6.5" height="28" fill="#263238" />
+        <rect x="-4" y="-12" width="6.5" height="28" fill="#263238" />
+      </g>
+      <ellipse cx="-4" cy="2" rx="18" ry="12" fill="none" stroke="#263238" stroke-width="4" />
+      <ellipse cx="-7" cy="-5" rx="8.5" ry="2.8" fill="#FFFFFF" fill-opacity="0.45" />
+
+      
+      <circle cx="13" cy="1" r="9.5" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+      <ellipse cx="10" cy="-4.5" rx="4" ry="2" transform="rotate(-25 10 -4.5)" fill="#FFFFFF" fill-opacity="0.45" />
+      <circle cx="16.5" cy="-1" r="2.7" fill="#263238" />
+      <circle cx="17.3" cy="-1.8" r="1" fill="#FFFFFF" />
+      <ellipse cx="12.5" cy="3.5" rx="2.5" ry="1.4" fill="#FFAB91" fill-opacity="0.85" />
+      <path d="M 14.5 4.8 Q 17 6.8 19.5 4.6" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round" />
+
+      
+      <circle cx="-12" cy="14" r="5" fill="#FFEB3B" stroke="#263238" stroke-width="2.6" />
+      <circle cx="-13.5" cy="12.5" r="1.4" fill="#FFFFFF" fill-opacity="0.7" />
+      <circle cx="-1" cy="15" r="4.5" fill="#FFEB3B" stroke="#263238" stroke-width="2.6" />
+      <circle cx="-2.3" cy="13.7" r="1.2" fill="#FFFFFF" fill-opacity="0.7" />
+
+      
+      <g transform="translate(-2, -7)">
+        <g class="bee-wing-front">
+          <ellipse cx="1" cy="-9" rx="8" ry="11.5" transform="rotate(18 1 -9)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+          <ellipse cx="1" cy="-9" rx="8" ry="11.5" transform="rotate(18 1 -9)" fill="#FFFFFF" fill-opacity="0.94" stroke="#263238" stroke-width="3.5" />
+          <ellipse cx="0" cy="-11" rx="3" ry="5.5" transform="rotate(18 0 -11)" fill="#B3E5FC" fill-opacity="0.6" />
+          <circle cx="4" cy="-8" r="2.3" fill="#FFEB3B" stroke="#E65100" stroke-width="1.2" />
+          <circle cx="-1" cy="-4.5" r="1.9" fill="#FFEB3B" stroke="#E65100" stroke-width="1.1" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

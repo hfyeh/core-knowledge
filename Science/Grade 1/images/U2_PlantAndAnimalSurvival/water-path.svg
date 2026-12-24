@@ -1,0 +1,506 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">水在植物裡怎麼走？</title>
+  <desc id="svg-desc">雨水從雲朵落入土壤，藍色水滴從根尖進入植物，沿著根和莖裡的水管道往上輸送，最後分送到每一片葉子，葉子在水分抵達時輕輕亮起。</desc>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 700;
+      fill: #263238;
+    }
+    .num-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+      fill: #FFFFFF;
+    }
+
+    /* 雨滴落下動畫（1.75s × 4 = 7.0s 主循環） */
+    .raindrop {
+      animation: rainFall 1.75s linear infinite;
+    }
+    .r1 { animation-delay: 0s; --rx: 84px; }
+    .r2 { animation-delay: -0.875s; --rx: 84px; }
+    .r3 { animation-delay: -0.35s; --rx: 120px; }
+    .r4 { animation-delay: -1.225s; --rx: 120px; }
+    .r5 { animation-delay: -0.7s; --rx: 156px; }
+    .r6 { animation-delay: -1.575s; --rx: 156px; }
+    .r7 { animation-delay: -1.05s; --rx: 192px; }
+    .r8 { animation-delay: -0.175s; --rx: 192px; }
+
+    @keyframes rainFall {
+      0%   { transform: translate(var(--rx), 182px) scale(0.7); opacity: 0; }
+      12%  { transform: translate(var(--rx), 197px) scale(0.95); opacity: 1; }
+      88%  { transform: translate(var(--rx), 292px) scale(0.95); opacity: 1; }
+      100% { transform: translate(var(--rx), 305px) scale(0.5); opacity: 0; }
+    }
+
+    /* 土壤表面雨滴漣漪 */
+    .ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ripplePulse 1.75s ease-out infinite;
+    }
+    .rp1 { animation-delay: -0.15s; }
+    .rp2 { animation-delay: -0.6s; }
+    .rp3 { animation-delay: -1.1s; }
+
+    @keyframes ripplePulse {
+      0%   { transform: scale(0.4); opacity: 0; }
+      15%  { transform: scale(0.6); opacity: 0.75; }
+      75%  { transform: scale(1.25); opacity: 0.18; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* 雨水滲入土壤動畫（3.5s × 2 = 7.0s 主循環） */
+    .seep {
+      animation: seepA 3.5s linear infinite;
+    }
+    .seep-b {
+      animation: seepB 3.5s linear infinite;
+      animation-delay: -1.15s;
+    }
+    .seep-c {
+      animation: seepC 3.5s linear infinite;
+      animation-delay: -2.3s;
+    }
+
+    @keyframes seepA {
+      0%   { transform: translate(104px, 314px) scale(0.65); opacity: 0; }
+      15%  { transform: translate(112px, 323px) scale(0.8); opacity: 0.9; }
+      82%  { transform: translate(172px, 355px) scale(0.8); opacity: 0.85; }
+      100% { transform: translate(190px, 360px) scale(0.5); opacity: 0; }
+    }
+    @keyframes seepB {
+      0%   { transform: translate(148px, 314px) scale(0.65); opacity: 0; }
+      15%  { transform: translate(156px, 324px) scale(0.8); opacity: 0.9; }
+      82%  { transform: translate(202px, 358px) scale(0.8); opacity: 0.85; }
+      100% { transform: translate(218px, 364px) scale(0.5); opacity: 0; }
+    }
+    @keyframes seepC {
+      0%   { transform: translate(190px, 314px) scale(0.65); opacity: 0; }
+      15%  { transform: translate(198px, 326px) scale(0.8); opacity: 0.9; }
+      82%  { transform: translate(234px, 362px) scale(0.8); opacity: 0.85; }
+      100% { transform: translate(248px, 370px) scale(0.5); opacity: 0; }
+    }
+
+    /* 主水滴隊伍動畫（7.0s 無限循環，10 顆水滴每 0.7s 出發一顆） */
+    .drop-l1-a { animation: pathL1 7.0s linear infinite; animation-delay: -0.35s; }
+    .drop-l1-b { animation: pathL1 7.0s linear infinite; animation-delay: -3.85s; }
+
+    .drop-r2-a { animation: pathR2 7.0s linear infinite; animation-delay: -1.05s; }
+    .drop-r2-b { animation: pathR2 7.0s linear infinite; animation-delay: -4.55s; }
+
+    .drop-l2-a { animation: pathL2 7.0s linear infinite; animation-delay: -1.75s; }
+    .drop-l2-b { animation: pathL2 7.0s linear infinite; animation-delay: -5.25s; }
+
+    .drop-r1-a { animation: pathR1 7.0s linear infinite; animation-delay: -2.45s; }
+    .drop-r1-b { animation: pathR1 7.0s linear infinite; animation-delay: -5.95s; }
+
+    .drop-t-a  { animation: pathT  7.0s linear infinite; animation-delay: -3.15s; }
+    .drop-t-b  { animation: pathT  7.0s linear infinite; animation-delay: -6.65s; }
+
+    @keyframes pathL1 {
+      0%   { transform: translate(222px, 360px) scale(0.75); opacity: 0; }
+      5%   { transform: translate(239px, 363px) scale(0.88); opacity: 1; }
+      16%  { transform: translate(280px, 370px) scale(0.86); opacity: 1; }
+      28%  { transform: translate(354px, 346px) scale(0.86); opacity: 1; }
+      39%  { transform: translate(428px, 328px) scale(0.92); opacity: 1; }
+      42%  { transform: translate(430px, 310px) scale(0.96); opacity: 1; }
+      58%  { transform: translate(430px, 230px) scale(0.96); opacity: 1; }
+      66%  { transform: translate(402px, 224px) scale(0.9);  opacity: 1; }
+      76%  { transform: translate(356px, 212px) scale(0.9);  opacity: 1; }
+      86%  { transform: translate(318px, 203px) scale(1.02); opacity: 1; }
+      92%  { transform: translate(312px, 201px) scale(0.5);  opacity: 0; }
+      100% { transform: translate(312px, 201px) scale(0.5);  opacity: 0; }
+    }
+
+    @keyframes pathL2 {
+      0%   { transform: translate(262px, 422px) scale(0.75); opacity: 0; }
+      5%   { transform: translate(278px, 421px) scale(0.88); opacity: 1; }
+      16%  { transform: translate(314px, 420px) scale(0.86); opacity: 1; }
+      26%  { transform: translate(373px, 391px) scale(0.86); opacity: 1; }
+      35%  { transform: translate(428px, 362px) scale(0.92); opacity: 1; }
+      42%  { transform: translate(430px, 310px) scale(0.96); opacity: 1; }
+      71%  { transform: translate(430px, 160px) scale(0.96); opacity: 1; }
+      75%  { transform: translate(410px, 148px) scale(0.9);  opacity: 1; }
+      81%  { transform: translate(377px, 125px) scale(0.9);  opacity: 1; }
+      88%  { transform: translate(348px, 104px) scale(1.02); opacity: 1; }
+      94%  { transform: translate(344px, 101px) scale(0.5);  opacity: 0; }
+      100% { transform: translate(344px, 101px) scale(0.5);  opacity: 0; }
+    }
+
+    @keyframes pathR1 {
+      0%   { transform: translate(546px, 418px) scale(0.75); opacity: 0; }
+      5%   { transform: translate(544px, 406px) scale(0.88); opacity: 1; }
+      16%  { transform: translate(536px, 382px) scale(0.86); opacity: 1; }
+      28%  { transform: translate(486px, 354px) scale(0.86); opacity: 1; }
+      39%  { transform: translate(434px, 332px) scale(0.92); opacity: 1; }
+      42%  { transform: translate(430px, 310px) scale(0.96); opacity: 1; }
+      61%  { transform: translate(430px, 212px) scale(0.96); opacity: 1; }
+      68%  { transform: translate(458px, 206px) scale(0.9);  opacity: 1; }
+      77%  { transform: translate(503px, 195px) scale(0.9);  opacity: 1; }
+      86%  { transform: translate(540px, 186px) scale(1.02); opacity: 1; }
+      92%  { transform: translate(546px, 184px) scale(0.5);  opacity: 0; }
+      100% { transform: translate(546px, 184px) scale(0.5);  opacity: 0; }
+    }
+
+    @keyframes pathR2 {
+      0%   { transform: translate(544px, 440px) scale(0.75); opacity: 0; }
+      5%   { transform: translate(536px, 435px) scale(0.88); opacity: 1; }
+      16%  { transform: translate(518px, 424px) scale(0.86); opacity: 1; }
+      26%  { transform: translate(477px, 399px) scale(0.86); opacity: 1; }
+      35%  { transform: translate(432px, 370px) scale(0.92); opacity: 1; }
+      42%  { transform: translate(430px, 310px) scale(0.96); opacity: 1; }
+      71%  { transform: translate(430px, 160px) scale(0.96); opacity: 1; }
+      75%  { transform: translate(450px, 148px) scale(0.9);  opacity: 1; }
+      81%  { transform: translate(483px, 125px) scale(0.9);  opacity: 1; }
+      88%  { transform: translate(512px, 104px) scale(1.02); opacity: 1; }
+      94%  { transform: translate(516px, 101px) scale(0.5);  opacity: 0; }
+      100% { transform: translate(516px, 101px) scale(0.5);  opacity: 0; }
+    }
+
+    @keyframes pathT {
+      0%   { transform: translate(432px, 448px) scale(0.75); opacity: 0; }
+      5%   { transform: translate(432px, 440px) scale(0.88); opacity: 1; }
+      16%  { transform: translate(432px, 424px) scale(0.86); opacity: 1; }
+      30%  { transform: translate(430px, 370px) scale(0.9);  opacity: 1; }
+      42%  { transform: translate(430px, 310px) scale(0.96); opacity: 1; }
+      75%  { transform: translate(430px, 140px) scale(0.96); opacity: 1; }
+      88%  { transform: translate(430px, 98px)  scale(1.02); opacity: 1; }
+      94%  { transform: translate(430px, 94px)  scale(0.5);  opacity: 0; }
+      100% { transform: translate(430px, 94px)  scale(0.5);  opacity: 0; }
+    }
+
+    /* 水滴抵達葉子時，葉子輕輕亮一下（3.5s × 2 = 7.0s 主循環） */
+    .glow-l1 { animation: leafGlowShort 3.5s linear infinite; animation-delay: -0.35s; }
+    .glow-r1 { animation: leafGlowShort 3.5s linear infinite; animation-delay: -2.45s; }
+    .glow-r2 { animation: leafGlowLong  3.5s linear infinite; animation-delay: -1.05s; }
+    .glow-l2 { animation: leafGlowLong  3.5s linear infinite; animation-delay: -1.75s; }
+    .glow-t  { animation: leafGlowLong  3.5s linear infinite; animation-delay: -3.15s; }
+
+    @keyframes leafGlowShort {
+      0%, 60%  { opacity: 0; }
+      72%      { opacity: 0.62; }
+      78%      { opacity: 0.56; }
+      92%, 100% { opacity: 0; }
+    }
+
+    @keyframes leafGlowLong {
+      0%, 64%  { opacity: 0; }
+      76%      { opacity: 0.62; }
+      82%      { opacity: 0.56; }
+      95%, 100% { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    
+    <g id="water-drop">
+      <path d="M 0 -10 C 4 -4 7 0 7 4 A 7 7 0 1 1 -7 4 C -7 0 -4 -4 0 -10 Z" fill="#29B6F6" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <ellipse cx="-2.4" cy="2.2" rx="1.6" ry="3.1" fill="#FFFFFF" fill-opacity="0.78" transform="rotate(-14 -2.4 2.2)" />
+    </g>
+
+    
+    <g id="rain-drop">
+      <path d="M 0 -9 C 3.5 -3.5 5.5 0 5.5 3.5 A 5.5 5.5 0 1 1 -5.5 3.5 C -5.5 0 -3.5 -3.5 0 -9 Z" fill="#4FC3F7" stroke="#263238" stroke-width="2.4" stroke-linejoin="round" />
+      <ellipse cx="-1.9" cy="1.8" rx="1.3" ry="2.4" fill="#FFFFFF" fill-opacity="0.75" transform="rotate(-12 -1.9 1.8)" />
+    </g>
+
+    
+    <g id="seep-drop">
+      <circle cx="0" cy="0" r="4.5" fill="#4FC3F7" stroke="#263238" stroke-width="1.8" />
+      <circle cx="-1.4" cy="-1.4" r="1.3" fill="#FFFFFF" fill-opacity="0.8" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="310" fill="#EAF6FD" />
+  <path d="M 0 306 Q 120 250 270 286 Q 430 242 595 282 Q 715 256 800 282 L 800 306 Z" fill="#D8EFC7" />
+
+  
+  <rect x="0" y="308" width="800" height="152" fill="#B98456" />
+  <path d="M 0 364 Q 190 356 410 368 Q 620 358 800 366 L 800 460 L 0 460 Z" fill="#96643E" />
+
+  
+  <g fill="#CFA077">
+    <ellipse cx="42" cy="340" rx="9" ry="5" />
+    <ellipse cx="144" cy="408" rx="12" ry="6" />
+    <ellipse cx="640" cy="336" rx="10" ry="5.5" />
+    <ellipse cx="745" cy="344" rx="7" ry="4" />
+    <ellipse cx="72" cy="426" rx="10" ry="5.5" />
+    <ellipse cx="222" cy="436" rx="8" ry="4.5" />
+    <ellipse cx="604" cy="432" rx="11" ry="5.5" />
+    <ellipse cx="724" cy="428" rx="12" ry="6" />
+  </g>
+  <g fill="#7C4F2F">
+    <ellipse cx="88" cy="390" rx="7" ry="4" />
+    <ellipse cx="192" cy="428" rx="9" ry="4.5" />
+    <ellipse cx="320" cy="442" rx="8" ry="4" />
+    <ellipse cx="520" cy="444" rx="7" ry="3.5" />
+    <ellipse cx="688" cy="444" rx="9" ry="4.5" />
+    <ellipse cx="766" cy="382" rx="6" ry="3.5" />
+  </g>
+
+  
+  <path d="M 62 312 Q 72 368 164 388 Q 238 402 292 426 Q 348 446 430 448 Q 524 446 566 426 Q 584 400 550 368 Q 520 342 466 334 Q 368 320 232 312 Z" fill="#6EC6F5" fill-opacity="0.30" />
+  <path d="M 62 312 Q 72 364 160 378 Q 242 390 278 368 Q 280 340 228 312 Z" fill="#5BBDF2" fill-opacity="0.42" />
+
+  
+  <path d="M 0 296 Q 40 290 80 296 Q 120 291 160 296 Q 210 290 260 296 Q 330 292 410 296 L 450 296 Q 530 291 610 296 Q 700 290 800 296 L 800 314 Q 680 318 540 312 Q 445 316 408 312 Q 260 318 140 312 Q 60 318 0 313 Z" fill="#8BC34A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 0 302 Q 160 298 340 301 L 408 301 L 408 306 Q 220 306 0 306 Z" fill="#FFFFFF" fill-opacity="0.22" />
+  <path d="M 452 301 L 800 301 L 800 306 Q 620 306 452 306 Z" fill="#FFFFFF" fill-opacity="0.22" />
+
+  
+  <ellipse cx="120" cy="308" rx="46" ry="5.5" fill="#4FC3F7" fill-opacity="0.82" />
+  <ellipse cx="176" cy="310" rx="34" ry="4.5" fill="#4FC3F7" fill-opacity="0.72" />
+  <ellipse class="ripple rp1" cx="86" cy="306" rx="11" ry="3.2" fill="none" stroke="#FFFFFF" stroke-width="2" />
+  <ellipse class="ripple rp2" cx="122" cy="307" rx="13" ry="3.5" fill="none" stroke="#FFFFFF" stroke-width="2" />
+  <ellipse class="ripple rp3" cx="172" cy="308" rx="12" ry="3.2" fill="none" stroke="#FFFFFF" stroke-width="2" />
+
+  
+  <g>
+    <use href="#rain-drop" class="raindrop r1" transform="translate(84, 210)" />
+    <use href="#rain-drop" class="raindrop r2" transform="translate(84, 266)" />
+    <use href="#rain-drop" class="raindrop r3" transform="translate(120, 232)" />
+    <use href="#rain-drop" class="raindrop r4" transform="translate(120, 286)" />
+    <use href="#rain-drop" class="raindrop r5" transform="translate(156, 200)" />
+    <use href="#rain-drop" class="raindrop r6" transform="translate(156, 256)" />
+    <use href="#rain-drop" class="raindrop r7" transform="translate(192, 224)" />
+    <use href="#rain-drop" class="raindrop r8" transform="translate(192, 276)" />
+  </g>
+
+  
+  <g>
+    <use href="#seep-drop" class="seep" transform="translate(130, 333)" />
+    <use href="#seep-drop" class="seep-b" transform="translate(178, 341)" />
+    <use href="#seep-drop" class="seep-c" transform="translate(226, 355)" />
+  </g>
+
+  
+  <g id="cloud-sticker">
+    
+    <path d="M 82 178 C 52 178 44 148 64 134 C 60 108 86 90 112 100 C 128 76 168 78 180 106 C 208 104 226 128 216 152 C 228 170 212 178 192 178 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" />
+    
+    <path d="M 82 178 C 52 178 44 148 64 134 C 60 108 86 90 112 100 C 128 76 168 78 180 106 C 208 104 226 128 216 152 C 228 170 212 178 192 178 Z" fill="#CFE9FC" stroke="#263238" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+    
+    <path d="M 82 178 C 52 178 44 148 64 134 C 60 108 86 90 112 100 C 128 76 168 78 180 106 C 208 104 226 128 216 152 C 228 170 212 178 192 178 Z" fill="#CFE9FC" />
+    <path d="M 74 176 Q 138 158 206 172 Q 204 178 192 178 L 82 178 Q 76 178 74 176 Z" fill="#B2D9F7" />
+    
+    <path d="M 122 106 C 132 88 158 88 168 104 C 154 96 135 96 122 106 Z" fill="#FFFFFF" fill-opacity="0.72" />
+    <ellipse cx="92" cy="118" rx="14" ry="8" fill="#FFFFFF" fill-opacity="0.6" transform="rotate(-18 92 118)" />
+  </g>
+
+  
+  <g id="plant-sticker">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 430 306 Q 429 336 430 364" stroke-width="40" fill="none" />
+      <path d="M 430 356 Q 431 392 432 424" stroke-width="30" fill="none" />
+      <path d="M 426 328 Q 354 342 280 370" stroke-width="29" fill="none" />
+      <path d="M 340 348 Q 316 368 302 384" stroke-width="24" fill="none" />
+      <path d="M 428 362 Q 374 390 314 420" stroke-width="28" fill="none" />
+      <path d="M 380 388 Q 370 412 362 426" stroke-width="23" fill="none" />
+      <path d="M 434 332 Q 486 350 536 382" stroke-width="29" fill="none" />
+      <path d="M 484 352 Q 500 338 518 336" stroke-width="23" fill="none" />
+      <path d="M 432 370 Q 478 400 518 424" stroke-width="28" fill="none" />
+      <path d="M 468 394 Q 460 418 456 430" stroke-width="23" fill="none" />
+      
+      <path d="M 419 140 Q 418 225 413 310 L 447 310 Q 442 225 441 140 Z" stroke-width="18" />
+      <path d="M 426 164 Q 416 156 408 147" stroke-width="28" fill="none" />
+      <path d="M 434 164 Q 444 156 452 147" stroke-width="28" fill="none" />
+      <path d="M 425 230 Q 412 227 400 223" stroke-width="28" fill="none" />
+      <path d="M 435 212 Q 447 210 459 206" stroke-width="28" fill="none" />
+      
+      <path d="M 430 140 C 406 130 408 98 430 82 C 452 98 454 130 430 140 Z" stroke-width="18" />
+      <path d="M 410 148 C 398 106 364 82 334 92 C 334 134 374 160 410 148 Z" stroke-width="18" />
+      <path d="M 450 148 C 462 106 496 82 526 92 C 526 134 486 160 450 148 Z" stroke-width="18" />
+      <path d="M 402 224 C 388 184 336 172 294 198 C 316 240 368 252 402 224 Z" stroke-width="18" />
+      <path d="M 458 206 C 472 168 522 156 564 180 C 542 222 492 234 458 206 Z" stroke-width="18" />
+    </g>
+
+    
+    <g fill="#263238" stroke="#263238" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 430 306 Q 429 336 430 364" stroke-width="31" fill="none" />
+      <path d="M 430 356 Q 431 392 432 424" stroke-width="21" fill="none" />
+      <path d="M 426 328 Q 354 342 280 370" stroke-width="20" fill="none" />
+      <path d="M 340 348 Q 316 368 302 384" stroke-width="15" fill="none" />
+      <path d="M 428 362 Q 374 390 314 420" stroke-width="19" fill="none" />
+      <path d="M 380 388 Q 370 412 362 426" stroke-width="14" fill="none" />
+      <path d="M 434 332 Q 486 350 536 382" stroke-width="20" fill="none" />
+      <path d="M 484 352 Q 500 338 518 336" stroke-width="14" fill="none" />
+      <path d="M 432 370 Q 478 400 518 424" stroke-width="19" fill="none" />
+      <path d="M 468 394 Q 460 418 456 430" stroke-width="14" fill="none" />
+      
+      <path d="M 419 140 Q 418 225 413 310 L 447 310 Q 442 225 441 140 Z" stroke-width="9" />
+      <path d="M 426 164 Q 416 156 408 147" stroke-width="19" fill="none" />
+      <path d="M 434 164 Q 444 156 452 147" stroke-width="19" fill="none" />
+      <path d="M 425 230 Q 412 227 400 223" stroke-width="19" fill="none" />
+      <path d="M 435 212 Q 447 210 459 206" stroke-width="19" fill="none" />
+      
+      <path d="M 430 140 C 406 130 408 98 430 82 C 452 98 454 130 430 140 Z" stroke-width="9" />
+      <path d="M 410 148 C 398 106 364 82 334 92 C 334 134 374 160 410 148 Z" stroke-width="9" />
+      <path d="M 450 148 C 462 106 496 82 526 92 C 526 134 486 160 450 148 Z" stroke-width="9" />
+      <path d="M 402 224 C 388 184 336 172 294 198 C 316 240 368 252 402 224 Z" stroke-width="9" />
+      <path d="M 458 206 C 472 168 522 156 564 180 C 542 222 492 234 458 206 Z" stroke-width="9" />
+    </g>
+
+    
+    
+    <g fill="none" stroke="#DFB183" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 430 306 Q 429 336 430 364" stroke-width="22" />
+      <path d="M 430 356 Q 431 392 432 424" stroke-width="12" />
+      <path d="M 426 328 Q 354 342 280 370" stroke-width="11" />
+      <path d="M 340 348 Q 316 368 302 384" stroke-width="6" />
+      <path d="M 428 362 Q 374 390 314 420" stroke-width="10" />
+      <path d="M 380 388 Q 370 412 362 426" stroke-width="5" />
+      <path d="M 434 332 Q 486 350 536 382" stroke-width="11" />
+      <path d="M 484 352 Q 500 338 518 336" stroke-width="5" />
+      <path d="M 432 370 Q 478 400 518 424" stroke-width="10" />
+      <path d="M 468 394 Q 460 418 456 430" stroke-width="5" />
+    </g>
+
+    
+    <path d="M 419 140 Q 418 225 413 310 L 447 310 Q 442 225 441 140 Z" fill="#6AC456" />
+    <g fill="none" stroke="#6AC456" stroke-width="10" stroke-linecap="round">
+      <path d="M 426 164 Q 416 156 408 147" />
+      <path d="M 434 164 Q 444 156 452 147" />
+      <path d="M 425 230 Q 412 227 400 223" />
+      <path d="M 435 212 Q 447 210 459 206" />
+    </g>
+
+    
+    <path d="M 430 140 C 406 130 408 98 430 82 C 452 98 454 130 430 140 Z" fill="#65C452" />
+    <path d="M 410 148 C 398 106 364 82 334 92 C 334 134 374 160 410 148 Z" fill="#65C452" />
+    <path d="M 450 148 C 462 106 496 82 526 92 C 526 134 486 160 450 148 Z" fill="#65C452" />
+    <path d="M 402 224 C 388 184 336 172 294 198 C 316 240 368 252 402 224 Z" fill="#65C452" />
+    <path d="M 458 206 C 472 168 522 156 564 180 C 542 222 492 234 458 206 Z" fill="#65C452" />
+
+    
+    <path class="glow-t" d="M 430 140 C 406 130 408 98 430 82 C 452 98 454 130 430 140 Z" fill="#EFFF9B" opacity="0" />
+    <path class="glow-l2" d="M 410 148 C 398 106 364 82 334 92 C 334 134 374 160 410 148 Z" fill="#EFFF9B" opacity="0" />
+    <path class="glow-r2" d="M 450 148 C 462 106 496 82 526 92 C 526 134 486 160 450 148 Z" fill="#EFFF9B" opacity="0" />
+    <path class="glow-l1" d="M 402 224 C 388 184 336 172 294 198 C 316 240 368 252 402 224 Z" fill="#EFFF9B" opacity="0" />
+    <path class="glow-r1" d="M 458 206 C 472 168 522 156 564 180 C 542 222 492 234 458 206 Z" fill="#EFFF9B" opacity="0" />
+
+    
+    <g fill="#FFFFFF" fill-opacity="0.34">
+      
+      <path d="M 422 150 Q 421 224 418 298 L 423 298 Q 425 224 425 150 Z" fill-opacity="0.28" />
+      
+      <path d="M 424 316 L 424 348 L 427 348 L 427 316 Z" fill-opacity="0.28" />
+      <path d="M 294 361 Q 348 338 408 326 L 408 329 Q 349 341 295 364 Z" fill-opacity="0.26" />
+      <path d="M 526 372 Q 486 346 446 333 L 445 336 Q 484 349 524 375 Z" fill-opacity="0.26" />
+      
+      <path d="M 426 128 C 414 121 414 102 426 91 C 420 102 420 118 426 128 Z" />
+      <path d="M 398 130 C 386 106 364 94 345 96 C 362 100 382 112 398 130 Z" />
+      <path d="M 462 128 C 474 106 494 94 514 96 C 496 101 477 112 462 128 Z" />
+      <path d="M 389 207 C 374 186 340 180 310 194 C 338 188 368 192 389 207 Z" />
+      <path d="M 471 190 C 485 170 518 164 548 176 C 520 172 490 176 471 190 Z" />
+    </g>
+
+    
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      
+      <g stroke="#8CE0FF" stroke-opacity="0.72">
+        <path d="M 430 310 L 430 140" stroke-width="14" />
+        <path d="M 430 310 Q 429 360 432 420" stroke-width="11" />
+        <path d="M 282 369 Q 354 342 428 328" stroke-width="6.5" />
+        <path d="M 316 419 Q 374 390 428 362" stroke-width="6" />
+        <path d="M 534 381 Q 486 350 434 332" stroke-width="6.5" />
+        <path d="M 516 423 Q 478 400 432 370" stroke-width="6" />
+        
+        <path d="M 430 140 L 430 96" stroke-width="6" />
+        <path d="M 430 160 Q 418 154 410 148 Q 374 124 348 104" stroke-width="6" />
+        <path d="M 430 160 Q 442 154 450 148 Q 486 124 512 104" stroke-width="6" />
+        <path d="M 430 230 Q 415 228 402 224 Q 354 212 314 202" stroke-width="6" />
+        <path d="M 430 212 Q 444 210 458 206 Q 504 194 544 185" stroke-width="6" />
+      </g>
+      
+      <g stroke="#D9F4FF" stroke-opacity="0.82">
+        <path d="M 430 310 L 430 140" stroke-width="8" />
+        <path d="M 430 310 Q 429 360 432 420" stroke-width="6" />
+        <path d="M 282 369 Q 354 342 428 328" stroke-width="3.2" />
+        <path d="M 316 419 Q 374 390 428 362" stroke-width="3" />
+        <path d="M 534 381 Q 486 350 434 332" stroke-width="3.2" />
+        <path d="M 516 423 Q 478 400 432 370" stroke-width="3" />
+        <path d="M 430 140 L 430 96" stroke-width="3" />
+        <path d="M 430 160 Q 418 154 410 148 Q 374 124 348 104" stroke-width="3" />
+        <path d="M 430 160 Q 442 154 450 148 Q 486 124 512 104" stroke-width="3" />
+        <path d="M 430 230 Q 415 228 402 224 Q 354 212 314 202" stroke-width="3" />
+        <path d="M 430 212 Q 444 210 458 206 Q 504 194 544 185" stroke-width="3" />
+        
+        <path d="M 430 122 L 419 114 M 430 122 L 441 114 M 430 108 L 422 101 M 430 108 L 438 101" stroke-width="2" stroke-opacity="0.65" />
+        <path d="M 386 132 L 385 117 M 386 132 L 372 135 M 367 118 L 366 105 M 367 118 L 354 120" stroke-width="2" stroke-opacity="0.65" />
+        <path d="M 474 132 L 475 117 M 474 132 L 488 135 M 493 118 L 494 105 M 493 118 L 506 120" stroke-width="2" stroke-opacity="0.65" />
+        <path d="M 372 216 L 364 200 M 372 216 L 358 227 M 344 209 L 338 197 M 344 209 L 332 219" stroke-width="2" stroke-opacity="0.65" />
+        <path d="M 488 198 L 496 182 M 488 198 L 502 209 M 516 191 L 522 179 M 516 191 L 528 201" stroke-width="2" stroke-opacity="0.65" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="droplet-parade">
+    <use href="#water-drop" class="drop-l1-a" transform="translate(239, 363) scale(0.88)" />
+    <use href="#water-drop" class="drop-r2-a" transform="translate(520, 425) scale(0.86)" />
+    <use href="#water-drop" class="drop-l2-a" transform="translate(367, 394) scale(0.86)" />
+    <use href="#water-drop" class="drop-r1-a" transform="translate(453, 340) scale(0.90)" />
+    <use href="#water-drop" class="drop-t-a" transform="translate(430, 294) scale(0.96)" />
+    <use href="#water-drop" class="drop-l1-b" transform="translate(430, 245) scale(0.96)" />
+    <use href="#water-drop" class="drop-r2-b" transform="translate(430, 191) scale(0.96)" />
+    <use href="#water-drop" class="drop-l2-b" transform="translate(410, 148) scale(0.90)" />
+    <use href="#water-drop" class="drop-r1-b" transform="translate(536, 187) scale(1.00)" />
+    <use href="#water-drop" class="drop-t-b" transform="translate(430, 94) scale(0.50)" opacity="0" />
+  </g>
+
+  
+  <g id="title-capsule">
+    <rect x="240" y="14" width="320" height="46" rx="23" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="240" y="14" width="320" height="46" rx="23" fill="#FFE882" stroke="#263238" stroke-width="4.5" />
+    <rect x="256" y="20" width="288" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.45" />
+    <text x="400" y="45" text-anchor="middle" font-size="22" class="label-text">水在植物裡怎麼走？</text>
+  </g>
+
+  
+  <g id="label-1">
+    <line x1="578" y1="382" x2="544" y2="382" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+    <line x1="578" y1="382" x2="544" y2="382" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="544" cy="382" r="5" fill="#E67E22" stroke="#263238" stroke-width="2.5" />
+
+    <rect x="578" y="360" width="156" height="44" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="578" y="360" width="156" height="44" rx="22" fill="#FDE2C4" stroke="#263238" stroke-width="4.5" />
+    <rect x="594" y="365" width="124" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.42" />
+    <circle cx="602" cy="382" r="14" fill="#E67E22" stroke="#263238" stroke-width="3" />
+    <text x="602" y="388" text-anchor="middle" font-size="18" class="num-text">1</text>
+    <text x="674" y="389" text-anchor="middle" font-size="20" class="label-text">根吸水</text>
+  </g>
+
+  
+  <g id="label-2">
+    <line x1="508" y1="262" x2="451" y2="262" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+    <line x1="508" y1="262" x2="451" y2="262" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="451" cy="262" r="5" fill="#2196F3" stroke="#263238" stroke-width="2.5" />
+
+    <rect x="508" y="240" width="176" height="44" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="508" y="240" width="176" height="44" rx="22" fill="#CBEBFF" stroke="#263238" stroke-width="4.5" />
+    <rect x="524" y="245" width="144" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.45" />
+    <circle cx="532" cy="262" r="14" fill="#2196F3" stroke="#263238" stroke-width="3" />
+    <text x="532" y="268" text-anchor="middle" font-size="18" class="num-text">2</text>
+    <text x="614" y="269" text-anchor="middle" font-size="20" class="label-text">莖往上送</text>
+  </g>
+
+  
+  <g id="label-3">
+    <line x1="562" y1="111" x2="526" y2="111" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+    <line x1="562" y1="111" x2="526" y2="111" stroke="#263238" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="526" cy="111" r="5" fill="#4CAF50" stroke="#263238" stroke-width="2.5" />
+
+    <rect x="562" y="89" width="176" height="44" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="562" y="89" width="176" height="44" rx="22" fill="#D4F3C8" stroke="#263238" stroke-width="4.5" />
+    <rect x="578" y="94" width="144" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.45" />
+    <circle cx="586" cy="111" r="14" fill="#4CAF50" stroke="#263238" stroke-width="3" />
+    <text x="586" y="117" text-anchor="middle" font-size="18" class="num-text">3</text>
+    <text x="668" y="118" text-anchor="middle" font-size="20" class="label-text">送到葉子</text>
+  </g>
+</svg>

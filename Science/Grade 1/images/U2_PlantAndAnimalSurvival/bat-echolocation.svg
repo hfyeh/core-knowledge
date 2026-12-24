@@ -1,0 +1,538 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="蝙蝠發出橘色聲波，碰到飛蛾後變成藍色聲波反彈回耳朵，讓蝙蝠在黑暗中也能找到食物">
+  <style>
+    .bat-actor {
+      animation: bat-glide 8s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .moth-actor {
+      animation: moth-hover 4s ease-in-out infinite;
+    }
+
+    .wave-o1 {
+      animation: emit-o1 8s linear infinite;
+    }
+
+    .wave-o2 {
+      animation: emit-o2 8s linear infinite;
+    }
+
+    .wave-o3 {
+      animation: emit-o3 8s linear infinite;
+    }
+
+    .wave-b1 {
+      animation: return-b1 8s linear infinite;
+    }
+
+    .wave-b2 {
+      animation: return-b2 8s linear infinite;
+    }
+
+    .wave-b3 {
+      animation: return-b3 8s linear infinite;
+    }
+
+    .arrow-o {
+      animation: arrow-out 8s linear infinite;
+    }
+
+    .arrow-b {
+      animation: arrow-back 8s linear infinite;
+    }
+
+    .echo-bounce {
+      animation: bounce-flash 8s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .ear-glow,
+    .ear-alert {
+      animation: ear-light 8s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .pill-emit {
+      animation: pulse-emit 8s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .pill-return {
+      animation: pulse-return 8s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* 蝙蝠：0% 停在起始位置；聽到回音後（73%-87%）往飛蛾前進再回到起點 */
+    @keyframes bat-glide {
+      0%, 72% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      76% {
+        transform: translate(12px, -3px) rotate(2deg);
+      }
+      82% {
+        transform: translate(50px, -8px) rotate(3deg);
+      }
+      86% {
+        transform: translate(46px, -6px) rotate(2deg);
+      }
+      94%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+    }
+
+    /* 飛蛾：輕微原地上下飛行 */
+    @keyframes moth-hover {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    /* 橘色聲波：0% 全顯示；10%-46% 依序向右擴散；95%-100% 恢復全顯示 */
+    @keyframes emit-o1 {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(-6px); }
+      11% { opacity: 0; transform: translateX(-6px); }
+      15% { opacity: 1; transform: translateX(0px); }
+      34% { opacity: 1; transform: translateX(6px); }
+      42% { opacity: 0; transform: translateX(8px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    @keyframes emit-o2 {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(-6px); }
+      19% { opacity: 0; transform: translateX(-6px); }
+      23% { opacity: 1; transform: translateX(0px); }
+      36% { opacity: 1; transform: translateX(6px); }
+      44% { opacity: 0; transform: translateX(8px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    @keyframes emit-o3 {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(-6px); }
+      27% { opacity: 0; transform: translateX(-6px); }
+      31% { opacity: 1; transform: translateX(0px); }
+      38% { opacity: 1; transform: translateX(6px); }
+      46% { opacity: 0; transform: translateX(8px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    @keyframes arrow-out {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(0px); }
+      20% { opacity: 0; transform: translateX(-3px); }
+      28%, 39% { opacity: 1; transform: translateX(3px); }
+      46% { opacity: 0; transform: translateX(5px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    /* 碰到飛蛾時的反彈閃光弧 */
+    @keyframes bounce-flash {
+      0%, 34% { opacity: 0; transform: scale(0.88); }
+      38% { opacity: 1; transform: scale(1.06); }
+      42% { opacity: 0.9; transform: scale(1.1); }
+      47%, 100% { opacity: 0; transform: scale(1.16); }
+    }
+
+    /* 藍色聲波：0% 全顯示；38%-70% 依序向左反彈回耳朵；95%-100% 恢復全顯示 */
+    @keyframes return-b1 {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(6px); }
+      38% { opacity: 0; transform: translateX(6px); }
+      42% { opacity: 1; transform: translateX(0px); }
+      59% { opacity: 1; transform: translateX(-6px); }
+      66% { opacity: 0; transform: translateX(-8px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    @keyframes return-b2 {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(6px); }
+      46% { opacity: 0; transform: translateX(6px); }
+      50% { opacity: 1; transform: translateX(0px); }
+      61% { opacity: 1; transform: translateX(-6px); }
+      68% { opacity: 0; transform: translateX(-8px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    @keyframes return-b3 {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(6px); }
+      54% { opacity: 0; transform: translateX(6px); }
+      58% { opacity: 1; transform: translateX(0px); }
+      64% { opacity: 1; transform: translateX(-6px); }
+      71% { opacity: 0; transform: translateX(-8px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    @keyframes arrow-back {
+      0%, 6% { opacity: 1; transform: translateX(0px); }
+      9% { opacity: 0; transform: translateX(0px); }
+      48% { opacity: 0; transform: translateX(3px); }
+      56%, 65% { opacity: 1; transform: translateX(-3px); }
+      71% { opacity: 0; transform: translateX(-5px); }
+      94% { opacity: 0; transform: translateX(0px); }
+      99%, 100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    /* 蝙蝠大耳朵收到回音後亮起 */
+    @keyframes ear-light {
+      0%, 58% { opacity: 0; transform: scale(1); }
+      62% { opacity: 1; transform: scale(1.06); }
+      66% { opacity: 0.75; transform: scale(1.02); }
+      70% { opacity: 1; transform: scale(1.08); }
+      76%, 100% { opacity: 0; transform: scale(1); }
+    }
+
+    /* 彩色標籤輕微放大提示當前階段（文字全程保持清晰可讀） */
+    @keyframes pulse-emit {
+      0%, 10%, 44%, 100% { transform: scale(1); }
+      24% { transform: scale(1.05); }
+    }
+
+    @keyframes pulse-return {
+      0%, 38%, 70%, 100% { transform: scale(1); }
+      54% { transform: scale(1.05); }
+    }
+
+    .label-text {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Heiti TC', sans-serif;
+      font-weight: 800;
+      fill: #263238;
+      text-anchor: middle;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="400" fill="#1E375C" />
+  <path d="M 0 112 Q 190 78 400 108 T 800 94 L 800 400 L 0 400 Z" fill="#233F69" />
+  <path d="M 0 218 Q 220 184 440 214 T 800 196 L 800 400 L 0 400 Z" fill="#2A4A78" />
+
+  
+  <g opacity="0.88">
+    <path d="M 730 34 A 28 28 0 1 0 738 82 A 28 28 0 0 1 730 34 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" stroke-opacity="0.72" />
+    <path d="M 730 34 A 28 28 0 1 0 738 82 A 28 28 0 0 1 730 34 Z" fill="#EDE4BA" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M 714 42 A 20 20 0 0 0 704 68" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <g>
+    
+    <path d="M 0 290 Q 145 264 300 286 T 600 278 Q 710 268 800 284 L 800 400 L 0 400 Z" fill="#15253E" />
+
+    
+    <g fill="#15253E" stroke="#15253E" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="48" y1="306" x2="48" y2="262" stroke-width="14" />
+      <path d="M 48 284 L 35 284 L 35 272" fill="none" stroke-width="9" />
+      <path d="M 48 288 L 61 288 L 61 275" fill="none" stroke-width="9" />
+    </g>
+
+    
+    <g fill="#15253E" stroke="#15253E" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="218" y1="308" x2="218" y2="278" stroke-width="11" />
+      <path d="M 218 293 L 208 293 L 208 285" fill="none" stroke-width="7" />
+    </g>
+
+    
+    <g fill="#15253E" stroke="#15253E" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="566" y1="308" x2="566" y2="274" stroke-width="11" />
+      <path d="M 566 290 L 577 290 L 577 281" fill="none" stroke-width="7" />
+    </g>
+
+    
+    <g fill="#15253E" stroke="#15253E" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="748" y1="306" x2="748" y2="228" stroke-width="16" />
+      <path d="M 748 268 L 728 268 L 728 250" fill="none" stroke-width="10" />
+      <path d="M 748 258 L 767 258 L 767 240" fill="none" stroke-width="10" />
+    </g>
+
+    
+    <path d="M 0 322 Q 205 302 415 318 T 800 306 L 800 400 L 0 400 Z" fill="#0E1B2E" />
+  </g>
+
+  
+  <g>
+    
+    <g class="wave-o1" fill="none" stroke-linecap="round">
+      <path d="M 244 180 Q 264 196 244 212" stroke="#FFFFFF" stroke-width="20" />
+      <path d="M 244 180 Q 264 196 244 212" stroke="#263238" stroke-width="14" />
+      <path d="M 244 180 Q 264 196 244 212" stroke="#FF9124" stroke-width="7.5" />
+      <path d="M 246 184 Q 261 196 246 208" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" />
+    </g>
+
+    
+    <g class="wave-o2" fill="none" stroke-linecap="round">
+      <path d="M 358 186 Q 386 208 358 230" stroke="#FFFFFF" stroke-width="20" />
+      <path d="M 358 186 Q 386 208 358 230" stroke="#263238" stroke-width="14" />
+      <path d="M 358 186 Q 386 208 358 230" stroke="#FF9124" stroke-width="7.5" />
+      <path d="M 360 190 Q 382 208 360 226" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" />
+    </g>
+
+    
+    <g class="wave-o3" fill="none" stroke-linecap="round">
+      <path d="M 472 191 Q 504 215 472 239" stroke="#FFFFFF" stroke-width="20" />
+      <path d="M 472 191 Q 504 215 472 239" stroke="#263238" stroke-width="14" />
+      <path d="M 472 191 Q 504 215 472 239" stroke="#FF9124" stroke-width="7.5" />
+      <path d="M 474 195 Q 500 215 474 235" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" />
+    </g>
+
+    
+    <g class="arrow-o" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 520 205 L 534 215 L 520 225 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+      <path d="M 520 205 L 534 215 L 520 225 Z" fill="#FF9124" stroke="#263238" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g class="echo-bounce" fill="none" stroke-linecap="round">
+    <path d="M 556 154 Q 540 184 556 214" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.9" />
+    <path d="M 556 154 Q 540 184 556 214" stroke="#7CE0FF" stroke-width="5.5" />
+  </g>
+
+  
+  <g>
+    
+    <g class="wave-b1" fill="none" stroke-linecap="round">
+      <path d="M 498 128 Q 478 144 498 160" stroke="#FFFFFF" stroke-width="20" />
+      <path d="M 498 128 Q 478 144 498 160" stroke="#263238" stroke-width="14" />
+      <path d="M 498 128 Q 478 144 498 160" stroke="#45C8FF" stroke-width="7.5" />
+      <path d="M 496 132 Q 481 144 496 156" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" />
+    </g>
+
+    
+    <g class="wave-b2" fill="none" stroke-linecap="round">
+      <path d="M 382 110 Q 354 132 382 154" stroke="#FFFFFF" stroke-width="20" />
+      <path d="M 382 110 Q 354 132 382 154" stroke="#263238" stroke-width="14" />
+      <path d="M 382 110 Q 354 132 382 154" stroke="#45C8FF" stroke-width="7.5" />
+      <path d="M 380 114 Q 358 132 380 150" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" />
+    </g>
+
+    
+    <g class="wave-b3" fill="none" stroke-linecap="round">
+      <path d="M 268 92 Q 232 120 268 148" stroke="#FFFFFF" stroke-width="20" />
+      <path d="M 268 92 Q 232 120 268 148" stroke="#263238" stroke-width="14" />
+      <path d="M 268 92 Q 232 120 268 148" stroke="#45C8FF" stroke-width="7.5" />
+      <path d="M 266 96 Q 236 120 266 144" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" />
+    </g>
+
+    
+    <g class="arrow-b" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 222 109 L 208 119 L 222 129 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+      <path d="M 222 109 L 208 119 L 222 129 Z" fill="#45C8FF" stroke="#263238" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <g class="bat-actor">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+      
+      <path d="M 158 200 C 174 194 186 194 194 196 C 204 200 212 210 214 222 C 204 224 198 232 194 242 C 184 234 176 236 170 246 C 162 242 156 236 156 224 Z" />
+      
+      <path d="M 114 188 C 98 162 84 138 74 132 C 60 134 40 142 30 156 C 36 182 40 202 48 218 C 58 208 70 212 78 228 C 86 216 98 220 108 234 C 112 228 116 220 116 210 Z" />
+      <path d="M 71 133 C 70 123 77 122 80 131" />
+      
+      <path d="M 121 238 C 118 246 121 250 126 249 C 130 248 132 244 130 238" />
+      <path d="M 142 238 C 141 246 144 250 149 249 C 153 248 155 244 151 238" />
+      
+      <path d="M 106 200 C 104 228 118 244 136 244 C 156 244 166 226 163 198 C 160 180 148 172 134 172 C 118 172 108 182 106 200 Z" />
+      <path d="M 114 156 C 114 132 130 120 150 120 C 170 120 184 132 184 154 C 184 176 170 188 148 188 C 128 188 114 176 114 156 Z" />
+      
+      <path d="M 118 136 C 106 112 108 92 122 90 C 134 90 140 106 140 124 Z" />
+      <path d="M 158 124 C 164 102 176 88 188 92 C 198 96 192 118 178 138 Z" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 158 200 C 174 194 186 194 194 196 C 204 200 212 210 214 222 C 204 224 198 232 194 242 C 184 234 176 236 170 246 C 162 242 156 236 156 224 Z" fill="#6F442C" stroke="#263238" stroke-width="4.5" />
+      <path d="M 194 196 Q 194 218 194 242" fill="none" stroke="#4F2E1C" stroke-width="3.2" />
+      <path d="M 194 196 Q 182 220 170 246" fill="none" stroke="#4F2E1C" stroke-width="3.2" />
+      <path d="M 190 203 C 199 205 206 211 208 218 C 201 219 195 213 190 207 Z" fill="#FFFFFF" fill-opacity="0.2" stroke="none" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 71 133 C 70 123 77 122 80 131" fill="#8E5A3B" stroke="#263238" stroke-width="4" />
+      <path d="M 114 188 C 98 162 84 138 74 132 C 60 134 40 142 30 156 C 36 182 40 202 48 218 C 58 208 70 212 78 228 C 86 216 98 220 108 234 C 112 228 116 220 116 210 Z" fill="#784B31" stroke="#263238" stroke-width="4.5" />
+      <path d="M 74 132 Q 56 174 48 218" fill="none" stroke="#4F2E1C" stroke-width="3.5" />
+      <path d="M 74 132 Q 76 180 78 228" fill="none" stroke="#4F2E1C" stroke-width="3.5" />
+      <path d="M 74 132 Q 92 182 108 234" fill="none" stroke="#4F2E1C" stroke-width="3.5" />
+      <path d="M 72 144 C 58 148 45 154 39 164 C 45 169 57 163 69 154 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="none" />
+    </g>
+
+    
+    <g fill="#6F442C" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 121 238 C 118 246 121 250 126 249 C 130 248 132 244 130 238 Z" />
+      <path d="M 142 238 C 141 246 144 250 149 249 C 153 248 155 244 151 238 Z" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 106 200 C 104 228 118 244 136 244 C 156 244 166 226 163 198 C 160 180 148 172 134 172 C 118 172 108 182 106 200 Z" fill="#8F5C3C" stroke="#263238" stroke-width="4.5" />
+      <path d="M 118 206 C 117 224 126 236 138 236 C 150 236 156 222 155 206 C 152 196 146 192 137 192 C 127 192 120 198 118 206 Z" fill="#C99570" stroke="none" />
+      <ellipse cx="122" cy="196" rx="6" ry="12" transform="rotate(-14 122 196)" fill="#FFFFFF" fill-opacity="0.2" stroke="none" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 118 136 C 106 112 108 92 122 90 C 134 90 140 106 140 124 Z" fill="#8F5C3C" stroke="#263238" stroke-width="4.5" />
+      <path d="M 122 130 C 115 114 116 101 124 99 C 130 99 133 110 134 122 Z" fill="#F2A499" stroke="#263238" stroke-width="2.5" />
+      <path class="ear-glow" d="M 122 130 C 115 114 116 101 124 99 C 130 99 133 110 134 122 Z" fill="#FFE55C" stroke="#FFF4B0" stroke-width="2" />
+
+      <path d="M 158 124 C 164 102 176 88 188 92 C 198 96 192 118 178 138 Z" fill="#8F5C3C" stroke="#263238" stroke-width="4.5" />
+      <path d="M 164 123 C 169 108 177 99 184 101 C 189 104 185 117 175 130 Z" fill="#F2A499" stroke="#263238" stroke-width="2.5" />
+      <path class="ear-glow" d="M 164 123 C 169 108 177 99 184 101 C 189 104 185 117 175 130 Z" fill="#FFE55C" stroke="#FFF4B0" stroke-width="2" />
+    </g>
+
+    
+    <g class="ear-alert" fill="none" stroke-linecap="round">
+      <path d="M 102 108 C 98 94 105 82 119 78" stroke="#FFE55C" stroke-width="6" />
+      <path d="M 183 78 C 198 81 206 94 201 108" stroke="#FFE55C" stroke-width="6" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 114 156 C 114 132 130 120 150 120 C 170 120 184 132 184 154 C 184 176 170 188 148 188 C 128 188 114 176 114 156 Z" fill="#8F5C3C" stroke="#263238" stroke-width="4.5" />
+      <path d="M 128 133 C 138 125 154 125 162 131 C 154 137 138 137 128 133 Z" fill="#FFFFFF" fill-opacity="0.22" stroke="none" />
+
+      
+      <circle cx="141" cy="148" r="6.5" fill="#263238" stroke="none" />
+      <circle cx="143" cy="146" r="2.2" fill="#FFFFFF" stroke="none" />
+      <circle cx="163" cy="142" r="5" fill="#263238" stroke="none" />
+      <circle cx="164.5" cy="140.5" r="1.8" fill="#FFFFFF" stroke="none" />
+
+      
+      <ellipse cx="132" cy="162" rx="6" ry="3.5" fill="#E68F85" fill-opacity="0.45" stroke="none" />
+      <ellipse cx="172" cy="155" rx="4.2" ry="2.8" fill="#263238" stroke="none" />
+
+      
+      <path d="M 152 165 C 164 160 179 162 183 170 C 180 181 165 184 154 177 C 150 173 150 168 152 165 Z" fill="#4A1F1B" stroke="#263238" stroke-width="3.5" />
+      <path d="M 158 177 C 162 171 172 171 176 175 C 172 180 164 181 158 177 Z" fill="#F28595" stroke="none" />
+      <path d="M 159 164 L 162 169 L 165 163 Z" fill="#FFFFFF" stroke="#263238" stroke-width="1.8" />
+      <path d="M 171 163 L 174 168 L 176 164 Z" fill="#FFFFFF" stroke="#263238" stroke-width="1.8" />
+    </g>
+  </g>
+
+  
+  <g class="moth-actor">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+      
+      <path d="M 607 166 C 594 150 584 144 574 142" fill="none" />
+      <path d="M 596 153 L 591 146 M 588 147 L 584 140 M 580 144 L 577 137" fill="none" />
+      <path d="M 616 163 C 608 142 600 134 590 130" fill="none" />
+      <path d="M 609 147 L 614 141 M 603 139 L 607 133 M 596 134 L 599 128" fill="none" />
+      
+      <path d="M 622 174 C 608 146 616 126 642 126 C 668 126 680 144 662 172 Z" />
+      
+      <path d="M 634 198 C 660 202 688 210 694 228 C 698 242 676 248 656 238 C 644 232 638 216 634 198 Z" />
+      <path d="M 628 182 C 646 154 686 138 714 152 C 728 160 722 192 698 206 C 680 216 654 206 636 196 Z" />
+      
+      <ellipse cx="644" cy="212" rx="15" ry="22" transform="rotate(-28 644 212)" />
+      <ellipse cx="628" cy="188" rx="18" ry="15" />
+      <circle cx="612" cy="176" r="14" />
+    </g>
+
+    
+    <g fill="none" stroke="#4E342E" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 607 166 C 594 150 584 144 574 142" />
+      <path d="M 596 153 L 591 146 M 588 147 L 584 140 M 580 144 L 577 137" stroke-width="3" />
+      <path d="M 616 163 C 608 142 600 134 590 130" />
+      <path d="M 609 147 L 614 141 M 603 139 L 607 133 M 596 134 L 599 128" stroke-width="3" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 622 174 C 608 146 616 126 642 126 C 668 126 680 144 662 172 Z" fill="#E3CCA0" stroke="#263238" stroke-width="4.5" />
+      <circle cx="644" cy="144" r="7" fill="#A67B53" stroke="none" />
+      <path d="M 624 142 C 630 133 644 132 652 136 C 644 140 632 141 624 142 Z" fill="#FFFFFF" fill-opacity="0.32" stroke="none" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="644" cy="212" rx="15" ry="22" transform="rotate(-28 644 212)" fill="#D6B88C" stroke="#263238" stroke-width="4.5" />
+      <path d="M 632 208 Q 645 204 654 200" fill="none" stroke="#96734B" stroke-width="3.2" />
+      <path d="M 638 220 Q 650 216 659 212" fill="none" stroke="#96734B" stroke-width="3.2" />
+
+      <ellipse cx="628" cy="188" rx="18" ry="15" fill="#C7A575" stroke="#263238" stroke-width="4.5" />
+      <circle cx="612" cy="176" r="14" fill="#D8BC8E" stroke="#263238" stroke-width="4.5" />
+      <path d="M 605 169 C 609 164 617 164 620 169 C 616 171 609 171 605 169 Z" fill="#FFFFFF" fill-opacity="0.3" stroke="none" />
+
+      
+      <circle cx="607" cy="176" r="5" fill="#263238" stroke="none" />
+      <circle cx="605.5" cy="174.5" r="1.8" fill="#FFFFFF" stroke="none" />
+      <ellipse cx="614" cy="184" rx="3.5" ry="2" fill="#E6988D" fill-opacity="0.45" stroke="none" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 634 198 C 660 202 688 210 694 228 C 698 242 676 248 656 238 C 644 232 638 216 634 198 Z" fill="#E5CFA0" stroke="#263238" stroke-width="4.5" />
+      <circle cx="672" cy="226" r="5.5" fill="#A67B53" stroke="none" />
+    </g>
+
+    
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 628 182 C 646 154 686 138 714 152 C 728 160 722 192 698 206 C 680 216 654 206 636 196 Z" fill="#F4E5BC" stroke="#263238" stroke-width="4.5" />
+      <path d="M 662 156 C 674 166 672 184 662 200" fill="none" stroke="#C49A6C" stroke-width="6" />
+      <circle cx="696" cy="176" r="11" fill="#8E623C" stroke="none" />
+      <circle cx="696" cy="176" r="5" fill="#FFF3C4" stroke="none" />
+      <path d="M 652 164 C 668 152 692 148 708 156 C 694 164 670 166 652 164 Z" fill="#FFFFFF" fill-opacity="0.35" stroke="none" />
+    </g>
+  </g>
+
+  
+  <g class="pill-return">
+    <rect x="306" y="24" width="184" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="306" y="24" width="184" height="40" rx="20" fill="#7CE0FF" stroke="#263238" stroke-width="4.5" />
+    <rect x="322" y="30" width="152" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.38" />
+    <text x="398" y="51" font-size="19" class="label-text">聲音反彈回來</text>
+  </g>
+
+  
+  <g class="pill-emit">
+    <rect x="332" y="268" width="136" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" />
+    <rect x="332" y="268" width="136" height="40" rx="20" fill="#FFAE42" stroke="#263238" stroke-width="4.5" />
+    <rect x="348" y="274" width="104" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.38" />
+    <text x="400" y="295" font-size="19" class="label-text">發出聲音</text>
+  </g>
+
+  
+  <g>
+    <rect x="84" y="272" width="84" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="84" y="272" width="84" height="32" rx="16" fill="#F2D9C4" stroke="#263238" stroke-width="4" />
+    <rect x="98" y="276" width="56" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.4" />
+    <text x="126" y="294" font-size="17" class="label-text">蝙蝠</text>
+  </g>
+
+  <g>
+    <rect x="604" y="272" width="84" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" />
+    <rect x="604" y="272" width="84" height="32" rx="16" fill="#F3E8C8" stroke="#263238" stroke-width="4" />
+    <rect x="618" y="276" width="56" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.4" />
+    <text x="646" y="294" font-size="17" class="label-text">飛蛾</text>
+  </g>
+
+  
+  <g>
+    <rect x="240" y="332" width="320" height="48" rx="24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" />
+    <rect x="240" y="332" width="320" height="48" rx="24" fill="#FFD54F" stroke="#263238" stroke-width="4.5" />
+    <rect x="262" y="339" width="276" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.38" />
+    <text x="400" y="364" font-size="22" class="label-text">看不清楚也能找到食物</text>
+  </g>
+</svg>
