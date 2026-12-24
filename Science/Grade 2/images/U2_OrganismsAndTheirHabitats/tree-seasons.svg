@@ -1,0 +1,675 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="一棵蘋果樹的四季變化圖：春開花長葉、夏長滿綠葉與綠果、秋葉子變色與紅蘋果成熟飄落、冬葉子掉光與地面積雪">
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 700;
+      fill: #263238;
+      text-anchor: middle;
+    }
+
+    .season {
+      opacity: 1;
+      transform-origin: 79px 182px;
+    }
+    .season-spring { animation: focus-spring 10s ease-in-out infinite; }
+    .season-summer { animation: focus-summer 10s ease-in-out infinite; }
+    .season-autumn { animation: focus-autumn 10s ease-in-out infinite; }
+    .season-winter { animation: focus-winter 10s ease-in-out infinite; }
+
+    .card-border {
+      stroke: #263238;
+      stroke-width: 4px;
+    }
+    .border-spring { animation: b-spring 10s ease-in-out infinite; }
+    .border-summer { animation: b-summer 10s ease-in-out infinite; }
+    .border-autumn { animation: b-autumn 10s ease-in-out infinite; }
+    .border-winter { animation: b-winter 10s ease-in-out infinite; }
+
+    .day-box {
+      stroke: #263238;
+      stroke-width: 3px;
+    }
+    .day-spring { animation: d-spring 10s ease-in-out infinite; }
+    .day-summer { animation: d-summer 10s ease-in-out infinite; }
+    .day-autumn { animation: d-autumn 10s ease-in-out infinite; }
+    .day-winter { animation: d-winter 10s ease-in-out infinite; }
+
+    .flower-sway {
+      transform-origin: 0px 0px;
+      animation: blossom-sway 2.5s ease-in-out infinite;
+    }
+    .f-d1 { animation-delay: 0s; }
+    .f-d2 { animation-delay: -0.6s; }
+    .f-d3 { animation-delay: -1.1s; }
+    .f-d4 { animation-delay: -0.3s; }
+    .f-d5 { animation-delay: -1.5s; }
+    .f-d6 { animation-delay: -0.9s; }
+
+    .summer-canopy-sway {
+      transform-origin: 88px 210px;
+      animation: canopy-breeze 3.333s ease-in-out infinite;
+    }
+
+    .fall-leaf {
+      transform-origin: 0px 0px;
+      animation: autumn-leaf-fall 10s ease-in-out infinite;
+    }
+    .fall-apple {
+      transform-origin: 0px 0px;
+      animation: autumn-apple-fall 10s ease-in-out infinite;
+    }
+
+    .snow {
+      opacity: 1;
+      animation: snow-drift 5s ease-in-out infinite;
+    }
+    .s-d1 { animation-delay: 0s; }
+    .s-d2 { animation-delay: -1.3s; }
+    .s-d3 { animation-delay: -2.6s; }
+    .s-d4 { animation-delay: -0.7s; }
+    .s-d5 { animation-delay: -3.2s; }
+    .s-d6 { animation-delay: -1.9s; }
+    .s-d7 { animation-delay: -4.1s; }
+
+    .arrow-step {
+      fill: #ffe082;
+      transform-origin: 0px 0px;
+    }
+    .arrow-1 { animation: arr-1 10s ease-in-out infinite; }
+    .arrow-2 { animation: arr-2 10s ease-in-out infinite; }
+    .arrow-3 { animation: arr-3 10s ease-in-out infinite; }
+    .arrow-4-line {
+      stroke: #ffe082;
+      stroke-width: 6px;
+      animation: arr-4-stroke 10s ease-in-out infinite;
+    }
+    .arrow-4-head {
+      fill: #ffe082;
+      animation: arr-4-fill 10s ease-in-out infinite;
+    }
+    .loop-pill-border {
+      stroke: #263238;
+      stroke-width: 3.5px;
+      animation: loop-pill-hi 10s ease-in-out infinite;
+    }
+
+    @keyframes focus-spring {
+      0%, 21% { opacity: 1; transform: scale(1.024); }
+      26%, 95% { opacity: 0.65; transform: scale(0.99); }
+      100% { opacity: 1; transform: scale(1.024); }
+    }
+    @keyframes focus-summer {
+      0%, 21% { opacity: 0.65; transform: scale(0.99); }
+      25%, 46% { opacity: 1; transform: scale(1.024); }
+      51%, 100% { opacity: 0.65; transform: scale(0.99); }
+    }
+    @keyframes focus-autumn {
+      0%, 46% { opacity: 0.65; transform: scale(0.99); }
+      50%, 71% { opacity: 1; transform: scale(1.024); }
+      76%, 100% { opacity: 0.65; transform: scale(0.99); }
+    }
+    @keyframes focus-winter {
+      0%, 71% { opacity: 0.65; transform: scale(0.99); }
+      75%, 96% { opacity: 1; transform: scale(1.024); }
+      100% { opacity: 0.65; transform: scale(0.99); }
+    }
+
+    @keyframes b-spring {
+      0%, 21% { stroke: #d81b60; stroke-width: 6.5px; }
+      26%, 95% { stroke: #263238; stroke-width: 4px; }
+      100% { stroke: #d81b60; stroke-width: 6.5px; }
+    }
+    @keyframes b-summer {
+      0%, 21% { stroke: #263238; stroke-width: 4px; }
+      25%, 46% { stroke: #2e7d32; stroke-width: 6.5px; }
+      51%, 100% { stroke: #263238; stroke-width: 4px; }
+    }
+    @keyframes b-autumn {
+      0%, 46% { stroke: #263238; stroke-width: 4px; }
+      50%, 71% { stroke: #e65100; stroke-width: 6.5px; }
+      76%, 100% { stroke: #263238; stroke-width: 4px; }
+    }
+    @keyframes b-winter {
+      0%, 71% { stroke: #263238; stroke-width: 4px; }
+      75%, 96% { stroke: #1565c0; stroke-width: 6.5px; }
+      100% { stroke: #263238; stroke-width: 4px; }
+    }
+
+    @keyframes d-spring {
+      0%, 21% { stroke: #d81b60; stroke-width: 4px; }
+      26%, 95% { stroke: #263238; stroke-width: 3px; }
+      100% { stroke: #d81b60; stroke-width: 4px; }
+    }
+    @keyframes d-summer {
+      0%, 21% { stroke: #263238; stroke-width: 3px; }
+      25%, 46% { stroke: #2e7d32; stroke-width: 4px; }
+      51%, 100% { stroke: #263238; stroke-width: 3px; }
+    }
+    @keyframes d-autumn {
+      0%, 46% { stroke: #263238; stroke-width: 3px; }
+      50%, 71% { stroke: #e65100; stroke-width: 4px; }
+      76%, 100% { stroke: #263238; stroke-width: 3px; }
+    }
+    @keyframes d-winter {
+      0%, 71% { stroke: #263238; stroke-width: 3px; }
+      75%, 96% { stroke: #1565c0; stroke-width: 4px; }
+      100% { stroke: #263238; stroke-width: 3px; }
+    }
+
+    @keyframes blossom-sway {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    @keyframes canopy-breeze {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    @keyframes autumn-leaf-fall {
+      0%, 49% { transform: translate(-16px, -96px) rotate(-18deg); }
+      56% { transform: translate(-4px, -68px) rotate(18deg); }
+      62% { transform: translate(-15px, -42px) rotate(-20deg); }
+      68% { transform: translate(-3px, -18px) rotate(14deg); }
+      74%, 97% { transform: translate(0px, 0px) rotate(0deg); }
+      100% { transform: translate(-16px, -96px) rotate(-18deg); }
+    }
+
+    @keyframes autumn-apple-fall {
+      0%, 52% { transform: translate(0px, -84px); }
+      59% { transform: translate(0px, 0px); }
+      62% { transform: translate(0px, -10px); }
+      65% { transform: translate(0px, 0px); }
+      67% { transform: translate(0px, -3px); }
+      70%, 97% { transform: translate(0px, 0px); }
+      100% { transform: translate(0px, -84px); }
+    }
+
+    @keyframes snow-drift {
+      0% { transform: translate(0px, -20px); opacity: 0.9; }
+      25% { transform: translate(4px, -6px); opacity: 1; }
+      55% { transform: translate(-4px, 10px); opacity: 1; }
+      85% { transform: translate(3px, 24px); opacity: 0.9; }
+      94% { transform: translate(3px, 27px); opacity: 0.25; }
+      96% { transform: translate(0px, -20px); opacity: 0.25; }
+      100% { transform: translate(0px, -20px); opacity: 0.9; }
+    }
+
+    @keyframes arr-1 {
+      0%, 17%, 31%, 100% { fill: #ffe082; transform: scale(1); }
+      21%, 26% { fill: #ff8f00; transform: scale(1.18); }
+    }
+    @keyframes arr-2 {
+      0%, 42%, 56%, 100% { fill: #ffe082; transform: scale(1); }
+      46%, 51% { fill: #ff8f00; transform: scale(1.18); }
+    }
+    @keyframes arr-3 {
+      0%, 67%, 81%, 100% { fill: #ffe082; transform: scale(1); }
+      71%, 76% { fill: #ff8f00; transform: scale(1.18); }
+    }
+    @keyframes arr-4-stroke {
+      0%, 3% { stroke: #ff8f00; stroke-width: 7.5px; }
+      7%, 89% { stroke: #ffe082; stroke-width: 6px; }
+      93%, 100% { stroke: #ff8f00; stroke-width: 7.5px; }
+    }
+    @keyframes arr-4-fill {
+      0%, 3% { fill: #ff8f00; }
+      7%, 89% { fill: #ffe082; }
+      93%, 100% { fill: #ff8f00; }
+    }
+    @keyframes loop-pill-hi {
+      0%, 3% { stroke: #ef6c00; stroke-width: 4.5px; }
+      7%, 89% { stroke: #263238; stroke-width: 3.5px; }
+      93%, 100% { stroke: #ef6c00; stroke-width: 4.5px; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#fbf5e8" />
+
+  
+  <g>
+    <rect x="280" y="6" width="240" height="32" rx="16" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+    <rect x="280" y="6" width="240" height="32" rx="16" fill="#fff8e1" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="292" y="10" width="216" height="8" rx="4" fill="#ffffff" fill-opacity="0.55" />
+    <text x="400" y="29" font-size="20" class="label-text">一棵樹的四季</text>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 768,198 L 774,198 Q 784,198 784,208 L 784,394 Q 784,406 772,406 L 28,406 Q 16,406 16,394 L 16,206 Q 16,198 24,198" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 768,198 L 774,198 Q 784,198 784,208 L 784,394 Q 784,406 772,406 L 28,406 Q 16,406 16,394 L 16,206 Q 16,198 24,198" fill="none" stroke="#263238" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path class="arrow-4-line" d="M 768,198 L 774,198 Q 784,198 784,208 L 784,394 Q 784,406 772,406 L 28,406 Q 16,406 16,394 L 16,206 Q 16,198 24,198" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 22,190 L 34,198 L 22,206 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+    <path class="arrow-4-head" d="M 22,190 L 34,198 L 22,206 Z" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    
+    <rect x="348" y="391" width="104" height="30" rx="15" fill="#ffffff" stroke="#ffffff" stroke-width="5" />
+    <rect class="loop-pill-border" x="348" y="391" width="104" height="30" rx="15" fill="#fff8e1" />
+    <rect x="358" y="395" width="84" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.55" />
+    <text x="400" y="412" font-size="16" class="label-text">年年循環</text>
+  </g>
+
+  
+  <g transform="translate(36, 0)">
+    <g class="season season-spring">
+      
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="8" />
+      
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#e3f6fd" />
+      
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259 L 158,294 A 18,18 0 0 1 140,312 L 18,312 A 18,18 0 0 1 0,294 Z" fill="#c5e1a5" />
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+
+      
+      <g>
+        <circle cx="26" cy="119" r="12" fill="#ffd54f" stroke="#263238" stroke-width="3" />
+        <ellipse cx="22" cy="114" rx="4" ry="2.6" fill="#ffffff" fill-opacity="0.55" />
+        <path d="M 26,102 L 26,99 M 26,136 L 26,139 M 9,119 L 6,119 M 43,119 L 46,119 M 14,107 L 12,105 M 38,131 L 40,133 M 38,107 L 40,105 M 14,131 L 12,133" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+      </g>
+
+      
+      <path d="M 26,282 Q 22,272 19,270 M 26,282 Q 30,273 33,271" fill="none" stroke="#558b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 48,294 Q 44,284 41,282 M 48,294 Q 52,285 55,283" fill="none" stroke="#558b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 118,285 Q 114,275 111,273 M 118,285 Q 122,276 125,274" fill="none" stroke="#558b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 136,296 Q 132,286 129,284 M 136,296 Q 140,287 143,285" fill="none" stroke="#558b2f" stroke-width="3" stroke-linecap="round" />
+
+      
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#8d6e63" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 83,262 L 83,222" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="90" cy="240" rx="3.2" ry="4.5" fill="#5d4037" />
+
+      
+      <path d="M 52,193 C 47,188 45,182 50,179 C 55,182 56,188 52,193 Z" fill="#9ccc65" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 48,197 C 42,198 37,194 40,189 C 45,187 49,191 48,197 Z" fill="#8bc34a" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 60,165 C 53,163 49,158 53,153 C 58,154 62,160 60,165 Z" fill="#9ccc65" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 74,151 C 71,144 74,138 80,141 C 81,146 78,151 74,151 Z" fill="#8bc34a" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 97,149 C 99,142 105,140 107,146 C 105,151 100,152 97,149 Z" fill="#9ccc65" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 116,162 C 122,159 127,162 125,168 C 120,169 116,166 116,162 Z" fill="#8bc34a" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 122,193 C 128,191 133,195 130,200 C 125,201 121,197 122,193 Z" fill="#9ccc65" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M 66,184 C 65,177 70,174 75,177 C 75,182 70,186 66,184 Z" fill="#9ccc65" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+
+      
+      <g transform="translate(52, 178)">
+        <g class="flower-sway f-d1">
+          <circle cx="0" cy="-4.6" r="4.9" fill="#263238" /><circle cx="4.4" cy="-1.4" r="4.9" fill="#263238" /><circle cx="2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-4.4" cy="-1.4" r="4.9" fill="#263238" />
+          <circle cx="0" cy="-4.6" r="3.4" fill="#fff0f5" /><circle cx="4.4" cy="-1.4" r="3.4" fill="#fce4ec" /><circle cx="2.7" cy="3.7" r="3.4" fill="#fff0f5" /><circle cx="-2.7" cy="3.7" r="3.4" fill="#fce4ec" /><circle cx="-4.4" cy="-1.4" r="3.4" fill="#fff0f5" />
+          <circle cx="0" cy="0" r="2.6" fill="#ffd54f" stroke="#263238" stroke-width="1.2" />
+        </g>
+      </g>
+      <g transform="translate(66, 152)">
+        <g class="flower-sway f-d2">
+          <circle cx="0" cy="-4.6" r="4.9" fill="#263238" /><circle cx="4.4" cy="-1.4" r="4.9" fill="#263238" /><circle cx="2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-4.4" cy="-1.4" r="4.9" fill="#263238" />
+          <circle cx="0" cy="-4.6" r="3.4" fill="#fce4ec" /><circle cx="4.4" cy="-1.4" r="3.4" fill="#fff0f5" /><circle cx="2.7" cy="3.7" r="3.4" fill="#fce4ec" /><circle cx="-2.7" cy="3.7" r="3.4" fill="#fff0f5" /><circle cx="-4.4" cy="-1.4" r="3.4" fill="#fce4ec" />
+          <circle cx="0" cy="0" r="2.6" fill="#ffd54f" stroke="#263238" stroke-width="1.2" />
+        </g>
+      </g>
+      <g transform="translate(88, 138)">
+        <g class="flower-sway f-d3">
+          <circle cx="0" cy="-4.8" r="5" fill="#263238" /><circle cx="4.6" cy="-1.5" r="5" fill="#263238" /><circle cx="2.8" cy="3.9" r="5" fill="#263238" /><circle cx="-2.8" cy="3.9" r="5" fill="#263238" /><circle cx="-4.6" cy="-1.5" r="5" fill="#263238" />
+          <circle cx="0" cy="-4.8" r="3.5" fill="#fff0f5" /><circle cx="4.6" cy="-1.5" r="3.5" fill="#fce4ec" /><circle cx="2.8" cy="3.9" r="3.5" fill="#fff0f5" /><circle cx="-2.8" cy="3.9" r="3.5" fill="#fce4ec" /><circle cx="-4.6" cy="-1.5" r="3.5" fill="#fff0f5" />
+          <circle cx="0" cy="0" r="2.7" fill="#ffd54f" stroke="#263238" stroke-width="1.2" />
+        </g>
+      </g>
+      <g transform="translate(109, 152)">
+        <g class="flower-sway f-d4">
+          <circle cx="0" cy="-4.6" r="4.9" fill="#263238" /><circle cx="4.4" cy="-1.4" r="4.9" fill="#263238" /><circle cx="2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-4.4" cy="-1.4" r="4.9" fill="#263238" />
+          <circle cx="0" cy="-4.6" r="3.4" fill="#fff0f5" /><circle cx="4.4" cy="-1.4" r="3.4" fill="#fce4ec" /><circle cx="2.7" cy="3.7" r="3.4" fill="#fff0f5" /><circle cx="-2.7" cy="3.7" r="3.4" fill="#fce4ec" /><circle cx="-4.4" cy="-1.4" r="3.4" fill="#fff0f5" />
+          <circle cx="0" cy="0" r="2.6" fill="#ffd54f" stroke="#263238" stroke-width="1.2" />
+        </g>
+      </g>
+      <g transform="translate(124, 180)">
+        <g class="flower-sway f-d5">
+          <circle cx="0" cy="-4.6" r="4.9" fill="#263238" /><circle cx="4.4" cy="-1.4" r="4.9" fill="#263238" /><circle cx="2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-2.7" cy="3.7" r="4.9" fill="#263238" /><circle cx="-4.4" cy="-1.4" r="4.9" fill="#263238" />
+          <circle cx="0" cy="-4.6" r="3.4" fill="#fce4ec" /><circle cx="4.4" cy="-1.4" r="3.4" fill="#fff0f5" /><circle cx="2.7" cy="3.7" r="3.4" fill="#fce4ec" /><circle cx="-2.7" cy="3.7" r="3.4" fill="#fff0f5" /><circle cx="-4.4" cy="-1.4" r="3.4" fill="#fce4ec" />
+          <circle cx="0" cy="0" r="2.6" fill="#ffd54f" stroke="#263238" stroke-width="1.2" />
+        </g>
+      </g>
+      <g transform="translate(88, 174)">
+        <g class="flower-sway f-d6">
+          <circle cx="0" cy="-4.2" r="4.5" fill="#263238" /><circle cx="4" cy="-1.3" r="4.5" fill="#263238" /><circle cx="2.5" cy="3.4" r="4.5" fill="#263238" /><circle cx="-2.5" cy="3.4" r="4.5" fill="#263238" /><circle cx="-4" cy="-1.3" r="4.5" fill="#263238" />
+          <circle cx="0" cy="-4.2" r="3.1" fill="#fff0f5" /><circle cx="4" cy="-1.3" r="3.1" fill="#fce4ec" /><circle cx="2.5" cy="3.4" r="3.1" fill="#fff0f5" /><circle cx="-2.5" cy="3.4" r="3.1" fill="#fce4ec" /><circle cx="-4" cy="-1.3" r="3.1" fill="#fff0f5" />
+          <circle cx="0" cy="0" r="2.3" fill="#ffd54f" stroke="#263238" stroke-width="1.2" />
+        </g>
+      </g>
+
+      
+      <line x1="117" y1="116" x2="109" y2="147" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="109" cy="147" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="97" y="91" width="54" height="25" rx="12.5" fill="#fce4ec" stroke="#263238" stroke-width="3" />
+      <text x="124" y="109.5" font-size="16" class="label-text">開花</text>
+
+      <line x1="41" y1="219" x2="45" y2="193" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="45" cy="193" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="7" y="219" width="54" height="25" rx="12.5" fill="#dcedc8" stroke="#263238" stroke-width="3" />
+      <text x="34" y="237.5" font-size="16" class="label-text">嫩葉</text>
+
+      
+      <rect class="card-border border-spring" x="0" y="70" width="158" height="242" rx="18" fill="none" stroke-linejoin="round" />
+
+      
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#ffffff" stroke="#ffffff" stroke-width="6" />
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#f8bbd0" stroke="#263238" stroke-width="4" />
+      <rect x="53" y="56" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.5" />
+      <text x="79" y="73.5" font-size="18" class="label-text">春</text>
+    </g>
+
+    
+    <g>
+      <rect class="day-box day-spring" x="0" y="324" width="158" height="48" rx="12" fill="#fffdf7" />
+      <text x="79" y="344" font-size="16" class="label-text">白天長短</text>
+      <rect x="12" y="351" width="134" height="14" rx="7" fill="#cfd8dc" stroke="#263238" stroke-width="2.5" />
+      <rect x="14.5" y="353.5" width="76" height="9" rx="4.5" fill="#ffca28" />
+      <rect x="19" y="355" width="67" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.55" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(210, 198)">
+    <path d="M -10,-4.5 L 0,-4.5 L 0,-10.5 L 11,0 L 0,10.5 L 0,4.5 L -10,4.5 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+    <path class="arrow-step arrow-1" d="M -10,-4.5 L 0,-4.5 L 0,-10.5 L 11,0 L 0,10.5 L 0,4.5 L -10,4.5 Z" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g transform="translate(226, 0)">
+    <g class="season season-summer">
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="8" />
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#cceeff" />
+      
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259 L 158,294 A 18,18 0 0 1 140,312 L 18,312 A 18,18 0 0 1 0,294 Z" fill="#66bb6a" />
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+
+      
+      <g>
+        <circle cx="26" cy="103" r="15" fill="#ffca28" stroke="#263238" stroke-width="3" />
+        <ellipse cx="21" cy="97" rx="5" ry="3.2" fill="#ffffff" fill-opacity="0.55" />
+        <path d="M 26,83 L 26,80 M 26,123 L 26,126 M 6,103 L 3,103 M 46,103 L 49,103 M 12,89 L 9.5,86.5 M 40,117 L 42.5,119.5 M 40,89 L 42.5,86.5 M 12,117 L 9.5,119.5" stroke="#263238" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+
+      
+      <path d="M 24,284 Q 19,270 15,268 M 24,284 Q 24,268 24,266 M 24,284 Q 29,271 33,269" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" />
+      <path d="M 48,296 Q 43,282 39,280 M 48,296 Q 48,281 48,279 M 48,296 Q 53,283 57,281" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" />
+      <path d="M 118,287 Q 113,273 109,271 M 118,287 Q 118,272 118,270 M 118,287 Q 123,274 127,272" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" />
+      <path d="M 136,298 Q 131,285 127,283 M 136,298 Q 136,284 136,282 M 136,298 Q 141,286 145,284" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" />
+
+      
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#8d6e63" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 83,262 L 83,222" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="90" cy="240" rx="3.2" ry="4.5" fill="#5d4037" />
+
+      
+      <g class="summer-canopy-sway">
+        <path d="M 58,204 C 36,204 34,176 48,166 C 44,144 62,131 76,136 C 80,121 96,121 100,136 C 114,131 132,144 128,166 C 142,176 140,204 118,204 C 108,215 96,214 88,207 C 80,214 68,215 58,204 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+        <path d="M 58,204 C 36,204 34,176 48,166 C 44,144 62,131 76,136 C 80,121 96,121 100,136 C 114,131 132,144 128,166 C 142,176 140,204 118,204 C 108,215 96,214 88,207 C 80,214 68,215 58,204 Z" fill="#2e7d32" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        <ellipse cx="78" cy="156" rx="26" ry="20" fill="#43a047" />
+        <path d="M 60,145 Q 72,134 89,137" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="6" stroke-linecap="round" />
+
+        
+        <g transform="translate(64, 152)">
+          <path d="M 0,-3.5 L 1.5,-7" stroke="#5d4037" stroke-width="2" stroke-linecap="round" />
+          <path d="M 0,-3.6 C 2.8,-5.2 6,-2.5 5.2,1.6 C 4.6,4.5 2,5.6 0,4.4 C -2,5.6 -4.6,4.5 -5.2,1.6 C -6,-2.5 -2.8,-5.2 0,-3.6 Z" fill="#cddc39" stroke="#263238" stroke-width="2" />
+          <ellipse cx="-2" cy="-0.6" rx="1.2" ry="1.8" fill="#ffffff" fill-opacity="0.65" />
+        </g>
+        <g transform="translate(90, 144)">
+          <path d="M 0,-3.5 L 1.5,-7" stroke="#5d4037" stroke-width="2" stroke-linecap="round" />
+          <path d="M 0,-3.6 C 2.8,-5.2 6,-2.5 5.2,1.6 C 4.6,4.5 2,5.6 0,4.4 C -2,5.6 -4.6,4.5 -5.2,1.6 C -6,-2.5 -2.8,-5.2 0,-3.6 Z" fill="#cddc39" stroke="#263238" stroke-width="2" />
+          <ellipse cx="-2" cy="-0.6" rx="1.2" ry="1.8" fill="#ffffff" fill-opacity="0.65" />
+        </g>
+        <g transform="translate(110, 158)">
+          <path d="M 0,-3.5 L 1.5,-7" stroke="#5d4037" stroke-width="2" stroke-linecap="round" />
+          <path d="M 0,-3.6 C 2.8,-5.2 6,-2.5 5.2,1.6 C 4.6,4.5 2,5.6 0,4.4 C -2,5.6 -4.6,4.5 -5.2,1.6 C -6,-2.5 -2.8,-5.2 0,-3.6 Z" fill="#cddc39" stroke="#263238" stroke-width="2" />
+          <ellipse cx="-2" cy="-0.6" rx="1.2" ry="1.8" fill="#ffffff" fill-opacity="0.65" />
+        </g>
+        <g transform="translate(58, 184)">
+          <path d="M 0,-3.5 L 1.5,-7" stroke="#5d4037" stroke-width="2" stroke-linecap="round" />
+          <path d="M 0,-3.6 C 2.8,-5.2 6,-2.5 5.2,1.6 C 4.6,4.5 2,5.6 0,4.4 C -2,5.6 -4.6,4.5 -5.2,1.6 C -6,-2.5 -2.8,-5.2 0,-3.6 Z" fill="#cddc39" stroke="#263238" stroke-width="2" />
+          <ellipse cx="-2" cy="-0.6" rx="1.2" ry="1.8" fill="#ffffff" fill-opacity="0.65" />
+        </g>
+        <g transform="translate(86, 178)">
+          <path d="M 0,-3.5 L 1.5,-7" stroke="#5d4037" stroke-width="2" stroke-linecap="round" />
+          <path d="M 0,-3.6 C 2.8,-5.2 6,-2.5 5.2,1.6 C 4.6,4.5 2,5.6 0,4.4 C -2,5.6 -4.6,4.5 -5.2,1.6 C -6,-2.5 -2.8,-5.2 0,-3.6 Z" fill="#cddc39" stroke="#263238" stroke-width="2" />
+          <ellipse cx="-2" cy="-0.6" rx="1.2" ry="1.8" fill="#ffffff" fill-opacity="0.65" />
+        </g>
+        <g transform="translate(118, 186)">
+          <path d="M 0,-3.5 L 1.5,-7" stroke="#5d4037" stroke-width="2" stroke-linecap="round" />
+          <path d="M 0,-3.6 C 2.8,-5.2 6,-2.5 5.2,1.6 C 4.6,4.5 2,5.6 0,4.4 C -2,5.6 -4.6,4.5 -5.2,1.6 C -6,-2.5 -2.8,-5.2 0,-3.6 Z" fill="#cddc39" stroke="#263238" stroke-width="2" />
+          <ellipse cx="-2" cy="-0.6" rx="1.2" ry="1.8" fill="#ffffff" fill-opacity="0.65" />
+        </g>
+      </g>
+
+      
+      <line x1="118" y1="116" x2="110" y2="156" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="110" cy="156" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="97" y="91" width="54" height="25" rx="12.5" fill="#f0f4c3" stroke="#263238" stroke-width="3" />
+      <text x="124" y="109.5" font-size="16" class="label-text">綠果</text>
+
+      <line x1="45" y1="219" x2="52" y2="196" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="52" cy="196" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="6" y="219" width="64" height="25" rx="12.5" fill="#c8e6c9" stroke="#263238" stroke-width="3" />
+      <text x="38" y="237.5" font-size="16" class="label-text">長滿葉</text>
+
+      <rect class="card-border border-summer" x="0" y="70" width="158" height="242" rx="18" fill="none" stroke-linejoin="round" />
+
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#ffffff" stroke="#ffffff" stroke-width="6" />
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#81c784" stroke="#263238" stroke-width="4" />
+      <rect x="53" y="56" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.45" />
+      <text x="79" y="73.5" font-size="18" class="label-text">夏</text>
+    </g>
+
+    
+    <g>
+      <rect class="day-box day-summer" x="0" y="324" width="158" height="48" rx="12" fill="#fffdf7" />
+      <text x="79" y="344" font-size="16" class="label-text">白天長短</text>
+      <rect x="12" y="351" width="134" height="14" rx="7" fill="#cfd8dc" stroke="#263238" stroke-width="2.5" />
+      <rect x="14.5" y="353.5" width="129" height="9" rx="4.5" fill="#ffca28" />
+      <rect x="19" y="355" width="120" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.55" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(400, 198)">
+    <path d="M -10,-4.5 L 0,-4.5 L 0,-10.5 L 11,0 L 0,10.5 L 0,4.5 L -10,4.5 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+    <path class="arrow-step arrow-2" d="M -10,-4.5 L 0,-4.5 L 0,-10.5 L 11,0 L 0,10.5 L 0,4.5 L -10,4.5 Z" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g transform="translate(416, 0)">
+    <g class="season season-autumn">
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="8" />
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#fff0d6" />
+      
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259 L 158,294 A 18,18 0 0 1 140,312 L 18,312 A 18,18 0 0 1 0,294 Z" fill="#d7bc7a" />
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+
+      
+      <g>
+        <circle cx="25" cy="134" r="10" fill="#ffb74d" stroke="#263238" stroke-width="3" />
+        <ellipse cx="21.5" cy="130" rx="3.4" ry="2.2" fill="#ffffff" fill-opacity="0.5" />
+        <path d="M 25,119 L 25,116.5 M 25,149 L 25,151.5 M 10,134 L 7.5,134 M 40,134 L 42.5,134 M 14.5,123.5 L 12.5,121.5 M 35.5,144.5 L 37.5,146.5 M 35.5,123.5 L 37.5,121.5 M 14.5,144.5 L 12.5,146.5" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
+      </g>
+
+      
+      <path d="M 20,280 Q 17,270 15,268 M 20,280 Q 24,271 26,269" fill="none" stroke="#9e7b3f" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 76,294 Q 73,285 71,283 M 76,294 Q 80,286 82,284" fill="none" stroke="#9e7b3f" stroke-width="2.6" stroke-linecap="round" />
+
+      
+      <g transform="translate(36, 285) rotate(-52)">
+        <path d="M 0,-7 C 5,-4 5.5,2 0,7 C -5.5,2 -5,-4 0,-7 Z" fill="#ff9800" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+        <line x1="0" y1="-4" x2="0" y2="5" stroke="#263238" stroke-width="1.3" stroke-linecap="round" />
+      </g>
+      <g transform="translate(56, 294) rotate(38)">
+        <path d="M 0,-6.5 C 4.5,-3.5 5,2 0,6.5 C -5,2 -4.5,-3.5 0,-6.5 Z" fill="#ffca28" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+        <line x1="0" y1="-3.5" x2="0" y2="4.5" stroke="#263238" stroke-width="1.3" stroke-linecap="round" />
+      </g>
+      <g transform="translate(101, 291) rotate(-25)">
+        <path d="M 0,-6.5 C 4.5,-3.5 5,2 0,6.5 C -5,2 -4.5,-3.5 0,-6.5 Z" fill="#ff7043" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+        <line x1="0" y1="-3.5" x2="0" y2="4.5" stroke="#263238" stroke-width="1.3" stroke-linecap="round" />
+      </g>
+
+      
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#8d6e63" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 83,262 L 83,222" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="90" cy="240" rx="3.2" ry="4.5" fill="#5d4037" />
+
+      
+      <path d="M 58,204 C 36,204 34,176 48,166 C 44,144 62,131 76,136 C 80,121 96,121 100,136 C 114,131 132,144 128,166 C 142,176 140,204 118,204 C 108,215 96,214 88,207 C 80,214 68,215 58,204 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+      <path d="M 58,204 C 36,204 34,176 48,166 C 44,144 62,131 76,136 C 80,121 96,121 100,136 C 114,131 132,144 128,166 C 142,176 140,204 118,204 C 108,215 96,214 88,207 C 80,214 68,215 58,204 Z" fill="#ff9800" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <circle cx="64" cy="155" r="17" fill="#ffca28" />
+      <circle cx="88" cy="147" r="14" fill="#ffb300" />
+      <circle cx="111" cy="156" r="16" fill="#ff7043" />
+      <circle cx="56" cy="184" r="14" fill="#ffa726" />
+      <circle cx="118" cy="186" r="15" fill="#ffca28" />
+      <path d="M 60,145 Q 72,134 89,137" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round" />
+
+      
+      <g transform="translate(64, 154)">
+        <path d="M 0,-4.5 L 2,-8.5" stroke="#5d4037" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 0,-4.5 C 3.5,-6.5 7.5,-3 6.5,2 C 5.8,5.5 2.5,7 0,5.5 C -2.5,7 -5.8,5.5 -6.5,2 C -7.5,-3 -3.5,-6.5 0,-4.5 Z" fill="#d32f2f" stroke="#263238" stroke-width="2.2" />
+        <ellipse cx="-2.6" cy="-0.8" rx="1.5" ry="2.2" fill="#ffffff" fill-opacity="0.65" />
+      </g>
+      <g transform="translate(92, 146)">
+        <path d="M 0,-4.5 L 2,-8.5" stroke="#5d4037" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 0,-4.5 C 3.5,-6.5 7.5,-3 6.5,2 C 5.8,5.5 2.5,7 0,5.5 C -2.5,7 -5.8,5.5 -6.5,2 C -7.5,-3 -3.5,-6.5 0,-4.5 Z" fill="#d32f2f" stroke="#263238" stroke-width="2.2" />
+        <ellipse cx="-2.6" cy="-0.8" rx="1.5" ry="2.2" fill="#ffffff" fill-opacity="0.65" />
+      </g>
+      <g transform="translate(65, 194)">
+        <path d="M 0,-4.5 L 2,-8.5" stroke="#5d4037" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 0,-4.5 C 3.5,-6.5 7.5,-3 6.5,2 C 5.8,5.5 2.5,7 0,5.5 C -2.5,7 -5.8,5.5 -6.5,2 C -7.5,-3 -3.5,-6.5 0,-4.5 Z" fill="#d32f2f" stroke="#263238" stroke-width="2.2" />
+        <ellipse cx="-2.6" cy="-0.8" rx="1.5" ry="2.2" fill="#ffffff" fill-opacity="0.65" />
+      </g>
+      <g transform="translate(97, 184)">
+        <path d="M 0,-4.5 L 2,-8.5" stroke="#5d4037" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 0,-4.5 C 3.5,-6.5 7.5,-3 6.5,2 C 5.8,5.5 2.5,7 0,5.5 C -2.5,7 -5.8,5.5 -6.5,2 C -7.5,-3 -3.5,-6.5 0,-4.5 Z" fill="#d32f2f" stroke="#263238" stroke-width="2.2" />
+        <ellipse cx="-2.6" cy="-0.8" rx="1.5" ry="2.2" fill="#ffffff" fill-opacity="0.65" />
+      </g>
+
+      
+      <g transform="translate(122, 276)">
+        <g class="fall-apple">
+          <path d="M 0,-4.5 L 2,-8.5" stroke="#5d4037" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 0,-4.5 C 3.5,-6.5 7.5,-3 6.5,2 C 5.8,5.5 2.5,7 0,5.5 C -2.5,7 -5.8,5.5 -6.5,2 C -7.5,-3 -3.5,-6.5 0,-4.5 Z" fill="#d32f2f" stroke="#263238" stroke-width="2.2" />
+          <ellipse cx="-2.6" cy="-0.8" rx="1.5" ry="2.2" fill="#ffffff" fill-opacity="0.65" />
+        </g>
+      </g>
+
+      
+      <g transform="translate(135, 286)">
+        <g class="fall-leaf">
+          <path d="M 0,-7.5 C 5.2,-4.2 5.8,2.2 0,7.5 C -5.8,2.2 -5.2,-4.2 0,-7.5 Z" fill="#ff7043" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+          <line x1="0" y1="-4.5" x2="0" y2="5.5" stroke="#263238" stroke-width="1.3" stroke-linecap="round" />
+        </g>
+      </g>
+
+      
+      <line x1="118" y1="116" x2="112" y2="152" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="112" cy="152" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="97" y="91" width="54" height="25" rx="12.5" fill="#ffe0b2" stroke="#263238" stroke-width="3" />
+      <text x="124" y="109.5" font-size="16" class="label-text">變色</text>
+
+      <line x1="48" y1="219" x2="64" y2="195" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="64" cy="195" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="6" y="219" width="64" height="25" rx="12.5" fill="#ffcdd2" stroke="#263238" stroke-width="3" />
+      <text x="38" y="237.5" font-size="16" class="label-text">紅蘋果</text>
+
+      <rect class="card-border border-autumn" x="0" y="70" width="158" height="242" rx="18" fill="none" stroke-linejoin="round" />
+
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#ffffff" stroke="#ffffff" stroke-width="6" />
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#ffb74d" stroke="#263238" stroke-width="4" />
+      <rect x="53" y="56" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.45" />
+      <text x="79" y="73.5" font-size="18" class="label-text">秋</text>
+    </g>
+
+    
+    <g>
+      <rect class="day-box day-autumn" x="0" y="324" width="158" height="48" rx="12" fill="#fffdf7" />
+      <text x="79" y="344" font-size="16" class="label-text">白天長短</text>
+      <rect x="12" y="351" width="134" height="14" rx="7" fill="#cfd8dc" stroke="#263238" stroke-width="2.5" />
+      <rect x="14.5" y="353.5" width="74" height="9" rx="4.5" fill="#ffca28" />
+      <rect x="19" y="355" width="65" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.55" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(590, 198)">
+    <path d="M -10,-4.5 L 0,-4.5 L 0,-10.5 L 11,0 L 0,10.5 L 0,4.5 L -10,4.5 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+    <path class="arrow-step arrow-3" d="M -10,-4.5 L 0,-4.5 L 0,-10.5 L 11,0 L 0,10.5 L 0,4.5 L -10,4.5 Z" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  
+  <g transform="translate(606, 0)">
+    <g class="season season-winter">
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="8" />
+      <rect x="0" y="70" width="158" height="242" rx="18" fill="#e8eff5" />
+      
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259 L 158,294 A 18,18 0 0 1 140,312 L 18,312 A 18,18 0 0 1 0,294 Z" fill="#f7fbfe" />
+      <path d="M 16,296 Q 60,289 102,296 Q 134,300 156,292 L 156,294 A 18,18 0 0 1 140,312 L 18,312 A 18,18 0 0 1 16,296 Z" fill="#dce7ef" />
+      <path d="M 0,262 Q 40,256 80,261 Q 120,265 158,259" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round" />
+
+      
+      <g>
+        <circle cx="24" cy="154" r="8" fill="#ffe082" stroke="#263238" stroke-width="2.8" />
+        <ellipse cx="21" cy="151" rx="2.6" ry="1.8" fill="#ffffff" fill-opacity="0.6" />
+        <path d="M 24,142 L 24,140 M 24,166 L 24,168 M 12,154 L 10,154 M 36,154 L 38,154 M 15.5,145.5 L 14,144 M 32.5,162.5 L 34,164" stroke="#263238" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      
+      <path d="M 26,288 Q 23,279 21,277 M 26,288 Q 30,280 32,278" fill="none" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 52,297 Q 49,288 47,286 M 52,297 Q 56,289 58,287" fill="none" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 121,288 Q 118,279 116,277 M 121,288 Q 125,280 127,278" fill="none" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 138,296 Q 135,287 133,285 M 138,296 Q 142,288 144,286" fill="none" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round" />
+
+      
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+      <path d="M 73,270 Q 81,256 81,220 Q 66,206 52,190 Q 48,184 55,180 Q 65,186 73,194 Q 68,174 63,161 Q 62,155 70,157 Q 77,170 82,184 Q 82,166 83,151 Q 88,143 93,151 Q 94,166 94,184 Q 99,170 106,157 Q 114,155 113,161 Q 108,174 103,194 Q 111,186 121,180 Q 128,184 124,190 Q 110,206 95,220 Q 95,256 103,270 Q 88,275 73,270 Z" fill="#8d6e63" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <path d="M 83,262 L 83,222" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="90" cy="240" rx="3.2" ry="4.5" fill="#5d4037" />
+
+      
+      <path d="M 54,182 Q 60,178 66,184 Q 61,187 54,185 Z" fill="#ffffff" stroke="#263238" stroke-width="2" stroke-linejoin="round" />
+      <path d="M 110,184 Q 116,178 122,182 Q 119,186 110,186 Z" fill="#ffffff" stroke="#263238" stroke-width="2" stroke-linejoin="round" />
+      <path d="M 67,272 Q 88,266 109,272 Q 106,277 88,278 Q 70,277 67,272 Z" fill="#ffffff" stroke="#263238" stroke-width="2.2" stroke-linejoin="round" />
+
+      
+      <circle class="snow s-d1" cx="38" cy="122" r="3.8" fill="#ffffff" stroke="#78909c" stroke-width="1.5" />
+      <circle class="snow s-d2" cx="58" cy="146" r="3.2" fill="#ffffff" stroke="#78909c" stroke-width="1.5" />
+      <circle class="snow s-d3" cx="128" cy="146" r="3.6" fill="#ffffff" stroke="#78909c" stroke-width="1.5" />
+      <circle class="snow s-d4" cx="72" cy="206" r="3" fill="#ffffff" stroke="#78909c" stroke-width="1.5" />
+      <circle class="snow s-d5" cx="134" cy="198" r="3.8" fill="#ffffff" stroke="#78909c" stroke-width="1.5" />
+      <circle class="snow s-d6" cx="108" cy="222" r="3.2" fill="#ffffff" stroke="#78909c" stroke-width="1.5" />
+      <circle class="snow s-d7" cx="92" cy="172" r="3" fill="#ffffff" stroke="#78909c" stroke-width="1.5" />
+
+      
+      <line x1="113" y1="116" x2="109" y2="155" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="109" cy="155" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="82" y="91" width="66" height="25" rx="12.5" fill="#e1f5fe" stroke="#263238" stroke-width="3" />
+      <text x="115" y="109.5" font-size="16" class="label-text">掉光了</text>
+
+      <line x1="38" y1="244" x2="46" y2="271" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="46" cy="271" r="3.2" fill="#263238" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="6" y="219" width="52" height="25" rx="12.5" fill="#ffffff" stroke="#263238" stroke-width="3" />
+      <text x="32" y="237.5" font-size="16" class="label-text">積雪</text>
+
+      <rect class="card-border border-winter" x="0" y="70" width="158" height="242" rx="18" fill="none" stroke-linejoin="round" />
+
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#ffffff" stroke="#ffffff" stroke-width="6" />
+      <rect x="41" y="52" width="76" height="30" rx="15" fill="#90caf9" stroke="#263238" stroke-width="4" />
+      <rect x="53" y="56" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.45" />
+      <text x="79" y="73.5" font-size="18" class="label-text">冬</text>
+    </g>
+
+    
+    <g>
+      <rect class="day-box day-winter" x="0" y="324" width="158" height="48" rx="12" fill="#fffdf7" />
+      <text x="79" y="344" font-size="16" class="label-text">白天長短</text>
+      <rect x="12" y="351" width="134" height="14" rx="7" fill="#cfd8dc" stroke="#263238" stroke-width="2.5" />
+      <rect x="14.5" y="353.5" width="34" height="9" rx="4.5" fill="#ffca28" />
+      <rect x="19" y="355" width="25" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.55" />
+    </g>
+  </g>
+</svg>
