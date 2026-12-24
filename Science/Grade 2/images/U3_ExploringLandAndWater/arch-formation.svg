@@ -1,0 +1,582 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="title-text desc-text">
+  <title id="title-text">石拱是怎麼形成的？</title>
+  <desc id="desc-text">國小二年級自然課本圖解：從鰭狀岩牆開始，經過風吹沙粒與雨水慢慢磨出小洞、擴張成巨大的拱門（很慢很慢），最後拱門頂部突然崩塌，留下兩根石柱和一堆巨石（突然發生）。</desc>
+
+  <style>
+    .font-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+    }
+    .ink-border {
+      stroke: #263238;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .sticker-halo {
+      stroke: #FFFFFF;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      fill: none;
+    }
+    .wind-flow {
+      fill: none;
+      stroke: #29B6F6;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 28 12;
+      animation: wind-dash 2.4s linear infinite;
+    }
+    .wind-flow-fast {
+      fill: none;
+      stroke: #0288D1;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 24 10;
+      animation: wind-dash 2s linear infinite;
+    }
+    .rain-drop {
+      animation: rain-fall 2.4s linear infinite;
+    }
+    .rain-d2 { animation-delay: 0.6s; }
+    .rain-d3 { animation-delay: 1.2s; }
+    .rain-d4 { animation-delay: 1.8s; }
+    .rain-d5 { animation-delay: 0.3s; }
+    .rain-d6 { animation-delay: 0.9s; }
+
+    .sand-blow {
+      animation: sand-drift 2s linear infinite;
+    }
+    .sand-d2 { animation-delay: 0.5s; }
+    .sand-d3 { animation-delay: 1s; }
+    .sand-d4 { animation-delay: 1.5s; }
+
+    .sand-drop {
+      animation: sand-fall 3s ease-in infinite;
+    }
+    .drop-d2 { animation-delay: 1s; }
+    .drop-d3 { animation-delay: 2s; }
+
+    .hole-grow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hole-expand 12s ease-in-out infinite;
+    }
+
+    .slab-main {
+      animation: slab-fall 12s ease-in infinite;
+    }
+    .chunk-left {
+      animation: chunk-l-fall 12s ease-in infinite;
+    }
+    .chunk-right {
+      animation: chunk-r-fall 12s ease-in infinite;
+    }
+    .pebble-l {
+      animation: pebble-hop-l 12s ease-out infinite;
+    }
+    .pebble-r {
+      animation: pebble-hop-r 12s ease-out infinite;
+    }
+    .dust-l {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dust-puff 12s ease-out infinite;
+    }
+    .dust-r {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dust-puff 12s ease-out infinite;
+    }
+    .drop-arrow {
+      animation: arrow-pulse-down 12s ease-in-out infinite;
+    }
+
+    .p1-border { animation: glow-p1 12s ease-in-out infinite; }
+    .p2-border { animation: glow-p2 12s ease-in-out infinite; }
+    .p3-border { animation: glow-p3 12s ease-in-out infinite; }
+    .p4-border { animation: glow-p4 12s ease-in-out infinite; }
+
+    .step1 { transform-box: fill-box; transform-origin: center; animation: pop-p1 12s ease-in-out infinite; }
+    .step2 { transform-box: fill-box; transform-origin: center; animation: pop-p2 12s ease-in-out infinite; }
+    .step3 { transform-box: fill-box; transform-origin: center; animation: pop-p3 12s ease-in-out infinite; }
+    .step4 { transform-box: fill-box; transform-origin: center; animation: pop-p4 12s ease-in-out infinite; }
+    .fast-badge { transform-box: fill-box; transform-origin: center; animation: fast-pulse 12s ease-in-out infinite; }
+
+    @keyframes wind-dash {
+      0% { stroke-dashoffset: 40; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes rain-fall {
+      0% { transform: translate(-2px, -6px); }
+      100% { transform: translate(5px, 14px); }
+    }
+    @keyframes sand-drift {
+      0% { transform: translate(-10px, 0px); }
+      100% { transform: translate(12px, 2px); }
+    }
+    @keyframes sand-fall {
+      0% { transform: translate(0px, -4px); }
+      100% { transform: translate(-2px, 20px); }
+    }
+    @keyframes hole-expand {
+      0%, 16% { transform: scale(0.62); }
+      68%, 90% { transform: scale(1.22); }
+      100% { transform: scale(0.62); }
+    }
+    @keyframes slab-fall {
+      0%, 71% { transform: translateY(-102px); opacity: 1; }
+      76% { transform: translateY(0px); opacity: 1; }
+      79% { transform: translateY(-14px); opacity: 1; }
+      82% { transform: translateY(0px); opacity: 1; }
+      84% { transform: translateY(-5px); opacity: 1; }
+      86%, 95.5% { transform: translateY(0px); opacity: 1; }
+      96.5% { transform: translateY(0px); opacity: 0.25; }
+      97.5% { transform: translateY(-102px); opacity: 0.25; }
+      100% { transform: translateY(-102px); opacity: 1; }
+    }
+    @keyframes chunk-l-fall {
+      0%, 71.5% { transform: translate(10px, -96px); opacity: 1; }
+      76.5% { transform: translate(0px, 0px); opacity: 1; }
+      79.5% { transform: translate(-4px, -16px); opacity: 1; }
+      82.5% { transform: translate(0px, 0px); opacity: 1; }
+      84.5% { transform: translate(-1px, -5px); opacity: 1; }
+      86.5%, 95.5% { transform: translate(0px, 0px); opacity: 1; }
+      96.5% { transform: translate(0px, 0px); opacity: 0.25; }
+      97.5% { transform: translate(10px, -96px); opacity: 0.25; }
+      100% { transform: translate(10px, -96px); opacity: 1; }
+    }
+    @keyframes chunk-r-fall {
+      0%, 72% { transform: translate(-10px, -96px); opacity: 1; }
+      77% { transform: translate(0px, 0px); opacity: 1; }
+      80% { transform: translate(4px, -14px); opacity: 1; }
+      83% { transform: translate(0px, 0px); opacity: 1; }
+      85% { transform: translate(1px, -4px); opacity: 1; }
+      87%, 95.5% { transform: translate(0px, 0px); opacity: 1; }
+      96.5% { transform: translate(0px, 0px); opacity: 0.25; }
+      97.5% { transform: translate(-10px, -96px); opacity: 0.25; }
+      100% { transform: translate(-10px, -96px); opacity: 1; }
+    }
+    @keyframes pebble-hop-l {
+      0%, 76% { transform: translate(0px, 0px); }
+      79% { transform: translate(-4px, -12px); }
+      82% { transform: translate(-2px, 0px); }
+      84% { transform: translate(-2px, -4px); }
+      86%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes pebble-hop-r {
+      0%, 76.5% { transform: translate(0px, 0px); }
+      79.5% { transform: translate(4px, -10px); }
+      82.5% { transform: translate(2px, 0px); }
+      84.5% { transform: translate(2px, -3px); }
+      86.5%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes dust-puff {
+      0%, 75.5% { transform: scale(0.8); opacity: 0.55; }
+      79% { transform: scale(1.45) translateY(-5px); opacity: 0.95; }
+      87%, 100% { transform: scale(0.95) translateY(0px); opacity: 0.65; }
+    }
+    @keyframes arrow-pulse-down {
+      0%, 70% { transform: translateY(-2px); }
+      75% { transform: translateY(5px); }
+      82%, 100% { transform: translateY(0px); }
+    }
+
+    @keyframes glow-p1 {
+      0%, 22% { stroke: #FFA000; stroke-width: 7.5; }
+      25%, 100% { stroke: #263238; stroke-width: 4.5; }
+    }
+    @keyframes glow-p2 {
+      0%, 23% { stroke: #263238; stroke-width: 4.5; }
+      26%, 47% { stroke: #FFA000; stroke-width: 7.5; }
+      50%, 100% { stroke: #263238; stroke-width: 4.5; }
+    }
+    @keyframes glow-p3 {
+      0%, 48% { stroke: #263238; stroke-width: 4.5; }
+      51%, 72% { stroke: #FF7043; stroke-width: 7.5; }
+      75%, 100% { stroke: #263238; stroke-width: 4.5; }
+    }
+    @keyframes glow-p4 {
+      0%, 73% { stroke: #263238; stroke-width: 4.5; }
+      76%, 96% { stroke: #E53935; stroke-width: 7.5; }
+      99%, 100% { stroke: #263238; stroke-width: 4.5; }
+    }
+
+    @keyframes pop-p1 {
+      0%, 22% { transform: scale(1.06); }
+      25%, 100% { transform: scale(1); }
+    }
+    @keyframes pop-p2 {
+      0%, 23% { transform: scale(1); }
+      26%, 47% { transform: scale(1.06); }
+      50%, 100% { transform: scale(1); }
+    }
+    @keyframes pop-p3 {
+      0%, 48% { transform: scale(1); }
+      51%, 72% { transform: scale(1.06); }
+      75%, 100% { transform: scale(1); }
+    }
+    @keyframes pop-p4 {
+      0%, 73% { transform: scale(1); }
+      76%, 96% { transform: scale(1.06); }
+      99%, 100% { transform: scale(1); }
+    }
+    @keyframes fast-pulse {
+      0%, 72% { transform: scale(1); }
+      76%, 84% { transform: scale(1.08); }
+      88%, 100% { transform: scale(1); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#FFF8EA"/>
+
+  
+  <rect x="240" y="10" width="320" height="40" rx="20" class="sticker-halo" stroke-width="10"/>
+  <rect x="240" y="10" width="320" height="40" rx="20" fill="#FFD54F" class="ink-border" stroke-width="4.5"/>
+  <path d="M 260,18 L 540,18" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <text x="400" y="38" text-anchor="middle" font-size="22" fill="#263238" class="font-main">石拱是怎麼形成的？</text>
+
+  
+  <rect x="13" y="79" width="174" height="285" rx="18" class="sticker-halo" stroke-width="11"/>
+  <rect x="213" y="79" width="174" height="285" rx="18" class="sticker-halo" stroke-width="11"/>
+  <rect x="413" y="79" width="174" height="285" rx="18" class="sticker-halo" stroke-width="11"/>
+  <rect x="613" y="79" width="174" height="285" rx="18" class="sticker-halo" stroke-width="11"/>
+
+  
+  <path d="M 13,302 L 13,97 Q 13,79 31,79 L 169,79 Q 187,79 187,97 L 187,302 Z" fill="#CFEFFF"/>
+  
+  <path d="M 28,124 Q 32,112 46,114 Q 54,104 68,112 Q 78,114 78,124 Q 78,132 68,132 L 36,132 Q 26,132 28,124 Z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M 13,302 L 13,278 Q 48,264 88,278 Q 136,262 187,276 L 187,302 Z" fill="#F2D4AD"/>
+  
+  <path d="M 13,302 L 187,302 L 187,346 Q 187,364 169,364 L 31,364 Q 13,364 13,346 Z" fill="#F6C987"/>
+  <path d="M 13,302 Q 60,298 100,302 Q 144,306 187,301 L 187,312 L 13,312 Z" fill="#FCE0B3"/>
+
+  
+  <path d="M 64,314 Q 60,308 66,296 L 74,230 Q 75,186 86,178 Q 108,170 138,174 Q 154,178 158,200 L 164,292 Q 168,308 164,314 Q 114,320 64,314 Z" class="sticker-halo" stroke-width="10"/>
+  <path d="M 64,314 Q 60,308 66,296 L 74,230 Q 75,186 86,178 Q 108,170 138,174 Q 154,178 158,200 L 164,292 Q 168,308 164,314 Q 114,320 64,314 Z" fill="#E86F3A" class="ink-border" stroke-width="4"/>
+  
+  <path d="M 140,176 Q 153,180 156,202 L 162,292 Q 164,306 161,312 L 146,314 L 140,210 Z" fill="#C24C21"/>
+  <path d="M 76,210 Q 112,205 144,209 L 144,221 Q 110,217 76,222 Z" fill="#F49C5A"/>
+  <path d="M 73,246 Q 110,242 146,246 L 147,260 Q 110,256 72,260 Z" fill="#C75123"/>
+  <path d="M 69,280 Q 108,276 148,280 L 149,292 Q 108,288 68,292 Z" fill="#F49C5A"/>
+  
+  <path d="M 86,184 Q 102,178 118,180 Q 98,190 88,214 L 82,250 Q 79,226 81,196 Q 82,188 86,184 Z" fill="#FFFFFF" fill-opacity="0.32"/>
+  
+  <circle cx="96" cy="242" r="2.2" fill="#8C3113"/>
+  <circle cx="110" cy="252" r="2.6" fill="#8C3113"/>
+  <circle cx="92" cy="272" r="2" fill="#8C3113"/>
+  <circle cx="118" cy="270" r="2.3" fill="#8C3113"/>
+  <path d="M 98,260 Q 104,264 108,258" fill="none" stroke="#8C3113" stroke-width="2" stroke-linecap="round"/>
+
+  
+  <path d="M 102,143 Q 107,151 102,155 Q 97,151 102,143 Z" fill="#29B6F6" class="ink-border rain-drop" stroke-width="2.2"/>
+  <path d="M 122,142 Q 127,150 122,154 Q 117,150 122,142 Z" fill="#29B6F6" class="ink-border rain-drop rain-d2" stroke-width="2.2"/>
+  <path d="M 140,145 Q 145,153 140,157 Q 135,153 140,145 Z" fill="#29B6F6" class="ink-border rain-drop rain-d3" stroke-width="2.2"/>
+  <path d="M 158,144 Q 163,152 158,156 Q 153,152 158,144 Z" fill="#29B6F6" class="ink-border rain-drop rain-d4" stroke-width="2.2"/>
+  <path d="M 111,158 Q 115,165 111,168 Q 107,165 111,158 Z" fill="#4FC3F7" class="ink-border rain-drop rain-d5" stroke-width="2"/>
+  <path d="M 149,158 Q 153,165 149,168 Q 145,165 149,158 Z" fill="#4FC3F7" class="ink-border rain-drop rain-d6" stroke-width="2"/>
+
+  
+  <path d="M 22,216 Q 42,208 66,216" class="wind-flow"/>
+  <path d="M 20,248 Q 42,256 68,246" class="wind-flow-fast"/>
+  <path d="M 24,278 Q 44,270 64,278" class="wind-flow"/>
+  <circle cx="38" cy="222" r="3.2" fill="#D9822B" stroke="#263238" stroke-width="1.6" class="sand-blow"/>
+  <circle cx="52" cy="210" r="2.8" fill="#E8A44A" stroke="#263238" stroke-width="1.5" class="sand-blow sand-d2"/>
+  <circle cx="44" cy="242" r="3.4" fill="#C96F24" stroke="#263238" stroke-width="1.6" class="sand-blow sand-d3"/>
+  <circle cx="58" cy="254" r="3" fill="#D9822B" stroke="#263238" stroke-width="1.5" class="sand-blow sand-d4"/>
+  <circle cx="36" cy="272" r="3.2" fill="#E8A44A" stroke="#263238" stroke-width="1.6" class="sand-blow sand-d2"/>
+  <circle cx="54" cy="284" r="2.8" fill="#C96F24" stroke="#263238" stroke-width="1.5" class="sand-blow sand-d4"/>
+  
+  <circle cx="69" cy="284" r="2.8" fill="#C75123" class="sand-drop"/>
+  <circle cx="76" cy="292" r="2.5" fill="#E86F3A" class="sand-drop drop-d2"/>
+
+  
+  <path d="M 142,134 L 140,150" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 142,134 L 140,150" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="140" cy="150" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="118" y="108" width="56" height="26" rx="13" fill="#E1F5FE" class="ink-border" stroke-width="3"/>
+  <text x="146" y="127" text-anchor="middle" font-size="16" fill="#263238" class="font-main">雨滴</text>
+
+  <path d="M 52,166 L 48,212" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 52,166 L 48,212" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="48" cy="212" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="18" y="140" width="70" height="26" rx="13" fill="#FFF9C4" class="ink-border" stroke-width="3"/>
+  <text x="53" y="159" text-anchor="middle" font-size="16" fill="#263238" class="font-main">風和沙</text>
+
+  <path d="M 118,328 L 118,304" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 118,328 L 118,304" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="118" cy="304" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="82" y="328" width="72" height="26" rx="13" fill="#FFE0B2" class="ink-border" stroke-width="3"/>
+  <text x="118" y="347" text-anchor="middle" font-size="16" fill="#263238" class="font-main">砂岩牆</text>
+
+  
+  <rect x="13" y="79" width="174" height="285" rx="18" fill="none" class="ink-border p1-border" stroke-width="4.5"/>
+
+  
+  <path d="M 213,302 L 213,97 Q 213,79 231,79 L 369,79 Q 387,79 387,97 L 387,302 Z" fill="#CFEFFF"/>
+  <path d="M 232,126 Q 236,114 250,116 Q 258,108 270,116 Q 280,118 280,126 Q 280,134 270,134 L 240,134 Q 230,134 232,126 Z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M 213,302 L 213,278 Q 250,264 290,278 Q 338,262 387,276 L 387,302 Z" fill="#F2D4AD"/>
+  <path d="M 213,302 L 387,302 L 387,346 Q 387,364 369,364 L 231,364 Q 213,364 213,346 Z" fill="#F6C987"/>
+  <path d="M 213,302 Q 260,298 300,302 Q 344,306 387,301 L 387,312 L 213,312 Z" fill="#FCE0B3"/>
+
+  
+  <path d="M 256,314 Q 252,308 258,296 L 266,228 Q 267,184 278,176 Q 308,168 338,174 Q 354,178 358,200 L 364,292 Q 368,308 364,314 Q 310,320 256,314 Z" class="sticker-halo" stroke-width="10"/>
+  <path d="M 256,314 Q 252,308 258,296 L 266,228 Q 267,184 278,176 Q 308,168 338,174 Q 354,178 358,200 L 364,292 Q 368,308 364,314 Q 310,320 256,314 Z" fill="#E86F3A" class="ink-border" stroke-width="4"/>
+  <path d="M 338,176 Q 352,180 356,202 L 362,292 Q 364,306 361,312 L 346,314 L 338,210 Z" fill="#C24C21"/>
+  <path d="M 268,228 Q 306,224 344,228 L 344,238 Q 306,234 268,238 Z" fill="#F49C5A"/>
+  <path d="M 262,278 Q 278,276 286,278 L 286,288 Q 272,286 260,289 Z" fill="#C75123"/>
+  <path d="M 330,278 Q 340,276 348,278 L 349,288 Q 338,286 330,288 Z" fill="#C75123"/>
+  
+  <path d="M 278,182 Q 296,175 314,177 Q 294,187 284,210 L 274,242 Q 271,218 273,194 Q 274,186 278,182 Z" fill="#FFFFFF" fill-opacity="0.32"/>
+
+  
+  <g class="hole-grow">
+    <ellipse cx="308" cy="272" rx="18" ry="23" fill="#A43C18" stroke="#263238" stroke-width="4" vector-effect="non-scaling-stroke"/>
+    <ellipse cx="305" cy="274" rx="13.5" ry="19" fill="#CFEFFF" stroke="#263238" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  
+  <path d="M 278,314 Q 294,300 310,302 Q 326,300 342,314 Q 310,320 278,314 Z" fill="#F2A65A" class="ink-border" stroke-width="3"/>
+  <circle cx="296" cy="310" r="2" fill="#B55B1E"/>
+  <circle cx="314" cy="311" r="2.2" fill="#B55B1E"/>
+  <circle cx="326" cy="310" r="1.8" fill="#B55B1E"/>
+
+  
+  <path d="M 222,250 Q 242,244 264,250" class="wind-flow"/>
+  <path d="M 220,276 Q 242,282 266,272" class="wind-flow-fast"/>
+  <circle cx="236" cy="244" r="3" fill="#D9822B" stroke="#263238" stroke-width="1.5" class="sand-blow"/>
+  <circle cx="250" cy="264" r="3.2" fill="#E8A44A" stroke="#263238" stroke-width="1.5" class="sand-blow sand-d2"/>
+  <circle cx="238" cy="284" r="2.8" fill="#C96F24" stroke="#263238" stroke-width="1.5" class="sand-blow sand-d3"/>
+  <circle cx="298" cy="284" r="2.6" fill="#C75123" class="sand-drop"/>
+  <circle cx="308" cy="288" r="2.8" fill="#E86F3A" class="sand-drop drop-d2"/>
+  <circle cx="317" cy="284" r="2.5" fill="#C75123" class="sand-drop drop-d3"/>
+
+  
+  <path d="M 308,216 L 308,268" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 308,216 L 308,268" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="308" cy="268" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="280" y="190" width="56" height="26" rx="13" fill="#FFF9C4" class="ink-border" stroke-width="3"/>
+  <text x="308" y="209" text-anchor="middle" font-size="16" fill="#263238" class="font-main">小洞</text>
+
+  <path d="M 308,328 L 308,312" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 308,328 L 308,312" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="308" cy="312" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="280" y="328" width="56" height="26" rx="13" fill="#FFE0B2" class="ink-border" stroke-width="3"/>
+  <text x="308" y="347" text-anchor="middle" font-size="16" fill="#263238" class="font-main">細沙</text>
+
+  
+  <rect x="213" y="79" width="174" height="285" rx="18" fill="none" class="ink-border p2-border" stroke-width="4.5"/>
+
+  
+  <path d="M 413,302 L 413,97 Q 413,79 431,79 L 569,79 Q 587,79 587,97 L 587,302 Z" fill="#CFEFFF"/>
+  <path d="M 526,124 Q 530,112 544,114 Q 552,106 564,114 Q 574,116 574,124 Q 574,132 564,132 L 534,132 Q 524,132 526,124 Z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M 413,302 L 413,278 Q 450,264 490,278 Q 538,262 587,276 L 587,302 Z" fill="#F2D4AD"/>
+  <path d="M 413,302 L 587,302 L 587,346 Q 587,364 569,364 L 431,364 Q 413,364 413,346 Z" fill="#F6C987"/>
+  <path d="M 413,302 Q 460,298 500,302 Q 544,306 587,301 L 587,312 L 413,312 Z" fill="#FCE0B3"/>
+
+  
+  <path d="M 430,314 Q 427,306 432,292 L 436,226 Q 438,186 462,174 Q 500,164 538,174 Q 562,186 564,226 L 568,292 Q 573,306 570,314 L 540,314 L 540,262 Q 539,232 526,218 Q 500,204 474,218 Q 461,232 460,262 L 460,314 Z" class="sticker-halo" stroke-width="10"/>
+  
+  <path d="M 458,256 Q 460,224 476,212 Q 500,198 524,212 Q 540,224 542,256 L 542,312 L 532,312 L 532,258 Q 531,230 518,220 Q 500,208 482,220 Q 469,230 468,258 L 468,312 L 458,312 Z" fill="#A43C18" stroke="#263238" stroke-width="2.5" stroke-linejoin="round"/>
+  
+  <path d="M 430,314 Q 427,306 432,292 L 436,226 Q 438,186 462,174 Q 500,164 538,174 Q 562,186 564,226 L 568,292 Q 573,306 570,314 L 540,314 L 540,262 Q 539,232 526,218 Q 500,204 474,218 Q 461,232 460,262 L 460,314 Z" fill="#E86F3A" class="ink-border" stroke-width="4"/>
+  
+  <path d="M 438,242 L 460,242 L 460,254 L 436,254 Z" fill="#C75123"/>
+  <path d="M 434,278 L 460,278 L 460,290 L 433,290 Z" fill="#F49C5A"/>
+  <path d="M 540,242 L 562,242 L 564,254 L 540,254 Z" fill="#C75123"/>
+  <path d="M 540,278 L 566,278 L 567,290 L 540,290 Z" fill="#F49C5A"/>
+  <path d="M 454,186 Q 490,170 530,180 Q 502,178 476,188 Q 456,198 448,224 L 444,218 Q 446,198 454,186 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+
+  
+  <path d="M 424,226 Q 472,216 518,228" class="wind-flow"/>
+  <path d="M 430,244 Q 474,250 530,238" class="wind-flow-fast"/>
+  <circle cx="448" cy="222" r="2.8" fill="#D9822B" stroke="#263238" stroke-width="1.4" class="sand-blow"/>
+  <circle cx="484" cy="236" r="3" fill="#E8A44A" stroke="#263238" stroke-width="1.4" class="sand-blow sand-d2"/>
+  <circle cx="514" cy="224" r="2.6" fill="#C96F24" stroke="#263238" stroke-width="1.4" class="sand-blow sand-d4"/>
+  
+  <circle cx="476" cy="264" r="2.5" fill="#C75123" class="sand-drop"/>
+  <circle cx="488" cy="274" r="2.4" fill="#E86F3A" class="sand-drop drop-d2"/>
+  <path d="M 464,314 Q 474,303 484,304 Q 494,303 502,314 Q 483,318 464,314 Z" fill="#F2A65A" class="ink-border" stroke-width="2.6"/>
+
+  
+  <path d="M 514,302 L 514,312 M 522,302 L 522,312" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="518" cy="274" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="5.5"/>
+  <path d="M 505,270 Q 518,262 531,270" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  
+  <path d="M 514,302 L 514,312 M 522,302 L 522,312" stroke="#263238" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="510" y="297" width="16" height="8" rx="3" fill="#455A64" class="ink-border" stroke-width="2.2"/>
+  
+  <path d="M 510,285 Q 518,282 526,285 L 528,298 L 508,298 Z" fill="#4DD0E1" class="ink-border" stroke-width="2.2"/>
+  <path d="M 509,288 L 502,278" stroke="#FFDBAC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 509,288 L 502,278" stroke="#263238" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 527,288 L 532,294" stroke="#FFDBAC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 527,288 L 532,294" stroke="#263238" stroke-width="2" stroke-linecap="round"/>
+  
+  <circle cx="518" cy="275" r="9.5" fill="#FFDBAC" class="ink-border" stroke-width="2.2"/>
+  <path d="M 508,270 Q 518,257 528,270 Z" fill="#FFD54F" class="ink-border" stroke-width="2.2"/>
+  <path d="M 505,270 Q 518,266 531,270" fill="none" stroke="#263238" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="514" cy="276" r="1.4" fill="#263238"/>
+  <circle cx="521" cy="276" r="1.4" fill="#263238"/>
+  <path d="M 515,280 Q 518,282.5 520,280" fill="none" stroke="#263238" stroke-width="1.6" stroke-linecap="round"/>
+
+  
+  <path d="M 500,144 L 500,178" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 500,144 L 500,178" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="500" cy="178" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="462" y="118" width="76" height="26" rx="13" fill="#FFF9C4" class="ink-border" stroke-width="3"/>
+  <text x="500" y="137" text-anchor="middle" font-size="16" fill="#263238" class="font-main">大拱門</text>
+
+  <path d="M 468,328 L 480,311" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 468,328 L 480,311" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="480" cy="311" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="438" y="328" width="56" height="26" rx="13" fill="#FFE0B2" class="ink-border" stroke-width="3"/>
+  <text x="466" y="347" text-anchor="middle" font-size="16" fill="#263238" class="font-main">細沙</text>
+
+  
+  <rect x="413" y="79" width="174" height="285" rx="18" fill="none" class="ink-border p3-border" stroke-width="4.5"/>
+
+  
+  <path d="M 613,302 L 613,97 Q 613,79 631,79 L 769,79 Q 787,79 787,97 L 787,302 Z" fill="#CFEFFF"/>
+  <path d="M 674,116 Q 678,106 690,108 Q 698,100 710,108 Q 718,110 718,116 Q 718,124 708,124 L 682,124 Q 672,124 674,116 Z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M 613,302 L 613,278 Q 650,264 690,278 Q 738,262 787,276 L 787,302 Z" fill="#F2D4AD"/>
+  <path d="M 613,302 L 787,302 L 787,346 Q 787,364 769,364 L 631,364 Q 613,364 613,346 Z" fill="#F6C987"/>
+  <path d="M 613,302 Q 660,298 700,302 Q 744,306 787,301 L 787,312 L 613,312 Z" fill="#FCE0B3"/>
+
+  
+  <path d="M 660,214 L 660,174 Q 700,164 740,174 L 740,214 Q 700,198 660,214 Z" fill="#FFE0B2" fill-opacity="0.45" stroke="#C75123" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round"/>
+
+  
+  <g class="drop-arrow">
+    <path d="M 686,220 L 686,242 M 679,235 L 686,244 L 693,235" fill="none" stroke="#E53935" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 714,220 L 714,242 M 707,235 L 714,244 L 721,235" fill="none" stroke="#E53935" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  
+  <path d="M 630,314 Q 627,306 632,292 L 634,212 Q 640,202 652,208 L 662,218 L 660,314 Z" class="sticker-halo" stroke-width="10"/>
+  <path d="M 630,314 Q 627,306 632,292 L 634,212 Q 640,202 652,208 L 662,218 L 660,314 Z" fill="#E86F3A" class="ink-border" stroke-width="4"/>
+  <path d="M 634,242 L 660,242 L 660,254 L 633,254 Z" fill="#C75123"/>
+  <path d="M 633,278 L 660,278 L 660,290 L 632,290 Z" fill="#F49C5A"/>
+  <path d="M 639,214 L 647,214 L 644,242 L 638,242 Z" fill="#FFFFFF" fill-opacity="0.32"/>
+
+  
+  <path d="M 740,314 L 738,218 L 748,208 Q 760,202 766,212 L 768,292 Q 773,306 770,314 Z" class="sticker-halo" stroke-width="10"/>
+  <path d="M 740,314 L 738,218 L 748,208 Q 760,202 766,212 L 768,292 Q 773,306 770,314 Z" fill="#E86F3A" class="ink-border" stroke-width="4"/>
+  <path d="M 740,242 L 766,242 L 767,254 L 740,254 Z" fill="#C75123"/>
+  <path d="M 740,278 L 767,278 L 768,290 L 740,290 Z" fill="#F49C5A"/>
+  <path d="M 745,214 L 753,214 L 750,242 L 744,242 Z" fill="#FFFFFF" fill-opacity="0.32"/>
+
+  
+  <path d="M 650,314 Q 644,304 654,302 Q 660,296 668,304 Q 672,312 664,316 Z" fill="#F6E5CC" stroke="#D3B082" stroke-width="2" class="dust-l"/>
+  <path d="M 734,316 Q 728,306 736,302 Q 744,296 752,304 Q 756,312 748,316 Z" fill="#F6E5CC" stroke="#D3B082" stroke-width="2" class="dust-r"/>
+
+  
+  <g class="chunk-left">
+    <path d="M 656,315 Q 655,296 666,290 Q 680,288 686,302 L 686,317 Q 670,320 656,315 Z" class="sticker-halo" stroke-width="8"/>
+    <path d="M 656,315 Q 655,296 666,290 Q 680,288 686,302 L 686,317 Q 670,320 656,315 Z" fill="#D95F2C" class="ink-border" stroke-width="3.5"/>
+    <path d="M 663,296 Q 669,292 675,295 Q 669,299 664,305 Z" fill="#FFFFFF" fill-opacity="0.32"/>
+  </g>
+
+  <g class="chunk-right">
+    <path d="M 714,317 L 714,300 Q 720,288 734,292 Q 745,298 744,315 Q 730,320 714,317 Z" class="sticker-halo" stroke-width="8"/>
+    <path d="M 714,317 L 714,300 Q 720,288 734,292 Q 745,298 744,315 Q 730,320 714,317 Z" fill="#C75123" class="ink-border" stroke-width="3.5"/>
+    <path d="M 720,297 Q 726,293 733,296 Q 726,300 721,306 Z" fill="#FFFFFF" fill-opacity="0.3"/>
+  </g>
+
+  <g class="slab-main">
+    <path d="M 676,312 L 678,284 Q 684,274 700,272 Q 716,274 722,286 L 724,312 Q 700,318 676,312 Z" class="sticker-halo" stroke-width="9"/>
+    <path d="M 676,312 L 678,284 Q 684,274 700,272 Q 716,274 722,286 L 724,312 Q 700,318 676,312 Z" fill="#E86F3A" class="ink-border" stroke-width="4"/>
+    <path d="M 680,292 Q 700,288 720,292 L 721,302 Q 700,298 679,302 Z" fill="#F49C5A"/>
+    <path d="M 684,280 Q 698,274 712,278 Q 698,282 686,288 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+  </g>
+
+  
+  <ellipse cx="652" cy="316" rx="6" ry="4.5" fill="#E86F3A" class="ink-border pebble-l" stroke-width="2.6"/>
+  <ellipse cx="748" cy="316" rx="6" ry="4.5" fill="#D95F2C" class="ink-border pebble-r" stroke-width="2.6"/>
+
+  
+  <path d="M 646,146 L 646,210" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 646,146 L 646,210" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="646" cy="210" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="620" y="120" width="54" height="26" rx="13" fill="#FFF9C4" class="ink-border" stroke-width="3"/>
+  <text x="647" y="139" text-anchor="middle" font-size="16" fill="#263238" class="font-main">石柱</text>
+
+  <path d="M 754,146 L 754,210" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 754,146 L 754,210" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="754" cy="210" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="726" y="120" width="54" height="26" rx="13" fill="#FFF9C4" class="ink-border" stroke-width="3"/>
+  <text x="753" y="139" text-anchor="middle" font-size="16" fill="#263238" class="font-main">石柱</text>
+
+  <path d="M 700,328 L 700,304" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M 700,328 L 700,304" stroke="#263238" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="700" cy="304" r="3.8" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+  <rect x="672" y="328" width="56" height="26" rx="13" fill="#FFE0B2" class="ink-border" stroke-width="3"/>
+  <text x="700" y="347" text-anchor="middle" font-size="16" fill="#263238" class="font-main">巨石</text>
+
+  
+  <rect x="613" y="79" width="174" height="285" rx="18" fill="none" class="ink-border p4-border" stroke-width="4.5"/>
+
+  
+  
+  <path d="M 183,218 L 200,218 L 200,209 L 217,226 L 200,243 L 200,234 L 183,234 Z" class="sticker-halo" stroke-width="9"/>
+  <path d="M 183,218 L 200,218 L 200,209 L 217,226 L 200,243 L 200,234 L 183,234 Z" fill="#29B6F6" class="ink-border" stroke-width="3.5"/>
+  
+  <path d="M 383,218 L 400,218 L 400,209 L 417,226 L 400,243 L 400,234 L 383,234 Z" class="sticker-halo" stroke-width="9"/>
+  <path d="M 383,218 L 400,218 L 400,209 L 417,226 L 400,243 L 400,234 L 383,234 Z" fill="#29B6F6" class="ink-border" stroke-width="3.5"/>
+  
+  <path d="M 583,218 L 600,218 L 600,208 L 618,226 L 600,244 L 600,234 L 583,234 Z" class="sticker-halo" stroke-width="9"/>
+  <path d="M 583,218 L 600,218 L 600,208 L 618,226 L 600,244 L 600,234 L 583,234 Z" fill="#EF5350" class="ink-border" stroke-width="3.5"/>
+
+  
+  <g class="step1">
+    <rect x="24" y="62" width="152" height="34" rx="17" class="sticker-halo" stroke-width="9"/>
+    <rect x="24" y="62" width="152" height="34" rx="17" fill="#FFB74D" class="ink-border" stroke-width="4"/>
+    <path d="M 42,69 L 158,69" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <text x="100" y="85" text-anchor="middle" font-size="17" fill="#263238" class="font-main">① 鰭狀岩牆</text>
+  </g>
+
+  <g class="step2">
+    <rect x="224" y="62" width="152" height="34" rx="17" class="sticker-halo" stroke-width="9"/>
+    <rect x="224" y="62" width="152" height="34" rx="17" fill="#FFA726" class="ink-border" stroke-width="4"/>
+    <path d="M 242,69 L 358,69" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <text x="300" y="85" text-anchor="middle" font-size="17" fill="#263238" class="font-main">② 磨出小洞</text>
+  </g>
+
+  <g class="step3">
+    <rect x="420" y="62" width="160" height="34" rx="17" class="sticker-halo" stroke-width="9"/>
+    <rect x="420" y="62" width="160" height="34" rx="17" fill="#FF8A65" class="ink-border" stroke-width="4"/>
+    <path d="M 438,69 L 562,69" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <text x="500" y="85" text-anchor="middle" font-size="17" fill="#263238" class="font-main">③ 變成大拱門</text>
+  </g>
+
+  <g class="step4">
+    <rect x="624" y="62" width="152" height="34" rx="17" class="sticker-halo" stroke-width="9"/>
+    <rect x="624" y="62" width="152" height="34" rx="17" fill="#E53935" class="ink-border" stroke-width="4"/>
+    <path d="M 642,69 L 758,69" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <text x="700" y="85" text-anchor="middle" font-size="17" fill="#FFFFFF" class="font-main">④ 頂部崩塌</text>
+  </g>
+
+  
+  
+  <path d="M 100,372 L 100,405 L 492,405 L 492,380" class="sticker-halo" stroke-width="14"/>
+  <path d="M 100,372 L 100,405 L 492,405 L 492,380" fill="none" stroke="#263238" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 100,372 L 100,405 L 492,405 L 492,380" fill="none" stroke="#29B6F6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 492,370 L 481,386 L 503,386 Z" class="sticker-halo" stroke-width="7"/>
+  <path d="M 492,370 L 481,386 L 503,386 Z" fill="#29B6F6" class="ink-border" stroke-width="3"/>
+  <rect x="242" y="388" width="116" height="34" rx="17" class="sticker-halo" stroke-width="9"/>
+  <rect x="242" y="388" width="116" height="34" rx="17" fill="#81D4FA" class="ink-border" stroke-width="4"/>
+  <path d="M 258,395 L 342,395" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <text x="300" y="411" text-anchor="middle" font-size="18" fill="#263238" class="font-main">很慢很慢</text>
+
+  
+  <path d="M 508,372 L 508,405 L 700,405 L 700,380" class="sticker-halo" stroke-width="14"/>
+  <path d="M 508,372 L 508,405 L 700,405 L 700,380" fill="none" stroke="#263238" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 508,372 L 508,405 L 700,405 L 700,380" fill="none" stroke="#EF5350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 700,370 L 689,386 L 711,386 Z" class="sticker-halo" stroke-width="7"/>
+  <path d="M 700,370 L 689,386 L 711,386 Z" fill="#EF5350" class="ink-border" stroke-width="3"/>
+  <g class="fast-badge">
+    <rect x="546" y="388" width="116" height="34" rx="17" class="sticker-halo" stroke-width="9"/>
+    <rect x="546" y="388" width="116" height="34" rx="17" fill="#E53935" class="ink-border" stroke-width="4"/>
+    <path d="M 562,395 L 646,395" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <text x="604" y="411" text-anchor="middle" font-size="18" fill="#FFFFFF" class="font-main">突然發生</text>
+  </g>
+</svg>

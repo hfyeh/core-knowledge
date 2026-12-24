@@ -1,0 +1,455 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="svg-title">
+  <title id="svg-title">冰川是怎麼形成和移動的？</title>
+  <style>
+    .t {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+      fill: #263238;
+      text-anchor: middle;
+    }
+    .t-white {
+      fill: #FFFFFF;
+    }
+
+    @keyframes snow-fall-a {
+      0%   { transform: translate(0px, 0px); opacity: 1; }
+      72%  { transform: translate(6px, 36px); opacity: 1; }
+      84%  { transform: translate(7px, 42px); opacity: 0.25; }
+      88%  { transform: translate(-4px, -4px); opacity: 0.25; }
+      100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+    @keyframes snow-fall-b {
+      0%   { transform: translate(0px, 0px); opacity: 1; }
+      70%  { transform: translate(-5px, 28px); opacity: 1; }
+      82%  { transform: translate(-6px, 32px); opacity: 0.25; }
+      86%  { transform: translate(3px, -5px); opacity: 0.25; }
+      100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+    @keyframes snow-fall-c {
+      0%   { transform: translate(0px, 0px); opacity: 1; }
+      74%  { transform: translate(4px, 38px); opacity: 1; }
+      85%  { transform: translate(5px, 43px); opacity: 0.25; }
+      89%  { transform: translate(-3px, -4px); opacity: 0.25; }
+      100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+
+    @keyframes fresh-cap-cycle {
+      0%   { transform: translateY(0px); }
+      32%  { transform: translateY(-9px); }
+      78%  { transform: translateY(8px); }
+      94%  { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes layer1-press {
+      0%   { transform: translateY(0px); }
+      32%  { transform: translateY(0px); }
+      78%  { transform: translateY(8px); }
+      94%  { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes layer1-color {
+      0%   { fill: #FFFFFF; }
+      32%  { fill: #FFFFFF; }
+      78%  { fill: #E3F4FF; }
+      94%  { fill: #FFFFFF; }
+      100% { fill: #FFFFFF; }
+    }
+    @keyframes layer2-press {
+      0%   { transform: translateY(0px); }
+      34%  { transform: translateY(0px); }
+      78%  { transform: translateY(5px); }
+      94%  { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes layer2-color {
+      0%   { fill: #C6E9FF; }
+      34%  { fill: #C6E9FF; }
+      78%  { fill: #84CCF6; }
+      94%  { fill: #C6E9FF; }
+      100% { fill: #C6E9FF; }
+    }
+    @keyframes layer3-press {
+      0%   { transform: translateY(0px); }
+      36%  { transform: translateY(0px); }
+      78%  { transform: translateY(3px); }
+      94%  { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes layer3-color {
+      0%   { fill: #78C2F0; }
+      36%  { fill: #78C2F0; }
+      78%  { fill: #469CD6; }
+      94%  { fill: #78C2F0; }
+      100% { fill: #78C2F0; }
+    }
+    @keyframes layer4-color {
+      0%   { fill: #2E86C1; }
+      36%  { fill: #2E86C1; }
+      78%  { fill: #1F689C; }
+      94%  { fill: #2E86C1; }
+      100% { fill: #2E86C1; }
+    }
+    @keyframes press-arrow-bob {
+      0%   { transform: translateY(0px); }
+      28%  { transform: translateY(-2px); }
+      62%  { transform: translateY(11px); }
+      82%  { transform: translateY(11px); }
+      96%  { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes ice-creep {
+      0%   { transform: translate(0px, 0px); opacity: 1; }
+      78%  { transform: translate(26px, 19.5px); opacity: 1; }
+      86%  { transform: translate(28px, 21px); opacity: 0.2; }
+      89%  { transform: translate(-4px, -3px); opacity: 0.2; }
+      96%  { transform: translate(0px, 0px); opacity: 1; }
+      100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+    @keyframes arrow-slide-nudge {
+      0%   { transform: translate(0px, 0px); }
+      50%  { transform: translate(10px, 7.5px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes melt-flow {
+      0%   { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -112; }
+    }
+    @keyframes rock-push-1 {
+      0%   { transform: translate(0px, 0px); }
+      16%  { transform: translate(0px, 0px); }
+      78%  { transform: translate(6px, 0px); }
+      94%  { transform: translate(0px, 0px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes rock-push-2 {
+      0%   { transform: translate(0px, 0px); }
+      18%  { transform: translate(0px, 0px); }
+      78%  { transform: translate(8px, 0px); }
+      94%  { transform: translate(0px, 0px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes rock-push-3 {
+      0%   { transform: translate(0px, 0px) rotate(0deg); }
+      20%  { transform: translate(0px, 0px) rotate(0deg); }
+      78%  { transform: translate(10px, 0px) rotate(14deg); }
+      94%  { transform: translate(0px, 0px) rotate(0deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    .sf-a { animation: snow-fall-a 10s linear infinite; }
+    .sf-b { animation: snow-fall-b 10s linear infinite; }
+    .sf-c { animation: snow-fall-c 10s linear infinite; }
+    .fresh-cap { animation: fresh-cap-cycle 10s ease-in-out infinite; }
+    .layer-1 { animation: layer1-press 10s ease-in-out infinite; }
+    .layer-1-fill { animation: layer1-color 10s ease-in-out infinite; }
+    .layer-2 { animation: layer2-press 10s ease-in-out infinite; }
+    .layer-2-fill { animation: layer2-color 10s ease-in-out infinite; }
+    .layer-3 { animation: layer3-press 10s ease-in-out infinite; }
+    .layer-3-fill { animation: layer3-color 10s ease-in-out infinite; }
+    .layer-4-fill { animation: layer4-color 10s ease-in-out infinite; }
+    .press-arrow { animation: press-arrow-bob 10s ease-in-out infinite; }
+
+    .ice-creep { animation: ice-creep 10s linear infinite; }
+    .arrow-nudge { animation: arrow-slide-nudge 10s ease-in-out infinite; }
+    .melt-dashes { animation: melt-flow 10s linear infinite; }
+    .rock1 { animation: rock-push-1 10s ease-in-out infinite; }
+    .rock2 { animation: rock-push-2 10s ease-in-out infinite; }
+    .rock3 { animation: rock-push-3 10s ease-in-out infinite; }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="460" fill="#EFF7FD"/>
+
+  
+  <rect x="18" y="86" width="372" height="358" rx="24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="18" y="86" width="372" height="358" rx="24" fill="#E1F2FA" stroke="#263238" stroke-width="4"/>
+
+  <rect x="410" y="86" width="372" height="358" rx="24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="410" y="86" width="372" height="358" rx="24" fill="#E1F2FA" stroke="#263238" stroke-width="4"/>
+
+  
+  <g>
+    <rect x="192" y="10" width="416" height="44" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="192" y="10" width="416" height="44" rx="22" fill="#FFE066" stroke="#263238" stroke-width="4.5"/>
+    <path d="M 218 20 H 582" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <text x="400" y="40" font-size="22" class="t">冰川是怎麼形成和移動的？</text>
+  </g>
+
+  
+  <g>
+    <rect x="104" y="68" width="200" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="104" y="68" width="200" height="34" rx="17" fill="#72C8F5" stroke="#263238" stroke-width="4"/>
+    <path d="M 122 76 H 286" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+    <text x="204" y="91" font-size="18" class="t">一層一層壓成冰</text>
+  </g>
+
+  <g>
+    <rect x="498" y="68" width="196" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="498" y="68" width="196" height="34" rx="17" fill="#80CBC4" stroke="#263238" stroke-width="4"/>
+    <path d="M 516 76 H 676" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+    <text x="596" y="91" font-size="18" class="t">冰川往下滑</text>
+  </g>
+
+  
+  <g>
+    
+    <g>
+      <rect x="28" y="136" width="90" height="54" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+      <rect x="28" y="136" width="90" height="54" rx="18" fill="#FFB74D" stroke="#263238" stroke-width="4"/>
+      <path d="M 46 144 H 100" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+      <text x="73" y="159" font-size="16" class="t">新雪很重</text>
+      <text x="73" y="181" font-size="16" class="t">往下壓</text>
+    </g>
+
+    
+    <g class="press-arrow">
+      <path d="M 59 204 H 87 V 306 H 103 L 73 352 L 43 306 H 59 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 59 204 H 87 V 306 H 103 L 73 352 L 43 306 H 59 Z" fill="#FF7043" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 67 215 V 301" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    
+    <g class="sf-a">
+      <path d="M 140 124 H 156 M 144 117 L 152 131 M 152 117 L 144 131" fill="none" stroke="#263238" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 140 124 H 156 M 144 117 L 152 131 M 152 117 L 144 131" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g class="sf-b">
+      <circle cx="182" cy="136" r="6" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+    </g>
+    <g class="sf-c">
+      <path d="M 202 120 H 218 M 206 113 L 214 127 M 214 113 L 206 127" fill="none" stroke="#263238" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 202 120 H 218 M 206 113 L 214 127 M 214 113 L 206 127" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g class="sf-b">
+      <circle cx="240" cy="138" r="6" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+    </g>
+    <g class="sf-a">
+      <path d="M 254 125 H 270 M 258 118 L 266 132 M 266 118 L 258 132" fill="none" stroke="#263238" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 254 125 H 270 M 258 118 L 266 132 M 266 118 L 258 132" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    
+    <g class="fresh-cap">
+      <path d="M 134 190 Q 148 168 174 176 Q 202 162 232 175 Q 258 166 272 190 V 214 H 134 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M 134 190 Q 148 168 174 176 Q 202 162 232 175 Q 258 166 272 190 V 214 H 134 Z" fill="#FFFFFF" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+
+    
+    <path d="M 128 190 Q 138 176 156 182 Q 178 170 202 180 Q 228 169 248 182 Q 266 175 278 190 V 394 Q 278 406 266 406 H 140 Q 128 406 128 394 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+
+    
+    <g>
+      <rect x="128" y="318" width="150" height="58" class="layer-4-fill" fill="#2E86C1" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 142 324 H 164 L 146 368 H 134 Z" fill="#FFFFFF" fill-opacity="0.28"/>
+      <path d="M 174 324 H 184 L 166 368 H 156 Z" fill="#FFFFFF" fill-opacity="0.2"/>
+      <text x="203" y="357" font-size="22" class="t t-white">冰</text>
+    </g>
+
+    
+    <g class="layer-3">
+      <rect x="128" y="284" width="150" height="42" class="layer-3-fill" fill="#78C2F0" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 136 291 V 317" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+      <ellipse cx="164" cy="306" rx="11" ry="3.5" fill="#FFFFFF" fill-opacity="0.55"/>
+      <ellipse cx="242" cy="306" rx="11" ry="3.5" fill="#FFFFFF" fill-opacity="0.55"/>
+      <ellipse cx="182" cy="316" rx="10" ry="3" fill="#FFFFFF" fill-opacity="0.45"/>
+      <ellipse cx="222" cy="316" rx="10" ry="3" fill="#FFFFFF" fill-opacity="0.45"/>
+      <path d="M 196 300 L 203 308 L 210 300 M 196 310 L 203 318 L 210 310" fill="none" stroke="#1E5B88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    
+    <g class="layer-2">
+      <rect x="128" y="236" width="150" height="52" class="layer-2-fill" fill="#C6E9FF" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 136 244 V 278" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.48"/>
+      <ellipse cx="156" cy="249" rx="6.5" ry="3" fill="#FFFFFF" fill-opacity="0.72"/>
+      <ellipse cx="244" cy="249" rx="6.5" ry="3" fill="#FFFFFF" fill-opacity="0.72"/>
+      <ellipse cx="176" cy="279" rx="6" ry="3" fill="#FFFFFF" fill-opacity="0.68"/>
+      <ellipse cx="228" cy="279" rx="6" ry="3" fill="#FFFFFF" fill-opacity="0.68"/>
+      <text x="203" y="269" font-size="17" class="t">被壓緊的雪</text>
+    </g>
+
+    
+    <g class="layer-1">
+      <path d="M 128 190 Q 138 176 156 182 Q 178 170 202 180 Q 228 169 248 182 Q 266 175 278 190 V 240 H 128 Z" class="layer-1-fill" fill="#FFFFFF" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="150" cy="202" r="4" fill="#B8E0FA" fill-opacity="0.75"/>
+      <circle cx="174" cy="193" r="3.5" fill="#B8E0FA" fill-opacity="0.7"/>
+      <circle cx="229" cy="194" r="4" fill="#B8E0FA" fill-opacity="0.7"/>
+      <circle cx="255" cy="204" r="4.5" fill="#B8E0FA" fill-opacity="0.75"/>
+      <circle cx="154" cy="226" r="3.5" fill="#B8E0FA" fill-opacity="0.7"/>
+      <circle cx="248" cy="227" r="3.5" fill="#B8E0FA" fill-opacity="0.7"/>
+      <text x="203" y="220" font-size="19" class="t">新雪</text>
+    </g>
+
+    
+    <g>
+      <path d="M 128 374 H 278 V 394 Q 278 406 266 406 H 140 Q 128 406 128 394 Z" fill="#8D7B6C" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="152" cy="390" rx="10" ry="5" fill="#6F5F53"/>
+      <ellipse cx="252" cy="392" rx="11" ry="5" fill="#6F5F53"/>
+      <text x="203" y="396" font-size="16" class="t t-white">地面</text>
+    </g>
+
+    
+    <g>
+      <path d="M 270 214 H 296" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 270 214 H 296" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="270" cy="214" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="296" y="198" width="76" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="296" y="198" width="76" height="32" rx="16" fill="#FFF59D" stroke="#263238" stroke-width="3.5"/>
+      <text x="334" y="220" font-size="16" class="t">一年</text>
+    </g>
+
+    <g>
+      <path d="M 270 264 H 296" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 270 264 H 296" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="270" cy="264" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="296" y="248" width="76" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="296" y="248" width="76" height="32" rx="16" fill="#B3E5FC" stroke="#263238" stroke-width="3.5"/>
+      <text x="334" y="270" font-size="16" class="t">又一年</text>
+    </g>
+
+    <g>
+      <path d="M 270 306 H 296" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 270 306 H 296" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="270" cy="306" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="296" y="290" width="76" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="296" y="290" width="76" height="32" rx="16" fill="#81D4FA" stroke="#263238" stroke-width="3.5"/>
+      <text x="334" y="312" font-size="16" class="t">又一年</text>
+    </g>
+
+    <g>
+      <path d="M 270 350 H 296" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 270 350 H 296" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="270" cy="350" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="296" y="334" width="76" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="296" y="334" width="76" height="32" rx="16" fill="#4FC3F7" stroke="#263238" stroke-width="3.5"/>
+      <text x="334" y="356" font-size="16" class="t">很多年</text>
+    </g>
+
+    
+    <text x="204" y="431" font-size="16" class="t">越往下壓越緊，顏色越變越藍</text>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 420 366 H 772 V 394 Q 772 406 760 406 H 432 Q 420 406 420 394 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 420 366 H 772 V 394 Q 772 406 760 406 H 432 Q 420 406 420 394 Z" fill="#A18E7B" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="458" cy="388" rx="14" ry="5" fill="#827060" fill-opacity="0.65"/>
+    <ellipse cx="628" cy="390" rx="16" ry="5" fill="#827060" fill-opacity="0.65"/>
+
+    
+    <path d="M 420 366 Q 428 248 450 176 Q 468 152 486 176 L 486 243 L 650 366 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M 420 366 Q 428 248 450 176 Q 468 152 486 176 L 486 243 L 650 366 Z" fill="#907E70" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 436 300 Q 444 234 456 196" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.25"/>
+
+    
+    <path d="M 486 243 L 650 366 H 682" fill="none" stroke="#263238" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 486 243 L 650 366 H 682" fill="none" stroke="#00B8FF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 486 243 L 650 366 H 682" fill="none" stroke="#E0F7FA" stroke-width="3" stroke-dasharray="10 18" stroke-linecap="round" class="melt-dashes"/>
+
+    
+    <path d="M 478 198 L 510 211 L 656 320.5 Q 684 336 682 355 Q 680 361 672 361 H 653 L 489 239 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 478 198 L 510 211 L 656 320.5 Q 684 336 682 355 Q 680 361 672 361 H 653 L 489 239 Z" fill="#AEE3FC" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+    
+    <path d="M 498 214 L 650 328 Q 670 339 670 347" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+
+    
+    <path d="M 442 204 Q 452 164 468 152 Q 486 164 504 206 Q 488 218 478 206 Q 466 220 454 206 Q 446 213 442 204 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 442 204 Q 452 164 468 152 Q 486 164 504 206 Q 488 218 478 206 Q 466 220 454 206 Q 446 213 442 204 Z" fill="#FFFFFF" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 456 178 Q 464 166 472 164" fill="none" stroke="#D7EEF9" stroke-width="4" stroke-linecap="round"/>
+
+    
+    <g class="ice-creep">
+      
+      <path d="M 514 233 L 520 241 L 526 239 L 530 247" fill="none" stroke="#2B7CB3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      
+      <circle cx="568" cy="276" r="5.5" fill="#7E6E61" stroke="#263238" stroke-width="2.5"/>
+      <circle cx="566.5" cy="274.5" r="1.5" fill="#FFFFFF" opacity="0.65"/>
+      
+      <path d="M 606 303 L 612 311 L 618 308 L 622 316" fill="none" stroke="#2B7CB3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="603" cy="312" r="4" fill="#8C7E73" stroke="#263238" stroke-width="2.2"/>
+    </g>
+
+    
+    <g class="rock1">
+      <path d="M 683 366 Q 682 344 696 340 Q 713 338 716 355 Q 717 366 710 366 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M 683 366 Q 682 344 696 340 Q 713 338 716 355 Q 717 366 710 366 Z" fill="#7E7268" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 692 348 Q 699 344 705 347" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+    </g>
+
+    <g class="rock2">
+      <path d="M 714 366 Q 714 350 726 348 Q 738 350 739 366 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M 714 366 Q 714 350 726 348 Q 738 350 739 366 Z" fill="#9C8F82" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 721 354 Q 726 351 730 353" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <g transform="translate(747, 359)">
+      <g class="rock3">
+        <path d="M -9 7 Q -10 -5 0 -7 Q 10 -4 9 7 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M -9 7 Q -10 -5 0 -7 Q 10 -4 9 7 Z" fill="#6E635A" stroke="#263238" stroke-width="3.8" stroke-linejoin="round"/>
+        <circle cx="-2" cy="-2" r="2" fill="#FFFFFF" opacity="0.5"/>
+      </g>
+    </g>
+
+    
+    <g class="arrow-nudge">
+      <path d="M 543 192 L 610 242 L 616 234 L 626 264 L 594 263 L 600 255 L 533 204 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 543 192 L 610 242 L 616 234 L 626 264 L 594 263 L 600 255 L 533 204 Z" fill="#FFCA28" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 545 200 L 596 238" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    </g>
+
+    
+    
+    <g>
+      <path d="M 458 144 L 466 156" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 458 144 L 466 156" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="466" cy="156" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="424" y="114" width="60" height="30" rx="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="424" y="114" width="60" height="30" rx="15" fill="#FFFFFF" stroke="#263238" stroke-width="3.5"/>
+      <text x="454" y="135" font-size="16" class="t">山頂</text>
+    </g>
+
+    
+    <g>
+      <path d="M 614 174 L 592 226" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 614 174 L 592 226" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="592" cy="226" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="582" y="140" width="124" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="582" y="140" width="124" height="34" rx="17" fill="#FFF59D" stroke="#263238" stroke-width="3.5"/>
+      <text x="644" y="163" font-size="16" class="t">慢慢往下滑</text>
+    </g>
+
+    
+    <g>
+      <path d="M 694 290 L 656 336" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 694 290 L 656 336" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="656" cy="336" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="694" y="274" width="66" height="32" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="694" y="274" width="66" height="32" rx="16" fill="#81D4FA" stroke="#263238" stroke-width="3.5"/>
+      <text x="727" y="296" font-size="16" class="t">冰川</text>
+    </g>
+
+    
+    <g>
+      <path d="M 528 330 L 554 294" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 528 330 L 554 294" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="554" cy="294" r="4.5" fill="#00B8FF" stroke="#263238" stroke-width="2.5"/>
+      <rect x="426" y="330" width="150" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="426" y="330" width="150" height="34" rx="17" fill="#B3E5FC" stroke="#263238" stroke-width="3.5"/>
+      <text x="501" y="353" font-size="16" class="t">底下融化的雪水</text>
+    </g>
+
+    
+    <g>
+      <path d="M 726 372 L 726 358" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 726 372 L 726 358" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="726" cy="358" r="4.5" fill="#263238" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="696" y="372" width="60" height="28" rx="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7"/>
+      <rect x="696" y="372" width="60" height="28" rx="14" fill="#D7CCC8" stroke="#263238" stroke-width="3.5"/>
+      <text x="726" y="392" font-size="16" class="t">岩石</text>
+    </g>
+
+    
+    <text x="596" y="431" font-size="16" class="t">重重冰川順坡滑動，推動前端岩石</text>
+  </g>
+</svg>

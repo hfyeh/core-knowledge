@@ -1,0 +1,534 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="冰川雕刻出 U 型谷（U-shaped valley）三格剖面示意動圖">
+  <style>
+    .t-base {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .panel1-halo {
+      animation: halo1 10s ease-in-out infinite;
+    }
+    .panel2-halo {
+      animation: halo2 10s ease-in-out infinite;
+    }
+    .panel3-halo {
+      animation: halo3 10s ease-in-out infinite;
+    }
+
+    .step1-pop {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: stepPop1 10s ease-in-out infinite;
+    }
+    .step2-pop {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: stepPop2 10s ease-in-out infinite;
+    }
+    .step3-pop {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: stepPop3 10s ease-in-out infinite;
+    }
+
+    .arrow1-move {
+      animation: arrowPush1 10s ease-in-out infinite;
+    }
+    .arrow2-move {
+      animation: arrowPush2 10s ease-in-out infinite;
+    }
+
+    .water-ripple {
+      animation: rippleDrift 10s ease-in-out infinite;
+    }
+
+    .glacier-anim {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: glacierPress 10s ease-in-out infinite;
+    }
+    .down-arrow-anim {
+      animation: pressDown 10s ease-in-out infinite;
+    }
+    .wedge-left-anim {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: erodeLeft 10s ease-in-out infinite;
+    }
+    .wedge-right-anim {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: erodeRight 10s ease-in-out infinite;
+    }
+    .grind-left-anim {
+      animation: pushLeft 10s ease-in-out infinite;
+    }
+    .grind-right-anim {
+      animation: pushRight 10s ease-in-out infinite;
+    }
+    .stone-slide-l {
+      animation: carryLeft 10s ease-in-out infinite;
+    }
+    .stone-slide-r {
+      animation: carryRight 10s ease-in-out infinite;
+    }
+    .stone-slide-b {
+      animation: carryBottom 10s ease-in-out infinite;
+    }
+
+    .u-dash-anim {
+      animation: uDashFlow 10s linear infinite;
+    }
+    .u-letter-anim {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: uPulse 10s ease-in-out infinite;
+    }
+    .kid-hand-anim {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: handPoint 10s ease-in-out infinite;
+    }
+
+    @keyframes halo1 {
+      0%, 24% { stroke: #FFB300; }
+      32%, 94% { stroke: #FFFFFF; }
+      100% { stroke: #FFB300; }
+    }
+    @keyframes halo2 {
+      0%, 26% { stroke: #FFFFFF; }
+      33%, 66% { stroke: #29B6F6; }
+      74%, 100% { stroke: #FFFFFF; }
+    }
+    @keyframes halo3 {
+      0%, 66% { stroke: #FFFFFF; }
+      73%, 95% { stroke: #FF8A65; }
+      100% { stroke: #FFFFFF; }
+    }
+
+    @keyframes stepPop1 {
+      0%, 24% { transform: translateY(-2px); }
+      32%, 94% { transform: translateY(0px); }
+      100% { transform: translateY(-2px); }
+    }
+    @keyframes stepPop2 {
+      0%, 26% { transform: translateY(0px); }
+      33%, 66% { transform: translateY(-2px); }
+      74%, 100% { transform: translateY(0px); }
+    }
+    @keyframes stepPop3 {
+      0%, 66% { transform: translateY(0px); }
+      73%, 95% { transform: translateY(-2px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes arrowPush1 {
+      0%, 22% { transform: translateX(0px); }
+      27% { transform: translateX(4px); }
+      32%, 100% { transform: translateX(0px); }
+    }
+    @keyframes arrowPush2 {
+      0%, 62% { transform: translateX(0px); }
+      67% { transform: translateX(4px); }
+      72%, 100% { transform: translateX(0px); }
+    }
+
+    @keyframes rippleDrift {
+      0%, 100% { transform: translateX(-2px); }
+      50% { transform: translateX(2px); }
+    }
+
+    @keyframes glacierPress {
+      0%, 22% { transform: translateY(-13px) scaleX(0.93) scaleY(0.94); }
+      34% { transform: translateY(-8px) scaleX(0.96) scaleY(0.97); }
+      50% { transform: translateY(-3px) scaleX(0.99) scaleY(0.99); }
+      64%, 88% { transform: translateY(0px) scaleX(1.0) scaleY(1.0); }
+      100% { transform: translateY(-13px) scaleX(0.93) scaleY(0.94); }
+    }
+    @keyframes pressDown {
+      0%, 24% { transform: translateY(0px); }
+      38% { transform: translateY(6px); }
+      46% { transform: translateY(1px); }
+      58% { transform: translateY(6px); }
+      68%, 100% { transform: translateY(0px); }
+    }
+    @keyframes erodeLeft {
+      0%, 24% { transform: scaleX(1); opacity: 0.96; }
+      42% { transform: scaleX(0.58); opacity: 0.65; }
+      62%, 88% { transform: scaleX(0.14); opacity: 0.16; }
+      100% { transform: scaleX(1); opacity: 0.96; }
+    }
+    @keyframes erodeRight {
+      0%, 24% { transform: scaleX(1); opacity: 0.96; }
+      42% { transform: scaleX(0.58); opacity: 0.65; }
+      62%, 88% { transform: scaleX(0.14); opacity: 0.16; }
+      100% { transform: scaleX(1); opacity: 0.96; }
+    }
+    @keyframes pushLeft {
+      0%, 24% { transform: translateX(0px); }
+      34% { transform: translateX(-5px); }
+      42% { transform: translateX(0px); }
+      52% { transform: translateX(-6px); }
+      62% { transform: translateX(-1px); }
+      72%, 100% { transform: translateX(0px); }
+    }
+    @keyframes pushRight {
+      0%, 24% { transform: translateX(0px); }
+      34% { transform: translateX(5px); }
+      42% { transform: translateX(0px); }
+      52% { transform: translateX(6px); }
+      62% { transform: translateX(1px); }
+      72%, 100% { transform: translateX(0px); }
+    }
+    @keyframes carryLeft {
+      0%, 22% { transform: translate(0px, -10px); opacity: 1; }
+      48% { transform: translate(3px, 10px); opacity: 1; }
+      68%, 88% { transform: translate(8px, 24px); opacity: 0.9; }
+      100% { transform: translate(0px, -10px); opacity: 1; }
+    }
+    @keyframes carryRight {
+      0%, 22% { transform: translate(0px, -10px); opacity: 1; }
+      48% { transform: translate(-3px, 10px); opacity: 1; }
+      68%, 88% { transform: translate(-8px, 24px); opacity: 0.9; }
+      100% { transform: translate(0px, -10px); opacity: 1; }
+    }
+    @keyframes carryBottom {
+      0%, 26% { transform: translate(-5px, -3px); }
+      62%, 88% { transform: translate(5px, 2px); }
+      100% { transform: translate(-5px, -3px); }
+    }
+
+    @keyframes uDashFlow {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -30; }
+    }
+    @keyframes uPulse {
+      0%, 66% { transform: scale(1); }
+      78% { transform: scale(1.09); }
+      86% { transform: scale(1.02); }
+      93% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    @keyframes handPoint {
+      0%, 70%, 100% { transform: translateX(0px); }
+      80% { transform: translateX(4px); }
+      90% { transform: translateX(0px); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#EDF6FC"/>
+  <rect x="10" y="10" width="780" height="420" rx="24" fill="#E3F2FA"/>
+
+  
+  <g transform="translate(140, 14)">
+    <rect x="0" y="0" width="520" height="48" rx="24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="520" height="48" rx="24" fill="#FFD54F" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 28,9 L 492,9 Q 504,9 506,17 L 14,17 Q 16,9 28,9 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <text x="260" y="31" class="t-base" font-size="21" fill="#263238">冰川雕刻出 U 型谷（U-shaped valley）</text>
+  </g>
+
+  
+  <g transform="translate(17, 78)"><g class="step1-pop">
+    <rect x="0" y="0" width="230" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="230" height="40" rx="20" fill="#A5D6A7" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 22,7 L 208,7 Q 216,7 218,14 L 12,14 Q 14,7 22,7 Z" fill="#FFFFFF" fill-opacity="0.42"/>
+    <text x="115" y="25.5" class="t-base" font-size="16" fill="#263238">① 河流切出的 V 型谷</text>
+  </g>
+
+  
+  </g><g transform="translate(285, 78)"><g class="step2-pop">
+    <rect x="0" y="0" width="230" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="230" height="40" rx="20" fill="#81D4FA" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 22,7 L 208,7 Q 216,7 218,14 L 12,14 Q 14,7 22,7 Z" fill="#FFFFFF" fill-opacity="0.42"/>
+    <text x="115" y="25.5" class="t-base" font-size="16" fill="#263238">② 冰川塞滿山谷</text>
+  </g>
+
+  
+  </g><g transform="translate(553, 78)"><g class="step3-pop">
+    <rect x="0" y="0" width="230" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="230" height="40" rx="20" fill="#FFCC80" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 22,7 L 208,7 Q 216,7 218,14 L 12,14 Q 14,7 22,7 Z" fill="#FFFFFF" fill-opacity="0.42"/>
+    <text x="115" y="25.5" class="t-base" font-size="16" fill="#263238">③ 冰川融化，留下 U 型谷</text>
+  </g>
+
+  
+  </g><g transform="translate(16, 132)">
+    
+    <rect class="panel1-halo" x="0" y="0" width="232" height="248" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+    
+    <rect x="0" y="0" width="232" height="248" rx="20" fill="#E1F5FE"/>
+
+    
+    <path d="M 0,130 L 38,76 Q 46,66 54,76 L 116,198 L 178,76 Q 186,66 194,76 L 232,130 L 232,228 A 20,20 0 0 1 212,248 L 20,248 A 20,20 0 0 1 0,228 Z" fill="#BC8F66" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <path d="M 0,210 L 232,210 L 232,228 A 20,20 0 0 1 212,248 L 20,248 A 20,20 0 0 1 0,228 Z" fill="#9A6E4D" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    
+    <ellipse cx="32" cy="182" rx="9" ry="5" fill="#A47551"/>
+    <ellipse cx="198" cy="176" rx="10" ry="5" fill="#A47551"/>
+    <ellipse cx="52" cy="200" rx="6" ry="3.5" fill="#A47551"/>
+    <ellipse cx="176" cy="196" rx="7" ry="4" fill="#A47551"/>
+
+    
+    <path d="M 0,130 L 38,76 Q 46,66 54,76 L 106,178 Q 97,172 91,162 L 46,85 L 0,149 Z" fill="#7CB342" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 232,130 L 194,76 Q 186,66 178,76 L 126,178 Q 135,172 141,162 L 186,85 L 232,149 Z" fill="#7CB342" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <path d="M 10,121 L 40,80 Q 45,74 50,80 L 65,110 L 58,114 L 46,90 L 18,128 Z" fill="#FFFFFF" fill-opacity="0.35"/>
+    <path d="M 222,121 L 192,80 Q 187,74 182,80 L 167,110 L 174,114 L 186,90 L 214,128 Z" fill="#FFFFFF" fill-opacity="0.3"/>
+
+    
+    <path d="M 101,176 Q 108,172 116,176 Q 124,172 131,176 L 116,198 Z" fill="#29B6F6" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="water-ripple" d="M 109,181 Q 116,184 123,181" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    
+    <path d="M 79,118 L 116,190 L 153,118" fill="none" stroke="#FF5722" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="116" y="106" class="t-base" font-size="34" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">V</text>
+    <text x="116" y="106" class="t-base" font-size="34" fill="#FF5722">V</text>
+
+    
+    <path d="M 96,148 L 136,148 M 102,143 L 94,148 L 102,153 M 130,143 L 138,148 L 130,153" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 96,148 L 136,148 M 102,143 L 94,148 L 102,153 M 130,143 L 138,148 L 130,153" fill="none" stroke="#E65100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="102" y="117" width="28" height="22" rx="11" fill="#FFF3E0" stroke="#E65100" stroke-width="2.5"/>
+    <text x="116" y="133.5" class="t-base" font-size="16" fill="#E65100">窄</text>
+
+    
+    <path d="M 46,39 L 46,72" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 46,39 L 46,72" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="46" cy="72" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="19" y="13" width="54" height="26" rx="13" fill="#DCEDC8" stroke="#263238" stroke-width="3.5"/>
+    <text x="46" y="31.5" class="t-base" font-size="16" fill="#263238">山坡</text>
+
+    
+    <path d="M 116,213 L 116,187" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 116,213 L 116,187" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="116" cy="187" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="90" y="213" width="52" height="26" rx="13" fill="#B3E5FC" stroke="#263238" stroke-width="3.5"/>
+    <text x="116" y="231.5" class="t-base" font-size="16" fill="#263238">小河</text>
+
+    
+    <rect x="0" y="0" width="232" height="248" rx="20" fill="none" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  
+  <g transform="translate(284, 132)">
+    
+    <rect class="panel2-halo" x="0" y="0" width="232" height="248" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+    
+    <rect x="0" y="0" width="232" height="248" rx="20" fill="#E3F4FD"/>
+
+    
+    <path d="M 0,130 L 35,58 Q 42,46 49,58 L 58,122 C 58,176 74,202 116,202 C 158,202 174,176 174,122 L 183,58 Q 190,46 197,58 L 232,130 L 232,228 A 20,20 0 0 1 212,248 L 20,248 A 20,20 0 0 1 0,228 Z" fill="#BC8F66" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <path d="M 0,210 L 232,210 L 232,228 A 20,20 0 0 1 212,248 L 20,248 A 20,20 0 0 1 0,228 Z" fill="#9A6E4D" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="30" cy="184" rx="9" ry="5" fill="#A47551"/>
+    <ellipse cx="202" cy="180" rx="10" ry="5" fill="#A47551"/>
+
+    
+    <path d="M 0,130 L 35,58 Q 42,46 49,58 L 58,122 L 49,115 L 42,67 L 0,148 Z" fill="#7CB342" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 232,130 L 197,58 Q 190,46 183,58 L 174,122 L 183,115 L 190,67 L 232,148 Z" fill="#7CB342" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    
+    <path d="M 26,76 L 35,58 Q 42,46 49,58 L 52,76 Q 45,71 39,77 Q 32,71 26,76 Z" fill="#FFFFFF" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 180,76 L 183,58 Q 190,46 197,58 L 206,76 Q 199,71 193,77 Q 186,71 180,76 Z" fill="#FFFFFF" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+
+    
+    <path d="M 58,122 C 58,176 74,202 116,202 C 158,202 174,176 174,122" fill="none" stroke="#FF7043" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+    
+    <g class="glacier-anim">
+      <path d="M 59,116 Q 76,99 95,105 Q 116,90 137,105 Q 156,99 173,116 L 173,124 C 173,174 156,199 116,199 C 76,199 59,174 59,124 Z" fill="#B3E5FC" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      
+      <path d="M 68,120 Q 82,107 97,112 Q 114,99 130,109 Q 108,108 92,124 L 82,158 C 72,148 67,136 68,120 Z" fill="#FFFFFF" fill-opacity="0.58"/>
+      <path d="M 142,115 Q 156,112 164,124 L 160,152 Q 150,136 142,115 Z" fill="#FFFFFF" fill-opacity="0.35"/>
+
+      
+      <text x="116" y="133" class="t-base" font-size="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">冰川</text>
+      <text x="116" y="133" class="t-base" font-size="20" fill="#01579B">冰川</text>
+
+      
+      <g class="down-arrow-anim">
+        <path d="M 111,144 L 121,144 L 121,158 L 129,158 L 116,172 L 103,158 L 111,158 Z" fill="#FFFFFF" stroke="#0277BD" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+
+      
+      <ellipse class="stone-slide-b" cx="101" cy="190" rx="6.5" ry="5" fill="#90A4AE" stroke="#263238" stroke-width="3"/>
+      <ellipse class="stone-slide-b" cx="131" cy="190" rx="5.5" ry="4.5" fill="#78909C" stroke="#263238" stroke-width="3"/>
+      <ellipse cx="116" cy="196" rx="6.5" ry="5" fill="#78909C" stroke="#263238" stroke-width="3"/>
+    </g>
+
+    
+    <path class="wedge-left-anim" d="M 58,122 L 105,197 C 76,196 58,173 58,122 Z" fill="#D7B48A" stroke="#6D4C41" stroke-width="3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+    <path class="wedge-right-anim" d="M 174,122 L 127,197 C 156,196 174,173 174,122 Z" fill="#D7B48A" stroke="#6D4C41" stroke-width="3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+
+    
+    <ellipse cx="150" cy="108" rx="6.5" ry="5" fill="#90A4AE" stroke="#263238" stroke-width="3"/>
+    <circle cx="148" cy="106.5" r="1.5" fill="#FFFFFF" fill-opacity="0.7"/>
+    <g class="stone-slide-l">
+      <ellipse cx="67" cy="134" rx="6" ry="5" fill="#78909C" stroke="#263238" stroke-width="3"/>
+      <ellipse cx="75" cy="168" rx="5.5" ry="4.5" fill="#90A4AE" stroke="#263238" stroke-width="3"/>
+    </g>
+    <g class="stone-slide-r">
+      <ellipse cx="165" cy="134" rx="6" ry="5" fill="#78909C" stroke="#263238" stroke-width="3"/>
+      <ellipse cx="157" cy="168" rx="5.5" ry="4.5" fill="#90A4AE" stroke="#263238" stroke-width="3"/>
+    </g>
+
+    
+    <g class="grind-left-anim">
+      <path d="M 86,154 L 86,162 L 71,162 L 71,168 L 57,158 L 71,148 L 71,154 Z" fill="#FF7043" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g class="grind-right-anim">
+      <path d="M 146,154 L 146,162 L 161,162 L 161,168 L 175,158 L 161,148 L 161,154 Z" fill="#FF7043" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+
+    
+    <path d="M 44,37 L 42,49" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 44,37 L 42,49" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="42" cy="49" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="10" y="11" width="68" height="26" rx="13" fill="#FFF9C4" stroke="#263238" stroke-width="3.5"/>
+    <text x="44" y="29.5" class="t-base" font-size="16" fill="#263238">尖山峰</text>
+
+    
+    <path d="M 142,79 L 149,104" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 142,79 L 149,104" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="149" cy="104" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="72" y="53" width="88" height="26" rx="13" fill="#CFD8DC" stroke="#263238" stroke-width="3.5"/>
+    <text x="116" y="71.5" class="t-base" font-size="16" fill="#263238">夾著石頭</text>
+
+    
+    <path d="M 116,213 L 116,199" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 116,213 L 116,199" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="116" cy="199" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="72" y="213" width="88" height="26" rx="13" fill="#FFCCBC" stroke="#263238" stroke-width="3.5"/>
+    <text x="116" y="231.5" class="t-base" font-size="16" fill="#263238">磨寬山壁</text>
+
+    
+    <rect x="0" y="0" width="232" height="248" rx="20" fill="none" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  
+  <g transform="translate(552, 132)">
+    
+    <rect class="panel3-halo" x="0" y="0" width="232" height="248" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+    
+    <rect x="0" y="0" width="232" height="248" rx="20" fill="#E1F5FE"/>
+
+    
+    <path d="M 0,130 L 35,58 Q 42,46 49,58 L 58,122 C 58,176 74,202 116,202 C 158,202 174,176 174,122 L 183,58 Q 190,46 197,58 L 232,130 L 232,228 A 20,20 0 0 1 212,248 L 20,248 A 20,20 0 0 1 0,228 Z" fill="#BC8F66" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <path d="M 0,210 L 232,210 L 232,228 A 20,20 0 0 1 212,248 L 20,248 A 20,20 0 0 1 0,228 Z" fill="#9A6E4D" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="28" cy="184" rx="9" ry="5" fill="#A47551"/>
+    <ellipse cx="204" cy="182" rx="10" ry="5" fill="#A47551"/>
+
+    
+    <path d="M 0,130 L 35,58 Q 42,46 49,58 L 58,122 L 49,115 L 42,67 L 0,148 Z" fill="#7CB342" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 232,130 L 197,58 Q 190,46 183,58 L 174,122 L 183,115 L 190,67 L 232,148 Z" fill="#7CB342" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    
+    <path d="M 9,122 L 36,64 Q 42,56 45,63 L 38,85 L 17,128 Z" fill="#FFFFFF" fill-opacity="0.32"/>
+    <path d="M 223,122 L 196,64 Q 190,56 187,63 L 194,85 L 215,128 Z" fill="#FFFFFF" fill-opacity="0.28"/>
+
+    
+    <path class="u-dash-anim" d="M 55,92 L 55,122 C 55,179 73,205 116,205 C 159,205 177,179 177,122 L 177,92" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <path class="u-dash-anim" d="M 55,92 L 55,122 C 55,179 73,205 116,205 C 159,205 177,179 177,122 L 177,92" fill="none" stroke="#FF5722" stroke-width="4.5" stroke-dasharray="9 6" stroke-linecap="round"/>
+
+    
+    <path d="M 71,185 Q 81,182 91,185 Q 101,182 110,185 L 111,200 C 90,200 77,196 71,185 Z" fill="#29B6F6" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="water-ripple" d="M 80,191 Q 90,194 100,191" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <path d="M 118,188 Q 129,185 140,188 L 138,199 Q 128,202 118,200 Z" fill="#4FC3F5" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="water-ripple" d="M 123,193 Q 129,195 135,193" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+    
+    <ellipse cx="66" cy="173" rx="7.5" ry="6" fill="#90A4AE" stroke="#263238" stroke-width="3.5"/>
+    <circle cx="64" cy="171" r="1.8" fill="#FFFFFF" fill-opacity="0.65"/>
+
+    <ellipse cx="166" cy="170" rx="6.5" ry="5.5" fill="#B0BEC5" stroke="#263238" stroke-width="3"/>
+    <ellipse cx="154" cy="184" rx="11.5" ry="9" fill="#90A4AE" stroke="#263238" stroke-width="3.5"/>
+    <path d="M 147,181 Q 152,177 158,180" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+    <ellipse cx="144" cy="193" rx="5.5" ry="4.5" fill="#B0BEC5" stroke="#263238" stroke-width="3"/>
+
+    
+    <g class="u-letter-anim">
+      <text x="116" y="120" class="t-base" font-size="44" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round">U</text>
+      <text x="116" y="120" class="t-base" font-size="44" fill="#FF5722">U</text>
+    </g>
+
+    
+    <path d="M 70,152 L 162,152 M 76,147 L 68,152 L 76,157 M 156,147 L 164,152 L 156,157" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 70,152 L 162,152 M 76,147 L 68,152 L 76,157 M 156,147 L 164,152 L 156,157" fill="none" stroke="#E65100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="102" y="140" width="28" height="23" rx="11.5" fill="#FFF3E0" stroke="#E65100" stroke-width="2.5"/>
+    <text x="116" y="157" class="t-base" font-size="16" fill="#E65100">寬</text>
+
+    
+    <path d="M 62,213 L 88,194" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 62,213 L 88,194" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="88" cy="194" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="31" y="213" width="50" height="26" rx="13" fill="#B3E5FC" stroke="#263238" stroke-width="3.5"/>
+    <text x="56" y="231.5" class="t-base" font-size="16" fill="#263238">小湖</text>
+
+    
+    <path d="M 116,213 L 128,194" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 116,213 L 128,194" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="128" cy="194" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="91" y="213" width="50" height="26" rx="13" fill="#81D4FA" stroke="#263238" stroke-width="3.5"/>
+    <text x="116" y="231.5" class="t-base" font-size="16" fill="#263238">小河</text>
+
+    
+    <path d="M 172,213 L 154,186" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 172,213 L 154,186" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="154" cy="186" r="4" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <rect x="151" y="213" width="50" height="26" rx="13" fill="#CFD8DC" stroke="#263238" stroke-width="3.5"/>
+    <text x="176" y="231.5" class="t-base" font-size="16" fill="#263238">巨石</text>
+
+    
+    <rect x="0" y="0" width="232" height="248" rx="20" fill="none" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  
+  <g transform="translate(248, 236)"><g class="arrow1-move">
+    <path d="M 2,10 L 17,10 L 17,2 L 35,17 L 17,32 L 17,24 L 2,24 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 2,10 L 17,10 L 17,2 L 35,17 L 17,32 L 17,24 L 2,24 Z" fill="#FFB74D" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 5,13 L 19,13 L 22,16 L 5,16 Z" fill="#FFFFFF" fill-opacity="0.5"/>
+  </g>
+
+  
+  </g><g transform="translate(516, 236)"><g class="arrow2-move">
+    <path d="M 2,10 L 17,10 L 17,2 L 35,17 L 17,32 L 17,24 L 2,24 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 2,10 L 17,10 L 17,2 L 35,17 L 17,32 L 17,24 L 2,24 Z" fill="#FFB74D" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 5,13 L 19,13 L 22,16 L 5,16 Z" fill="#FFFFFF" fill-opacity="0.5"/>
+  </g>
+
+  
+  </g><g transform="translate(24, 384)">
+    
+    <circle cx="34" cy="28" r="21" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M 11,45 Q 34,37 57,45 L 57,48 L 11,48 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    
+    <path d="M 14,47 Q 18,37 34,37 Q 50,37 54,47 Z" fill="#66BB6A" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    
+    <circle cx="34" cy="27" r="15" fill="#FFE0B2" stroke="#263238" stroke-width="3.5"/>
+    
+    <path d="M 18,22 Q 20,8 34,8 Q 48,8 50,22 Z" fill="#FFA726" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 14,22 L 54,22 Q 52,26 34,26 Q 16,26 14,22 Z" fill="#FFB74D" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 24,13 Q 30,10 38,12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+    
+    <circle cx="29" cy="29" r="2" fill="#263238"/>
+    <circle cx="39" cy="29" r="2" fill="#263238"/>
+    <ellipse cx="25" cy="33" rx="3" ry="1.8" fill="#FFAB91" fill-opacity="0.75"/>
+    <ellipse cx="43" cy="33" rx="3" ry="1.8" fill="#FFAB91" fill-opacity="0.75"/>
+    <path d="M 31,34 Q 34,37 37,34" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round"/>
+    
+    <g class="kid-hand-anim">
+      <circle cx="62" cy="30" r="6.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5"/>
+      <circle cx="62" cy="30" r="6.5" fill="#FFE0B2" stroke="#263238" stroke-width="3"/>
+      <path d="M 66,28 L 73,28" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  
+  <g transform="translate(114, 391)">
+    <rect x="0" y="0" width="654" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="0" y="0" width="654" height="38" rx="19" fill="#FFF8E1" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 20,6 L 634,6 Q 642,6 644,12 L 10,12 Q 12,6 20,6 Z" fill="#FFFFFF" fill-opacity="0.5"/>
+    <text x="327" y="24.5" class="t-base" font-size="16" fill="#263238">重點：冰川塞滿山谷往下滑，把窄窄的 V 型谷磨成又寬又深的 U 型谷</text>
+  </g>
+</svg>

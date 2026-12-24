@@ -1,0 +1,854 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="間歇泉怎麼噴發？剖面圖與噴發循環動畫">
+  <style>
+    .water-chamber-fill {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: chamberCycle 10s ease-in-out infinite;
+    }
+
+    .water-channel-fill {
+      animation: channelCycle 10s ease-in-out infinite;
+    }
+
+    .chamber-highlight {
+      animation: chamberHighlightCycle 10s ease-in-out infinite;
+    }
+
+    .hot-rock-inner {
+      animation: hotRockGlow 10s ease-in-out infinite;
+    }
+
+    .heat-arrow-1 {
+      animation: heatArrowRise 1.5s ease-in-out 0s infinite;
+    }
+
+    .heat-arrow-2 {
+      animation: heatArrowRise 1.5s ease-in-out 0.5s infinite;
+    }
+
+    .heat-arrow-3 {
+      animation: heatArrowRise 1.5s ease-in-out 1s infinite;
+    }
+
+    .bubble-c1 {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: bubbleChamberA 10s ease-in-out infinite;
+    }
+
+    .bubble-c2 {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: bubbleChamberB 10s ease-in-out infinite;
+    }
+
+    .bubble-t1 {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: bubbleTubeA 10s ease-in-out infinite;
+    }
+
+    .bubble-t2 {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: bubbleTubeB 10s ease-in-out infinite;
+    }
+
+    .pressure-label {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: pressurePulse 10s ease-in-out infinite;
+    }
+
+    .pressure-rect {
+      animation: pressureBg 10s ease-in-out infinite;
+    }
+
+    .water-jet {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: jetCycle 10s ease-in-out infinite;
+    }
+
+    .steam-crown {
+      transform-box: fill-box;
+      transform-origin: 50% 60%;
+      animation: steamBounce 1.2s ease-in-out infinite;
+    }
+
+    .pot-lid {
+      transform-box: fill-box;
+      transform-origin: 0% 100%;
+      animation: potLidCycle 10s ease-in-out infinite;
+    }
+
+    .pot-boil {
+      transform-box: fill-box;
+      transform-origin: 50% 60%;
+      animation: potBoilCycle 10s ease-in-out infinite;
+    }
+
+    .stove-flame {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: flameFlicker 0.8s ease-in-out infinite;
+    }
+
+    .kid-arm {
+      transform-box: fill-box;
+      transform-origin: 20% 85%;
+      animation: kidCheer 10s ease-in-out infinite;
+    }
+
+    @keyframes chamberCycle {
+      0% {
+        fill: #29B6F6;
+        transform: scale(1, 1);
+      }
+      14% {
+        fill: #4B8CE8;
+        transform: scale(1, 1);
+      }
+      28% {
+        fill: #7E57C2;
+        transform: scale(1, 1);
+      }
+      45% {
+        fill: #8E44AD;
+        transform: scale(1.015, 1.02);
+      }
+      48% {
+        fill: #7E57C2;
+        transform: scale(0.99, 0.99);
+      }
+      66% {
+        fill: #5C6BC0;
+        transform: scale(0.95, 0.64);
+      }
+      73% {
+        fill: #4FC3F7;
+        transform: scale(0.88, 0.30);
+      }
+      84% {
+        fill: #38B6FF;
+        transform: scale(0.94, 0.66);
+      }
+      96%, 100% {
+        fill: #29B6F6;
+        transform: scale(1, 1);
+      }
+    }
+
+    @keyframes channelCycle {
+      0% {
+        stroke: #29B6F6;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      28% {
+        stroke: #7E57C2;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      45% {
+        stroke: #8E44AD;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      53% {
+        stroke: #B3E5FC;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      69% {
+        stroke: #4FC3F7;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      73% {
+        stroke: #4FC3F7;
+        stroke-dashoffset: 155;
+        opacity: 0;
+      }
+      83% {
+        stroke: #29B6F6;
+        stroke-dashoffset: 155;
+        opacity: 0;
+      }
+      86% {
+        stroke: #29B6F6;
+        stroke-dashoffset: 132;
+        opacity: 1;
+      }
+      96%, 100% {
+        stroke: #29B6F6;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes chamberHighlightCycle {
+      0%, 58% {
+        opacity: 1;
+      }
+      64%, 89% {
+        opacity: 0;
+      }
+      96%, 100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes hotRockGlow {
+      0%, 100% {
+        fill: #FF8A3D;
+      }
+      35%, 55% {
+        fill: #FFB74D;
+      }
+    }
+
+    @keyframes heatArrowRise {
+      0%, 100% {
+        transform: translateY(3px);
+        opacity: 0.72;
+      }
+      50% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bubbleChamberA {
+      0% {
+        opacity: 0.12;
+        transform: translateY(10px) scale(0.35);
+      }
+      14% {
+        opacity: 0.9;
+        transform: translateY(4px) scale(0.85);
+      }
+      30% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.08);
+      }
+      47% {
+        opacity: 1;
+        transform: translateY(-18px) scale(1.12);
+      }
+      62% {
+        opacity: 0.55;
+        transform: translateY(-26px) scale(0.88);
+      }
+      72%, 88% {
+        opacity: 0.08;
+        transform: translateY(10px) scale(0.3);
+      }
+      100% {
+        opacity: 0.12;
+        transform: translateY(10px) scale(0.35);
+      }
+    }
+
+    @keyframes bubbleChamberB {
+      0% {
+        opacity: 0.08;
+        transform: translateY(12px) scale(0.3);
+      }
+      20% {
+        opacity: 0.95;
+        transform: translateY(2px) scale(0.92);
+      }
+      36% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.12);
+      }
+      49% {
+        opacity: 1;
+        transform: translateY(-22px) scale(1.05);
+      }
+      64% {
+        opacity: 0.45;
+        transform: translateY(-28px) scale(0.8);
+      }
+      73%, 90% {
+        opacity: 0.08;
+        transform: translateY(12px) scale(0.3);
+      }
+      100% {
+        opacity: 0.08;
+        transform: translateY(12px) scale(0.3);
+      }
+    }
+
+    @keyframes bubbleTubeA {
+      0%, 19% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.4);
+      }
+      28% {
+        opacity: 1;
+        transform: translateY(8px) scale(0.95);
+      }
+      39% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.08);
+      }
+      48% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.12);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-28px) scale(0.95);
+      }
+      69% {
+        opacity: 0.35;
+        transform: translateY(-38px) scale(0.7);
+      }
+      74%, 100% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.4);
+      }
+    }
+
+    @keyframes bubbleTubeB {
+      0%, 24% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.4);
+      }
+      33% {
+        opacity: 1;
+        transform: translateY(8px) scale(1);
+      }
+      43% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.1);
+      }
+      51% {
+        opacity: 1;
+        transform: translateY(-16px) scale(1.12);
+      }
+      63% {
+        opacity: 0.9;
+        transform: translateY(-32px) scale(0.9);
+      }
+      70% {
+        opacity: 0.3;
+        transform: translateY(-42px) scale(0.65);
+      }
+      74%, 100% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.4);
+      }
+    }
+
+    @keyframes pressurePulse {
+      0%, 26% {
+        transform: scale(1);
+      }
+      31% {
+        transform: scale(1.1);
+      }
+      36% {
+        transform: scale(1);
+      }
+      41% {
+        transform: scale(1.11);
+      }
+      47%, 100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pressureBg {
+      0%, 26% {
+        fill: #FFCC80;
+      }
+      31% {
+        fill: #FFF176;
+      }
+      36% {
+        fill: #FFAB91;
+      }
+      41% {
+        fill: #FFF176;
+      }
+      47%, 100% {
+        fill: #FFCC80;
+      }
+    }
+
+    @keyframes jetCycle {
+      0%, 46% {
+        opacity: 0;
+        transform: scale(0.32, 0.05);
+      }
+      49% {
+        opacity: 1;
+        transform: scale(0.82, 0.48);
+      }
+      52% {
+        opacity: 1;
+        transform: scale(1.05, 1.04);
+      }
+      57% {
+        opacity: 1;
+        transform: scale(0.97, 0.96);
+      }
+      62% {
+        opacity: 1;
+        transform: scale(1.03, 1.03);
+      }
+      68% {
+        opacity: 1;
+        transform: scale(1, 0.99);
+      }
+      72% {
+        opacity: 0.4;
+        transform: scale(0.7, 0.34);
+      }
+      75%, 100% {
+        opacity: 0;
+        transform: scale(0.32, 0.05);
+      }
+    }
+
+    @keyframes steamBounce {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.04);
+      }
+    }
+
+    @keyframes potLidCycle {
+      0%, 26% {
+        transform: rotate(0deg) translateY(0px);
+      }
+      32% {
+        transform: rotate(-4deg) translateY(-1px);
+      }
+      38% {
+        transform: rotate(3deg) translateY(0px);
+      }
+      44% {
+        transform: rotate(-6deg) translateY(-2px);
+      }
+      49% {
+        transform: rotate(-18deg) translateY(-6px);
+      }
+      56% {
+        transform: rotate(-13deg) translateY(-4px);
+      }
+      62% {
+        transform: rotate(-19deg) translateY(-7px);
+      }
+      69% {
+        transform: rotate(-14deg) translateY(-5px);
+      }
+      74%, 100% {
+        transform: rotate(0deg) translateY(0px);
+      }
+    }
+
+    @keyframes potBoilCycle {
+      0%, 45% {
+        opacity: 0;
+        transform: scale(0.6, 0.3);
+      }
+      49% {
+        opacity: 1;
+        transform: scale(1.05, 1.05);
+      }
+      56% {
+        opacity: 1;
+        transform: scale(0.96, 0.95);
+      }
+      63% {
+        opacity: 1;
+        transform: scale(1.04, 1.03);
+      }
+      69% {
+        opacity: 1;
+        transform: scale(1, 1);
+      }
+      74%, 100% {
+        opacity: 0;
+        transform: scale(0.6, 0.3);
+      }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% {
+        transform: scale(1, 0.94);
+      }
+      50% {
+        transform: scale(1.05, 1.08);
+      }
+    }
+
+    @keyframes kidCheer {
+      0%, 48% {
+        transform: rotate(0deg);
+      }
+      53% {
+        transform: rotate(-14deg);
+      }
+      59% {
+        transform: rotate(4deg);
+      }
+      65% {
+        transform: rotate(-12deg);
+      }
+      72%, 100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    .label-text {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif;
+      font-weight: 700;
+      fill: #263238;
+      text-anchor: middle;
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="242" fill="#DFF3FC"/>
+  <rect x="0" y="242" width="800" height="258" fill="#E6D5BE"/>
+  <path d="M 0 308 Q 200 296, 400 310 Q 600 322, 800 306 L 800 500 L 0 500 Z" fill="#D5BE9F"/>
+  <path d="M 0 398 Q 180 386, 380 402 Q 590 416, 800 394 L 800 500 L 0 500 Z" fill="#C1A584"/>
+  
+  <path d="M 0 308 Q 200 296, 400 310 Q 600 322, 800 306" fill="none" stroke="#B79B7A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 0 398 Q 180 386, 380 402 Q 590 416, 800 394" fill="none" stroke="#9E8262" stroke-width="3" stroke-linecap="round"/>
+
+  
+  <rect x="0" y="238" width="800" height="16" fill="#E6ECEF" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="0" y="240" width="800" height="4" fill="#FFFFFF" fill-opacity="0.48"/>
+
+  
+  <g>
+    
+    <rect x="34" y="226" width="234" height="14" rx="5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="44" y="198" width="12" height="32" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="246" y="198" width="12" height="32" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="42" y="205" width="218" height="9" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+    
+    <rect x="52" y="238" width="11" height="12" rx="3" fill="#A1703B" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="114" y="238" width="11" height="12" rx="3" fill="#A1703B" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="180" y="238" width="11" height="12" rx="3" fill="#A1703B" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="240" y="238" width="11" height="12" rx="3" fill="#A1703B" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    
+    <rect x="44" y="198" width="12" height="32" rx="4" fill="#B58149" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="246" y="198" width="12" height="32" rx="4" fill="#B58149" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="42" y="205" width="218" height="9" rx="4" fill="#C9965C" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+    
+    <rect x="34" y="226" width="234" height="14" rx="5" fill="#D7A86E" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="40" y="229" width="222" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.35"/>
+    
+    <path d="M 74 227 L 74 239 M 112 227 L 112 239 M 150 227 L 150 239 M 188 227 L 188 239 M 226 227 L 226 239" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  
+  <g>
+    
+    <g>
+      <circle cx="78" cy="170" r="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10"/>
+      <rect x="61" y="186" width="34" height="31" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+      <rect x="65" y="213" width="10" height="16" rx="4" fill="#8D6E63" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="81" y="213" width="10" height="16" rx="4" fill="#8D6E63" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="61" y="186" width="34" height="30" rx="11" fill="#26A69A" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 67 192 Q 75 189, 80 192" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="78" cy="170" r="18" fill="#FFE0B2" stroke="#263238" stroke-width="4"/>
+      <path d="M 60 168 Q 62 150, 79 151 Q 95 151, 96 168 Q 88 160, 76 161 Q 67 161, 60 168 Z" fill="#6D4C41" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="76" cy="171" r="2.5" fill="#263238"/>
+      <circle cx="88" cy="171" r="2.5" fill="#263238"/>
+      <ellipse cx="83" cy="178" rx="4" ry="3" fill="#E57373" stroke="#263238" stroke-width="2"/>
+      <circle cx="67" cy="175" r="3" fill="#FFAB91" fill-opacity="0.65"/>
+    </g>
+
+    
+    <g>
+      <circle cx="126" cy="174" r="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10"/>
+      <rect x="110" y="189" width="32" height="29" rx="11" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+      <rect x="114" y="214" width="9" height="15" rx="4" fill="#546E7A" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="129" y="214" width="9" height="15" rx="4" fill="#546E7A" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="110" y="189" width="32" height="28" rx="11" fill="#F06292" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 116 195 Q 122 192, 128 195" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="126" cy="174" r="17" fill="#FFE0B2" stroke="#263238" stroke-width="4"/>
+      <path d="M 108 179 Q 106 154, 126 155 Q 145 155, 144 179 Q 140 165, 128 164 Q 115 163, 108 179 Z" fill="#5D4037" stroke="#263238" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="124" cy="174" r="2.5" fill="#263238"/>
+      <circle cx="135" cy="174" r="2.5" fill="#263238"/>
+      <path d="M 125 181 Q 130 185, 134 180" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="116" cy="178" r="3" fill="#FFAB91" fill-opacity="0.65"/>
+    </g>
+
+    
+    <g>
+      <circle cx="171" cy="186" r="15.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+      <path d="M 157 219 L 163 199 Q 171 196, 179 199 L 185 219 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+      <circle cx="155" cy="178" r="6" fill="#5D4037" stroke="#263238" stroke-width="3.5"/>
+      <rect x="162" y="218" width="7" height="11" rx="3" fill="#FFE0B2" stroke="#263238" stroke-width="3"/>
+      <rect x="173" y="218" width="7" height="11" rx="3" fill="#FFE0B2" stroke="#263238" stroke-width="3"/>
+      <path d="M 157 219 L 163 199 Q 171 196, 179 199 L 185 219 Z" fill="#FFCA28" stroke="#263238" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M 164 203 L 162 213" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="171" cy="186" r="15" fill="#FFE0B2" stroke="#263238" stroke-width="3.8"/>
+      <path d="M 155 184 Q 158 168, 172 169 Q 186 169, 186 184 Q 179 176, 169 176 Q 160 177, 155 184 Z" fill="#5D4037" stroke="#263238" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="170" cy="186" r="2.2" fill="#263238"/>
+      <circle cx="179" cy="186" r="2.2" fill="#263238"/>
+      <ellipse cx="175" cy="193" rx="3.2" ry="2.6" fill="#E57373" stroke="#263238" stroke-width="1.8"/>
+    </g>
+
+    
+    <g>
+      <circle cx="212" cy="192" r="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+      <rect x="200" y="204" width="24" height="17" rx="8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+      <rect x="203" y="219" width="7" height="10" rx="3" fill="#5C6BC0" stroke="#263238" stroke-width="3"/>
+      <rect x="214" y="219" width="7" height="10" rx="3" fill="#5C6BC0" stroke="#263238" stroke-width="3"/>
+      <g class="kid-arm">
+        <path d="M 222 208 L 236 196" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 222 208 L 236 196" fill="none" stroke="#66BB6A" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M 222 208 L 236 196" fill="none" stroke="#263238" stroke-width="1.5" stroke-opacity="0"/>
+        <circle cx="236" cy="195" r="4.5" fill="#FFE0B2" stroke="#263238" stroke-width="3"/>
+      </g>
+      <rect x="200" y="204" width="24" height="16" rx="7" fill="#66BB6A" stroke="#263238" stroke-width="3.6" stroke-linejoin="round"/>
+      <circle cx="212" cy="192" r="13.5" fill="#FFE0B2" stroke="#263238" stroke-width="3.6"/>
+      <path d="M 198 189 Q 200 176, 213 177 Q 226 177, 226 190 Q 218 183, 209 183 Q 202 183, 198 189 Z" fill="#6D4C41" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="211" cy="192" r="2.1" fill="#263238"/>
+      <circle cx="220" cy="192" r="2.1" fill="#263238"/>
+      <path d="M 212 198 Q 216 202, 220 198" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  
+  
+  <path d="M 272 406 L 448 406 Q 474 406, 470 382 Q 466 346, 424 330 Q 390 318, 360 318 Q 330 318, 296 330 Q 254 346, 250 382 Q 246 406, 272 406 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M 358 336 C 326 314, 328 298, 362 282 C 396 266, 392 250, 360 228" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+
+  
+  <path d="M 312 242 Q 332 224, 346 226 L 374 226 Q 388 224, 408 242 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+
+  
+  <path d="M 272 406 L 448 406 Q 474 406, 470 382 Q 466 346, 424 330 Q 390 318, 360 318 Q 330 318, 296 330 Q 254 346, 250 382 Q 246 406, 272 406 Z" fill="#455A64" stroke="#263238" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M 358 336 C 326 314, 328 298, 362 282 C 396 266, 392 250, 360 228" fill="none" stroke="#263238" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/>
+
+  
+  <path d="M 272 404 L 448 404 Q 471 404, 468 382 Q 464 348, 422 332 Q 389 320, 360 320 Q 331 320, 298 332 Q 256 348, 252 382 Q 249 404, 272 404 Z" fill="#455A64"/>
+  <path d="M 358 336 C 326 314, 328 298, 362 282 C 396 266, 392 250, 360 228" fill="none" stroke="#455A64" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+
+  
+  <path class="water-chamber-fill" d="M 272 404 L 448 404 Q 471 404, 468 382 Q 464 348, 422 332 Q 389 320, 360 320 Q 331 320, 298 332 Q 256 348, 252 382 Q 249 404, 272 404 Z" fill="#29B6F6"/>
+  <path class="water-channel-fill" d="M 358 336 C 326 314, 328 298, 362 282 C 396 266, 392 250, 360 228" fill="none" stroke="#29B6F6" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="160" stroke-dashoffset="0"/>
+
+  
+  <ellipse class="chamber-highlight" cx="305" cy="350" rx="28" ry="8" transform="rotate(-14 305 350)" fill="#FFFFFF" fill-opacity="0.4"/>
+  <path class="chamber-highlight" d="M 347 316 Q 330 305, 344 294" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="4" stroke-linecap="round"/>
+
+  
+  <g>
+    <circle class="bubble-c1" cx="298" cy="378" r="8" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-c2" cx="332" cy="382" r="10" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-c1" cx="364" cy="368" r="9" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-c2" cx="404" cy="380" r="8" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-c1" cx="430" cy="364" r="6.5" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-c2" cx="352" cy="346" r="7.5" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-c1" cx="386" cy="352" r="6" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+
+    
+    <circle class="bubble-t1" cx="348" cy="322" r="6.5" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-t2" cx="337" cy="303" r="6" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-t1" cx="364" cy="281" r="7" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+    <circle class="bubble-t2" cx="384" cy="256" r="6" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 232 492 Q 226 474, 248 464 Q 270 454, 300 458 Q 334 448, 368 456 Q 398 448, 428 458 Q 458 454, 476 468 Q 492 478, 486 492 Q 480 496, 466 496 L 252 496 Q 236 496, 232 492 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+    
+    <path d="M 232 492 Q 226 474, 248 464 Q 270 454, 300 458 Q 334 448, 368 456 Q 398 448, 428 458 Q 458 454, 476 468 Q 492 478, 486 492 Q 480 496, 466 496 L 252 496 Q 236 496, 232 492 Z" fill="#FF5722" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+    
+    <path class="hot-rock-inner" d="M 278 486 Q 308 466, 360 470 Q 412 466, 442 486 Z" fill="#FF8A3D" stroke="#E64A19" stroke-width="2" stroke-linejoin="round"/>
+    
+    <ellipse cx="302" cy="466" rx="22" ry="5" transform="rotate(-8 302 466)" fill="#FFFFFF" fill-opacity="0.38"/>
+    <ellipse cx="412" cy="465" rx="18" ry="4.5" transform="rotate(6 412 465)" fill="#FFFFFF" fill-opacity="0.32"/>
+  </g>
+
+  
+  <g>
+    <g class="heat-arrow-1">
+      <path d="M 308 447 Q 300 439, 308 431 Q 316 424, 308 418" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 308 447 Q 300 439, 308 431 Q 316 424, 308 418" fill="none" stroke="#263238" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 308 447 Q 300 439, 308 431 Q 316 424, 308 418" fill="none" stroke="#FF5722" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 300 423 L 308 412 L 316 423 Z" fill="#FF5722" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g class="heat-arrow-2">
+      <path d="M 360 447 Q 352 439, 360 431 Q 368 424, 360 418" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 360 447 Q 352 439, 360 431 Q 368 424, 360 418" fill="none" stroke="#263238" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 360 447 Q 352 439, 360 431 Q 368 424, 360 418" fill="none" stroke="#FF5722" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 352 423 L 360 412 L 368 423 Z" fill="#FF5722" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g class="heat-arrow-3">
+      <path d="M 412 447 Q 404 439, 412 431 Q 420 424, 412 418" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 412 447 Q 404 439, 412 431 Q 420 424, 412 418" fill="none" stroke="#263238" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 412 447 Q 404 439, 412 431 Q 420 424, 412 418" fill="none" stroke="#FF5722" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 404 423 L 412 412 L 420 423 Z" fill="#FF5722" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  
+  <g class="water-jet">
+    
+    <path d="M 348 228 L 341 168 Q 332 146, 336 126 Q 312 122, 310 102 Q 310 86, 326 82 Q 334 66, 360 66 Q 386 66, 394 82 Q 410 86, 410 102 Q 408 122, 384 126 Q 388 146, 379 168 L 372 228 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+    
+    <path d="M 348 228 L 341 168 Q 332 146, 336 126 Q 312 122, 310 102 Q 310 86, 326 82 Q 334 66, 360 66 Q 386 66, 394 82 Q 410 86, 410 102 Q 408 122, 384 126 Q 388 146, 379 168 L 372 228 Z" fill="#FFFFFF" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+    
+    <path d="M 353 224 Q 350 180, 349 144" fill="none" stroke="#B3E5FC" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 366 224 Q 368 184, 370 138" fill="none" stroke="#81D4FA" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 360 222 L 360 124" fill="none" stroke="#E1F5FE" stroke-width="5" stroke-linecap="round"/>
+    
+    <g class="steam-crown">
+      <circle cx="338" cy="96" r="14" fill="#FFFFFF" fill-opacity="0.95"/>
+      <circle cx="360" cy="88" r="18" fill="#E1F5FE" fill-opacity="0.7"/>
+      <circle cx="382" cy="96" r="13" fill="#FFFFFF" fill-opacity="0.95"/>
+      <ellipse cx="348" cy="80" rx="14" ry="5" transform="rotate(-18 348 80)" fill="#FFFFFF" fill-opacity="0.65"/>
+    </g>
+    
+    <path d="M 322 146 Q 315 154, 322 158 Q 329 154, 322 146 Z" fill="#E1F5FE" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 398 156 Q 391 164, 398 168 Q 405 164, 398 156 Z" fill="#E1F5FE" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="318" cy="178" r="5" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+    <circle cx="400" cy="136" r="4.5" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+  </g>
+
+  
+  <path d="M 312 242 Q 332 224, 346 226 L 346 242 Z" fill="#CFD8DC" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 374 226 Q 388 224, 408 242 L 374 242 Z" fill="#CFD8DC" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 324 236 Q 336 229, 342 230" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 378 230 Q 386 230, 396 237" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+
+  
+  <g>
+    
+    <rect x="566" y="14" width="220" height="202" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+    
+    <rect x="566" y="14" width="220" height="202" rx="22" fill="#FFF8E1" stroke="#263238" stroke-width="4.5" stroke-linejoin="round"/>
+
+    
+    <rect x="626" y="146" width="100" height="20" rx="7" fill="#607D8B" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="633" y="150" width="86" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.32"/>
+    <circle cx="648" cy="157" r="5" fill="#FFAB91" stroke="#263238" stroke-width="2.5"/>
+    
+    <path d="M 636 146 L 642 135 M 716 146 L 710 135 M 640 136 L 712 136" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round"/>
+
+    
+    <g class="stove-flame">
+      <path d="M 648 145 Q 644 134, 654 128 Q 664 134, 660 145 Z" fill="#FF5722" stroke="#263238" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 668 145 Q 663 131, 676 124 Q 689 131, 684 145 Z" fill="#FF5722" stroke="#263238" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 692 145 Q 688 134, 698 128 Q 708 134, 704 145 Z" fill="#FF5722" stroke="#263238" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 672 144 Q 670 136, 676 132 Q 682 136, 680 144 Z" fill="#FFD54F"/>
+    </g>
+
+    
+    <g class="pot-boil">
+      <path d="M 656 58 Q 646 58, 646 49 Q 646 41, 655 40 Q 659 31, 670 33 Q 680 35, 680 45 Q 685 52, 676 58 Z" fill="#FFFFFF" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 690 54 Q 684 48, 690 41 Q 694 34, 704 35 Q 713 37, 712 46 Q 716 53, 706 56 Z" fill="#FFFFFF" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+      
+      <path d="M 636 89 Q 624 90, 626 105 Q 627 116, 632 119 Q 637 122, 639 112 L 642 92 Z" fill="#B3E5FC" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 716 89 Q 728 90, 726 108 Q 725 119, 720 121 Q 715 123, 713 111 L 710 92 Z" fill="#B3E5FC" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="652" cy="88" r="7" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+      <circle cx="670" cy="84" r="8" fill="#E1F5FE" stroke="#263238" stroke-width="2.5"/>
+      <circle cx="690" cy="86" r="7.5" fill="#FFFFFF" stroke="#263238" stroke-width="2.5"/>
+      <circle cx="705" cy="88" r="6" fill="#E1F5FE" stroke="#263238" stroke-width="2.5"/>
+    </g>
+
+    
+    <rect x="622" y="99" width="16" height="10" rx="5" fill="#00897B" stroke="#263238" stroke-width="3.5"/>
+    <rect x="714" y="99" width="16" height="10" rx="5" fill="#00897B" stroke="#263238" stroke-width="3.5"/>
+    <rect x="636" y="90" width="80" height="44" rx="13" fill="#4DB6AC" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 646 98 L 646 122" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+
+    
+    <g transform="rotate(-14 636 90)"><g class="pot-lid">
+      <ellipse cx="676" cy="76" rx="8" ry="5" fill="#00897B" stroke="#263238" stroke-width="3.5"/>
+      <path d="M 634 90 Q 642 78, 676 78 Q 710 78, 718 90 Z" fill="#80CBC4" stroke="#263238" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M 649 84 Q 662 81, 674 81" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    
+    </g><rect x="578" y="176" width="196" height="32" rx="16" fill="#FFE082" stroke="#263238" stroke-width="3.5"/>
+    <text x="676" y="198" class="label-text" font-size="16">就像鍋子裡的水滾了</text>
+  </g>
+
+  
+  <g>
+    <rect x="230" y="14" width="260" height="42" rx="21" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10"/>
+    <rect x="230" y="14" width="260" height="42" rx="21" fill="#FFE082" stroke="#263238" stroke-width="4.5"/>
+    <rect x="248" y="19" width="224" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.45"/>
+    <text x="360" y="43" class="label-text" font-size="22">間歇泉怎麼噴發？</text>
+  </g>
+
+  
+  
+  <g>
+    <path d="M 428 131 L 378 131" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 428 131 L 378 131" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="378" cy="131" r="5.5" fill="#81D4FA" stroke="#263238" stroke-width="3"/>
+    <rect x="428" y="114" width="72" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="428" y="114" width="72" height="34" rx="17" fill="#81D4FA" stroke="#263238" stroke-width="4"/>
+    <text x="464" y="137" class="label-text" font-size="17">熱水</text>
+  </g>
+
+  
+  <g>
+    <path d="M 418 209 L 375 226" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 418 209 L 375 226" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="375" cy="226" r="5.5" fill="#F8BBD0" stroke="#263238" stroke-width="3"/>
+    <rect x="418" y="192" width="124" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="418" y="192" width="124" height="34" rx="17" fill="#F8BBD0" stroke="#263238" stroke-width="4"/>
+    <text x="480" y="215" class="label-text" font-size="17">狹小的開口</text>
+  </g>
+
+  
+  <g>
+    <path d="M 446 271 L 386 260" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 446 271 L 386 260" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="386" cy="260" r="5.5" fill="#FFCC80" stroke="#263238" stroke-width="3"/>
+    <g class="pressure-label">
+      <rect x="446" y="254" width="140" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+      <rect class="pressure-rect" x="446" y="254" width="140" height="34" rx="17" fill="#FFCC80" stroke="#263238" stroke-width="4"/>
+      <text x="516" y="277" class="label-text" font-size="17">壓力越來越大</text>
+    </g>
+  </g>
+
+  
+  <g>
+    <path d="M 288 305 L 333 305" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 288 305 L 333 305" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="333" cy="305" r="5.5" fill="#B3E5FC" stroke="#263238" stroke-width="3"/>
+    <rect x="164" y="288" width="124" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="164" y="288" width="124" height="34" rx="17" fill="#B3E5FC" stroke="#263238" stroke-width="4"/>
+    <text x="226" y="311" class="label-text" font-size="17">狹小的通道</text>
+  </g>
+
+  
+  <g>
+    <path d="M 196 371 L 258 371" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 196 371 L 258 371" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="258" cy="371" r="5.5" fill="#90CAF9" stroke="#263238" stroke-width="3"/>
+    <rect x="72" y="354" width="124" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="72" y="354" width="124" height="34" rx="17" fill="#90CAF9" stroke="#263238" stroke-width="4"/>
+    <text x="134" y="377" class="label-text" font-size="17">地底的水囊</text>
+  </g>
+
+  
+  <g>
+    <path d="M 532 451 L 474 474" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 532 451 L 474 474" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="474" cy="474" r="5.5" fill="#FFAB91" stroke="#263238" stroke-width="3"/>
+    <rect x="532" y="434" width="176" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="532" y="434" width="176" height="34" rx="17" fill="#FFAB91" stroke="#263238" stroke-width="4"/>
+    <text x="620" y="457" class="label-text" font-size="17">滾燙的岩石加熱水</text>
+  </g>
+</svg>
