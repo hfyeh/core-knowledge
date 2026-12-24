@@ -1,0 +1,623 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">拖曳和放下</title>
+  <desc id="desc">示範電腦滑鼠拖曳與放下操作的三步驟動畫：一、按住滑鼠左鍵；二、按住不放並移動滑鼠，將小羊從選單拖曳到綠色建造空間；三、放開滑鼠左鍵，讓小羊落在草地上。</desc>
+  <style>
+    .font-zh {
+      font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Heiti TC', sans-serif;
+    }
+
+    /* 步驟膠囊高亮：8 秒一個循環，第 0% 格即顯示完整步驟① */
+    .step1-bg {
+      fill: #5CBBF6;
+      animation: step1Bg 8s linear infinite;
+    }
+    .step1-txt {
+      fill: #263238;
+      animation: step1Txt 8s linear infinite;
+    }
+    .step1-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: step1Scale 8s linear infinite;
+    }
+
+    .step2-bg {
+      fill: #E3EAEF;
+      animation: step2Bg 8s linear infinite;
+    }
+    .step2-txt {
+      fill: #607D8B;
+      animation: step2Txt 8s linear infinite;
+    }
+    .step2-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: step2Scale 8s linear infinite;
+    }
+
+    .step3-bg {
+      fill: #E3EAEF;
+      animation: step3Bg 8s linear infinite;
+    }
+    .step3-txt {
+      fill: #607D8B;
+      animation: step3Txt 8s linear infinite;
+    }
+    .step3-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: step3Scale 8s linear infinite;
+    }
+
+    /* 選單小羊外框高亮與原圖淡化 */
+    .menu-sheep-border {
+      stroke: #1E88E5;
+      stroke-width: 3.5;
+      animation: menuTileBorder 8s linear infinite;
+    }
+    .menu-sheep-orig {
+      opacity: 1;
+      animation: menuSheepOrig 8s linear infinite;
+    }
+
+    /* 拖曳虛線箭頭與草地落點提示 */
+    .screen-drag-arrow {
+      opacity: 0;
+      animation: dragArrowVis 8s linear infinite;
+    }
+    .pad-drag-arrow {
+      opacity: 0;
+      animation: padArrowVis 8s linear infinite;
+    }
+    .drop-zone-ring {
+      opacity: 0;
+      animation: dropZoneVis 8s linear infinite;
+    }
+
+    /* 游標移動與點擊波紋 */
+    .cursor-travel {
+      transform: translate(16px, 12px);
+      animation: cursorTravel 8s linear infinite;
+    }
+    .cursor-press {
+      transform-box: fill-box;
+      transform-origin: 0px 0px;
+      animation: cursorPress 8s linear infinite;
+    }
+    .cursor-click-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cursorClickRing 8s linear infinite;
+    }
+
+    /* 被拿起來的小羊：移動、陰影、彈跳、淡出 */
+    .sheep-drag-travel {
+      transform: translate(0px, 0px);
+      animation: sheepDragTravel 8s linear infinite;
+    }
+    .sheep-drag-vis {
+      opacity: 0;
+      animation: sheepDragVis 8s linear infinite;
+    }
+    .sheep-drag-bounce {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sheepDragBounce 8s linear infinite;
+    }
+    .sheep-shadow-anim {
+      opacity: 0.25;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sheepShadowAnim 8s linear infinite;
+    }
+    .landing-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: landingRing 8s linear infinite;
+    }
+
+    /* 滑鼠與漢娜的手整體移動 */
+    .mouse-hand-move {
+      transform: translate(0px, 0px);
+      animation: mouseHandMove 8s linear infinite;
+    }
+
+    /* 左鍵凹下變深色、食指下壓 */
+    .left-btn-cap {
+      fill: #E3F2FD;
+      transform: translateY(0px);
+      animation: leftBtnPress 8s linear infinite;
+    }
+    .left-btn-shine {
+      opacity: 0.6;
+      animation: leftBtnShine 8s linear infinite;
+    }
+    .index-finger-press {
+      transform: translateY(0px);
+      animation: indexFingerPress 8s linear infinite;
+    }
+    .click-mark {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: clickMark 8s linear infinite;
+    }
+    .release-mark {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: releaseMark 8s linear infinite;
+    }
+
+    /* Keyframes */
+    @keyframes step1Bg {
+      0%, 28% { fill: #5CBBF6; }
+      30%, 96% { fill: #E3EAEF; }
+      98%, 100% { fill: #5CBBF6; }
+    }
+    @keyframes step1Txt {
+      0%, 28% { fill: #263238; }
+      30%, 96% { fill: #607D8B; }
+      98%, 100% { fill: #263238; }
+    }
+    @keyframes step1Scale {
+      0%, 28% { transform: scale(1.05); }
+      30%, 96% { transform: scale(1); }
+      98%, 100% { transform: scale(1.05); }
+    }
+
+    @keyframes step2Bg {
+      0%, 28% { fill: #E3EAEF; }
+      30%, 60% { fill: #FFCA28; }
+      62%, 100% { fill: #E3EAEF; }
+    }
+    @keyframes step2Txt {
+      0%, 28% { fill: #607D8B; }
+      30%, 60% { fill: #263238; }
+      62%, 100% { fill: #607D8B; }
+    }
+    @keyframes step2Scale {
+      0%, 28% { transform: scale(1); }
+      30%, 60% { transform: scale(1.05); }
+      62%, 100% { transform: scale(1); }
+    }
+
+    @keyframes step3Bg {
+      0%, 60% { fill: #E3EAEF; }
+      62%, 92% { fill: #7CE06E; }
+      94%, 100% { fill: #E3EAEF; }
+    }
+    @keyframes step3Txt {
+      0%, 60% { fill: #607D8B; }
+      62%, 92% { fill: #263238; }
+      94%, 100% { fill: #607D8B; }
+    }
+    @keyframes step3Scale {
+      0%, 60% { transform: scale(1); }
+      62%, 92% { transform: scale(1.05); }
+      94%, 100% { transform: scale(1); }
+    }
+
+    @keyframes menuTileBorder {
+      0%, 60% { stroke: #1E88E5; stroke-width: 3.5; }
+      64%, 95% { stroke: #8FB8CC; stroke-width: 2.5; }
+      98%, 100% { stroke: #1E88E5; stroke-width: 3.5; }
+    }
+    @keyframes menuSheepOrig {
+      0%, 14% { opacity: 1; }
+      16%, 88% { opacity: 0.35; }
+      94%, 100% { opacity: 1; }
+    }
+
+    @keyframes dragArrowVis {
+      0%, 28% { opacity: 0; }
+      34%, 58% { opacity: 0.9; }
+      64%, 100% { opacity: 0; }
+    }
+    @keyframes padArrowVis {
+      0%, 28% { opacity: 0; }
+      34%, 58% { opacity: 0.95; }
+      64%, 100% { opacity: 0; }
+    }
+    @keyframes dropZoneVis {
+      0%, 26% { opacity: 0; }
+      32%, 58% { opacity: 0.85; }
+      63%, 100% { opacity: 0; }
+    }
+
+    @keyframes cursorTravel {
+      0% { transform: translate(16px, 12px); }
+      8%, 28% { transform: translate(6px, 3px); }
+      56%, 64% { transform: translate(265px, 18px); }
+      70%, 88% { transform: translate(294px, 32px); }
+      96%, 100% { transform: translate(16px, 12px); }
+    }
+    @keyframes cursorPress {
+      0%, 8% { transform: scale(1); }
+      11%, 15% { transform: scale(0.86); }
+      18%, 100% { transform: scale(1); }
+    }
+    @keyframes cursorClickRing {
+      0%, 9% { opacity: 0; transform: scale(0.4); }
+      12% { opacity: 0.9; transform: scale(0.9); }
+      22% { opacity: 0; transform: scale(1.9); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+
+    @keyframes sheepDragTravel {
+      0%, 28% { transform: translate(0px, 0px); }
+      56%, 95% { transform: translate(259px, 15px); }
+      96%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes sheepDragVis {
+      0%, 14% { opacity: 0; }
+      16%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes sheepDragBounce {
+      0%, 14% { transform: translate(0px, 0px) scale(1, 1); }
+      20%, 28% { transform: translate(0px, -8px) scale(1.48, 1.48); }
+      42% { transform: translate(0px, -16px) scale(1.56, 1.56); }
+      56%, 62% { transform: translate(0px, -9px) scale(1.52, 1.52); }
+      67% { transform: translate(0px, 5px) scale(1.72, 1.34); }
+      72% { transform: translate(0px, -7px) scale(1.44, 1.66); }
+      76% { transform: translate(0px, 2px) scale(1.62, 1.48); }
+      80%, 100% { transform: translate(0px, 0px) scale(1.55, 1.55); }
+    }
+    @keyframes sheepShadowAnim {
+      0%, 14% { opacity: 0; transform: translate(0px, 0px) scale(0.6, 0.6); }
+      20%, 28% { opacity: 0.28; transform: translate(8px, 12px) scale(1.05, 0.95); }
+      42% { opacity: 0.2; transform: translate(11px, 16px) scale(1.16, 0.85); }
+      56%, 62% { opacity: 0.28; transform: translate(8px, 12px) scale(1.05, 0.95); }
+      67% { opacity: 0.3; transform: translate(0px, 1px) scale(1.08, 1); }
+      72% { opacity: 0.2; transform: translate(0px, 3px) scale(0.86, 0.85); }
+      76%, 88% { opacity: 0.26; transform: translate(0px, 0px) scale(1, 1); }
+      95%, 100% { opacity: 0; transform: translate(0px, 0px) scale(0.8, 0.8); }
+    }
+    @keyframes landingRing {
+      0%, 65% { opacity: 0; transform: scale(0.5); }
+      68% { opacity: 0.9; transform: scale(0.85); }
+      80% { opacity: 0; transform: scale(1.6); }
+      100% { opacity: 0; transform: scale(1.6); }
+    }
+
+    @keyframes mouseHandMove {
+      0%, 28% { transform: translate(0px, 0px); }
+      56%, 88% { transform: translate(128px, 0px); }
+      96%, 100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes leftBtnPress {
+      0%, 8% { fill: #E3F2FD; transform: translateY(0px); }
+      12%, 62% { fill: #1565C0; transform: translateY(4px); }
+      66%, 100% { fill: #E3F2FD; transform: translateY(0px); }
+    }
+    @keyframes leftBtnShine {
+      0%, 8% { opacity: 0.7; }
+      12%, 62% { opacity: 0.28; }
+      66%, 100% { opacity: 0.7; }
+    }
+    @keyframes indexFingerPress {
+      0%, 8% { transform: translateY(0px); }
+      12%, 62% { transform: translateY(4px); }
+      66%, 100% { transform: translateY(0px); }
+    }
+    @keyframes clickMark {
+      0%, 10% { opacity: 0; transform: scale(0.6); }
+      13%, 20% { opacity: 1; transform: scale(1.05); }
+      26%, 100% { opacity: 0; transform: scale(1.25); }
+    }
+    @keyframes releaseMark {
+      0%, 62% { opacity: 0; transform: scale(0.6); }
+      65%, 71% { opacity: 1; transform: scale(1.05); }
+      77%, 100% { opacity: 0; transform: scale(1.25); }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="320" fill="#EAF5FF" />
+  <rect x="0" y="320" width="800" height="120" fill="#FCE9D4" />
+  <path d="M 0 320 L 800 320" stroke="#D9B794" stroke-width="4" />
+
+  
+  <g>
+    <rect x="310" y="10" width="180" height="36" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+    <rect x="310" y="10" width="180" height="36" rx="18" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+    <rect x="326" y="15" width="148" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.45" />
+    <text class="font-zh" x="400" y="36" text-anchor="middle" font-size="21" font-weight="800" fill="#263238">拖曳和放下</text>
+  </g>
+
+  
+  <g>
+    <rect x="374" y="250" width="52" height="16" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+    <rect x="330" y="260" width="140" height="12" rx="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" />
+    <rect x="132" y="54" width="536" height="200" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" />
+
+    
+    <rect x="374" y="250" width="52" height="16" rx="4" fill="#4E6A78" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="330" y="260" width="140" height="12" rx="6" fill="#5C7B8A" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <rect x="132" y="54" width="536" height="200" rx="22" fill="#5C7B8A" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <rect x="150" y="60" width="190" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.28" />
+    <circle cx="636" cy="244" r="4" fill="#69F0AE" stroke="#263238" stroke-width="2" />
+
+    
+    <rect x="148" y="68" width="504" height="166" rx="12" fill="#FFFFFF" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  
+  <g>
+    <rect x="156" y="76" width="114" height="150" rx="10" fill="#FFF8E1" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <rect x="170" y="82" width="86" height="42" rx="8" fill="#E4F1FA" stroke="#8FB8CC" stroke-width="2.5" />
+    <g transform="translate(213, 103)">
+      <rect x="-4.5" y="3" width="9" height="14" rx="2.5" fill="#A16A3F" stroke="#263238" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M -14 2 C -16 -5, -10 -10, -6 -9 C -4 -16, 6 -16, 8 -9 C 13 -9, 16 -4, 14 2 C 12 7, -11 7, -14 2 Z" fill="#56C752" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <ellipse cx="-5" cy="-7" rx="4.5" ry="2.5" fill="#FFFFFF" fill-opacity="0.45" />
+    </g>
+
+    
+    <rect class="menu-sheep-border" x="170" y="130" width="86" height="42" rx="8" fill="#E4F1FA" stroke="#1E88E5" stroke-width="3.5" />
+    <g class="menu-sheep-orig" transform="translate(213, 151)">
+      <rect x="-11" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+      <rect x="-4.5" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+      <rect x="2.5" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+      <rect x="8.5" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+      <circle cx="-16.5" cy="-1" r="4.5" fill="#FFFDF7" stroke="#263238" stroke-width="2.2" />
+      <path d="M -14 -4 C -16 -11, -9 -15, -2 -13 C 3 -16, 12 -13, 13 -6 C 17 -3, 17 5, 11 8 C 7 11, -2 11, -6 9 C -13 10, -17 4, -14 -4 Z" fill="#FFFDF7" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <ellipse cx="-6" cy="-7.5" rx="4.5" ry="2.2" fill="#FFFFFF" fill-opacity="0.7" />
+      <ellipse cx="7" cy="-6.5" rx="5" ry="2.8" transform="rotate(-26 7 -6.5)" fill="#D4A582" stroke="#263238" stroke-width="2.1" />
+      <ellipse cx="14" cy="-2" rx="7.2" ry="6.2" fill="#EAC9AD" stroke="#263238" stroke-width="2.2" />
+      <circle cx="11" cy="-7.5" r="3.4" fill="#FFFDF7" stroke="#263238" stroke-width="1.9" />
+      <circle cx="16.2" cy="-3.2" r="1.5" fill="#263238" />
+      <path d="M 15.2 0.8 Q 17.2 2.5 19.2 0.8" fill="none" stroke="#263238" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="170" y="178" width="86" height="42" rx="8" fill="#E4F1FA" stroke="#8FB8CC" stroke-width="2.5" />
+    <g transform="translate(213, 199)">
+      <rect x="-15" y="-3" width="30" height="19" rx="2.5" fill="#FFF3D1" stroke="#263238" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M -19 -2 L 0 -16 L 19 -2 Z" fill="#EF5350" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M -12 -5 L -2 -12.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" />
+      <rect x="-9" y="5" width="8" height="11" rx="2" fill="#A16A3F" stroke="#263238" stroke-width="2" />
+      <rect x="3" y="4" width="8" height="7" rx="1.5" fill="#81D4FA" stroke="#263238" stroke-width="2" />
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <rect x="278" y="76" width="366" height="150" rx="12" fill="#BEE9FF" />
+    
+    <path d="M 278 130 Q 380 112 490 124 Q 575 132 644 120 L 644 214 A 12 12 0 0 1 632 226 L 290 226 A 12 12 0 0 1 278 214 Z" fill="#8FE068" />
+    
+    <g stroke="#8D6E63" stroke-width="2" stroke-linejoin="round">
+      <rect x="310" y="114" width="174" height="5" rx="2" fill="#D7B48A" />
+      <rect x="310" y="123" width="174" height="5" rx="2" fill="#D7B48A" />
+      <rect x="314" y="108" width="9" height="26" rx="3" fill="#E3C49E" />
+      <rect x="366" y="108" width="9" height="26" rx="3" fill="#E3C49E" />
+      <rect x="418" y="108" width="9" height="26" rx="3" fill="#E3C49E" />
+      <rect x="470" y="108" width="9" height="26" rx="3" fill="#E3C49E" />
+    </g>
+    
+    <path d="M 278 136 Q 420 126 644 134 L 644 214 A 12 12 0 0 1 632 226 L 290 226 A 12 12 0 0 1 278 214 Z" fill="#6DD14D" />
+    
+    <ellipse cx="472" cy="176" rx="112" ry="26" fill="#85E066" fill-opacity="0.6" />
+    
+    <path d="M 326 202 L 322 192 M 326 202 L 330 190 M 326 202 L 336 194" fill="none" stroke="#4BA834" stroke-width="3" stroke-linecap="round" />
+    <path d="M 590 202 L 585 193 M 590 202 L 593 190 M 590 202 L 600 195" fill="none" stroke="#4BA834" stroke-width="3" stroke-linecap="round" />
+
+    
+    <ellipse class="drop-zone-ring" cx="472" cy="184" rx="42" ry="13" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="7 6" />
+
+    
+    <rect x="278" y="76" width="366" height="150" rx="12" fill="none" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g class="screen-drag-arrow">
+    <path d="M 262 151 Q 348 128 424 152" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+    <path d="M 262 151 Q 348 128 424 152" fill="none" stroke="#FF9800" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round" />
+    <path d="M 416 144 L 429 154 L 414 159" fill="none" stroke="#FF9800" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g transform="translate(472, 188)">
+    <ellipse class="landing-ring" cx="0" cy="0" rx="34" ry="10" fill="none" stroke="#FFFFFF" stroke-width="3.5" />
+  </g>
+
+  
+  <g transform="translate(213, 151)">
+    <g class="sheep-drag-travel">
+      
+      <ellipse class="sheep-shadow-anim" cx="0" cy="24" rx="25" ry="8.5" fill="#263238" />
+
+      <g class="sheep-drag-vis">
+        <g class="sheep-drag-bounce">
+          
+          <rect x="-11" y="6" width="5.5" height="10" rx="2.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" />
+          <rect x="-4.5" y="6" width="5.5" height="10" rx="2.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" />
+          <rect x="2.5" y="6" width="5.5" height="10" rx="2.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" />
+          <rect x="8.5" y="6" width="5.5" height="10" rx="2.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" />
+          <circle cx="-16.5" cy="-1" r="4.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" />
+          <path d="M -14 -4 C -16 -11, -9 -15, -2 -13 C 3 -16, 12 -13, 13 -6 C 17 -3, 17 5, 11 8 C 7 11, -2 11, -6 9 C -13 10, -17 4, -14 -4 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" />
+          <ellipse cx="14" cy="-2" rx="7.2" ry="6.2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" />
+
+          
+          <rect x="-11" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+          <rect x="-4.5" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+          <rect x="2.5" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+          <rect x="8.5" y="6" width="5.5" height="10" rx="2.5" fill="#546E7A" stroke="#263238" stroke-width="2.1" />
+          <circle cx="-16.5" cy="-1" r="4.5" fill="#FFFDF7" stroke="#263238" stroke-width="2.2" />
+          <path d="M -14 -4 C -16 -11, -9 -15, -2 -13 C 3 -16, 12 -13, 13 -6 C 17 -3, 17 5, 11 8 C 7 11, -2 11, -6 9 C -13 10, -17 4, -14 -4 Z" fill="#FFFDF7" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+          <ellipse cx="-6" cy="-7.5" rx="4.5" ry="2.2" fill="#FFFFFF" fill-opacity="0.7" />
+          <ellipse cx="7" cy="-6.5" rx="5" ry="2.8" transform="rotate(-26 7 -6.5)" fill="#D4A582" stroke="#263238" stroke-width="2.1" />
+          <ellipse cx="14" cy="-2" rx="7.2" ry="6.2" fill="#EAC9AD" stroke="#263238" stroke-width="2.2" />
+          <circle cx="11" cy="-7.5" r="3.4" fill="#FFFDF7" stroke="#263238" stroke-width="1.9" />
+          <circle cx="16.2" cy="-3.2" r="1.5" fill="#263238" />
+          <path d="M 15.2 0.8 Q 17.2 2.5 19.2 0.8" fill="none" stroke="#263238" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(213, 151)">
+    <g class="cursor-travel">
+      <circle class="cursor-click-ring" cx="0" cy="0" r="10" fill="none" stroke="#1565C0" stroke-width="3.5" />
+      <g class="cursor-press">
+        <path d="M 0 0 L 0 24 L 6.5 18.5 L 11.5 27.5 L 15.5 25.5 L 10.8 16.8 L 19 16 Z" fill="#FFFFFF" stroke="#263238" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 98 151 L 163 151" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+    <path d="M 98 151 L 163 151" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="163" cy="151" r="5" fill="#FF9800" stroke="#263238" stroke-width="2.5" />
+    <rect x="20" y="132" width="80" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+    <rect x="20" y="132" width="80" height="38" rx="19" fill="#FFE0B2" stroke="#263238" stroke-width="4" />
+    <rect x="33" y="137" width="54" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.5" />
+    <text class="font-zh" x="60" y="158" text-anchor="middle" font-size="19" font-weight="800" fill="#263238">選單</text>
+
+    
+    <path d="M 682 151 L 622 151" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+    <path d="M 682 151 L 622 151" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="622" cy="151" r="5" fill="#66BB6A" stroke="#263238" stroke-width="2.5" />
+    <rect x="682" y="132" width="104" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+    <rect x="682" y="132" width="104" height="38" rx="19" fill="#B9F6B2" stroke="#263238" stroke-width="4" />
+    <rect x="696" y="137" width="76" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.5" />
+    <text class="font-zh" x="734" y="158" text-anchor="middle" font-size="19" font-weight="800" fill="#263238">建造空間</text>
+  </g>
+
+  
+  <g>
+    
+    <g class="step1-wrap">
+      <rect x="176" y="280" width="124" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" />
+      <rect class="step1-bg" x="176" y="280" width="124" height="34" rx="17" fill="#5CBBF6" stroke="#263238" stroke-width="4" />
+      <rect x="190" y="284" width="96" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.4" />
+      <text class="font-zh step1-txt" x="238" y="303.5" text-anchor="middle" font-size="18" font-weight="800" fill="#263238">① 按住</text>
+    </g>
+
+    
+    <path d="M 310 297 L 326 297 M 321 291 L 327 297 L 321 303" fill="none" stroke="#607D8B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="step2-wrap">
+      <rect x="338" y="280" width="124" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" />
+      <rect class="step2-bg" x="338" y="280" width="124" height="34" rx="17" fill="#E3EAEF" stroke="#263238" stroke-width="4" />
+      <rect x="352" y="284" width="96" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.4" />
+      <text class="font-zh step2-txt" x="400" y="303.5" text-anchor="middle" font-size="18" font-weight="800" fill="#607D8B">② 移動</text>
+    </g>
+
+    
+    <path d="M 472 297 L 488 297 M 483 291 L 489 297 L 483 303" fill="none" stroke="#607D8B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="step3-wrap">
+      <rect x="500" y="280" width="124" height="34" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" />
+      <rect class="step3-bg" x="500" y="280" width="124" height="34" rx="17" fill="#E3EAEF" stroke="#263238" stroke-width="4" />
+      <rect x="514" y="284" width="96" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.4" />
+      <text class="font-zh step3-txt" x="562" y="303.5" text-anchor="middle" font-size="18" font-weight="800" fill="#607D8B">③ 放開</text>
+    </g>
+  </g>
+
+  
+  <g>
+    <rect x="228" y="330" width="344" height="102" rx="26" fill="#E6C9AD" />
+    <rect x="228" y="326" width="344" height="102" rx="26" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" />
+    <rect x="228" y="326" width="344" height="102" rx="26" fill="#CFE4F7" stroke="#263238" stroke-width="4" />
+    <rect x="246" y="333" width="150" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.45" />
+
+    
+    <g class="pad-drag-arrow">
+      <path d="M 334 374 L 414 374" fill="none" stroke="#FF9800" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" />
+      <path d="M 404 364 L 417 374 L 404 384" fill="none" stroke="#FF9800" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(334, 330)">
+    <g class="mouse-hand-move">
+      
+      <ellipse cx="4" cy="46" rx="38" ry="42" fill="#263238" fill-opacity="0.14" />
+
+      
+      <rect x="-36" y="0" width="72" height="84" rx="34" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" />
+      <path d="M -30 50 C -47 46, -49 67, -30 74 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+      <path d="M 28 48 C 44 45, 45 66, 28 73 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+      <path d="M -26 64 C -24 48, 30 48, 32 66 L 34 94 L -18 96 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+      <path d="M -24 94 L 38 92 L 46 116 L -28 116 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" />
+
+      
+      <g class="click-mark">
+        <path d="M -32 4 L -41 -3" fill="none" stroke="#1565C0" stroke-width="4" stroke-linecap="round" />
+        <path d="M -23 -2 L -27 -11" fill="none" stroke="#1565C0" stroke-width="4" stroke-linecap="round" />
+        <path d="M -36 16 L -46 15" fill="none" stroke="#1565C0" stroke-width="4" stroke-linecap="round" />
+      </g>
+      
+      <g class="release-mark">
+        <path d="M -32 4 L -41 -3" fill="none" stroke="#43A047" stroke-width="4" stroke-linecap="round" />
+        <path d="M -23 -2 L -27 -11" fill="none" stroke="#43A047" stroke-width="4" stroke-linecap="round" />
+        <path d="M -36 16 L -46 15" fill="none" stroke="#43A047" stroke-width="4" stroke-linecap="round" />
+      </g>
+
+      
+      <rect x="-36" y="0" width="72" height="84" rx="34" fill="#9AD0F5" stroke="#263238" stroke-width="4.5" />
+      <path d="M -25 50 Q -26 67 -14 74" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="4.5" stroke-linecap="round" />
+
+      
+      <path d="M 2 2 A 32 32 0 0 1 34 34 L 34 42 L 2 42 Z" fill="#90C2E6" stroke="#263238" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M 2 2 A 32 32 0 0 1 34 34 L 34 38 L 2 38 Z" fill="#E3F2FD" stroke="#263238" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M 10 9 A 22 22 0 0 1 25 22" fill="none" stroke="#FFFFFF" fill-opacity="0.65" stroke-width="3.5" stroke-linecap="round" />
+
+      
+      <path d="M -2 2 A 32 32 0 0 0 -34 34 L -34 42 L -2 42 Z" fill="#263238" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+
+      
+      <g class="left-btn-cap">
+        <path d="M -2 2 A 32 32 0 0 0 -34 34 L -34 38 L -2 38 Z" stroke="#263238" stroke-width="3.4" stroke-linejoin="round" />
+        <path class="left-btn-shine" d="M -25 21 A 21 21 0 0 1 -10 8" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+
+      
+      <rect x="-6.5" y="9" width="13" height="23" rx="6.5" fill="#263238" />
+      <rect x="-4.5" y="11" width="9" height="19" rx="4.5" fill="#607D8B" />
+      <rect x="-2.2" y="13.5" width="4.4" height="6" rx="2.2" fill="#CFD8DC" />
+
+      
+      
+      <path d="M -29 52 C -46 47, -48 67, -28 73 L -20 67 Z" fill="#FFD3B6" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      
+      <path d="M 27 49 C 43 45, 44 66, 27 72 L 19 66 Z" fill="#FFD3B6" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      
+      <path d="M 10 62 L 10 38 A 8 8 0 0 1 26 38 L 26 62 Z" fill="#FFD3B6" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <ellipse cx="18" cy="36" rx="4.5" ry="3.2" fill="#FFFFFF" fill-opacity="0.45" />
+
+      
+      <g class="index-finger-press">
+        <path d="M -26 62 L -26 34 A 8 8 0 0 1 -10 34 L -10 62 Z" fill="#FFD3B6" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        <ellipse cx="-18" cy="32" rx="4.5" ry="3.2" fill="#FFFFFF" fill-opacity="0.5" />
+      </g>
+
+      
+      <path d="M -26 64 C -26 51, 30 50, 31 66 L 32 95 L -16 97 Z" fill="#FFD3B6" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      <ellipse cx="-4" cy="69" rx="14" ry="7" fill="#FFFFFF" fill-opacity="0.28" />
+
+      
+      <g>
+        <path d="M -23 94 L 38 92 L 45 116 L -28 116 Z" fill="#FF8A3D" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+        <path d="M -22 102 L 39 100" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="butt" />
+        <path d="M -25 112 L 42 110" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="butt" />
+        <path d="M -23 94 L 38 92 L 45 116 L -28 116 Z" fill="none" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+</svg>
