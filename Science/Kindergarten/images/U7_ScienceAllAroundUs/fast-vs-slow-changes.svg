@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="快速的改變與緩慢的改變對比動圖">
+  <defs>
+    <style>
+      .bg-paper { fill: #fbf5e8; }
+      .ink { stroke: #3a322d; stroke-linecap: round; stroke-linejoin: round; }
+      .card-shadow { fill: #e6dcc8; }
+      .card-left { fill: #eef7ff; stroke: #3a322d; stroke-width: 4; }
+      .card-right { fill: #eff9eb; stroke: #3a322d; stroke-width: 4; }
+      .badge-fast { fill: #ffcf56; stroke: #3a322d; stroke-width: 3.5; }
+      .badge-slow { fill: #9ad98b; stroke: #3a322d; stroke-width: 3.5; }
+      .ground-fast { fill: #98dc88; stroke: #3a322d; stroke-width: 4; }
+      .ground-slow { fill: #84cf77; stroke: #3a322d; stroke-width: 4; }
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 32px;
+        font-weight: 900;
+        fill: #2d2622;
+      }
+      .card-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 23px;
+        font-weight: 800;
+        fill: #2d2622;
+      }
+      .card-sub {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #5a5049;
+      }
+      .stage-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        fill: #2d2622;
+      }
+      .stage-year {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        fill: #4f4640;
+      }
+      .footer-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #3a322d;
+      }
+
+      /* 8秒無限循環：左卡每2秒切換一次（0-2s 晴天、2-4s 多雲起風、4-6s 下雨、6-8s 放晴） */
+      .weather-sun {
+        animation: sunCycle 8s steps(1, end) infinite;
+      }
+      .weather-wind-cloud {
+        animation: windCloudCycle 8s steps(1, end) infinite;
+      }
+      .weather-rain {
+        animation: rainCycle 8s steps(1, end) infinite;
+      }
+      .wind-lines {
+        animation: windGust 2s ease-in-out infinite;
+      }
+      .rain-drops {
+        animation: rainFall 0.9s linear infinite;
+      }
+      .sun-rays {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: sunSpin 8s linear infinite;
+      }
+
+      /* 靜止格仍可看到太陽與雨雲交錯：以 opacity 切換而非 display:none 隱藏全部 */
+      @keyframes sunCycle {
+        0%, 24.9%   { opacity: 1; }
+        25%, 74.9%  { opacity: 0.22; }
+        75%, 100%   { opacity: 1; }
+      }
+      @keyframes windCloudCycle {
+        0%, 24.9%   { opacity: 0.35; }
+        25%, 49.9%  { opacity: 1; }
+        50%, 100%   { opacity: 0.35; }
+      }
+      @keyframes rainCycle {
+        0%, 49.9%   { opacity: 0.3; }
+        50%, 74.9%  { opacity: 1; }
+        75%, 100%   { opacity: 0.3; }
+      }
+      @keyframes windGust {
+        0%, 100% { transform: translateX(0px); }
+        50%      { transform: translateX(14px); }
+      }
+      @keyframes rainFall {
+        0%   { transform: translateY(-6px); opacity: 0.95; }
+        100% { transform: translateY(22px); opacity: 0.2; }
+      }
+      @keyframes sunSpin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* 右卡：8秒進度光點緩慢從左走到右，並依序亮起三個成長階段 */
+      .progress-dot {
+        animation: progressMove 8s linear infinite;
+      }
+      .stage-glow-1 {
+        animation: stageGlow1 8s ease-in-out infinite;
+      }
+      .stage-glow-2 {
+        animation: stageGlow2 8s ease-in-out infinite;
+      }
+      .stage-glow-3 {
+        animation: stageGlow3 8s ease-in-out infinite;
+      }
+
+      @keyframes progressMove {
+        0%   { transform: translateX(0px); }
+        100% { transform: translateX(352px); }
+      }
+      @keyframes stageGlow1 {
+        0%, 38%  { opacity: 1; }
+        42%, 95% { opacity: 0.55; }
+        100%     { opacity: 1; }
+      }
+      @keyframes stageGlow2 {
+        0%, 28%  { opacity: 0.55; }
+        34%, 72% { opacity: 1; }
+        78%, 100%{ opacity: 0.55; }
+      }
+      @keyframes stageGlow3 {
+        0%, 62%  { opacity: 0.55; }
+        68%, 100%{ opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect class="bg-paper" x="0" y="0" width="960" height="520" />
+
+  
+  <text class="title-text" x="480" y="46" text-anchor="middle">周遭的改變：快與慢（Fast vs. Slow Changes）</text>
+
+  
+  <g id="card-fast">
+    <rect class="card-shadow" x="34" y="74" width="434" height="390" rx="28" />
+    <rect class="card-left" x="28" y="68" width="434" height="390" rx="28" />
+
+    
+    <rect class="badge-fast" x="48" y="86" width="394" height="46" rx="23" />
+    <text class="card-title" x="245" y="117" text-anchor="middle">快速的改變（Fast Change）— 天氣</text>
+    <text class="card-sub" x="245" y="156" text-anchor="middle">幾分鐘到幾小時</text>
+
+    
+    <path class="ground-fast" d="M 30 378 Q 140 364 245 378 T 460 378 L 460 456 L 30 456 Z" />
+
+    
+    <g class="weather-sun" transform="translate(128, 224)">
+      <g class="sun-rays">
+        <line class="ink" stroke-width="5" x1="0" y1="-54" x2="0" y2="-40" />
+        <line class="ink" stroke-width="5" x1="0" y1="40" x2="0" y2="54" />
+        <line class="ink" stroke-width="5" x1="-54" y1="0" x2="-40" y2="0" />
+        <line class="ink" stroke-width="5" x1="40" y1="0" x2="54" y2="0" />
+        <line class="ink" stroke-width="5" x1="-38" y1="-38" x2="-28" y2="-28" />
+        <line class="ink" stroke-width="5" x1="28" y1="28" x2="38" y2="38" />
+        <line class="ink" stroke-width="5" x1="38" y1="-38" x2="28" y2="-28" />
+        <line class="ink" stroke-width="5" x1="-28" y1="28" x2="-38" y2="38" />
+      </g>
+      <circle cx="0" cy="0" r="32" fill="#ffd43b" stroke="#3a322d" stroke-width="4" />
+      <circle cx="-10" cy="-4" r="3.5" fill="#3a322d" />
+      <circle cx="10" cy="-4" r="3.5" fill="#3a322d" />
+      <path d="M -9 8 Q 0 16 9 8" fill="none" stroke="#3a322d" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g class="weather-wind-cloud" transform="translate(274, 200)">
+      <path d="M 22 36 H 104 A 24 24 0 0 0 106 -12 A 34 34 0 0 0 42 -22 A 28 28 0 0 0 22 36 Z" fill="#ffffff" stroke="#3a322d" stroke-width="4" stroke-linejoin="round" />
+      <g class="wind-lines">
+        <path d="M -22 58 H 58 Q 72 58 72 47 Q 72 38 62 38" fill="none" stroke="#6ec6ff" stroke-width="5" stroke-linecap="round" />
+        <path d="M -10 74 H 86 Q 98 74 98 84 Q 98 92 88 92" fill="none" stroke="#6ec6ff" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g class="weather-rain" transform="translate(178, 294)">
+      <path d="M 16 32 H 108 A 22 22 0 0 0 110 -12 A 32 32 0 0 0 48 -22 A 26 26 0 0 0 16 32 Z" fill="#9fb3c8" stroke="#3a322d" stroke-width="4" stroke-linejoin="round" />
+      <g class="rain-drops">
+        <path d="M 34 44 L 27 64" stroke="#339af0" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 62 46 L 55 68" stroke="#339af0" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 90 44 L 83 64" stroke="#339af0" stroke-width="5.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <text class="stage-year" x="245" y="424" text-anchor="middle">晴天 → 多雲起風 → 下雨 → 放晴</text>
+  </g>
+
+  
+  <g id="card-slow">
+    <rect class="card-shadow" x="500" y="74" width="434" height="390" rx="28" />
+    <rect class="card-right" x="494" y="68" width="434" height="390" rx="28" />
+
+    
+    <rect class="badge-slow" x="514" y="86" width="394" height="46" rx="23" />
+    <text class="card-title" x="711" y="117" text-anchor="middle">緩慢的改變（Slow Change）</text>
+    <text class="card-sub" x="711" y="156" text-anchor="middle">需要好多年！</text>
+
+    
+    <path class="ground-slow" d="M 496 378 Q 605 366 711 378 T 926 378 L 926 456 L 496 456 Z" />
+
+    
+    <g class="stage-glow-1" transform="translate(572, 378)">
+      <rect x="-4.5" y="-34" width="9" height="34" rx="4" fill="#9c6644" stroke="#3a322d" stroke-width="3.5" />
+      <ellipse cx="-14" cy="-36" rx="15" ry="9" transform="rotate(-22 -14 -36)" fill="#74c65e" stroke="#3a322d" stroke-width="3.5" />
+      <ellipse cx="14" cy="-36" rx="15" ry="9" transform="rotate(22 14 -36)" fill="#74c65e" stroke="#3a322d" stroke-width="3.5" />
+      <text class="stage-label" x="0" y="28" text-anchor="middle">小樹苗</text>
+      <text class="stage-year" x="0" y="49" text-anchor="middle">（1 年）</text>
+    </g>
+
+    
+    <path d="M 614 328 H 644 M 636 319 L 647 328 L 636 337" fill="none" stroke="#3a322d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="stage-glow-2" transform="translate(708, 378)">
+      <rect x="-8" y="-66" width="16" height="66" rx="6" fill="#9c6644" stroke="#3a322d" stroke-width="3.5" />
+      <circle cx="0" cy="-84" r="34" fill="#69bd53" stroke="#3a322d" stroke-width="4" />
+      <circle cx="-22" cy="-70" r="22" fill="#7fd167" stroke="#3a322d" stroke-width="3.5" />
+      <circle cx="22" cy="-70" r="22" fill="#7fd167" stroke="#3a322d" stroke-width="3.5" />
+      <text class="stage-label" x="0" y="28" text-anchor="middle">小樹</text>
+      <text class="stage-year" x="0" y="49" text-anchor="middle">（5 年）</text>
+    </g>
+
+    
+    <path d="M 756 328 H 786 M 778 319 L 789 328 L 778 337" fill="none" stroke="#3a322d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g class="stage-glow-3" transform="translate(852, 378)">
+      <rect x="-13" y="-96" width="26" height="96" rx="8" fill="#8b5a3c" stroke="#3a322d" stroke-width="4" />
+      <circle cx="0" cy="-126" r="52" fill="#52a842" stroke="#3a322d" stroke-width="4" />
+      <circle cx="-36" cy="-104" r="34" fill="#69bd53" stroke="#3a322d" stroke-width="4" />
+      <circle cx="36" cy="-104" r="34" fill="#69bd53" stroke="#3a322d" stroke-width="4" />
+      <circle cx="0" cy="-148" r="30" fill="#7fd167" stroke="#3a322d" stroke-width="3.5" />
+      <text class="stage-label" x="0" y="28" text-anchor="middle">大樹</text>
+      <text class="stage-year" x="0" y="49" text-anchor="middle">（好幾十年）</text>
+    </g>
+
+    
+    <rect x="532" y="186" width="358" height="12" rx="6" fill="#d9ebd2" stroke="#3a322d" stroke-width="3" />
+    <g class="progress-dot">
+      <circle cx="538" cy="192" r="11" fill="#ff922b" stroke="#3a322d" stroke-width="3.5" />
+    </g>
+  </g>
+
+  
+  <text class="footer-text" x="480" y="498" text-anchor="middle">有些改變一下子就發生，有些改變要經過好多好多年的時間。</text>
+</svg>

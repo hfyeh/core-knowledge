@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">貝緹麗絲的蜜蜂觀察筆記：依時間分類發現規律</title>
+  <desc id="desc">一本展開的自然觀察筆記，分成早晨、下午、傍晚三張卡片。早晨有2隻大蜜蜂在紫花、2隻小蜜蜂在白花；下午有2隻大蜜蜂在紫花、1隻小蜜蜂在白花，並多了2隻橘色蝴蝶，標示只有下午有蝴蝶；傍晚有1隻大蜜蜂在紫花、1隻小蜜蜂在白花。底部結論為記錄加分類等於發現新事物。</desc>
+
+  <defs>
+    
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#5c4b37" flood-opacity="0.14" />
+    </filter>
+    <filter id="badgeShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#8a5a00" flood-opacity="0.25" />
+    </filter>
+
+    
+    <linearGradient id="morningSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e3f3ff" />
+      <stop offset="100%" stop-color="#fff8e8" />
+    </linearGradient>
+    <linearGradient id="afternoonSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff1b8" />
+      <stop offset="100%" stop-color="#fffdf2" />
+    </linearGradient>
+    <linearGradient id="eveningSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd5b8" />
+      <stop offset="100%" stop-color="#fff2e2" />
+    </linearGradient>
+
+    
+    <g id="bigBee">
+      
+      <ellipse cx="-2" cy="-14" rx="10" ry="6" fill="#ffffff" fill-opacity="0.9" stroke="#6c5a46" stroke-width="2" transform="rotate(-25 -2 -14)" />
+      <ellipse cx="6" cy="-12" rx="9" ry="5.5" fill="#e8f7ff" fill-opacity="0.9" stroke="#6c5a46" stroke-width="2" transform="rotate(15 6 -12)" />
+      
+      <ellipse cx="0" cy="0" rx="18" ry="13" fill="#ffcf33" stroke="#4a3728" stroke-width="3" />
+      
+      <path d="M -8 -11 Q -11 0 -8 11" fill="none" stroke="#4a3728" stroke-width="5" stroke-linecap="round" />
+      <path d="M 1 -12 Q -2 0 1 12" fill="none" stroke="#4a3728" stroke-width="5" stroke-linecap="round" />
+      
+      <path d="M -18 0 L -23 2 L -18 4 Z" fill="#4a3728" />
+      
+      <circle cx="11" cy="-2" r="2.2" fill="#4a3728" />
+      <circle cx="11.7" cy="-2.8" r="0.8" fill="#ffffff" />
+      <path d="M 11 4 Q 14 6 16 3" fill="none" stroke="#4a3728" stroke-width="1.8" stroke-linecap="round" />
+      
+      <circle cx="9" cy="3" r="2" fill="#ff8f8f" fill-opacity="0.7" />
+      
+      <path d="M 13 -10 Q 17 -16 20 -14" fill="none" stroke="#4a3728" stroke-width="2" stroke-linecap="round" />
+      <path d="M 10 -11 Q 11 -17 15 -17" fill="none" stroke="#4a3728" stroke-width="2" stroke-linecap="round" />
+      
+      <circle cx="-4" cy="-6" r="1.2" fill="#fff3b0" />
+      <circle cx="5" cy="6" r="1.2" fill="#fff3b0" />
+    </g>
+
+    
+    <g id="smallBee">
+      <ellipse cx="-1" cy="-8" rx="6" ry="4" fill="#ffffff" stroke="#6c5a46" stroke-width="1.6" transform="rotate(-20 -1 -8)" />
+      <ellipse cx="4" cy="-7" rx="5.5" ry="3.5" fill="#e8f7ff" stroke="#6c5a46" stroke-width="1.6" transform="rotate(15 4 -7)" />
+      <ellipse cx="0" cy="0" rx="10.5" ry="7.5" fill="#ffd954" stroke="#4a3728" stroke-width="2.4" />
+      <path d="M -4 -6.5 Q -6 0 -4 6.5" fill="none" stroke="#4a3728" stroke-width="3" stroke-linecap="round" />
+      <path d="M 2 -6.5 Q 0 0 2 6.5" fill="none" stroke="#4a3728" stroke-width="3" stroke-linecap="round" />
+      <circle cx="6.5" cy="-1.2" r="1.5" fill="#4a3728" />
+      <path d="M 8 -6 Q 11 -10 13 -9" fill="none" stroke="#4a3728" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="orangeButterfly">
+      
+      <ellipse cx="-9" cy="7" rx="9" ry="7" fill="#ff9e3d" stroke="#5a351c" stroke-width="2.2" transform="rotate(-20 -9 7)" />
+      <ellipse cx="9" cy="7" rx="9" ry="7" fill="#ff9e3d" stroke="#5a351c" stroke-width="2.2" transform="rotate(20 9 7)" />
+      
+      <ellipse cx="-13" cy="-5" rx="13" ry="9" fill="#ff7f24" stroke="#5a351c" stroke-width="2.4" transform="rotate(-25 -13 -5)" />
+      <ellipse cx="13" cy="-5" rx="13" ry="9" fill="#ff7f24" stroke="#5a351c" stroke-width="2.4" transform="rotate(25 13 -5)" />
+      
+      <circle cx="-15" cy="-6" r="3" fill="#ffe194" />
+      <circle cx="15" cy="-6" r="3" fill="#ffe194" />
+      <circle cx="-9" cy="7" r="2" fill="#ffe194" />
+      <circle cx="9" cy="7" r="2" fill="#ffe194" />
+      
+      <ellipse cx="0" cy="0" rx="3.2" ry="11" fill="#5a351c" />
+      
+      <path d="M -1.5 -10 Q -6 -18 -9 -16" fill="none" stroke="#5a351c" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 1.5 -10 Q 6 -18 9 -16" fill="none" stroke="#5a351c" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="-9" cy="-16" r="1.5" fill="#5a351c" />
+      <circle cx="9" cy="-16" r="1.5" fill="#5a351c" />
+    </g>
+
+    
+    <g id="tallPurpleFlower">
+      
+      <path d="M 0 0 Q -4 -55 0 -105" fill="none" stroke="#5a9c46" stroke-width="7" stroke-linecap="round" />
+      
+      <path d="M -2 -42 Q -30 -55 -28 -30 Q -15 -22 -2 -42 Z" fill="#77bd5e" stroke="#457834" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M 0 -62 Q 28 -75 26 -50 Q 14 -42 0 -62 Z" fill="#77bd5e" stroke="#457834" stroke-width="2.5" stroke-linejoin="round" />
+      
+      <g transform="translate(0,-112)">
+        <circle cx="0" cy="-24" r="16" fill="#9b66d4" stroke="#593285" stroke-width="3" />
+        <circle cx="22" cy="-8" r="16" fill="#a875de" stroke="#593285" stroke-width="3" />
+        <circle cx="14" cy="18" r="16" fill="#9b66d4" stroke="#593285" stroke-width="3" />
+        <circle cx="-14" cy="18" r="16" fill="#a875de" stroke="#593285" stroke-width="3" />
+        <circle cx="-22" cy="-8" r="16" fill="#9b66d4" stroke="#593285" stroke-width="3" />
+        
+        <circle cx="0" cy="0" r="14" fill="#ffda47" stroke="#593285" stroke-width="3" />
+        <circle cx="-4" cy="-3" r="1.8" fill="#c79210" />
+        <circle cx="5" cy="-2" r="1.8" fill="#c79210" />
+        <circle cx="0" cy="5" r="1.8" fill="#c79210" />
+      </g>
+    </g>
+
+    
+    <g id="whiteFlower">
+      
+      <path d="M 0 0 Q 4 -30 0 -58" fill="none" stroke="#5a9c46" stroke-width="6" stroke-linecap="round" />
+      
+      <path d="M 1 -24 Q 24 -34 22 -14 Q 11 -10 1 -24 Z" fill="#88cc6e" stroke="#457834" stroke-width="2.2" stroke-linejoin="round" />
+      
+      <g transform="translate(0,-64)">
+        <circle cx="0" cy="-16" r="12" fill="#ffffff" stroke="#7d7468" stroke-width="2.6" />
+        <circle cx="15" cy="-5" r="12" fill="#ffffff" stroke="#7d7468" stroke-width="2.6" />
+        <circle cx="10" cy="12" r="12" fill="#ffffff" stroke="#7d7468" stroke-width="2.6" />
+        <circle cx="-10" cy="12" r="12" fill="#ffffff" stroke="#7d7468" stroke-width="2.6" />
+        <circle cx="-15" cy="-5" r="12" fill="#ffffff" stroke="#7d7468" stroke-width="2.6" />
+        
+        <circle cx="0" cy="0" r="10" fill="#ffd23f" stroke="#7d7468" stroke-width="2.6" />
+      </g>
+    </g>
+  </defs>
+
+  
+  <rect width="960" height="520" fill="#fbf5e8" />
+
+  
+  <rect x="24" y="20" width="912" height="432" rx="22" fill="#fffdf9" stroke="#d9c8ad" stroke-width="4" filter="url(#softShadow)" />
+  
+  <g fill="#f0e6d2" stroke="#c7b292" stroke-width="2">
+    <circle cx="480" cy="24" r="6" />
+    <circle cx="480" cy="52" r="6" />
+    <circle cx="480" cy="80" r="6" />
+  </g>
+  <line x1="480" y1="30" x2="480" y2="442" stroke="#ebe0ce" stroke-width="2" stroke-dasharray="6,6" />
+
+  
+  <g transform="translate(46, 38)" filter="url(#softShadow)">
+    <rect width="272" height="394" rx="18" fill="url(#morningSky)" stroke="#9ab8d1" stroke-width="4" />
+    
+    <rect x="16" y="14" width="240" height="48" rx="14" fill="#ffffff" stroke="#9ab8d1" stroke-width="3" />
+    
+    <g transform="translate(44, 42)">
+      <path d="M -14 4 A 14 14 0 0 1 14 4 Z" fill="#ffb833" stroke="#d98200" stroke-width="2.2" />
+      <line x1="0" y1="-15" x2="0" y2="-20" stroke="#d98200" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="-11" y1="-10" x2="-15" y2="-14" stroke="#d98200" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="11" y1="-10" x2="15" y2="-14" stroke="#d98200" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="-18" y1="4" x2="18" y2="4" stroke="#789ab5" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    <text x="150" y="45" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-size="22" font-weight="800" fill="#3a5266" text-anchor="middle">早晨 (Morning)</text>
+
+    
+    <path d="M 4 300 Q 70 284 136 298 Q 204 282 268 300 L 268 376 Q 268 390 254 390 L 18 390 Q 4 390 4 376 Z" fill="#b4df93" />
+
+    
+    <use href="#tallPurpleFlower" x="86" y="318" />
+    <use href="#whiteFlower" x="196" y="324" />
+
+    
+    <use href="#bigBee" transform="translate(52, 166) rotate(-10)" />
+    <use href="#bigBee" transform="translate(128, 178) scale(-1,1) rotate(-15)" />
+    <use href="#smallBee" transform="translate(174, 232) rotate(-8)" />
+    <use href="#smallBee" transform="translate(226, 240) scale(-1,1) rotate(-10)" />
+
+    
+    <rect x="20" y="336" width="232" height="42" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#9ab8d1" stroke-width="2.5" />
+    <text x="136" y="363" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-size="16" font-weight="700" fill="#3a5266" text-anchor="middle">紫花 2 大蜜蜂・白花 2 小蜜蜂</text>
+  </g>
+
+  
+  <g transform="translate(344, 38)" filter="url(#softShadow)">
+    <rect width="272" height="394" rx="18" fill="url(#afternoonSky)" stroke="#e3a600" stroke-width="7" />
+    
+    <rect x="16" y="14" width="240" height="48" rx="14" fill="#fff8d6" stroke="#e3a600" stroke-width="3.5" />
+    
+    <g transform="translate(44, 38)">
+      <circle cx="0" cy="0" r="10.5" fill="#ffd026" stroke="#d48800" stroke-width="2.2" />
+      <g stroke="#d48800" stroke-width="2.5" stroke-linecap="round">
+        <line x1="0" y1="-14" x2="0" y2="-18" />
+        <line x1="0" y1="14" x2="0" y2="18" />
+        <line x1="-14" y1="0" x2="-18" y2="0" />
+        <line x1="14" y1="0" x2="18" y2="0" />
+        <line x1="-10" y1="-10" x2="-13" y2="-13" />
+        <line x1="10" y1="-10" x2="13" y2="-13" />
+        <line x1="-10" y1="10" x2="-13" y2="13" />
+        <line x1="10" y1="10" x2="13" y2="13" />
+      </g>
+    </g>
+    <text x="150" y="45" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-size="22" font-weight="800" fill="#7a4f00" text-anchor="middle">下午 (Afternoon)</text>
+
+    
+    <path d="M 4 300 Q 70 284 136 298 Q 204 282 268 300 L 268 376 Q 268 390 254 390 L 18 390 Q 4 390 4 376 Z" fill="#a8d97e" />
+
+    
+    <use href="#tallPurpleFlower" x="80" y="318" />
+    <use href="#whiteFlower" x="200" y="324" />
+
+    
+    <use href="#bigBee" transform="translate(48, 174) rotate(-8)" />
+    <use href="#bigBee" transform="translate(114, 154) scale(-1,1) rotate(-18)" />
+    <use href="#smallBee" transform="translate(226, 240) scale(-1,1) rotate(-12)" />
+    
+    <path d="M 155 128 Q 175 110 198 118" fill="none" stroke="#ff9f43" stroke-width="2.5" stroke-dasharray="5,5" stroke-linecap="round" />
+    <path d="M 134 222 Q 148 205 162 212" fill="none" stroke="#ff9f43" stroke-width="2.5" stroke-dasharray="5,5" stroke-linecap="round" />
+    
+    <use href="#orangeButterfly" transform="translate(212, 118) rotate(14)" />
+    <use href="#orangeButterfly" transform="translate(148, 214) scale(0.92) rotate(-14)" />
+
+    
+    <path d="M 244 82 L 247 90 L 255 93 L 247 96 L 244 104 L 241 96 L 233 93 L 241 90 Z" fill="#ffb703" />
+    <path d="M 32 98 L 34 104 L 40 106 L 34 108 L 32 114 L 30 108 L 24 106 L 30 104 Z" fill="#ff9f1c" />
+
+    
+    <g filter="url(#badgeShadow)">
+      <rect x="14" y="330" width="244" height="50" rx="25" fill="#ff7f24" stroke="#ffffff" stroke-width="3.5" />
+      <text x="136" y="362" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-size="18.5" font-weight="900" fill="#ffffff" text-anchor="middle">發現！只有下午有蝴蝶</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(642, 38)" filter="url(#softShadow)">
+    <rect width="272" height="394" rx="18" fill="url(#eveningSky)" stroke="#d99b72" stroke-width="4" />
+    
+    <rect x="16" y="14" width="240" height="48" rx="14" fill="#ffffff" stroke="#d99b72" stroke-width="3" />
+    
+    <g transform="translate(44, 43)">
+      <path d="M -14 3 A 14 14 0 0 1 14 3 Z" fill="#ff7b29" stroke="#c74e08" stroke-width="2.2" />
+      <line x1="-18" y1="3" x2="18" y2="3" stroke="#9e6240" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="-12" y1="8" x2="12" y2="8" stroke="#c78a68" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <text x="150" y="45" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-size="22" font-weight="800" fill="#6b3e26" text-anchor="middle">傍晚 (Evening)</text>
+
+    
+    <path d="M 4 300 Q 70 284 136 298 Q 204 282 268 300 L 268 376 Q 268 390 254 390 L 18 390 Q 4 390 4 376 Z" fill="#9bc27c" />
+
+    
+    <use href="#tallPurpleFlower" x="86" y="318" />
+    <use href="#whiteFlower" x="196" y="324" />
+
+    
+    <use href="#bigBee" transform="translate(116, 168) scale(-1,1) rotate(-12)" />
+    <use href="#smallBee" transform="translate(178, 236) rotate(-6)" />
+
+    
+    <rect x="20" y="336" width="232" height="42" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#d99b72" stroke-width="2.5" />
+    <text x="136" y="363" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-size="16" font-weight="700" fill="#6b3e26" text-anchor="middle">紫花 1 大蜜蜂・白花 1 小蜜蜂</text>
+  </g>
+
+  
+  <g transform="translate(480, 486)" filter="url(#softShadow)">
+    <rect x="-260" y="-24" width="520" height="48" rx="24" fill="#fff4cc" stroke="#e3a600" stroke-width="4" />
+    <text x="0" y="9" font-family="&#39;Noto Sans TC&#39;,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif" font-size="25" font-weight="900" fill="#5c3d00" text-anchor="middle">記錄＋分類 → 發現新事物！</text>
+  </g>
+</svg>

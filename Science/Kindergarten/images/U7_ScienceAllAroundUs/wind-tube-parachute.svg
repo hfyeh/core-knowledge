@@ -1,0 +1,613 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">生活中的科學：風速與降落傘高度</title>
+  <desc id="svg-desc">並排兩根透明風管，底部各有電風扇往上吹氣。左管慢風（Slow Wind）扇葉慢轉、藍色氣流少而緩慢，降落傘停在較低處；右管快風（Fast Wind）扇葉快轉、藍色氣流多而強勁，降落傘被推至接近頂端。</desc>
+
+  <style>
+    .text-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", "Apple LiGothic Medium", sans-serif;
+    }
+
+    @keyframes spinSlow {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinFast {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(540deg); }
+      50%  { transform: rotate(1080deg); }
+      75%  { transform: rotate(1620deg); }
+      100% { transform: rotate(2160deg); }
+    }
+
+    @keyframes driftSlow {
+      0%   { transform: translateY(0px); }
+      100% { transform: translateY(-140px); }
+    }
+
+    @keyframes driftFast {
+      0%   { transform: translateY(0px); }
+      100% { transform: translateY(-560px); }
+    }
+
+    @keyframes floatSlow {
+      0%   { transform: translate(0px, 0px) rotate(0deg); }
+      25%  { transform: translate(2px, -9px) rotate(1.8deg); }
+      50%  { transform: translate(-1px, 2px) rotate(-1.5deg); }
+      75%  { transform: translate(-2px, 7px) rotate(1.2deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    @keyframes floatFast {
+      0%   { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+      16%  { transform: translate(-4px, -9px) rotate(-4.5deg) scale(1.03, 0.98); }
+      33%  { transform: translate(3px, 5px) rotate(4deg) scale(0.99, 1.02); }
+      50%  { transform: translate(-3px, -10px) rotate(-4.8deg) scale(1.035, 0.975); }
+      67%  { transform: translate(4px, 4px) rotate(4.2deg) scale(0.99, 1.015); }
+      84%  { transform: translate(-2px, -8px) rotate(-3.5deg) scale(1.025, 0.985); }
+      100% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+    }
+
+    @keyframes exitWispFast {
+      0%   { transform: translateY(5px); opacity: 0.35; }
+      20%  { transform: translateY(-4px); opacity: 0.85; }
+      33%  { transform: translateY(-11px); opacity: 0.3; }
+      34%  { transform: translateY(6px); opacity: 0.35; }
+      54%  { transform: translateY(-4px); opacity: 0.85; }
+      66%  { transform: translateY(-11px); opacity: 0.3; }
+      67%  { transform: translateY(6px); opacity: 0.35; }
+      87%  { transform: translateY(-4px); opacity: 0.85; }
+      100% { transform: translateY(5px); opacity: 0.35; }
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.55; }
+    }
+
+    @keyframes motionBlurSpin {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 0.82; }
+    }
+
+    .fan-slow {
+      transform-origin: 0px 0px;
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .fan-fast {
+      transform-origin: 0px 0px;
+      animation: spinFast 6s linear infinite;
+    }
+
+    .airflow-slow {
+      animation: driftSlow 6s linear infinite;
+    }
+
+    .airflow-fast {
+      animation: driftFast 6s linear infinite;
+    }
+
+    .parachute-slow {
+      transform-origin: 0px 0px;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .parachute-fast {
+      transform-origin: 0px 0px;
+      animation: floatFast 6s ease-in-out infinite;
+    }
+
+    .exit-wisp {
+      animation: exitWispFast 6s linear infinite;
+    }
+
+    .led-fast-pulse {
+      animation: ledPulse 6s ease-in-out infinite;
+    }
+
+    .fast-ring-pulse {
+      animation: motionBlurSpin 6s ease-in-out infinite;
+    }
+  </style>
+
+  <defs>
+    
+    <linearGradient id="tube-glass-bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9e6f7" stop-opacity="0.58" />
+      <stop offset="22%" stop-color="#f7fcff" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#e3f3fc" stop-opacity="0.16" />
+      <stop offset="86%" stop-color="#d4ecfa" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#b8def5" stop-opacity="0.52" />
+    </linearGradient>
+
+    <linearGradient id="tube-gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.10" />
+    </linearGradient>
+
+    
+    <linearGradient id="chamber-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2d3b" />
+      <stop offset="50%" stop-color="#2e4356" />
+      <stop offset="100%" stop-color="#1f2e3c" />
+    </linearGradient>
+
+    
+    <linearGradient id="pedestal-yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe082" />
+      <stop offset="35%" stop-color="#ffd057" />
+      <stop offset="100%" stop-color="#f0b637" />
+    </linearGradient>
+
+    
+    <linearGradient id="collar-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ec4ec" />
+      <stop offset="100%" stop-color="#4e9ed1" />
+    </linearGradient>
+
+    
+    <linearGradient id="mask-left-grad" x1="0" y1="358" x2="0" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.74" />
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.54" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.24" />
+    </linearGradient>
+
+    <linearGradient id="mask-right-grad" x1="0" y1="358" x2="0" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.72" />
+    </linearGradient>
+
+    <mask id="mask-left-fade" maskUnits="userSpaceOnUse" x="150" y="95" width="190" height="270">
+      <rect x="150" y="95" width="190" height="270" fill="url(#mask-left-grad)" />
+    </mask>
+
+    <mask id="mask-right-fade" maskUnits="userSpaceOnUse" x="620" y="95" width="190" height="270">
+      <rect x="620" y="95" width="190" height="270" fill="url(#mask-right-grad)" />
+    </mask>
+
+    
+    <clipPath id="clip-left-tube">
+      <rect x="154" y="92" width="182" height="266" rx="8" />
+    </clipPath>
+
+    <clipPath id="clip-right-tube">
+      <rect x="624" y="92" width="182" height="266" rx="8" />
+    </clipPath>
+
+    <clipPath id="clip-left-chamber">
+      <rect x="159" y="365" width="172" height="44" rx="20" />
+    </clipPath>
+
+    <clipPath id="clip-right-chamber">
+      <rect x="629" y="365" width="172" height="44" rx="20" />
+    </clipPath>
+
+    
+    <clipPath id="para-dome-clip">
+      <path d="M -48 38 A 48 40 0 0 1 48 38 Q 36 30 24 38 Q 12 30 0 38 Q -12 30 -24 38 Q -36 30 -48 38 Z" />
+    </clipPath>
+
+    
+    <g id="air-slow-tile" fill="none" stroke="#2f7fc1" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+      <path d="M 38 118 C 31 102, 45 84, 38 64" />
+      <path d="M 31 72 L 38 61 L 45 72" />
+
+      <path d="M 90 74 C 97 58, 83 40, 90 24" />
+      <path d="M 83 32 L 90 21 L 97 32" />
+
+      <path d="M 142 130 C 135 114, 149 98, 142 80" />
+      <path d="M 135 88 L 142 77 L 149 88" />
+    </g>
+
+    
+    <g id="air-fast-tile" fill="none" stroke="#2f7fc1" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">
+      <path d="M 22 126 C 17 100, 27 72, 22 44" />
+      <path d="M 15 52 L 22 40 L 29 52" />
+
+      <path d="M 50 96 C 55 70, 45 42, 50 14" />
+      <path d="M 43 22 L 50 10 L 57 22" />
+
+      <path d="M 78 134 C 73 108, 83 80, 78 52" />
+      <path d="M 71 60 L 78 48 L 85 60" />
+
+      <path d="M 106 106 C 111 78, 101 50, 106 20" />
+      <path d="M 99 28 L 106 16 L 113 28" />
+
+      <path d="M 134 128 C 129 102, 139 74, 134 46" />
+      <path d="M 127 54 L 134 42 L 141 54" />
+
+      <path d="M 160 100 C 165 74, 155 46, 160 18" />
+      <path d="M 153 26 L 160 14 L 167 26" />
+    </g>
+
+    
+    <path id="fan-blade" d="M -8 -6 C -17 -24, -22 -50, -10 -63 C -2 -68, 11 -66, 15 -56 C 19 -42, 15 -22, 8 -6 Z" />
+
+    
+    <g id="parachute-art">
+      
+      <path d="M -48 38 A 48 40 0 0 1 48 38 Q 36 30 24 38 Q 12 30 0 38 Q -12 30 -24 38 Q -36 30 -48 38 Z" fill="#ffffff" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" opacity="0.9" />
+
+      
+      <ellipse cx="0" cy="36" rx="45" ry="9" fill="#5e493e" opacity="0.22" />
+
+      
+      <g fill="none" stroke="#3b2f2f" stroke-width="2.3" stroke-linecap="round">
+        <line x1="-44" y1="36" x2="-5" y2="68" />
+        <line x1="-22" y1="36" x2="-2" y2="68" />
+        <line x1="22" y1="36" x2="2" y2="68" />
+        <line x1="44" y1="36" x2="5" y2="68" />
+      </g>
+
+      
+      <circle cx="0" cy="78" r="12.5" fill="#ffffff" opacity="0.88" />
+      <rect x="-6" y="64.5" width="12" height="6" rx="3" fill="#ff9f43" stroke="#3b2f2f" stroke-width="2.2" />
+      <circle cx="0" cy="79" r="10.5" fill="#ffe082" stroke="#3b2f2f" stroke-width="2.8" />
+      <circle cx="-3.6" cy="77.5" r="1.5" fill="#3b2f2f" />
+      <circle cx="3.6" cy="77.5" r="1.5" fill="#3b2f2f" />
+      <circle cx="-6" cy="80.5" r="2" fill="#ff8fab" opacity="0.65" />
+      <circle cx="6" cy="80.5" r="2" fill="#ff8fab" opacity="0.65" />
+      <path d="M -3.2 81.8 Q 0 84.8 3.2 81.8" fill="none" stroke="#3b2f2f" stroke-width="2" stroke-linecap="round" />
+
+      
+      <g clip-path="url(#para-dome-clip)">
+        <path d="M -52 -8 L 0 -8 L 0 -2 C -14 8, -24 22, -24 44 L -52 44 Z" fill="#ff6b6b" />
+        <path d="M 0 -2 L 0 44 L -24 44 C -24 22, -14 8, 0 -2 Z" fill="#ffd166" />
+        <path d="M 0 -2 C 14 8, 24 22, 24 44 L 0 44 Z" fill="#4ecdc4" />
+        <path d="M 0 -8 L 52 -8 L 52 44 L 24 44 C 24 22, 14 8, 0 -2 Z" fill="#ff9f43" />
+        
+        <g fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round">
+          <path d="M 0 -2 C -14 8, -24 22, -24 40" />
+          <line x1="0" y1="-2" x2="0" y2="40" />
+          <path d="M 0 -2 C 14 8, 24 22, 24 40" />
+        </g>
+        
+        <path d="M -32 22 Q -25 7 -11 3" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round" opacity="0.62" />
+      </g>
+
+      
+      <path d="M -48 38 A 48 40 0 0 1 48 38 Q 36 30 24 38 Q 12 30 0 38 Q -12 30 -24 38 Q -36 30 -48 38 Z" fill="none" stroke="#3b2f2f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+
+      
+      <circle cx="0" cy="-2" r="4.8" fill="#fff7dc" stroke="#3b2f2f" stroke-width="2.5" />
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="960" height="520" fill="#fbf5e8" />
+
+  
+  <g fill="#f0e2c3" opacity="0.7">
+    <circle cx="54" cy="96" r="14" />
+    <circle cx="78" cy="128" r="7" />
+    <circle cx="48" cy="390" r="11" />
+    <circle cx="902" cy="112" r="15" />
+    <circle cx="878" cy="146" r="6" />
+    <circle cx="908" cy="382" r="12" />
+  </g>
+  
+  <g fill="#ffd166" stroke="#e0a938" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M 60 220 L 63 229 L 72 232 L 63 235 L 60 244 L 57 235 L 48 232 L 57 229 Z" />
+    <path d="M 904 236 L 907 244 L 915 247 L 907 250 L 904 258 L 901 250 L 893 247 L 901 244 Z" />
+  </g>
+
+  
+  <rect x="0" y="466" width="960" height="54" fill="#efe0c2" />
+  <line x1="0" y1="466" x2="960" y2="466" stroke="#cbb389" stroke-width="3.5" />
+
+  
+  <ellipse cx="245" cy="469" rx="120" ry="7" fill="#d3bd94" />
+  <ellipse cx="715" cy="469" rx="120" ry="7" fill="#d3bd94" />
+
+  
+  <g>
+    
+    <rect x="122" y="14" width="246" height="44" rx="22" fill="#e8f4fc" stroke="#2f7fc1" stroke-width="3.5" />
+    <text x="245" y="43" class="text-main" font-size="20" font-weight="700" fill="#1c4f7c" text-anchor="middle">慢風（Slow Wind）</text>
+
+    
+    <rect x="592" y="14" width="246" height="44" rx="22" fill="#2f7fc1" stroke="#1b4d78" stroke-width="3.5" />
+    <text x="715" y="43" class="text-main" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">快風（Fast Wind）</text>
+  </g>
+
+  
+  <g fill="none" stroke="#2f7fc1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.62">
+    <g class="exit-wisp">
+      <path d="M 664 88 C 659 80, 668 72, 664 65" />
+      <path d="M 659 71 L 664 64 L 669 71" />
+
+      <path d="M 715 86 C 721 77, 710 69, 715 62" />
+      <path d="M 710 68 L 715 61 L 720 68" />
+
+      <path d="M 766 88 C 771 80, 762 72, 766 65" />
+      <path d="M 761 71 L 766 64 L 771 71" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="left-tube-assembly">
+    
+    <rect x="150" y="90" width="190" height="268" fill="url(#tube-glass-bg)" />
+
+    
+    <path d="M 150 90 A 95 12 0 0 1 340 90" fill="#dff0fb" stroke="#3b2f2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <g clip-path="url(#clip-left-tube)">
+      <g mask="url(#mask-left-fade)">
+        <g class="airflow-slow">
+          <use href="#air-slow-tile" x="155" y="80" />
+          <use href="#air-slow-tile" x="155" y="220" />
+          <use href="#air-slow-tile" x="155" y="360" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(245, 246)">
+      <g class="parachute-slow">
+        <use href="#parachute-art" />
+      </g>
+    </g>
+
+    
+    <rect x="164" y="102" width="18" height="248" rx="9" fill="url(#tube-gloss)" />
+    <rect x="188" y="106" width="6" height="240" rx="3" fill="#ffffff" opacity="0.46" />
+    <rect x="320" y="106" width="8" height="240" rx="4" fill="#ffffff" opacity="0.34" />
+
+    
+    <line x1="150" y1="90" x2="150" y2="358" stroke="#3b2f2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="340" y1="90" x2="340" y2="358" stroke="#3b2f2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 150 90 A 95 12 0 0 0 340 90" fill="none" stroke="#3b2f2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <g stroke="#8e9fa9" stroke-width="2.5" stroke-linecap="round">
+      <line x1="136" y1="122" x2="148" y2="122" />
+      <line x1="140" y1="174" x2="148" y2="174" />
+      <line x1="136" y1="226" x2="148" y2="226" />
+      <line x1="140" y1="278" x2="148" y2="278" />
+      <line x1="136" y1="330" x2="148" y2="330" />
+    </g>
+    <g class="text-main" font-size="14" font-weight="700" fill="#6f7e87" text-anchor="end">
+      <text x="129" y="127">高</text>
+      <text x="129" y="231">中</text>
+      <text x="129" y="335">低</text>
+    </g>
+
+    
+    <path d="M 146 355 L 344 355 L 354 416 L 136 416 Z" fill="url(#collar-blue)" stroke="#3b2f2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <ellipse cx="245" cy="355" rx="95" ry="10" fill="#d9edf9" stroke="#3b2f2f" stroke-width="3" />
+    <g fill="none" stroke="#7d95a6" stroke-width="1.6" opacity="0.72">
+      <ellipse cx="245" cy="355" rx="68" ry="6.8" />
+      <ellipse cx="245" cy="355" rx="38" ry="3.8" />
+      <line x1="154" y1="355" x2="336" y2="355" />
+      <line x1="190" y1="348" x2="300" y2="362" />
+      <line x1="190" y1="362" x2="300" y2="348" />
+    </g>
+
+    
+    <rect x="159" y="365" width="172" height="44" rx="20" fill="url(#chamber-dark)" stroke="#3b2f2f" stroke-width="3" />
+    <g clip-path="url(#clip-left-chamber)">
+      
+      <ellipse cx="245" cy="387" rx="68" ry="17" fill="none" stroke="#5b819f" stroke-width="1.8" stroke-dasharray="10 10" opacity="0.35" />
+
+      
+      <g transform="translate(245, 387) scale(1, 0.26)">
+        <g class="fan-slow" fill="#ffd057" stroke="#3b2f2f" stroke-width="2.6" stroke-linejoin="round">
+          <use href="#fan-blade" transform="rotate(0)" vector-effect="non-scaling-stroke" />
+          <use href="#fan-blade" transform="rotate(90)" vector-effect="non-scaling-stroke" />
+          <use href="#fan-blade" transform="rotate(180)" vector-effect="non-scaling-stroke" />
+          <use href="#fan-blade" transform="rotate(270)" vector-effect="non-scaling-stroke" />
+        </g>
+      </g>
+
+      
+      <ellipse cx="245" cy="386" rx="14" ry="8" fill="#465869" stroke="#3b2f2f" stroke-width="2.5" />
+      <ellipse cx="241" cy="383" rx="4.5" ry="2.2" fill="#89a1b5" opacity="0.7" />
+
+      
+      <path d="M 168 371 Q 245 364 322 371" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.28" />
+    </g>
+
+    
+    <rect x="150" y="460" width="28" height="9" rx="4.5" fill="#465869" stroke="#3b2f2f" stroke-width="2.5" />
+    <rect x="312" y="460" width="28" height="9" rx="4.5" fill="#465869" stroke="#3b2f2f" stroke-width="2.5" />
+
+    
+    <rect x="133" y="414" width="224" height="50" rx="16" fill="url(#pedestal-yellow)" stroke="#3b2f2f" stroke-width="3.5" />
+    
+    <line x1="152" y1="421" x2="338" y2="421" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+
+    
+    <g fill="#5c4928" opacity="0.65">
+      <rect x="148" y="431" width="26" height="6" rx="3" />
+      <rect x="148" y="443" width="26" height="6" rx="3" />
+      <rect x="316" y="431" width="26" height="6" rx="3" />
+      <rect x="316" y="443" width="26" height="6" rx="3" />
+    </g>
+
+    
+    <rect x="186" y="423" width="118" height="32" rx="10" fill="#ffffff" stroke="#3b2f2f" stroke-width="2.5" />
+    
+    <circle cx="210" cy="439" r="10.5" fill="#e8f4fc" stroke="#3b2f2f" stroke-width="2.4" />
+    <line x1="210" y1="439" x2="203" y2="432" stroke="#2f7fc1" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="210" cy="439" r="2.2" fill="#3b2f2f" />
+    <text x="234" y="445" class="text-main" font-size="16" font-weight="700" fill="#2f7fc1" text-anchor="middle">慢</text>
+    
+    <circle cx="258" cy="439" r="5" fill="#2f7fc1" stroke="#1c4f7c" stroke-width="1.6" />
+    <circle cx="274" cy="439" r="5" fill="#dde6ee" stroke="#9aaab7" stroke-width="1.4" />
+    <circle cx="290" cy="439" r="5" fill="#dde6ee" stroke="#9aaab7" stroke-width="1.4" />
+  </g>
+
+  
+  
+  
+  <g id="right-tube-assembly">
+    
+    <rect x="620" y="90" width="190" height="268" fill="url(#tube-glass-bg)" />
+
+    
+    <path d="M 620 90 A 95 12 0 0 1 810 90" fill="#dff0fb" stroke="#3b2f2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <g clip-path="url(#clip-right-tube)">
+      <g mask="url(#mask-right-fade)">
+        <g class="airflow-fast">
+          <use href="#air-fast-tile" x="625" y="80" />
+          <use href="#air-fast-tile" x="625" y="220" />
+          <use href="#air-fast-tile" x="625" y="360" />
+          <use href="#air-fast-tile" x="625" y="500" />
+          <use href="#air-fast-tile" x="625" y="640" />
+          <use href="#air-fast-tile" x="625" y="780" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g transform="translate(715, 114)">
+      <g class="parachute-fast">
+        <use href="#parachute-art" />
+      </g>
+    </g>
+
+    
+    <rect x="634" y="102" width="18" height="248" rx="9" fill="url(#tube-gloss)" />
+    <rect x="658" y="106" width="6" height="240" rx="3" fill="#ffffff" opacity="0.46" />
+    <rect x="790" y="106" width="8" height="240" rx="4" fill="#ffffff" opacity="0.34" />
+
+    
+    <line x1="620" y1="90" x2="620" y2="358" stroke="#3b2f2f" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="810" y1="90" x2="810" y2="358" stroke="#3b2f2f" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 620 90 A 95 12 0 0 0 810 90" fill="none" stroke="#3b2f2f" stroke-width="3.5" stroke-linecap="round" />
+
+    
+    <g stroke="#8e9fa9" stroke-width="2.5" stroke-linecap="round">
+      <line x1="812" y1="122" x2="824" y2="122" />
+      <line x1="812" y1="174" x2="820" y2="174" />
+      <line x1="812" y1="226" x2="824" y2="226" />
+      <line x1="812" y1="278" x2="820" y2="278" />
+      <line x1="812" y1="330" x2="824" y2="330" />
+    </g>
+    <g class="text-main" font-size="14" font-weight="700" fill="#6f7e87" text-anchor="start">
+      <text x="831" y="127">高</text>
+      <text x="831" y="231">中</text>
+      <text x="831" y="335">低</text>
+    </g>
+
+    
+    <path d="M 616 355 L 814 355 L 824 416 L 606 416 Z" fill="url(#collar-blue)" stroke="#3b2f2f" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <ellipse cx="715" cy="355" rx="95" ry="10" fill="#d9edf9" stroke="#3b2f2f" stroke-width="3" />
+    <g fill="none" stroke="#7d95a6" stroke-width="1.6" opacity="0.72">
+      <ellipse cx="715" cy="355" rx="68" ry="6.8" />
+      <ellipse cx="715" cy="355" rx="38" ry="3.8" />
+      <line x1="624" y1="355" x2="806" y2="355" />
+      <line x1="660" y1="348" x2="770" y2="362" />
+      <line x1="660" y1="362" x2="770" y2="348" />
+    </g>
+
+    
+    <rect x="629" y="365" width="172" height="44" rx="20" fill="url(#chamber-dark)" stroke="#3b2f2f" stroke-width="3" />
+    <g clip-path="url(#clip-right-chamber)">
+      
+      <g class="fast-ring-pulse" fill="none" stroke="#7cc7f7" stroke-linecap="round">
+        <path d="M 652 380 A 68 17 0 0 1 704 371" stroke-width="3" opacity="0.75" />
+        <path d="M 730 371 A 68 17 0 0 1 780 381" stroke-width="2.6" opacity="0.65" />
+        <path d="M 776 394 A 68 17 0 0 1 726 403" stroke-width="3" opacity="0.75" />
+        <path d="M 698 403 A 68 17 0 0 1 650 393" stroke-width="2.6" opacity="0.65" />
+      </g>
+
+      
+      <g transform="translate(715, 387) scale(1, 0.26)">
+        <g class="fan-fast" fill="#ffd057" stroke="#3b2f2f" stroke-width="2.6" stroke-linejoin="round">
+          <use href="#fan-blade" transform="rotate(20)" vector-effect="non-scaling-stroke" />
+          <use href="#fan-blade" transform="rotate(110)" vector-effect="non-scaling-stroke" />
+          <use href="#fan-blade" transform="rotate(200)" vector-effect="non-scaling-stroke" />
+          <use href="#fan-blade" transform="rotate(290)" vector-effect="non-scaling-stroke" />
+        </g>
+      </g>
+
+      
+      <ellipse cx="715" cy="386" rx="14" ry="8" fill="#465869" stroke="#3b2f2f" stroke-width="2.5" />
+      <ellipse cx="711" cy="383" rx="4.5" ry="2.2" fill="#89a1b5" opacity="0.7" />
+
+      
+      <path d="M 638 371 Q 715 364 792 371" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.28" />
+    </g>
+
+    
+    <rect x="620" y="460" width="28" height="9" rx="4.5" fill="#465869" stroke="#3b2f2f" stroke-width="2.5" />
+    <rect x="782" y="460" width="28" height="9" rx="4.5" fill="#465869" stroke="#3b2f2f" stroke-width="2.5" />
+
+    
+    <rect x="603" y="414" width="224" height="50" rx="16" fill="url(#pedestal-yellow)" stroke="#3b2f2f" stroke-width="3.5" />
+    
+    <line x1="622" y1="421" x2="808" y2="421" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+
+    
+    <g fill="#5c4928" opacity="0.65">
+      <rect x="618" y="431" width="26" height="6" rx="3" />
+      <rect x="618" y="443" width="26" height="6" rx="3" />
+      <rect x="786" y="431" width="26" height="6" rx="3" />
+      <rect x="786" y="443" width="26" height="6" rx="3" />
+    </g>
+
+    
+    <rect x="656" y="423" width="118" height="32" rx="10" fill="#ffffff" stroke="#3b2f2f" stroke-width="2.5" />
+    
+    <circle cx="680" cy="439" r="10.5" fill="#d9eeff" stroke="#3b2f2f" stroke-width="2.4" />
+    <line x1="680" y1="439" x2="687" y2="432" stroke="#1c4f7c" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="680" cy="439" r="2.2" fill="#3b2f2f" />
+    <text x="704" y="445" class="text-main" font-size="16" font-weight="700" fill="#1c4f7c" text-anchor="middle">快</text>
+    
+    <g class="led-fast-pulse">
+      <circle cx="728" cy="439" r="5" fill="#2f7fc1" stroke="#1c4f7c" stroke-width="1.6" />
+      <circle cx="744" cy="439" r="5" fill="#2f7fc1" stroke="#1c4f7c" stroke-width="1.6" />
+      <circle cx="760" cy="439" r="5" fill="#2f7fc1" stroke="#1c4f7c" stroke-width="1.6" />
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="comparison-callouts">
+    
+    <line x1="582" y1="134" x2="616" y2="134" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+    <circle cx="617" cy="134" r="5" fill="#2f7fc1" />
+
+    
+    <rect x="380" y="114" width="200" height="44" rx="22" fill="#1b4d78" opacity="0.16" />
+    <rect x="380" y="112" width="200" height="44" rx="22" fill="#2f7fc1" stroke="#1b4d78" stroke-width="3.5" />
+    <text x="480" y="142" class="text-main" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">風快 → 飛得高</text>
+
+    
+    <line x1="480" y1="238" x2="480" y2="168" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+    <path d="M 472 175 L 480 163 L 488 175" fill="none" stroke="#2f7fc1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <rect x="442" y="188" width="76" height="26" rx="13" fill="#ffffff" stroke="#2f7fc1" stroke-width="2.5" />
+    <text x="480" y="206" class="text-main" font-size="14" font-weight="700" fill="#1c4f7c" text-anchor="middle">比一比</text>
+
+    
+    <line x1="378" y1="266" x2="344" y2="266" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+    <circle cx="343" cy="266" r="5" fill="#2f7fc1" />
+
+    
+    <rect x="380" y="246" width="200" height="44" rx="22" fill="#1b4d78" opacity="0.12" />
+    <rect x="380" y="244" width="200" height="44" rx="22" fill="#e8f4fc" stroke="#2f7fc1" stroke-width="3.5" />
+    <text x="480" y="274" class="text-main" font-size="21" font-weight="700" fill="#1c4f7c" text-anchor="middle">風慢 → 飛得低</text>
+  </g>
+
+  
+  <g>
+    <rect x="180" y="476" width="600" height="36" rx="18" fill="#fbf5e8" stroke="#cbb389" stroke-width="2.5" />
+    <text x="480" y="501" class="text-main" font-size="19" font-weight="700" fill="#3b2f2f" text-anchor="middle">風扇吹出的風越快，降落傘飛得越高；風越慢，飛得越低。</text>
+  </g>
+</svg>

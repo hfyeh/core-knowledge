@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <style>
+    .font-zh {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 800;
+    }
+    .font-en {
+      font-family: "Rounded Mplus 1c", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+      font-weight: 700;
+    }
+
+    /* 8 秒週期：春 0-2s -&gt; 夏 2-4s -&gt; 秋 4-6s -&gt; 冬 6-8s */
+    .card-spring {
+      transform-origin: 480px 92px;
+      animation: pulse-spring 8s ease-in-out infinite;
+    }
+    .card-summer {
+      transform-origin: 730px 270px;
+      animation: pulse-summer 8s ease-in-out infinite;
+    }
+    .card-autumn {
+      transform-origin: 480px 448px;
+      animation: pulse-autumn 8s ease-in-out infinite;
+    }
+    .card-winter {
+      transform-origin: 230px 270px;
+      animation: pulse-winter 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse-spring {
+      0%   { transform: scale(1); filter: brightness(1); }
+      10%  { transform: scale(1.08); filter: brightness(1.04); }
+      22%  { transform: scale(1.05); filter: brightness(1.02); }
+      28%  { transform: scale(1); filter: brightness(1); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    @keyframes pulse-summer {
+      0%, 22% { transform: scale(1); filter: brightness(1); }
+      35%     { transform: scale(1.08); filter: brightness(1.04); }
+      47%     { transform: scale(1.05); filter: brightness(1.02); }
+      53%     { transform: scale(1); filter: brightness(1); }
+      100%    { transform: scale(1); filter: brightness(1); }
+    }
+    @keyframes pulse-autumn {
+      0%, 47% { transform: scale(1); filter: brightness(1); }
+      60%     { transform: scale(1.08); filter: brightness(1.04); }
+      72%     { transform: scale(1.05); filter: brightness(1.02); }
+      78%     { transform: scale(1); filter: brightness(1); }
+      100%    { transform: scale(1); filter: brightness(1); }
+    }
+    @keyframes pulse-winter {
+      0%, 72% { transform: scale(1); filter: brightness(1); }
+      85%     { transform: scale(1.08); filter: brightness(1.04); }
+      95%     { transform: scale(1.05); filter: brightness(1.02); }
+      100%    { transform: scale(1); filter: brightness(1); }
+    }
+
+    /* 四季高亮外框呼吸燈 */
+    .glow-spring { animation: glow-spring 8s ease-in-out infinite; }
+    .glow-summer { animation: glow-summer 8s ease-in-out infinite; }
+    .glow-autumn { animation: glow-autumn 8s ease-in-out infinite; }
+    .glow-winter { animation: glow-winter 8s ease-in-out infinite; }
+
+    @keyframes glow-spring {
+      0%, 27%, 100% { opacity: 0; }
+      8%, 20% { opacity: 1; }
+    }
+    @keyframes glow-summer {
+      0%, 24%, 52%, 100% { opacity: 0; }
+      33%, 45% { opacity: 1; }
+    }
+    @keyframes glow-autumn {
+      0%, 49%, 77%, 100% { opacity: 0; }
+      58%, 70% { opacity: 1; }
+    }
+    @keyframes glow-winter {
+      0%, 74% { opacity: 0; }
+      83%, 96% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 裝飾微動態 */
+    .butterfly-flutter {
+      transform-origin: 540px 66px;
+      animation: flutter 1.6s ease-in-out infinite;
+    }
+    @keyframes flutter {
+      0%, 100% { transform: scaleX(1) translateY(0px); }
+      50% { transform: scaleX(0.75) translateY(-3px); }
+    }
+
+    .sun-spin {
+      transform-origin: 678px 258px;
+      animation: spin-slow 16s linear infinite;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .leaf-fall-1 {
+      animation: leaf-drift-1 4s ease-in-out infinite;
+    }
+    .leaf-fall-2 {
+      animation: leaf-drift-2 4.5s ease-in-out infinite;
+    }
+    @keyframes leaf-drift-1 {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(5px, 6px) rotate(18deg); }
+    }
+    @keyframes leaf-drift-2 {
+      0%, 100% { transform: translate(0px, 0px) rotate(-10deg); }
+      50% { transform: translate(-6px, 5px) rotate(12deg); }
+    }
+
+    .snow-twinkle {
+      transform-origin: 184px 248px;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(30deg) scale(1.1); }
+    }
+
+    .orbit-dot {
+      filter: drop-shadow(0px 0px 6px #ffd43b);
+    }
+  </style>
+
+  <defs>
+    
+    <filter id="sticker-shadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5d4c36" flood-opacity="0.16" />
+    </filter>
+    <filter id="center-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#5d4c36" flood-opacity="0.14" />
+    </filter>
+    <radialGradient id="gold-orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8c4" />
+      <stop offset="45%" stop-color="#ffd43b" />
+      <stop offset="100%" stop-color="#f08c00" />
+    </radialGradient>
+    
+    <path id="cycle-orbit" d="M 480,92 A 250,178 0 0,1 730,270 A 250,178 0 0,1 480,448 A 250,178 0 0,1 230,270 A 250,178 0 0,1 480,92 Z" fill="none" />
+  </defs>
+
+  
+  <rect x="0" y="0" width="960" height="540" fill="#fbf5e8" />
+
+  
+  <g opacity="0.45">
+    <circle cx="82" cy="84" r="8" fill="#f7a8b8" />
+    <circle cx="112" cy="60" r="5" fill="#9ed8a4" />
+    <circle cx="878" cy="90" r="9" fill="#ffe066" />
+    <circle cx="842" cy="62" r="5" fill="#a5d8ff" />
+    <circle cx="94" cy="456" r="9" fill="#a5d8ff" />
+    <circle cx="132" cy="482" r="6" fill="#ffc078" />
+    <circle cx="868" cy="452" r="8" fill="#ffa94d" />
+    <circle cx="836" cy="480" r="5" fill="#9ed8a4" />
+  </g>
+
+  
+  <ellipse cx="480" cy="270" rx="250" ry="178" fill="none" stroke="#e4d6be" stroke-width="14" stroke-dasharray="16 14" stroke-linecap="round" />
+
+  
+  
+  <g id="arrow-spring-summer">
+    <path d="M 608,108 Q 686,136 718,196" fill="none" stroke="#6cc47a" stroke-width="10" stroke-linecap="round" />
+    <path d="M 698,188 L 722,204 L 724,175 Z" fill="#6cc47a" stroke="#6cc47a" stroke-width="4" stroke-linejoin="round" />
+  </g>
+  
+  <g id="arrow-summer-autumn">
+    <path d="M 718,344 Q 686,404 608,432" fill="none" stroke="#e3a600" stroke-width="10" stroke-linecap="round" />
+    <path d="M 616,412 L 598,436 L 626,440 Z" fill="#e3a600" stroke="#e3a600" stroke-width="4" stroke-linejoin="round" />
+  </g>
+  
+  <g id="arrow-autumn-winter">
+    <path d="M 352,432 Q 274,404 242,344" fill="none" stroke="#e0603a" stroke-width="10" stroke-linecap="round" />
+    <path d="M 262,352 L 238,336 L 236,365 Z" fill="#e0603a" stroke="#e0603a" stroke-width="4" stroke-linejoin="round" />
+  </g>
+  
+  <g id="arrow-winter-spring">
+    <path d="M 242,196 Q 274,136 352,108" fill="none" stroke="#2f7fc1" stroke-width="10" stroke-linecap="round" />
+    <path d="M 344,128 L 362,104 L 334,100 Z" fill="#2f7fc1" stroke="#2f7fc1" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  
+  <g filter="url(#center-shadow)">
+    <circle cx="480" cy="270" r="88" fill="#ffffff" stroke="#e89a2d" stroke-width="7" />
+    <circle cx="480" cy="270" r="76" fill="#fff9ea" stroke="#f6d58e" stroke-width="3" stroke-dasharray="8 6" />
+  </g>
+  <text x="480" y="264" text-anchor="middle" font-size="30" fill="#4a3928" class="font-zh">四季規律</text>
+  <rect x="424" y="278" width="112" height="32" rx="16" fill="#ffe8b0" stroke="#e89a2d" stroke-width="2.5" />
+  <text x="480" y="301" text-anchor="middle" font-size="18" fill="#a65200" class="font-zh">不斷重複！</text>
+
+  
+  <g class="card-spring">
+    
+    <rect class="glow-spring" x="357" y="21" width="246" height="142" rx="34" fill="none" stroke="#64c474" stroke-width="8" />
+    
+    <g filter="url(#sticker-shadow)">
+      <rect x="364" y="28" width="232" height="128" rx="28" fill="#eefae9" stroke="#4da85c" stroke-width="6" />
+      <rect x="372" y="36" width="216" height="112" rx="22" fill="none" stroke="#b9e6b8" stroke-width="2.5" />
+    </g>
+
+    
+    <g transform="translate(414, 72)">
+      
+      <path d="M -22,26 Q 0,10 22,26 Z" fill="#a87c52" stroke="#7a5433" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 0,18 Q -2,2 0,-6" fill="none" stroke="#4da85c" stroke-width="5" stroke-linecap="round" />
+      
+      <path d="M 0,2 C -14,2 -22,-8 -16,-16 C -8,-20 0,-10 0,2 Z" fill="#82d977" stroke="#3c8a49" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M 0,-4 C 12,-4 22,-14 14,-22 C 6,-26 0,-16 0,-4 Z" fill="#9ae88b" stroke="#3c8a49" stroke-width="3" stroke-linejoin="round" />
+    </g>
+
+    
+    <g transform="translate(480, 74)">
+      <circle cx="0" cy="-12" r="9" fill="#ff8fab" stroke="#d9537b" stroke-width="2.5" />
+      <circle cx="11" cy="-4" r="9" fill="#ff8fab" stroke="#d9537b" stroke-width="2.5" />
+      <circle cx="7" cy="10" r="9" fill="#ff8fab" stroke="#d9537b" stroke-width="2.5" />
+      <circle cx="-7" cy="10" r="9" fill="#ff8fab" stroke="#d9537b" stroke-width="2.5" />
+      <circle cx="-11" cy="-4" r="9" fill="#ff8fab" stroke="#d9537b" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="8" fill="#ffd43b" stroke="#d99a00" stroke-width="2.5" />
+    </g>
+
+    
+    <g class="butterfly-flutter">
+      <ellipse cx="530" cy="60" rx="11" ry="8" transform="rotate(-25 530 60)" fill="#ffb3c6" stroke="#d9537b" stroke-width="2.5" />
+      <ellipse cx="532" cy="72" rx="8" ry="6" transform="rotate(20 532 72)" fill="#ffe066" stroke="#d99a00" stroke-width="2.5" />
+      <ellipse cx="550" cy="60" rx="11" ry="8" transform="rotate(25 550 60)" fill="#ffb3c6" stroke="#d9537b" stroke-width="2.5" />
+      <ellipse cx="548" cy="72" rx="8" ry="6" transform="rotate(-20 548 72)" fill="#ffe066" stroke="#d99a00" stroke-width="2.5" />
+      <rect x="537" y="54" width="6" height="22" rx="3" fill="#5c4033" />
+    </g>
+
+    
+    <text x="480" y="128" text-anchor="middle" font-size="25" fill="#2d6e39" class="font-zh">春天<tspan font-size="18" fill="#4da85c" class="font-en"> (Spring)</tspan></text>
+  </g>
+
+  
+  <g class="card-summer">
+    <rect class="glow-summer" x="607" y="199" width="246" height="142" rx="34" fill="none" stroke="#e3a600" stroke-width="8" />
+    <g filter="url(#sticker-shadow)">
+      <rect x="614" y="206" width="232" height="128" rx="28" fill="#fff9db" stroke="#e3a600" stroke-width="6" />
+      <rect x="622" y="214" width="216" height="112" rx="22" fill="none" stroke="#ffe58f" stroke-width="2.5" />
+    </g>
+
+    
+    <g class="sun-spin">
+      <line x1="678" y1="226" x2="678" y2="236" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="678" y1="280" x2="678" y2="290" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="646" y1="258" x2="656" y2="258" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="700" y1="258" x2="710" y2="258" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="655" y1="235" x2="662" y2="242" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="694" y1="274" x2="701" y2="281" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="701" y1="235" x2="694" y2="242" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="662" y1="274" x2="655" y2="281" stroke="#e3a600" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+    <circle cx="678" cy="258" r="19" fill="#ffe033" stroke="#e3a600" stroke-width="4" />
+    
+    <circle cx="672" cy="255" r="2.2" fill="#8f5f00" />
+    <circle cx="684" cy="255" r="2.2" fill="#8f5f00" />
+    <path d="M 672,262 Q 678,267 684,262" fill="none" stroke="#8f5f00" stroke-width="2.2" stroke-linecap="round" />
+
+    
+    <g transform="translate(768, 256)">
+      <rect x="-8" y="8" width="16" height="24" rx="4" fill="#9c6644" stroke="#6f4518" stroke-width="3" />
+      <circle cx="0" cy="-10" r="18" fill="#51cf66" stroke="#2b8a3e" stroke-width="3" />
+      <circle cx="-16" cy="2" r="14" fill="#40c057" stroke="#2b8a3e" stroke-width="3" />
+      <circle cx="16" cy="2" r="14" fill="#40c057" stroke="#2b8a3e" stroke-width="3" />
+      <circle cx="-8" cy="-4" r="13" fill="#69db7c" />
+      <circle cx="8" cy="-2" r="11" fill="#69db7c" />
+    </g>
+
+    
+    <text x="730" y="306" text-anchor="middle" font-size="25" fill="#9c6500" class="font-zh">夏天<tspan font-size="18" fill="#d49600" class="font-en"> (Summer)</tspan></text>
+  </g>
+
+  
+  <g class="card-autumn">
+    <rect class="glow-autumn" x="357" y="377" width="246" height="142" rx="34" fill="none" stroke="#e0603a" stroke-width="8" />
+    <g filter="url(#sticker-shadow)">
+      <rect x="364" y="384" width="232" height="128" rx="28" fill="#fff0e6" stroke="#e0603a" stroke-width="6" />
+      <rect x="372" y="392" width="216" height="112" rx="22" fill="none" stroke="#ffc9b5" stroke-width="2.5" />
+    </g>
+
+    
+    <g transform="translate(480, 428)">
+      <path d="M 0,-26 L 6,-12 L 20,-16 L 13,-4 L 24,4 L 10,8 L 12,18 L 2,13 L 2,25 L -2,25 L -2,13 L -12,18 L -10,8 L -24,4 L -13,-4 L -20,-16 L -6,-12 Z" fill="#e0603a" stroke="#a63616" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 0,-16 L 0,14 M 0,-2 L 10,-8 M 0,-2 L -10,-8" stroke="#ffd8a8" stroke-width="2" stroke-linecap="round" fill="none" />
+    </g>
+
+    
+    <g class="leaf-fall-1" transform="translate(418, 424)">
+      <path d="M 0,-14 C 10,-10 14,2 0,14 C -14,2 -10,-10 0,-14 Z" fill="#ff922b" stroke="#b84d00" stroke-width="2.5" />
+      <line x1="0" y1="-10" x2="0" y2="16" stroke="#b84d00" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+    <g class="leaf-fall-2" transform="translate(544, 422)">
+      <path d="M 0,-13 C 9,-9 13,2 0,13 C -13,2 -9,-9 0,-13 Z" fill="#f76707" stroke="#a63616" stroke-width="2.5" />
+      <line x1="0" y1="-9" x2="0" y2="15" stroke="#a63616" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <text x="480" y="484" text-anchor="middle" font-size="25" fill="#a63616" class="font-zh">秋天<tspan font-size="18" fill="#e0603a" class="font-en"> (Autumn)</tspan></text>
+  </g>
+
+  
+  <g class="card-winter">
+    <rect class="glow-winter" x="107" y="199" width="246" height="142" rx="34" fill="none" stroke="#2f7fc1" stroke-width="8" />
+    <g filter="url(#sticker-shadow)">
+      <rect x="114" y="206" width="232" height="128" rx="28" fill="#edf6ff" stroke="#2f7fc1" stroke-width="6" />
+      <rect x="122" y="214" width="216" height="112" rx="22" fill="none" stroke="#b8dcf7" stroke-width="2.5" />
+    </g>
+
+    
+    <g class="snow-twinkle" transform="translate(184, 248)">
+      <line x1="0" y1="-18" x2="0" y2="18" stroke="#2f7fc1" stroke-width="4" stroke-linecap="round" />
+      <line x1="-16" y1="-9" x2="16" y2="9" stroke="#2f7fc1" stroke-width="4" stroke-linecap="round" />
+      <line x1="-16" y1="9" x2="16" y2="-9" stroke="#2f7fc1" stroke-width="4" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="5" fill="#a5d8ff" stroke="#2f7fc1" stroke-width="2.5" />
+    </g>
+    
+    <circle cx="152" cy="272" r="4" fill="#74c0fc" />
+    <circle cx="206" cy="276" r="3.5" fill="#74c0fc" />
+
+    
+    <g transform="translate(274, 260)">
+      
+      <circle cx="0" cy="14" r="16" fill="#ffffff" stroke="#2f7fc1" stroke-width="3" />
+      
+      <circle cx="0" cy="-10" r="12" fill="#ffffff" stroke="#2f7fc1" stroke-width="3" />
+      
+      <rect x="-11" y="-1" width="22" height="6" rx="3" fill="#ff6b6b" stroke="#c92a2a" stroke-width="2" />
+      <rect x="3" y="2" width="6" height="11" rx="2.5" fill="#ff6b6b" stroke="#c92a2a" stroke-width="2" />
+      
+      <circle cx="-4" cy="-12" r="1.8" fill="#1c4970" />
+      <circle cx="4" cy="-12" r="1.8" fill="#1c4970" />
+      <polygon points="0,-9 8,-7 0,-5" fill="#ff922b" />
+      
+      <path d="M -15,10 L -25,2 M 15,10 L 25,2" stroke="#7a5433" stroke-width="3" stroke-linecap="round" />
+      
+      <path d="M -10,-19 Q 0,-30 10,-19 Z" fill="#4dabf7" stroke="#2f7fc1" stroke-width="2.5" stroke-linejoin="round" />
+      <circle cx="0" cy="-27" r="3" fill="#ffffff" stroke="#2f7fc1" stroke-width="1.8" />
+    </g>
+
+    
+    <text x="230" y="306" text-anchor="middle" font-size="25" fill="#1d5b8c" class="font-zh">冬天<tspan font-size="18" fill="#2f7fc1" class="font-en"> (Winter)</tspan></text>
+  </g>
+
+  
+  <g class="orbit-dot">
+    <circle r="11" fill="url(#gold-orb)" stroke="#ffffff" stroke-width="3">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#cycle-orbit" />
+      </animateMotion>
+    </circle>
+    <circle r="4" fill="#ffffff" opacity="0.9">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#cycle-orbit" />
+      </animateMotion>
+    </circle>
+  </g>
+</svg>
