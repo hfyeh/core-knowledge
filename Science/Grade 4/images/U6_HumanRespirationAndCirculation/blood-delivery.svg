@@ -1,0 +1,530 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="血液是全身的送貨員：展示血液從心臟出發，將氧氣和養分送到腦與腿的肌肉，再帶走二氧化碳回到心臟並經肺部換氣的循環過程。">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="5" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="8" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="grad-muscle-capillary" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d83a3a" />
+      <stop offset="44%" stop-color="#d83a3a" />
+      <stop offset="56%" stop-color="#7a2f5a" />
+      <stop offset="100%" stop-color="#7a2f5a" />
+    </linearGradient>
+
+    
+    <linearGradient id="grad-lung-capillary" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a2f5a" />
+      <stop offset="44%" stop-color="#7a2f5a" />
+      <stop offset="56%" stop-color="#d83a3a" />
+      <stop offset="100%" stop-color="#d83a3a" />
+    </linearGradient>
+
+    <style>
+      .title-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .body-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15.5px;
+        font-weight: 600;
+        fill: #4a3b2f;
+      }
+      .legend-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .pill-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .organ-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 16.5px;
+        font-weight: 800;
+        fill: #4a3b2f;
+      }
+      .small-label {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 14.5px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .heart-pulse {
+        transform-origin: 588px 264px;
+        animation: lubDub 1.25s ease-in-out infinite;
+      }
+      @keyframes lubDub {
+        0%, 100% { transform: scale(1); }
+        16% { transform: scale(1.08); }
+        32% { transform: scale(1.01); }
+        48% { transform: scale(1.06); }
+        68% { transform: scale(1); }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="620" fill="#d8c3a5" filter="url(#paper-grain)" />
+
+  
+  
+  <text x="30" y="50" class="title-text">血液是全身的送貨員</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="28" y="66" width="344" height="66" rx="14" fill="#f5ead4" stroke="#4a3b2f" stroke-width="3.2" />
+  </g>
+  <text x="42" y="93" class="body-text">血液一圈一圈地流，把氧氣（O₂）和養分</text>
+  <text x="42" y="117" class="body-text">送到全身，再把二氧化碳（CO₂）廢物帶走。</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="28" y="148" width="344" height="226" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="42" y="160" width="102" height="30" rx="12" fill="#f3dfc1" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="58" y="181" class="pill-title">圖例說明</text>
+
+  
+  <circle cx="62" cy="212" r="10.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+  <text x="84" y="218" class="legend-text">氧氣（O₂）</text>
+
+  
+  <rect x="51.5" y="234" width="21" height="21" rx="4" fill="#f4c430" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+  <text x="84" y="250" class="legend-text">糖分和養分</text>
+
+  
+  <circle cx="62" cy="277" r="10.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" />
+  <text x="84" y="283" class="legend-text">二氧化碳（CO₂）廢物</text>
+
+  
+  <line x1="44" y1="298" x2="356" y2="298" stroke="#4a3b2f" stroke-width="2.2" stroke-dasharray="6 5" />
+
+  
+  <rect x="46" y="312" width="30" height="13" rx="6.5" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)" />
+  <text x="84" y="324" class="body-text">含氧氣（O₂）多的血（去程）</text>
+
+  
+  <rect x="46" y="343" width="30" height="13" rx="6.5" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="2.4" filter="url(#hand-ink)" />
+  <text x="84" y="355" class="body-text">含氧氣（O₂）少的血（回程）</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="28" y="390" width="344" height="204" rx="16" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="42" y="402" width="136" height="30" rx="12" fill="#f3dfc1" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="58" y="423" class="pill-title">送貨路線順序</text>
+  <text x="44" y="456" class="body-text">1. 心臟出發：載著氧氣（O₂）和養分</text>
+  <text x="44" y="490" class="body-text">2. 送到全身：往上到腦、往下到腿的肌肉</text>
+  <text x="44" y="524" class="body-text">3. 帶走廢物：卸下養分，裝上二氧化碳（CO₂）</text>
+  <text x="44" y="558" class="body-text">4. 回到心臟再到肺：排出廢物、重裝氧氣（O₂）</text>
+
+  
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 656,232 L 798,160" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-dasharray="7 6" />
+    <circle cx="656" cy="232" r="5" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" />
+    
+    <path d="M 642,492 L 798,455" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-dasharray="7 6" />
+    <circle cx="642" cy="492" r="5" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="2.5" />
+  </g>
+
+  
+  <g filter="url(#crayon-wash)">
+    
+    <path d="M 544,186
+             C 510,188 494,204 488,236
+             L 474,344 C 472,358 490,362 496,348
+             L 512,256 L 514,378 L 514,584
+             C 514,600 572,600 572,584
+             L 574,412 L 602,412 L 604,584
+             C 604,600 662,600 662,584
+             L 662,378 L 664,256 L 680,348
+             C 686,362 704,358 702,344
+             L 688,236 C 682,204 666,188 632,186 Z" fill="#f7dec4" />
+    
+    <path d="M 514,364 L 662,364 L 662,418 L 602,418 L 602,404 L 574,404 L 574,418 L 514,418 Z" fill="#dfe8ed" />
+    
+    <ellipse cx="588" cy="124" rx="54" ry="58" fill="#f7dec4" />
+    
+    <path d="M 535,106 C 538,70 562,62 588,62 C 614,62 638,70 641,106 C 632,84 612,78 588,78 C 564,78 544,84 535,106 Z" fill="#5c4332" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 534,122 C 524,122 524,142 535,142" />
+    <path d="M 642,122 C 652,122 652,142 641,142" />
+    <ellipse cx="588" cy="124" rx="54" ry="58" />
+    
+    <path d="M 537,102 C 548,78 572,72 588,74 C 606,72 628,78 639,102" stroke-width="3.2" />
+    
+    <circle cx="572" cy="158" r="2.6" fill="#4a3b2f" />
+    <circle cx="604" cy="158" r="2.6" fill="#4a3b2f" />
+    <path d="M 582,168 Q 588,174 594,168" stroke-width="2.6" />
+    
+    <path d="M 568,180 L 568,192 C 524,194 498,206 490,238 L 474,344 C 472,358 490,362 496,348 L 512,256 L 514,378 L 514,584 C 514,598 572,598 572,584 L 574,412 L 602,412 L 604,584 C 604,598 662,598 662,584 L 662,378 L 664,256 L 680,348 C 686,362 704,358 702,344 L 686,238 C 678,206 652,194 608,192 L 608,180" />
+    
+    <path d="M 515,368 Q 588,374 661,368" stroke-width="2.5" stroke-dasharray="6 4" />
+  </g>
+
+  
+  
+  <g filter="url(#crayon-wash)">
+    <path d="M 556,120
+             C 550,114 553,102 562,99
+             C 566,91 579,89 588,94
+             C 597,89 610,91 614,99
+             C 623,102 626,114 620,120
+             C 623,128 616,136 606,135
+             C 600,138 592,138 588,134
+             C 584,138 576,138 570,135
+             C 560,136 553,128 556,120 Z" fill="#fbd6dc" />
+  </g>
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 556,120
+             C 550,114 553,102 562,99
+             C 566,91 579,89 588,94
+             C 597,89 610,91 614,99
+             C 623,102 626,114 620,120
+             C 623,128 616,136 606,135
+             C 600,138 592,138 588,134
+             C 584,138 576,138 570,135
+             C 560,136 553,128 556,120 Z" />
+    
+    <path d="M 588,95 L 588,133" stroke-width="2" />
+    <path d="M 564,107 Q 573,102 581,108" stroke-width="1.9" />
+    <path d="M 595,108 Q 603,102 612,107" stroke-width="1.9" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+    <path d="M 588,184 L 588,218 L 558,236" />
+    <path d="M 588,218 L 618,236" />
+  </g>
+  <g filter="url(#crayon-wash)">
+    
+    <path d="M 564,210 C 540,206 520,226 518,256 C 516,282 530,294 554,292 C 564,291 568,282 568,266 L 568,224 C 568,214 566,211 564,210 Z" fill="#f4a89d" />
+    
+    <path d="M 612,210 C 636,206 656,226 658,256 C 660,282 646,294 622,292 C 612,291 608,282 608,266 L 608,224 C 608,214 610,211 612,210 Z" fill="#f4a89d" />
+  </g>
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2">
+    <path d="M 564,210 C 540,206 520,226 518,256 C 516,282 530,294 554,292 C 564,291 568,282 568,266 L 568,224 C 568,214 566,211 564,210 Z" />
+    <path d="M 612,210 C 636,206 656,226 658,256 C 660,282 646,294 622,292 C 612,291 608,282 608,266 L 608,224 C 608,214 610,211 612,210 Z" />
+  </g>
+
+  
+  <g filter="url(#crayon-wash)">
+    <ellipse cx="544" cy="492" rx="18" ry="50" fill="#e88d7a" />
+    <ellipse cx="632" cy="492" rx="18" ry="50" fill="#e88d7a" />
+  </g>
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+    <ellipse cx="544" cy="492" rx="18" ry="50" />
+    <path d="M 538,458 Q 534,492 538,526" stroke-width="2" />
+    <path d="M 550,458 Q 554,492 550,526" stroke-width="2" />
+    <ellipse cx="632" cy="492" rx="18" ry="50" />
+    <path d="M 626,458 Q 622,492 626,526" stroke-width="2" />
+    <path d="M 638,458 Q 642,492 638,526" stroke-width="2" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 602,250 C 626,256 644,254 648,242" stroke="#4a3b2f" stroke-width="15" />
+    <path d="M 602,250 C 626,256 644,254 648,242" stroke="#7a2f5a" stroke-width="9" />
+    <path d="M 648,242 C 652,226 626,222 582,248" stroke="#4a3b2f" stroke-width="15" />
+    <path d="M 648,242 C 652,226 626,222 582,248" stroke="#d83a3a" stroke-width="9" />
+
+    
+    <path d="M 576,246 L 566,176 L 566,128 L 578,120" stroke="#4a3b2f" stroke-width="11" />
+    <path d="M 576,246 L 566,176 L 566,128 L 578,120" stroke="#d83a3a" stroke-width="6.5" />
+    
+    <path d="M 568,126 L 564,115" stroke="#d83a3a" stroke-width="3.5" />
+    <path d="M 578,120 L 585,114" stroke="#d83a3a" stroke-width="3" />
+    <path d="M 591,114 L 598,120" stroke="#7a2f5a" stroke-width="3" />
+    <path d="M 612,115 L 608,126" stroke="#7a2f5a" stroke-width="3.5" />
+    
+    <path d="M 598,120 L 610,128 L 610,176 L 602,254" stroke="#4a3b2f" stroke-width="11" />
+    <path d="M 598,120 L 610,128 L 610,176 L 602,254" stroke="#7a2f5a" stroke-width="6.5" />
+
+    
+    <path d="M 576,274 L 544,340 L 544,534 Q 544,552 562,552 L 588,552" stroke="#4a3b2f" stroke-width="16" />
+    <path d="M 576,274 L 544,340 L 544,534 Q 544,552 562,552 L 588,552" stroke="#d83a3a" stroke-width="10" />
+    <path d="M 588,552 L 614,552 Q 632,552 632,534 L 632,340 L 602,272" stroke="#4a3b2f" stroke-width="16" />
+    <path d="M 588,552 L 614,552 Q 632,552 632,534 L 632,340 L 602,272" stroke="#7a2f5a" stroke-width="10" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 550,192 L 550,158 M 544,166 L 550,156 L 556,166" fill="none" stroke="#d83a3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 526,386 L 526,426 M 520,418 L 526,428 L 532,418" fill="none" stroke="#d83a3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 650,426 L 650,386 M 644,394 L 650,384 L 656,394" fill="none" stroke="#7a2f5a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 626,158 L 626,192 M 620,184 L 626,194 L 632,184" fill="none" stroke="#7a2f5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="488" y="410" class="small-label" fill="#d83a3a">去程</text>
+  <text x="660" y="410" class="small-label" fill="#7a2f5a">回程</text>
+
+  
+  <g class="heart-pulse">
+    <g filter="url(#crayon-wash)">
+      <path d="M 588,286 C 588,286 564,270 564,252 C 564,242 572,236 580,236 C 585,236 588,240 588,244 C 588,240 591,236 596,236 C 604,236 612,242 612,252 C 612,270 588,286 588,286 Z" fill="#e35656" />
+    </g>
+    <g filter="url(#hand-ink)">
+      <path d="M 588,286 C 588,286 564,270 564,252 C 564,242 572,236 580,236 C 585,236 588,240 588,244 C 588,240 591,236 596,236 C 604,236 612,242 612,252 C 612,270 588,286 588,286 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  
+  <g transform="translate(544, 368)">
+    <g>
+      <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyTimes="0; 0.16; 0.21; 0.44; 0.49; 0.64; 0.69; 0.84; 0.89; 1" keyPoints="0; 0.22; 0.22; 0.52; 0.52; 0.68; 0.68; 0.84; 0.84; 1" path="M 0,0 L 0,166 Q 0,184 18,184 L 70,184 Q 88,184 88,166 L 88,-28 L 58,-96 L 104,-126 Q 108,-142 38,-120 L 32,-94 Z" />
+      
+      <rect x="-16" y="-10" width="32" height="18" rx="9" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.4">
+        <animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0; 0.16; 0.21; 0.64; 0.69; 1" values="#d83a3a; #d83a3a; #7a2f5a; #7a2f5a; #d83a3a; #d83a3a" />
+      </rect>
+      <ellipse cx="0" cy="-2" rx="9" ry="3.5" fill="none" stroke="#4a3b2f" stroke-width="1.4" opacity="0.55" />
+      
+      <circle cx="-9" cy="10" r="3" fill="#4a3b2f" />
+      <circle cx="9" cy="10" r="3" fill="#4a3b2f" />
+      
+      <g opacity="1">
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.16; 0.21; 0.64; 0.69; 1" values="1; 1; 0; 0; 1; 1" />
+        <circle cx="-6" cy="-14" r="5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+        <rect x="2" y="-19" width="9.5" height="9.5" rx="2" fill="#f4c430" stroke="#4a3b2f" stroke-width="1.8" />
+      </g>
+      
+      <g opacity="0">
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.16; 0.21; 0.64; 0.69; 1" values="0; 0; 1; 1; 0; 0" />
+        <circle cx="0" cy="-14" r="5.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.8" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(632, 420)">
+    <g>
+      <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyTimes="0; 0.16; 0.21; 0.36; 0.41; 0.56; 0.61; 0.82; 0.87; 1" keyPoints="0; 0.18; 0.18; 0.34; 0.34; 0.50; 0.50; 0.82; 0.82; 1" path="M 0,0 L 0,-80 L -30,-148 L 16,-178 Q 20,-194 -50,-172 L -56,-146 L -88,-80 L -88,114 Q -88,132 -70,132 L -18,132 Q 0,132 0,114 Z" />
+      
+      <rect x="-16" y="-10" width="32" height="18" rx="9" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="2.4">
+        <animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0; 0.36; 0.41; 0.82; 0.87; 1" values="#7a2f5a; #7a2f5a; #d83a3a; #d83a3a; #7a2f5a; #7a2f5a" />
+      </rect>
+      <ellipse cx="0" cy="-2" rx="9" ry="3.5" fill="none" stroke="#4a3b2f" stroke-width="1.4" opacity="0.55" />
+      <circle cx="-9" cy="10" r="3" fill="#4a3b2f" />
+      <circle cx="9" cy="10" r="3" fill="#4a3b2f" />
+      
+      <g opacity="1">
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.36; 0.41; 0.82; 0.87; 1" values="1; 1; 0; 0; 1; 1" />
+        <circle cx="0" cy="-14" r="5.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.8" />
+      </g>
+      
+      <g opacity="0">
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.36; 0.41; 0.82; 0.87; 1" values="0; 0; 1; 1; 0; 0" />
+        <circle cx="-6" cy="-14" r="5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+        <rect x="2" y="-19" width="9.5" height="9.5" rx="2" fill="#f4c430" stroke="#4a3b2f" stroke-width="1.8" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(566, 176)">
+    <g>
+      <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyTimes="0; 0.14; 0.19; 0.36; 0.41; 0.56; 0.61; 0.78; 0.83; 1" keyPoints="0; 0.18; 0.18; 0.40; 0.40; 0.58; 0.58; 0.80; 0.80; 1" path="M 0,0 L 0,-48 L 12,-56 L 32,-56 L 44,-48 L 44,0 L 36,78 L 82,66 Q 86,50 16,72 L 10,70 Z" />
+      <rect x="-15" y="-9" width="30" height="17" rx="8.5" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.3">
+        <animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0; 0.14; 0.19; 0.56; 0.61; 1" values="#d83a3a; #d83a3a; #7a2f5a; #7a2f5a; #d83a3a; #d83a3a" />
+      </rect>
+      <circle cx="-8" cy="9.5" r="2.8" fill="#4a3b2f" />
+      <circle cx="8" cy="9.5" r="2.8" fill="#4a3b2f" />
+      <g opacity="1">
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.14; 0.19; 0.56; 0.61; 1" values="1; 1; 0; 0; 1; 1" />
+        <circle cx="-5.5" cy="-13" r="4.8" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.7" />
+        <rect x="2" y="-17.5" width="9" height="9" rx="2" fill="#f4c430" stroke="#4a3b2f" stroke-width="1.7" />
+      </g>
+      <g opacity="0">
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.14; 0.19; 0.56; 0.61; 1" values="0; 0; 1; 1; 0; 0" />
+        <circle cx="0" cy="-13" r="5.2" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.7" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <line x1="622" y1="112" x2="660" y2="112" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="660" y="96" width="52" height="32" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <line x1="518" y1="230" x2="494" y2="222" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="442" y="206" width="52" height="32" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <line x1="564" y1="274" x2="504" y2="280" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="436" y="264" width="68" height="32" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+    
+    <line x1="528" y1="492" x2="504" y2="492" stroke="#4a3b2f" stroke-width="2.5" />
+    <rect x="410" y="476" width="94" height="32" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="677" y="118" class="organ-label">腦</text>
+  <text x="459" y="228" class="organ-label">肺</text>
+  <text x="453" y="286" class="organ-label">心臟</text>
+  <text x="424" y="498" class="organ-label">腿的肌肉</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="798" y="22" width="374" height="275" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.6" />
+    <rect x="814" y="34" width="164" height="32" rx="12" fill="#f7d6cf" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="828" y="56" class="pill-title">② 肺（放大圖）</text>
+
+  
+  <g filter="url(#crayon-wash)">
+    <path d="M 830,136 C 824,96 864,78 920,82 C 954,84 978,94 1002,84 C 1054,76 1110,88 1126,118 L 1146,84 L 1160,94 L 1138,136 C 1130,148 1070,150 985,148 C 900,150 834,148 830,136 Z" fill="#fbd6cf" />
+  </g>
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+    <path d="M 830,136 C 824,96 864,78 920,82 C 954,84 978,94 1002,84 C 1054,76 1110,88 1126,118 L 1146,84" />
+    <path d="M 1160,94 L 1138,136 C 1130,148 1070,150 985,148 C 900,150 834,148 830,136" />
+  </g>
+  <text x="850" y="114" class="small-label" fill="#7c3c2f">肺泡空氣</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="818" y="188" width="334" height="54" rx="27" fill="url(#grad-lung-capillary)" stroke="#4a3b2f" stroke-width="3.4" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 944,182 L 944,132 M 936,142 L 944,130 L 952,142" stroke="#666666" stroke-dasharray="5 4" />
+    
+    <path d="M 1030,130 L 1030,182 M 1022,172 L 1030,184 L 1038,172" stroke="#2d7bb3" stroke-dasharray="5 4" />
+  </g>
+
+  
+  <text x="844" y="168" class="small-label" fill="#555555">放出 CO₂</text>
+  <text x="1052" y="168" class="small-label" fill="#236a9e">拿到 O₂</text>
+  <text x="818" y="272" class="small-label" fill="#7a2f5a">含氧氣（O₂）少 →</text>
+  <text x="1032" y="272" class="small-label" fill="#d83a3a">→ 含氧氣（O₂）多</text>
+
+  
+  <g transform="translate(985, 216)">
+    
+    <g>
+      <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0; 0.25; 0.30; 0.55; 0.60; 0.92; 1" values="-115,0; 0,0; 0,0; 0,0; 0,0; 115,0; -115,0" />
+      
+      <rect x="-32" y="-16" width="64" height="30" rx="15" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3">
+        <animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0; 0.30; 0.55; 0.92; 1" values="#7a2f5a; #7a2f5a; #d83a3a; #d83a3a; #7a2f5a" />
+      </rect>
+      <ellipse cx="0" cy="-2" rx="18" ry="6" fill="none" stroke="#4a3b2f" stroke-width="1.8" opacity="0.5" />
+      <circle cx="-18" cy="17" r="5" fill="#4a3b2f" />
+      <circle cx="18" cy="17" r="5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(-41, -56)">
+      <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0; 0.25; 0.30; 0.55; 0.85; 1" values="-115,-22; 0,-22; 0,-22; -41,-66; 85,-112; -115,-22" />
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.55; 0.82; 0.90; 1" values="1; 1; 0; 0; 1" />
+      <circle cx="0" cy="0" r="10.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.4" />
+    </g>
+
+    
+    <g transform="translate(45, -52)">
+      <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0; 0.30; 0.55; 0.60; 0.92; 1" values="45,-92; 45,-92; 0,-22; 0,-22; 115,-22; 45,-92" />
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.25; 0.32; 0.92; 1" values="0.85; 0.85; 1; 1; 0.85" />
+      <circle cx="0" cy="0" r="10.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.4" />
+    </g>
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="798" y="318" width="374" height="275" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.6" />
+    <rect x="814" y="330" width="210" height="32" rx="12" fill="#f5d5cc" stroke="#4a3b2f" stroke-width="2.6" />
+  </g>
+  <text x="828" y="352" class="pill-title">① 腿的肌肉（放大圖）</text>
+
+  <text x="818" y="384" class="small-label" fill="#d83a3a">含氧氣（O₂）多 →</text>
+  <text x="1032" y="384" class="small-label" fill="#7a2f5a">→ 含氧氣（O₂）少</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="818" y="394" width="334" height="54" rx="27" fill="url(#grad-muscle-capillary)" stroke="#4a3b2f" stroke-width="3.4" />
+  </g>
+
+  
+  <g filter="url(#crayon-wash)">
+    <rect x="828" y="502" width="314" height="72" rx="22" fill="#f0a695" />
+  </g>
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3">
+    <rect x="828" y="502" width="314" height="72" rx="22" />
+    <path d="M 852,522 Q 985,514 1118,522" stroke-width="2" />
+    <path d="M 852,554 Q 985,562 1118,554" stroke-width="2" />
+  </g>
+  <text x="936" y="544" class="small-label" fill="#5e2a1f">腿的肌肉細胞</text>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 952,452 L 952,498 M 944,488 L 952,500 L 960,488" stroke="#2d7bb3" stroke-dasharray="5 4" />
+    
+    <path d="M 1044,498 L 1044,452 M 1036,462 L 1044,450 L 1052,462" stroke="#666666" stroke-dasharray="5 4" />
+  </g>
+
+  
+  <text x="814" y="483" class="small-label" fill="#236a9e">放下 O₂ 和養分</text>
+  <text x="1064" y="483" class="small-label" fill="#555555">裝上 CO₂</text>
+
+  
+  <g transform="translate(985, 422)">
+    
+    <g>
+      <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0; 0.25; 0.30; 0.55; 0.60; 0.92; 1" values="-115,0; 0,0; 0,0; 0,0; 0,0; 115,0; -115,0" />
+      <rect x="-32" y="-16" width="64" height="30" rx="15" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3">
+        <animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0; 0.30; 0.55; 0.92; 1" values="#d83a3a; #d83a3a; #7a2f5a; #7a2f5a; #d83a3a" />
+      </rect>
+      <ellipse cx="0" cy="-2" rx="18" ry="6" fill="none" stroke="#4a3b2f" stroke-width="1.8" opacity="0.5" />
+      <circle cx="-18" cy="17" r="5" fill="#4a3b2f" />
+      <circle cx="18" cy="17" r="5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g transform="translate(-33, 58)">
+      <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0; 0.25; 0.30; 0.55; 0.85; 1" values="-115,-22; 0,-22; 0,-22; -33,74; -33,92; -115,-22" />
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.55; 0.78; 0.88; 1" values="1; 1; 0; 0; 1" />
+      <circle cx="-10" cy="0" r="9.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.3" />
+      <rect x="3" y="-9" width="18" height="18" rx="4" fill="#f4c430" stroke="#4a3b2f" stroke-width="2.3" />
+    </g>
+
+    
+    <g transform="translate(59, 58)">
+      <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0; 0.30; 0.55; 0.60; 0.92; 1" values="59,88; 59,88; 0,-22; 0,-22; 115,-22; 59,88" />
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0; 0.25; 0.32; 0.92; 1" values="0.85; 0.85; 1; 1; 0.85" />
+      <circle cx="0" cy="0" r="10.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.4" />
+    </g>
+  </g>
+</svg>

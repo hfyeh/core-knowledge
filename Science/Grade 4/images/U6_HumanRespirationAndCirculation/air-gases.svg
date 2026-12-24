@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="14" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0.05 0" in="noise" result="grain" />
+      <feComposite operator="in" in="grain" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="ink-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="5" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="9" result="brush" />
+      <feDisplacementMap in="SourceGraphic" in2="brush" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="560" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="560" fill="#d9cbb3" filter="url(#paper-grain)" />
+
+  
+  <text x="48" y="54" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+    空氣是由哪些氣體組成的？
+  </text>
+  <text x="48" y="86" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="600" fill="#635041">
+    空氣裡最多的是氮氣，大約每 5 份裡有 1 份是氧氣；我們最需要的是氧氣。
+  </text>
+
+  
+  <g id="child-inhaling">
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 62 532 C 62 440, 74 372, 102 350 L 146 350 C 174 372, 184 435, 186 532 Z" fill="#ecc067" />
+      
+      <path d="M 103 348 Q 125 368 147 348 L 142 364 Q 125 380 108 364 Z" fill="#89b5a2" />
+      
+      <path d="M 88 394 C 74 430, 84 468, 118 468 L 164 462 C 176 460, 178 444, 162 442 L 122 444 C 110 444, 106 424, 114 398 Z" fill="#ecc067" />
+      
+      <ellipse cx="172" cy="451" rx="14" ry="10" fill="#f5cbb0" />
+      
+      <rect x="113" y="316" width="23" height="36" rx="8" fill="#f5cbb0" />
+      
+      <path d="M 88 266 C 88 228, 114 206, 146 210 C 174 214, 184 240, 182 268 C 181 296, 164 320, 134 320 C 106 320, 88 296, 88 266 Z" fill="#f5cbb0" />
+      
+      <ellipse cx="88" cy="270" rx="9" ry="13" fill="#f2bfa0" />
+      
+      <ellipse cx="149" cy="278" rx="11" ry="6.5" fill="#e69580" opacity="0.65" />
+      
+      <path d="M 81 268 C 75 232, 96 196, 138 196 C 170 196, 188 218, 185 242 C 170 232, 155 230, 142 238 C 132 230, 118 232, 106 244 C 102 256, 98 272, 94 284 C 86 282, 82 276, 81 268 Z" fill="#5c4636" />
+      
+      <ellipse cx="171" cy="291" rx="7.5" ry="9.5" fill="#c96b63" />
+    </g>
+
+    
+    <g filter="url(#ink-wobble)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 60 530 C 60 438, 72 370, 100 348" stroke-width="4.2" />
+      <path d="M 146 348 C 166 364, 178 400, 183 442" stroke-width="4.2" />
+      <path d="M 184 468 C 185 490, 185 510, 185 530" stroke-width="4.2" />
+      
+      <path d="M 101 348 Q 124 368 146 348" stroke-width="3.6" />
+      <path d="M 106 363 Q 124 379 142 363" stroke-width="3" />
+      
+      <path d="M 88 395 C 74 430, 84 467, 118 467 L 160 462" stroke-width="3.8" />
+      <path d="M 114 398 C 107 424, 111 443, 123 443 L 160 441" stroke-width="3.5" />
+      <path d="M 160 441 C 176 439, 186 445, 185 453 C 184 460, 173 463, 160 462" stroke-width="3.6" />
+      
+      <path d="M 112 316 L 112 348" stroke-width="3.8" />
+      <path d="M 135 318 L 135 348" stroke-width="3.8" />
+      
+      <path d="M 178 242 C 182 250, 182 256, 181 260 C 187 264, 187 270, 180 274 C 180 298, 163 320, 134 320 C 107 320, 91 300, 89 278" stroke-width="4" />
+      
+      <path d="M 92 258 C 80 256, 78 278, 91 281" stroke-width="3.6" />
+      
+      <path d="M 81 267 C 74 230, 96 194, 138 194 C 170 194, 188 216, 185 241 C 170 231, 155 229, 142 237 C 132 229, 118 231, 106 243 C 102 255, 98 271, 94 283" stroke-width="4" />
+      
+      <path d="M 148 244 Q 157 240 165 244" stroke-width="3" />
+      <ellipse cx="157" cy="256" rx="4" ry="5" fill="#4a3b2f" stroke-width="2" />
+      
+      <ellipse cx="170" cy="291" rx="7.5" ry="9.5" stroke-width="3.5" />
+
+      
+      <path d="M 244 275 Q 218 272 195 276" stroke-width="3.2" />
+      <path d="M 203 270 L 193 276 L 204 281" stroke-width="3.2" />
+      <path d="M 244 295 Q 218 298 195 293" stroke-width="3.2" />
+      <path d="M 204 288 L 193 293 L 202 299" stroke-width="3.2" />
+    </g>
+
+    
+    <circle cx="158.5" cy="254" r="1.6" fill="#ffffff" />
+  </g>
+
+  
+  <g id="air-bubble">
+    
+    <circle cx="445" cy="316" r="186" fill="#ffffff" fill-opacity="0.56" />
+    <circle cx="445" cy="316" r="179" fill="none" stroke="#dfd5c5" stroke-width="10" opacity="0.45" filter="url(#crayon-fill)" />
+
+    
+    <circle cx="445" cy="316" r="186" fill="none" stroke="#4a3b2f" stroke-width="4.2" filter="url(#ink-wobble)" />
+
+    
+    <path d="M 552 186 A 146 146 0 0 1 595 252" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity="0.9" filter="url(#ink-wobble)" />
+
+    
+    <rect x="246" y="106" width="132" height="44" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+    <text x="312" y="135" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="21" font-weight="700" fill="#4a3b2f">
+      一口空氣
+    </text>
+
+    
+    
+    <g stroke="#4a3b2f" stroke-width="1.6">
+      
+      <circle cx="346" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="217" r="8" fill="#c7b2e3" />
+      <circle cx="544" cy="217" r="8" fill="#c7b2e3" />
+
+      
+      <circle cx="346" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="239" r="8" fill="#c7b2e3" />
+      <circle cx="544" cy="239" r="8" fill="#c7b2e3" />
+
+      
+      <circle cx="346" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="261" r="8" fill="#c7b2e3" />
+      <circle cx="544" cy="261" r="8" fill="#c7b2e3" />
+
+      
+      <circle cx="346" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="283" r="8" fill="#c7b2e3" />
+      <circle cx="544" cy="283" r="8" fill="#c7b2e3" />
+
+      
+      <circle cx="346" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="305" r="8" fill="#c7b2e3" />
+      <circle cx="544" cy="305" r="8" fill="#c7b2e3" />
+
+      
+      <circle cx="346" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="327" r="8" fill="#c7b2e3" />
+      <circle cx="544" cy="327" r="8" fill="#c7b2e3" />
+
+      
+      <circle cx="346" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="349" r="8" fill="#c7b2e3" />
+      <circle cx="544" cy="349" r="8" fill="#c7b2e3" />
+
+      
+      <circle cx="346" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="368" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="390" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="412" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="434" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="456" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="478" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="500" cy="371" r="8" fill="#c7b2e3" />
+      <circle cx="522" cy="371" r="8" fill="#7fc4e6" />
+      <circle cx="544" cy="371" r="8" fill="#7fc4e6" />
+
+      
+      <circle cx="346" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="368" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="390" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="412" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="434" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="456" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="478" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="500" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="522" cy="393" r="8" fill="#7fc4e6" />
+      <circle cx="544" cy="393" r="8" fill="#7fc4e6" />
+
+      
+      <circle cx="346" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="368" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="390" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="412" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="434" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="456" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="478" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="500" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="522" cy="415" r="8" fill="#7fc4e6" />
+      <circle cx="544" cy="415" r="8" fill="#b3afa8" />
+    </g>
+  </g>
+
+  
+  
+  <g id="legend-nitrogen">
+    
+    <rect x="676" y="131" width="376" height="102" rx="18" fill="#f1ebf8" filter="url(#crayon-fill)" />
+    
+    <rect x="672" y="128" width="378" height="104" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+    
+    <circle cx="708" cy="164" r="13" fill="#c7b2e3" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <text x="734" y="172" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="700" fill="#4a3b2f">
+      氮氣（N₂）
+    </text>
+    <text x="695" y="210" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="500" fill="#59483a">
+      最多，約 100 份裡有 78 份
+    </text>
+  </g>
+
+  
+  <g id="legend-oxygen">
+    
+    <rect x="670" y="255" width="388" height="130" rx="20" fill="#dff1fa" filter="url(#crayon-fill)" />
+    
+    <rect x="673" y="258" width="382" height="124" rx="16" fill="none" stroke="#7fc4e6" stroke-width="6" opacity="0.7" filter="url(#ink-wobble)" />
+    
+    <rect x="666" y="252" width="390" height="132" rx="20" fill="none" stroke="#4a3b2f" stroke-width="7" filter="url(#ink-wobble)" />
+    
+    <circle cx="708" cy="295" r="15" fill="#7fc4e6" stroke="#4a3b2f" stroke-width="3" />
+    
+    <text x="736" y="304" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="25" font-weight="800" fill="#3a2d23">
+      氧氣（O₂）
+    </text>
+    <text x="694" y="350" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#3a2d23">
+      約 100 份裡有 21 份，身體最需要它
+    </text>
+  </g>
+
+  
+  <g id="legend-other">
+    
+    <rect x="676" y="407" width="376" height="96" rx="18" fill="#efede7" filter="url(#crayon-fill)" />
+    
+    <rect x="672" y="404" width="378" height="98" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3.6" filter="url(#ink-wobble)" />
+    
+    <circle cx="708" cy="438" r="13" fill="#b3afa8" stroke="#4a3b2f" stroke-width="2.6" />
+    
+    <text x="734" y="446" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="23" font-weight="700" fill="#4a3b2f">
+      其他氣體
+    </text>
+    <text x="695" y="482" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="500" fill="#59483a">
+      約 1 份
+    </text>
+  </g>
+</svg>

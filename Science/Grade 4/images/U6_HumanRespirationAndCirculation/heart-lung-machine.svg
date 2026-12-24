@@ -1,0 +1,536 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="心肺機：手術時代替心臟和肺">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="7" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.74  0 0 0 0 0.62  0 0 0 0.065 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="14" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="3.0" xChannelSelector="R" yChannelSelector="G" result="wobblyShape" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="21" result="crayonTex" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" in="crayonTex" result="softGrain" />
+      <feComposite in="softGrain" in2="wobblyShape" operator="atop" />
+    </filter>
+
+    
+    <linearGradient id="oxygenator-blood-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#7a2f5a" />
+      <stop offset="38%" stop-color="#8c3253" />
+      <stop offset="62%" stop-color="#b83645" />
+      <stop offset="100%" stop-color="#d83a3a" />
+    </linearGradient>
+
+    
+    <linearGradient id="cylinder-glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="80%" stop-color="#4a3b2f" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#4a3b2f" stop-opacity="0.12" />
+    </linearGradient>
+
+    
+    <path id="path-tube-1" d="M 275,405 C 335,405 355,448 430,448 L 575,448 Q 615,448 615,432" />
+    <path id="path-tube-2-to-3" d="M 615,244 L 615,216 Q 615,204 630,204 L 822,204 Q 845,204 845,212" />
+    <path id="path-tube-4" d="M 799,256 C 745,152 440,145 348,252 C 310,296 305,362 275,362" />
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-text-sm {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+
+    /* 10秒循環：4段動作，每段動作 2.0 秒 + 停頓 0.5 秒 */
+    /* 階段一 (0% - 20%, 停頓 20% - 25%)：暗紅血液流出 */
+    @keyframes flow-deox {
+      0%   { stroke-dashoffset: 0; }
+      20%  { stroke-dashoffset: -72; }
+      25%  { stroke-dashoffset: -72; }
+      45%  { stroke-dashoffset: -108; }
+      50%  { stroke-dashoffset: -108; }
+      70%  { stroke-dashoffset: -144; }
+      75%  { stroke-dashoffset: -144; }
+      95%  { stroke-dashoffset: -180; }
+      100% { stroke-dashoffset: -180; }
+    }
+
+    /* 階段四 (75% - 95%, 停頓 95% - 100%)：鮮紅血液送回身體 */
+    @keyframes flow-ox {
+      0%   { stroke-dashoffset: 0; }
+      20%  { stroke-dashoffset: -36; }
+      25%  { stroke-dashoffset: -36; }
+      45%  { stroke-dashoffset: -72; }
+      50%  { stroke-dashoffset: -72; }
+      70%  { stroke-dashoffset: -108; }
+      75%  { stroke-dashoffset: -108; }
+      95%  { stroke-dashoffset: -180; }
+      100% { stroke-dashoffset: -180; }
+    }
+
+    /* 階段二 (25% - 45%, 停頓 45% - 50%)：氧氣進入與二氧化碳排出 */
+    @keyframes gas-o2-move {
+      0%, 24%   { transform: translateX(0px); }
+      45%, 50%  { transform: translateX(26px); }
+      70%, 100% { transform: translateX(0px); }
+    }
+    @keyframes gas-co2-move {
+      0%, 24%   { transform: translateX(0px); }
+      45%, 50%  { transform: translateX(24px); }
+      70%, 100% { transform: translateX(0px); }
+    }
+    @keyframes oxygenator-pulse {
+      0%, 24%   { opacity: 0.92; }
+      35%       { opacity: 1; }
+      45%, 50%  { opacity: 0.96; }
+      100%      { opacity: 0.92; }
+    }
+
+    /* 標籤框依序重點提示（不影響靜止時的完整顯示） */
+    @keyframes badge-step-1 {
+      0%, 20%   { stroke: #d97724; stroke-width: 4.5px; }
+      25%, 100% { stroke: #4a3b2f; stroke-width: 3px; }
+    }
+    @keyframes badge-step-2 {
+      0%, 24%   { stroke: #4a3b2f; stroke-width: 3px; }
+      25%, 45%  { stroke: #d97724; stroke-width: 4.5px; }
+      50%, 100% { stroke: #4a3b2f; stroke-width: 3px; }
+    }
+    @keyframes badge-step-3 {
+      0%, 49%   { stroke: #4a3b2f; stroke-width: 3px; }
+      50%, 70%  { stroke: #d97724; stroke-width: 4.5px; }
+      75%, 100% { stroke: #4a3b2f; stroke-width: 3px; }
+    }
+    @keyframes badge-step-4 {
+      0%, 74%   { stroke: #4a3b2f; stroke-width: 3px; }
+      75%, 95%  { stroke: #d97724; stroke-width: 4.5px; }
+      100%      { stroke: #4a3b2f; stroke-width: 3px; }
+    }
+
+    /* 監測螢幕心跳波微動 */
+    @keyframes monitor-wave {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 1; }
+    }
+
+    .anim-blood-deox {
+      animation: flow-deox 10s linear infinite;
+    }
+    .anim-blood-ox {
+      animation: flow-ox 10s linear infinite;
+    }
+    .anim-o2 {
+      animation: gas-o2-move 10s ease-in-out infinite;
+    }
+    .anim-co2 {
+      animation: gas-co2-move 10s ease-in-out infinite;
+    }
+    .anim-oxy-chamber {
+      animation: oxygenator-pulse 10s ease-in-out infinite;
+    }
+    .box-step-1 { animation: badge-step-1 10s ease-in-out infinite; }
+    .box-step-2 { animation: badge-step-2 10s ease-in-out infinite; }
+    .box-step-3 { animation: badge-step-3 10s ease-in-out infinite; }
+    .box-step-4 { animation: badge-step-4 10s ease-in-out infinite; }
+    .anim-wave  { animation: monitor-wave 2.5s ease-in-out infinite; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="620" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <path d="M 385,66 Q 600,71 815,65" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="patient-scene">
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="48" y="438" width="372" height="24" rx="10" fill="#d9cfc0" />
+      <rect x="85" y="462" width="18" height="86" rx="6" fill="#b8ad9e" />
+      <rect x="355" y="462" width="18" height="86" rx="6" fill="#b8ad9e" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <rect x="48" y="438" width="372" height="24" rx="10" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 85,462 L 85,546 M 103,462 L 103,546 M 355,462 L 355,546 M 373,462 L 373,546" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <path d="M 56,404 Q 56,386 82,386 L 138,386 Q 158,386 158,408 L 158,434 Q 158,438 140,438 L 72,438 Q 56,438 56,418 Z" fill="#fffdf7" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 56,404 Q 56,386 82,386 L 138,386 Q 158,386 158,408 L 158,434 Q 158,438 140,438 L 72,438 Q 56,438 56,418 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <path d="M 148,386 Q 178,342 232,334 L 296,334 L 296,436 L 148,436 Z" fill="#e6eff2" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 148,386 Q 178,342 232,334 L 296,334 L 296,436 L 148,436 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <path d="M 132,382 L 156,382 L 156,416 L 132,416 Z" fill="#f3c69f" />
+      
+      <path d="M 74,376 Q 68,334 106,324 Q 136,318 148,344 Q 134,344 124,352 Q 108,354 102,384 Q 84,392 74,376 Z" fill="#4a3b2f" />
+      
+      <path d="M 102,354 Q 112,340 132,340 Q 146,340 148,352 L 154,358 L 147,364 Q 148,376 138,384 Q 124,392 108,386 Q 98,380 102,354 Z" fill="#f3c69f" />
+      
+      <ellipse cx="126" cy="371" rx="7" ry="4.5" fill="#e89b8c" opacity="0.65" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 74,376 Q 68,334 106,324 Q 136,318 148,344" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" />
+      <path d="M 102,354 Q 112,340 132,340 Q 146,340 148,352 L 154,358 L 147,364 Q 148,376 138,384 Q 124,392 108,386" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <path d="M 129,349 Q 135,346 140,349" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 128,356 Q 134,360 139,356" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M 140,373 Q 144,375 147,372" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      
+      <path d="M 108,364 Q 101,364 102,372 Q 103,379 110,378" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="176" y="342" width="102" height="84" rx="18" fill="#fffaf0" />
+      
+      <path d="M 222,356 Q 202,354 195,376 Q 190,398 205,408 Q 218,412 222,396 Z" fill="#f0b7ae" />
+      <path d="M 232,356 Q 252,354 259,376 Q 264,398 249,408 Q 236,412 232,396 Z" fill="#f0b7ae" />
+      
+      <path d="M 227,376 C 221,368 211,372 213,383 C 215,393 227,402 227,402 C 227,402 239,393 241,383 C 243,372 233,368 227,376 Z" fill="#df827e" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 227,348 L 227,366 M 227,362 L 216,370 M 227,362 L 238,370" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 222,356 Q 202,354 195,376 Q 190,398 205,408 Q 218,412 222,396 Z" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      <path d="M 232,356 Q 252,354 259,376 Q 264,398 249,408 Q 236,412 232,396 Z" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <path d="M 227,376 C 221,368 211,372 213,383 C 215,393 227,402 227,402 C 227,402 239,393 241,383 C 243,372 233,368 227,376 Z" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <rect x="176" y="342" width="102" height="84" rx="18" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="8 6" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <path d="M 284,332 L 395,332 Q 416,332 416,368 L 416,436 L 284,436 Z" fill="#d5e4dc" />
+      
+      <rect x="278" y="328" width="24" height="110" rx="8" fill="#eef5f1" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 302,332 L 395,332 Q 416,332 416,368 L 416,436 L 302,436" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <rect x="278" y="328" width="24" height="110" rx="8" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 227,300 L 227,336" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M 221,330 L 227,338 L 233,330" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <g id="heart-lung-machine">
+    
+    <g filter="url(#crayon-fill)" transform="translate(2, 2)">
+      <rect x="545" y="182" width="380" height="332" rx="26" fill="#efe5d3" />
+      
+      <rect x="585" y="514" width="24" height="26" rx="6" fill="#9c8f80" />
+      <rect x="860" y="514" width="24" height="26" rx="6" fill="#9c8f80" />
+    </g>
+    
+    <g filter="url(#hand-drawn)">
+      <rect x="545" y="182" width="380" height="332" rx="26" fill="none" stroke="#4a3b2f" stroke-width="4" />
+      <rect x="585" y="514" width="24" height="26" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="860" y="514" width="24" height="26" rx="6" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      <rect x="892" y="168" width="16" height="16" fill="#b8ad9e" />
+      <rect x="862" y="106" width="96" height="64" rx="12" fill="#d9cfc0" />
+      <rect x="871" y="114" width="78" height="48" rx="7" fill="#2f453e" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 892,182 L 892,170 M 908,182 L 908,170" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="862" y="106" width="96" height="64" rx="12" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <rect x="871" y="114" width="78" height="48" rx="7" fill="none" stroke="#4a3b2f" stroke-width="2.5" />
+      
+      <path class="anim-wave" d="M 878,140 L 893,140 L 899,125 L 906,152 L 913,132 L 919,140 L 941,140" fill="none" stroke="#8be390" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    
+    <g filter="url(#hand-drawn)">
+      
+      <use href="#path-tube-1" fill="none" stroke="#4a3b2f" stroke-width="23" stroke-linecap="round" />
+      <use href="#path-tube-1" fill="none" stroke="#7a2f5a" stroke-width="16" stroke-linecap="round" />
+
+      
+      <use href="#path-tube-2-to-3" fill="none" stroke="#4a3b2f" stroke-width="21" stroke-linecap="round" />
+      <use href="#path-tube-2-to-3" fill="none" stroke="#d83a3a" stroke-width="14" stroke-linecap="round" />
+
+      
+      <use href="#path-tube-4" fill="none" stroke="#4a3b2f" stroke-width="23" stroke-linecap="round" />
+      <use href="#path-tube-4" fill="none" stroke="#d83a3a" stroke-width="16" stroke-linecap="round" />
+    </g>
+
+    
+    
+    <use href="#path-tube-1" class="anim-blood-deox" fill="none" stroke="#a64b7e" stroke-width="10" stroke-linecap="round" stroke-dasharray="10 26" />
+    
+    <use href="#path-tube-2-to-3" class="anim-blood-ox" fill="none" stroke="#ff8282" stroke-width="9" stroke-linecap="round" stroke-dasharray="9 27" />
+    
+    <use href="#path-tube-4" class="anim-blood-ox" fill="none" stroke="#ff8282" stroke-width="10" stroke-linecap="round" stroke-dasharray="10 26" />
+
+    
+    <g filter="url(#hand-drawn)">
+      <circle cx="275" cy="405" r="9" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="3" />
+      <circle cx="275" cy="362" r="9" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 380,468 L 455,468" stroke="#7a2f5a" stroke-width="4" stroke-linecap="round" />
+      <path d="M 445,460 L 458,468 L 445,476" fill="none" stroke="#7a2f5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <path d="M 555,152 L 475,152" stroke="#d83a3a" stroke-width="4" stroke-linecap="round" />
+      <path d="M 485,144 L 472,152 L 485,160" fill="none" stroke="#d83a3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="oxygenator">
+      
+      <g filter="url(#hand-drawn)">
+        <rect x="556" y="352" width="26" height="20" rx="5" fill="#d9eefc" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+      
+      <g filter="url(#hand-drawn)">
+        <rect x="648" y="392" width="26" height="20" rx="5" fill="#e6e6e6" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+
+      
+      <g class="anim-oxy-chamber">
+        <rect x="580" y="242" width="70" height="192" rx="22" fill="url(#oxygenator-blood-grad)" />
+        
+        <circle cx="604" cy="406" r="6" fill="#5e2144" opacity="0.8" />
+        <circle cx="628" cy="384" r="6.5" fill="#7a2f5a" opacity="0.8" />
+        <circle cx="608" cy="346" r="6.5" fill="#a8354a" opacity="0.85" />
+        <circle cx="626" cy="312" r="6.5" fill="#d83a3a" opacity="0.9" />
+        <circle cx="606" cy="276" r="6" fill="#ff7373" opacity="0.9" />
+        
+        <rect x="580" y="242" width="70" height="192" rx="22" fill="url(#cylinder-glass)" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)">
+        <rect x="580" y="242" width="70" height="192" rx="22" fill="none" stroke="#4a3b2f" stroke-width="4" />
+        
+        <path d="M 594,302 L 636,302 M 594,338 L 636,338 M 594,374 L 636,374" stroke="#4a3b2f" stroke-width="2" stroke-dasharray="5 5" opacity="0.55" />
+      </g>
+
+      
+      <g filter="url(#hand-drawn)">
+        
+        <path d="M 455,362 L 548,362" stroke="#4aa3df" stroke-width="4" stroke-linecap="round" />
+        <path d="M 538,354 L 550,362 L 538,370" fill="none" stroke="#4aa3df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        
+        <g class="anim-o2">
+          <circle cx="468" cy="362" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.5" />
+          <circle cx="498" cy="362" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.5" />
+          <circle cx="528" cy="362" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.5" />
+        </g>
+      </g>
+
+      
+      <g filter="url(#hand-drawn)">
+        
+        <path d="M 678,402 L 758,402" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round" />
+        <path d="M 748,394 L 760,402 L 748,410" fill="none" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        
+        <g class="anim-co2">
+          <circle cx="688" cy="402" r="8.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.5" />
+          <circle cx="716" cy="402" r="8.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.5" />
+          <circle cx="744" cy="402" r="8.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.5" />
+        </g>
+      </g>
+    </g>
+
+    
+    <g id="roller-pump">
+      
+      <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+        <circle cx="845" cy="256" r="52" fill="#e5d9c3" />
+      </g>
+      <g filter="url(#hand-drawn)">
+        <circle cx="845" cy="256" r="52" fill="none" stroke="#4a3b2f" stroke-width="4" />
+        
+        <path d="M 845,212 A 44,44 0 1,0 801,256" fill="none" stroke="#4a3b2f" stroke-width="20" stroke-linecap="round" />
+        <path d="M 845,212 A 44,44 0 1,0 801,256" fill="none" stroke="#d83a3a" stroke-width="14" stroke-linecap="round" />
+        
+        <circle cx="845" cy="256" r="32" fill="#fbf5e8" stroke="#4a3b2f" stroke-width="3" />
+      </g>
+
+      
+      <g transform="translate(845, 256) rotate(-32)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0; 0; 180; 180; 360; 360" keyTimes="0; 0.48; 0.70; 0.75; 0.95; 1" dur="10s" repeatCount="indefinite" />
+          <g filter="url(#hand-drawn)">
+            
+            <rect x="-34" y="-6" width="68" height="12" rx="6" fill="#c9bba6" stroke="#4a3b2f" stroke-width="2.8" />
+            
+            <circle cx="-30" cy="0" r="10.5" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+            <circle cx="30" cy="0" r="10.5" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+            
+            <circle cx="0" cy="0" r="9" fill="#8f8170" stroke="#4a3b2f" stroke-width="3" />
+          </g>
+        </g>
+      </g>
+
+      
+      <g filter="url(#hand-drawn)">
+        <path d="M 885,222 A 58,58 0 0,1 898,274" fill="none" stroke="#d83a3a" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M 882,231 L 884,220 L 894,224" fill="none" stroke="#d83a3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="medical-staff">
+    <g filter="url(#crayon-fill)" transform="translate(1.5, 1.5)">
+      
+      <rect x="1028" y="445" width="24" height="82" rx="8" fill="#4e8f85" />
+      <rect x="1064" y="445" width="24" height="82" rx="8" fill="#4e8f85" />
+      <path d="M 1016,526 Q 1016,516 1036,516 L 1054,516 L 1054,536 L 1016,536 Z" fill="#f5efe2" />
+      <path d="M 1052,526 Q 1052,516 1072,516 L 1090,516 L 1090,536 L 1052,536 Z" fill="#f5efe2" />
+
+      
+      <path d="M 1014,264 Q 1014,244 1042,244 L 1076,244 Q 1102,244 1104,268 L 1110,452 L 1008,452 Z" fill="#faf6ee" />
+      
+      <path d="M 1036,244 L 1054,284 L 1072,244 Z" fill="#5da399" />
+
+      
+      <rect x="1044" y="220" width="22" height="28" rx="8" fill="#9c6238" />
+      <circle cx="1054" cy="188" r="36" fill="#9c6238" />
+      
+      <circle cx="1090" cy="168" r="18" fill="#2b211c" />
+      <path d="M 1020,180 Q 1024,146 1058,148 Q 1088,150 1090,180 Q 1068,172 1044,174 Q 1028,175 1020,180 Z" fill="#63aba0" />
+
+      
+      <path d="M 1034,272 L 972,256 L 962,276 L 1026,298 Z" fill="#faf6ee" />
+      <circle cx="964" cy="264" r="11" fill="#9c6238" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <path d="M 1028,452 L 1028,518 M 1052,452 L 1052,518 M 1064,452 L 1064,518 M 1088,452 L 1088,518" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 1016,526 Q 1016,516 1036,516 L 1054,516 L 1054,536 L 1016,536 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <path d="M 1052,526 Q 1052,516 1072,516 L 1090,516 L 1090,536 L 1052,536 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+
+      
+      <path d="M 1014,264 Q 1014,244 1042,244 L 1076,244 Q 1102,244 1104,268 L 1110,452 L 1008,452 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+      <path d="M 1036,244 L 1054,284 L 1072,244 M 1054,284 L 1054,452" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+      
+      <path d="M 1044,222 L 1044,244 M 1066,222 L 1066,244" stroke="#4a3b2f" stroke-width="3.5" />
+      <circle cx="1054" cy="188" r="36" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M 1084,154 A 18,18 0 1,1 1094,182" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 1020,180 Q 1024,146 1058,148 Q 1088,150 1090,180 Q 1068,172 1044,174 Q 1028,175 1020,180 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+
+      
+      <circle cx="1036" cy="186" r="3.2" fill="#4a3b2f" />
+      <circle cx="1054" cy="186" r="3.2" fill="#4a3b2f" />
+      <path d="M 1030,178 Q 1036,175 1041,178 M 1049,178 Q 1054,175 1060,178" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 1042,191 L 1038,197 L 1043,198" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 1038,206 Q 1045,212 1052,206" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+
+      
+      <path d="M 1034,272 L 972,256 L 962,276 L 1026,298" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="964" cy="264" r="11" fill="none" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+  </g>
+
+  
+  <g id="label-boxes" filter="url(#hand-drawn)">
+    
+    <rect x="135" y="256" width="184" height="42" rx="16" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect class="box-step-1" x="292" y="486" width="218" height="44" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect class="box-step-2" x="530" y="486" width="204" height="44" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="404" y="302" width="138" height="40" rx="16" fill="#eef7fd" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect x="688" y="424" width="182" height="40" rx="16" fill="#f3f3f3" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect class="box-step-3" x="742" y="322" width="204" height="44" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    <rect class="box-step-4" x="394" y="96" width="256" height="44" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+  </g>
+
+  
+  <g id="labels-text">
+    
+    <text x="600" y="52" text-anchor="middle" class="title-text">心肺機：手術時代替心臟和肺</text>
+
+    
+    <text x="227" y="283" text-anchor="middle" class="label-text-sm">心臟和肺正在休息</text>
+
+    
+    <text x="401" y="515" text-anchor="middle" class="label-text">① 含氧少的血出來</text>
+
+    
+    <text x="632" y="515" text-anchor="middle" class="label-text">② 人工肺（氧合器）</text>
+
+    
+    <text x="473" y="328" text-anchor="middle" class="label-text-sm">氧氣（O₂）</text>
+
+    
+    <text x="779" y="450" text-anchor="middle" class="label-text-sm">二氧化碳（CO₂）</text>
+
+    
+    <text x="844" y="351" text-anchor="middle" class="label-text">③ 幫浦（代替心臟）</text>
+
+    
+    <text x="522" y="125" text-anchor="middle" class="label-text">④ 含氧多的血送回身體</text>
+  </g>
+</svg>

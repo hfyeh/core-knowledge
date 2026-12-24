@@ -1,0 +1,575 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">血液怎麼凝固止血</title>
+  <desc id="svg-desc">給台灣小學四年級自然課本的動畫圖解：呈現皮膚與小血管受損後，紅血球漏出、血小板聚集堵住破洞、凝血因子織成網子形成血凝塊，最後表面形成結痂的三階段過程。</desc>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="12" result="paperNoise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.55   0 0 0 0 0.45   0 0 0 0 0.32  0 0 0 0.045 0" in="paperNoise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="19" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <clipPath id="vessel-lumen-clip">
+      <rect x="92" y="314" width="1016" height="152" rx="14" />
+    </clipPath>
+
+    
+    <clipPath id="wound-channel-clip">
+      <path d="M 562,162 L 638,162 L 626,304 L 574,304 Z" />
+    </clipPath>
+  </defs>
+
+  <style>
+    /* 基礎字體設定：清晰圓潤的繁體中文無襯線字體 */
+    .stage-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 0.5px;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .sub-label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #6e5847;
+    }
+
+    /* ============================================================
+       靜止時預設狀態（移除動畫或印成 PDF 時，停在階段 ③ 完整畫面）
+       ============================================================ */
+    .stage-pill-1, .stage-pill-2 {
+      fill: #f3ead8;
+      opacity: 0.72;
+    }
+    .stage-pill-3 {
+      fill: #ffd966;
+      opacity: 1;
+    }
+    .stage-text-1, .stage-text-2 {
+      opacity: 0.72;
+    }
+    .stage-text-3 {
+      opacity: 1;
+    }
+
+    /* 漏出的血球與傷口積血：靜止在階段 ③ 時已止血，故隱藏 */
+    .leak-rbc-1, .leak-rbc-2, .leak-rbc-3, .leak-rbc-slow, .wound-blood-pool {
+      opacity: 0;
+    }
+
+    /* 破洞處聚集的血小板：靜止時已在破洞處就位 */
+    .platelet-wave-1, .platelet-wave-2, .platelet-wave-3 {
+      opacity: 1;
+      transform: translate(0px, 0px);
+    }
+
+    /* 凝血因子形成的網與被網住的紅血球（血凝塊）：靜止時完整顯示 */
+    .fibrin-net-group {
+      opacity: 1;
+    }
+    .clot-trapped-rbc {
+      opacity: 1;
+    }
+
+    /* 結痂：靜止時完整顯示在皮膚表層切口 */
+    .scab-group {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       10 秒一輪無限循環動畫（每段動作後皆停頓 0.5 秒以上）
+       階段 ① 血管破了：0% ~ 33%（0~2.8s 動作，2.8~3.3s 停頓 0.5s）
+       階段 ② 血小板聚集：33% ~ 66%（3.3~6.1s 動作，6.1~6.6s 停頓 0.5s）
+       階段 ③ 網子補洞、結痂：66% ~ 100%（6.6~9.2s 動作，9.2~10.0s 停頓 0.8s）
+       ============================================================ */
+
+    /* 上方三階段標題亮起切換 */
+    .stage-pill-1 { animation: pill1Anim 10s infinite linear; }
+    .stage-text-1 { animation: text1Anim 10s infinite linear; }
+    .stage-pill-2 { animation: pill2Anim 10s infinite linear; }
+    .stage-text-2 { animation: text2Anim 10s infinite linear; }
+    .stage-pill-3 { animation: pill3Anim 10s infinite linear; }
+    .stage-text-3 { animation: text3Anim 10s infinite linear; }
+
+    @keyframes pill1Anim {
+      0%, 32%   { fill: #ffd966; opacity: 1; }
+      34%, 98%  { fill: #f3ead8; opacity: 0.45; }
+      100%      { fill: #ffd966; opacity: 1; }
+    }
+    @keyframes text1Anim {
+      0%, 32%   { opacity: 1; }
+      34%, 98%  { opacity: 0.5; }
+      100%      { opacity: 1; }
+    }
+
+    @keyframes pill2Anim {
+      0%, 32%   { fill: #f3ead8; opacity: 0.45; }
+      34%, 65%  { fill: #ffd966; opacity: 1; }
+      67%, 100% { fill: #f3ead8; opacity: 0.45; }
+    }
+    @keyframes text2Anim {
+      0%, 32%   { opacity: 0.5; }
+      34%, 65%  { opacity: 1; }
+      67%, 100% { opacity: 0.5; }
+    }
+
+    @keyframes pill3Anim {
+      0%, 65%   { fill: #f3ead8; opacity: 0.45; }
+      67%, 98%  { fill: #ffd966; opacity: 1; }
+      100%      { fill: #f3ead8; opacity: 0.45; }
+    }
+    @keyframes text3Anim {
+      0%, 65%   { opacity: 0.5; }
+      67%, 98%  { opacity: 1; }
+      100%      { opacity: 0.5; }
+    }
+
+    /* 血管內正常流動的紅血球（左 → 右持續緩慢流動） */
+    .flow-rbc-a { animation: flowStreamA 10s infinite linear; }
+    .flow-rbc-b { animation: flowStreamB 10s infinite linear; }
+    .flow-rbc-c { animation: flowStreamC 10s infinite linear; }
+    .flow-platelet-bg { animation: flowPlateletBg 10s infinite linear; }
+
+    @keyframes flowStreamA {
+      0%   { transform: translateX(0px); }
+      50%  { transform: translateX(480px); }
+      50.01% { transform: translateX(-480px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes flowStreamB {
+      0%   { transform: translateX(0px); }
+      75%  { transform: translateX(720px); }
+      75.01% { transform: translateX(-240px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes flowStreamC {
+      0%   { transform: translateX(0px); }
+      25%  { transform: translateX(240px); }
+      25.01% { transform: translateX(-720px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes flowPlateletBg {
+      0%   { transform: translateX(0px); }
+      60%  { transform: translateX(560px); }
+      60.01% { transform: translateX(-380px); }
+      100% { transform: translateX(0px); }
+    }
+
+    /* 階段 ①：紅血球從破洞一顆顆漏出，傷口積血上升 */
+    .leak-rbc-1 { animation: leakCell1 10s infinite ease-out; }
+    .leak-rbc-2 { animation: leakCell2 10s infinite ease-out; }
+    .leak-rbc-3 { animation: leakCell3 10s infinite ease-out; }
+    .leak-rbc-slow { animation: leakCellSlow 10s infinite ease-in-out; }
+    .wound-blood-pool { animation: woundPoolAnim 10s infinite ease-in-out; }
+
+    @keyframes leakCell1 {
+      0%        { opacity: 0; transform: translate(-18px, 38px); }
+      4%        { opacity: 1; transform: translate(-6px, 16px); }
+      24%, 33%  { opacity: 1; transform: translate(4px, -108px); }
+      38%, 100% { opacity: 0; transform: translate(4px, -116px); }
+    }
+    @keyframes leakCell2 {
+      0%, 6%    { opacity: 0; transform: translate(-22px, 42px); }
+      10%       { opacity: 1; transform: translate(-4px, 12px); }
+      27%, 33%  { opacity: 1; transform: translate(-8px, -78px); }
+      38%, 100% { opacity: 0; transform: translate(-8px, -84px); }
+    }
+    @keyframes leakCell3 {
+      0%, 12%   { opacity: 0; transform: translate(-14px, 36px); }
+      16%       { opacity: 1; transform: translate(2px, 10px); }
+      29%, 33%  { opacity: 1; transform: translate(8px, -46px); }
+      38%, 100% { opacity: 0; transform: translate(8px, -50px); }
+    }
+
+    /* 階段 ② 前半：漏出變慢（一顆紅血球緩緩往上擠，遇到血小板變慢並被擋住） */
+    @keyframes leakCellSlow {
+      0%, 31%   { opacity: 0; transform: translate(-10px, 34px); }
+      35%       { opacity: 1; transform: translate(-2px, 14px); }
+      52%, 61%  { opacity: 1; transform: translate(2px, -14px); }
+      67%, 100% { opacity: 0; transform: translate(2px, -14px); }
+    }
+
+    /* 傷口通道內的血液積聚與退去 */
+    @keyframes woundPoolAnim {
+      0%, 4%    { opacity: 0; transform: translateY(90px); }
+      26%, 66%  { opacity: 0.92; transform: translateY(0px); }
+      78%, 100% { opacity: 0; transform: translateY(35px); }
+    }
+
+    /* 階段 ②：血小板從左側血流一顆一顆游過來黏在破洞邊 */
+    .platelet-wave-1 { animation: plateletArrive1 10s infinite ease-out; }
+    .platelet-wave-2 { animation: plateletArrive2 10s infinite ease-out; }
+    .platelet-wave-3 { animation: plateletArrive3 10s infinite ease-out; }
+
+    @keyframes plateletArrive1 {
+      0%, 32%   { opacity: 0; transform: translate(-170px, 52px); }
+      35%       { opacity: 1; transform: translate(-120px, 38px); }
+      45%, 98%  { opacity: 1; transform: translate(0px, 0px); }
+      100%      { opacity: 0; transform: translate(0px, 0px); }
+    }
+    @keyframes plateletArrive2 {
+      0%, 39%   { opacity: 0; transform: translate(-190px, 64px); }
+      42%       { opacity: 1; transform: translate(-130px, 44px); }
+      53%, 98%  { opacity: 1; transform: translate(0px, 0px); }
+      100%      { opacity: 0; transform: translate(0px, 0px); }
+    }
+    @keyframes plateletArrive3 {
+      0%, 46%   { opacity: 0; transform: translate(-180px, 56px); }
+      49%       { opacity: 1; transform: translate(-115px, 36px); }
+      60%, 98%  { opacity: 1; transform: translate(0px, 0px); }
+      100%      { opacity: 0; transform: translate(0px, 0px); }
+    }
+
+    /* 階段 ③：凝血因子織成網子、網住紅血球成血凝塊、表面形成結痂 */
+    .fibrin-net-group { animation: fibrinWeaveAnim 10s infinite ease-in-out; }
+    .clot-trapped-rbc { animation: clotTrapAnim 10s infinite ease-in-out; }
+    .scab-group { animation: scabFormAnim 10s infinite ease-in-out; }
+
+    @keyframes fibrinWeaveAnim {
+      0%, 65%   { opacity: 0; transform: scale(0.86); transform-origin: 600px 308px; }
+      78%, 98%  { opacity: 1; transform: scale(1); transform-origin: 600px 308px; }
+      100%      { opacity: 0; transform: scale(0.86); transform-origin: 600px 308px; }
+    }
+
+    @keyframes clotTrapAnim {
+      0%, 68%   { opacity: 0; transform: translate(-24px, 18px); }
+      80%, 98%  { opacity: 1; transform: translate(0px, 0px); }
+      100%      { opacity: 0; transform: translate(-24px, 18px); }
+    }
+
+    @keyframes scabFormAnim {
+      0%, 72%   { opacity: 0; }
+      86%, 98%  { opacity: 1; }
+      100%      { opacity: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g id="stage-headers">
+    
+    <g filter="url(#hand-drawn-ink)">
+      <rect class="stage-pill-1" x="120" y="22" width="280" height="52" rx="22" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text class="stage-text stage-text-1" x="260" y="56" text-anchor="middle">① 血管破了</text>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <path d="M 412,48 L 438,48 M 430,41 L 439,48 L 430,55" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <rect class="stage-pill-2" x="450" y="22" width="300" height="52" rx="22" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text class="stage-text stage-text-2" x="600" y="56" text-anchor="middle">② 血小板聚集</text>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <path d="M 762,48 L 788,48 M 780,41 L 789,48 L 780,55" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <rect class="stage-pill-3" x="800" y="22" width="290" height="52" rx="22" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+    <text class="stage-text stage-text-3" x="945" y="56" text-anchor="middle">③ 網子補洞、結痂</text>
+  </g>
+
+  
+  <g id="anatomy-cross-section">
+    
+    <g filter="url(#crayon-texture)">
+      
+      <path d="M 94,202 L 566,202 L 575,296 L 94,296 Z" fill="#fae1d3" />
+      
+      <path d="M 634,202 L 1106,202 L 1106,296 L 625,296 Z" fill="#fae1d3" />
+      
+      <path d="M 564,168 L 636,168 L 625,296 L 575,296 Z" fill="#f3cfc0" />
+    </g>
+
+    
+    <g filter="url(#crayon-texture)">
+      
+      <path d="M 94,166 C 240,163 410,165 562,166 L 566,203 L 94,203 Z" fill="#f2c49b" />
+      
+      <path d="M 638,166 C 790,164 960,165 1106,166 L 1106,203 L 634,203 Z" fill="#f2c49b" />
+    </g>
+
+    
+    <g filter="url(#crayon-texture)">
+      <rect x="94" y="312" width="1012" height="154" rx="14" fill="#fdf1d6" />
+    </g>
+
+    
+    <g clip-path="url(#wound-channel-clip)">
+      <path class="wound-blood-pool" d="M 560,174 Q 600,166 640,174 L 632,306 L 568,306 Z" fill="#d83a3a" filter="url(#crayon-texture)" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 94,295 L 94,166 C 250,163 410,165 562,166 L 567,203 L 575,295" stroke-width="4" />
+      
+      <path d="M 625,295 L 633,203 L 638,166 C 790,164 950,165 1106,166 L 1106,295" stroke-width="4" />
+      
+      <path d="M 96,203 L 565,203" stroke-width="2.5" stroke-dasharray="10 6" />
+      <path d="M 635,203 L 1104,203" stroke-width="2.5" stroke-dasharray="10 6" />
+    </g>
+
+    
+    <g id="leaking-rbcs" filter="url(#hand-drawn-ink)">
+      
+      <g class="leak-rbc-1">
+        <ellipse cx="596" cy="296" rx="15" ry="11" transform="rotate(-18 596 296)" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="596" cy="296" rx="7" ry="4.5" transform="rotate(-18 596 296)" fill="#b32424" />
+      </g>
+      
+      <g class="leak-rbc-2">
+        <ellipse cx="606" cy="298" rx="15" ry="11" transform="rotate(22 606 298)" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="606" cy="298" rx="7" ry="4.5" transform="rotate(22 606 298)" fill="#b32424" />
+      </g>
+      
+      <g class="leak-rbc-3">
+        <ellipse cx="592" cy="300" rx="14" ry="10.5" transform="rotate(10 592 300)" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="592" cy="300" rx="6.5" ry="4" transform="rotate(10 592 300)" fill="#b32424" />
+      </g>
+      
+      <g class="leak-rbc-slow">
+        <ellipse cx="600" cy="302" rx="14.5" ry="10.5" transform="rotate(-8 600 302)" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="600" cy="302" rx="6.5" ry="4" transform="rotate(-8 600 302)" fill="#b32424" />
+      </g>
+    </g>
+
+    
+    <g id="vessel-walls">
+      <g filter="url(#crayon-texture)">
+        
+        <rect x="94" y="295" width="481" height="19" rx="8" fill="#e9968a" />
+        
+        <rect x="625" y="295" width="481" height="19" rx="8" fill="#e9968a" />
+        
+        <rect x="94" y="465" width="1012" height="20" rx="9" fill="#e9968a" />
+      </g>
+      <g filter="url(#hand-drawn-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M 94,295 L 574,295 L 571,305 L 575,314 L 94,314 Z" />
+        
+        <path d="M 626,295 L 1106,295 L 1106,314 L 625,314 L 629,304 Z" />
+        
+        <rect x="94" y="465" width="1012" height="20" rx="9" />
+      </g>
+    </g>
+
+    
+    <g id="bloodstream-contents" clip-path="url(#vessel-lumen-clip)" filter="url(#hand-drawn-ink)">
+      
+      <g opacity="0.55" stroke="#8c6d53" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 122,360 L 162,360 M 153,353 L 163,360 L 153,367" />
+        <path d="M 122,422 L 162,422 M 153,415 L 163,422 L 153,429" />
+      </g>
+
+      
+      <g class="flow-rbc-a">
+        <g transform="translate(230, 355) rotate(-12)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+        <g transform="translate(360, 425) rotate(15)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+        <g transform="translate(490, 378) rotate(-8)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+      </g>
+
+      
+      <g class="flow-rbc-b">
+        <g transform="translate(170, 418) rotate(10)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+        <g transform="translate(310, 368) rotate(-18)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+        <g transform="translate(430, 412) rotate(6)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+      </g>
+
+      
+      <g class="flow-rbc-c">
+        <g transform="translate(680, 365) rotate(14)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+        <g transform="translate(815, 420) rotate(-11)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+        <g transform="translate(945, 372) rotate(9)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+        <g transform="translate(1035, 428) rotate(-15)">
+          <ellipse cx="0" cy="0" rx="18" ry="12" fill="#d83a3a" stroke="#4a3b2f" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="8.5" ry="5" fill="#b32424" />
+        </g>
+      </g>
+
+      
+      <g class="flow-platelet-bg">
+        <path d="M 270,392 Q 277,385 284,391 Q 288,399 279,403 Q 270,402 270,392 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M 405,348 Q 413,343 419,350 Q 421,358 412,360 Q 404,357 405,348 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M 520,432 Q 528,426 534,433 Q 536,441 527,443 Q 519,440 520,432 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M 745,402 Q 753,396 759,403 Q 761,411 752,413 Q 744,410 745,402 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.5" />
+        <path d="M 885,352 Q 893,346 899,353 Q 901,361 892,363 Q 884,360 885,352 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.5" />
+      </g>
+    </g>
+
+    
+    <g id="platelet-plug" filter="url(#hand-drawn-ink)">
+      
+      <g class="platelet-wave-1">
+        <path d="M 573,305 Q 581,297 590,304 Q 593,314 583,318 Q 572,315 573,305 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.8" />
+        <path d="M 612,303 Q 621,296 628,304 Q 630,313 620,317 Q 611,313 612,303 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.8" />
+        <path d="M 576,320 Q 585,313 593,320 Q 595,329 585,332 Q 575,329 576,320 Z" fill="#f7dc6f" stroke="#4a3b2f" stroke-width="2.8" />
+      </g>
+
+      
+      <g class="platelet-wave-2">
+        <path d="M 591,308 Q 600,301 609,308 Q 611,317 601,321 Q 590,317 591,308 Z" fill="#ffe066" stroke="#4a3b2f" stroke-width="2.8" />
+        <path d="M 608,319 Q 617,312 625,319 Q 627,328 617,331 Q 607,328 608,319 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.8" />
+        <path d="M 584,292 Q 593,286 601,293 Q 603,302 593,305 Q 583,301 584,292 Z" fill="#f7dc6f" stroke="#4a3b2f" stroke-width="2.8" />
+      </g>
+
+      
+      <g class="platelet-wave-3">
+        <path d="M 602,291 Q 611,285 619,292 Q 621,301 611,304 Q 601,300 602,291 Z" fill="#ffe066" stroke="#4a3b2f" stroke-width="2.8" />
+        <path d="M 592,322 Q 601,316 609,323 Q 611,332 601,335 Q 591,331 592,322 Z" fill="#f9e076" stroke="#4a3b2f" stroke-width="2.8" />
+      </g>
+    </g>
+
+    
+    <g id="clot-trapped-cells" class="clot-trapped-rbc" filter="url(#hand-drawn-ink)">
+      <g transform="translate(589, 312) rotate(-14)">
+        <ellipse cx="0" cy="0" rx="13" ry="9" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" />
+        <ellipse cx="0" cy="0" rx="5.5" ry="3.5" fill="#b32424" />
+      </g>
+      <g transform="translate(612, 311) rotate(18)">
+        <ellipse cx="0" cy="0" rx="13" ry="9" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" />
+        <ellipse cx="0" cy="0" rx="5.5" ry="3.5" fill="#b32424" />
+      </g>
+      <g transform="translate(600, 297) rotate(6)">
+        <ellipse cx="0" cy="0" rx="12.5" ry="8.5" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" />
+        <ellipse cx="0" cy="0" rx="5" ry="3" fill="#b32424" />
+      </g>
+    </g>
+
+    
+    <g id="fibrin-mesh" class="fibrin-net-group" filter="url(#hand-drawn-ink)" stroke-linecap="round">
+      
+      <g fill="none" stroke="#6d4c1d" stroke-width="4.4">
+        <path d="M 571,292 Q 600,298 629,291" />
+        <path d="M 570,306 Q 600,301 630,308" />
+        <path d="M 572,320 Q 600,326 628,319" />
+        <path d="M 575,332 Q 600,328 625,333" />
+        <path d="M 576,289 L 622,334" />
+        <path d="M 624,289 L 578,334" />
+        <path d="M 592,287 L 608,336" />
+        <path d="M 609,287 L 591,336" />
+      </g>
+      
+      <g fill="none" stroke="#fff078" stroke-width="2.2">
+        <path d="M 571,292 Q 600,298 629,291" />
+        <path d="M 570,306 Q 600,301 630,308" />
+        <path d="M 572,320 Q 600,326 628,319" />
+        <path d="M 575,332 Q 600,328 625,333" />
+        <path d="M 576,289 L 622,334" />
+        <path d="M 624,289 L 578,334" />
+        <path d="M 592,287 L 608,336" />
+        <path d="M 609,287 L 591,336" />
+      </g>
+    </g>
+
+    
+    <g id="scab-crust" class="scab-group">
+      <g filter="url(#crayon-texture)">
+        <path d="M 560,166 C 562,155 582,152 600,153 C 618,152 638,155 640,166 C 639,176 622,181 600,181 C 578,181 561,176 560,166 Z" fill="#6e2c23" />
+      </g>
+      <g filter="url(#hand-drawn-ink)" fill="none" stroke="#4a3b2f">
+        <path d="M 560,166 C 562,155 582,152 600,153 C 618,152 638,155 640,166 C 639,176 622,181 600,181 C 578,181 561,176 560,166 Z" stroke-width="3.6" />
+        
+        <path d="M 574,163 Q 587,160 598,164" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 605,167 Q 618,164 627,168" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="callout-labels">
+    
+    <text class="sub-label" x="145" y="191" text-anchor="middle">皮膚</text>
+    <text class="sub-label" x="145" y="342" text-anchor="middle">血流方向</text>
+    <text class="sub-label" x="1035" y="342" text-anchor="middle">小血管</text>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <path d="M 465,116 L 525,116 L 560,160" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="560" cy="160" r="4.5" fill="#4a3b2f" />
+      <rect x="315" y="92" width="150" height="48" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text class="label-text" x="390" y="124" text-anchor="middle">結痂</text>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <path d="M 730,116 L 685,116 L 624,291" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="624" cy="291" r="4.5" fill="#4a3b2f" />
+      <rect x="730" y="92" width="256" height="48" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text class="label-text" x="858" y="124" text-anchor="middle">凝血因子形成的網</text>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <path d="M 460,515 L 520,440 L 579,327" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="579" cy="327" r="4.5" fill="#4a3b2f" />
+      <rect x="220" y="515" width="286" height="50" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text class="label-text" x="363" y="548" text-anchor="middle">血小板（platelets）</text>
+
+    
+    <g filter="url(#hand-drawn-ink)">
+      <path d="M 735,515 L 680,440 L 607,315" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="607" cy="315" r="4.5" fill="#4a3b2f" />
+      <rect x="695" y="515" width="170" height="50" rx="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+    <text class="label-text" x="780" y="548" text-anchor="middle">血凝塊</text>
+  </g>
+</svg>

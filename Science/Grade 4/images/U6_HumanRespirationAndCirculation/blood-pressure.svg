@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="血壓太高會傷害血管比較圖解">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0.045 0" in="noise" result="paperGrain" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="label-box-wobble">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="3" result="boxTurb" />
+      <feDisplacementMap in="SourceGraphic" in2="boxTurb" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="19" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix type="matrix" in="grain" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0" result="alphaGrain" />
+      <feComposite in="displaced" in2="alphaGrain" operator="arithmetic" k1="0" k2="0.94" k3="0.12" k4="0" />
+    </filter>
+  </defs>
+
+  
+  <g id="background-layer">
+    <rect x="0" y="0" width="1200" height="560" fill="#fbf5e8" />
+    <rect x="0" y="0" width="1200" height="560" filter="url(#paper-texture)" />
+    <rect x="16" y="16" width="1168" height="528" rx="18" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-opacity="0.28" filter="url(#hand-drawn-line)" />
+    <line x1="600" y1="98" x2="600" y2="512" stroke="#4a3b2f" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" stroke-opacity="0.45" />
+  </g>
+
+  
+  <g id="left-column-graphics">
+    
+    <rect x="142" y="105" width="236" height="48" rx="22" fill="#e6f2dc" filter="url(#crayon-fill)" />
+    <rect x="140" y="103" width="236" height="48" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#label-box-wobble)" />
+
+    
+    <circle cx="412" cy="128" r="22" fill="#52a847" filter="url(#crayon-fill)" />
+    <circle cx="410" cy="127" r="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    <path d="M 399,127 L 407,136 L 423,118" fill="none" stroke="#fbf5e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+    
+    <g id="left-gauge">
+      <rect x="293" y="236" width="14" height="14" fill="#d9d2c5" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      <circle cx="301" cy="204" r="35" fill="#fffdf7" filter="url(#crayon-fill)" />
+      <circle cx="300" cy="203" r="35" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      
+      <path d="M 274,211 A 27,27 0 0,1 287,180" fill="none" stroke="#b7d97c" stroke-width="7" stroke-linecap="round" />
+      <path d="M 289,179 A 27,27 0 0,1 311,179" fill="none" stroke="#4ca642" stroke-width="7" stroke-linecap="round" />
+      <path d="M 313,180 A 27,27 0 0,1 326,211" fill="none" stroke="#d83a3a" stroke-width="7" stroke-linecap="round" />
+      
+      <line x1="274" y1="203" x2="280" y2="203" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="300" y1="176" x2="300" y2="182" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="326" y1="203" x2="320" y2="203" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      
+      <line x1="300" y1="212" x2="300" y2="181" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <circle cx="300" cy="212" r="5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g id="healthy-artery">
+      
+      <path d="M 255,254 Q 300,245 345,254" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 268,246 Q 300,239 332,246" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7" filter="url(#hand-drawn-line)" />
+      <path d="M 255,402 Q 300,411 345,402" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 268,410 Q 300,417 332,410" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7" filter="url(#hand-drawn-line)" />
+
+      
+      <path d="M 77,284 C 167,284 227,265 302,265 C 377,265 437,284 527,284 A 16,46 0 0,1 527,376 C 437,376 377,395 302,395 C 227,395 167,376 77,376 A 16,46 0 0,1 77,284 Z" fill="#f59ba1" filter="url(#crayon-fill)" />
+
+      
+      <path d="M 76,296 C 166,296 226,278 301,278 C 376,278 436,296 526,296 A 11,33 0 0,1 526,362 C 436,362 376,380 301,380 C 226,380 166,362 76,362 A 11,33 0 0,1 76,296 Z" fill="#d83a3a" filter="url(#crayon-fill)" />
+
+      
+      <ellipse cx="75" cy="328" rx="16" ry="46" fill="#f7adb2" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <ellipse cx="75" cy="328" rx="10.5" ry="33" fill="#b52424" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+
+      
+      <ellipse cx="525" cy="328" rx="16" ry="46" fill="#f7adb2" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <ellipse cx="525" cy="328" rx="10.5" ry="33" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+
+      
+      <path d="M 75,282 C 165,282 225,263 300,263 C 375,263 435,282 525,282" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 75,374 C 165,374 225,393 300,393 C 375,393 435,374 525,374" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 75,295 C 165,295 225,277 300,277 C 375,277 435,295 525,295" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 75,361 C 165,361 225,379 300,379 C 375,379 435,361 525,361" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+      
+      <g fill="#fff6e6" stroke="#4a3b2f" stroke-width="2.2" stroke-linejoin="round" filter="url(#hand-drawn-line)">
+        <path d="M 122,322 L 182,322 L 182,313 L 206,328 L 182,343 L 182,334 L 122,334 Z" />
+        <path d="M 255,321 L 323,321 L 323,311 L 349,328 L 323,345 L 323,335 L 255,335 Z" />
+        <path d="M 395,322 L 455,322 L 455,313 L 479,328 L 455,343 L 455,334 L 395,334 Z" />
+      </g>
+
+      
+      <circle cx="165" cy="306" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="282" cy="296" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="335" cy="360" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+      <circle cx="435" cy="306" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+
+      <circle cx="145" cy="349" r="6.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="232" cy="303" r="6.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="382" cy="354" r="6.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="462" cy="348" r="6.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="2" />
+
+      
+      <polyline points="165,316 165,422 178,422" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+      <polyline points="382,362 382,422 368,422" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="112" y="452" width="380" height="52" rx="24" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="110" y="450" width="380" height="52" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#label-box-wobble)" />
+  </g>
+
+  
+  <g id="right-column-graphics">
+    
+    <rect x="727" y="105" width="256" height="48" rx="22" fill="#f9e3e1" filter="url(#crayon-fill)" />
+    <rect x="725" y="103" width="256" height="48" rx="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#label-box-wobble)" />
+
+    
+    <circle cx="1017" cy="128" r="22" fill="#d83a3a" filter="url(#crayon-fill)" />
+    <circle cx="1015" cy="127" r="22" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+    <line x1="1015" y1="115" x2="1015" y2="129" stroke="#fbf5e8" stroke-width="5.5" stroke-linecap="round" />
+    <circle cx="1015" cy="138" r="3.2" fill="#fbf5e8" />
+
+    
+    <g id="right-gauge">
+      <rect x="893" y="236" width="14" height="14" fill="#d9d2c5" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-line)" />
+      <circle cx="901" cy="204" r="35" fill="#fffdf7" filter="url(#crayon-fill)" />
+      <circle cx="900" cy="203" r="35" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      
+      <path d="M 874,211 A 27,27 0 0,1 887,180" fill="none" stroke="#b7d97c" stroke-width="7" stroke-linecap="round" />
+      <path d="M 889,179 A 27,27 0 0,1 911,179" fill="none" stroke="#4ca642" stroke-width="7" stroke-linecap="round" />
+      <path d="M 913,180 A 27,27 0 0,1 926,211" fill="none" stroke="#d83a3a" stroke-width="7" stroke-linecap="round" />
+      
+      <line x1="874" y1="203" x2="880" y2="203" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="900" y1="176" x2="900" y2="182" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="926" y1="203" x2="920" y2="203" stroke="#4a3b2f" stroke-width="2.5" stroke-linecap="round" />
+      
+      <line x1="900" y1="212" x2="922" y2="191" stroke="#d83a3a" stroke-width="4.5" stroke-linecap="round" />
+      <circle cx="900" cy="212" r="5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g id="hardened-artery">
+      
+      <path d="M 677,282 L 1127,282 A 16,48 0 0,1 1127,378 L 677,378 A 16,48 0 0,1 677,282 Z" fill="#d6d0c5" filter="url(#crayon-fill)" />
+
+      
+      <g fill="#b5aea2" opacity="0.65" filter="url(#crayon-fill)">
+        <ellipse cx="745" cy="296" rx="26" ry="7" />
+        <ellipse cx="835" cy="295" rx="34" ry="8" />
+        <ellipse cx="955" cy="297" rx="30" ry="7" />
+        <ellipse cx="1055" cy="295" rx="25" ry="7" />
+        <ellipse cx="765" cy="360" rx="30" ry="8" />
+        <ellipse cx="870" cy="361" rx="28" ry="7" />
+        <ellipse cx="980" cy="359" rx="35" ry="8" />
+        <ellipse cx="1065" cy="361" rx="22" ry="7" />
+      </g>
+
+      
+      <path d="M 676,312 L 1126,312 A 7,17 0 0,1 1126,346 L 676,346 A 7,17 0 0,1 676,312 Z" fill="#d83a3a" filter="url(#crayon-fill)" />
+
+      
+      <ellipse cx="675" cy="328" rx="16" ry="48" fill="#ddd8ce" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <ellipse cx="675" cy="328" rx="7" ry="17" fill="#b52424" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+
+      
+      <ellipse cx="1125" cy="328" rx="16" ry="48" fill="#ddd8ce" stroke="#4a3b2f" stroke-width="3.5" filter="url(#hand-drawn-line)" />
+      <ellipse cx="1125" cy="328" rx="7" ry="17" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+
+      
+      <line x1="675" y1="280" x2="1125" y2="280" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="675" y1="376" x2="1125" y2="376" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" />
+      <line x1="675" y1="311" x2="1125" y2="311" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <line x1="675" y1="345" x2="1125" y2="345" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+
+      
+      <g fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        
+        <polyline points="756,281 764,292 758,301 767,310" />
+        <polyline points="764,292 773,296" />
+        
+        <polyline points="894,375 886,363 894,354 887,346" />
+        <polyline points="886,363 877,358" />
+        
+        <polyline points="1022,281 1014,293 1022,302 1016,310" />
+        <polyline points="1014,293 1005,297" />
+      </g>
+
+      
+      <g fill="#fff6e6" stroke="#4a3b2f" stroke-width="1.8" stroke-linejoin="round" filter="url(#hand-drawn-line)">
+        <path d="M 716,324 L 752,324 L 752,319 L 767,328 L 752,337 L 752,332 L 716,332 Z" />
+        <path d="M 786,324 L 822,324 L 822,319 L 837,328 L 822,337 L 822,332 L 786,332 Z" />
+        <path d="M 856,324 L 892,324 L 892,319 L 907,328 L 892,337 L 892,332 L 856,332 Z" />
+        <path d="M 926,324 L 962,324 L 962,319 L 977,328 L 962,337 L 962,332 L 926,332 Z" />
+        <path d="M 996,324 L 1032,324 L 1032,319 L 1047,328 L 1032,337 L 1032,332 L 996,332 Z" />
+      </g>
+
+      
+      <circle cx="696" cy="321" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="705" cy="336" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="776" cy="320" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="916" cy="336" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2" />
+      <circle cx="1062" cy="321" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2" />
+
+      <circle cx="692" cy="336" r="5.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="708" cy="320" r="5.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="846" cy="336" r="5.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="986" cy="320" r="5.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="1.8" />
+      <circle cx="1076" cy="335" r="5.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="1.8" />
+
+      
+      <polyline points="705,345 705,422 722,422" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <rect x="727" y="452" width="350" height="52" rx="24" fill="#fffdf7" filter="url(#crayon-fill)" />
+    <rect x="725" y="450" width="350" height="52" rx="24" fill="none" stroke="#4a3b2f" stroke-width="3.5" filter="url(#label-box-wobble)" />
+  </g>
+
+  
+  <g id="text-labels-layer" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="600" y="54" font-size="32" font-weight="800" text-anchor="middle" letter-spacing="1">血壓太高會傷害血管</text>
+    <text x="600" y="81" font-size="16" font-weight="600" fill="#6b5645" text-anchor="middle">健康動脈有彈性；血壓長期太高會讓動脈變硬，血液和養分不易運送</text>
+
+    
+    <text x="258" y="136" font-size="25" font-weight="800" text-anchor="middle">健康的動脈</text>
+    <text x="352" y="209" font-size="17" font-weight="700" fill="#3b7a32" text-anchor="start">血壓正常</text>
+
+    
+    <text x="184" y="427" font-size="16" font-weight="700" fill="#236a9e" text-anchor="start">氧氣（O₂）</text>
+    <text x="362" y="427" font-size="16" font-weight="700" fill="#7a5416" text-anchor="end">養分順暢運送</text>
+
+    
+    <text x="300" y="484" font-size="23" font-weight="800" text-anchor="middle">有彈性，會隨心跳鼓起</text>
+
+    
+    <text x="853" y="136" font-size="25" font-weight="800" text-anchor="middle">血壓長期太高</text>
+    <text x="952" y="209" font-size="17" font-weight="700" fill="#b82828" text-anchor="start">血壓過高</text>
+
+    
+    <text x="728" y="427" font-size="16" font-weight="700" fill="#9c2626" text-anchor="start">氧氣（O₂）和養分變擠、難通過</text>
+
+    
+    <text x="900" y="484" font-size="23" font-weight="800" text-anchor="middle">變硬，容易受傷</text>
+
+    
+    <g id="color-legend">
+      <rect x="425" y="520" width="22" height="14" rx="4" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2" />
+      <text x="454" y="532" font-size="15" font-weight="700">含氧多的血</text>
+
+      <circle cx="575" cy="527" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2" />
+      <text x="589" y="532" font-size="15" font-weight="700">氧氣（O₂）</text>
+
+      <circle cx="705" cy="527" r="6.5" fill="#f2b84b" stroke="#4a3b2f" stroke-width="2" />
+      <text x="718" y="532" font-size="15" font-weight="700">養分</text>
+    </g>
+  </g>
+</svg>

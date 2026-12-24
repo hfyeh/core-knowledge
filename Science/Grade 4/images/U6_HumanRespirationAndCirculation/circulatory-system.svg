@@ -1,0 +1,631 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" width="900" height="820" role="img" aria-label="四年級自然課本插圖：人體循環系統（心臟、血管和血液）">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.78
+        0 0 0 0 0.70
+        0 0 0 0 0.58
+        0 0 0 0.055 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="7" result="tex" />
+      <feDisplacementMap in="SourceGraphic" in2="tex" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="4" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <radialGradient id="artery-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="1" />
+      <stop offset="55%" stop-color="#ff8a7a" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#d83a3a" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="vein-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fce4f2" stop-opacity="1" />
+      <stop offset="55%" stop-color="#c96ba0" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#7a2f5a" stop-opacity="0" />
+    </radialGradient>
+
+    <style>
+      .label-title {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        fill: #4a3b2f;
+        letter-spacing: 1px;
+      }
+      .label-subtitle {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        fill: #66503f;
+      }
+      .callout-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .legend-heading {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        fill: #4a3b2f;
+      }
+      .legend-bold {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 15.5px;
+        font-weight: 700;
+      }
+      .legend-text {
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 14.5px;
+        font-weight: 500;
+        fill: #4a3b2f;
+      }
+      .gas-text {
+        font-family: "Noto Sans TC", "Arial", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        fill: #ffffff;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .gas-legend-text {
+        font-family: "Noto Sans TC", "Arial", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        fill: #ffffff;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+
+      /* 6 秒循環內，心臟每 1 秒收縮一次（輕輕縮小再放大） */
+      @keyframes heartBeat {
+        0%   { transform: scale(1); }
+        14%  { transform: scale(0.90); }
+        30%  { transform: scale(1.05); }
+        48%  { transform: scale(1); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes pumpWave {
+        0%   { opacity: 0.75; transform: scale(1); }
+        18%  { opacity: 0.25; transform: scale(0.96); }
+        34%  { opacity: 0.95; transform: scale(1.06); }
+        65%  { opacity: 0.45; transform: scale(1.02); }
+        100% { opacity: 0.75; transform: scale(1); }
+      }
+
+      .heart-pump-group {
+        transform-origin: 334px 324px;
+        animation: heartBeat 1s ease-in-out infinite;
+      }
+
+      .pump-wave-group {
+        transform-origin: 334px 324px;
+        animation: pumpWave 1s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="900" height="820" fill="#fbf5e8" />
+  <rect x="0" y="0" width="900" height="820" fill="#d9c6a5" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="130" y="18" width="640" height="68" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.5" />
+  </g>
+  <text x="450" y="48" text-anchor="middle" class="label-title">循環系統：心臟、血管和血液</text>
+  <text x="450" y="73" text-anchor="middle" class="label-subtitle">心臟是幫浦，把血液推進血管，血液在全身流一圈又回到心臟</text>
+
+  
+  
+  <g filter="url(#crayon-texture)">
+    
+    <circle cx="277" cy="184" r="10" fill="#f2cbb0" />
+    <circle cx="383" cy="184" r="10" fill="#f2cbb0" />
+
+    
+    <ellipse cx="330" cy="182" rx="52" ry="56" fill="#f5d3b8" />
+
+    
+    <path d="
+      M 314,234
+      L 314,264
+      Q 282,266 260,276
+      L 184,436
+      Q 176,452 190,460
+      Q 204,466 213,451
+      L 268,342
+      L 268,476
+      L 272,742
+      L 316,742
+      L 322,504
+      Q 330,496 338,504
+      L 344,742
+      L 388,742
+      L 392,476
+      L 392,342
+      L 447,451
+      Q 456,466 470,460
+      Q 484,452 476,436
+      L 400,276
+      Q 378,266 346,264
+      L 346,234
+      Z" fill="#f5d3b8" />
+
+    
+    <path d="M 270,742 L 317,742 L 319,764 Q 319,773 308,773 L 260,773 Q 250,773 252,761 Q 255,747 270,742 Z" fill="#8b6f56" />
+    <path d="M 343,742 L 390,742 Q 405,747 408,761 Q 410,773 400,773 L 352,773 Q 341,773 341,764 Z" fill="#8b6f56" />
+
+    
+    <path d="
+      M 330,136
+      Q 362,136 368,166
+      L 339,174
+      L 339,268
+      Q 372,272 392,282
+      L 464,436
+      Q 467,444 460,447
+      Q 454,449 450,442
+      L 383,312
+      L 381,474
+      L 378,734
+      L 354,734
+      L 348,488
+      Q 330,480 312,488
+      L 306,734
+      L 282,734
+      L 279,474
+      L 277,312
+      L 210,442
+      Q 206,449 200,447
+      Q 193,444 196,436
+      L 268,282
+      Q 288,272 321,268
+      L 321,174
+      L 292,166
+      Q 298,136 330,136
+      Z" fill="#fdf4e7" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 279,175 Q 268,176 269,186 Q 270,195 280,194" stroke-width="3.2" />
+    <path d="M 381,175 Q 392,176 391,186 Q 390,195 380,194" stroke-width="3.2" />
+
+    
+    <ellipse cx="330" cy="182" rx="52" ry="56" stroke-width="3.8" />
+
+    
+    <path d="M 279,170 Q 278,125 330,124 Q 382,125 381,170 Q 373,144 358,138 Q 344,132 330,132 Q 316,132 302,138 Q 287,144 279,170 Z" fill="#4a3b2f" stroke-width="2.5" />
+
+    
+    <path d="M 304,184 Q 311,180 318,184" stroke-width="2.6" />
+    <path d="M 342,184 Q 349,180 356,184" stroke-width="2.6" />
+    <circle cx="311" cy="193" r="3.2" fill="#4a3b2f" />
+    <circle cx="349" cy="193" r="3.2" fill="#4a3b2f" />
+    <ellipse cx="299" cy="202" rx="5.5" ry="3" fill="#eaa894" stroke="none" />
+    <ellipse cx="361" cy="202" rx="5.5" ry="3" fill="#eaa894" stroke="none" />
+    <path d="M 322,208 Q 330,216 338,208" stroke-width="2.8" />
+
+    
+    <path d="
+      M 314,235
+      L 314,264
+      Q 282,266 260,276
+      L 184,436
+      Q 176,452 190,460
+      Q 204,466 213,451
+      L 268,342
+      L 268,476
+      L 272,742
+      L 316,742
+      L 322,504
+      Q 330,496 338,504
+      L 344,742
+      L 388,742
+      L 392,476
+      L 392,342
+      L 447,451
+      Q 456,466 470,460
+      Q 484,452 476,436
+      L 400,276
+      Q 378,266 346,264
+      L 346,235" stroke-width="3.8" />
+
+    
+    <path d="M 270,742 L 317,742 L 319,764 Q 319,773 308,773 L 260,773 Q 250,773 252,761 Q 255,747 270,742 Z" stroke-width="3.5" />
+    <path d="M 343,742 L 390,742 Q 405,747 408,761 Q 410,773 400,773 L 352,773 Q 341,773 341,764 Z" stroke-width="3.5" />
+
+    
+    <path d="
+      M 294,166
+      Q 300,138 330,138
+      Q 360,138 366,166
+      M 320,268
+      Q 288,272 268,282
+      L 198,434
+      M 211,439
+      L 277,312
+      L 279,474
+      L 282,732
+      M 306,732
+      L 312,488
+      Q 330,480 348,488
+      L 354,732
+      M 378,732
+      L 381,474
+      L 383,312
+      L 449,439
+      M 462,434
+      L 392,282
+      Q 372,272 340,268" stroke="#b69376" stroke-width="2" stroke-dasharray="5,4" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <path d="M 325,144 L 325,304" stroke="#7a2f5a" stroke-width="5" />
+    <path d="M 302,154 L 325,164" stroke="#7a2f5a" stroke-width="3.2" />
+    <path d="M 356,142 L 325,152" stroke="#7a2f5a" stroke-width="3.2" />
+
+    
+    <path d="M 205,442 L 246,368 L 292,303 L 323,314" stroke="#7a2f5a" stroke-width="5" />
+    <path d="M 222,414 L 234,420" stroke="#7a2f5a" stroke-width="3.2" />
+    <path d="M 262,344 L 274,350" stroke="#7a2f5a" stroke-width="3.2" />
+
+    
+    <path d="M 465,442 L 424,368 L 378,303 L 332,316" stroke="#7a2f5a" stroke-width="5" />
+    <path d="M 448,414 L 436,420" stroke="#7a2f5a" stroke-width="3.2" />
+    <path d="M 408,344 L 396,350" stroke="#7a2f5a" stroke-width="3.2" />
+
+    
+    <path d="M 288,730 L 289,615 L 291,505 L 327,472" stroke="#7a2f5a" stroke-width="5" />
+    <path d="M 277,672 L 288,664" stroke="#7a2f5a" stroke-width="3.2" />
+    <path d="M 279,568 L 290,560" stroke="#7a2f5a" stroke-width="3.2" />
+
+    <path d="M 376,730 L 375,615 L 373,505 L 327,472" stroke="#7a2f5a" stroke-width="5" />
+    <path d="M 387,672 L 376,664" stroke="#7a2f5a" stroke-width="3.2" />
+    <path d="M 385,568 L 374,560" stroke="#7a2f5a" stroke-width="3.2" />
+
+    
+    <path d="M 327,472 L 327,344" stroke="#7a2f5a" stroke-width="5.5" />
+
+    
+    
+    <path d="M 339,298 L 339,148" stroke="#d83a3a" stroke-width="5" />
+    <path d="M 339,162 L 312,148" stroke="#d83a3a" stroke-width="3.2" />
+    <path d="M 339,156 L 365,146" stroke="#d83a3a" stroke-width="3.2" />
+
+    
+    <path d="M 332,296 L 285,291 L 235,360 L 195,436" stroke="#d83a3a" stroke-width="5" />
+    <path d="M 255,332 L 239,326" stroke="#d83a3a" stroke-width="3.2" />
+    <path d="M 218,395 L 203,390" stroke="#d83a3a" stroke-width="3.2" />
+
+    
+    <path d="M 344,296 L 385,291 L 435,360 L 475,436" stroke="#d83a3a" stroke-width="5" />
+    <path d="M 415,332 L 431,326" stroke="#d83a3a" stroke-width="3.2" />
+    <path d="M 452,395 L 467,390" stroke="#d83a3a" stroke-width="3.2" />
+
+    
+    <path d="M 342,348 L 342,472" stroke="#d83a3a" stroke-width="5.5" />
+
+    
+    <path d="M 342,472 L 303,505 L 301,615 L 300,730" stroke="#d83a3a" stroke-width="5" />
+    <path d="M 302,560 L 313,568" stroke="#d83a3a" stroke-width="3.2" />
+    <path d="M 300,664 L 311,672" stroke="#d83a3a" stroke-width="3.2" />
+
+    
+    <path d="M 342,472 L 361,505 L 363,615 L 364,730" stroke="#d83a3a" stroke-width="5" />
+    <path d="M 362,560 L 351,568" stroke="#d83a3a" stroke-width="3.2" />
+    <path d="M 364,664 L 353,672" stroke="#d83a3a" stroke-width="3.2" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <path d="M 347,225 L 347,207 M 343,213 L 347,207 L 351,213" stroke="#d83a3a" stroke-width="2.4" />
+    <path d="M 243,323 L 234,340 M 233,333 L 234,340 L 240,337" stroke="#d83a3a" stroke-width="2.4" />
+    <path d="M 427,323 L 436,340 M 430,337 L 436,340 L 437,333" stroke="#d83a3a" stroke-width="2.4" />
+    <path d="M 309,595 L 309,614 M 305,608 L 309,614 L 313,608" stroke="#d83a3a" stroke-width="2.4" />
+    <path d="M 355,595 L 355,614 M 351,608 L 355,614 L 359,608" stroke="#d83a3a" stroke-width="2.4" />
+
+    
+    <path d="M 317,207 L 317,225 M 313,219 L 317,225 L 321,219" stroke="#7a2f5a" stroke-width="2.4" />
+    <path d="M 250,378 L 259,361 M 253,364 L 259,361 L 260,368" stroke="#7a2f5a" stroke-width="2.4" />
+    <path d="M 420,378 L 411,361 M 410,368 L 411,361 L 417,364" stroke="#7a2f5a" stroke-width="2.4" />
+    <path d="M 280,614 L 280,595 M 276,601 L 280,595 L 284,601" stroke="#7a2f5a" stroke-width="2.4" />
+    <path d="M 384,614 L 384,595 M 380,601 L 384,595 L 388,601" stroke="#7a2f5a" stroke-width="2.4" />
+  </g>
+
+  
+  
+
+  
+  
+  <g transform="translate(339, 245)">
+    <circle cx="0" cy="0" r="8" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">O₂</text>
+    <animateMotion path="M 0,53 L 0,-97" dur="6s" begin="-1.8s" repeatCount="indefinite" />
+  </g>
+  
+  <g transform="translate(339, 185)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fff9db" />
+    <animateMotion path="M 0,113 L 0,-37" dur="6s" begin="-4.8s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(260, 326)">
+    <circle cx="0" cy="0" r="8" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">O₂</text>
+    <animateMotion path="M 72,-30 L 25,-35 L -25,34 L -65,110" dur="6s" begin="-2.2s" repeatCount="indefinite" />
+  </g>
+  
+  <g transform="translate(215, 398)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fff9db" />
+    <animateMotion path="M 117,-102 L 70,-107 L 20,-38 L -20,38" dur="6s" begin="-5.2s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(410, 326)">
+    <circle cx="0" cy="0" r="8" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">O₂</text>
+    <animateMotion path="M -66,-30 L -25,-35 L 25,34 L 65,110" dur="6s" begin="-2.2s" repeatCount="indefinite" />
+  </g>
+  
+  <g transform="translate(455, 398)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fff9db" />
+    <animateMotion path="M -111,-102 L -70,-107 L -20,-38 L 20,38" dur="6s" begin="-5.2s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(342, 415)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fff9db" />
+    <animateMotion path="M 0,-67 L 0,57 L -39,90 L -41,200 L -42,315" dur="6s" begin="-1.0s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(302, 540)">
+    <circle cx="0" cy="0" r="8" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">O₂</text>
+    <animateMotion path="M 40,-192 L 40,-68 L 1,-35 L -1,75 L -2,190" dur="6s" begin="-3.0s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(301, 645)">
+    <circle cx="0" cy="0" r="8" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="3.6" fill="#fff9db" />
+    <animateMotion path="M 41,-297 L 41,-173 L 2,-140 L 0,-30 L -1,85" dur="6s" begin="-5.0s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(342, 445)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fff9db" />
+    <animateMotion path="M 0,-97 L 0,27 L 19,60 L 21,170 L 22,285" dur="6s" begin="-1.5s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(362, 555)">
+    <circle cx="0" cy="0" r="8" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">O₂</text>
+    <animateMotion path="M -20,-207 L -20,-83 L -1,-50 L 1,60 L 2,175" dur="6s" begin="-3.5s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(364, 685)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#artery-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fff9db" />
+    <animateMotion path="M -22,-337 L -22,-213 L -3,-180 L -1,-70 L 0,45" dur="6s" begin="-5.5s" repeatCount="indefinite" />
+  </g>
+
+  
+  
+  <g transform="translate(325, 200)">
+    <circle cx="0" cy="0" r="8" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">CO₂</text>
+    <animateMotion path="M 0,-56 L 0,104" dur="6s" begin="-2.1s" repeatCount="indefinite" />
+  </g>
+  
+  <g transform="translate(325, 265)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fce8f4" />
+    <animateMotion path="M 0,-121 L 0,39" dur="6s" begin="-5.1s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(232, 394)">
+    <circle cx="0" cy="0" r="8" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">CO₂</text>
+    <animateMotion path="M -27,48 L 14,-26 L 60,-91 L 91,-80" dur="6s" begin="-1.6s" repeatCount="indefinite" />
+  </g>
+  
+  <g transform="translate(278, 324)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fce8f4" />
+    <animateMotion path="M -73,118 L -32,44 L 14,-21 L 45,-10" dur="6s" begin="-4.6s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(438, 394)">
+    <circle cx="0" cy="0" r="8" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">CO₂</text>
+    <animateMotion path="M 27,48 L -14,-26 L -60,-91 L -91,-80" dur="6s" begin="-1.6s" repeatCount="indefinite" />
+  </g>
+  
+  <g transform="translate(392, 324)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fce8f4" />
+    <animateMotion path="M 73,118 L 32,44 L -14,-21 L -45,-10" dur="6s" begin="-4.6s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(289, 645)">
+    <circle cx="0" cy="0" r="8" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">CO₂</text>
+    <animateMotion path="M -1,85 L 0,-30 L 2,-140 L 38,-173 L 38,-301" dur="6s" begin="-1.3s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(291, 520)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fce8f4" />
+    <animateMotion path="M -3,210 L -2,95 L 0,-15 L 36,-48 L 36,-176" dur="6s" begin="-3.3s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(327, 412)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fce8f4" />
+    <animateMotion path="M -39,318 L -38,203 L -36,93 L 0,60 L 0,-68" dur="6s" begin="-5.3s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g transform="translate(375, 635)">
+    <circle cx="0" cy="0" r="8" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="9.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="0" y="0" class="gas-text">CO₂</text>
+    <animateMotion path="M 1,95 L 0,-20 L -2,-130 L -48,-163 L -48,-291" dur="6s" begin="-1.8s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(373, 515)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fce8f4" />
+    <animateMotion path="M 3,215 L 2,100 L 0,-10 L -46,-43 L -46,-171" dur="6s" begin="-3.8s" repeatCount="indefinite" />
+  </g>
+  <g transform="translate(327, 382)">
+    <circle cx="0" cy="0" r="7.5" fill="url(#vein-glow)" />
+    <circle cx="0" cy="0" r="3.4" fill="#fce8f4" />
+    <animateMotion path="M 49,348 L 48,233 L 46,123 L 0,90 L 0,-38" dur="6s" begin="-5.8s" repeatCount="indefinite" />
+  </g>
+
+  
+  <g class="pump-wave-group">
+    <g filter="url(#hand-ink)" fill="none" stroke-linecap="round">
+      
+      <path d="M 301,314 Q 296,326 302,338" stroke="#7a2f5a" stroke-width="2.6" />
+      <path d="M 366,314 Q 371,326 365,338" stroke="#d83a3a" stroke-width="2.6" />
+    </g>
+  </g>
+
+  <g class="heart-pump-group">
+    <g filter="url(#hand-ink)">
+      
+      <path d="
+        M 332,298
+        C 316,295 306,308 308,325
+        C 310,342 323,354 337,356
+        C 334,336 333,316 332,298 Z" fill="#8f345c" />
+
+      
+      <path d="
+        M 332,298
+        C 348,295 361,306 360,324
+        C 359,341 348,354 337,356
+        C 334,336 333,316 332,298 Z" fill="#d83a3a" />
+
+      
+      <path d="
+        M 332,298
+        C 316,295 306,308 308,325
+        C 310,342 323,354 337,356
+        C 348,354 359,341 360,324
+        C 361,306 348,295 332,298 Z" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linejoin="round" />
+      <path d="M 332,300 Q 333,328 337,354" fill="none" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  
+  <g filter="url(#hand-ink)">
+    <rect x="24" y="212" width="222" height="48" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 246,244 L 311,312" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="311" cy="312" r="4" fill="#4a3b2f" />
+  </g>
+  <text x="135" y="242" text-anchor="middle" class="callout-text">心臟（heart）：幫浦</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="24" y="516" width="214" height="46" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 238,539 L 288,539" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="288" cy="539" r="4" fill="#4a3b2f" />
+  </g>
+  <text x="131" y="545" text-anchor="middle" class="callout-text">血管（blood vessel）</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="24" y="622" width="192" height="46" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.2" />
+    <path d="M 216,645 L 298,645" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" />
+    <circle cx="298" cy="645" r="4" fill="#4a3b2f" />
+  </g>
+  <text x="120" y="651" text-anchor="middle" class="callout-text">血液（blood）</text>
+
+  
+  
+  <g filter="url(#hand-ink)">
+    <rect x="528" y="135" width="346" height="405" rx="18" fill="#fffaf0" stroke="#4a3b2f" stroke-width="3.4" />
+    <line x1="552" y1="184" x2="850" y2="184" stroke="#d4c2a8" stroke-width="2.4" stroke-linecap="round" />
+
+    
+    <line x1="554" y1="226" x2="606" y2="226" stroke="#d83a3a" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M 602,219 L 613,226 L 602,233" fill="none" stroke="#d83a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="561" y1="298" x2="613" y2="298" stroke="#7a2f5a" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M 565,291 L 554,298 L 565,305" fill="none" stroke="#7a2f5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    <line x1="552" y1="340" x2="850" y2="340" stroke="#d4c2a8" stroke-width="2.2" stroke-dasharray="5,4" />
+
+    
+    <circle cx="584" cy="378" r="13" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+
+    
+    <circle cx="584" cy="432" r="13" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.2" />
+
+    <line x1="552" y1="466" x2="850" y2="466" stroke="#d4c2a8" stroke-width="2.2" />
+  </g>
+
+  
+  <text x="701" y="168" text-anchor="middle" class="legend-heading">圖例說明</text>
+
+  <text x="626" y="218" class="legend-bold" fill="#d83a3a">鮮紅血管</text>
+  <text x="626" y="241" class="legend-text">從心臟出去的血（含氧多）</text>
+
+  <text x="626" y="290" class="legend-bold" fill="#7a2f5a">暗紅血管</text>
+  <text x="626" y="313" class="legend-text">回到心臟的血（含氧少）</text>
+
+  <text x="584" y="378" class="gas-legend-text">O₂</text>
+  <text x="610" y="383" class="legend-text">氧氣（O₂）：隨鮮紅血送到全身</text>
+
+  <text x="584" y="432" class="gas-legend-text">CO₂</text>
+  <text x="610" y="437" class="legend-text">二氧化碳（CO₂）：隨暗紅血帶回</text>
+
+  <text x="701" y="495" text-anchor="middle" class="legend-bold" fill="#4a3b2f">血液循環一圈的方向：</text>
+  <text x="701" y="520" text-anchor="middle" class="legend-text">心臟 → 鮮紅血管 → 全身 → 暗紅血管 → 心臟</text>
+
+  
+  <g filter="url(#hand-ink)">
+    <rect x="528" y="566" width="346" height="176" rx="18" fill="#f7eedc" stroke="#4a3b2f" stroke-width="3.2" />
+    <line x1="552" y1="610" x2="850" y2="610" stroke="#d4c2a8" stroke-width="2.2" />
+  </g>
+  <text x="701" y="596" text-anchor="middle" class="legend-heading">課文重點</text>
+  <text x="554" y="640" class="legend-text">1. 循環系統由心臟、血管和血液組成。</text>
+  <text x="554" y="672" class="legend-text">2. 心臟是將血液推送到全身的幫浦。</text>
+  <text x="554" y="704" class="legend-text">3. 血管是血液在其中流動的管狀構造，</text>
+  <text x="573" y="726" class="legend-text">血液在全身持續不斷地流動。</text>
+</svg>

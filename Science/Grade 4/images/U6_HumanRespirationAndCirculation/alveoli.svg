@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="100%" height="auto" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">肺泡和包住它的微血管圖解</title>
+  <desc id="svg-desc">給台灣小學四年級自然課本的手繪童趣圖解：中間一串像葡萄的肺泡頂端連接細支氣管，外面包著微血管網。左邊暗紅偏紫的含氧少的血流進來，進行氧氣與二氧化碳交換後，變成鮮紅色的含氧多的血從右邊流出去。</desc>
+
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="12" result="grain" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.63  0 0 0 0 0.48  0 0 0 0.14 0" in="grain" result="tintedGrain" />
+      <feComposite in="tintedGrain" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="5" result="wobbleNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="19" result="pigment" />
+      <feDisplacementMap in="SourceGraphic" in2="pigment" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.92  0 0 0 0 0.78  0 0 0 0 0.68  0 0 0 0.16 0" in="pigment" result="wash" />
+      <feBlend in="displaced" in2="wash" mode="multiply" />
+    </filter>
+
+    
+    <linearGradient id="blood-grad" gradientUnits="userSpaceOnUse" x1="395" y1="330" x2="705" y2="330">
+      <stop offset="0%" stop-color="#7a2f5a" />
+      <stop offset="42%" stop-color="#a6334c" />
+      <stop offset="72%" stop-color="#d83a3a" />
+      <stop offset="100%" stop-color="#d83a3a" />
+    </linearGradient>
+
+    
+    <radialGradient id="alveolus-grad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff3ea" />
+      <stop offset="65%" stop-color="#fbe0cf" />
+      <stop offset="100%" stop-color="#f2bfa4" />
+    </radialGradient>
+
+    
+    <linearGradient id="bronchiole-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ecc0a6" />
+      <stop offset="45%" stop-color="#f9e2d2" />
+      <stop offset="100%" stop-color="#e7b699" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1100" height="640" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="640" fill="#e6d7bd" filter="url(#paper-grain)" />
+
+  
+  <g filter="url(#hand-drawn)" opacity="0.88">
+    
+    <path d="M 412,300 C 425,220 495,205 550,218 C 605,205 675,220 688,300 M 415,365 C 430,445 495,485 550,488 C 605,485 670,445 685,365" fill="none" stroke="#4a3b2f" stroke-width="13" stroke-linecap="round" />
+    
+    <path d="M 412,300 C 425,220 495,205 550,218 C 605,205 675,220 688,300 M 415,365 C 430,445 495,485 550,488 C 605,485 670,445 685,365" fill="none" stroke="url(#blood-grad)" stroke-width="7.5" stroke-linecap="round" />
+  </g>
+
+  
+  
+  <g filter="url(#watercolor-fill)" transform="translate(1.5, 1.5)">
+    
+    <path d="M 526,112 L 526,210 C 526,225 495,235 480,248 L 620,248 C 605,235 574,225 574,210 L 574,112 Z" fill="url(#bronchiole-grad)" />
+    
+    <circle cx="480" cy="268" r="44" fill="url(#alveolus-grad)" />
+    <circle cx="620" cy="268" r="44" fill="url(#alveolus-grad)" />
+    <circle cx="550" cy="282" r="46" fill="url(#alveolus-grad)" />
+    <circle cx="462" cy="348" r="46" fill="url(#alveolus-grad)" />
+    <circle cx="638" cy="348" r="46" fill="url(#alveolus-grad)" />
+    <circle cx="550" cy="366" r="48" fill="url(#alveolus-grad)" />
+    <circle cx="550" cy="442" r="44" fill="url(#alveolus-grad)" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 526,112 L 526,208 C 526,222 504,230 488,238" stroke-width="4" />
+    <path d="M 574,112 L 574,208 C 574,222 596,230 612,238" stroke-width="4" />
+    
+    <path d="M 534,118 L 534,204 M 566,118 L 566,204" stroke-width="1.8" stroke="#9e7b66" opacity="0.6" />
+
+    
+    <circle cx="480" cy="268" r="44" stroke-width="3.8" />
+    <circle cx="620" cy="268" r="44" stroke-width="3.8" />
+    <circle cx="550" cy="282" r="46" stroke-width="3.8" />
+    <circle cx="462" cy="348" r="46" stroke-width="3.8" />
+    <circle cx="638" cy="348" r="46" stroke-width="3.8" />
+    <circle cx="550" cy="366" r="48" stroke-width="3.8" />
+    <circle cx="550" cy="442" r="44" stroke-width="3.8" />
+  </g>
+
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 92,326 C 190,326 290,326 392,326" fill="none" stroke="#4a3b2f" stroke-width="29" stroke-linecap="round" />
+    <path d="M 92,326 C 190,326 290,326 392,326" fill="none" stroke="#7a2f5a" stroke-width="21.5" stroke-linecap="round" />
+
+    
+    <path d="M 708,326 C 810,326 910,326 1008,326" fill="none" stroke="#4a3b2f" stroke-width="29" stroke-linecap="round" />
+    <path d="M 708,326 C 810,326 910,326 1008,326" fill="none" stroke="#d83a3a" stroke-width="21.5" stroke-linecap="round" />
+
+    
+    
+    <g fill="none" stroke="#4a3b2f" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 388,326 C 405,280 432,248 480,244 C 522,240 535,256 550,256 C 565,256 578,240 620,244 C 668,248 695,280 712,326" />
+      
+      <path d="M 388,326 C 425,326 445,314 482,316 C 518,318 532,334 550,334 C 568,334 582,318 618,316 C 655,314 675,326 712,326" />
+      
+      <path d="M 388,326 C 405,375 432,408 482,414 C 516,418 525,446 550,446 C 575,446 584,418 618,414 C 668,408 695,375 712,326" />
+      
+      <path d="M 476,245 C 470,280 474,300 482,316 C 488,350 486,385 482,414" />
+      <path d="M 550,256 C 546,288 554,310 550,334 C 546,374 554,412 550,446" />
+      <path d="M 624,245 C 630,280 626,300 618,316 C 612,350 614,385 618,414" />
+    </g>
+
+    
+    <g fill="none" stroke="url(#blood-grad)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 388,326 C 405,280 432,248 480,244 C 522,240 535,256 550,256 C 565,256 578,240 620,244 C 668,248 695,280 712,326" />
+      
+      <path d="M 388,326 C 425,326 445,314 482,316 C 518,318 532,334 550,334 C 568,334 582,318 618,316 C 655,314 675,326 712,326" />
+      
+      <path d="M 388,326 C 405,375 432,408 482,414 C 516,418 525,446 550,446 C 575,446 584,418 618,414 C 668,408 695,375 712,326" />
+      
+      <path d="M 476,245 C 470,280 474,300 482,316 C 488,350 486,385 482,414" />
+      <path d="M 550,256 C 546,288 554,310 550,334 C 546,374 554,412 550,446" />
+      <path d="M 624,245 C 630,280 626,300 618,316 C 612,350 614,385 618,414" />
+    </g>
+  </g>
+
+  
+  
+  <g fill="#fff8ee" stroke="#4a3b2f" stroke-width="1.2" stroke-linejoin="round">
+    
+    <polygon points="145,321 163,321 163,316 175,326 163,336 163,331 145,331" />
+    <polygon points="245,321 263,321 263,316 275,326 263,336 263,331 245,331" />
+    <polygon points="335,321 353,321 353,316 365,326 353,336 353,331 335,331" />
+
+    
+    <polygon points="505,245 517,247 517,243 526,250 516,255 516,251 504,249" />
+    <polygon points="582,250 594,247 593,243 603,247 595,255 595,251 583,254" />
+    <polygon points="512,320 524,322 524,318 533,326 523,332 523,328 511,326" />
+    <polygon points="576,325 588,322 587,318 598,322 589,330 589,326 577,329" />
+    <polygon points="504,418 516,423 518,419 525,429 513,431 515,427 502,422" />
+    <polygon points="580,432 592,426 590,422 601,423 595,433 593,429 582,436" />
+
+    
+    <polygon points="738,321 756,321 756,316 768,326 756,336 756,331 738,331" />
+    <polygon points="835,321 853,321 853,316 865,326 853,336 853,331 835,331" />
+    <polygon points="932,321 950,321 950,316 962,326 950,336 950,331 932,331" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-weight="800" text-anchor="middle">
+    
+    <circle cx="539" cy="134" r="13" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="539" y="139" font-size="11.5" fill="#ffffff">O₂</text>
+    <path d="M 539,151 L 539,166 M 534,161 L 539,167 L 544,161" fill="none" stroke="#246fa3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <circle cx="539" cy="186" r="13" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="539" y="191" font-size="11.5" fill="#ffffff">O₂</text>
+    <path d="M 539,203 L 539,218 M 534,213 L 539,219 L 544,213" fill="none" stroke="#246fa3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <circle cx="603" cy="276" r="13" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="603" y="281" font-size="11.5" fill="#ffffff">O₂</text>
+    <path d="M 618,283 L 635,294 M 628,295 L 636,295 L 633,287" fill="none" stroke="#246fa3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <circle cx="628" cy="364" r="13" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="628" y="369" font-size="11.5" fill="#ffffff">O₂</text>
+    <path d="M 643,358 L 661,347 M 654,346 L 662,346 L 659,354" fill="none" stroke="#246fa3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    
+    <circle cx="442" cy="296" r="13" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="442" y="301" font-size="10.5" fill="#ffffff">CO₂</text>
+    <path d="M 457,290 L 474,280 M 467,279 L 475,279 L 472,287" fill="none" stroke="#555555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <circle cx="458" cy="382" r="13" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="458" y="387" font-size="10.5" fill="#ffffff">CO₂</text>
+    <path d="M 473,375 L 491,365 M 484,364 L 492,364 L 489,372" fill="none" stroke="#555555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 562,219 L 562,204 M 557,209 L 562,203 L 567,209" fill="none" stroke="#555555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="562" cy="186" r="13" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="562" y="191" font-size="10.5" fill="#ffffff">CO₂</text>
+
+    <path d="M 562,167 L 562,152 M 557,157 L 562,151 L 567,157" fill="none" stroke="#555555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="562" cy="134" r="13" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="562" y="139" font-size="10.5" fill="#ffffff">CO₂</text>
+  </g>
+
+  
+  
+  <g filter="url(#hand-drawn)">
+    
+    <path d="M 638,154 L 580,154" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="580" cy="154" r="4" fill="#4a3b2f" />
+    <rect x="638" y="130" width="144" height="46" rx="16" ry="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <path d="M 432,190 L 466,228" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="466" cy="228" r="4" fill="#4a3b2f" />
+    <rect x="224" y="162" width="208" height="48" rx="16" ry="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <path d="M 702,235 L 664,254" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="664" cy="254" r="4" fill="#4a3b2f" />
+    <rect x="702" y="210" width="144" height="46" rx="16" ry="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <path d="M 182,368 L 182,344" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="182" cy="344" r="4" fill="#4a3b2f" />
+    <rect x="86" y="368" width="192" height="48" rx="16" ry="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <path d="M 918,368 L 918,344" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="918" cy="344" r="4" fill="#4a3b2f" />
+    <rect x="822" y="368" width="192" height="48" rx="16" ry="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="46" y="492" width="348" height="114" rx="18" ry="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <rect x="658" y="484" width="396" height="122" rx="18" ry="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <g transform="translate(674, 495)">
+      
+      <path d="M 52,8 L 52,26 M 52,26 L 38,38 M 52,26 L 66,38" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+      <path d="M 45,28 C 26,30 12,50 12,74 C 12,88 22,94 36,92 C 44,91 48,84 48,72 L 48,34 C 48,30 47,28 45,28 Z" fill="#fbe0cf" stroke="#4a3b2f" stroke-width="2.6" />
+      <path d="M 59,28 C 78,30 92,50 92,74 C 92,88 82,94 68,92 C 60,91 56,84 56,72 L 56,34 C 56,30 57,28 59,28 Z" fill="#fbe0cf" stroke="#4a3b2f" stroke-width="2.6" />
+    </g>
+  </g>
+
+  
+  <g fill="#e48f6e" stroke="#4a3b2f" stroke-width="0.9">
+    
+    <circle cx="708" cy="536" r="2.5" /><circle cx="714" cy="534" r="2.4" /><circle cx="703" cy="542" r="2.5" />
+    <circle cx="709" cy="542" r="2.4" /><circle cx="715" cy="541" r="2.5" /><circle cx="698" cy="548" r="2.4" />
+    <circle cx="704" cy="548" r="2.5" /><circle cx="710" cy="548" r="2.4" /><circle cx="716" cy="548" r="2.5" />
+    <circle cx="695" cy="554" r="2.4" /><circle cx="701" cy="554" r="2.5" /><circle cx="707" cy="554" r="2.4" />
+    <circle cx="713" cy="554" r="2.5" /><circle cx="717" cy="555" r="2.3" /><circle cx="693" cy="560" r="2.4" />
+    <circle cx="699" cy="560" r="2.5" /><circle cx="705" cy="560" r="2.4" /><circle cx="711" cy="560" r="2.5" />
+    <circle cx="716" cy="561" r="2.4" /><circle cx="692" cy="566" r="2.4" /><circle cx="698" cy="566" r="2.5" />
+    <circle cx="704" cy="566" r="2.4" /><circle cx="710" cy="566" r="2.5" /><circle cx="716" cy="567" r="2.4" />
+    <circle cx="694" cy="572" r="2.4" /><circle cx="700" cy="572" r="2.5" /><circle cx="706" cy="572" r="2.4" />
+    <circle cx="712" cy="572" r="2.5" /><circle cx="716" cy="573" r="2.3" /><circle cx="697" cy="578" r="2.4" />
+    <circle cx="703" cy="578" r="2.5" /><circle cx="709" cy="578" r="2.4" /><circle cx="714" cy="578" r="2.3" />
+    
+    <circle cx="744" cy="536" r="2.5" /><circle cx="738" cy="534" r="2.4" /><circle cx="749" cy="542" r="2.5" />
+    <circle cx="743" cy="542" r="2.4" /><circle cx="737" cy="541" r="2.5" /><circle cx="754" cy="548" r="2.4" />
+    <circle cx="748" cy="548" r="2.5" /><circle cx="742" cy="548" r="2.4" /><circle cx="736" cy="548" r="2.5" />
+    <circle cx="757" cy="554" r="2.4" /><circle cx="751" cy="554" r="2.5" /><circle cx="745" cy="554" r="2.4" />
+    <circle cx="739" cy="554" r="2.5" /><circle cx="735" cy="555" r="2.3" /><circle cx="759" cy="560" r="2.4" />
+    <circle cx="753" cy="560" r="2.5" /><circle cx="747" cy="560" r="2.4" /><circle cx="741" cy="560" r="2.5" />
+    <circle cx="736" cy="561" r="2.4" /><circle cx="760" cy="566" r="2.4" /><circle cx="754" cy="566" r="2.5" />
+    <circle cx="748" cy="566" r="2.4" /><circle cx="742" cy="566" r="2.5" /><circle cx="736" cy="567" r="2.4" />
+    <circle cx="758" cy="572" r="2.4" /><circle cx="752" cy="572" r="2.5" /><circle cx="746" cy="572" r="2.4" />
+    <circle cx="740" cy="572" r="2.5" /><circle cx="736" cy="573" r="2.3" /><circle cx="755" cy="578" r="2.4" />
+    <circle cx="749" cy="578" r="2.5" /><circle cx="743" cy="578" r="2.4" /><circle cx="738" cy="578" r="2.3" />
+  </g>
+
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="48" y="56" font-size="30" font-weight="800">肺泡和包住它的微血管</text>
+    <text x="48" y="88" font-size="18" font-weight="600" fill="#6b5645">每個肺泡外面都包著微血管網，暗紅的血流進來交換氣體，變成鮮紅的血流出去。</text>
+
+    
+    <text x="710" y="161" font-size="21" font-weight="700" text-anchor="middle">細支氣管</text>
+
+    
+    <text x="328" y="194" font-size="21" font-weight="700" text-anchor="middle">肺泡（alveoli）</text>
+
+    
+    <text x="774" y="241" font-size="21" font-weight="700" text-anchor="middle">微血管網</text>
+
+    
+    <circle cx="114" cy="392" r="9" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="2" />
+    <text x="194" y="400" font-size="21" font-weight="700" text-anchor="middle">含氧少的血</text>
+
+    
+    <circle cx="850" cy="392" r="9" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2" />
+    <text x="930" y="400" font-size="21" font-weight="700" text-anchor="middle">含氧多的血</text>
+
+    
+    <circle cx="78" cy="526" r="13" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="78" y="531" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">O₂</text>
+    <text x="102" y="533" font-size="18" font-weight="700">氧氣（從肺泡進入血液）</text>
+
+    <circle cx="78" cy="572" r="13" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="78" y="577" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">CO₂</text>
+    <text x="102" y="579" font-size="18" font-weight="700">二氧化碳（從血液排進肺泡）</text>
+
+    
+    <text x="792" y="534" font-size="20" font-weight="700">肺裡大約有</text>
+    <text x="792" y="574" font-size="28" font-weight="800" fill="#b8372a">6 億個肺泡</text>
+  </g>
+</svg>

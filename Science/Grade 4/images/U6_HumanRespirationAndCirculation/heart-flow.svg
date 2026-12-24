@@ -1,0 +1,664 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" role="img" aria-label="血液流經心臟的路徑示意圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="3" result="noise" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.045 0" in="noise" result="softNoise" />
+      <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="14" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <marker id="ptr-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+      <circle cx="5" cy="5" r="4" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  <style>
+    .label-title {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .label-note {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #5c3d28;
+    }
+    .label-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .label-small {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .badge-num {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .gas-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      fill: #ffffff;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    /* 12 秒一輪：紅血球依序走完 ① → ⑧ → 主動脈 → 全身 → 腔靜脈 */
+    #blood-drop-group {
+      transform: translate(378px, 200px);
+      animation: blood-journey 12s ease-in-out infinite;
+    }
+    #blood-drop-core {
+      fill: #7a2f5a;
+      animation: blood-oxygenation 12s linear infinite;
+    }
+
+    @keyframes blood-journey {
+      0%, 4.2% {
+        transform: translate(378px, 200px);
+        opacity: 1;
+      }
+      10%, 14.2% {
+        transform: translate(425px, 365px);
+        opacity: 1;
+      }
+      21%, 25.2% {
+        transform: translate(450px, 535px);
+        opacity: 1;
+      }
+      29% {
+        transform: translate(493px, 415px);
+        opacity: 1;
+      }
+      34%, 38.2% {
+        transform: translate(535px, 178px);
+        opacity: 1;
+      }
+      44%, 54% {
+        transform: translate(865px, 185px);
+        opacity: 1;
+      }
+      60%, 64.2% {
+        transform: translate(785px, 315px);
+        opacity: 1;
+      }
+      69.5%, 73.7% {
+        transform: translate(652px, 375px);
+        opacity: 1;
+      }
+      80.5%, 84.7% {
+        transform: translate(632px, 540px);
+        opacity: 1;
+      }
+      88.5% {
+        transform: translate(572px, 410px);
+        opacity: 1;
+      }
+      91% {
+        transform: translate(575px, 255px);
+        opacity: 1;
+      }
+      93% {
+        transform: translate(720px, 275px);
+        opacity: 1;
+      }
+      95.2% {
+        transform: translate(755px, 665px);
+        opacity: 1;
+      }
+      96.2% {
+        transform: translate(755px, 690px);
+        opacity: 0;
+      }
+      96.5% {
+        transform: translate(378px, 145px);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(378px, 200px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes blood-oxygenation {
+      0%, 45% {
+        fill: #7a2f5a;
+      }
+      51%, 96.3% {
+        fill: #d83a3a;
+      }
+      96.4%, 100% {
+        fill: #7a2f5a;
+      }
+    }
+
+    /* 瓣膜 1：右心房 → 右心室 (於 14%–21.5% 開啟) */
+    #valve1-left {
+      transform-origin: 392px 445px;
+      animation: v1-left-anim 12s ease-in-out infinite;
+    }
+    #valve1-right {
+      transform-origin: 472px 445px;
+      animation: v1-right-anim 12s ease-in-out infinite;
+    }
+    @keyframes v1-left-anim {
+      0%, 13.5%, 22.5%, 100% { transform: rotate(0deg); }
+      15.5%, 20.5% { transform: rotate(48deg); }
+    }
+    @keyframes v1-right-anim {
+      0%, 13.5%, 22.5%, 100% { transform: rotate(0deg); }
+      15.5%, 20.5% { transform: rotate(-48deg); }
+    }
+
+    /* 瓣膜 2：右心室 → 肺動脈 (於 25%–31.5% 開啟) */
+    #valve2-left {
+      transform-origin: 472px 425px;
+      animation: v2-left-anim 12s ease-in-out infinite;
+    }
+    #valve2-right {
+      transform-origin: 514px 425px;
+      animation: v2-right-anim 12s ease-in-out infinite;
+    }
+    @keyframes v2-left-anim {
+      0%, 24.5%, 32.5%, 100% { transform: rotate(0deg); }
+      26.5%, 30.5% { transform: rotate(-48deg); }
+    }
+    @keyframes v2-right-anim {
+      0%, 24.5%, 32.5%, 100% { transform: rotate(0deg); }
+      26.5%, 30.5% { transform: rotate(48deg); }
+    }
+
+    /* 瓣膜 3：左心房 → 左心室 (於 73.5%–80.5% 開啟) */
+    #valve3-left {
+      transform-origin: 606px 445px;
+      animation: v3-left-anim 12s ease-in-out infinite;
+    }
+    #valve3-right {
+      transform-origin: 690px 445px;
+      animation: v3-right-anim 12s ease-in-out infinite;
+    }
+    @keyframes v3-left-anim {
+      0%, 73%, 81.5%, 100% { transform: rotate(0deg); }
+      75%, 79.5% { transform: rotate(48deg); }
+    }
+    @keyframes v3-right-anim {
+      0%, 73%, 81.5%, 100% { transform: rotate(0deg); }
+      75%, 79.5% { transform: rotate(-48deg); }
+    }
+
+    /* 瓣膜 4：左心室 → 主動脈 (於 84.5%–90.5% 開啟) */
+    #valve4-left {
+      transform-origin: 552px 432px;
+      animation: v4-left-anim 12s ease-in-out infinite;
+    }
+    #valve4-right {
+      transform-origin: 592px 432px;
+      animation: v4-right-anim 12s ease-in-out infinite;
+    }
+    @keyframes v4-left-anim {
+      0%, 84%, 91.5%, 100% { transform: rotate(0deg); }
+      86%, 89.5% { transform: rotate(-48deg); }
+    }
+    @keyframes v4-right-anim {
+      0%, 84%, 91.5%, 100% { transform: rotate(0deg); }
+      86%, 89.5% { transform: rotate(48deg); }
+    }
+
+    /* 肺部換氣動畫：CO₂ 飄出、O₂ 進入（靜止時亦可見兩顆氣體球） */
+    #co2-bubble {
+      transform: translate(925px, 148px);
+      animation: co2-release 12s ease-in-out infinite;
+    }
+    #o2-bubble {
+      transform: translate(950px, 212px);
+      animation: o2-enter 12s ease-in-out infinite;
+    }
+    @keyframes co2-release {
+      0%, 42% {
+        transform: translate(892px, 175px);
+        opacity: 0.95;
+      }
+      53% {
+        transform: translate(975px, 118px);
+        opacity: 1;
+      }
+      58%, 100% {
+        transform: translate(985px, 110px);
+        opacity: 0.85;
+      }
+    }
+    @keyframes o2-enter {
+      0%, 42% {
+        transform: translate(980px, 225px);
+        opacity: 0.85;
+      }
+      53% {
+        transform: translate(895px, 195px);
+        opacity: 1;
+      }
+      58%, 100% {
+        transform: translate(970px, 222px);
+        opacity: 0.85;
+      }
+    }
+
+    /* 編號圓圈 ①–⑧ 隨血球位置亮起 */
+    #badge-1 { animation: glow-1 12s ease-in-out infinite; }
+    #badge-2 { animation: glow-2 12s ease-in-out infinite; }
+    #badge-3 { animation: glow-3 12s ease-in-out infinite; }
+    #badge-4 { animation: glow-4 12s ease-in-out infinite; }
+    #badge-5 { animation: glow-5 12s ease-in-out infinite; }
+    #badge-6 { animation: glow-6 12s ease-in-out infinite; }
+    #badge-7 { animation: glow-7 12s ease-in-out infinite; }
+    #badge-8 { animation: glow-8 12s ease-in-out infinite; }
+
+    @keyframes glow-1 {
+      0%, 5%, 97%, 100% { fill: #ffd23f; stroke-width: 3.5px; }
+      7%, 95% { fill: #fff8e6; stroke-width: 2.5px; }
+    }
+    @keyframes glow-2 {
+      0%, 9%, 15.5%, 100% { fill: #fff8e6; stroke-width: 2.5px; }
+      10%, 14.2% { fill: #ffd23f; stroke-width: 3.5px; }
+    }
+    @keyframes glow-3 {
+      0%, 20%, 26.5%, 100% { fill: #fff8e6; stroke-width: 2.5px; }
+      21%, 25.2% { fill: #ffd23f; stroke-width: 3.5px; }
+    }
+    @keyframes glow-4 {
+      0%, 33%, 39.5%, 100% { fill: #fff8e6; stroke-width: 2.5px; }
+      34%, 38.2% { fill: #ffd23f; stroke-width: 3.5px; }
+    }
+    @keyframes glow-5 {
+      0%, 43%, 55%, 100% { fill: #fff8e6; stroke-width: 2.5px; }
+      44%, 54% { fill: #ffd23f; stroke-width: 3.5px; }
+    }
+    @keyframes glow-6 {
+      0%, 59%, 65.5%, 100% { fill: #fff8e6; stroke-width: 2.5px; }
+      60%, 64.2% { fill: #ffd23f; stroke-width: 3.5px; }
+    }
+    @keyframes glow-7 {
+      0%, 68.5%, 75%, 100% { fill: #fff8e6; stroke-width: 2.5px; }
+      69.5%, 73.7% { fill: #ffd23f; stroke-width: 3.5px; }
+    }
+    @keyframes glow-8 {
+      0%, 79.5%, 86%, 100% { fill: #fff8e6; stroke-width: 2.5px; }
+      80.5%, 84.7% { fill: #ffd23f; stroke-width: 3.5px; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="1100" height="800" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1100" height="800" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <g filter="url(#hand-drawn)">
+    <rect x="36" y="20" width="380" height="54" rx="16" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.5" />
+    <rect x="434" y="23" width="630" height="48" rx="14" fill="#f3e6cc" stroke="#4a3b2f" stroke-width="2.8" />
+  </g>
+  <text x="226" y="56" class="label-title" text-anchor="middle">血液流經心臟的路徑</text>
+  <text x="749" y="54" class="label-note" text-anchor="middle">面對面看心臟：畫面左邊是「右心」，右邊是「左心」</text>
+
+  
+  <g id="anatomy-layer">
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 285 142 C 235 128, 165 145, 138 188 C 115 224, 148 258, 205 256 C 258 254, 305 236, 315 198 C 322 170, 308 150, 285 142 Z" fill="#f4b5ad" />
+      
+      <path d="M 795 142 C 845 126, 922 142, 952 186 C 976 222, 942 260, 882 258 C 826 256, 776 236, 766 198 C 758 170, 772 150, 795 142 Z" fill="#f4b5ad" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 285 142 C 235 128, 165 145, 138 188 C 115 224, 148 258, 205 256 C 258 254, 305 236, 315 198 C 322 170, 308 150, 285 142 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      
+      <path d="M 185 182 Q 205 170, 222 185 M 168 214 Q 192 204, 212 218" fill="none" stroke="#b96f67" stroke-width="2.2" stroke-linecap="round" />
+
+      <path d="M 795 142 C 845 126, 922 142, 952 186 C 976 222, 942 260, 882 258 C 826 256, 776 236, 766 198 C 758 170, 772 150, 795 142 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 835 176 Q 856 164, 874 178 M 826 218 Q 848 206, 868 220" fill="none" stroke="#b96f67" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 248 250 C 265 292, 430 295, 615 335" fill="none" stroke="#d83a3a" stroke-width="14" stroke-linecap="round" opacity="0.45" />
+      <path d="M 248 250 C 265 292, 430 295, 615 335" fill="none" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 472 430 L 472 198 L 285 198 L 285 162 L 795 162 L 795 198 L 514 198 L 514 430 Z" fill="#7a2f5a" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 472 430 L 472 198 L 285 198 M 285 162 L 795 162 M 795 198 L 514 198 L 514 430" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 552 435 L 552 275 C 552 222, 776 222, 776 292 L 776 688 L 734 688 L 734 302 C 734 264, 592 264, 592 302 L 592 435 Z" fill="#d83a3a" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 552 435 L 552 275 C 552 222, 776 222, 776 292 L 776 688 M 734 688 L 734 302 C 734 264, 592 264, 592 302 L 592 435" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 852 246 C 845 298, 795 342, 704 374 L 694 342 C 768 318, 808 282, 816 244 Z" fill="#d83a3a" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 852 246 C 845 298, 795 342, 704 374 M 694 342 C 768 318, 808 282, 816 244" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 358 142 L 398 142 L 415 328 L 375 332 Z" fill="#7a2f5a" />
+      
+      <path d="M 375 432 L 415 436 L 398 688 L 358 688 Z" fill="#7a2f5a" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 358 142 L 375 332 M 398 142 L 415 328" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+      <path d="M 375 432 L 358 688 M 415 436 L 398 688" fill="none" stroke="#4a3b2f" stroke-width="3.5" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      <path d="M 365 312
+               C 332 342, 332 425, 355 462
+               C 348 538, 388 632, 528 652
+               C 655 668, 738 588, 732 478
+               C 745 425, 738 338, 698 312
+               C 656 286, 608 302, 588 328
+               L 488 328
+               C 464 298, 405 282, 365 312 Z" fill="#ef9d90" />
+    </g>
+    <g filter="url(#hand-drawn)">
+      <path d="M 365 312
+               C 332 342, 332 425, 355 462
+               C 348 538, 388 632, 528 652
+               C 655 668, 738 588, 732 478
+               C 745 425, 738 338, 698 312
+               C 656 286, 608 302, 588 328
+               L 488 328
+               C 464 298, 405 282, 365 312 Z" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linejoin="round" />
+    </g>
+
+    
+    <g filter="url(#crayon-fill)">
+      
+      <path d="M 374 328 C 354 352, 354 415, 382 442 L 478 442 C 488 408, 482 348, 456 328 Z" fill="#7a2f5a" />
+      
+      <path d="M 382 448 C 368 518, 398 606, 514 624 C 534 626, 540 595, 532 548 L 514 425 L 472 425 L 472 448 Z" fill="#7a2f5a" />
+      
+      <path d="M 604 328 C 594 352, 594 412, 604 442 L 696 442 C 718 415, 718 352, 692 328 Z" fill="#d83a3a" />
+      
+      <path d="M 552 432 L 592 432 L 598 448 L 696 448 C 712 522, 682 612, 582 628 C 556 632, 552 595, 556 545 Z" fill="#d83a3a" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      <path d="M 374 328 C 354 352, 354 415, 382 442 L 478 442 C 488 408, 482 348, 456 328 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M 382 448 C 368 518, 398 606, 514 624 C 534 626, 540 595, 532 548 L 514 425 L 472 425 L 472 448 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M 604 328 C 594 352, 594 412, 604 442 L 696 442 C 718 415, 718 352, 692 328 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+      <path d="M 552 432 L 592 432 L 598 448 L 696 448 C 712 522, 682 612, 582 628 C 556 632, 552 595, 556 545 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" />
+    </g>
+
+    
+    <g id="valves-group">
+      
+      <path id="valve1-left" d="M 392 442 L 431 442 L 431 450 L 392 450 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+      <path id="valve1-right" d="M 433 442 L 472 442 L 472 450 L 433 450 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+      <circle cx="392" cy="446" r="4" fill="#4a3b2f" />
+      <circle cx="472" cy="446" r="4" fill="#4a3b2f" />
+
+      
+      <path id="valve2-left" d="M 472 422 L 492 416 L 492 424 L 472 429 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      <path id="valve2-right" d="M 494 416 L 514 422 L 514 429 L 494 424 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      <circle cx="472" cy="425" r="3.5" fill="#4a3b2f" />
+      <circle cx="514" cy="425" r="3.5" fill="#4a3b2f" />
+
+      
+      <path id="valve3-left" d="M 606 442 L 647 442 L 647 450 L 606 450 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+      <path id="valve3-right" d="M 649 442 L 690 442 L 690 450 L 649 450 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+      <circle cx="606" cy="446" r="4" fill="#4a3b2f" />
+      <circle cx="690" cy="446" r="4" fill="#4a3b2f" />
+
+      
+      <path id="valve4-left" d="M 552 429 L 571 423 L 571 431 L 552 436 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      <path id="valve4-right" d="M 573 423 L 592 429 L 592 436 L 573 431 Z" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+      <circle cx="552" cy="432" r="3.5" fill="#4a3b2f" />
+      <circle cx="592" cy="432" r="3.5" fill="#4a3b2f" />
+    </g>
+
+    
+    <g id="route-arrows" fill="#fff5d6" stroke="#4a3b2f" stroke-width="1.8" stroke-linejoin="round">
+      
+      <polygon points="384,295 375,276 381,276 379,254 385,254 387,276 393,276" />
+      
+      <polygon points="387,565 378,584 384,584 382,608 388,608 390,584 396,584" />
+      
+      <polygon points="432,486 423,468 429,468 429,452 435,452 435,468 441,468" />
+      
+      <polygon points="493,356 484,374 490,374 490,394 496,394 496,374 502,374" />
+      
+      <polygon points="348,180 366,171 366,177 388,177 388,183 366,183 366,189" />
+      
+      <polygon points="695,180 677,171 677,177 652,177 652,183 677,183 677,189" />
+      
+      <polygon points="732,344 745,328 748,334 768,324 771,329 751,339 754,345" />
+      
+      <polygon points="648,486 639,468 645,468 645,452 651,452 651,468 657,468" />
+      
+      <polygon points="572,356 563,374 569,374 569,394 575,394 575,374 581,374" />
+      
+      <polygon points="682,253 664,244 664,250 642,250 642,256 664,256 664,262" />
+      
+      <polygon points="755,515 746,496 752,496 752,472 758,472 758,496 764,496" />
+      
+      <polygon points="755,705 742,682 750,682 750,658 760,658 760,682 768,682" />
+    </g>
+
+    
+    <g stroke="#4a3b2f" stroke-width="2" stroke-linecap="round">
+      <line x1="912" y1="162" x2="945" y2="138" />
+      <polyline points="935,137 946,137 943,147" fill="none" />
+      <line x1="948" y1="212" x2="914" y2="202" />
+      <polyline points="922,197 913,202 919,209" fill="none" />
+    </g>
+  </g>
+
+  
+  <g id="animation-layer">
+    
+    <g id="co2-bubble">
+      <circle cx="0" cy="0" r="17" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.4" />
+      <text x="0" y="0" class="gas-text">CO₂</text>
+    </g>
+    <g id="o2-bubble">
+      <circle cx="0" cy="0" r="17" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.4" />
+      <text x="0" y="0" class="gas-text">O₂</text>
+    </g>
+
+    
+    <g id="blood-drop-group">
+      <circle cx="0" cy="0" r="16" fill="#fff8e6" opacity="0.75" />
+      <circle id="blood-drop-core" cx="0" cy="0" r="12.5" stroke="#4a3b2f" stroke-width="2.5" />
+      <circle cx="-4" cy="-4" r="3" fill="#ffffff" opacity="0.65" />
+    </g>
+  </g>
+
+  
+  <g id="station-badges">
+    
+    <circle id="badge-1" cx="342" cy="200" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="342" y="200" class="badge-num">1</text>
+
+    
+    <circle id="badge-2" cx="425" cy="398" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="425" y="398" class="badge-num">2</text>
+
+    
+    <circle id="badge-3" cx="445" cy="575" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="445" y="575" class="badge-num">3</text>
+
+    
+    <circle id="badge-4" cx="535" cy="144" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="535" y="144" class="badge-num">4</text>
+
+    
+    <circle id="badge-5" cx="842" cy="156" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="842" y="156" class="badge-num">5</text>
+
+    
+    <circle id="badge-6" cx="815" cy="312" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="815" y="312" class="badge-num">6</text>
+
+    
+    <circle id="badge-7" cx="652" cy="404" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="652" y="404" class="badge-num">7</text>
+
+    
+    <circle id="badge-8" cx="635" cy="578" r="17" fill="#fff8e6" stroke="#4a3b2f" stroke-width="2.5" />
+    <text x="635" y="578" class="badge-num">8</text>
+  </g>
+
+  
+  <g id="labels-layer">
+    
+    <g stroke="#4a3b2f" stroke-width="2.4" fill="none" stroke-linecap="round">
+      
+      <line x1="235" y1="238" x2="362" y2="238" marker-end="url(#ptr-dot)" />
+      
+      <line x1="235" y1="365" x2="375" y2="365" marker-end="url(#ptr-dot)" />
+      
+      <line x1="220" y1="446" x2="386" y2="446" marker-end="url(#ptr-dot)" />
+      
+      <line x1="235" y1="538" x2="382" y2="538" marker-end="url(#ptr-dot)" />
+      
+      <line x1="235" y1="635" x2="362" y2="635" marker-end="url(#ptr-dot)" />
+
+      
+      <line x1="518" y1="358" x2="495" y2="414" marker-end="url(#ptr-dot)" />
+      <line x1="550" y1="358" x2="572" y2="420" marker-end="url(#ptr-dot)" />
+
+      
+      <line x1="860" y1="296" x2="808" y2="296" marker-end="url(#ptr-dot)" />
+      
+      <line x1="860" y1="376" x2="704" y2="376" marker-end="url(#ptr-dot)" />
+      
+      <line x1="875" y1="446" x2="695" y2="446" marker-end="url(#ptr-dot)" />
+      
+      <line x1="860" y1="538" x2="700" y2="538" marker-end="url(#ptr-dot)" />
+      
+      <line x1="840" y1="635" x2="778" y2="635" marker-end="url(#ptr-dot)" />
+    </g>
+
+    
+    <g filter="url(#hand-drawn)">
+      
+      <rect x="155" y="92" width="120" height="40" rx="14" fill="#fffdf8" stroke="#4a3b2f" stroke-width="2.8" />
+      
+      <rect x="404" y="88" width="180" height="44" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      
+      <rect x="815" y="82" width="235" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <rect x="48" y="215" width="187" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="48" y="342" width="187" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="80" y="424" width="140" height="44" rx="15" fill="#fff7e0" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="48" y="515" width="187" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="48" y="612" width="187" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+
+      
+      <rect x="485" y="320" width="98" height="38" rx="12" fill="#fff7e0" stroke="#4a3b2f" stroke-width="2.6" />
+
+      
+      <rect x="860" y="273" width="185" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="860" y="353" width="185" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="875" y="424" width="140" height="44" rx="15" fill="#fff7e0" stroke="#4a3b2f" stroke-width="2.8" />
+      <rect x="860" y="515" width="185" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+      <rect x="840" y="612" width="222" height="46" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <text x="215" y="119" class="label-small" text-anchor="middle">肺部</text>
+    <text x="494" y="117" class="label-main" text-anchor="middle">④ 肺動脈</text>
+    <text x="932" y="112" class="label-main" text-anchor="middle">⑤ 肺（換氣）</text>
+
+    
+    <text x="992" y="160" class="label-small" text-anchor="start">放出 CO₂</text>
+    <text x="992" y="205" class="label-small" text-anchor="start">拿到 O₂</text>
+
+    <text x="141" y="245" class="label-main" text-anchor="middle">① 腔靜脈</text>
+    <text x="141" y="372" class="label-main" text-anchor="middle">② 右心房</text>
+    <text x="150" y="453" class="label-small" text-anchor="middle">瓣膜</text>
+    <text x="141" y="545" class="label-main" text-anchor="middle">③ 右心室</text>
+    <text x="141" y="642" class="label-main" text-anchor="middle">下腔靜脈</text>
+
+    <text x="534" y="345" class="label-small" text-anchor="middle">出口瓣膜</text>
+
+    <text x="952" y="303" class="label-main" text-anchor="middle">⑥ 肺靜脈</text>
+    <text x="952" y="383" class="label-main" text-anchor="middle">⑦ 左心房</text>
+    <text x="945" y="453" class="label-small" text-anchor="middle">瓣膜</text>
+    <text x="952" y="545" class="label-main" text-anchor="middle">⑧ 左心室</text>
+    <text x="951" y="642" class="label-main" text-anchor="middle">主動脈 → 全身</text>
+  </g>
+
+  
+  <g id="legend-layer">
+    <g filter="url(#hand-drawn)">
+      <rect x="36" y="726" width="1028" height="52" rx="15" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" />
+    </g>
+
+    
+    <rect x="62" y="741" width="26" height="22" rx="6" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="96" y="758" class="label-small">含氧少的血</text>
+
+    
+    <rect x="218" y="741" width="26" height="22" rx="6" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="252" y="758" class="label-small">含氧多的血</text>
+
+    
+    <circle cx="388" cy="752" r="14" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="388" y="752" class="gas-text">O₂</text>
+    <text x="410" y="758" class="label-small">氧氣（O₂）</text>
+
+    
+    <circle cx="538" cy="752" r="14" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.2" />
+    <text x="538" y="752" class="gas-text">CO₂</text>
+    <text x="560" y="758" class="label-small">二氧化碳（CO₂）</text>
+
+    
+    <rect x="724" y="748" width="20" height="7" rx="2" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2" />
+    <rect x="746" y="748" width="20" height="7" rx="2" fill="#fff4d6" stroke="#4a3b2f" stroke-width="2" />
+    <text x="776" y="758" class="label-small">瓣膜（讓血只能往前走）</text>
+  </g>
+</svg>

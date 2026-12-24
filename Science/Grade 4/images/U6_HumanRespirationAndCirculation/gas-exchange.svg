@@ -1,0 +1,580 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="肺泡裡的氣體交換示意圖">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="12" result="noise" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 0.035 0" in="noise" result="softNoise" />
+      <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="19" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <linearGradient id="blood-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a2f5a" />
+      <stop offset="34%" stop-color="#873155" />
+      <stop offset="52%" stop-color="#b43547" />
+      <stop offset="70%" stop-color="#d83a3a" />
+      <stop offset="100%" stop-color="#d83a3a" />
+    </linearGradient>
+
+    
+    <radialGradient id="alveolus-cavity-grad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fffaf0" />
+      <stop offset="75%" stop-color="#f9ebd7" />
+      <stop offset="100%" stop-color="#f2dcc2" />
+    </radialGradient>
+
+    
+    <radialGradient id="o2-ball-grad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#86ccf7" />
+      <stop offset="55%" stop-color="#4aa3df" />
+      <stop offset="100%" stop-color="#2b7cb3" />
+    </radialGradient>
+
+    
+    <radialGradient id="co2-ball-grad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#b8b8b8" />
+      <stop offset="55%" stop-color="#8a8a8a" />
+      <stop offset="100%" stop-color="#5e5e5e" />
+    </radialGradient>
+
+    
+    <clipPath id="capillary-lumen-clip">
+      <rect x="76" y="441" width="1048" height="86" rx="14" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 33px;
+      font-weight: 900;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .title-sub {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #6e5847;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18.5px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .small-hint {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      fill: #4a3b2f;
+    }
+    .gas-text {
+      font-family: "Noto Sans TC", "Arial", sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      fill: #ffffff;
+      text-anchor: middle;
+    }
+
+    /* 10 秒一輪：階段 1 吸氣 (0-30%) -&gt; 停 0.5s (30-35%) -&gt; 階段 2 氣體交換 (35-65%) -&gt; 停 0.5s (65-70%) -&gt; 階段 3 呼氣 (70-95%) -&gt; 停 0.5s (95-100%) */
+
+    /* 紅血球由左往右穩定流動，並在經過中央交換區時從暗紅偏紫 (#7a2f5a) 變成鮮紅 (#d83a3a) */
+    @keyframes rbc-flow {
+      0% {
+        transform: translate(80px, 484px);
+        fill: #7a2f5a;
+      }
+      35% {
+        transform: translate(444px, 484px);
+        fill: #7a2f5a;
+      }
+      55% {
+        transform: translate(652px, 484px);
+        fill: #d83a3a;
+      }
+      100% {
+        transform: translate(1120px, 484px);
+        fill: #d83a3a;
+      }
+    }
+
+    .rbc-1 { animation: rbc-flow 10s linear infinite; animation-delay: 0s; }
+    .rbc-2 { animation: rbc-flow 10s linear infinite; animation-delay: -1.67s; }
+    .rbc-3 { animation: rbc-flow 10s linear infinite; animation-delay: -3.33s; }
+    .rbc-4 { animation: rbc-flow 10s linear infinite; animation-delay: -5.0s; }
+    .rbc-5 { animation: rbc-flow 10s linear infinite; animation-delay: -6.67s; }
+    .rbc-6 { animation: rbc-flow 10s linear infinite; animation-delay: -8.33s; }
+
+    /* O2 球 1：隨吸氣從細支氣管進入肺泡 (0-30% 移動，30-35% 停 0.5 秒) */
+    @keyframes o2-inhale-move {
+      0% {
+        transform: translate(578px, 46px);
+        opacity: 0.2;
+      }
+      8% {
+        opacity: 1;
+      }
+      30% {
+        transform: translate(505px, 215px);
+        opacity: 1;
+      }
+      35% {
+        transform: translate(505px, 215px);
+        opacity: 1;
+      }
+      65% {
+        transform: translate(465px, 345px);
+        opacity: 1;
+      }
+      70% {
+        transform: translate(465px, 345px);
+        opacity: 1;
+      }
+      92% {
+        transform: translate(465px, 345px);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(578px, 46px);
+        opacity: 0;
+      }
+    }
+
+    /* O2 球 2：穿過肺泡壁與血管壁進入紅血球，並隨紅血球往右流 (35-65% 穿壁，65-70% 停 0.5 秒，70-95% 隨血右流) */
+    @keyframes o2-cross-move {
+      0%, 35% {
+        transform: translate(465px, 345px);
+        opacity: 1;
+      }
+      65% {
+        transform: translate(465px, 484px);
+        opacity: 1;
+      }
+      70% {
+        transform: translate(465px, 484px);
+        opacity: 1;
+      }
+      95% {
+        transform: translate(745px, 484px);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(745px, 484px);
+        opacity: 0;
+      }
+    }
+
+    /* O2 球 3：已進入右側鮮紅血液的氧氣隨血流向右輸送 */
+    @keyframes o2-carried-move {
+      0% {
+        transform: translate(745px, 484px);
+        opacity: 1;
+      }
+      30% {
+        transform: translate(1060px, 484px);
+        opacity: 1;
+      }
+      35%, 100% {
+        transform: translate(1060px, 484px);
+        opacity: 0;
+      }
+    }
+
+    /* CO2 球 1：隨缺氧血液從左側流到交換區 (0-30% 移動，30-35% 停 0.5 秒) */
+    @keyframes co2-blood-move {
+      0% {
+        transform: translate(140px, 484px);
+        opacity: 0.2;
+      }
+      8% {
+        opacity: 1;
+      }
+      30% {
+        transform: translate(430px, 484px);
+        opacity: 1;
+      }
+      35% {
+        transform: translate(430px, 484px);
+        opacity: 1;
+      }
+      65% {
+        transform: translate(735px, 484px);
+        opacity: 1;
+      }
+      70% {
+        transform: translate(735px, 484px);
+        opacity: 1;
+      }
+      92% {
+        transform: translate(735px, 484px);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(140px, 484px);
+        opacity: 0;
+      }
+    }
+
+    /* CO2 球 2：從血液往上穿過血管壁與肺泡壁進入肺泡 (35-65% 穿壁，65-70% 停 0.5 秒，70-95% 往肺泡上方移動) */
+    @keyframes co2-cross-move {
+      0%, 35% {
+        transform: translate(735px, 484px);
+        opacity: 1;
+      }
+      65% {
+        transform: translate(735px, 340px);
+        opacity: 1;
+      }
+      70% {
+        transform: translate(735px, 340px);
+        opacity: 1;
+      }
+      95% {
+        transform: translate(665px, 210px);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(665px, 210px);
+        opacity: 0;
+      }
+    }
+
+    /* CO2 球 3：隨呼氣從細支氣管排出體外 (70-95% 呼出，95-100% 停 0.5 秒) */
+    @keyframes co2-exhale-move {
+      0%, 65% {
+        transform: translate(665px, 210px);
+        opacity: 0;
+      }
+      70% {
+        transform: translate(665px, 210px);
+        opacity: 1;
+      }
+      95% {
+        transform: translate(622px, 42px);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(622px, 42px);
+        opacity: 0;
+      }
+    }
+
+    /* 箭頭呼吸節奏強調（始終保持清晰可見） */
+    @keyframes pulse-inhale {
+      0%, 30% { opacity: 1; }
+      35%, 100% { opacity: 0.72; }
+    }
+    @keyframes pulse-exchange {
+      0%, 32% { opacity: 0.78; }
+      38%, 65% { opacity: 1; }
+      70%, 100% { opacity: 0.78; }
+    }
+    @keyframes pulse-exhale {
+      0%, 68% { opacity: 0.72; }
+      72%, 95% { opacity: 1; }
+      100% { opacity: 0.72; }
+    }
+
+    .anim-o2-inhale { animation: o2-inhale-move 10s ease-in-out infinite; }
+    .anim-o2-cross { animation: o2-cross-move 10s ease-in-out infinite; }
+    .anim-o2-carried { animation: o2-carried-move 10s linear infinite; }
+
+    .anim-co2-blood { animation: co2-blood-move 10s ease-in-out infinite; }
+    .anim-co2-cross { animation: co2-cross-move 10s ease-in-out infinite; }
+    .anim-co2-exhale { animation: co2-exhale-move 10s ease-in-out infinite; }
+
+    .arrow-inhale { animation: pulse-inhale 10s ease-in-out infinite; }
+    .arrow-exchange { animation: pulse-exchange 10s ease-in-out infinite; }
+    .arrow-exhale { animation: pulse-exhale 10s ease-in-out infinite; }
+  </style>
+
+  
+  <rect x="0" y="0" width="1200" height="620" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="620" fill="#f3e8d2" opacity="0.35" filter="url(#paper-texture)" />
+
+  
+  <text x="40" y="54" class="title-main">肺泡裡的氣體交換</text>
+  <text x="40" y="86" class="title-sub">氧氣從肺泡進血液，二氧化碳從血液排出去</text>
+
+  
+  <g id="alveolus-structure">
+    
+    <path d="M 538 24
+             L 538 148
+             C 402 166, 274 230, 274 322
+             C 274 402, 326 426, 405 426
+             L 795 426
+             C 874 426, 926 402, 926 322
+             C 926 230, 798 166, 662 148
+             L 662 24 Z" fill="#f4c7b3" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 552 24
+             L 552 158
+             C 420 175, 290 236, 290 322
+             C 290 392, 336 412, 405 412
+             L 795 412
+             C 864 412, 910 392, 910 322
+             C 910 236, 780 175, 648 158
+             L 648 24 Z" fill="url(#alveolus-cavity-grad)" />
+
+    
+    <g fill="#d9967e" opacity="0.65">
+      <ellipse cx="345" cy="232" rx="6" ry="3.5" transform="rotate(-38 345 232)" />
+      <ellipse cx="292" cy="288" rx="6" ry="3.5" transform="rotate(-70 292 288)" />
+      <ellipse cx="288" cy="355" rx="6" ry="3.5" transform="rotate(72 288 355)" />
+      <ellipse cx="345" cy="414" rx="6" ry="3.5" transform="rotate(15 345 414)" />
+      <ellipse cx="420" cy="419" rx="7" ry="3.2" />
+      <ellipse cx="515" cy="419" rx="7" ry="3.2" />
+      <ellipse cx="600" cy="419" rx="7" ry="3.2" />
+      <ellipse cx="685" cy="419" rx="7" ry="3.2" />
+      <ellipse cx="780" cy="419" rx="7" ry="3.2" />
+      <ellipse cx="855" cy="414" rx="6" ry="3.5" transform="rotate(-15 855 414)" />
+      <ellipse cx="912" cy="355" rx="6" ry="3.5" transform="rotate(-72 912 355)" />
+      <ellipse cx="908" cy="288" rx="6" ry="3.5" transform="rotate(70 908 288)" />
+      <ellipse cx="855" cy="232" rx="6" ry="3.5" transform="rotate(38 855 232)" />
+    </g>
+
+    
+    <path d="M 538 24
+             L 538 148
+             C 402 166, 274 230, 274 322
+             C 274 402, 326 426, 405 426
+             L 795 426
+             C 874 426, 926 402, 926 322
+             C 926 230, 798 166, 662 148
+             L 662 24" fill="none" stroke="#4a3b2f" stroke-width="4" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+
+    <path d="M 552 24
+             L 552 158
+             C 420 175, 290 236, 290 322
+             C 290 392, 336 412, 405 412
+             L 795 412
+             C 864 412, 910 392, 910 322
+             C 910 236, 780 175, 648 158
+             L 648 24" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+  </g>
+
+  
+  <g id="capillary-structure">
+    
+    <rect x="64" y="429" width="1072" height="110" rx="22" fill="#e9a99a" filter="url(#crayon-fill)" />
+
+    
+    <rect x="76" y="441" width="1048" height="86" rx="14" fill="url(#blood-gradient)" />
+
+    
+    <g fill="#c97d6d" opacity="0.65">
+      <ellipse cx="140" cy="435" rx="7" ry="3" />
+      <ellipse cx="260" cy="435" rx="7" ry="3" />
+      <ellipse cx="390" cy="435" rx="7" ry="3" />
+      <ellipse cx="520" cy="435" rx="7" ry="3" />
+      <ellipse cx="680" cy="435" rx="7" ry="3" />
+      <ellipse cx="810" cy="435" rx="7" ry="3" />
+      <ellipse cx="940" cy="435" rx="7" ry="3" />
+      <ellipse cx="1060" cy="435" rx="7" ry="3" />
+
+      <ellipse cx="140" cy="533" rx="7" ry="3" />
+      <ellipse cx="320" cy="533" rx="7" ry="3" />
+      <ellipse cx="500" cy="533" rx="7" ry="3" />
+      <ellipse cx="680" cy="533" rx="7" ry="3" />
+      <ellipse cx="860" cy="533" rx="7" ry="3" />
+      <ellipse cx="1040" cy="533" rx="7" ry="3" />
+    </g>
+
+    
+    <g fill="none" stroke="#fff7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+      <path d="M 115 456 L 145 456 M 138 450 L 146 456 L 138 462" />
+      <path d="M 285 512 L 315 512 M 308 506 L 316 512 L 308 518" />
+      <path d="M 585 514 L 615 514 M 608 508 L 616 514 L 608 520" />
+      <path d="M 885 456 L 915 456 M 908 450 L 916 456 L 908 462" />
+      <path d="M 1045 512 L 1075 512 M 1068 506 L 1076 512 L 1068 518" />
+    </g>
+
+    
+    <g clip-path="url(#capillary-lumen-clip)">
+      
+      <g class="rbc-1" transform="translate(150, 484)" fill="#7a2f5a">
+        <ellipse cx="0" cy="0" rx="34" ry="22" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="0" cy="0" rx="15" ry="8" fill="#521d3b" opacity="0.55" />
+        <path d="M -18 -9 C -10 -14, 10 -14, 18 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+      </g>
+
+      
+      <g class="rbc-2" transform="translate(320, 484)" fill="#7a2f5a">
+        <ellipse cx="0" cy="0" rx="34" ry="22" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="0" cy="0" rx="15" ry="8" fill="#521d3b" opacity="0.55" />
+        <path d="M -18 -9 C -10 -14, 10 -14, 18 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+      </g>
+
+      
+      <g class="rbc-3" transform="translate(495, 484)" fill="#a4344c">
+        <ellipse cx="0" cy="0" rx="34" ry="22" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="0" cy="0" rx="15" ry="8" fill="#6b1f33" opacity="0.45" />
+        <path d="M -18 -9 C -10 -14, 10 -14, 18 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+      </g>
+
+      
+      <g class="rbc-4" transform="translate(675, 484)" fill="#d83a3a">
+        <ellipse cx="0" cy="0" rx="34" ry="22" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="0" cy="0" rx="15" ry="8" fill="#9e2222" opacity="0.45" />
+        <path d="M -18 -9 C -10 -14, 10 -14, 18 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+      </g>
+
+      
+      <g class="rbc-5" transform="translate(855, 484)" fill="#d83a3a">
+        <ellipse cx="0" cy="0" rx="34" ry="22" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="0" cy="0" rx="15" ry="8" fill="#9e2222" opacity="0.45" />
+        <path d="M -18 -9 C -10 -14, 10 -14, 18 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+      </g>
+
+      
+      <g class="rbc-6" transform="translate(1030, 484)" fill="#d83a3a">
+        <ellipse cx="0" cy="0" rx="34" ry="22" stroke="#4a3b2f" stroke-width="3" />
+        <ellipse cx="0" cy="0" rx="15" ry="8" fill="#9e2222" opacity="0.45" />
+        <path d="M -18 -9 C -10 -14, 10 -14, 18 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+      </g>
+    </g>
+
+    
+    <path d="M 66 429 L 1134 429" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <path d="M 66 441 L 1134 441" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <path d="M 66 527 L 1134 527" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <path d="M 66 539 L 1134 539" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+  </g>
+
+  
+  <g id="gas-arrows">
+    
+    <g class="arrow-inhale" filter="url(#hand-drawn-ink)">
+      <path d="M 578 36 L 578 134" stroke="#4aa3df" stroke-width="7" stroke-linecap="round" />
+      <path d="M 565 122 L 578 144 L 591 122 Z" fill="#4aa3df" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="arrow-exhale" filter="url(#hand-drawn-ink)">
+      <path d="M 622 144 L 622 46" stroke="#8a8a8a" stroke-width="7" stroke-linecap="round" />
+      <path d="M 609 58 L 622 36 L 635 58 Z" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="arrow-exchange" filter="url(#hand-drawn-ink)">
+      <path d="M 465 332 L 465 456" stroke="#4aa3df" stroke-width="9" stroke-linecap="round" />
+      <path d="M 448 446 L 465 474 L 482 446 Z" fill="#4aa3df" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    </g>
+
+    
+    <g class="arrow-exchange" filter="url(#hand-drawn-ink)">
+      <path d="M 735 470 L 735 346" stroke="#8a8a8a" stroke-width="9" stroke-linecap="round" />
+      <path d="M 718 356 L 735 328 L 752 356 Z" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="3" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  
+  <text x="530" y="92" class="small-hint" text-anchor="end">吸進</text>
+  <text x="670" y="92" class="small-hint" text-anchor="start">呼出</text>
+
+  
+  <g id="gas-particles">
+    
+    <g class="anim-o2-inhale" transform="translate(578, 92)">
+      <circle cx="0" cy="0" r="18" fill="url(#o2-ball-grad)" stroke="#245d85" stroke-width="2.5" />
+      <circle cx="-6" cy="-6" r="4" fill="#ffffff" opacity="0.65" />
+      <text x="0" y="5" class="gas-text">O₂</text>
+    </g>
+
+    
+    <g class="anim-o2-cross" transform="translate(465, 412)">
+      <circle cx="0" cy="0" r="18" fill="url(#o2-ball-grad)" stroke="#245d85" stroke-width="2.5" />
+      <circle cx="-6" cy="-6" r="4" fill="#ffffff" opacity="0.65" />
+      <text x="0" y="5" class="gas-text">O₂</text>
+    </g>
+
+    
+    <g class="anim-o2-carried" transform="translate(855, 484)">
+      <circle cx="0" cy="0" r="17" fill="url(#o2-ball-grad)" stroke="#245d85" stroke-width="2.5" />
+      <circle cx="-5" cy="-5" r="3.8" fill="#ffffff" opacity="0.65" />
+      <text x="0" y="5" class="gas-text">O₂</text>
+    </g>
+
+    
+    <g class="anim-co2-blood" transform="translate(320, 484)">
+      <circle cx="0" cy="0" r="18" fill="url(#co2-ball-grad)" stroke="#474747" stroke-width="2.5" />
+      <circle cx="-6" cy="-6" r="4" fill="#ffffff" opacity="0.55" />
+      <text x="0" y="5" class="gas-text">CO₂</text>
+    </g>
+
+    
+    <g class="anim-co2-cross" transform="translate(735, 412)">
+      <circle cx="0" cy="0" r="18" fill="url(#co2-ball-grad)" stroke="#474747" stroke-width="2.5" />
+      <circle cx="-6" cy="-6" r="4" fill="#ffffff" opacity="0.55" />
+      <text x="0" y="5" class="gas-text">CO₂</text>
+    </g>
+
+    
+    <g class="anim-co2-exhale" transform="translate(622, 92)">
+      <circle cx="0" cy="0" r="18" fill="url(#co2-ball-grad)" stroke="#474747" stroke-width="2.5" />
+      <circle cx="-6" cy="-6" r="4" fill="#ffffff" opacity="0.55" />
+      <text x="0" y="5" class="gas-text">CO₂</text>
+    </g>
+  </g>
+
+  
+  <g id="labels-and-callouts">
+    
+    <path d="M 730 68 L 656 76" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <circle cx="656" cy="76" r="4.5" fill="#4a3b2f" />
+    <rect x="730" y="42" width="336" height="50" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="898" y="74" class="label-text" text-anchor="middle">空氣的流動（movement of air）</text>
+
+    
+    <rect x="314" y="262" width="248" height="50" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="438" y="294" class="label-text" text-anchor="middle">氧氣進入（oxygen in）</text>
+
+    
+    <rect x="610" y="262" width="302" height="50" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="761" y="294" class="label-text" text-anchor="middle">二氧化碳排出（carbon dioxide out）</text>
+
+    
+    <path d="M 278 378 L 368 418" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <circle cx="368" cy="418" r="4.5" fill="#4a3b2f" />
+    <rect x="24" y="348" width="256" height="50" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="152" y="380" class="label-text" text-anchor="middle">肺泡壁（alveolus wall）</text>
+
+    
+    <path d="M 896 378 L 826 434" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <circle cx="826" cy="434" r="4.5" fill="#4a3b2f" />
+    <rect x="894" y="348" width="286" height="50" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="1037" y="380" class="label-text" text-anchor="middle">血管壁（blood vessel wall）</text>
+
+    
+    <path d="M 212 558 L 212 512" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-ink)" />
+    <circle cx="212" cy="512" r="4.5" fill="#4a3b2f" />
+    <rect x="116" y="556" width="192" height="48" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-drawn-ink)" />
+    <text x="212" y="587" class="label-text" text-anchor="middle">血液（blood）</text>
+
+    
+    <rect x="756" y="556" width="380" height="48" rx="18" fill="#fffdf8" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-drawn-ink)" />
+    <circle cx="792" cy="580" r="13" fill="url(#o2-ball-grad)" stroke="#245d85" stroke-width="2" />
+    <text x="862" y="586" class="small-hint" text-anchor="middle">氧氣（O₂）</text>
+    <circle cx="948" cy="580" r="13" fill="url(#co2-ball-grad)" stroke="#474747" stroke-width="2" />
+    <text x="1044" y="586" class="small-hint" text-anchor="middle">二氧化碳（CO₂）</text>
+  </g>
+</svg>

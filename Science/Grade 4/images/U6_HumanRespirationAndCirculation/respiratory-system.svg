@@ -1,0 +1,412 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="3" result="paperNoise" />
+      <feDiffuseLighting in="paperNoise" lighting-color="#fbf5e8" surfaceScale="1.1" result="paperLight">
+        <feDistantLight azimuth="45" elevation="68" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="paperLight" mode="multiply" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-drawn-line">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="8" result="lineNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="lineNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="19" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="11" result="washNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="washNoise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <marker id="airflow-arrow" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.2 6 Z" fill="#4aa3df" stroke="#2c7bb6" stroke-width="1" stroke-linejoin="round" />
+    </marker>
+
+    
+    <marker id="leader-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+      <circle cx="5" cy="5" r="3.6" fill="#4a3b2f" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="720" fill="#fbf5e8" filter="url(#paper-texture)" />
+
+  
+  <rect x="18" y="16" width="964" height="688" rx="18" fill="none" stroke="#c8b89e" stroke-width="2" stroke-dasharray="10 6" filter="url(#hand-drawn-line)" />
+
+  
+  <g id="title-group">
+    <path d="M 215 66 Q 500 72 785 65" fill="none" stroke="#e5c87b" stroke-width="8" stroke-linecap="round" opacity="0.65" filter="url(#crayon-fill)" />
+    <text x="500" y="54" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="28" font-weight="800" fill="#4a3b2f" letter-spacing="1">
+      呼吸系統：上呼吸系統和下呼吸系統
+    </text>
+  </g>
+
+  
+  <g id="zone-backgrounds">
+    
+    <rect x="64" y="84" width="872" height="251" rx="20" fill="#faecc0" opacity="0.82" filter="url(#watercolor-wash)" />
+    <rect x="64" y="84" width="872" height="251" rx="20" fill="none" stroke="#d4b459" stroke-width="2.5" filter="url(#hand-drawn-line)" />
+
+    
+    <rect x="64" y="335" width="872" height="354" rx="20" fill="#d5edd4" opacity="0.82" filter="url(#watercolor-wash)" />
+    <rect x="64" y="335" width="872" height="354" rx="20" fill="none" stroke="#7cb37c" stroke-width="2.5" filter="url(#hand-drawn-line)" />
+
+    
+    <line x1="64" y1="335" x2="936" y2="335" stroke="#6b5645" stroke-width="2.8" stroke-dasharray="9 7" />
+  </g>
+
+  
+  <g id="character-body">
+    
+    <path d="M 446 282
+             C 430 304, 384 326, 368 368
+             L 354 648
+             L 646 648
+             L 632 368
+             C 616 326, 570 304, 554 282 Z" fill="#d9e8f2" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 454 268
+             L 454 308
+             C 454 322, 546 322, 546 308
+             L 546 258
+             C 566 244, 576 218, 575 186
+             C 574 132, 535 104, 488 106
+             C 444 108, 424 138, 422 178
+             C 421 192, 419 201, 408 214
+             C 402 221, 405 228, 416 230
+             L 422 231
+             C 420 239, 421 245, 425 248
+             C 421 253, 422 259, 427 262
+             C 429 271, 439 275, 454 268 Z" fill="#f6cfa9" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 424 166
+             C 424 128, 452 98, 498 98
+             C 550 98, 584 132, 582 184
+             C 581 206, 573 224, 560 232
+             C 562 212, 558 194, 548 186
+             C 542 182, 536 190, 534 200
+             C 528 186, 524 164, 514 154
+             C 496 140, 468 140, 448 146
+             C 436 150, 429 158, 424 166 Z" fill="#4a3728" filter="url(#crayon-fill)" />
+
+    
+    <path d="M 424 166
+             C 424 128, 452 98, 498 98
+             C 550 98, 584 132, 582 184
+             C 581 206, 573 224, 560 232
+             C 562 212, 558 194, 548 186
+             C 542 182, 536 190, 534 200
+             C 528 186, 524 164, 514 154
+             C 496 140, 468 140, 448 146
+             C 436 150, 429 158, 424 166 Z" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+    
+    <path d="M 424 166
+             C 421 188, 419 201, 408 214
+             C 402 221, 405 228, 416 230
+             L 422 231
+             C 420 239, 421 245, 425 248
+             C 421 253, 422 259, 427 262
+             C 429 271, 439 275, 454 268
+             L 454 304" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+    <path d="M 546 262 L 546 304" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+    
+    <path d="M 545 186 C 557 183, 563 196, 558 210 C 554 220, 545 221, 541 215" fill="#f6cfa9" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+    
+    <path d="M 446 175 Q 455 170 463 174" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <ellipse cx="455" cy="186" rx="3.8" ry="4.5" fill="#4a3b2f" />
+    <circle cx="453.8" cy="184.5" r="1.3" fill="#ffffff" />
+    
+    <ellipse cx="442" cy="240" rx="7" ry="4" fill="#ee9b8a" opacity="0.55" />
+    
+    <path d="M 424 252 Q 432 256 439 251" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+
+    
+    <path d="M 454 296 C 430 312, 384 330, 368 368 L 354 648" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    <path d="M 546 296 C 570 312, 616 330, 632 368 L 646 648" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    <path d="M 448 302 Q 500 326 552 302" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+
+    
+    <path d="M 476 298
+             L 476 364
+             C 425 384, 384 436, 384 516
+             C 384 574, 392 614, 414 632
+             L 586 632
+             C 608 614, 616 574, 616 516
+             C 616 436, 575 384, 524 364
+             L 524 298 Z" fill="#fffaf0" opacity="0.88" stroke="#b59e84" stroke-width="2.2" stroke-dasharray="6 4" filter="url(#hand-drawn-line)" />
+  </g>
+
+  
+  <g id="respiratory-organs">
+    
+    <g id="organ-sinus">
+      <path d="M 429 156
+               C 429 146, 444 143, 450 151
+               C 454 157, 450 165, 441 165
+               C 433 165, 429 161, 429 156 Z" fill="#ffe2b5" filter="url(#crayon-fill)" />
+      <path d="M 429 156
+               C 429 146, 444 143, 450 151
+               C 454 157, 450 165, 441 165
+               C 433 165, 429 161, 429 156 Z" fill="none" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g id="organ-nose">
+      <path d="M 417 226
+               C 425 204, 445 190, 468 193
+               C 486 195, 496 207, 499 224
+               L 485 227
+               C 479 216, 463 213, 444 218
+               C 433 221, 426 226, 422 229 Z" fill="#f59b8c" filter="url(#crayon-fill)" />
+      <path d="M 417 226
+               C 425 204, 445 190, 468 193
+               C 486 195, 496 207, 499 224" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 424 228 C 436 221, 464 216, 484 226" fill="none" stroke="#4a3b2f" stroke-width="2.8" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g id="organ-throat">
+      <path d="M 484 224
+               L 501 224
+               C 507 248, 509 278, 509 308
+               L 489 308
+               C 489 278, 487 248, 484 224 Z" fill="#f28c7d" filter="url(#crayon-fill)" />
+      <path d="M 484 226 C 487 252, 489 280, 489 308" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+      <path d="M 501 224 C 507 248, 509 278, 509 308" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-drawn-line)" />
+    </g>
+
+    
+    <g id="organ-voice-box">
+      <path d="M 484 312
+               C 484 307, 514 307, 514 312
+               L 516 346
+               C 516 355, 511 360, 500 360
+               C 489 360, 484 355, 484 346 Z" fill="#ef7a68" filter="url(#crayon-fill)" />
+      <path d="M 484 312
+               C 484 307, 514 307, 514 312
+               L 516 346
+               C 516 355, 511 360, 500 360
+               C 489 360, 484 355, 484 346 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      
+      <path d="M 489 327 Q 500 331 511 327" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 489 343 Q 500 347 511 343" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="organ-trachea">
+      
+      <path d="M 490 360
+               L 510 360
+               L 510 432
+               L 542 464
+               L 533 475
+               L 500 446
+               L 467 475
+               L 458 464
+               L 490 432 Z" fill="#f7b4a6" filter="url(#crayon-fill)" />
+      
+      <path d="M 490 360 L 490 432 L 458 464" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <path d="M 510 360 L 510 432 L 542 464" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      <path d="M 467 475 L 500 446 L 533 475" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+      
+      <line x1="491" y1="373" x2="509" y2="373" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="491" y1="387" x2="509" y2="387" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="491" y1="401" x2="509" y2="401" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="491" y1="415" x2="509" y2="415" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="491" y1="429" x2="509" y2="429" stroke="#4a3b2f" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="organ-lungs">
+      
+      <path d="M 476 422
+               C 446 420, 412 448, 398 494
+               C 388 528, 386 568, 394 584
+               C 418 560, 452 547, 484 545
+               C 487 540, 488 525, 488 504
+               L 486 442
+               C 486 428, 482 422, 476 422 Z" fill="#f59bb0" filter="url(#crayon-fill)" />
+      <path d="M 476 422
+               C 446 420, 412 448, 398 494
+               C 388 528, 386 568, 394 584
+               C 418 560, 452 547, 484 545
+               C 487 540, 488 525, 488 504
+               L 486 442
+               C 486 428, 482 422, 476 422 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+      
+      <path d="M 524 422
+               C 554 420, 588 448, 602 494
+               C 612 528, 614 568, 606 584
+               C 582 560, 548 547, 516 545
+               C 513 540, 512 525, 512 504
+               L 514 442
+               C 514 428, 518 422, 524 422 Z" fill="#f59bb0" filter="url(#crayon-fill)" />
+      <path d="M 524 422
+               C 554 420, 588 448, 602 494
+               C 612 528, 614 568, 606 584
+               C 582 560, 548 547, 516 545
+               C 513 540, 512 525, 512 504
+               L 514 442
+               C 514 428, 518 422, 524 422 Z" fill="none" stroke="#4a3b2f" stroke-width="3.4" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+
+      
+      <path d="M 465 470 L 436 492 M 450 482 L 444 514 M 436 492 L 414 504 M 462 475 L 460 526 M 460 506 L 434 532" fill="none" stroke="#ffd6e0" stroke-width="4" stroke-linecap="round" />
+      <path d="M 535 470 L 564 492 M 550 482 L 556 514 M 564 492 L 586 504 M 538 475 L 540 526 M 540 506 L 566 532" fill="none" stroke="#ffd6e0" stroke-width="4" stroke-linecap="round" />
+
+      
+      <circle cx="414" cy="504" r="5" fill="#4aa3df" stroke="#ffffff" stroke-width="1.2" />
+      <circle cx="434" cy="532" r="5" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.2" />
+      <circle cx="586" cy="504" r="5" fill="#4aa3df" stroke="#ffffff" stroke-width="1.2" />
+      <circle cx="566" cy="532" r="5" fill="#8a8a8a" stroke="#ffffff" stroke-width="1.2" />
+    </g>
+
+    
+    <g id="organ-diaphragm">
+      <path d="M 388 592
+               C 420 530, 580 530, 612 592
+               L 606 610
+               C 574 550, 426 550, 394 610 Z" fill="#d97866" filter="url(#crayon-fill)" />
+      <path d="M 388 592
+               C 420 530, 580 530, 612 592
+               L 606 610
+               C 574 550, 426 550, 394 610 Z" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" filter="url(#hand-drawn-line)" />
+    </g>
+  </g>
+
+  
+  <g id="airflow-pathway">
+    
+    <path d="M 342 232
+             C 372 232, 398 231, 422 225
+             C 448 205, 476 202, 493 218
+             C 499 245, 500 295, 500 345
+             L 500 434" fill="none" stroke="#4aa3df" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+
+    
+    <path d="M 500 434 L 444 484" fill="none" stroke="#4aa3df" stroke-width="3.6" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#airflow-arrow)" />
+
+    
+    <path d="M 500 434 L 556 484" fill="none" stroke="#4aa3df" stroke-width="3.6" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#airflow-arrow)" />
+
+    
+    <g id="incoming-o2-balls">
+      <circle cx="332" cy="222" r="11" fill="#4aa3df" stroke="#2c7bb6" stroke-width="1.8" />
+      <text x="332" y="226" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, sans-serif" font-size="10" font-weight="800" fill="#ffffff">O₂</text>
+
+      <circle cx="384" cy="218" r="11" fill="#4aa3df" stroke="#2c7bb6" stroke-width="1.8" />
+      <text x="384" y="222" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, sans-serif" font-size="10" font-weight="800" fill="#ffffff">O₂</text>
+    </g>
+
+    
+    <rect x="298" y="238" width="106" height="22" rx="8" fill="#e6f4fd" stroke="#4aa3df" stroke-width="1.8" />
+    <text x="351" y="254" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13" font-weight="800" fill="#1e6fa8">
+      空氣的路線
+    </text>
+  </g>
+
+  
+  <g id="zone-labels">
+    
+    <rect x="84" y="96" width="346" height="34" rx="10" fill="#f3d678" opacity="0.95" />
+    <text x="96" y="119" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">
+      上呼吸系統（Upper Respiratory System）
+    </text>
+
+    
+    <rect x="84" y="347" width="346" height="34" rx="10" fill="#a8d8a8" opacity="0.95" />
+    <text x="96" y="370" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="800" fill="#4a3b2f">
+      下呼吸系統（Lower Respiratory System）
+    </text>
+
+    
+    <rect x="710" y="321" width="136" height="28" rx="14" fill="#fffdf7" stroke="#6b5645" stroke-width="1.8" />
+    <text x="778" y="340" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#5c4938">
+      分界（喉頭）
+    </text>
+  </g>
+
+  
+  <g id="organ-labels-and-leaders">
+    
+    
+    <line x1="286" y1="156" x2="438" y2="156" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#leader-dot)" />
+    <rect x="86" y="135" width="200" height="42" rx="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+    <text x="186" y="162" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      鼻竇（sinus）
+    </text>
+
+    
+    <line x1="286" y1="212" x2="416" y2="212" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#leader-dot)" />
+    <rect x="86" y="191" width="200" height="42" rx="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+    <text x="186" y="218" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      鼻（nose）
+    </text>
+
+    
+    <line x1="286" y1="268" x2="492" y2="268" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#leader-dot)" />
+    <rect x="86" y="247" width="200" height="42" rx="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+    <text x="186" y="274" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      喉嚨（throat）
+    </text>
+
+    
+    <line x1="286" y1="322" x2="486" y2="322" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#leader-dot)" />
+    <rect x="86" y="301" width="200" height="42" rx="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+    <text x="186" y="328" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      喉頭（voice box）
+    </text>
+
+    
+    
+    <line x1="704" y1="414" x2="510" y2="414" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#leader-dot)" />
+    <rect x="704" y="393" width="210" height="42" rx="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+    <text x="809" y="420" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      氣管（trachea）
+    </text>
+
+    
+    <line x1="704" y1="504" x2="598" y2="504" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#leader-dot)" />
+    <rect x="704" y="483" width="210" height="42" rx="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+    <text x="809" y="510" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      肺（lungs）
+    </text>
+
+    
+    <line x1="704" y1="590" x2="602" y2="590" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" marker-end="url(#leader-dot)" />
+    <rect x="704" y="569" width="210" height="42" rx="13" fill="#fffdf7" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-drawn-line)" />
+    <text x="809" y="596" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">
+      橫膈膜（diaphragm）
+    </text>
+  </g>
+
+  
+  <g id="gas-legend">
+    <rect x="86" y="646" width="256" height="32" rx="10" fill="#fffdf7" opacity="0.92" stroke="#8aa88a" stroke-width="1.8" />
+    <circle cx="106" cy="662" r="7" fill="#4aa3df" />
+    <text x="119" y="667" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">
+      氧氣（O₂）
+    </text>
+    <circle cx="212" cy="662" r="7" fill="#8a8a8a" />
+    <text x="225" y="667" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="14" font-weight="700" fill="#4a3b2f">
+      二氧化碳（CO₂）
+    </text>
+  </g>
+</svg>

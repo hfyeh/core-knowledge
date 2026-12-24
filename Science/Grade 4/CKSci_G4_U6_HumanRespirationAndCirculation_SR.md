@@ -1,6 +1,6 @@
 # 人體的呼吸與循環 (Human Respiration and Circulation)
 
-<!-- figure: cover -->
+![奔跑時，呼吸和心跳都會加快](images/U6_HumanRespirationAndCirculation/cover.jpg)
 
 ---
 
@@ -34,7 +34,9 @@
 > **breathe**（動詞）：將空氣吸入肺部，然後從肺部呼出。
 > **heartbeat**（名詞）：心臟收縮（或擠壓）並將血液推向全身所引起的跳動。
 
-<!-- figure -->
+![一起參加趣味路跑，大家開始向前奔跑](images/U6_HumanRespirationAndCirculation/fun-run.jpg)
+
+*圖 1.1：一起參加趣味路跑，大家開始向前奔跑*
 
 <!-- pdf page 8 -->
 
@@ -44,7 +46,9 @@
 
 當你跨越終點線時，你停下了腳步。你感到喘不過氣，而且能感覺到心臟在胸口怦怦直跳。當你**運動（exercise）**時，這兩種感覺都有可能發生。
 
-<!-- figure -->
+![跑過終點線時，會喘不過氣、心臟怦怦跳](images/U6_HumanRespirationAndCirculation/finish-line.jpg)
+
+*圖 1.2：跑過終點線時，會喘不過氣、心臟怦怦跳*
 
 ---
 
@@ -70,7 +74,9 @@
 - 氧氣（O2）
 - 其他氣體
 
-<!-- figure -->
+![100 顆小點代表空氣：氮氣 78 顆、氧氣 21 顆、其他氣體 1 顆](images/U6_HumanRespirationAndCirculation/air-gases.svg)
+
+*圖 2.1：空氣大部分是氮氣，人最需要的是氧氣。*
 
 <!-- pdf page 10 -->
 
@@ -81,8 +87,6 @@
 呼吸也可以是自主的。你可以暫時憋氣，讓你的呼吸速率保持在每分鐘零次。但不久之後，你的身體就會感知到對氧氣的需求，強迫你再次呼吸。
 
 呼吸速率會隨活動程度而改變。當一個女孩走向公車站時，她甚至可能沒有注意到自己的脈搏和呼吸已經加快了。但如果她必須跑向公車呢？她的活動量越大，身體需要的氧氣就越多。她的脈搏和呼吸速率也會隨之上升。
-
-<!-- figure -->
 
 <!-- pdf page 11 -->
 
@@ -106,7 +110,9 @@
 - 肺（lungs）
 - 橫膈膜（diaphragm）
 
-<!-- figure -->
+![呼吸系統：上面有鼻子、鼻竇、喉嚨和喉頭，下面有氣管、肺和橫膈膜](images/U6_HumanRespirationAndCirculation/respiratory-system.svg)
+
+*圖 2.2：呼吸系統分成上呼吸系統和下呼吸系統。*
 
 <!-- pdf page 12 -->
 
@@ -122,7 +128,9 @@
 
 在離開上呼吸系統之前，空氣會穿過喉頭。喉頭的上半部被視為上呼吸系統的末端。
 
-<!-- figure -->
+![空氣從鼻孔進來，鼻毛和黏液把灰塵擋下來，乾淨的空氣再往喉嚨走](images/U6_HumanRespirationAndCirculation/nose-filter.svg)
+
+*圖 2.3：鼻毛和黏液會把空氣裡的灰塵和髒東西攔下來。*
 
 <!-- pdf page 13 -->
 
@@ -140,7 +148,7 @@
 
 橫膈膜是位於肺部下方的一塊肌肉。當橫膈膜收縮時，空氣被吸入肺部。當橫膈膜放鬆時，空氣被壓出肺部。
 
-<!-- figure -->
+<ck-lab src="images/U6_HumanRespirationAndCirculation/labs/L2_diaphragm.js" poster="images/U6_HumanRespirationAndCirculation/labs/L2_diaphragm_preview.webp" title="動手做：拉一拉橫膈膜，肺就吸氣"></ck-lab>
 
 <!-- pdf page 14 -->
 
@@ -154,7 +162,13 @@
 
 在有許多灰塵、髒汙或病菌的地方配戴口罩，有助於減少人們吸入的微粒數量。
 
-<!-- figure -->
+![肋骨像籠子一樣包住柔軟的肺和心臟，橫膈膜附著在肋骨下緣](images/U6_HumanRespirationAndCirculation/ribs-lungs.svg)
+
+*圖 2.4：肋骨保護柔軟的肺，也讓橫膈膜有地方附著。*
+
+![在灰塵多的地方戴口罩，可以少吸進一些微粒](images/U6_HumanRespirationAndCirculation/dust-mask.jpg)
+
+*圖 2.5：在灰塵多的地方戴口罩，可以少吸進一些微粒*
 
 ---
 
@@ -170,7 +184,9 @@
 
 空氣穿過**氣管（trachea）**後，會進入稱為支氣管的構造。一條**支氣管（bronchial tube 或 bronchus）**分支進入左右兩側的肺部。每條管子在肺部各處進一步分支出更細小的管道。空氣流經支氣管時會變溫暖。支氣管內的液體會清除空氣中的灰塵。空氣進入的最後、最細小的管道稱為細支氣管。在每條細支氣管的末端，都有一個稱為**肺泡（alveolus，複數為 alveoli）**的小囊泡。在肺泡中，肺部的空氣與**血液（blood）**進行氣體交換。
 
-<!-- figure -->
+![氣管分成兩條支氣管進入左右肺，再分成越來越細的細支氣管，末端是肺泡](images/U6_HumanRespirationAndCirculation/bronchial-tree.svg)
+
+*圖 3.1：空氣從氣管一路分岔，最後到達一顆顆肺泡。*
 
 <!-- pdf page 16 -->
 
@@ -183,7 +199,9 @@
 - 肺泡（alveoli）
 - 血管（blood vessels）
 
-<!-- figure -->
+![一串像葡萄的肺泡，外面包著細細的微血管網](images/U6_HumanRespirationAndCirculation/alveoli.svg)
+
+*圖 3.2：每顆肺泡外面都包著微血管，肺裡大約有六億個肺泡。*
 
 <!-- pdf page 17 -->
 
@@ -196,7 +214,9 @@
 - 二氧化碳排出（carbon dioxide out）
 - 氧氣進入（oxygen in）
 
-<!-- figure -->
+![氧氣從肺泡穿過薄薄的壁進入血液，二氧化碳從血液進入肺泡，再被呼出去](images/U6_HumanRespirationAndCirculation/gas-exchange.svg)
+
+*圖 3.3：氣體交換：氧氣進入血液，二氧化碳離開血液。*
 
 <!-- pdf page 18 -->
 
@@ -210,7 +230,9 @@
 
 濕度是指空氣中水蒸氣的含量。非常潮濕的空氣含有大量氣態水，也可能攜帶大量灰塵。非常潮濕的空氣比較難以呼吸。肺部的神經會感知到空氣中的高含水量，並使肺部的氣道收緊。
 
-<!-- figure -->
+![高山上的空氣含氧較少，剛上山時呼吸比較吃力](images/U6_HumanRespirationAndCirculation/high-altitude.jpg)
+
+*圖 3.4：高山上的空氣含氧較少，剛上山時呼吸比較吃力*
 
 <!-- pdf page 19 -->
 
@@ -220,7 +242,9 @@
 
 許多工廠和機器排放的廢氣中含有汙染微粒。某些類型的發電廠會向空氣中釋放微粒。火災產生的煙霧和灰燼對肺部也是有害物質。
 
-<!-- figure -->
+![工廠和車輛排放的廢氣會讓空氣品質變差](images/U6_HumanRespirationAndCirculation/smog.jpg)
+
+*圖 3.5：工廠和車輛排放的廢氣會讓空氣品質變差*
 
 <!-- pdf page 20 -->
 
@@ -228,7 +252,9 @@
 
 呼吸不良的空氣會對身體產生不良影響。呼吸到不良空氣的一些徵兆包括：鼻子或喉嚨乾燥或受到刺激、頭痛、疲勞以及呼吸急促。其他徵兆還包括頭暈、咳嗽和打噴嚏，以及鼻塞或流鼻水。
 
-<!-- figure -->
+![花草產生的花粉也可能刺激呼吸系統](images/U6_HumanRespirationAndCirculation/pollen.jpg)
+
+*圖 3.6：花草產生的花粉也可能刺激呼吸系統*
 
 ---
 
@@ -250,7 +276,9 @@
 
 當血液在全身循環時，維持生命不可或缺的物質會被輸送到全身各個部位。血液將氧氣、糖分和其他營養素運送到需要它們的地方。循環的血液也會帶走像二氧化碳這樣的廢物。
 
-<!-- figure -->
+![血液從心臟出發，把氧氣和養分送到腿的肌肉，再帶著二氧化碳回到心臟和肺](images/U6_HumanRespirationAndCirculation/blood-delivery.svg)
+
+*圖 4.1：血液像送貨員，送去氧氣和養分，帶走二氧化碳。*
 
 <!-- pdf page 22 -->
 
@@ -265,7 +293,9 @@
 
 心臟是將血液推送到全身的幫浦。血管則是血液在其中流動的管狀構造。
 
-<!-- figure -->
+![心臟把鮮紅的血送進動脈到全身，暗紅的血經靜脈回到心臟](images/U6_HumanRespirationAndCirculation/circulatory-system.svg)
+
+*圖 4.2：循環系統由心臟、血管和血液組成。*
 
 <!-- pdf page 23 -->
 
@@ -281,7 +311,9 @@
 
 含氧量較多的血液比含氧量較少的血液更鮮紅。這就是為什麼插圖通常用不同顏色來表示靜脈與動脈。許多插圖將動脈顯示為藍色。然而，含氧量較少的血液並非真的是藍色的，它只是顏色較深的暗紅色。
 
-<!-- figure -->
+![動脈把鮮紅的血帶離心臟，經過微血管和身體細胞交換物質，再由靜脈帶著暗紅的血回去](images/U6_HumanRespirationAndCirculation/vessels.svg)
+
+*圖 4.3：動脈離開心臟，靜脈回到心臟，微血管負責和細胞交換物質。*
 
 <!-- pdf page 24 -->
 
@@ -297,7 +329,11 @@
 - 活動量較大（more active）／呼吸速率高（high respiration rate）／脈搏快（high pulse）
 - 活動量較小（less active）／呼吸速率低（low respiration rate）／脈搏慢（low pulse）
 
-<!-- figure -->
+![用手指輕按脖子側邊和手腕拇指那一側，都摸得到動脈一下一下鼓起](images/U6_HumanRespirationAndCirculation/pulse-points.svg)
+
+*圖 4.4：脖子和手腕的動脈很靠近皮膚，按得到脈搏。*
+
+<ck-lab src="images/U6_HumanRespirationAndCirculation/labs/L1_pulse.js" poster="images/U6_HumanRespirationAndCirculation/labs/L1_pulse_preview.webp" title="動手做：動得越多，心跳和呼吸越快？"></ck-lab>
 
 <!-- pdf page 25 -->
 
@@ -311,7 +347,9 @@
 
 經常**運動（exercise）**能強化心臟。更強健的心臟能更輕鬆地將血液輸送到全身。不過，運動時要多喝水。當你流失水分時，血液會變得更濃稠，心臟就必須更費力地運送血液。
 
-<!-- figure -->
+![運動時要多喝水，血液才不會變得太濃稠](images/U6_HumanRespirationAndCirculation/water-break.jpg)
+
+*圖 4.5：運動時要多喝水，血液才不會變得太濃稠*
 
 <!-- pdf page 26 -->
 
@@ -325,7 +363,9 @@
 
 血壓過高對健康也是有害的。高血壓會損害微血管和動脈，導致它們硬化。變硬的微血管會使所需物質難以在體內移動。硬化的動脈可能導致心臟病發作，這是一種非常嚴重的健康緊急情況。
 
-<!-- figure -->
+![左邊健康的動脈有彈性、血流順暢；右邊血壓長期太高的動脈變硬，氧氣和養分不易通過](images/U6_HumanRespirationAndCirculation/blood-pressure.svg)
+
+*圖 4.6：血壓長期太高會讓動脈變硬。*
 
 ---
 
@@ -350,7 +390,9 @@
 - 右心房（right atrium）
 - 右心室（right ventricle）
 
-<!-- figure -->
+![面對面看的心臟剖面：右心房、右心室裝暗紅的血，左心房、左心室裝鮮紅的血，中間有瓣膜](images/U6_HumanRespirationAndCirculation/heart-chambers.svg)
+
+*圖 5.1：心臟有四個腔室：兩個心房在上，兩個心室在下。*
 
 <!-- pdf page 28 -->
 
@@ -370,7 +412,9 @@
 
 血液進入心臟的第一個腔室，稱為**右心房（right atrium）**。這種血液含氧量低，二氧化碳含量高。
 
-<!-- figure -->
+![血液依序流過腔靜脈、右心房、右心室、肺動脈、肺、肺靜脈、左心房、左心室和主動脈](images/U6_HumanRespirationAndCirculation/heart-flow.svg)
+
+*圖 5.2：血液流經心臟的路徑：先到肺換氣，再送到全身。*
 
 <!-- pdf page 29 -->
 
@@ -387,7 +431,9 @@
 
 富含新鮮氧氣的血液返回心臟，進入左心房。
 
-<!-- figure -->
+![一個循環在心臟和肺之間，另一個在心臟和全身之間，兩個循環都經過心臟](images/U6_HumanRespirationAndCirculation/two-loops.svg)
+
+*圖 5.3：血液走兩個循環：心臟到肺，再從心臟到全身。*
 
 <!-- pdf page 30 -->
 
@@ -409,7 +455,7 @@
 - 含氧量高的血液從肺部返回心臟。
 - 含氧量高的血液離開心臟以在全身循環。
 
-<!-- figure -->
+<ck-lab src="images/U6_HumanRespirationAndCirculation/labs/L3_heartpath.js" poster="images/U6_HumanRespirationAndCirculation/labs/L3_heartpath_preview.webp" title="動手做：幫血液走一趟心臟"></ck-lab>
 
 ---
 
@@ -432,7 +478,13 @@
 > **white blood cells**（名詞）：含有對抗感染構造的血球。
 > **plasma**（名詞）：血液中清澈的液體部分。
 
-<!-- figure -->
+![在顯微鏡下放大的血液：紅血球、白血球和血小板](images/U6_HumanRespirationAndCirculation/blood-cells.jpg)
+
+*圖 6.1：在顯微鏡下放大的血液：紅血球、白血球和血小板*
+
+![血液裡有紅血球、白血球和血小板，都漂浮在淡黃色的血漿裡](images/U6_HumanRespirationAndCirculation/blood-parts.svg)
+
+*圖 6.2：血液的成分：紅血球、白血球、血小板和血漿。*
 
 <!-- pdf page 32 -->
 
@@ -446,7 +498,9 @@
 
 當你有瘀傷時，那是血液從破裂的血管洩漏到周圍組織的地方。
 
-<!-- figure -->
+![血管破了，血小板聚過來，凝血因子織成網，把破洞堵住，最後變成結痂](images/U6_HumanRespirationAndCirculation/clotting.svg)
+
+*圖 6.3：血小板和凝血因子一起把血管的破洞堵住。*
 
 <!-- pdf page 33 -->
 
@@ -460,7 +514,11 @@
 
 大多數用於輸血的血液來自捐血者，也就是另一個人。捐血是人們幫助他人的重要方式。健康的人可以捐血，以便為可能需要血液的人提供儲備。
 
-<!-- figure -->
+![捐血是幫助別人的重要方式](images/U6_HumanRespirationAndCirculation/blood-donation.jpg)
+
+*圖 6.4：捐血是幫助別人的重要方式*
+
+<ck-lab src="images/U6_HumanRespirationAndCirculation/labs/L4_bloodtype.js" poster="images/U6_HumanRespirationAndCirculation/labs/L4_bloodtype_preview.webp" title="動手做：輸血要選對血型"></ck-lab>
 
 <!-- pdf page 34 -->
 
@@ -472,7 +530,9 @@
 
 當血液穿過肝臟時，其中的有害物質會被過濾出來。藥物和其他有毒物質會被肝臟截留。然後這些物質會被其他身體系統藉由尿液和糞便排出體外。
 
-<!-- figure -->
+![脾臟像紗窗攔下大小或形狀不對的老血球，肝臟把藥物和有害物質留下來](images/U6_HumanRespirationAndCirculation/filter-organs.svg)
+
+*圖 6.5：脾臟清除老化的血球，肝臟過濾有害物質。*
 
 ---
 
@@ -490,7 +550,9 @@
 
 在還有一些情況下，人們所做的事情會使身體狀況變得更糟。例如，吸菸會對肺部造成可怕的損害，對身體許多其他部位也同樣有害。
 
-<!-- figure -->
+![越常練習，能做的伏地挺身就越多](images/U6_HumanRespirationAndCirculation/push-ups.jpg)
+
+*圖 7.1：越常練習，能做的伏地挺身就越多*
 
 <!-- pdf page 36 -->
 
@@ -509,7 +571,9 @@
 
 人們可以針對自己吃什麼以及運動多少做出個別決定。但生活在同一個地區的許多人往往會採取相似的**飲食（diet）**和運動模式。人們習慣的生活方式因素，似乎與他們居住的地方有很大關係。
 
-<!-- figure -->
+![有益健康的食物是生活方式的一部分](images/U6_HumanRespirationAndCirculation/vegetables.jpg)
+
+*圖 7.2：有益健康的食物是生活方式的一部分*
 
 <!-- pdf page 37 -->
 
@@ -528,7 +592,9 @@
 
 研究人員將這些有更多人擁有良好健康狀態的地區稱為「藍色寶地（Blue Zones）」。透過研究藍色寶地居民的生活方式，其他人可以學習如何活得更長壽、更健康。
 
-<!-- figure -->
+![世界地圖上標出五個藍色寶地：義大利薩丁尼亞、加州羅馬琳達、日本沖繩、希臘伊卡利亞、哥斯大黎加尼科亞](images/U6_HumanRespirationAndCirculation/blue-zones.svg)
+
+*圖 7.3：藍色寶地是世界上長壽的人特別多的五個地方。*
 
 <!-- pdf page 38 -->
 
@@ -542,7 +608,9 @@
 
 飲食中過多的添加糖會導致體重增加。過重的體重會對心臟造成負擔。過多的糖分也會促成心臟病。
 
-<!-- figure -->
+![脂肪在動脈內壁越積越厚，通道變窄，能流過的血越來越少](images/U6_HumanRespirationAndCirculation/plaque.svg)
+
+*圖 7.4：脂肪沉積讓動脈變窄，送到心臟的氧氣變少。*
 
 <!-- pdf page 39 -->
 
@@ -552,7 +620,9 @@
 
 藍色寶地的人們還有在家人和朋友的幫助下管理壓力的習慣。壓力會促使體內釋放化學物質，使脈搏加快並升高血壓。長久下來，高血壓會損害血管。身邊有人能協助面對困境，有助於減輕壓力。
 
-<!-- figure -->
+![藍色寶地的長者每天都在走動、活動身體](images/U6_HumanRespirationAndCirculation/active-elders.jpg)
+
+*圖 7.5：藍色寶地的長者每天都在走動、活動身體*
 
 <!-- pdf page 40 -->
 
@@ -566,7 +636,9 @@
 
 > **須知詞彙（Word to Know）：** Cancer（癌症）是一種導致人體組織不受控制地生長的疾病。
 
-<!-- figure -->
+![左邊健康的肺泡一顆顆圓圓的；右邊受損的肺泡被堵住、腫脹，還破了洞](images/U6_HumanRespirationAndCirculation/emphysema.svg)
+
+*圖 7.6：汙染和吸菸會堵住、傷害肺泡，嚴重時變成肺氣腫。*
 
 ---
 
@@ -582,7 +654,9 @@
 
 囊腫性纖維化（cystic fibrosis）是一種遺傳性呼吸系統疾病。它會導致氣道產生過多黏液，這些黏液隨後會滯留在肺泡中。患有囊腫性纖維化的人更容易遭受肺部感染。
 
-<!-- figure -->
+![左邊正常的氣道寬寬的；右邊氣喘時氣道變窄，還有很多黏液](images/U6_HumanRespirationAndCirculation/asthma-airway.svg)
+
+*圖 8.1：氣喘時氣道變窄、黏液變多，空氣不容易通過。*
 
 <!-- pdf page 42 -->
 
@@ -592,7 +666,9 @@
 
 在正常的心臟中，血液向上流動且二尖瓣閉合。當血液倒流穿過瓣膜時，就會發生心臟雜音。
 
-<!-- figure -->
+![正常的心臟瓣膜關緊，血只往前流；有雜音時瓣膜關不緊，一部分血往回流](images/U6_HumanRespirationAndCirculation/murmur.svg)
+
+*圖 8.2：心臟雜音：瓣膜沒有完全關上，血液會倒流。*
 
 <!-- pdf page 43 -->
 
@@ -606,7 +682,9 @@
 
 霧化器（nebulizer）是一個小型幫浦，可將液體藥物轉化為能與空氣一起吸入的形式。類似的技術也用於可攜式吸入器中。
 
-<!-- figure -->
+![吸入器和霧化器把藥物變成可以吸進去的形式](images/U6_HumanRespirationAndCirculation/inhaler.jpg)
+
+*圖 8.3：吸入器和霧化器把藥物變成可以吸進去的形式*
 
 <!-- pdf page 44 -->
 
@@ -617,7 +695,9 @@
 
 在極端情況下，一個人可能需要將單側或雙側肺部替換為來自另一個人的肺部。這個手術程序稱為器官移植（transplant）。更換整個器官是一項風險極高的手術。患者與肺部捐贈者的體型必須相似，肺部才能提供適量的氧氣。患者與捐贈者也必須具備相容的血型。如果患者與捐贈者的血型不相容，患者的身體就會排斥移植的肺部。
 
-<!-- figure -->
+![可攜式氧氣瓶能提供額外的氧氣](images/U6_HumanRespirationAndCirculation/oxygen-tank.jpg)
+
+*圖 8.4：可攜式氧氣瓶能提供額外的氧氣*
 
 <!-- pdf page 45 -->
 
@@ -629,7 +709,9 @@
 
 心臟雜音是一種心臟瓣膜無法完全閉合的狀況，可以透過觀察進行診斷。醫生使用稱為心臟超音波（echocardiogram, ECG）的設備在心臟跳動時進行觀察。他們可以使用這項檢查來判斷雜音是否需要治療。
 
-<!-- figure -->
+![導管伸進被脂肪堵住的動脈，前端的氣球撐開，把脂肪推向管壁，留下網狀支架](images/U6_HumanRespirationAndCirculation/stent.svg)
+
+*圖 8.5：醫生用導管和氣球打通動脈，再放支架撐住。*
 
 <!-- pdf page 46 -->
 
@@ -639,7 +721,13 @@
 
 這台機器也可以用於其他手術。如果有人進行重大手術，讓這台機器替他們的心臟和肺部分擔部分或全部工作，身體所承受的壓力就會較小。
 
-<!-- figure -->
+![心肺機在手術時代替心臟和肺部工作](images/U6_HumanRespirationAndCirculation/heart-lung-machine.jpg)
+
+*圖 8.6：心肺機在手術時代替心臟和肺部工作*
+
+![手術時血液從身體流進心肺機，在機器裡拿到氧氣、放出二氧化碳，再被打回身體](images/U6_HumanRespirationAndCirculation/heart-lung-machine.svg)
+
+*圖 8.7：心肺機在手術時代替心臟和肺的工作。*
 
 ---
 

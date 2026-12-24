@@ -1,0 +1,484 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="3" result="grain" />
+      <feColorMatrix type="matrix" values="
+        0.15 0    0    0 0.78
+        0    0.14 0    0 0.74
+        0    0    0.12 0 0.66
+        0    0    0    0.07 0" in="grain" result="tintedGrain" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="7" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-fill">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="19" result="fillNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="fillNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1000" height="760" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1000" height="760" filter="url(#paper-grain)" />
+
+  
+  
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 342,625 L 342,360 L 382,360 L 382,625 Z" fill="#c79cb8" />
+    <path d="M 348,622 L 348,365 L 376,365 L 376,622 Z" fill="#7a2f5a" opacity="0.88" />
+
+    
+    <path d="M 592,225 L 628,225 L 622,625 L 584,625 Z" fill="#eba096" />
+    <path d="M 598,228 L 622,228 L 616,622 L 590,622 Z" fill="#d83a3a" opacity="0.88" />
+
+    
+    <path d="M 615,272 L 708,262 L 712,288 L 618,298 Z" fill="#eba096" />
+    <path d="M 615,277 L 706,267 L 709,283 L 618,293 Z" fill="#d83a3a" opacity="0.9" />
+
+    <path d="M 622,316 L 712,314 L 712,340 L 622,342 Z" fill="#eba096" />
+    <path d="M 622,321 L 709,319 L 709,335 L 622,337 Z" fill="#d83a3a" opacity="0.9" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 342,624 L 342,465 M 382,624 L 382,535" />
+    <ellipse cx="362" cy="624" rx="20" ry="6" fill="#7a2f5a" />
+
+    
+    <path d="M 622,555 L 622,624 M 586,595 L 586,624" />
+    <ellipse cx="604" cy="624" rx="18" ry="5.5" fill="#d83a3a" />
+
+    
+    <path d="M 642,269 L 709,262 M 646,295 L 711,288" />
+    <ellipse cx="710" cy="275" rx="5.5" ry="13" transform="rotate(-6 710 275)" fill="#d83a3a" />
+
+    <path d="M 648,315 L 711,314 M 648,341 L 711,340" />
+    <ellipse cx="711" cy="327" rx="5.5" ry="13" fill="#d83a3a" />
+  </g>
+
+  
+  
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="
+      M 358,266
+      C 332,292 325,342 338,386
+      C 322,438 332,515 385,568
+      C 435,616 492,634 534,626
+      C 586,616 644,568 666,502
+      C 682,452 674,405 654,378
+      C 668,340 660,288 632,262
+      C 596,236 544,238 496,252
+      C 446,238 392,240 358,266 Z" fill="#e89b84" />
+
+    
+    <path d="
+      M 624,402
+      C 644,442 642,502 612,548
+      C 584,588 548,604 522,606
+      L 534,626
+      C 586,616 644,568 666,502
+      C 682,452 674,405 654,378
+      L 624,402 Z" fill="#dc7f66" opacity="0.72" />
+
+    
+    
+    <path d="
+      M 366,276
+      C 346,298 344,344 360,378
+      L 482,382
+      C 486,342 486,298 482,268
+      C 444,256 394,258 366,276 Z" fill="#f2dfeb" />
+
+    
+    <path d="
+      M 364,404
+      C 352,448 364,508 408,552
+      C 442,584 478,592 496,588
+      C 496,525 494,458 492,404
+      L 364,404 Z" fill="#e7d0e2" />
+
+    
+    <path d="
+      M 506,268
+      C 504,302 504,342 508,382
+      L 632,378
+      C 646,344 644,298 622,276
+      C 592,256 544,256 506,268 Z" fill="#fde2de" />
+
+    
+    <path d="
+      M 516,404
+      C 518,462 520,524 524,578
+      C 554,580 588,556 606,516
+      C 622,478 622,434 612,404
+      L 516,404 Z" fill="#fad2cc" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#c86b51" stroke-width="2.4" stroke-linecap="round" opacity="0.78">
+    
+    <path d="M 342,438 C 340,462 344,486 352,506" />
+    <path d="M 358,524 C 370,544 386,562 405,576" />
+    
+    <path d="M 504,442 L 506,492" />
+    <path d="M 507,516 L 510,564" />
+    
+    <path d="M 632,424 C 638,452 634,484 622,512" />
+    <path d="M 652,418 C 660,454 654,494 638,528" />
+    <path d="M 610,536 C 594,564 572,584 546,594" />
+    <path d="M 626,552 C 606,582 578,604 544,612" />
+  </g>
+
+  
+  
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="M 362,136 L 400,136 L 400,274 L 362,274 Z" fill="#c79cb8" />
+    <path d="M 368,138 L 394,138 L 394,274 L 368,274 Z" fill="#7a2f5a" opacity="0.9" />
+
+    
+    
+    <path d="M 516,134 L 512,108 L 528,108 L 532,134 Z" fill="#eba096" />
+    <path d="M 544,132 L 544,106 L 560,106 L 560,132 Z" fill="#eba096" />
+    <path d="M 572,138 L 578,112 L 594,116 L 588,142 Z" fill="#eba096" />
+
+    
+    <path d="
+      M 516,412
+      L 516,204
+      C 516,158 538,132 568,132
+      C 602,132 628,162 628,208
+      L 628,255
+      L 592,255
+      L 592,208
+      C 592,182 580,168 566,168
+      C 554,168 548,182 548,206
+      L 548,412 Z" fill="#eba096" />
+
+    
+    <path d="
+      M 522,412
+      L 522,204
+      C 522,162 542,138 568,138
+      C 598,138 622,166 622,208
+      L 622,255
+      L 598,255
+      L 598,208
+      C 598,178 584,162 566,162
+      C 550,162 542,178 542,206
+      L 542,412 Z" fill="#d83a3a" opacity="0.92" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 362,136 L 362,265 M 400,136 L 400,255" />
+    <ellipse cx="381" cy="136" rx="19" ry="5.5" fill="#7a2f5a" />
+
+    
+    <path d="
+      M 516,255
+      L 516,204
+      C 516,158 538,132 568,132
+      C 602,132 628,162 628,208
+      L 628,258" />
+    <path d="
+      M 548,255
+      L 548,206
+      C 548,182 554,168 566,168
+      C 580,168 592,182 592,208
+      L 592,245" />
+    <path d="M 526,335 L 526,406 M 552,320 L 552,406" />
+
+    
+    <path d="M 516,136 L 512,108 L 528,108 L 532,133" />
+    <path d="M 544,132 L 544,106 L 560,106 L 560,132" />
+    <path d="M 573,136 L 578,112 L 594,116 L 588,141" />
+  </g>
+
+  
+  
+  
+  <g filter="url(#crayon-fill)">
+    
+    <path d="
+      M 446,412
+      L 446,232
+      C 446,210 432,198 402,198
+      L 298,198
+      L 298,230
+      L 404,230
+      C 424,230 442,238 464,238
+      C 486,238 504,230 526,230
+      L 678,230
+      L 678,198
+      L 526,198
+      C 496,198 482,210 482,232
+      L 482,412 Z" fill="#c79cb8" />
+
+    
+    <path d="
+      M 452,412
+      L 452,230
+      C 452,212 436,204 402,204
+      L 300,204
+      L 300,224
+      L 404,224
+      C 426,224 444,232 464,232
+      C 484,232 502,224 526,224
+      L 676,224
+      L 676,204
+      L 526,204
+      C 492,204 476,212 476,230
+      L 476,412 Z" fill="#7a2f5a" opacity="0.92" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="
+      M 446,406
+      L 446,232
+      C 446,210 432,198 402,198
+      L 298,198" />
+    <path d="
+      M 298,230
+      L 404,230
+      C 424,230 442,238 464,238
+      C 486,238 504,230 526,230
+      L 678,230" />
+    <path d="
+      M 678,198
+      L 526,198
+      C 496,198 482,210 482,232
+      L 482,406" />
+    <ellipse cx="298" cy="214" rx="5.5" ry="16" fill="#7a2f5a" />
+    <ellipse cx="678" cy="214" rx="5.5" ry="16" fill="#7a2f5a" />
+
+    
+    <path d="
+      M 358,266
+      C 332,292 325,342 338,386
+      C 322,438 332,515 385,568
+      C 435,616 492,634 534,626
+      C 586,616 644,568 666,502
+      C 682,452 674,405 654,378
+      C 668,340 660,288 632,262" />
+    <path d="M 404,252 C 420,248 432,248 442,250" />
+    <path d="M 486,251 C 496,252 506,252 514,250" />
+    <path d="M 594,248 C 610,250 622,255 632,262" />
+
+    
+    
+    <path d="
+      M 362,274
+      C 346,298 344,344 360,378
+      L 382,378" />
+    <path d="
+      M 468,380
+      L 482,380
+      C 486,342 486,298 482,268
+      C 454,258 424,258 402,264" />
+
+    
+    <path d="
+      M 378,404
+      L 364,404
+      C 352,448 364,508 408,552
+      C 442,584 478,592 496,588
+      C 496,525 494,458 492,404
+      L 482,404" />
+
+    
+    <path d="
+      M 514,266
+      C 506,268 506,268 506,268
+      C 504,302 504,342 508,382
+      L 526,382" />
+    <path d="
+      M 606,380
+      L 632,378
+      C 646,344 644,298 622,276
+      C 612,268 600,264 588,262" />
+
+    
+    <path d="
+      M 524,404
+      L 516,404
+      C 518,462 520,524 524,578
+      C 554,580 588,556 606,516
+      C 622,478 622,434 612,404
+      L 598,404" />
+  </g>
+
+  
+  
+  
+  <g filter="url(#crayon-fill)" opacity="0.88">
+    
+    <path d="M 382,272 C 378,312 396,344 424,376 C 446,356 462,324 464,284 C 436,274 406,270 382,272 Z" fill="#7a2f5a" />
+    <path d="M 392,412 C 384,464 402,522 444,556 C 464,568 478,562 476,522 C 474,474 470,436 466,412 Z" fill="#7a2f5a" />
+
+    
+    <path d="M 526,282 C 524,322 540,354 566,376 C 594,354 614,324 616,286 C 586,274 554,274 526,282 Z" fill="#d83a3a" />
+    <path d="M 538,412 C 536,466 542,518 556,552 C 578,546 596,512 600,468 C 602,442 596,422 588,412 Z" fill="#d83a3a" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#fff8eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    
+    <path d="M 381,164 L 381,218" />
+    <path d="M 374,210 L 381,220 L 388,210" />
+
+    <path d="M 424,335 L 424,435" />
+    <path d="M 416,426 L 424,437 L 432,426" />
+
+    <path d="M 442,515 C 458,495 464,452 464,342" />
+    <path d="M 457,351 L 464,340 L 471,351" />
+
+    
+    <path d="M 684,278 L 634,284" />
+    <path d="M 642,277 L 632,284 L 644,290" />
+
+    <path d="M 564,335 L 564,435" />
+    <path d="M 556,426 L 564,437 L 572,426" />
+
+    <path d="M 568,512 C 550,488 538,442 536,348" />
+    <path d="M 529,357 L 536,346 L 543,357" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)">
+    
+    <path d="M 374,382 L 410,414 L 403,421 L 368,389 Z" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 476,382 L 440,414 L 447,421 L 482,389 Z" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+
+    
+    <path d="M 520,382 L 552,414 L 545,421 L 514,389 Z" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+    <path d="M 608,382 L 576,414 L 583,421 L 614,389 Z" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3.2" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  
+  <g filter="url(#hand-ink)">
+    
+    
+    <path d="M 244,148 L 356,162" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="356" cy="162" r="4" fill="#4a3b2f" />
+
+    
+    <path d="M 218,214 L 290,214" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="290" cy="214" r="4" fill="#4a3b2f" />
+
+    
+    <path d="M 284,316 L 378,316" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="378" cy="316" r="4.5" fill="#4a3b2f" />
+
+    
+    <path d="M 294,478 L 398,478" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="398" cy="478" r="4.5" fill="#4a3b2f" />
+
+    
+    <path d="M 244,588 L 336,588" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="336" cy="588" r="4" fill="#4a3b2f" />
+
+    
+    
+    <path d="M 738,152 L 626,164" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="626" cy="164" r="4" fill="#4a3b2f" />
+
+    
+    <path d="M 756,232 L 704,264" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="704" cy="264" r="4" fill="#4a3b2f" />
+
+    
+    <path d="M 716,326 L 606,326" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="606" cy="326" r="4.5" fill="#4a3b2f" />
+
+    
+    <path d="M 706,482 L 584,482" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" />
+    <circle cx="584" cy="482" r="4.5" fill="#4a3b2f" />
+
+    
+    <path d="M 716,568 L 642,542" fill="none" stroke="#8a4c39" stroke-width="2.6" stroke-dasharray="5,5" stroke-linecap="round" />
+    <circle cx="642" cy="542" r="4" fill="#8a4c39" />
+
+    
+    
+    <rect x="134" y="128" width="110" height="40" rx="18" ry="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="108" y="194" width="110" height="40" rx="18" ry="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="20" y="284" width="264" height="64" rx="24" ry="24" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.6" />
+    
+    <rect x="20" y="446" width="274" height="64" rx="24" ry="24" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.6" />
+    
+    <rect x="134" y="568" width="110" height="40" rx="18" ry="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+
+    
+    
+    <rect x="738" y="132" width="110" height="40" rx="18" ry="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="756" y="212" width="110" height="40" rx="18" ry="18" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" />
+    
+    <rect x="716" y="294" width="256" height="64" rx="24" ry="24" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.6" />
+    
+    <rect x="706" y="450" width="268" height="64" rx="24" ry="24" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.6" />
+    
+    <rect x="716" y="548" width="228" height="40" rx="18" ry="18" fill="#fdf1e6" stroke="#8a4c39" stroke-width="2.8" />
+
+    
+    <rect x="155" y="674" width="690" height="56" rx="22" ry="22" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3.2" />
+
+    
+    <circle cx="205" cy="702" r="11" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="2.6" />
+    <circle cx="395" cy="702" r="11" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.6" />
+    <path d="M 575,693 L 593,708 L 588,713 L 570,698 Z" fill="#fff9ed" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+    <path d="M 613,693 L 595,708 L 600,713 L 618,698 Z" fill="#fff9ed" stroke="#4a3b2f" stroke-width="2.6" stroke-linejoin="round" />
+  </g>
+
+  
+  
+  
+  <g font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, &#39;Heiti TC&#39;, sans-serif" fill="#4a3b2f">
+    
+    <text x="500" y="52" text-anchor="middle" font-size="34" font-weight="800" letter-spacing="2">心臟的四個腔室</text>
+    <text x="500" y="84" text-anchor="middle" font-size="19" font-weight="600" fill="#6b5444">（面對面看：他的右邊在你的左邊）</text>
+
+    
+    <text x="152" y="324" text-anchor="middle" font-size="22" font-weight="800">右心房（right atrium）</text>
+    <text x="157" y="486" text-anchor="middle" font-size="22" font-weight="800">右心室（right ventricle）</text>
+
+    <text x="844" y="334" text-anchor="middle" font-size="22" font-weight="800">左心房（left atrium）</text>
+    <text x="840" y="490" text-anchor="middle" font-size="22" font-weight="800">左心室（left ventricle）</text>
+
+    
+    <text x="189" y="155" text-anchor="middle" font-size="18" font-weight="700">腔靜脈</text>
+    <text x="163" y="221" text-anchor="middle" font-size="18" font-weight="700">肺動脈</text>
+    <text x="189" y="595" text-anchor="middle" font-size="18" font-weight="700">腔靜脈</text>
+
+    <text x="793" y="159" text-anchor="middle" font-size="18" font-weight="700">主動脈</text>
+    <text x="811" y="239" text-anchor="middle" font-size="18" font-weight="700">肺靜脈</text>
+
+    
+    <text x="830" y="574" text-anchor="middle" font-size="17" font-weight="700" fill="#7c4230">心室壁較厚（左心室最厚）</text>
+
+    
+    <text x="226" y="709" text-anchor="start" font-size="18" font-weight="700">含氧少的血</text>
+    <text x="416" y="709" text-anchor="start" font-size="18" font-weight="700">含氧多的血</text>
+    <text x="626" y="709" text-anchor="start" font-size="18" font-weight="700">瓣膜（單向門片）</text>
+  </g>
+</svg>

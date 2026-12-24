@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="3" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.78
+        0 0 0 0 0.70
+        0 0 0 0 0.56
+        0 0 0 0.08 0" in="noise" result="warmNoise" />
+      <feComposite in="warmNoise" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="3" seed="7" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-box">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="14" result="boxTurb" />
+      <feDisplacementMap in="SourceGraphic" in2="boxTurb" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="watercolor-wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="19" result="wcNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="wcNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 1
+        0 0 0 0 0.96
+        0 0 0 0 0.88
+        0 0 0 0.14 0" in="wcNoise" result="mottle" />
+      <feComposite in="mottle" in2="displaced" operator="atop" result="textured" />
+      <feBlend in="displaced" in2="textured" mode="multiply" />
+    </filter>
+
+    
+    <linearGradient id="capillary-grad" x1="15%" y1="85%" x2="88%" y2="20%">
+      <stop offset="0%" stop-color="#7a2f5a" />
+      <stop offset="42%" stop-color="#7a2f5a" />
+      <stop offset="62%" stop-color="#b53449" />
+      <stop offset="100%" stop-color="#d83a3a" />
+    </linearGradient>
+
+    
+    <linearGradient id="lung-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8c8bc" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#efa595" stop-opacity="0.54" />
+    </linearGradient>
+
+    
+    <clipPath id="zoom-circle-clip">
+      <circle cx="955" cy="348" r="185" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="700" fill="#fbf5e8" />
+  <rect x="0" y="0" width="1200" height="700" fill="#d9c8a9" filter="url(#paper-texture)" />
+
+  
+  
+  <g filter="url(#watercolor-wash)">
+    
+    <path d="M 374 108 L 374 176 C 320 185 205 204 182 252 C 166 286 172 440 178 584 L 652 584 C 658 440 664 286 648 252 C 625 204 510 185 456 176 L 456 108 Z" fill="#f4d7bc" transform="translate(3, 3)" />
+    
+    <path d="M 332 185 C 362 216 468 216 498 185 C 578 198 634 220 648 252 C 664 286 658 440 652 584 L 178 584 C 172 440 166 286 182 252 C 196 220 252 198 332 185 Z" fill="#cde0cf" transform="translate(2, 3)" />
+    
+    <path d="M 212 246 C 218 212 315 202 415 202 C 515 202 612 212 618 246 C 625 320 622 475 612 562 L 218 562 C 208 475 205 320 212 246 Z" fill="#fcf3e3" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 374 108 L 374 176 C 320 185 205 204 182 252 C 166 286 172 440 178 584 L 652 584 C 658 440 664 286 648 252 C 625 204 510 185 456 176 L 456 108" stroke-width="3.6" />
+    
+    <path d="M 334 185 C 365 215 465 215 496 185" stroke-width="3" />
+    
+    <path d="M 212 250 C 218 215 315 205 415 205 C 515 205 612 215 618 250 C 624 322 620 475 610 558 L 220 558 C 210 475 206 322 212 250 Z" stroke-width="2.4" stroke-dasharray="8 6" stroke-opacity="0.55" />
+  </g>
+
+  
+  <g filter="url(#watercolor-wash)">
+    
+    <path d="M 358 228 C 312 228 248 282 232 378 C 218 456 226 522 256 534 C 296 546 364 532 386 516 C 394 470 390 365 384 284 C 380 245 372 228 358 228 Z" fill="url(#lung-grad)" transform="translate(3, 3)" />
+    
+    <path d="M 472 228 C 518 228 582 282 598 378 C 612 456 604 522 574 534 C 538 546 484 534 456 518 C 446 496 462 465 458 432 C 454 398 442 355 446 284 C 450 245 458 228 472 228 Z" fill="url(#lung-grad)" transform="translate(3, 3)" />
+  </g>
+
+  
+  
+  <g filter="url(#watercolor-wash)">
+    <path d="M 403 112 L 427 112 L 427 262 L 492 302 L 483 316 L 415 276 L 347 316 L 338 302 L 403 262 Z" fill="#f9e3c2" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 403 112 L 403 262 L 338 302" stroke-width="3.6" />
+    <path d="M 427 112 L 427 262 L 492 302" stroke-width="3.6" />
+    
+    <path d="M 347 316 L 415 276 L 483 316" stroke-width="3.6" />
+
+    
+    <path d="M 405 130 Q 415 134 425 130" stroke-width="2.4" />
+    <path d="M 405 148 Q 415 152 425 148" stroke-width="2.4" />
+    <path d="M 405 166 Q 415 170 425 166" stroke-width="2.4" />
+    <path d="M 405 184 Q 415 188 425 184" stroke-width="2.4" />
+    <path d="M 405 202 Q 415 206 425 202" stroke-width="2.4" />
+    <path d="M 405 220 Q 415 224 425 220" stroke-width="2.4" />
+    <path d="M 405 238 Q 415 242 425 238" stroke-width="2.4" />
+
+    
+    
+    <path d="M 344 309 L 306 278" stroke-width="7.5" stroke="#8c5a3c" />
+    <path d="M 344 309 L 288 345" stroke-width="7.5" stroke="#8c5a3c" />
+    <path d="M 344 309 L 324 388" stroke-width="7.5" stroke="#8c5a3c" />
+
+    
+    <path d="M 306 278 L 328 252" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 306 278 L 274 282" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 288 345 L 256 332" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 288 345 L 266 376" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 324 388 L 296 426" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 324 388 L 352 428" stroke-width="4.8" stroke="#6b4732" />
+
+    
+    <path d="M 328 252 L 346 240" stroke-width="3.0" />
+    <path d="M 328 252 L 314 238" stroke-width="3.0" />
+    <path d="M 274 282 L 256 274" stroke-width="3.0" />
+    <path d="M 274 282 L 264 302" stroke-width="3.0" />
+    <path d="M 256 332 L 242 322" stroke-width="3.0" />
+    <path d="M 256 332 L 240 352" stroke-width="3.0" />
+    <path d="M 266 376 L 244 382" stroke-width="3.0" />
+    <path d="M 266 376 L 258 406" stroke-width="3.0" />
+    <path d="M 296 426 L 272 446" stroke-width="3.0" />
+    <path d="M 296 426 L 304 462" stroke-width="3.0" />
+    <path d="M 352 428 L 336 462" stroke-width="3.0" />
+    <path d="M 352 428 L 372 458" stroke-width="3.0" />
+
+    
+    <path d="M 346 240 L 358 235" stroke-width="1.8" />
+    <path d="M 346 240 L 354 248" stroke-width="1.8" />
+    <path d="M 314 238 L 302 236" stroke-width="1.8" />
+    <path d="M 256 274 L 245 270" stroke-width="1.8" />
+    <path d="M 264 302 L 252 308" stroke-width="1.8" />
+    <path d="M 242 322 L 234 316" stroke-width="1.8" />
+    <path d="M 240 352 L 232 362" stroke-width="1.8" />
+    <path d="M 244 382 L 234 388" stroke-width="1.8" />
+    <path d="M 258 406 L 246 418" stroke-width="1.8" />
+    <path d="M 272 446 L 256 462" stroke-width="1.8" />
+    <path d="M 272 446 L 284 476" stroke-width="1.8" />
+    <path d="M 304 462 L 296 486" stroke-width="1.8" />
+    <path d="M 304 462 L 318 488" stroke-width="1.8" />
+    <path d="M 336 462 L 328 492" stroke-width="1.8" />
+    <path d="M 372 458 L 366 488" stroke-width="1.8" />
+    <path d="M 372 458 L 382 480" stroke-width="1.8" />
+
+    
+    
+    <path d="M 486 309 L 524 278" stroke-width="7.5" stroke="#8c5a3c" />
+    <path d="M 486 309 L 526 368" stroke-width="7.5" stroke="#8c5a3c" />
+
+    
+    <path d="M 524 278 L 502 252" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 524 278 L 556 284" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 526 368 L 558 348" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 526 368 L 512 418" stroke-width="4.8" stroke="#6b4732" />
+    <path d="M 526 368 L 554 412" stroke-width="4.8" stroke="#6b4732" />
+
+    
+    <path d="M 502 252 L 484 240" stroke-width="3.0" />
+    <path d="M 502 252 L 516 238" stroke-width="3.0" />
+    <path d="M 556 284 L 574 276" stroke-width="3.0" />
+    <path d="M 556 284 L 568 308" stroke-width="3.0" />
+    <path d="M 558 348 L 580 338" stroke-width="3.0" />
+    <path d="M 558 348 L 574 368" stroke-width="3.0" />
+    <path d="M 554 412 L 576 428" stroke-width="3.0" />
+    <path d="M 554 412 L 542 452" stroke-width="3.0" />
+    <path d="M 512 418 L 488 446" stroke-width="3.0" />
+    <path d="M 512 418 L 514 462" stroke-width="3.0" />
+
+    
+    <path d="M 484 240 L 472 236" stroke-width="1.8" />
+    <path d="M 516 238 L 528 236" stroke-width="1.8" />
+    <path d="M 574 276 L 586 272" stroke-width="1.8" />
+    <path d="M 568 308 L 584 314" stroke-width="1.8" />
+    <path d="M 580 338 L 592 334" stroke-width="1.8" />
+    
+    <path d="M 574 368 L 574 388" stroke-width="2.0" />
+    <path d="M 574 368 L 588 374" stroke-width="1.8" />
+    <path d="M 576 428 L 590 442" stroke-width="1.8" />
+    <path d="M 576 428 L 566 456" stroke-width="1.8" />
+    <path d="M 542 452 L 552 482" stroke-width="1.8" />
+    <path d="M 542 452 L 528 484" stroke-width="1.8" />
+    <path d="M 488 446 L 474 472" stroke-width="1.8" />
+    <path d="M 514 462 L 502 490" stroke-width="1.8" />
+    <path d="M 514 462 L 522 492" stroke-width="1.8" />
+  </g>
+
+  
+  <g fill="#fde4d6" stroke="#4a3b2f" stroke-width="1.2">
+    <circle cx="284" cy="479" r="3" />
+    <circle cx="289" cy="482" r="2.8" />
+    <circle cx="281" cy="484" r="2.8" />
+    <circle cx="328" cy="495" r="3" />
+    <circle cx="333" cy="498" r="2.8" />
+    <circle cx="552" cy="485" r="3" />
+    <circle cx="557" cy="488" r="2.8" />
+    
+    <circle cx="574" cy="391" r="3.2" />
+    <circle cx="570" cy="395" r="3" />
+    <circle cx="578" cy="395" r="3" />
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 358 228 C 312 228 248 282 232 378 C 218 456 226 522 256 534 C 296 546 364 532 386 516 C 394 470 390 365 384 284 C 380 245 372 228 358 228 Z" />
+    
+    <path d="M 472 228 C 518 228 582 282 598 378 C 612 456 604 522 574 534 C 538 546 484 534 456 518 C 446 496 462 465 458 432 C 454 398 442 355 446 284 C 450 245 458 228 472 228 Z" />
+  </g>
+
+  
+  <g>
+    <circle cx="415" cy="152" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+    <path d="M 415 170 L 415 186 M 410 181 L 415 187 L 420 181" fill="none" stroke="#4aa3df" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="415" cy="206" r="8.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+    <path d="M 415 224 L 415 240 M 410 235 L 415 241 L 420 235" fill="none" stroke="#4aa3df" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <circle cx="372" cy="291" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+    <circle cx="458" cy="291" r="7.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+  </g>
+
+  
+  
+  <polygon points="584,370 822,216 822,480 584,412" fill="#fffaf0" fill-opacity="0.45" />
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-linecap="round">
+    <circle cx="574" cy="391" r="22" stroke-width="3" stroke-dasharray="6 4" />
+    <line x1="586" y1="371" x2="820" y2="218" stroke-width="2.8" stroke-dasharray="7 5" />
+    <line x1="586" y1="411" x2="820" y2="478" stroke-width="2.8" stroke-dasharray="7 5" />
+  </g>
+
+  
+  <circle cx="955" cy="348" r="185" fill="#fffaf0" />
+
+  
+  <g clip-path="url(#zoom-circle-clip)">
+    
+    <rect x="765" y="160" width="380" height="380" fill="#fcf3e1" filter="url(#watercolor-wash)" />
+
+    
+    <g filter="url(#watercolor-wash)">
+      <path d="M 760 258 L 872 308 L 860 332 L 750 282 Z" fill="#f5cfa8" transform="translate(2, 2)" />
+    </g>
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.6" stroke-linecap="round">
+      <path d="M 762 256 L 874 306" />
+      <path d="M 752 282 L 862 332" />
+    </g>
+
+    
+    <g filter="url(#watercolor-wash)">
+      
+      <circle cx="905" cy="272" r="32" fill="#f9cbb8" />
+      <circle cx="962" cy="264" r="34" fill="#f9cbb8" />
+      <circle cx="1014" cy="296" r="33" fill="#f9cbb8" />
+      <circle cx="1024" cy="354" r="34" fill="#f9cbb8" />
+      <circle cx="992" cy="406" r="32" fill="#f9cbb8" />
+      <circle cx="884" cy="378" r="31" fill="#f9cbb8" />
+      
+      <circle cx="892" cy="322" r="34" fill="#fde0d0" />
+      <circle cx="952" cy="312" r="35" fill="#fde0d0" />
+      <circle cx="936" cy="372" r="38" fill="#fff0e6" />
+      <circle cx="984" cy="348" r="32" fill="#fde0d0" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f" stroke-width="3.2" stroke-linecap="round">
+      
+      <path d="M 876 286 A 32 32 0 1 1 934 260" />
+      <path d="M 932 252 A 34 34 0 1 1 994 274" />
+      <path d="M 992 270 A 33 33 0 1 1 1036 322" />
+      <path d="M 1034 324 A 34 34 0 1 1 1018 386" />
+      <path d="M 1018 386 A 32 32 0 1 1 966 426" />
+      <path d="M 862 354 A 31 31 0 1 0 906 402" />
+      
+      <circle cx="892" cy="322" r="34" />
+      <circle cx="952" cy="312" r="35" />
+      <circle cx="984" cy="348" r="32" />
+      <circle cx="936" cy="372" r="38" />
+    </g>
+
+    
+    <g filter="url(#hand-ink)">
+      
+      <path d="M 822 468 C 845 436 878 432 926 436 C 986 442 1038 416 1062 356 C 1076 320 1084 282 1118 258" fill="none" stroke="#4a3b2f" stroke-width="20" stroke-linecap="round" />
+      
+      <path d="M 822 468 C 845 436 878 432 926 436 C 986 442 1038 416 1062 356 C 1076 320 1084 282 1118 258" fill="none" stroke="url(#capillary-grad)" stroke-width="13.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 852 444 L 866 439 M 860 435 L 867 439 L 862 445" />
+      <path d="M 962 436 L 978 433 M 971 429 L 979 433 L 973 439" />
+      <path d="M 1066 346 L 1073 330 M 1066 334 L 1073 329 L 1076 337" />
+    </g>
+
+    
+    
+    <g>
+      <circle cx="848" cy="296" r="11" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="848" y="300" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11" font-weight="700" fill="#ffffff">O₂</text>
+
+      <circle cx="964" cy="382" r="12" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="964" y="386" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">O₂</text>
+      
+      <path d="M 974 394 L 986 410 M 979 409 L 987 411 L 987 403" fill="none" stroke="#4aa3df" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <circle cx="916" cy="396" r="12" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="916" y="400" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">CO₂</text>
+      
+      <path d="M 902 424 L 910 411 M 904 413 L 911 410 L 912 418" fill="none" stroke="#8a8a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <text x="844" y="422" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="13.5" font-weight="700" fill="#7a2f5a">含氧少的血</text>
+    
+  </g>
+
+  
+  <g filter="url(#hand-ink)" fill="none" stroke="#4a3b2f">
+    <circle cx="955" cy="348" r="185" stroke-width="4.5" />
+    <circle cx="955" cy="348" r="179" stroke-width="1.6" stroke-opacity="0.45" />
+  </g>
+
+  
+  
+  <text x="44" y="56" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="30" font-weight="800" fill="#4a3b2f" letter-spacing="1">空氣在肺裡走的路：從氣管到肺泡</text>
+
+  
+  
+
+  
+  <g>
+    <path d="M 306 130 L 398 148" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="398" cy="148" r="4" fill="#4a3b2f" />
+    <rect x="108" y="108" width="198" height="44" rx="22" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-box)" />
+    <text x="207" y="136" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">氣管（trachea）</text>
+  </g>
+
+  
+  <g>
+    <path d="M 506 130 L 426 151" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="426" cy="151" r="4" fill="#4a3b2f" />
+    <rect x="506" y="108" width="150" height="44" rx="22" fill="#eaf5fc" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-box)" />
+    <text x="581" y="136" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">氧氣（O₂）</text>
+  </g>
+
+  
+  <g>
+    <path d="M 232 270 L 352 298" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="352" cy="298" r="4" fill="#4a3b2f" />
+    <rect x="24" y="248" width="208" height="44" rx="22" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-box)" />
+    <text x="128" y="276" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18.5" font-weight="700" fill="#4a3b2f">支氣管（bronchus）</text>
+  </g>
+
+  
+  <g>
+    <rect x="236" y="388" width="76" height="26" rx="10" fill="#fbf5e8" fill-opacity="0.92" />
+    <text x="274" y="406" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">越分越細</text>
+
+    <rect x="476" y="320" width="76" height="26" rx="10" fill="#fbf5e8" fill-opacity="0.92" />
+    <text x="514" y="338" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">越分越細</text>
+  </g>
+
+  
+  <g>
+    <path d="M 248 504 L 284 482" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="284" cy="482" r="4" fill="#4a3b2f" />
+    <rect x="24" y="484" width="224" height="44" rx="22" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-box)" />
+    <text x="136" y="512" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">細支氣管（bronchiole）</text>
+  </g>
+
+  
+  <text x="255" y="556" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#6d5644">右肺</text>
+  <text x="575" y="556" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="17" font-weight="700" fill="#6d5644">左肺</text>
+
+  
+  <g>
+    <path d="M 782 194 L 826 284" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="826" cy="284" r="4" fill="#4a3b2f" />
+    <rect x="668" y="150" width="222" height="44" rx="22" fill="#fff9ed" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-box)" />
+    <text x="779" y="178" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="18" font-weight="700" fill="#4a3b2f">細支氣管（bronchiole）</text>
+  </g>
+
+  
+  <g>
+    <path d="M 1036 156 L 988 268" fill="none" stroke="#4a3b2f" stroke-width="2.6" stroke-linecap="round" filter="url(#hand-ink)" />
+    <circle cx="988" cy="268" r="4" fill="#4a3b2f" />
+    <rect x="964" y="112" width="192" height="44" rx="22" fill="#fdece3" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-box)" />
+    <text x="1060" y="140" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="19" font-weight="700" fill="#4a3b2f">肺泡（alveoli）</text>
+  </g>
+
+  
+  <g>
+    <rect x="742" y="548" width="414" height="62" rx="16" fill="#fff9ed" stroke="#4a3b2f" stroke-width="2.6" filter="url(#hand-box)" />
+    
+    <circle cx="766" cy="568" r="8" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="782" y="574" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">氧氣（O₂）</text>
+    
+    <circle cx="948" cy="568" r="8" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.6" />
+    <text x="964" y="574" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">二氧化碳（CO₂）</text>
+    
+    <rect x="758" y="589" width="18" height="10" rx="5" fill="#d83a3a" stroke="#4a3b2f" stroke-width="1.4" />
+    <text x="782" y="599" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">含氧多的血</text>
+    
+    <rect x="940" y="589" width="18" height="10" rx="5" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="1.4" />
+    <text x="964" y="599" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="15.5" font-weight="700" fill="#4a3b2f">含氧少的血</text>
+  </g>
+
+  
+  <g>
+    <rect x="44" y="624" width="1112" height="54" rx="18" fill="#f7ebd2" stroke="#4a3b2f" stroke-width="3.2" filter="url(#hand-box)" />
+    <text x="600" y="658" text-anchor="middle" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif" font-size="20" font-weight="700" fill="#4a3b2f">氣管分成兩條支氣管進入左右肺，再一直分岔變細，最末端是一串串小囊泡——肺泡。</text>
+  </g>
+</svg>

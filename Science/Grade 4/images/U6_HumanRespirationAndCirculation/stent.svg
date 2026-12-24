@@ -1,0 +1,611 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="用導管和支架打通動脈">
+  <defs>
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.78
+        0 0 0 0 0.71
+        0 0 0 0 0.58
+        0 0 0 0.055 0" in="noise" result="tintedNoise" />
+      <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="hand-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="5" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    
+    <filter filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000" id="crayon-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="9" result="crayonNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="crayonNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.98
+        0 0 0 0 0.94
+        0 0 0 0 0.85
+        0 0 0 0.08 0" in="crayonNoise" result="grainOverlay" />
+      <feComposite in="grainOverlay" in2="displaced" operator="over" />
+    </filter>
+
+    
+    <clipPath id="lumen-clip">
+      <rect x="108" y="318" width="984" height="134" rx="8" />
+    </clipPath>
+
+    
+    <clipPath id="canvas-clip">
+      <rect x="0" y="0" width="1200" height="600" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title-main {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      fill: #4a3b2f;
+      letter-spacing: 1px;
+    }
+    .stage-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .inset-title {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #4a3b2f;
+      text-anchor: middle;
+    }
+    .small-note {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      fill: #4a3b2f;
+    }
+    .gas-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      fill: #ffffff;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    /* ============================================================
+       12 秒一輪動畫（每階段 3 秒 = 25%，含 2.5 秒動作 + 0.5 秒停頓）
+       ① 0%–25%   (0.0s–3.0s) 導管送到堵住的地方
+       ② 25%–50%  (3.0s–6.0s) 氣球撐開
+       ③ 50%–75%  (6.0s–9.0s) 留下網狀支架
+       ④ 75%–100% (9.0s–12.0s) 血流恢復
+       ============================================================ */
+
+    /* 四個階段標題高亮切換 */
+    .stage-1 {
+      animation: stage1-active 12s linear infinite;
+    }
+    .stage-1-bg {
+      animation: stage1-fill 12s linear infinite;
+    }
+    .stage-2 {
+      animation: stage2-active 12s linear infinite;
+    }
+    .stage-2-bg {
+      animation: stage2-fill 12s linear infinite;
+    }
+    .stage-3 {
+      animation: stage3-active 12s linear infinite;
+    }
+    .stage-3-bg {
+      animation: stage3-fill 12s linear infinite;
+    }
+    .stage-4 {
+      animation: stage4-active 12s linear infinite;
+    }
+    .stage-4-bg {
+      animation: stage4-fill 12s linear infinite;
+    }
+
+    @keyframes stage1-active {
+      0%, 24.5% { opacity: 1; }
+      25.5%, 99.5% { opacity: 0.42; }
+      100% { opacity: 1; }
+    }
+    @keyframes stage1-fill {
+      0%, 24.5% { fill: #ffe08a; stroke-width: 3.8px; }
+      25.5%, 99.5% { fill: #f6efe0; stroke-width: 2.5px; }
+      100% { fill: #ffe08a; stroke-width: 3.8px; }
+    }
+
+    @keyframes stage2-active {
+      0%, 24.5% { opacity: 0.42; }
+      25.5%, 49.5% { opacity: 1; }
+      50.5%, 100% { opacity: 0.42; }
+    }
+    @keyframes stage2-fill {
+      0%, 24.5% { fill: #f6efe0; stroke-width: 2.5px; }
+      25.5%, 49.5% { fill: #ffe08a; stroke-width: 3.8px; }
+      50.5%, 100% { fill: #f6efe0; stroke-width: 2.5px; }
+    }
+
+    @keyframes stage3-active {
+      0%, 49.5% { opacity: 0.42; }
+      50.5%, 74.5% { opacity: 1; }
+      75.5%, 100% { opacity: 0.42; }
+    }
+    @keyframes stage3-fill {
+      0%, 49.5% { fill: #f6efe0; stroke-width: 2.5px; }
+      50.5%, 74.5% { fill: #ffe08a; stroke-width: 3.8px; }
+      75.5%, 100% { fill: #f6efe0; stroke-width: 2.5px; }
+    }
+
+    @keyframes stage4-active {
+      0%, 74.5% { opacity: 0.42; }
+      75.5%, 99.5% { opacity: 1; }
+      100% { opacity: 0.42; }
+    }
+    @keyframes stage4-fill {
+      0%, 74.5% { fill: #f6efe0; stroke-width: 2.5px; }
+      75.5%, 99.5% { fill: #ffe08a; stroke-width: 3.8px; }
+      100% { fill: #f6efe0; stroke-width: 2.5px; }
+    }
+
+    /* 黃色脂肪沉積物（基底圖形為壓扁狀態，第①階段放大為厚阻塞，第②階段壓扁） */
+    .fat-top {
+      transform-origin: 620px 318px;
+      animation: fat-squish 12s ease-in-out infinite;
+    }
+    .fat-bottom {
+      transform-origin: 620px 452px;
+      animation: fat-squish 12s ease-in-out infinite;
+    }
+    @keyframes fat-squish {
+      0%, 25% { transform: scaleY(3.05); }
+      45.8%, 99% { transform: scaleY(1); }
+      100% { transform: scaleY(3.05); }
+    }
+
+    /* 導管與氣球水平移動（第①階段進入窄處，第②階段停留撐開，第③階段退出回左側） */
+    .catheter-assembly {
+      animation: catheter-move 12s ease-in-out infinite;
+    }
+    @keyframes catheter-move {
+      0% { transform: translateX(-80px); }
+      20.8%, 60% { transform: translateX(305px); }
+      70.8%, 99% { transform: translateX(0px); }
+      100% { transform: translateX(-80px); }
+    }
+
+    /* 「氣球」標籤隨氣球水平移動，避免遮擋 */
+    .balloon-label-group {
+      animation: balloon-label-move 12s ease-in-out infinite;
+    }
+    @keyframes balloon-label-move {
+      0% { transform: translateX(-80px); }
+      20.8%, 60% { transform: translateX(305px); }
+      70.8%, 99% { transform: translateX(0px); }
+      100% { transform: translateX(-80px); }
+    }
+
+    /* 氣球鼓起與洩氣（第②階段鼓起，第③階段洩氣） */
+    .balloon-body {
+      transform-origin: 315px 385px;
+      animation: balloon-inflate 12s ease-in-out infinite;
+    }
+    @keyframes balloon-inflate {
+      0%, 25% { transform: scaleY(1); }
+      45.8%, 50% { transform: scaleY(4.4); }
+      60%, 100% { transform: scaleY(1); }
+    }
+
+    /* 銀色網狀支架（第①階段隨導管進入，第②階段撐開，第③④階段留在原地） */
+    .stent-carrier {
+      animation: stent-move 12s ease-in-out infinite;
+    }
+    @keyframes stent-move {
+      0% { transform: translateX(-385px); }
+      20.8%, 99% { transform: translateX(0px); }
+      100% { transform: translateX(-385px); }
+    }
+
+    .stent-mesh {
+      transform-origin: 620px 385px;
+      animation: stent-expand 12s ease-in-out infinite;
+    }
+    @keyframes stent-expand {
+      0%, 25% { transform: scaleY(0.24); }
+      45.8%, 99% { transform: scaleY(1); }
+      100% { transform: scaleY(0.24); }
+    }
+
+    /* 第①～②階段：左側受阻的紅血球（擠不過去） */
+    .blocked-blood {
+      animation: blocked-blood-anim 12s ease-in-out infinite;
+    }
+    @keyframes blocked-blood-anim {
+      0% { opacity: 1; transform: translateX(0px); }
+      10% { opacity: 1; transform: translateX(14px); }
+      20% { opacity: 1; transform: translateX(4px); }
+      30% { opacity: 1; transform: translateX(14px); }
+      45% { opacity: 0.85; transform: translateX(6px); }
+      55%, 99% { opacity: 0; transform: translateX(0px); }
+      100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    /* 第④階段：順暢流過支架的紅血球與氧氣 */
+    .flowing-blood-1 {
+      animation: flow-stream-1 12s linear infinite;
+    }
+    .flowing-blood-2 {
+      animation: flow-stream-2 12s linear infinite;
+    }
+    @keyframes flow-stream-1 {
+      0%, 72% { opacity: 0; transform: translateX(-160px); }
+      76% { opacity: 1; transform: translateX(-110px); }
+      95.8% { opacity: 1; transform: translateX(170px); }
+      99% { opacity: 0; transform: translateX(200px); }
+      100% { opacity: 0; transform: translateX(-160px); }
+    }
+    @keyframes flow-stream-2 {
+      0%, 72% { opacity: 0; transform: translateX(-220px); }
+      76% { opacity: 1; transform: translateX(-170px); }
+      95.8% { opacity: 1; transform: translateX(130px); }
+      99% { opacity: 0; transform: translateX(160px); }
+      100% { opacity: 0; transform: translateX(-220px); }
+    }
+
+    /* 左上角「原本堵住的樣子」小淡圖在第④階段對比亮起 */
+    .before-inset {
+      animation: inset-contrast 12s ease-in-out infinite;
+    }
+    @keyframes inset-contrast {
+      0%, 73% { opacity: 0.35; }
+      77%, 98% { opacity: 0.88; }
+      100% { opacity: 0.35; }
+    }
+  </style>
+
+  <g clip-path="url(#canvas-clip)">
+    
+    <rect x="0" y="0" width="1200" height="600" fill="#fbf5e8" filter="url(#paper-grain)" />
+
+    
+    <text x="40" y="38" class="title-main">用導管和支架打通動脈</text>
+
+    
+    <g class="stage-1">
+      <rect x="40" y="54" width="286" height="44" rx="16" fill="#f6efe0" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" class="stage-1-bg" />
+      <text x="183" y="76" class="stage-text">① 導管送到堵住的地方</text>
+    </g>
+
+    
+    <path d="M 332 76 L 348 76 M 342 70 L 349 76 L 342 82" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g class="stage-2">
+      <rect x="355" y="54" width="210" height="44" rx="16" fill="#f6efe0" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" class="stage-2-bg" />
+      <text x="460" y="76" class="stage-text">② 氣球撐開</text>
+    </g>
+
+    
+    <path d="M 571 76 L 587 76 M 581 70 L 588 76 L 581 82" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g class="stage-3">
+      <rect x="594" y="54" width="256" height="44" rx="16" fill="#f6efe0" stroke="#4a3b2f" stroke-width="2.5" filter="url(#hand-ink)" class="stage-3-bg" />
+      <text x="722" y="76" class="stage-text">③ 留下網狀支架</text>
+    </g>
+
+    
+    <path d="M 856 76 L 872 76 M 866 70 L 873 76 L 866 82" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+
+    
+    <g class="stage-4">
+      <rect x="879" y="54" width="281" height="44" rx="16" fill="#ffe08a" stroke="#4a3b2f" stroke-width="3.8" filter="url(#hand-ink)" class="stage-4-bg" />
+      <text x="1019.5" y="76" class="stage-text">④ 血流恢復</text>
+    </g>
+
+    
+    <g class="before-inset" opacity="0.82">
+      <rect x="40" y="112" width="232" height="102" rx="14" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.5" stroke-dasharray="6 4" filter="url(#hand-ink)" />
+      <text x="156" y="133" class="inset-title">原本堵住的樣子</text>
+
+      
+      <rect x="56" y="146" width="200" height="54" rx="6" fill="#fae3de" />
+      
+      <rect x="54" y="141" width="204" height="8" rx="3" fill="#e88b7d" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)" />
+      <rect x="54" y="197" width="204" height="8" rx="3" fill="#e88b7d" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)" />
+
+      
+      <path d="M 118 149 Q 156 172 194 149 Z" fill="#f2c14e" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)" />
+      <path d="M 118 197 Q 156 174 194 197 Z" fill="#f2c14e" stroke="#4a3b2f" stroke-width="2" filter="url(#hand-ink)" />
+
+      
+      <ellipse cx="82" cy="166" rx="10" ry="7" fill="#d83a3a" stroke="#4a3b2f" stroke-width="1.8" filter="url(#hand-ink)" />
+      <ellipse cx="104" cy="173" rx="10" ry="7" fill="#d83a3a" stroke="#4a3b2f" stroke-width="1.8" filter="url(#hand-ink)" />
+      <ellipse cx="86" cy="184" rx="10" ry="7" fill="#d83a3a" stroke="#4a3b2f" stroke-width="1.8" filter="url(#hand-ink)" />
+      <circle cx="114" cy="160" r="4" fill="#4aa3df" />
+    </g>
+
+    
+    <g id="artery-main">
+      
+      <rect x="104" y="316" width="992" height="138" rx="10" fill="#fae3de" filter="url(#crayon-texture)" />
+
+      
+      <ellipse cx="104" cy="385" rx="16" ry="93" fill="#e88b7d" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+      <ellipse cx="106" cy="385" rx="11" ry="67" fill="#f3cdc6" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+      
+      <ellipse cx="1096" cy="385" rx="16" ry="93" fill="#e88b7d" stroke="#4a3b2f" stroke-width="4" filter="url(#hand-ink)" />
+      <ellipse cx="1094" cy="385" rx="11" ry="67" fill="#f3cdc6" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+
+      
+      <path d="M 104 292 L 1096 292 L 1096 318 L 104 318 Z" fill="#e88b7d" filter="url(#crayon-texture)" />
+      <path d="M 104 307 L 1096 307 L 1096 318 L 104 318 Z" fill="#f5b8ad" opacity="0.75" />
+      <path d="M 104 292 L 1096 292 M 104 318 L 1096 318" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 104 452 L 1096 452 L 1096 478 L 104 478 Z" fill="#e88b7d" filter="url(#crayon-texture)" />
+      <path d="M 104 452 L 1096 452 L 1096 463 L 104 463 Z" fill="#f5b8ad" opacity="0.75" />
+      <path d="M 104 452 L 1096 452 M 104 478 L 1096 478" fill="none" stroke="#4a3b2f" stroke-width="4.2" stroke-linecap="round" filter="url(#hand-ink)" />
+
+      
+      <path d="M 1126 365 L 1166 365 M 1154 356 L 1168 365 L 1154 374" fill="none" stroke="#d83a3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+      <text x="1146" y="395" class="small-note" text-anchor="middle">血流</text>
+      <text x="1146" y="413" class="small-note" text-anchor="middle">方向</text>
+
+      
+      <g clip-path="url(#lumen-clip)">
+        
+        <g class="fat-top">
+          <path d="M 472 318 C 505 335, 550 338, 620 337 C 690 338, 735 335, 768 318 Z" fill="#f2c14e" filter="url(#crayon-texture)" />
+          <path d="M 472 318 C 505 335, 550 338, 620 337 C 690 338, 735 335, 768 318" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+          
+          <path d="M 525 324 Q 555 331 585 324 M 640 324 Q 675 331 710 324" fill="none" stroke="#d49824" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        
+        <g class="fat-bottom">
+          <path d="M 472 452 C 505 435, 550 432, 620 433 C 690 432, 735 435, 768 452 Z" fill="#f2c14e" filter="url(#crayon-texture)" />
+          <path d="M 472 452 C 505 435, 550 432, 620 433 C 690 432, 735 435, 768 452" fill="none" stroke="#4a3b2f" stroke-width="3.5" stroke-linecap="round" filter="url(#hand-ink)" />
+          
+          <path d="M 525 446 Q 555 439 585 446 M 640 446 Q 675 439 710 446" fill="none" stroke="#d49824" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        
+        <g class="blocked-blood" opacity="0">
+          
+          <g transform="translate(365, 354)">
+            <ellipse cx="0" cy="0" rx="22" ry="14" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="10" ry="5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(418, 368)">
+            <ellipse cx="0" cy="0" rx="21" ry="14" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="9" ry="5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(415, 405)">
+            <ellipse cx="0" cy="0" rx="21" ry="14" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="9" ry="5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(362, 418)">
+            <ellipse cx="0" cy="0" rx="22" ry="14" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="10" ry="5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(448, 385)">
+            <circle cx="0" cy="0" r="10" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+            <text x="0" y="0" class="gas-text">O₂</text>
+          </g>
+        </g>
+
+        
+        <g class="stent-carrier">
+          <g class="stent-mesh" filter="url(#hand-ink)">
+            
+            <line x1="505" y1="338" x2="735" y2="338" stroke="#7d8790" stroke-width="5" stroke-linecap="round" />
+            <line x1="505" y1="338" x2="735" y2="338" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="505" y1="432" x2="735" y2="432" stroke="#7d8790" stroke-width="5" stroke-linecap="round" />
+            <line x1="505" y1="432" x2="735" y2="432" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+            
+            <path d="M 505 338 L 585 432 M 543 338 L 623 432 M 581 338 L 661 432 M 619 338 L 699 432 M 657 338 L 735 430 M 505 385 L 547 432 M 695 338 L 735 385" fill="none" stroke="#b8c2ca" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M 505 338 L 585 432 M 543 338 L 623 432 M 581 338 L 661 432 M 619 338 L 699 432 M 657 338 L 735 430 M 505 385 L 547 432 M 695 338 L 735 385" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+            
+            <path d="M 505 432 L 585 338 M 543 432 L 623 338 M 581 432 L 661 338 M 619 432 L 699 338 M 657 432 L 735 340 M 505 385 L 547 338 M 695 432 L 735 385" fill="none" stroke="#b8c2ca" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M 505 432 L 585 338 M 543 432 L 623 338 M 581 432 L 661 338 M 619 432 L 699 338 M 657 432 L 735 340 M 505 385 L 547 338 M 695 432 L 735 385" fill="none" stroke="#4a3b2f" stroke-width="2.2" stroke-linecap="round" />
+
+            
+            <circle cx="525" cy="361" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="563" cy="361" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="601" cy="361" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="639" cy="361" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="677" cy="361" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="715" cy="361" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+
+            <circle cx="545" cy="385" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="583" cy="385" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="621" cy="385" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="659" cy="385" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="697" cy="385" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+
+            <circle cx="525" cy="409" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="563" cy="409" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="601" cy="409" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="639" cy="409" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="677" cy="409" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+            <circle cx="715" cy="409" r="3.2" fill="#dce3e8" stroke="#4a3b2f" stroke-width="1.6" />
+          </g>
+        </g>
+
+        
+        <g class="catheter-assembly">
+          
+          <rect x="-260" y="379" width="490" height="12" rx="4" fill="#ebe6dc" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+          
+          <line x1="-250" y1="383" x2="225" y2="383" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+          
+          <path d="M 400 385 L 430 385" fill="none" stroke="#9aa3ab" stroke-width="4" stroke-linecap="round" />
+          <path d="M 400 385 L 430 385" fill="none" stroke="#4a3b2f" stroke-width="2" stroke-linecap="round" filter="url(#hand-ink)" />
+
+          
+          <g class="balloon-body">
+            <rect x="230" y="375" width="170" height="20" rx="10" fill="#a8d5e5" fill-opacity="0.85" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            
+            <path d="M 248 380 L 382 380" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+          </g>
+        </g>
+
+        
+        <g class="flowing-blood-1">
+          
+          <g transform="translate(465, 364)">
+            <ellipse cx="0" cy="0" rx="22" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(575, 362)">
+            <ellipse cx="0" cy="0" rx="22" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(655, 408)">
+            <ellipse cx="0" cy="0" rx="22" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(820, 366)">
+            <ellipse cx="0" cy="0" rx="22" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#ef6b6b" />
+          </g>
+          
+          <g transform="translate(965, 404)">
+            <ellipse cx="0" cy="0" rx="22" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#ef6b6b" />
+          </g>
+
+          
+          <g transform="translate(518, 405)">
+            <circle cx="0" cy="0" r="10.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+            <text x="0" y="0" class="gas-text">O₂</text>
+          </g>
+          <g transform="translate(618, 385)">
+            <circle cx="0" cy="0" r="10.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+            <text x="0" y="0" class="gas-text">O₂</text>
+          </g>
+          <g transform="translate(765, 406)">
+            <circle cx="0" cy="0" r="10.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+            <text x="0" y="0" class="gas-text">O₂</text>
+          </g>
+          <g transform="translate(905, 362)">
+            <circle cx="0" cy="0" r="10.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+            <text x="0" y="0" class="gas-text">O₂</text>
+          </g>
+        </g>
+
+        
+        <g class="flowing-blood-2">
+          <g transform="translate(495, 408)">
+            <ellipse cx="0" cy="0" rx="21" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="9.5" ry="4.5" fill="#ef6b6b" />
+          </g>
+          <g transform="translate(690, 364)">
+            <ellipse cx="0" cy="0" rx="21" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="9.5" ry="4.5" fill="#ef6b6b" />
+          </g>
+          <g transform="translate(885, 406)">
+            <ellipse cx="0" cy="0" rx="21" ry="13" fill="#d83a3a" stroke="#4a3b2f" stroke-width="2.8" filter="url(#hand-ink)" />
+            <ellipse cx="0" cy="0" rx="9.5" ry="4.5" fill="#ef6b6b" />
+          </g>
+          <g transform="translate(732, 386)">
+            <circle cx="0" cy="0" r="10.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.8" />
+            <text x="0" y="0" class="gas-text">O₂</text>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    
+
+    
+    <g id="label-catheter">
+      <rect x="290" y="224" width="206" height="44" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="393" y="246" class="label-text">導管（catheter）</text>
+      
+      <path d="M 332 268 L 210 375" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 212 363 L 208 377 L 222 374" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="label-stent">
+      <rect x="546" y="224" width="148" height="44" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="620" y="246" class="label-text">網狀支架</text>
+      
+      <path d="M 620 268 L 620 332" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 613 322 L 620 334 L 627 322" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="label-balloon" class="balloon-label-group">
+      <rect x="255" y="496" width="120" height="44" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="315" y="518" class="label-text">氣球</text>
+      
+      <path d="M 315 496 L 315 400" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 308 410 L 315 398 L 322 410" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="label-fat">
+      <rect x="708" y="496" width="164" height="44" rx="14" fill="#fffdf7" stroke="#4a3b2f" stroke-width="3" filter="url(#hand-ink)" />
+      <text x="790" y="518" class="label-text">脂肪沉積物</text>
+      
+      <path d="M 762 496 L 716 446" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" filter="url(#hand-ink)" />
+      <path d="M 716 458 L 714 444 L 727 449" fill="none" stroke="#4a3b2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand-ink)" />
+    </g>
+
+    
+    <g id="color-legend">
+      <rect x="40" y="554" width="635" height="34" rx="12" fill="#fffaf0" stroke="#4a3b2f" stroke-width="2.2" filter="url(#hand-ink)" />
+
+      
+      <ellipse cx="64" cy="571" rx="11" ry="7" fill="#d83a3a" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="82" y="576" class="small-note">含氧多的血</text>
+
+      
+      <ellipse cx="184" cy="571" rx="11" ry="7" fill="#7a2f5a" stroke="#4a3b2f" stroke-width="1.8" />
+      <text x="202" y="576" class="small-note">含氧少的血</text>
+
+      
+      <circle cx="304" cy="571" r="9.5" fill="#4aa3df" stroke="#4a3b2f" stroke-width="1.6" />
+      <text x="304" y="571" class="gas-text">O₂</text>
+      <text x="320" y="576" class="small-note">氧氣（O₂）</text>
+
+      
+      <circle cx="422" cy="571" r="9.5" fill="#8a8a8a" stroke="#4a3b2f" stroke-width="1.6" />
+      <text x="422" y="571" class="gas-text">CO₂</text>
+      <text x="438" y="576" class="small-note">二氧化碳（CO₂）</text>
+
+      
+      <rect x="574" y="564" width="16" height="14" rx="4" fill="#f2c14e" stroke="#4a3b2f" stroke-width="1.6" />
+      <text x="596" y="576" class="small-note">脂肪沉積</text>
+    </g>
+  </g>
+</svg>
