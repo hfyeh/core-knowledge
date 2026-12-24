@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">材料會擋住多少光？</title>
+  <desc id="svg-desc">比較三種材料被手電筒照射時在白牆上形成的影子：木塊擋住全部的光形成很黑的影子，半透明紅色氣球擋住一部分的光形成淡淡的紅影子，一杯清水（透明玻璃杯）讓光幾乎都穿透所以牆上幾乎沒有影子。</desc>
+
+  <defs>
+    <style>
+      .t-title { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; font-size: 21px; font-weight: 700; fill: #263238; text-anchor: middle; }
+      .t-result-light { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; font-size: 20px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .t-result-dark { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; font-size: 20px; font-weight: 700; fill: #263238; text-anchor: middle; }
+      .t-label { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; font-size: 16px; font-weight: 700; fill: #263238; text-anchor: middle; }
+      .ink-4 { stroke: #263238; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .ink-35 { stroke: #263238; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+      .ink-3 { stroke: #263238; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .sticker { fill: none; stroke: #ffffff; stroke-width: 11; stroke-linejoin: round; stroke-linecap: round; }
+      .sticker-sm { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+
+    
+    <clipPath id="clip-wall">
+      <path d="M 178 136.5 L 220 147.5 L 220 255.5 L 178 244.5 Z" />
+    </clipPath>
+    <clipPath id="clip-balloon">
+      <ellipse cx="121" cy="199" rx="23.5" ry="27.5" />
+    </clipPath>
+    <clipPath id="clip-glass">
+      <path d="M 101 169 L 141 169 L 136.5 245 Q 135.5 249.5 130.5 250 Q 121 252 111.5 250 Q 106.5 249.5 105.5 245 Z" />
+    </clipPath>
+
+    
+    <g id="tabletop">
+      <rect x="10" y="244" width="224" height="28" rx="8" fill="#e6d5be" class="ink-35" />
+      <rect x="13" y="246.5" width="218" height="7" rx="3.5" fill="#f3e9d9" />
+      <line x1="12" y1="261" x2="232" y2="261" stroke="#cfb898" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="wall-sticker">
+      <path d="M 176 134 L 222 146 L 230 146 L 230 258 L 222 258 L 176 246 Z" class="sticker" />
+    </g>
+    <g id="wall-base">
+      <path d="M 222 146 L 230 146 L 230 258 L 222 258 Z" fill="#d0dae2" />
+      <path d="M 176 134 L 222 146 L 222 258 L 176 246 Z" fill="#f5f8fb" />
+    </g>
+    <g id="wall-outline">
+      <line x1="222" y1="146" x2="222" y2="258" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M 176 134 L 222 146 L 230 146 L 230 258 L 222 258 L 176 246 Z" fill="none" class="ink-4" />
+      <rect x="184" y="102" width="46" height="25" rx="12.5" class="sticker-sm" />
+      <rect x="184" y="102" width="46" height="25" rx="12.5" fill="#ffffff" class="ink-3" />
+      <text x="207" y="120" class="t-label">白牆</text>
+    </g>
+
+    
+    <g id="flashlight-sticker">
+      <path d="M 28 212 L 38 212 L 43 251 L 23 251 Z" class="sticker" />
+      <rect x="14" y="188" width="38" height="24" rx="9" class="sticker" />
+      <rect x="30" y="183" width="11" height="7" rx="3" class="sticker" />
+      <path d="M 47 188 L 62 178 Q 68 178 68 184 L 68 216 Q 68 222 62 222 L 47 212 Z" class="sticker" />
+      <ellipse cx="67" cy="200" rx="5.5" ry="18" class="sticker" />
+    </g>
+    <g id="flashlight-body">
+      
+      <path d="M 28 212 L 38 212 L 43 251 L 23 251 Z" fill="#90a4ae" class="ink-35" />
+      <rect x="27" y="218" width="5" height="26" rx="2.5" fill="#ffffff" fill-opacity="0.38" />
+      
+      <rect x="14" y="188" width="38" height="24" rx="9" fill="#26a69a" class="ink-4" />
+      <path d="M 23 188 L 23 212" stroke="#00796b" stroke-width="3" />
+      <rect x="30" y="182" width="11" height="7" rx="3" fill="#ffd54f" class="ink-3" />
+      <rect x="19" y="191.5" width="28" height="6" rx="3" fill="#ffffff" fill-opacity="0.45" />
+      
+      <path d="M 47 188 L 62 178 Q 68 178 68 184 L 68 216 Q 68 222 62 222 L 47 212 Z" fill="#26a69a" class="ink-4" />
+      <path d="M 50 190 L 62 183 L 62 188 L 50 194 Z" fill="#ffffff" fill-opacity="0.48" />
+      
+      <ellipse cx="67" cy="200" rx="5.5" ry="18" fill="#fff59d" class="ink-35" />
+      <ellipse cx="66.2" cy="193" rx="2" ry="6" fill="#ffffff" fill-opacity="0.72" />
+    </g>
+
+    
+    <g id="flashlight-tag">
+      <line x1="41" y1="272" x2="41" y2="285" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+      <rect x="8" y="285" width="66" height="30" rx="15" class="sticker-sm" />
+      <rect x="8" y="285" width="66" height="30" rx="15" fill="#e0f2f1" class="ink-3" />
+      <text x="41" y="305.5" class="t-label">手電筒</text>
+    </g>
+
+    
+    <g id="incoming-beam">
+      <polygon points="69,184 99,181 99,219 69,216" fill="#ffe066" fill-opacity="0.82" />
+      <line x1="74" y1="200" x2="88" y2="200" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+      <path d="M 82 194.5 L 89 200 L 82 205.5" fill="none" stroke="#f59f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <path id="wall-lit-spot" d="M 178 148 L 220 158 L 220 242 L 178 232 Z" />
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="440" fill="#f7f9fc" />
+
+  
+  <g>
+    <rect x="250" y="14" width="300" height="44" rx="22" class="sticker" />
+    <rect x="250" y="14" width="300" height="44" rx="22" fill="#fff0a3" class="ink-4" />
+    <rect x="268" y="19" width="264" height="10" rx="5" fill="#ffffff" fill-opacity="0.48" />
+    <text x="400" y="43.5" class="t-title">材料會擋住多少光？</text>
+  </g>
+
+  
+  <g transform="translate(18, 0)">
+    
+    <rect x="0" y="74" width="244" height="346" rx="20" fill="#eaeff4" stroke="#cbd5e1" stroke-width="2.5" />
+
+    
+    <use href="#tabletop" />
+
+    
+    <use href="#wall-sticker" />
+    <path d="M 96 178 L 106 168 L 146 168 L 146 242 L 136 252 L 96 252 Z" class="sticker" />
+    <use href="#flashlight-sticker" />
+
+    
+    <use href="#incoming-beam" />
+    <path d="M 145 173 L 176 165 L 176 218 L 142 246 Z" fill="#607d8b" fill-opacity="0.16" />
+
+    
+    <g>
+      <path d="M 96 178 L 136 178 L 136 252 L 96 252 Z" fill="#b97440" />
+      <path d="M 96 178 L 106 168 L 146 168 L 136 178 Z" fill="#daa068" />
+      <path d="M 136 178 L 146 168 L 146 242 L 136 252 Z" fill="#8e5428" />
+      
+      <path d="M 103 196 Q 116 190 129 197" fill="none" stroke="#7d461d" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.62" />
+      <path d="M 103 219 Q 117 225 130 217" fill="none" stroke="#7d461d" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.62" />
+      <path d="M 104 238 Q 116 234 128 240" fill="none" stroke="#7d461d" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.55" />
+      <ellipse cx="116" cy="208" rx="5" ry="3" fill="none" stroke="#7d461d" stroke-width="2" stroke-opacity="0.58" />
+      
+      <path d="M 108 171 L 136 171 L 132 175 L 104 175 Z" fill="#ffffff" fill-opacity="0.38" />
+      <rect x="97.5" y="182" width="4.5" height="36" rx="2.25" fill="#fff59d" fill-opacity="0.72" />
+      
+      <path d="M 96 178 L 136 178 L 136 252 M 136 178 L 146 168" fill="none" stroke="#263238" stroke-width="2.8" stroke-linejoin="round" />
+      <path d="M 96 178 L 106 168 L 146 168 L 146 242 L 136 252 L 96 252 Z" fill="none" class="ink-4" />
+    </g>
+
+    
+    <use href="#wall-base" />
+    <g clip-path="url(#clip-wall)">
+      <use href="#wall-lit-spot" fill="#ffef99" />
+      <path d="M 184 170 Q 184 166 188 167 L 210 173 Q 214 174 214 178 L 214 222 Q 214 226 210 225 L 188 219 Q 184 218 184 214 Z" fill="#263238" fill-opacity="0.93" />
+    </g>
+    <use href="#wall-outline" />
+
+    
+    <use href="#flashlight-body" />
+
+    
+    <rect x="14" y="88" width="92" height="34" rx="17" class="sticker-sm" />
+    <rect x="14" y="88" width="92" height="34" rx="17" fill="#e7b98f" class="ink-3" />
+    <text x="60" y="110.5" class="t-label">① 木塊</text>
+
+    
+    <use href="#flashlight-tag" />
+    <line x1="199" y1="272" x2="199" y2="285" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="128" y="285" width="106" height="30" rx="15" class="sticker-sm" />
+    <rect x="128" y="285" width="106" height="30" rx="15" fill="#cfd8dc" class="ink-3" />
+    <text x="181" y="305.5" class="t-label">很黑的影子</text>
+
+    
+    <rect x="16" y="342" width="212" height="52" rx="26" class="sticker" />
+    <rect x="16" y="342" width="212" height="52" rx="26" fill="#455a64" class="ink-4" />
+    <rect x="34" y="348" width="176" height="10" rx="5" fill="#ffffff" fill-opacity="0.18" />
+    <text x="122" y="375" class="t-result-light">擋住全部的光</text>
+  </g>
+
+  
+  <g transform="translate(278, 0)">
+    
+    <rect x="0" y="74" width="244" height="346" rx="20" fill="#fdf0f0" stroke="#f3c4c4" stroke-width="2.5" />
+
+    
+    <use href="#tabletop" />
+
+    
+    <use href="#wall-sticker" />
+    <path d="M 121 233 Q 118 240 121 246" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+    <rect x="112" y="245" width="18" height="8" rx="4" class="sticker" />
+    <path d="M 116 227 L 126 227 L 128 234 L 114 234 Z" class="sticker" />
+    <ellipse cx="121" cy="199" rx="25" ry="29" class="sticker" />
+    <use href="#flashlight-sticker" />
+
+    
+    <use href="#incoming-beam" />
+    <polygon points="142,181 176,171 176,227 142,217" fill="#ffab9e" fill-opacity="0.58" />
+    <line x1="150" y1="200" x2="164" y2="200" stroke="#e57373" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M 159 195 L 165 200 L 159 205" fill="none" stroke="#e57373" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 121 233 Q 118 240 121 246" fill="none" stroke="#263238" stroke-width="3.2" stroke-linecap="round" />
+    <rect x="112" y="245" width="18" height="8" rx="4" fill="#90a4ae" class="ink-3" />
+    <path d="M 116 226 L 126 226 L 128 234 L 114 234 Z" fill="#ef5350" class="ink-35" />
+
+    
+    <g>
+      <ellipse cx="121" cy="199" rx="25" ry="29" fill="#f44336" fill-opacity="0.58" />
+      <g clip-path="url(#clip-balloon)">
+        <polygon points="94,181 148,180 148,218 94,219" fill="#ffd8b0" fill-opacity="0.45" />
+      </g>
+      <path d="M 105 186 Q 108 178 117 177" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-opacity="0.72" />
+      <ellipse cx="121" cy="199" rx="25" ry="29" fill="none" class="ink-4" />
+    </g>
+
+    
+    <use href="#wall-base" />
+    <g clip-path="url(#clip-wall)">
+      <use href="#wall-lit-spot" fill="#ffef99" />
+      <line x1="199" y1="217" x2="199" y2="233" stroke="#d49e9f" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.65" />
+      <g transform="translate(199, 196) skewY(14.6)">
+        <ellipse cx="0" cy="0" rx="14.5" ry="22.5" fill="#df9ea2" fill-opacity="0.82" />
+      </g>
+    </g>
+    <use href="#wall-outline" />
+
+    
+    <use href="#flashlight-body" />
+
+    
+    <rect x="14" y="88" width="148" height="34" rx="17" class="sticker-sm" />
+    <rect x="14" y="88" width="148" height="34" rx="17" fill="#ffc4c4" class="ink-3" />
+    <text x="88" y="110.5" class="t-label">② 半透明紅氣球</text>
+
+    
+    <use href="#flashlight-tag" />
+    <line x1="199" y1="272" x2="199" y2="285" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="116" y="285" width="118" height="30" rx="15" class="sticker-sm" />
+    <rect x="116" y="285" width="118" height="30" rx="15" fill="#ffd8d8" class="ink-3" />
+    <text x="175" y="305.5" class="t-label">淡淡的紅影子</text>
+
+    
+    <rect x="16" y="342" width="212" height="52" rx="26" class="sticker" />
+    <rect x="16" y="342" width="212" height="52" rx="26" fill="#ffadad" class="ink-4" />
+    <rect x="34" y="348" width="176" height="10" rx="5" fill="#ffffff" fill-opacity="0.34" />
+    <text x="122" y="375" class="t-result-dark">擋住一部分的光</text>
+  </g>
+
+  
+  <g transform="translate(538, 0)">
+    
+    <rect x="0" y="74" width="244" height="346" rx="20" fill="#eaf6fd" stroke="#b6dcf2" stroke-width="2.5" />
+
+    
+    <use href="#tabletop" />
+
+    
+    <use href="#wall-sticker" />
+    <path d="M 99 166 L 143 166 L 138 246 Q 137 251 131 252 Q 121 254 111 252 Q 105 251 104 246 Z" class="sticker" />
+    <ellipse cx="121" cy="166" rx="22" ry="5" class="sticker" />
+    <use href="#flashlight-sticker" />
+
+    
+    <use href="#incoming-beam" />
+    <polygon points="139,180 176,166 176,232 139,220" fill="#ffe066" fill-opacity="0.80" />
+    <line x1="149" y1="200" x2="165" y2="200" stroke="#f59f00" stroke-width="3" stroke-linecap="round" />
+    <path d="M 159 194.5 L 166 200 L 159 205.5" fill="none" stroke="#f59f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g>
+      
+      <path d="M 99 166 L 143 166 L 138 246 Q 137 251 131 252 Q 121 254 111 252 Q 105 251 104 246 Z" fill="#e1f5fe" fill-opacity="0.34" />
+      
+      <g clip-path="url(#clip-glass)">
+        <rect x="96" y="180" width="50" height="76" fill="#5ccbf5" fill-opacity="0.46" />
+        <polygon points="96,182 146,181 146,220 96,219" fill="#ffe066" fill-opacity="0.54" />
+      </g>
+      
+      <ellipse cx="121" cy="180" rx="20.5" ry="4.5" fill="#90ddf9" fill-opacity="0.65" stroke="#0288d1" stroke-width="2.5" stroke-opacity="0.72" />
+      
+      <rect x="106" y="188" width="6.5" height="44" rx="3.25" transform="rotate(-3.5 109 210)" fill="#ffffff" fill-opacity="0.74" />
+      
+      <path d="M 99 166 L 143 166 L 138 246 Q 137 251 131 252 Q 121 254 111 252 Q 105 251 104 246 Z" fill="none" class="ink-4" />
+      <ellipse cx="121" cy="166" rx="22" ry="5" fill="#e1f5fe" fill-opacity="0.45" class="ink-4" />
+    </g>
+
+    
+    <use href="#wall-base" />
+    <g clip-path="url(#clip-wall)">
+      <use href="#wall-lit-spot" fill="#ffe975" />
+      <path d="M 183 164 L 215 172 L 215 224 L 183 216 Z" fill="#fff59d" fill-opacity="0.72" />
+      <path d="M 187 222 Q 200 227 212 228" fill="none" stroke="#c8b882" stroke-width="3" stroke-linecap="round" stroke-opacity="0.28" />
+    </g>
+    <use href="#wall-outline" />
+
+    
+    <use href="#flashlight-body" />
+
+    
+    <rect x="14" y="88" width="158" height="34" rx="17" class="sticker-sm" />
+    <rect x="14" y="88" width="158" height="34" rx="17" fill="#b3e5fc" class="ink-3" />
+    <text x="93" y="110.5" class="t-label">③ 清水（玻璃杯）</text>
+
+    
+    <use href="#flashlight-tag" />
+    <line x1="199" y1="272" x2="199" y2="285" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="116" y="285" width="118" height="30" rx="15" class="sticker-sm" />
+    <rect x="116" y="285" width="118" height="30" rx="15" fill="#fff59d" class="ink-3" />
+    <text x="175" y="305.5" class="t-label">幾乎沒有影子</text>
+
+    
+    <rect x="16" y="342" width="212" height="52" rx="26" class="sticker" />
+    <rect x="16" y="342" width="212" height="52" rx="26" fill="#ffe066" class="ink-4" />
+    <rect x="34" y="348" width="176" height="10" rx="5" fill="#ffffff" fill-opacity="0.38" />
+    <text x="122" y="375" class="t-result-dark">光幾乎都穿透</text>
+  </g>
+</svg>

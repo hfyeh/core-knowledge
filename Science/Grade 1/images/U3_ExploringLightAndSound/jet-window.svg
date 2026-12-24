@@ -1,0 +1,496 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">因果關係：噴射機的聲音讓窗戶振動</title>
+  <desc id="svg-desc">噴射機從藍天左向右飛過時，引擎振動帶動周圍空氣一圈圈向外與向下擴散，淡藍色弧線碰到房屋窗戶後，窗戶玻璃左右快速抖動並冒出「喀啦喀啦」字樣，屋內小朋友摀著耳朵；噴射機飛遠後窗戶停下再循環。</desc>
+
+  <style>
+    .label-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-weight: 700;
+      fill: #263238;
+      text-anchor: middle;
+    }
+
+    .title-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      fill: #263238;
+      text-anchor: middle;
+    }
+
+    .kala-text {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      fill: #BF360C;
+      text-anchor: middle;
+    }
+
+    .jet-mover {
+      animation: jetFly 8s linear infinite;
+    }
+
+    @keyframes jetFly {
+      0% { transform: translateX(0px); opacity: 1; }
+      64% { transform: translateX(695px); opacity: 1; }
+      64.5% { transform: translateX(695px); opacity: 0; }
+      65% { transform: translateX(-330px); opacity: 0; }
+      65.5% { transform: translateX(-330px); opacity: 1; }
+      100% { transform: translateX(0px); opacity: 1; }
+    }
+
+    .engine-buzz {
+      animation: engineBuzz 0.16s ease-in-out infinite;
+    }
+
+    @keyframes engineBuzz {
+      0% { transform: translateY(-1.4px); }
+      50% { transform: translateY(1.4px); }
+      100% { transform: translateY(-1.4px); }
+    }
+
+    .cause-pointer {
+      animation: causePointerFade 8s ease-in-out infinite;
+    }
+
+    @keyframes causePointerFade {
+      0% { opacity: 1; }
+      8% { opacity: 1; }
+      14% { opacity: 0; }
+      84% { opacity: 0; }
+      92% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .air-pointer {
+      animation: airPointerFade 8s ease-in-out infinite;
+    }
+
+    @keyframes airPointerFade {
+      0% { opacity: 1; }
+      22% { opacity: 1; }
+      32% { opacity: 0; }
+      86% { opacity: 0; }
+      94% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .wave {
+      transform-origin: 0px 0px;
+    }
+
+    .w1 { animation: wave1 8s linear infinite; }
+    .w2 { animation: wave2 8s linear infinite; }
+    .w3 { animation: wave3 8s linear infinite; }
+    .w4 { animation: wave4 8s linear infinite; }
+    .w5 { animation: wave5 8s linear infinite; }
+    .w6 { animation: wave6 8s linear infinite; }
+    .w7 { animation: wave7 8s linear infinite; }
+
+    @keyframes wave1 {
+      0% { transform: scale(0.24); opacity: 0.92; }
+      6% { transform: scale(0.56); opacity: 0.72; }
+      12% { transform: scale(0.90); opacity: 0.48; }
+      17% { transform: scale(1.18); opacity: 0.30; }
+      20% { transform: scale(1.30); opacity: 0; }
+      96% { transform: scale(0.18); opacity: 0; }
+      99% { transform: scale(0.23); opacity: 0.92; }
+      100% { transform: scale(0.24); opacity: 0.92; }
+    }
+
+    @keyframes wave2 {
+      0% { transform: scale(0.56); opacity: 0.72; }
+      6% { transform: scale(0.90); opacity: 0.48; }
+      11% { transform: scale(1.18); opacity: 0.30; }
+      14% { transform: scale(1.30); opacity: 0; }
+      90% { transform: scale(0.18); opacity: 0; }
+      93% { transform: scale(0.24); opacity: 0.92; }
+      100% { transform: scale(0.56); opacity: 0.72; }
+    }
+
+    @keyframes wave3 {
+      0% { transform: scale(0.88); opacity: 0.50; }
+      5% { transform: scale(1.18); opacity: 0.30; }
+      8% { transform: scale(1.30); opacity: 0; }
+      85% { transform: scale(0.18); opacity: 0; }
+      88% { transform: scale(0.24); opacity: 0.92; }
+      94% { transform: scale(0.56); opacity: 0.72; }
+      100% { transform: scale(0.88); opacity: 0.50; }
+    }
+
+    @keyframes wave4 {
+      0% { transform: scale(1.18); opacity: 0.32; }
+      3% { transform: scale(1.30); opacity: 0; }
+      81% { transform: scale(0.20); opacity: 0; }
+      84% { transform: scale(0.28); opacity: 0.88; }
+      90% { transform: scale(0.62); opacity: 0.65; }
+      95% { transform: scale(0.92); opacity: 0.45; }
+      100% { transform: scale(1.18); opacity: 0.32; }
+    }
+
+    @keyframes wave5 {
+      0% { transform: scale(0.20); opacity: 0; }
+      7% { transform: scale(0.20); opacity: 0; }
+      9% { transform: scale(0.26); opacity: 0.88; }
+      16% { transform: scale(0.68); opacity: 0.58; }
+      23% { transform: scale(1.04); opacity: 0.28; }
+      26% { transform: scale(1.14); opacity: 0; }
+      100% { transform: scale(0.20); opacity: 0; }
+    }
+
+    @keyframes wave6 {
+      0% { transform: scale(0.20); opacity: 0; }
+      15% { transform: scale(0.20); opacity: 0; }
+      17% { transform: scale(0.26); opacity: 0.86; }
+      24% { transform: scale(0.64); opacity: 0.55; }
+      30% { transform: scale(0.95); opacity: 0.25; }
+      33% { transform: scale(1.05); opacity: 0; }
+      100% { transform: scale(0.20); opacity: 0; }
+    }
+
+    @keyframes wave7 {
+      0% { transform: scale(0.18); opacity: 0; }
+      23% { transform: scale(0.18); opacity: 0; }
+      25% { transform: scale(0.24); opacity: 0.84; }
+      31% { transform: scale(0.56); opacity: 0.52; }
+      37% { transform: scale(0.85); opacity: 0.22; }
+      40% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(0.18); opacity: 0; }
+    }
+
+    .window-glass {
+      animation: glassRattle 8s linear infinite;
+    }
+
+    @keyframes glassRattle {
+      0% { transform: translateX(0px); }
+      1.5% { transform: translateX(-3.5px); }
+      3% { transform: translateX(3.5px); }
+      4.5% { transform: translateX(-3.5px); }
+      6% { transform: translateX(3.5px); }
+      7.5% { transform: translateX(-3.5px); }
+      9% { transform: translateX(3.5px); }
+      10.5% { transform: translateX(-3.5px); }
+      12% { transform: translateX(3.5px); }
+      13.5% { transform: translateX(-3.5px); }
+      15% { transform: translateX(3.5px); }
+      16.5% { transform: translateX(-3.5px); }
+      18% { transform: translateX(3.5px); }
+      19.5% { transform: translateX(-3.5px); }
+      21% { transform: translateX(3.5px); }
+      22.5% { transform: translateX(-3.5px); }
+      24% { transform: translateX(3.5px); }
+      25.5% { transform: translateX(-3.5px); }
+      27% { transform: translateX(3.5px); }
+      28.5% { transform: translateX(-3.5px); }
+      30% { transform: translateX(3.5px); }
+      31.5% { transform: translateX(-3px); }
+      33% { transform: translateX(3px); }
+      34.5% { transform: translateX(-2.5px); }
+      36% { transform: translateX(2.5px); }
+      37.5% { transform: translateX(-1.5px); }
+      39% { transform: translateX(1.5px); }
+      40.5% { transform: translateX(0px); }
+      96% { transform: translateX(0px); }
+      97.2% { transform: translateX(-3px); }
+      98.5% { transform: translateX(3px); }
+      100% { transform: translateX(0px); }
+    }
+
+    .window-ticks {
+      animation: ticksBlink 8s linear infinite;
+    }
+
+    @keyframes ticksBlink {
+      0% { opacity: 1; transform: translateX(0px); }
+      3% { opacity: 0.45; transform: translateX(-1.5px); }
+      6% { opacity: 1; transform: translateX(1.5px); }
+      9% { opacity: 0.45; transform: translateX(-1.5px); }
+      12% { opacity: 1; transform: translateX(1.5px); }
+      15% { opacity: 0.45; transform: translateX(-1.5px); }
+      18% { opacity: 1; transform: translateX(1.5px); }
+      21% { opacity: 0.45; transform: translateX(-1.5px); }
+      24% { opacity: 1; transform: translateX(1.5px); }
+      27% { opacity: 0.45; transform: translateX(-1.5px); }
+      30% { opacity: 1; transform: translateX(1.5px); }
+      33% { opacity: 0.55; transform: translateX(-1px); }
+      36% { opacity: 0.9; transform: translateX(1px); }
+      40% { opacity: 0; transform: translateX(0px); }
+      95% { opacity: 0; transform: translateX(0px); }
+      97.5% { opacity: 0.85; transform: translateX(-1px); }
+      100% { opacity: 1; transform: translateX(0px); }
+    }
+
+    .kala-pop {
+      transform-origin: 0px 0px;
+      animation: kalaPop 8s ease-in-out infinite;
+    }
+
+    @keyframes kalaPop {
+      0% { opacity: 1; transform: rotate(-6deg) scale(1); }
+      5% { opacity: 1; transform: rotate(-4deg) scale(1.05); }
+      10% { opacity: 1; transform: rotate(-8deg) scale(0.98); }
+      15% { opacity: 1; transform: rotate(-4deg) scale(1.05); }
+      20% { opacity: 1; transform: rotate(-8deg) scale(0.98); }
+      25% { opacity: 1; transform: rotate(-4deg) scale(1.04); }
+      30% { opacity: 1; transform: rotate(-7deg) scale(0.99); }
+      35% { opacity: 1; transform: rotate(-5deg) scale(1.02); }
+      39% { opacity: 1; transform: rotate(-6deg) scale(1); }
+      43% { opacity: 0; transform: rotate(-6deg) scale(0.84); }
+      94% { opacity: 0; transform: rotate(-6deg) scale(0.84); }
+      97% { opacity: 1; transform: rotate(-4deg) scale(1.06); }
+      100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="window-interior-clip">
+      <rect x="484" y="290" width="170" height="84" rx="5" />
+    </clipPath>
+    <clipPath id="window-sash-clip">
+      <rect x="478" y="284" width="182" height="92" rx="7" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="background">
+    <rect x="0" y="0" width="800" height="396" fill="#DCF2FD" />
+    <path d="M 0 368 Q 165 322 330 364 Q 450 388 580 356 Q 700 326 800 362 L 800 400 L 0 400 Z" fill="#C3E7B8" />
+    <rect x="0" y="392" width="800" height="68" fill="#A5DC94" />
+    <line x1="0" y1="392" x2="800" y2="392" stroke="#89C478" stroke-width="3" />
+  </g>
+
+  
+  <g id="house">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 442 270 L 570 214 Q 578 210 586 214 L 714 270 Q 718 274 712 278 L 444 278 Q 438 274 442 270 Z" />
+      <rect x="460" y="268" width="236" height="122" rx="10" />
+      <rect x="448" y="386" width="260" height="12" rx="6" />
+      <circle cx="578" cy="212" r="7" />
+    </g>
+
+    
+    <rect x="460" y="268" width="236" height="122" rx="10" fill="#FFF8E1" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <rect x="462" y="276" width="232" height="10" fill="#F0DFB8" />
+    <rect x="466" y="294" width="8" height="82" rx="4" fill="#FFFFFF" fill-opacity="0.6" />
+
+    
+    <rect x="448" y="386" width="260" height="12" rx="6" fill="#CFD8DC" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="456" y="389" width="244" height="3.5" rx="1.75" fill="#FFFFFF" fill-opacity="0.6" />
+
+    
+    <path d="M 442 270 L 570 214 Q 578 210 586 214 L 714 270 Q 718 274 712 278 L 444 278 Q 438 274 442 270 Z" fill="#D18256" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M 465 262 L 568 219 L 574 226 L 478 267 Z" fill="#FFFFFF" fill-opacity="0.34" />
+    <circle cx="578" cy="212" r="7" fill="#E09468" stroke="#263238" stroke-width="4" />
+
+    
+    <rect x="476" y="282" width="186" height="98" rx="10" fill="#8D6E63" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+
+    
+    <g clip-path="url(#window-interior-clip)">
+      <rect x="484" y="290" width="170" height="84" fill="#FFE8B5" />
+      <rect x="484" y="352" width="170" height="24" fill="#F5D491" />
+      
+      <path d="M 484 290 L 508 290 Q 502 330 509 374 L 484 374 Z" fill="#FFCCB0" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M 654 290 L 630 290 Q 636 330 629 374 L 654 374 Z" fill="#FFCCB0" stroke="#263238" stroke-width="2.5" stroke-linejoin="round" />
+
+      
+      <g id="kid">
+        
+        <path d="M 538 378 Q 538 352 569 352 Q 600 352 600 378 Z" fill="#4DB6AC" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M 547 368 Q 550 358 561 356" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" />
+        
+        <rect x="562" y="346" width="14" height="12" rx="4" fill="#FFDAB9" stroke="#263238" stroke-width="3" />
+        
+        <circle cx="542" cy="330" r="7" fill="#FFDAB9" stroke="#263238" stroke-width="3" />
+        <circle cx="596" cy="330" r="7" fill="#FFDAB9" stroke="#263238" stroke-width="3" />
+        
+        <circle cx="569" cy="328" r="26" fill="#FFDAB9" stroke="#263238" stroke-width="3.5" />
+        
+        <path d="M 541 324 Q 542 296 569 296 Q 596 296 597 324 Q 589 313 582 318 Q 574 309 565 318 Q 556 310 549 319 Z" fill="#4E342E" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 556 305 Q 565 301 577 304" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round" />
+        
+        <ellipse cx="554" cy="336" rx="5" ry="3" fill="#FF8A65" fill-opacity="0.55" />
+        <ellipse cx="584" cy="336" rx="5" ry="3" fill="#FF8A65" fill-opacity="0.55" />
+        
+        <path d="M 555 326 L 562 330 L 555 334" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 583 326 L 576 330 L 583 334" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        
+        <ellipse cx="569" cy="341" rx="4.5" ry="5" fill="#E57373" stroke="#263238" stroke-width="2.5" />
+        
+        <path d="M 544 361 Q 533 351 537 336" fill="none" stroke="#263238" stroke-width="15" stroke-linecap="round" />
+        <path d="M 544 361 Q 533 351 537 336" fill="none" stroke="#4DB6AC" stroke-width="8.5" stroke-linecap="round" />
+        <path d="M 594 361 Q 605 351 601 336" fill="none" stroke="#263238" stroke-width="15" stroke-linecap="round" />
+        <path d="M 594 361 Q 605 351 601 336" fill="none" stroke="#4DB6AC" stroke-width="8.5" stroke-linecap="round" />
+        <circle cx="539" cy="331" r="8.5" fill="#FFDAB9" stroke="#263238" stroke-width="3" />
+        <circle cx="599" cy="331" r="8.5" fill="#FFDAB9" stroke="#263238" stroke-width="3" />
+      </g>
+    </g>
+
+    
+    <g clip-path="url(#window-sash-clip)">
+      <g class="window-glass">
+        <rect x="484" y="290" width="170" height="84" rx="5" fill="#B3E5FC" fill-opacity="0.22" stroke="#5D4037" stroke-width="4" />
+        <rect x="488" y="294" width="162" height="76" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" />
+        
+        <path d="M 498 294 L 515 294 L 496 368 L 486 368 Z" fill="#FFFFFF" fill-opacity="0.50" />
+        <path d="M 521 294 L 528 294 L 511 368 L 504 368 Z" fill="#FFFFFF" fill-opacity="0.40" />
+        <path d="M 622 294 L 638 294 L 619 368 L 605 368 Z" fill="#FFFFFF" fill-opacity="0.48" />
+        
+        <rect x="490" y="324" width="6" height="18" rx="3" fill="#CFD8DC" stroke="#263238" stroke-width="2.5" />
+      </g>
+    </g>
+
+    
+    <rect x="468" y="376" width="202" height="12" rx="6" fill="#A1887F" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+    <rect x="478" y="379" width="182" height="3.5" rx="1.75" fill="#FFFFFF" fill-opacity="0.42" />
+
+    
+    <g class="window-ticks" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round">
+      <path d="M 467 312 Q 460 330 467 348" />
+      <path d="M 458 320 Q 453 330 458 340" />
+      <path d="M 671 312 Q 678 330 671 348" />
+      <path d="M 680 320 Q 685 330 680 340" />
+    </g>
+  </g>
+
+  
+  <g id="sound-waves" fill="none" stroke="#4FC3F7" stroke-width="9" stroke-linecap="round">
+    <g transform="translate(186, 149)">
+      <g class="wave w1">
+        <path d="M 247.3 80.3 A 260 260 0 0 1 174.0 193.2" vector-effect="non-scaling-stroke" />
+      </g>
+      <g class="wave w2">
+        <path d="M 247.3 80.3 A 260 260 0 0 1 174.0 193.2" vector-effect="non-scaling-stroke" />
+      </g>
+      <g class="wave w3">
+        <path d="M 247.3 80.3 A 260 260 0 0 1 174.0 193.2" vector-effect="non-scaling-stroke" />
+      </g>
+      <g class="wave w4">
+        <path d="M 247.3 80.3 A 260 260 0 0 1 174.0 193.2" vector-effect="non-scaling-stroke" />
+      </g>
+    </g>
+    <g transform="translate(275, 149)">
+      <g class="wave w5">
+        <path d="M 237.5 105.7 A 260 260 0 0 1 152.8 210.3" vector-effect="non-scaling-stroke" />
+      </g>
+    </g>
+    <g transform="translate(365, 149)">
+      <g class="wave w6">
+        <path d="M 215.5 145.4 A 260 260 0 0 1 105.8 237.5" vector-effect="non-scaling-stroke" />
+      </g>
+    </g>
+    <g transform="translate(455, 149)">
+      <g class="wave w7">
+        <path d="M 180.6 187.0 A 260 260 0 0 1 36.2 257.5" vector-effect="non-scaling-stroke" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g class="jet-mover">
+    
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 122 114 Q 114 116 118 122 L 154 124 L 154 114 Z" />
+      <path d="M 132 108 L 116 78 Q 114 72 122 72 L 142 72 Q 148 72 152 78 L 180 104 Z" />
+      <path d="M 122 108 Q 116 112 118 119 Q 121 128 140 133 Q 178 140 248 139 Q 294 139 314 128 Q 320 123 314 116 Q 296 99 242 98 Q 172 98 132 104 Z" />
+      <path d="M 218 127 L 194 143 Q 190 146 196 147 L 236 145 Q 246 144 256 130 Z" />
+      <rect x="184" y="137" width="62" height="24" rx="11" stroke-width="18" />
+    </g>
+
+    
+    <path d="M 122 114 Q 114 116 118 122 L 154 124 L 154 114 Z" fill="#CFD8DC" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <path d="M 132 108 L 116 78 Q 114 72 122 72 L 142 72 Q 148 72 152 78 L 180 104 Z" fill="#FF7043" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 126 78 L 141 78 L 149 95 L 135 95 Z" fill="#FFFFFF" fill-opacity="0.38" />
+
+    
+    <path d="M 122 108 Q 116 112 118 119 Q 121 128 140 133 Q 178 140 248 139 Q 294 139 314 128 Q 320 123 314 116 Q 296 99 242 98 Q 172 98 132 104 Z" fill="#ECEFF1" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <path d="M 128 124 Q 182 130 248 129 Q 288 129 309 123" fill="none" stroke="#FF7043" stroke-width="6.5" stroke-linecap="round" />
+    
+    <path d="M 156 105 Q 208 102 262 105" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.88" />
+
+    
+    <path d="M 276 106 Q 292 107 303 115 L 281 116 Q 274 116 276 106 Z" fill="#455A64" stroke="#263238" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 282 109 L 293 112" stroke="#B3E5FC" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <circle cx="186" cy="115" r="5.5" fill="#607D8B" stroke="#263238" stroke-width="2.5" />
+    <circle cx="210" cy="115" r="5.5" fill="#607D8B" stroke="#263238" stroke-width="2.5" />
+    <circle cx="234" cy="115" r="5.5" fill="#607D8B" stroke="#263238" stroke-width="2.5" />
+    <circle cx="258" cy="115" r="5.5" fill="#607D8B" stroke="#263238" stroke-width="2.5" />
+
+    
+    <path d="M 218 127 L 194 143 Q 190 146 196 147 L 236 145 Q 246 144 256 130 Z" fill="#CFD8DC" stroke="#263238" stroke-width="4" stroke-linejoin="round" />
+
+    
+    <g class="engine-buzz">
+      <path d="M 190 141 L 182 143 L 182 155 L 190 157 Z" fill="#455A64" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" />
+      <rect x="188" y="137" width="56" height="24" rx="11" fill="#FF8A65" stroke="#263238" stroke-width="4.5" stroke-linejoin="round" />
+      <rect x="196" y="141" width="32" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.58" />
+      <rect x="237" y="139" width="8" height="20" rx="4" fill="#455A64" stroke="#263238" stroke-width="3" />
+      
+      <path d="M 176 141 Q 171 149 176 157" fill="none" stroke="#E64A19" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 204 167 Q 216 171 228 167" fill="none" stroke="#E64A19" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(726, 325)">
+    <g class="kala-pop">
+      <rect x="-54" y="-19" width="108" height="38" rx="19" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" />
+      <rect x="-54" y="-19" width="108" height="38" rx="19" fill="#FFF59D" stroke="#263238" stroke-width="4" />
+      <rect x="-40" y="-14" width="80" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.58" />
+      <text x="0" y="7" class="kala-text">喀啦喀啦</text>
+    </g>
+  </g>
+
+  
+  
+  <g id="title-pill">
+    <rect x="330" y="14" width="140" height="42" rx="21" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+    <rect x="330" y="14" width="140" height="42" rx="21" fill="#FFD54F" stroke="#263238" stroke-width="4" />
+    <rect x="346" y="19" width="108" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.48" />
+    <text x="400" y="43" class="title-text">因果關係</text>
+  </g>
+
+  
+  <g id="label-cause">
+    <g class="cause-pointer">
+      <line x1="185" y1="62" x2="205" y2="90" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+      <line x1="185" y1="62" x2="205" y2="90" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="205" cy="90" r="4.5" fill="#FF7043" stroke="#263238" stroke-width="2.5" />
+    </g>
+    <rect x="22" y="20" width="206" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+    <rect x="22" y="20" width="206" height="40" rx="20" fill="#FFAB91" stroke="#263238" stroke-width="4" />
+    <rect x="38" y="25" width="174" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.48" />
+    <text x="125" y="46" class="label-text" font-size="18">原因：噴射機的聲音</text>
+  </g>
+
+  
+  <g id="label-air">
+    <g class="air-pointer">
+      <line x1="248" y1="261" x2="282" y2="258" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+      <line x1="248" y1="261" x2="282" y2="258" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="282" cy="258" r="4.5" fill="#4FC3F7" stroke="#263238" stroke-width="2.5" />
+    </g>
+    <rect x="122" y="242" width="126" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+    <rect x="122" y="242" width="126" height="40" rx="20" fill="#81D4FA" stroke="#263238" stroke-width="4" />
+    <rect x="138" y="247" width="94" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.50" />
+    <text x="185" y="268" class="label-text" font-size="18">空氣振動</text>
+  </g>
+
+  
+  <g id="label-effect">
+    <line x1="568" y1="406" x2="568" y2="386" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" />
+    <line x1="568" y1="406" x2="568" y2="386" stroke="#263238" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="568" cy="386" r="4.5" fill="#D1C4E9" stroke="#263238" stroke-width="2.5" />
+    <rect x="480" y="408" width="176" height="40" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" />
+    <rect x="480" y="408" width="176" height="40" rx="20" fill="#D1C4E9" stroke="#263238" stroke-width="4" />
+    <rect x="496" y="413" width="144" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.50" />
+    <text x="568" y="434" class="label-text" font-size="18">結果：窗戶振動</text>
+  </g>
+</svg>
