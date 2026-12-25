@@ -24,7 +24,7 @@
 - [第二部分第四章：廢奴主義運動（Abolitionism）](#第二部分第四章廢奴主義運動abolitionism)
 - [第二部分第五章：婦女與爭取平等的奮鬥（Women and the Fight for Equality）](#第二部分第五章婦女與爭取平等的奮鬥women-and-the-fight-for-equality)
 - [第二部分第六章：色內加瀑布會議（The Seneca Falls Convention）](#第二部分第六章色內加瀑布會議the-seneca-falls-convention)
-- [第二部分補充資源：改革與民權（Additional Resources: John Lewis & Sonia Sotomayor）](#第二部分補充資源改革與民權additional-resources-john-lewis--sonia-sotomayor)
+- [第二部分補充資源：改革與民權（Additional Resources: John Lewis & Sonia Sotomayor）](#第二部分補充資源改革與民權additional-resources-john-lewis-sonia-sotomayor)
 - [第二部分教師資源：美國社會改革家（Part 2 Teacher Resources: American Reformers）](#第二部分教師資源美國社會改革家part-2-teacher-resources-american-reformers)
 
 ---
