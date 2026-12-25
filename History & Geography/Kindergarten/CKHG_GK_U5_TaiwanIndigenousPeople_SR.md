@@ -52,17 +52,17 @@
 
 隔天一大清早，瓦旦跟著媽媽走到冰涼清澈的溪邊。雖然他還不能跟著獵隊上山，但他已經學會怎麼幫忙在溪水裡放置「魚筌」（用細竹條編成的捕魚工具）。媽媽用粗粗的竹筒裝取乾淨的溪水，準備帶回屋子裡煮飯。
 
-![媽媽用竹筒取水，瓦旦把魚筌放進溪裡](images/U5_TaiwanIndigenousPeople_redrawn/image-0008-r1.webp)
+![媽媽用竹筒取水，瓦旦把魚筌放進溪裡](images/U5_TaiwanIndigenousPeople_redrawn/image-0008-r2.webp)
 
 > **知識小百科：竹編魚筌**
 >
 > 泰雅族人常利用山上常見的竹子，剖成細竹條編織成漏斗形的「魚筌」。把它放在水流急一點的石頭縫隙裡，魚兒順著水流游進去後，因為出口越來越窄，就很難再退回去了。[^atayal-fishing]
 >
-> ![竹編魚筌的構造示意圖](images/U5_TaiwanIndigenousPeople_redrawn/image-0009-r1.webp)
+> ![竹編魚筌的構造示意圖](images/U5_TaiwanIndigenousPeople_redrawn/image-0009-r2.webp)
 
 瓦旦蹲在圓圓的溪石旁，靜靜看著水面。陽光照射進清澈的溪水裡，可以看見一閃一閃的小魚在石頭間游來游去。他屏住呼吸，想起爸爸的話：「捕魚和打獵一樣，都要很有耐心喔！」
 
-![瓦旦蹲在溪石上耐心等待魚兒游進魚筌](images/U5_TaiwanIndigenousPeople_redrawn/image-0010.webp)
+![瓦旦蹲在溪石上耐心等待魚兒游進魚筌](images/U5_TaiwanIndigenousPeople_redrawn/image-0010-r1.webp)
 
 就在媽媽準備提水回部落時，她轉頭輕聲喊了一句：「瓦旦，我們該回去囉！」
 
@@ -70,7 +70,7 @@
 
 「媽媽你看！我抓到魚了！」他大聲喊著。
 
-![瓦旦舉起魚筌，裡面有活蹦亂跳的苦花魚](images/U5_TaiwanIndigenousPeople_redrawn/image-0011.webp)
+![瓦旦舉起魚筌，裡面有活蹦亂跳的苦花魚](images/U5_TaiwanIndigenousPeople_redrawn/image-0011-r1.webp)
 
 > **知識小百科：高山溪流裡的苦花魚**
 >
@@ -140,13 +140,13 @@
 >
 > 蘭嶼的達悟族製作「拼板舟」時，不會用一整根樹幹挖空，而是依照船身不同部位，挑選不同特性的樹木拼合而成。船身上的紅土、貝殼灰（白）與鍋灰（黑）三色花紋和船眼圖紋，各有家族的傳統意義；本書插圖僅作教學示意，不代表特定真實家族的圖紋。[^tao-boat]
 >
-> ![達悟族拼板舟構造示意圖](images/U5_TaiwanIndigenousPeople_redrawn/image-0026.webp)
+> ![達悟族拼板舟構造示意圖](images/U5_TaiwanIndigenousPeople_redrawn/image-0026-r1.webp)
 
 夏曼踩進冰涼的海水裡，使出全身的力氣幫忙扶住船身。白色的浪花打濕了他的小腿，轉眼間就濺到了他的腰際。
 
 「夏曼，腳要踩穩喔！」爸爸在一旁笑著提醒他：「準備好了嗎？我們要划向大海，去迎接春天帶來的禮物囉！」
 
-![夏曼幫忙把拼板舟推進海浪裡](images/U5_TaiwanIndigenousPeople_redrawn/image-0027-r1.webp)
+![夏曼幫忙把拼板舟推進海浪裡](images/U5_TaiwanIndigenousPeople_redrawn/image-0027-r2.webp)
 
 船身穩穩浮上藍色的海面，船頭高高翹起的造型迎著海風，看起來就像一隻準備展翅的大鳥。夏曼聽大人說，船頭和船尾畫著的「船眼紋」，就像拼板舟的眼睛一樣，能在廣大的海洋上幫忙看清方向、保護家人平平安安。
 
@@ -162,7 +162,7 @@
 
 爸爸把一支輕巧的木柄撈網遞給夏曼，低聲提醒他：「飛魚游得很快，眼睛要盯緊，手要穩，還要有一點耐心喔！」
 
-![飛魚張開胸鰭在海面上滑翔](images/U5_TaiwanIndigenousPeople_redrawn/image-0029-r1.webp)
+![飛魚張開胸鰭在海面上滑翔](images/U5_TaiwanIndigenousPeople_redrawn/image-0029-r2.webp)
 
 夏曼深吸一口氣，盯著一條游近船邊的飛魚，用力把撈網往水裡一撈！沒想到飛魚「噗通」一聲擺尾一跳，速度比夏曼快得多，一溜煙就不見了。夏曼重心不穩，差點跌進船艙裡，幸好爸爸一把拉住了他的肩膀。
 
@@ -188,7 +188,7 @@
 
 幾天後的清晨，海風吹得特別舒服。沙灘上熱鬧極了，因為爸爸和叔叔所屬的漁團造好了一艘可以坐十個人的新大船，部落要為它舉辦「新船下水儀式」。全村的親戚和朋友全都來到海邊，漁團的家人們早就準備了好多好吃的水芋和豬肉，要大方地送給前來祝福的每一位客人。
 
-![族人聚集在裝滿水芋的新大船旁](images/U5_TaiwanIndigenousPeople_redrawn/image-0034.webp)
+![族人聚集在裝滿水芋的新大船旁](images/U5_TaiwanIndigenousPeople_redrawn/image-0034-r1.webp)
 
 儀式開始時，爸爸、叔叔和族裡的男人們只穿著丁字帶，握緊拳頭、睜大眼睛，表情威猛地圍住大船，隨著有力的吶喊聲：「喝！喝！」一次又一次地把大船高高拋向天空，又穩穩接住。大人說，這樣能把躲在附近的惡靈嚇跑。這不只是為了慶祝新船完工，更是全村一起把祝福送進這艘船裡，祈求它出海時像海上的浪花一樣輕盈平安。
 
@@ -198,7 +198,7 @@
 >
 > 在達悟族的新船下水儀式裡，族人合力把新船抬高拋起，代表大家共同見證漁團的努力與祝福。而現場堆得像小山一樣的水芋，則是達悟族婦女辛苦種植的成果，送給親友代表最真誠的感謝與分享。[^tao-launching]
 >
-> ![達悟族婦女在水芋田裡採收水芋](images/U5_TaiwanIndigenousPeople_redrawn/image-0036.webp)
+> ![達悟族婦女在水芋田裡採收水芋](images/U5_TaiwanIndigenousPeople_redrawn/image-0036-r1.webp)
 
 夏曼緊緊牽著媽媽的手，抬起頭看著那艘漂亮的大船在陽光下起落。最後，在全村的注視與吶喊聲中，大人們合力把新船推向閃閃發亮的太平洋。海浪輕輕拍打著船身，彷彿也正熱情地歡迎這位新朋友回家。
 
