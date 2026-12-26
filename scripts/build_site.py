@@ -55,7 +55,7 @@ SCIENCE_ROUTE = '/science/'
 # One shelf per subject: its folder (with INDEX.md), route and home-page card text.
 SHELVES = [
     {'subject': ledger_lib.HISTORY, 'dir': HISTORY_DIR, 'route': HISTORY_ROUTE, 'css': 'history', 'name': '歷史與地理',
-     'eyebrow': 'History &amp; Geography', 'blurb': '古文明、世界地理與美國歷史。',
+     'eyebrow': 'History &amp; Geography', 'blurb': '古文明、世界地理與美國、台灣歷史。',
      'lede': '從幼兒園到八年級，依單元順序排列的學生讀本、教師手冊與重繪插圖圖庫。'},
     {'subject': 'Science', 'dir': SCIENCE_DIR, 'route': SCIENCE_ROUTE, 'css': 'science', 'name': '科學',
      'eyebrow': 'Science', 'blurb': '物理、生命、地球與太空科學。',
@@ -79,11 +79,11 @@ FONTS = ('<link rel="icon" href="'+FAVICON+'">'
 LICENSE_BODY = (
     '<section class="hero hero--subject"><p class="crumbs"><a href="/">首頁</a><span>›</span><b>版權宣告</b></p>'
     '<p class="eyebrow">Copyright &amp; License</p><h1>版權宣告</h1>'
-    '<p class="lede">本站是 Core Knowledge 教材的非官方、非營利正體中文翻譯改作。以下說明原著出處、授權條款與插圖來源。</p></section>'
+    '<p class="lede">本站是 Core Knowledge 教材的非官方、非營利正體中文翻譯改作。以下說明原著出處、本站自製內容、授權條款與圖片來源。</p></section>'
     '<article class="prose prose--legal">'
     '<h2>原著與姓名標示</h2>'
     '<p>本站的讀本與教師手冊，翻譯並改編自美國 Core Knowledge® Foundation（核心知識基金會）出版的 '
-    'Core Knowledge History and Geography™（CKHG™）系列；Core Knowledge Science™（CKSci™）系列尚在製作中。'
+    'Core Knowledge History and Geography™（CKHG™）與 Core Knowledge Science™（CKSci™）系列（本站自製內容除外，見下節）。'
     '原著由基金會以「創用 CC 姓名標示─非商業性─相同方式分享 4.0 國際」（CC BY-NC-SA 4.0）授權條款公開釋出。</p>'
     '<blockquote lang="en"><p>'+ATTRIBUTION+'</p></blockquote>'
     '<p>中文說明：本作品係根據 Core Knowledge® Foundation 的原創作品改作而成，原作品依創用 CC 姓名標示─非商業性─相同方式分享 4.0 國際授權條款釋出。'
@@ -91,17 +91,21 @@ LICENSE_BODY = (
     '<p>本站內容是<strong>翻譯與改作</strong>，並非原著；譯文的任何錯誤或疏漏由本站負責，與基金會無關。'
     '原文教材可於 <a href="https://www.coreknowledge.org/">coreknowledge.org</a> 免費取得。</p>'
     '<h2>本站內容的授權</h2>'
-    '<p>依原著「相同方式分享」的要求，本站的中文譯文與重新繪製的插圖，同樣以 '
+    '<p>本站的中文譯文、重新繪製的插圖（依原著「相同方式分享」的要求）與上述自製內容，均以 '
     '<a href="'+CC_URL+'" rel="license">CC BY-NC-SA 4.0</a> 授權釋出。你可以自由分享、重製與改作本站內容，但須遵守下列條件：</p>'
     '<ul><li><strong>姓名標示</strong>：標示原著為 Core Knowledge® Foundation、註明本站為翻譯改作的來源、附上授權條款連結，並說明是否做了修改；'
     '不得以任何方式暗示基金會或本站為你或你的使用方式背書。</li>'
     '<li><strong>非商業性</strong>：不得將本站內容用於商業目的。</li>'
     '<li><strong>相同方式分享</strong>：若你重混、轉換或改作本站內容，必須以相同的授權條款散布你的作品。</li></ul>'
+    '<h2>本站自製內容</h2>'
+    '<p>台灣歷史相關內容（例如《台灣的原住民》）與本站標誌，是本站自行創作的作品，並非翻譯或改編自 Core Knowledge 教材，'
+    '與 Core Knowledge® Foundation 無關。引用時請標示出處為「'+SITE_NAME+'」。</p>'
     '<p>若原著的個別檔案標示的是較舊版本的授權條款（例如 3.0 版），該檔案的譯本即適用其原檔所載的授權聲明。</p>'
-    '<h2>插圖</h2>'
+    '<h2>插圖與照片</h2>'
     '<p>Core Knowledge 的創用 CC 授權只涵蓋基金會自己擁有的內容，不包含原書中向圖庫或其他第三方取得授權的圖片。'
-    '因此本站<strong>不收錄原書的任何插圖與照片</strong>：全書插圖皆依正文內容，以 Google Gemini 重新生成繪製，再由人工逐張檢視。</p>'
-    '<p>這些插圖由人工智慧生成，目的是輔助閱讀理解；人物樣貌、服飾、器物與地圖等細節可能與史實有出入，請勿當作史料引用。</p>'
+    '因此本站<strong>不收錄原書的任何插圖與照片</strong>：歷史與地理讀本的插圖依正文內容，以 Google Gemini 重新生成繪製，再由人工檢視；科學讀本另有本站製作的圖解與互動實驗。</p>'
+    '<p>科學讀本中的照片取自公眾領域（Public Domain）或 CC0 素材，維持其原有狀態，不受本站授權條款限制。</p>'
+    '<p>人工智慧生成的插圖，目的是輔助閱讀理解；人物樣貌、服飾、器物與地圖等細節可能與史實有出入，請勿當作史料引用。</p>'
     '<h2>翻譯用語</h2>'
     '<p>譯文用語以《教育部國語小字典》與《教育部重編國語辭典》為依據，採用臺灣通行的正體中文。</p>'
     '<h2>商標</h2>'
