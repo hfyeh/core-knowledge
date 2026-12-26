@@ -1,4 +1,4 @@
-# 台灣的原住民 (Taiwan's Indigenous Peoples)
+# 台灣原住民 (Taiwan's Indigenous Peoples)
 
 ![泰雅族、排灣族與達悟族三位孩子的家鄉](images/U5_TaiwanIndigenousPeople_redrawn/image-0001.webp)
 

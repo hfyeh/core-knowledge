@@ -26,7 +26,7 @@
 | `CKHG_GK_U2_NativeAmericans` | 美洲原住民 | [學生讀本](<Kindergarten/CKHG_GK_U2_NativeAmericans_SR.md>) | [教師手冊](<Kindergarten/CKHG_GK_U2_NativeAmericans_TG.md>) |
 | `CKHG_GK_U3_ExploringAndMovingToAmerica` | 探索與移居美洲 | [學生讀本](<Kindergarten/CKHG_GK_U3_ExploringAndMovingToAmerica_SR.md>) | [教師手冊](<Kindergarten/CKHG_GK_U3_ExploringAndMovingToAmerica_TG.md>) |
 | `CKHG_GK_U4_MountRushmorePresidents` | 拉什莫爾山與四位總統 | [學生讀本](<Kindergarten/CKHG_GK_U4_MountRushmorePresidents_SR.md>) | [教師手冊](<Kindergarten/CKHG_GK_U4_MountRushmorePresidents_TG.md>) |
-| `CKHG_GK_U5_TaiwanIndigenousPeople` | 台灣的原住民 | [學生讀本](<Kindergarten/CKHG_GK_U5_TaiwanIndigenousPeople_SR.md>) | — |
+| `CKHG_GK_U5_TaiwanIndigenousPeople` | 台灣原住民 | [學生讀本](<Kindergarten/CKHG_GK_U5_TaiwanIndigenousPeople_SR.md>) | — |
 
 ---
 
